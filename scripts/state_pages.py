@@ -74,6 +74,9 @@ STATE_STYLE = """
 .fn-fold-line { min-height: var(--control); padding-block: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
 .fn-fold > summary::after { content: ""; align-self: center; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; print-color-adjust: exact; }
 .fn-fold-cell { font: var(--type-meta); color: var(--ink); }
+.fn-fold-name.g:not(:hover, :focus-visible) { text-decoration-line: none; } /* as the grid's names: the dotted line on hover and focus only (Tooltip cues) */
+@media (hover: hover) { .fn-fold > summary > .fn-fold-name:hover { text-decoration: underline dotted; text-underline-offset: .2em; } .fn-definition { display: none; } }
+.fn-definition { margin: 0 0 var(--sp-3); }
 .fn-fold-cell .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
 /* An opened row is its panel's head (Disclosure): one ground and one bar, reaching a step past the text on both sides so the row's
    words keep their place; it sticks under the column heads until its panel ends. */

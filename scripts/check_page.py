@@ -7087,7 +7087,7 @@ def check_evidence_views(browser, base_url: str, data: dict) -> list[str]:
     quotes = function_quotes(data)
     coded = ("mandate", "activity", "both")
     cases = [(i, row) for i in data["institutes"] if i["jurisdiction_id"] in states
-             for row in [r for r in i.get("functions", []) if r["code"] == "model_testing"] + [r for r in i.get("functions", []) if r["value"] in coded and r["code"] != "model_testing"][:2]]
+             for row in sorted((r for r in i.get("functions", []) if r["value"] in coded), key=lambda r: r["code"] != "model_testing")[:3]]  # a state's page has rows for these alone
     if not cases:
         return ["evidence views: no institute to compare"]
     main = browser.new_page(viewport={"width": 1440, "height": 1000})
@@ -16743,7 +16743,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
                 said = [" ".join(c.select_one(".vh").get_text().split()).rstrip(": ") if c.select_one(".vh") else None for c in line.select(":scope > .fn-fold-cell")]
                 if said != names:
                     problem(f"Functions row {line.get('data-code') or line.parent.get('id')!r} names its cells {said}, not the heads {names}")
-                if line.select("a, button, [tabindex], summary, details"):
+                # A plain row takes no focus itself, so its name is the term that opens the definition (owner, 21 Dec 2026).
+                if line.select("a, button, [tabindex], summary, details" if line.name == "summary" else "a, button, [tabindex]:not(abbr.fn-fold-name), summary, details"):
                     problem(f"Functions row {line.parent.get('id')!r} holds a control in its line")
 
         for fault in parliament_step_faults(soup, data):
