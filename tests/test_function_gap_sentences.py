@@ -8,7 +8,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 import pytest
 
-from scripts.check_page import function_place_faults, gap_partition_faults
+from scripts.check_page import agreement_date_faults, function_place_faults, gap_partition_faults
 
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
 VOCAB = {c: {"label": f"Label {c}"} for c in "abcdefgh"}
@@ -117,3 +117,16 @@ def test_an_eu_member_has_no_row_for_a_function_neither_column_searched():
     uncoded = {"functions": [{"code": "b", "value": "not_coded"}]}
     assert function_place_faults(place("a", ""), {"eu_member": True}, INSTITUTE, uncoded) == []
     assert len(function_place_faults(place("a", "b"), {"eu_member": True}, INSTITUTE, uncoded)) == 1
+
+
+def test_each_agreement_says_what_its_own_date_is():
+    line = '<div class="partner-line"><p class="partner-name">{}</p><p class="running-text"><span class="value-line">Tests models.</span> <span class="qualifiers">{} 5 May 2026<span class="cites">1</span></span></p></div>'
+    institute = {"agreements": [{"counterparty": "A", "scope": "Tests models.", "state": "signed", "date": "2026-05-05", "date_basis": "announced"},
+                                {"counterparty": "B", "scope": "Tests models.", "state": "signed", "date": "2026-05-05"}]}
+
+    def faults(first, second, extra=""):
+        return agreement_date_faults(BeautifulSoup(f'<main><section id="partners">{line.format("A", first)}{line.format("B", second)}{extra}</section></main>', "html.parser"), institute)
+    assert faults("Announced", "Signed") == []
+    assert len(faults("Signed", "Announced")) == 2  # one text, one date: only the two words are swapped
+    assert len(faults("Signed", "Signed", "<p>Announced 5 May 2026</p>")) == 1  # said elsewhere
+    assert len(faults("Signed", "Announced", "<button>A</button><button>B</button>")) == 2  # a button that controls no line names none

@@ -155,12 +155,14 @@ def test_currency_conversion_preserves_quoted_lead_and_original_gloss():
 
 @pytest.mark.parametrize("state, kept", [("source_gone", True), ("blocked_or_failed", True), ("quote_gone", False)])
 def test_expired_leads_and_body_roles_match_summary_selection(state, kept):
-    record = {"closest_body": {"body_id": "body"}, "claims": [
-        {"id": "lead", "kind": "function", "body_id": "body", "lead": True, "expired": True, "reread": {"state": state}},
+    record = {"summary": "No qualifying institute identified. It tests models.", "closest_body": {"body_id": "body"}, "claims": [
+        {"id": "lead", "kind": "function", "text": "It tests models.", "body_id": "body", "lead": True, "expired": True, "reread": {"state": state}},
         {"id": "role", "kind": "function", "body_id": "body"},
         {"id": "old-role", "kind": "function", "body_id": "body", "expired": True}]}
     actual = page_call(f"(j = {json.dumps(record)}, [!!shownLead(j), bodyClaims(j, 'body').map(c => c.id)])")
     assert actual == [kept, (["role", "old-role"] if kept else ["lead", "role", "old-role"])]
+    record["summary"] = "No qualifying institute identified. A finding written by hand."  # it does not give the lead, which then stands with the others
+    assert page_call(f"(j = {json.dumps(record)}, [!!shownLead(j), bodyClaims(j, 'body').map(c => c.id)])") == [False, ["lead", "role", "old-role"]]
 
 
 @pytest.mark.parametrize("named, migrated, given", [(True, True, True), (False, True, False), (True, False, False)])
@@ -176,8 +178,8 @@ def test_closest_body_in_summary_needs_a_migrated_summary_that_names_it(named, m
 
 
 def test_a_written_reason_leaves_the_lead_claim_to_the_closest_body():
-    record = {"check": {"why_none": "We found no law."}, "closest_body": {"body_id": "body"},
-              "claims": [{"id": "lead", "kind": "function", "body_id": "body", "lead": True}, {"id": "role", "kind": "function", "body_id": "body"}]}
+    record = {"check": {"why_none": "We found no law."}, "summary": "It tests models.", "closest_body": {"body_id": "body"},
+              "claims": [{"id": "lead", "kind": "function", "text": "It tests models.", "body_id": "body", "lead": True}, {"id": "role", "kind": "function", "body_id": "body"}]}
     for states, listed in (("true", ["lead", "role"]), ("false", ["role"])):  # a card's finding shows the lead
         assert page_call(f"(STATE_PAGES = {states}, j = {json.dumps(record)}, bodyClaims(j, 'body').map(c => c.id))") == listed
 

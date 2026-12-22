@@ -99,7 +99,6 @@ NON_DISPLAY_FIELDS = {
     "institutes[].people[].background": "Not drawn yet; open owner question (1 Dec 2026).",
     "institutes[].people[].title_status": "Not drawn yet; open owner question (1 Dec 2026).",
     "jurisdictions[].closest_body.gap": "Not drawn yet; open owner question (1 Dec 2026).",
-    "jurisdictions[].related_bodies[].designation_note": "Not drawn yet; open owner question (1 Dec 2026).",
 }
 
 
@@ -701,8 +700,9 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
     groups, announced_in = {}, {}
 
     def add(jurisdiction, record, day, item_id, text, source_ids, pair, links, kind, *, timeline=False):
-        # Partial dates identify individual records, never an inferred shared day.
-        key = (jurisdiction["id"], day, None if len(day) == 10 else item_id)
+        # Partial dates, and dates an act only precedes (date_basis), identify individual records, never an inferred shared day.
+        latest = record.get("date_basis") == "latest"
+        key = (jurisdiction["id"], day, None if len(day) == 10 and not latest else item_id)
         if key not in groups:
             groups[key] = {
                 "jurisdiction": jurisdiction["id"],
@@ -717,6 +717,7 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
                 "line_kinds": [],
                 "source_ids": [],
                 "order": record["id"] if timeline else item_id,
+                **({"latest": True} if latest else {}),
             }
         group = groups[key]
         if timeline:
@@ -1122,7 +1123,7 @@ def publication_rows(data):
     """All credited outputs; work_source gives the title's destination, the first source whose own title it is gives
     its language, and the output's own document its English title (published.output_titles_en, as in the Developments line).
 
-    Name: the institute's display name; for a named contribution, its first source's publisher (the linked copy may be a repository's), then ", with " and
+    Name: the institute's display name; for a named contribution, its co_authors, else its first source's publisher (the linked copy may be a repository's), then ", with " and
     the institute's short form, unless that publisher is the institute itself (owner, 3 Dec 2026).
 
     Order: unpadded credit date descending, then institute display name, title, institute ID and lineage
@@ -1143,7 +1144,8 @@ def publication_rows(data):
             # The title's language is that of a cited source whose own title it is; an English report title cited
             # through a Korean announcement has none recorded, and the page's English stands.
             titled = [sources[sid] for sid in output["source_ids"] if sources.get(sid, {}).get("title") == output["title"]]
-            publisher = source.get("publisher")
+            others = output.get("co_authors", [])
+            publisher = " and ".join(filter(None, [", ".join(others[:-1]), *others[-1:]])) or source.get("publisher")
             name = (f"{publisher}, with {institute.get('short_name') or display}"
                     if output.get("attribution") == "named_contributor" and publisher and publisher.casefold() not in own
                     else display)
@@ -1261,7 +1263,7 @@ def named_kinds(jurisdiction, institutes):
 def setup_steps(jurisdiction, union, institutes=()):
     """A state's set-up steps, oldest first (on one day, SETUP_STEPS order, then authored order), each with its line and the sources bound to it.
     Steps on the same day that share a source say one thing to a reader ("Established" and "Started work" from one release), so
-    they are one step: the step whose event comes first in SETUP_STEPS (a designation before a launch) gives its label, line
+    they are one step (never one dated "by", which is a day of its own): the step whose event comes first in SETUP_STEPS (a designation before a launch) gives its label, line
     and By:, never another event's actor, and the step cites all of them (owner, 15 Dec 2026). News leaves them all out (state_page_lists)."""
     steps, kinds = [], named_kinds(jurisdiction, institutes)
     timeline = [e for e in jurisdiction.get("timeline", []) if e["event"] in SETUP_STEPS]
@@ -1269,9 +1271,9 @@ def setup_steps(jurisdiction, union, institutes=()):
         cited = union(*(e.get("citations", {}).get(field, []) for field in ("short", "description", "date", "event")))
         # Every step of the day that shares a source with this event joins it, the earliest (highest-ranked) leading, so a
         # source that bridges two steps makes them one.
-        same = [s for s in steps if s["date"] == e["date"] and set(s["sources"]) & set(e["source_ids"])]
+        same = [s for s in steps if s["date"] == e["date"] and not s.get("latest") and e.get("date_basis") != "latest" and set(s["sources"]) & set(e["source_ids"])]
         if not same:
-            steps.append({"id": e["id"], "date": e["date"], "event": e["event"], **({"named": kinds[e["id"]]} if e["id"] in kinds else {}),
+            steps.append({"id": e["id"], "date": e["date"], "event": e["event"], **({"named": kinds[e["id"]]} if e["id"] in kinds else {}), **({"latest": True} if e.get("date_basis") == "latest" else {}),
                           "text": e.get("short") or first_sentence(e.get("description")),
                           "cited": cited, "sources": list(e["source_ids"]), "also": [],
                           **({"by": e["by"], "by_cited": e.get("citations", {}).get("by", [])} if "by" in e else {})})
@@ -1351,7 +1353,8 @@ def agreement_partners(institute, pairs, published=None):
         groups.setdefault(group, {}).setdefault(name, []).append(
             {"id": record["id"], "with": record["counterparty"] if record["counterparty"] != name else "",
              "text": record.get("scope") or record.get("news") or "", "state": record["state"], "date": record.get("date") or "",
-             **({} if record.get("date") else {"latest": state_reported(record, published or {}) or ""}), "cited": cited})
+             **({} if record.get("date") else {"latest": state_reported(record, published or {}) or ""}),
+             **({"date_basis": record["date_basis"]} if "date_basis" in record else {}), "cited": cited})
     out = {}
     for group, partners in groups.items():
         rows = [{"name": name, "lines": sorted(sorted(lines, key=lambda line: line["id"]), key=lambda line: line["date"], reverse=True)} for name, lines in partners.items()]
@@ -1908,7 +1911,7 @@ PAGE_DATA_DROPPED = {"check": ("last_checked", "last_searched", "last_checked_ba
                      "top": ("changelog",), "changelog": ("changes",),
                      "state_only": {"jurisdictions": ("function_coverage", "national_framework", "next_step"),
                                     "institutes": ("ai_act_role", "ai_office_links", "board", "eu_position", "publication_rule"),
-                                    "timeline": ("by",), "without_card": ("notes",), "without_bodies": ("related_bodies",), "bodies": ("website",)}}
+                                    "timeline": ("by",), "without_card": ("notes",), "without_bodies": ("related_bodies",), "bodies": ("designation_note", "website")}}
 BODY_FIELDS = ("related_bodies", "national_partners", "reports_to")
 
 

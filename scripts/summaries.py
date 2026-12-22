@@ -156,6 +156,12 @@ def shown_lead(record: dict) -> dict | None:
     return lead[0] if lead else None
 
 
+def finding_lead(record: dict) -> dict | None:
+    """The closest body's claim that the published finding gives, or None where a finding written by hand leaves it to the body's own claims."""
+    lead = shown_lead(record)
+    return lead if lead and lead["text"].strip() in (record.get("summary") or "") else None
+
+
 def closest_texts(record: dict, *, without: dict | None = None) -> list[str]:
     """The closest body's role sentences in authored order, the kept lead in its place marked, one claim left out."""
     closest = record["closest_body"]

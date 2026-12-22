@@ -407,7 +407,7 @@ def test_a_fault_in_bodies_claims_or_funding_is_seen(jid, change, message, pages
     assert any(message in fault for fault in found), found[:5]
 
 
-@pytest.mark.parametrize("jid", sorted(check_page.DEVELOPMENT_NOT_SHOWN | check_page.LEAD_NOT_SHOWN))
+@pytest.mark.parametrize("jid", sorted(check_page.DEVELOPMENT_NOT_SHOWN))
 def test_a_page_listed_as_not_showing_a_claim_has_one_to_show(jid, pages, published):
     """The two lists name pages whose claim stands nowhere: one that shows it, or has none any more, leaves its list."""
     record = next(j for j in published["jurisdictions"] if j["id"] == jid)

@@ -53,6 +53,7 @@ function statusConfidence(){return 'Medium confidence';}
 function intervalQualifier(t){return {text:t};}
 function statusAct(j){return (j.display||{}).advisory?'On an advisory recommendation':null;}
 function fieldCitations(j, fields){return fields[0]==='text'?(j.citations||{}).text||[]:j.status_sources||[];}
+function statusSources(j){return j.status_sources||[];}
 const GLOSSARY={}; // no abbreviation explained yet
 function term(label){return el('abbr','g',label);}
 const STATE_PAGES=false; // the cards as the main page draws them

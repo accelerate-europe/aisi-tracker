@@ -768,7 +768,11 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
                 errors.append(
                     f"{i['id']}: output needs lineage and institutional attribution"
                 )
+            if "co_authors" in output and output.get("attribution") != "named_contributor":
+                errors.append(f"{i['id']}: output {output.get('lineage')}: co_authors is for a named_contributor output")
         for agreement in i.get("agreements", []):
+            if "date_basis" in agreement and (agreement.get("state") != "signed" or not agreement.get("date")):
+                errors.append(f"{i['id']}: agreement {agreement.get('id')}: date_basis is for a signed agreement with a date")
             if (
                 not agreement.get("participation")
                 or agreement.get("domestic_interagency") is not False

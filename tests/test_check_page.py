@@ -1096,6 +1096,7 @@ def _closest_fold_fixture(*, named=True, stage="planned", claims=(), finding_sou
     summary = f"Closest body: {name}, planned and not yet set up." if named else "An AI Act authority is listed."
     body = {"name": name, "body_id": "lab", "stage": stage, "source_ids": list(body_sources),
             "display": {"source_links": list(body_sources)}}
+    summary += "".join(" " + c["text"] for c in claims if c.get("lead"))  # the finding gives the lead claim
     record = {"id": "XX", "status": "none_identified", "europe_scope": True, "summary": summary, "closest_body": body,
               "related_bodies": [{"id": "lab", "name": name, "kind": "research"}]}
     if migrated:
@@ -1176,7 +1177,7 @@ def test_closest_group_legacy_still_shows_name_and_stage():
 def _translated_lead_fixture():
     claim = {"id": "lead", "kind": "function", "body_id": "lab", "lead": True,
              "text": 'It says it "tests models" with them.', "citations": {"text": ["s1"]}}
-    data = {"jurisdictions": [{"id": "XX", "status": "none_identified", "europe_scope": True,
+    data = {"jurisdictions": [{"id": "XX", "status": "none_identified", "europe_scope": True, "summary": claim["text"],
                               "closest_body": {"body_id": "lab"}, "claims": [claim]}],
             "sources": [{"id": "s1", "language": "de", "excerpts": [{"text": "prüft Modelle", "gloss": "tests models",
                          "supports": ["/jurisdictions/0/claims/0/text"]}]}]}

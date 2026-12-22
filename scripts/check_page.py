@@ -1635,7 +1635,7 @@ def check_feed(soup, dist: Path) -> list[str]:
     news = published["dataset"]["display"]["developments"]
     for g in news:
         text = " ".join(t for t in g["texts"] if t)
-        key = g["date"] if len(g["date"]) == 10 else f"{g['date']}/{g['order']}"  # the page's grouping key
+        key = g["date"] if len(g["date"]) == 10 and not g.get("latest") else f"{g['date']}/{g['order']}"  # the page's grouping key
         nid = f"tag:aisi.accelerate-europe.org,2026:news/{g['jurisdiction']}/{key}"
         want[nid] = (f"{g['name']}: {text}", day(g["date"]), [base + "#c-" + g["jurisdiction"].lower()])
         kinds[nid] = "news"
@@ -2459,6 +2459,11 @@ def expected_date(day: str) -> str:
     return text
 
 
+def dated_words(record: dict) -> str:
+    """A step's or a Developments group's date: "By" stands before a day the act happened on or before (date_basis latest)."""
+    return ("By " if record.get("latest") or record.get("date_basis") == "latest" else "") + expected_date(record["date"])
+
+
 def kind_label(kind: str, first: bool) -> str:
     label = "technical work" if kind == "published_work" else "joint testing"  # the reader's name for the published_work kind (owner, 13 Dec 2026)
     return label[0].upper() + label[1:] if first else label
@@ -2631,9 +2636,10 @@ def expected_intervals(jurisdiction: dict, institute: dict | None, as_of: str | 
     return since, line, counted
 
 
-def status_interval_faults(status, j: dict, since: str | None, counted: list[int]) -> list[str]:
+def status_interval_faults(status, j: dict, since: str | None, counted: list[int], field: str = "since") -> list[str]:
     """A status value, on a card or a state page: the announcement before the establishment as a muted qualifier, its interval
-    with the caveat, and the sources of both dates. since and counted come from expected_intervals."""
+    with the caveat, and the sources of both dates. since and counted come from expected_intervals; field: the citations of the
+    status itself, "since" (its date) or, on a state page, "status" (its date and its act)."""
     errors = []
     shown = status.select(".interval") if status else []
     # The qualifier names the announcement and its date; the amount is the caveated term, the other words plain text on the same muted line.
@@ -2656,7 +2662,7 @@ def status_interval_faults(status, j: dict, since: str | None, counted: list[int
         errors.append(f"Status interval {text!r} differs from {since!r}")
     if since and status is not None:
         # The qualifier counts from the announcement, so its date's sources join the row's citations (numeral order: check_citations).
-        wanted = set(j.get("citations", {}).get("since", [])) | {
+        wanted = set(j.get("citations", {}).get(field, [])) | {
             sid for n in counted for sid in j["timeline"][n].get("citations", {}).get("date", [])
         }
         if {a.get("data-source-id") for a in status.select(".cn") if not a.find_parent(class_=["activity-line", "status-note"])} != wanted:
@@ -4497,8 +4503,11 @@ def expected_news_groups(data: dict) -> list[dict]:
     clauses.sort(key=lambda c: (weight(c), c[3].split(":")[1], c[2]))
     groups = {}
     for jid, day, identity, item, text, event, sources, pair in clauses:
-        key = (jid, day, item if len(day) < 10 else "")
+        latest = bool(event) and event.get("date_basis") == "latest"  # on or before the day: a group of its own, dated "By"
+        key = (jid, day, item if len(day) < 10 or latest else "")
         group = groups.setdefault(key, {"jurisdiction": jid, "name": jurisdictions[jid]["name"], "date": day, "order": identity if event is not None else item, "events": [], "items": [], "texts": [], "pairs": [], "line_source_ids": [], "source_ids": [], "timeline": []})
+        if latest:
+            group["latest"] = True
         group["items"].append(item)
         group["texts"].append(text)
         group["pairs"].append(pair)
@@ -4617,8 +4626,8 @@ def check_news(soup, data: dict) -> list[str]:
     shown_pairs = {identity for g in page for identity in g["pair_ids"]}
     ordered = all_groups[:cutoff] + [g for g in all_groups[cutoff:] if any(p and p["id"] in shown_pairs for p in g["pairs"])]
     published = data["dataset"].get("display", {}).get("developments", [])
-    fields = ("jurisdiction", "name", "date", "order", "events", "items", "texts", "pairs", "line_source_ids")
-    if [{key: g.get(key) for key in fields} for g in published] != [{key: g[key] for key in fields} for g in ordered]:
+    fields = ("jurisdiction", "name", "date", "latest", "order", "events", "items", "texts", "pairs", "line_source_ids")
+    if [{key: g.get(key) for key in fields} for g in published] != [{key: g.get(key) for key in fields} for g in ordered]:
         errors.append("Developments published identities, items or lines differ from canonical records")
     rows = soup.select("#development-list > .development-row")
     pair_counts = Counter(identity for row in rows for identity in row.get("data-pairs", "").split())
@@ -4638,6 +4647,8 @@ def check_news(soup, data: dict) -> list[str]:
         # The DOM has no separate Developments ID; these attributes identify its published group.
         if row.get("data-j") != group["jurisdiction"] or row.get("data-events", "").split() != group["events"] or not clock or clock.get("data-date") != group["date"] or not name or name.get_text() != group["name"]:
             errors.append("development ordering, grouping, date or jurisdiction differs from data")
+        if clock and clock.get_text() != dated_words(group):
+            errors.append(f"Developments {group['jurisdiction']}: the date reads {clock.get_text()!r}, expected {dated_words(group)!r}")
         if group["pair_ids"] and (not name or name.get_text() != group["name"]):
             errors.append("Developments pair entry must name both states in registration order")
         # Every retained line's sources, less those its linked titles carry; a line the page fails to render
@@ -4694,9 +4705,10 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
             # a document the institute published itself keeps the institute's own name (owner, 3 Dec 2026).
             itself = {n.casefold() for n in (institute["name"], re.sub(r" \((planned|proposed)\)$", "", institute["name"]),
                                              names[institute["id"]], institute.get("short_name"), institute.get("name_local")) if n}
-            byline = names[institute["id"]]
-            if output.get("attribution") == "named_contributor" and first.get("publisher") and first["publisher"].casefold() not in itself:
-                byline = first["publisher"] + ", with " + (institute.get("short_name") or names[institute["id"]])
+            byline, partners = names[institute["id"]], output.get("co_authors")
+            credited = " and ".join(filter(None, (", ".join(partners[:-1]), partners[-1]))) if partners else first.get("publisher")
+            if output.get("attribution") == "named_contributor" and credited and credited.casefold() not in itself:
+                byline = credited + ", with " + (institute.get("short_name") or names[institute["id"]])
             by_date[output["credit"]["date"]].append({
                 "institute_id": institute["id"], "lineage": output["lineage"], "name": byline, "order_name": names[institute["id"]],
                 "date": output["credit"]["date"], "title": output["title"], "title_en": english.pop() if len(english) == 1 else None,
@@ -10572,7 +10584,7 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
     Where the finding names its lead AI Act authority (summary pattern 4), it cites that body's sources; where that
     is the only authority, the finding has said its roles and there is no role line.
     """
-    from summaries import body_name, lead_authority, shown_lead
+    from summaries import body_name, finding_lead, lead_authority
 
     soup = BeautifulSoup(html, "html.parser")
     errors = check_how_we_checked(html, data)
@@ -10600,7 +10612,7 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
             if not set(links) <= marked:
                 errors.append(f"{j['id']}: the finding paragraph that names the lead AI Act authority lacks citation marks for {sorted(set(links) - marked)}")
         expected = {}
-        lead = shown_lead(j) if "claims" in j else None
+        lead = finding_lead(j) if "claims" in j else None
         closest_claims = [c for c in j.get("claims", []) if c["kind"] == "function" and closest
                           and c.get("body_id") == closest.get("body_id") and c is not lead]
         closest_sources = (closest.get("display", {}).get("source_links", closest.get("source_ids", [])) if closest else [])
@@ -13241,7 +13253,7 @@ def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict
                 or "development-text" not in children[1].get("class", [])):
             errors.append(f"{label} must put the Developments dateline before its lines")
         dateline, body = item.select_one(".development-label"), item.select_one(".development-text")
-        if not dateline or normalise(dateline.get_text()) != normalise(expected_date(group["date"]) + " " + names):
+        if not dateline or normalise(dateline.get_text()) != normalise(dated_words(group) + " " + names):
             errors.append(f"{label} dateline differs from date and states for its retained lines")
         if (not body or [normalise(n.get_text()) for n in body.select(":scope > .meta-item")] != [normalise(page_currency(line)) for line in lines]
                 or normalise(body.get_text()) != normalise(page_currency(" ".join(lines)))):
@@ -13544,9 +13556,9 @@ def card_claims(j: dict, institutes: dict) -> list[dict]:
     """Expected card claims, from the published fields; institute functions belong to Compare."""
     if j["status"] != "none_identified":
         return []  # a status card's facts each have a home in a field, step or function (owner, 16 Dec 2026, item 39)
-    from summaries import shown_lead
+    from summaries import finding_lead
 
-    lead = shown_lead(j)
+    lead = finding_lead(j)
     closest_id = (j.get("closest_body") or {}).get("body_id")
     bodies = {b["id"] for b in j.get("related_bodies", [])} | {closest_id}
     return [c for c in j.get("claims", []) if c is lead or
@@ -13675,14 +13687,14 @@ def check_claim_cards(html: str, data: dict) -> list[str]:
     """
     soup = BeautifulSoup(html, "html.parser")
     institutes = {i["id"]: i for i in data.get("institutes", [])}
-    from summaries import shown_lead
+    from summaries import finding_lead
 
     errors = check_quote_translations(soup)
     for j in data.get("jurisdictions", []):
         if j["status"] == "none_identified" and not j.get("europe_scope"):
             continue  # these jurisdictions have table rows, not cards
         expected = card_claims(j, institutes)
-        lead = shown_lead(j) if j["status"] == "none_identified" else None
+        lead = finding_lead(j) if j["status"] == "none_identified" else None
         card = soup.select_one(f'#c-{j["id"].lower()}')
         if card is None:
             if expected:
@@ -13825,10 +13837,10 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
                 for jid in ids:
                     card = page.locator(f"#c-{jid.lower()}")
                     card.evaluate("n => { if (n.tagName === 'DETAILS') n.open = true; n.querySelectorAll('details.more').forEach(d => d.open = true); }")
-                    from summaries import shown_lead
+                    from summaries import finding_lead
 
                     jurisdiction = next(j for j in payload["jurisdictions"] if j["id"] == jid)
-                    lead = shown_lead(jurisdiction) if jurisdiction["status"] == "none_identified" else None
+                    lead = finding_lead(jurisdiction) if jurisdiction["status"] == "none_identified" else None
                     if lead:
                         bound = claim_bindings(page_payload, lead["id"])
                         original = bound[0][2] if len(bound) == 1 else None  # text has exactly one binding
@@ -17258,6 +17270,32 @@ def function_place_faults(soup, record: dict, institute: dict | None, office: di
     return [f"#{name} has the functions {got[name]}, the record gives it {want[name]}" for name in want if got[name] != want[name]]
 
 
+def agreement_date_faults(soup, institute: dict | None) -> list[str]:
+    """Partners and networks: each dated agreement's own line, under its counterparty's name, gives its date after what that date is, the
+    announcement's (date_basis) or its state's, so no agreement takes another's word."""
+    def words(node):
+        plain = copy.copy(node)
+        for part in plain.select(".cites"):
+            part.decompose()
+        return " ".join(plain.get_text().replace("\u201c", '"').replace("\u201d", '"').split())
+
+    lines = []  # the names a line stands under (its counterpart's, its partner's chip), its text and its mark
+    for line in soup.select("main #partners .partner-line p.running-text"):
+        if (text := line.select_one(".value-line")) and (mark := line.select_one(".qualifiers")):
+            name, chip = line.find_previous_sibling(class_="partner-name"), line.parent.get("id") and soup.find("button", attrs={"aria-controls": line.parent["id"]})
+            lines.append(({words(node) for node in (name, chip) if node}, words(text), words(mark)))
+    faults = []
+    for agreement in (institute or {}).get("agreements", []) if soup.select_one("main #partners") else []:
+        if not agreement.get("date"):
+            continue
+        text = " ".join(page_currency(agreement.get("scope") or agreement.get("news") or "").replace("\u201c", '"').replace("\u201d", '"').split())
+        want = f"{(agreement.get('date_basis') or agreement['state']).capitalize()} {expected_date(agreement['date'])}"
+        party = agreement["counterparty"]  # a domestic partner's name goes on with its short form and what it is
+        if text and not any(any(name == party or name.startswith((party + " (", party + ", ")) for name in names) and said == text and mark.startswith(want) for names, said, mark in lines):
+            faults.append(f"the agreement with {agreement['counterparty']} does not say {want!r} on its line")
+    return faults
+
+
 def gap_partition_faults(soup, vocab: dict) -> list[str]:
     """State pages (owner, 18 Dec 2026): on a page without an institute the lead lines put every function no national body is named for in
     exactly one line, by the words the table's own cells show: the EU AI Office's role, else none found, else not yet coded. Each line's
@@ -17507,11 +17545,11 @@ def state_key_faults(soup, record: dict, institute: dict | None, leadership: dic
     if status and bare("".join(plain_text(line) for line in status.select(".qualifiers"))) != bare("".join(said)):
         errors.append("the status is qualified by text outside its qualifiers")
     tested["status interval"] += bool(since and ", " in since)
-    errors += status_interval_faults(status, record, since, counted)
+    errors += status_interval_faults(status, record, since, counted, "status")
     if record["status"] != "none_identified" and status:
         cited = {a["data-source-id"] for a in status.select("a.cn")}
-        if not since and cited != set(citation_fields(record, ["since"])):
-            errors.append(f"the status cites {sorted(cited)}, not the sources of its date")
+        if not since and cited != set(citation_fields(record, ["status"])):
+            errors.append(f"the status cites {sorted(cited)}, not the sources of its date and its act")
     if institute is None:
         return errors + (["key facts without an institute"] if rows else [])
     planned, gaps, expected = record["status"] != "established", expected_state_gaps(institute), leadership[institute["id"]]
@@ -17626,20 +17664,17 @@ STATE_NAME_CASES = ("text on the head", "text on does", "text on funding")
 # These two pages give a written reason and no development sentence, so the development's quotation stands nowhere on them (the owner agreed to
 # show it, 22 Dec 2026, with the pages' next layout). A page that shows it leaves this set.
 DEVELOPMENT_NOT_SHOWN = {"GR", "SI"}
-# The page leaves the closest body's lead claim to the finding, which on these pages is written by hand and does not give it: the claim
-# and its quotation stand nowhere on them. A page that shows it leaves this set.
-LEAD_NOT_SHOWN = {"AE", "CN", "ID", "KZ", "MZ", "TW"}
 CLOSEST_STAGES = {"planned": "planned", "proposed": "proposed", "under_study": "under study"}
 
 
 def body_groups_expected(record: dict) -> tuple[list[tuple[str, list[dict]]], dict]:
     """Which groups of bodies a None identified page has, in order, with the bodies each lists by name, and the finding's own claim."""
-    from summaries import shown_lead
+    from summaries import finding_lead
 
     closest, reason, migrated = record.get("closest_body"), (record.get("check") or {}).get("why_none"), "claims" in record
     others = [b for b in record.get("related_bodies", []) if not closest or (b["id"] != closest.get("body_id") if migrated
               else b["name"] != closest["name"] and not b["name"].startswith(closest["name"] + " ("))]
-    lead = shown_lead(record) if migrated and closest and not reason else None  # a written reason stands in the finding's place
+    lead = finding_lead(record) if migrated and closest and not reason else None  # a written reason stands in the finding's place
     told = {c.get("body_id") for c in record.get("claims", []) if c["kind"] == "function" and c is not lead}
     authorities = sorted((b for b in others if b["kind"] == "ai_act_authority"), key=authority_key)
     rest = [b for b in others if b["kind"] != "ai_act_authority"]
@@ -17664,7 +17699,7 @@ def state_body_faults(soup, record: dict, data: dict, tested: Counter) -> list[s
         return [f"bodies stand in {[key for key, _ in shown]}, expected {[key for key, _ in wanted]}"]
     if closest and (shown[0][1].find_parent("section").get("id") != ("bodies" if reason else "why")):
         errors.append("the closest body does not stand in No institute, or with the related bodies beside a written reason")
-    expected_claims = [c for c in claims if c is lead and record["id"] not in LEAD_NOT_SHOWN or c is not lead and c["kind"] == "function" and c.get("body_id") in {b.get("body_id", b.get("id")) for _, group in wanted for b in group}]
+    expected_claims = [c for c in claims if c is lead or c["kind"] == "function" and c.get("body_id") in {b.get("body_id", b.get("id")) for _, group in wanted for b in group}]
     if record["id"] not in DEVELOPMENT_NOT_SHOWN:
         expected_claims += [c for c in claims if c["kind"] == "development" and not c.get("expired")]
     blocks = {node["data-claim-id"]: node for node in soup.select("main #why .claim[data-claim-id], main #bodies .claim[data-claim-id]")}
@@ -18007,6 +18042,13 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         steps = listed.get(record["id"], {}).get("steps", [])
         if shown and (None in shown or shown[: len(steps)] != ["st-" + s["status"] for s in steps] or any(m != "dot" for m in shown[len(steps):])):  # the dated next step, not yet taken, keeps a dot  # a page without the step list gives its acts in News
             problem(f"timeline marks {shown} differ from the status in effect after each step")
+        # A date that is not the day of the act says so (date_basis): By on a step, Announced on an agreement.
+        events = {e["id"]: e for e in record.get("timeline", [])}
+        dates = [li.select_one(".development-date").get_text() for li in soup.select("main .setup-steps > li")][: len(steps)]
+        if shown and dates != (wanted_dates := [dated_words(events[s["id"]]) for s in steps]):
+            problem(f"timeline dates {dates} differ from the events' {wanted_dates}")
+        for fault in agreement_date_faults(soup, institute):
+            problem(fault)
         # Owner, 14 Dec 2026: every state's page lists its developments, with or without an institute record; agreements
         # stand under Partners and networks instead (owner, 15 Dec 2026).
         developments = [" ".join(group["events"]) for group in listed.get(record["id"], {}).get("developments", [])]

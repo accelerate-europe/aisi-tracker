@@ -797,6 +797,10 @@
                       }
                     }
                   },
+                  "latest": {
+                    "const": true,
+                    "description": "Given where the event happened on or before date (its date_basis is latest)."
+                  },
                   "line_kinds": {
                     "type": "array",
                     "description": "Parallel to texts: each line's news kind (status, mandate_or_name, budget, agreement or parliament_step). The page marks a parliament_step line \"status unchanged\".",
@@ -1469,6 +1473,10 @@
                 "date": {
                   "$ref": "#/$defs/date_or_partial"
                 },
+                "date_basis": {
+                  "const": "latest",
+                  "description": "Given where no source dates the act itself: latest means that it happened on or before date. The state's page then reads By and the date. Provisional (dataset.provisional)."
+                },
                 "event": {
                   "type": "string"
                 },
@@ -2132,6 +2140,10 @@
                 "date": {
                   "$ref": "#/$defs/date_or_partial"
                 },
+                "date_basis": {
+                  "const": "announced",
+                  "description": "Given on a signed agreement whose sources do not say on which day it was signed: date is then the day it was announced, and the state's page reads Announced and the date. Provisional (dataset.provisional)."
+                },
                 "scope": {
                   "type": "string"
                 },
@@ -2297,6 +2309,13 @@
                 "attribution_note": {
                   "type": "string",
                   "minLength": 1
+                },
+                "co_authors": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {"type": "string", "pattern": "^\\S(.*\\S)?$"},
+                  "description": "For a named_contributor output whose first source is the institute's own page: the organisations credited beside the institute, as the sources name them. The pages name them before the institute; without the field they name the first source's publisher. Provisional (dataset.provisional)."
                 },
                 "credited_from": {
                   "$ref": "#/$defs/date_or_partial",

@@ -1096,6 +1096,19 @@ def test_agreement_partners_take_the_state_of_the_registered_pair():
     assert groups["developers"][0]["lines"][0]["with"] == "" and groups["others"][0]["lines"][0]["with"] == ""
 
 
+def test_a_date_that_is_not_the_day_of_the_act_says_so():
+    """date_basis: the announcement's day on an agreement, the latest day on a step."""
+    lines = display.agreement_partners({"id": "gb", "agreements": [agreement("told", counterparty_type="developer", date_basis="announced")]}, {})["developers"][0]["lines"]
+    assert lines[0]["date_basis"] == "announced"
+    steps = display.setup_steps({"timeline": [event("a", "2025-03-01", "designated"), event("b", "2026-09-30", "named", date_basis="latest")]}, union)
+    assert [s.get("latest") for s in steps] == [None, True]
+    late = [event(n, "2026-09-30", kind, date_basis="latest", source_ids=["one"]) for n, kind in (("b", "named"), ("c", "mandate_changed"))]
+    assert [(s["id"], s["also"]) for s in display.setup_steps({"timeline": late}, union)] in ([("b", []), ("c", [])], [("c", []), ("b", [])])  # one source, two acts: no shared day
+    state = {"id": "XX", "name": "X", "timeline": [event("a", "2026-09-30", "designated"), event("b", "2026-09-30", "named", date_basis="latest")]}
+    groups = display.recent_developments([state], union)
+    assert sorted((g["events"], g.get("latest")) for g in groups) == [(["a"], None), (["b"], True)]  # no shared day is claimed
+
+
 def test_setup_steps_run_oldest_first_and_leave_out_outputs_and_related_body_plans():
     state = {"timeline": [event("b", "2025-03-01", "designated"), event("a", "2024", "commitment", short=""),
                           event("c", "2025-03-01", "launched"), event("out", "2024-06", "first_output"), event("rb", "2023", "related_body_planned")]}
