@@ -4315,8 +4315,8 @@
           "id": "related_bodies-6d4249d97996520590858ebe894e1f03"
         },
         {
-          "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
-          "name_en": "Federal Office for Information Security (BSI)",
+          "name": "Bundesamt für Sicherheit in der Informationstechnik",
+          "name_en": "Federal Office for Information Security",
           "website": "https://www.bsi.bund.de/",
           "counts_as_aisi": false,
           "source_ids": [
@@ -4461,11 +4461,12 @@
               {
                 "id": "bodies-d4bd4970677c4736b2e879192bb03e4f",
                 "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
-                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
-                "name_en": "Federal Office for Information Security (BSI)",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik",
+                "name_en": "Federal Office for Information Security",
                 "short": "BSI",
                 "basis": "both",
-                "note": "It develops criteria and methods for testing AI, including a June 2026 catalogue for AI systems in finance that covers security-related risks."
+                "note": "It develops criteria and methods for testing AI, including a June 2026 catalogue for AI systems in finance that covers security-related risks.",
+                "member_id": "np-de-bsi"
               },
               {
                 "id": "bodies-19cb952f72f54b738a047ab211b0e56b",
@@ -4473,7 +4474,8 @@
                 "name": "Bundesnetzagentur",
                 "name_en": "Federal Network Agency",
                 "basis": "mandate",
-                "note": "It must write, currently with the Federal Office for Information Security, specifications for checking high-risk AI against EU cybersecurity requirements, binding in stages from December 2027."
+                "note": "It must write, currently with the Federal Office for Information Security, specifications for checking high-risk AI against EU cybersecurity requirements, binding in stages from December 2027.",
+                "member_id": "np-de-bnetza"
               },
               {
                 "id": "bodies-0009a7dcad2c442099e7a9ef0c81933f",
@@ -4516,11 +4518,12 @@
               {
                 "id": "bodies-658e4660bf3e45beb302a8d72467ba5c",
                 "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
-                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
-                "name_en": "Federal Office for Information Security (BSI)",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik",
+                "name_en": "Federal Office for Information Security",
                 "short": "BSI",
                 "basis": "activity",
-                "note": "Its 2025 white paper shows problems with methods that explain an AI system's results afterwards, and what these mean for assessing such systems."
+                "note": "Its 2025 white paper shows problems with methods that explain an AI system's results afterwards, and what these mean for assessing such systems.",
+                "member_id": "np-de-bsi"
               },
               {
                 "id": "bodies-b0a0f6e228f95f5ebcd25eaba7d612c1",
@@ -4576,34 +4579,38 @@
                 "name": "Bundesnetzagentur",
                 "name_en": "Federal Network Agency",
                 "basis": "mandate",
-                "note": "It must give those covered by the EU AI Act, particularly small and medium-sized companies, start-ups and public bodies, information and guidance on applying it."
+                "note": "It must give those covered by the EU AI Act, particularly small and medium-sized companies, start-ups and public bodies, information and guidance on applying it.",
+                "member_id": "np-de-bnetza"
               },
               {
                 "id": "bodies-9daf078beeff479ca2bafc978b410c48",
                 "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
-                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
-                "name_en": "Federal Office for Information Security (BSI)",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik",
+                "name_en": "Federal Office for Information Security",
                 "short": "BSI",
                 "basis": "activity",
-                "note": "Its January 2026 checklist helps developers and IT security officers protect systems built on a pre-trained large language model against attacks that manipulate its behaviour."
-              },
+                "note": "Its January 2026 checklist helps developers and IT security officers protect systems built on a pre-trained large language model against attacks that manipulate its behaviour.",
+                "member_id": "np-de-bsi"
+              }
+            ],
+            "sector_bodies": [
               {
-                "id": "bodies-d730c1b1b73f4bbb9d695c1471bf0ea0",
+                "id": "bodies-1b064791c8c75d998e94ffe1789a581e",
                 "body_id": "related_bodies-6d4249d97996520590858ebe894e1f03",
                 "name": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
                 "name_en": "Federal Financial Supervisory Authority (BaFin)",
-                "short": "BaFin",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its non-binding December 2025 guidance helps financial firms, particularly banks and insurers, manage IT risks throughout the life cycle of AI systems."
               }
             ],
+            "note": "The Federal Data Protection Commissioner's December 2025 guidance on large language models is not listed because it addresses the federal administration only.",
             "source_ids": [
               "de-ki-mig-2026",
               "de-bsi-evasion-checklist-2026",
               "de-bafin-ai-ict-guidance-2025",
               "de-bfdi-ki-handreichung-2025",
               "de-bsi-ki-topic"
-            ],
-            "note": "The Federal Data Protection Commissioner's December 2025 guidance on large language models is not listed because it addresses the federal administration only."
+            ]
           },
           {
             "code": "regulatory_enforcement",
@@ -4614,7 +4621,8 @@
                 "name": "Bundesnetzagentur",
                 "name_en": "Federal Network Agency",
                 "basis": "mandate",
-                "note": "It supervises compliance with the EU AI Act, except where Germany's implementing act provides otherwise, and is responsible for fines within its remit."
+                "note": "It supervises compliance with the EU AI Act, except where Germany's implementing act provides otherwise, and is responsible for fines within its remit.",
+                "member_id": "np-de-bnetza"
               },
               {
                 "id": "bodies-c18046e7bb304a8790852344f535b754",
@@ -4640,17 +4648,19 @@
                 "name": "Bundesnetzagentur",
                 "name_en": "Federal Network Agency",
                 "basis": "mandate",
-                "note": "Its coordination and competence centre must coordinate the authorities responsible for the AI Act and, on request, give them expert support on complex decisions."
+                "note": "Its coordination and competence centre must coordinate the authorities responsible for the AI Act and, on request, give them expert support on complex decisions.",
+                "member_id": "np-de-bnetza"
               },
               {
                 "id": "bodies-f2beba3e9eab4cf2b58c3cfa7f62ac39",
                 "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
                 "claim_id": "claims-152ad39acb034344bd4965bfa7eafb67",
-                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik",
                 "basis": "mandate",
-                "name_en": "Federal Office for Information Security (BSI)",
+                "name_en": "Federal Office for Information Security",
                 "short": "BSI",
-                "note": "It decides for now which bodies may check high-risk biometric AI systems against the AI Act, and notifies the European Commission."
+                "note": "It decides for now which bodies may check high-risk biometric AI systems against the AI Act, and notifies the European Commission.",
+                "member_id": "np-de-bsi"
               },
               {
                 "id": "bodies-0b1550c0d55d4c41af64404d5423e1d8",
@@ -4774,7 +4784,8 @@
                 "name": "Bundesnetzagentur",
                 "name_en": "Federal Network Agency",
                 "basis": "mandate",
-                "note": "Each is to receive, in its own area, providers' reports of serious incidents with high-risk AI systems, which are regulated in stages from December 2027."
+                "note": "Each is to receive, in its own area, providers' reports of serious incidents with high-risk AI systems, which are regulated in stages from December 2027.",
+                "member_id": "np-de-bnetza"
               },
               {
                 "id": "bodies-0daacb48958b4c34b0494c206ab15e71",
@@ -4806,7 +4817,8 @@
                 "name": "Bundesnetzagentur",
                 "name_en": "Federal Network Agency",
                 "basis": "mandate",
-                "note": "It must set up and run at least one AI regulatory sandbox, for testing innovative AI under supervision for a limited time, by August 2027."
+                "note": "It must set up and run at least one AI regulatory sandbox, for testing innovative AI under supervision for a limited time, by August 2027.",
+                "member_id": "np-de-bnetza"
               }
             ],
             "source_ids": [
@@ -10181,13 +10193,6 @@
             "code": "research",
             "bodies": [
               {
-                "id": "bodies-0c5dac4b7a24580a81e1b2048f5c1025",
-                "body_id": "related_bodies-d4735b5177315fc088857ac981629879",
-                "name": "Central Bank of Ireland",
-                "basis": "activity",
-                "note": "Central Bank of Ireland's 2026 call for PhD projects names evaluation science for complex AI systems in financial services as one of two topics."
-              },
-              {
                 "id": "bodies-a0c1f1badb35530080974efc77e4d35b",
                 "name": "Research Ireland",
                 "website": "https://www.researchireland.ie/",
@@ -10195,9 +10200,19 @@
                 "note": "It is among the agencies behind a US-Ireland funding round, announced in April 2026, that supports a project on hidden security risks in machine learning."
               }
             ],
+            "sector_bodies": [
+              {
+                "id": "bodies-4c4d5b21438155899d621d2085e1b0f7",
+                "body_id": "related_bodies-d4735b5177315fc088857ac981629879",
+                "name": "Central Bank of Ireland",
+                "basis": "activity",
+                "note": "Its 2026 call for PhD projects, with the Insight research centre, sought ways to evaluate complex AI agents in financial services and identify frontier AI risks."
+              }
+            ],
             "source_ids": [
               "ie-cbi-phd-call-2026",
-              "ie-research-ireland-us-partnership-2026"
+              "ie-research-ireland-us-partnership-2026",
+              "ie-cbi-supervisory-outlook-2026"
             ]
           },
           {
@@ -10210,13 +10225,6 @@
                 "website": "https://www.ncsc.gov.ie/",
                 "basis": "activity",
                 "note": "Its advisory guidelines for public bodies, also applicable to other sectors, ask whether tests cover relevant attacks, such as attempts to bypass AI safeguards."
-              },
-              {
-                "id": "bodies-42782d06de6a43338703f4816673bcac",
-                "name": "Health Information and Quality Authority",
-                "short": "HIQA",
-                "website": "https://www.hiqa.ie/",
-                "basis": "activity"
               },
               {
                 "id": "bodies-c5179cf4be7a44ab8b102637b960d45c",
@@ -10240,6 +10248,15 @@
                 "note": "Its web page on the AI Act tells employers to identify AI tools that may be high-risk or banned and build human oversight into decisions."
               }
             ],
+            "sector_bodies": [
+              {
+                "id": "bodies-94dd9475ec88553a8e34b507c6280a17",
+                "name": "Health Information and Quality Authority",
+                "basis": "activity",
+                "note": "Its July 2026 guidance advises health and social care services to get assurance from AI developers of rigorous testing, and to monitor AI tools continuously."
+              }
+            ],
+            "note": "The public service guidelines of the Department of Public Expenditure are not listed because they address the public service only.",
             "source_ids": [
               "ie-dper-ai-guidelines-2025",
               "ie-ncsc-secure-ai-2026",
@@ -10247,8 +10264,7 @@
               "ie-dpc-ai-llm-2024",
               "ie-dete-ai-act-organisation",
               "ie-wrc-ai-act-role"
-            ],
-            "note": "The public service guidelines of the Department of Public Expenditure are not listed because they address the public service only."
+            ]
           },
           {
             "code": "regulatory_enforcement",
@@ -10426,11 +10442,21 @@
           {
             "code": "risk_monitoring",
             "bodies": [],
-            "source_ids": [
-              "ie-ncsc-secure-ai-2026"
+            "sector_bodies": [
+              {
+                "id": "bodies-c19cb8b37eb25958b62828a3de72c78a",
+                "body_id": "related_bodies-d4735b5177315fc088857ac981629879",
+                "name": "Central Bank of Ireland",
+                "basis": "mandate",
+                "note": "It monitors the market and assesses supervisory risks relating to the use of AI across the Irish financial sector and internationally."
+              }
             ],
             "note": "NCSC-IE says it will continually assess the AI threat and capability landscape and review its AI security guidance.",
-            "searched": "NCSC-IE's guidance on securing AI adoption in the public sector; searches for national AI risk or capability monitoring."
+            "searched": "NCSC-IE's guidance on securing AI adoption in the public sector; searches for national AI risk or capability monitoring.",
+            "source_ids": [
+              "ie-ncsc-secure-ai-2026",
+              "ie-cbi-supervisory-outlook-2026"
+            ]
           },
           {
             "code": "foresight",
@@ -10583,20 +10609,20 @@
           {
             "code": "certification",
             "bodies": [],
+            "note": "The National Standards Authority of Ireland (NSAI) certifies organisations' AI management systems (ISO/IEC 42001).",
             "searched": "The designation regulations S.I. 366/2025 and S.I. 405/2026; the standards authority's AI roadmap and its certification pages; searches for national AI certification.",
             "source_ids": [
               "ie-nsai-iso-42001"
-            ],
-            "note": "The National Standards Authority of Ireland (NSAI) certifies organisations' AI management systems (ISO/IEC 42001)."
+            ]
           },
           {
             "code": "sandbox",
             "bodies": [],
+            "note": "The national digital and AI strategy says Ireland's AI Office will establish an AI regulatory sandbox.",
+            "searched": "The Regulation of Artificial Intelligence Act 2026; the national digital and AI strategy; the AI Office's page on its sandbox programme; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "ie-digital-ireland-2030"
-            ],
-            "note": "The national digital and AI strategy says Ireland's AI Office will establish an AI regulatory sandbox.",
-            "searched": "The Regulation of Artificial Intelligence Act 2026; the national digital and AI strategy; the AI Office's page on its sandbox programme; searches for a national AI regulatory sandbox."
+            ]
           }
         ]
       }
@@ -10636,15 +10662,174 @@
             "at-dsb-ai-faq",
             "at-dsg-supervisory-authority",
             "eu-ai-act-authorities-2026",
-            "r5-eu-ai-act-article74"
+            "r5-eu-ai-act-article74",
+            "at-ki-dg-draft-2026",
+            "at-bka-ai-supervision-2026"
           ],
           "authority_roles": [
             "market_surveillance"
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "designation_note": "The data protection authority says it is the market surveillance authority for high-risk AI in areas such as law enforcement, border management, justice and democracy. It bases this on Article 74(8) of the AI Act and, under current law, on sections 18 and 31 of the Data Protection Act.",
+          "designation_note": "The data protection authority says it is the market surveillance authority for high-risk AI in areas such as law enforcement, border management, justice and democracy. It bases this on Article 74(8) of the AI Act and, under current law, on sections 18 and 31 of the Data Protection Act. A draft law sent to consultation on 16 December 2026 would have it supervise the AI Act's bans, except where another authority is named, and, from December 2027, high-risk AI in areas such as biometrics and law enforcement.",
           "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
+        },
+        {
+          "name": "KI-Marktüberwachungsbehörde",
+          "name_en": "AI Market Surveillance Authority",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "at-ki-dg-draft-2026",
+            "at-bka-ai-supervision-2026"
+          ],
+          "authority_roles": [
+            "market_surveillance",
+            "single_point_of_contact"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-9706bfd827b4509083c74003f224d561",
+          "designation_note": "A draft law in consultation since December 2026 would create it at the regulator RTR as single contact point, supervising most transparency duties, AI no other authority covers and, from December 2027, high-risk AI in areas including critical infrastructure."
+        },
+        {
+          "name": "Bundesamt für Sicherheit im Gesundheitswesen",
+          "name_en": "Federal Office for Safety in Health Care",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "at-ki-dg-draft-2026",
+            "at-bka-ai-supervision-2026"
+          ],
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-f93b3750bf8e590b991506398dcc831b",
+          "designation_note": "A draft law sent to consultation on 16 December 2026 would have it supervise high-risk AI in medical devices and in-vitro diagnostics once the AI Act's rules for it apply, from August 2028."
+        },
+        {
+          "name": "Bundesamt für Verbrauchergesundheit",
+          "name_en": "Federal Office for Consumer Health",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "at-ki-dg-draft-2026",
+            "at-bka-ai-supervision-2026"
+          ],
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36",
+          "designation_note": "A draft law sent to consultation on 16 December 2026 would have it supervise high-risk AI in toys once the AI Act's rules for it apply, from August 2028."
+        },
+        {
+          "name": "Oberste Seilbahnbehörde",
+          "name_en": "Supreme Cableway Authority",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "at-ki-dg-draft-2026",
+            "at-bka-ai-supervision-2026"
+          ],
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb",
+          "designation_note": "A draft law sent to consultation on 16 December 2026 would have it supervise high-risk AI in cableways once the AI Act's rules for it apply, from August 2028."
+        },
+        {
+          "name": "Bundesamt für Eich- und Vermessungswesen",
+          "name_en": "Federal Office of Metrology and Surveying",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "at-ki-dg-draft-2026",
+            "at-bka-ai-supervision-2026"
+          ],
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263",
+          "designation_note": "A draft law sent to consultation on 16 December 2026 would have it supervise high-risk AI in products such as recreational craft and lifts once the AI Act's rules for it apply, from August 2028."
+        },
+        {
+          "name": "Finanzmarktaufsichtsbehörde",
+          "name_en": "Financial Market Authority",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "at-ki-dg-draft-2026",
+            "at-bka-ai-supervision-2026"
+          ],
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-cde72319a17a5f35915be588f04eeac4",
+          "designation_note": "A draft law in consultation since 16 December 2026 would have it supervise AI in regulated financial business: banned practices, transparency duties and, from December 2027, credit scoring and life and health insurance pricing."
+        },
+        {
+          "name": "Kommunikationsbehörde Austria",
+          "name_en": "Austrian Communications Authority",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "at-ki-dg-draft-2026",
+            "at-bka-ai-supervision-2026"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c",
+          "designation_note": "A draft law in consultation since 16 December 2026 would have it supervise transparency duties and certain bans, including on manipulative AI, where AI used within its remit directly shapes media content for the public."
+        },
+        {
+          "name": "Telekom-Control-Kommission",
+          "name_en": "Telekom Control Commission",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "at-ki-dg-draft-2026",
+            "at-bka-ai-supervision-2026"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-66de58ae59be569ba454ff0387baea6b",
+          "designation_note": "A draft law sent to consultation on 16 December 2026 would have it enforce certain corrective measures, at an AI supervisory authority's request, when a firm has not followed that authority's order."
+        },
+        {
+          "name": "Für Digitalisierung zuständige Bundesministerin oder zuständiger Bundesminister",
+          "name_en": "Federal minister responsible for digitalisation",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "at-ki-dg-draft-2026",
+            "at-bka-ai-supervision-2026"
+          ],
+          "authority_roles": [
+            "notifying"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71",
+          "designation_note": "A draft law sent to consultation on 16 December 2026 would make this minister the notifying authority, which decides which bodies may assess high-risk AI systems."
         }
       ],
       "next_check": {
@@ -10893,22 +11078,70 @@
           },
           {
             "code": "regulatory_enforcement",
-            "bodies": [
-              {
-                "id": "bodies-88b5776c2c2347c5ab8a99b113b039a0",
-                "body_id": "related_bodies-eb4847beae095e15994e517c89757ed3",
-                "name": "Datenschutzbehörde",
-                "name_en": "Data Protection Authority",
-                "short": "DSB",
-                "basis": "mandate",
-                "note": "The authority says that under current law it holds the AI Act's market surveillance role for high-risk AI systems in areas including law enforcement."
-              }
-            ],
+            "bodies": [],
+            "pending_law": {
+              "note": "A draft law sent to public consultation on 16 December 2026 would divide enforcement of the EU's AI Act among these and other authorities.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-9706bfd827b4509083c74003f224d561",
+                  "name": "KI-Marktüberwachungsbehörde",
+                  "name_en": "AI Market Surveillance Authority"
+                },
+                {
+                  "body_id": "related_bodies-eb4847beae095e15994e517c89757ed3",
+                  "name": "Datenschutzbehörde",
+                  "name_en": "Data Protection Authority",
+                  "short": "DSB"
+                },
+                {
+                  "body_id": "related_bodies-f93b3750bf8e590b991506398dcc831b",
+                  "name": "Bundesamt für Sicherheit im Gesundheitswesen",
+                  "name_en": "Federal Office for Safety in Health Care",
+                  "short": "BASG"
+                },
+                {
+                  "body_id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36",
+                  "name": "Bundesamt für Verbrauchergesundheit",
+                  "name_en": "Federal Office for Consumer Health",
+                  "short": "BAVG"
+                },
+                {
+                  "body_id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb",
+                  "name": "Oberste Seilbahnbehörde",
+                  "name_en": "Supreme Cableway Authority"
+                },
+                {
+                  "body_id": "related_bodies-a809ce82f56058e8b43a68ff6d970263",
+                  "name": "Bundesamt für Eich- und Vermessungswesen",
+                  "name_en": "Federal Office of Metrology and Surveying"
+                },
+                {
+                  "body_id": "related_bodies-cde72319a17a5f35915be588f04eeac4",
+                  "name": "Finanzmarktaufsichtsbehörde",
+                  "name_en": "Financial Market Authority",
+                  "short": "FMA"
+                },
+                {
+                  "body_id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c",
+                  "name": "Kommunikationsbehörde Austria",
+                  "name_en": "Austrian Communications Authority",
+                  "short": "KommAustria"
+                },
+                {
+                  "body_id": "related_bodies-66de58ae59be569ba454ff0387baea6b",
+                  "name": "Telekom-Control-Kommission",
+                  "name_en": "Telekom Control Commission",
+                  "short": "TKK"
+                }
+              ]
+            },
+            "note": "The Data Protection Authority says that current law makes it the market surveillance authority for some high-risk AI, but also that it is not yet settled who will do this in Austria.",
+            "searched": "The draft implementing act in consultation since 16 December 2026 and the government's page on it; the data protection authority's and the regulator RTR's pages on AI; the Commission's list of AI Act authorities; the federal statute database.",
             "source_ids": [
               "at-dsb-ai-faq",
-              "at-bka-ai-supervision-2026"
-            ],
-            "note": "A draft law sent to public consultation on 16 December 2026, due to take effect mostly on 1 April 2027, would give a new market surveillance authority at RTR responsibility for AI in critical infrastructure, emergency calls and radio equipment, and leave fields such as medical devices, banks and insurers, data protection and the media to the authorities already in charge of them."
+              "at-bka-ai-supervision-2026",
+              "at-ki-dg-draft-2026"
+            ]
           },
           {
             "code": "regulatory_support",
@@ -10931,10 +11164,26 @@
                 "note": "Under the AI Act, it is to help monitor high-risk AI as the body for equal treatment, especially for suspected discrimination; those rules start in December 2027."
               }
             ],
+            "pending_law": {
+              "note": "A draft law sent to consultation on 16 December 2026 would make the new AI authority the AI Act's single contact point and the minister its notifying authority, which approves the bodies that assess high-risk AI.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-9706bfd827b4509083c74003f224d561",
+                  "name": "KI-Marktüberwachungsbehörde",
+                  "name_en": "AI Market Surveillance Authority"
+                },
+                {
+                  "body_id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71",
+                  "name": "Für Digitalisierung zuständige Bundesministerin oder zuständiger Bundesminister",
+                  "name_en": "Federal minister responsible for digitalisation"
+                }
+              ]
+            },
             "source_ids": [
               "at-rtr-ki-servicestelle",
               "at-gaw-report-2024-25",
-              "at-bka-ai-supervision-2026"
+              "at-bka-ai-supervision-2026",
+              "at-ki-dg-draft-2026"
             ]
           },
           {
@@ -10949,8 +11198,19 @@
                 "note": "Its legal tasks include observing how AI technology develops inside and outside the European Union and assessing the opportunities and challenges for Austria."
               }
             ],
+            "pending_law": {
+              "note": "A draft law sent to consultation on 16 December 2026 would task it with observing AI developments and assessing opportunities and risks for Austria.",
+              "named_bodies": [
+                {
+                  "name": "Wissenschaftlicher Beirat für Künstliche Intelligenz",
+                  "name_en": "Scientific Advisory Board for Artificial Intelligence"
+                }
+              ]
+            },
             "source_ids": [
-              "at-kog-20c"
+              "at-kog-20c",
+              "at-bka-ai-supervision-2026",
+              "at-ki-dg-draft-2026"
             ]
           },
           {
@@ -10998,36 +11258,100 @@
                 "note": "It makes recommendations for AI legislation, exchanges views with ministries and calls for statutory cooperation with the AI Act's market surveillance authority."
               }
             ],
+            "pending_law": {
+              "note": "A draft law sent to consultation on 16 December 2026 would set it up, in place of the present advisory board, to advise the federal government and authorities on AI.",
+              "named_bodies": [
+                {
+                  "name": "Wissenschaftlicher Beirat für Künstliche Intelligenz",
+                  "name_en": "Scientific Advisory Board for Artificial Intelligence"
+                }
+              ]
+            },
             "source_ids": [
               "at-kog-20c",
               "at-forwit-ai-advice-2024",
               "at-ita-genai-democracy-2025",
-              "at-gaw-report-2024-25"
+              "at-gaw-report-2024-25",
+              "at-bka-ai-supervision-2026",
+              "at-ki-dg-draft-2026"
             ]
           },
           {
             "code": "incident_response",
-            "bodies": [
-              {
-                "id": "bodies-ad26f70df75e41c089c5b2847b1d63a0",
-                "body_id": "related_bodies-eb4847beae095e15994e517c89757ed3",
-                "name": "Datenschutzbehörde",
-                "name_en": "Data Protection Authority",
-                "short": "DSB",
-                "basis": "mandate"
-              }
-            ],
+            "bodies": [],
+            "pending_law": {
+              "note": "A December 2026 draft law would make these bodies market surveillance authorities, which get serious-incident reports on high-risk AI, regulated from December 2027 or August 2028.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-9706bfd827b4509083c74003f224d561",
+                  "name": "KI-Marktüberwachungsbehörde",
+                  "name_en": "AI Market Surveillance Authority"
+                },
+                {
+                  "body_id": "related_bodies-eb4847beae095e15994e517c89757ed3",
+                  "name": "Datenschutzbehörde",
+                  "name_en": "Data Protection Authority",
+                  "short": "DSB"
+                },
+                {
+                  "body_id": "related_bodies-f93b3750bf8e590b991506398dcc831b",
+                  "name": "Bundesamt für Sicherheit im Gesundheitswesen",
+                  "name_en": "Federal Office for Safety in Health Care",
+                  "short": "BASG"
+                },
+                {
+                  "body_id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36",
+                  "name": "Bundesamt für Verbrauchergesundheit",
+                  "name_en": "Federal Office for Consumer Health",
+                  "short": "BAVG"
+                },
+                {
+                  "body_id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb",
+                  "name": "Oberste Seilbahnbehörde",
+                  "name_en": "Supreme Cableway Authority"
+                },
+                {
+                  "body_id": "related_bodies-a809ce82f56058e8b43a68ff6d970263",
+                  "name": "Bundesamt für Eich- und Vermessungswesen",
+                  "name_en": "Federal Office of Metrology and Surveying"
+                },
+                {
+                  "body_id": "related_bodies-cde72319a17a5f35915be588f04eeac4",
+                  "name": "Finanzmarktaufsichtsbehörde",
+                  "name_en": "Financial Market Authority",
+                  "short": "FMA"
+                }
+              ]
+            },
+            "note": "The Data Protection Authority says that current law makes it the market surveillance authority for some high-risk AI, but also that it is not yet settled who will do this in Austria.",
+            "searched": "The draft implementing act in consultation since 16 December 2026; the data protection authority's page on AI; the Commission's list of AI Act authorities; the federal statute database.",
             "source_ids": [
               "at-dsb-ai-faq",
-              "r5-eu-ai-act-article74"
-            ],
-            "note": "Market surveillance authorities are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73) once the rules for those systems apply, from 2 December 2027 for those in Annex III."
+              "r5-eu-ai-act-article74",
+              "at-bka-ai-supervision-2026",
+              "at-ki-dg-draft-2026"
+            ]
           },
           {
             "code": "certification",
             "bodies": [],
-            "searched": "The federal statute database; the national standards body's catalogue; searches for national AI certification and notified bodies.",
-            "source_ids": []
+            "pending_law": {
+              "note": "A December 2026 draft law would have it check whether certain biometric AI for police, immigration or asylum authorities meets rules binding from December 2027.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-eb4847beae095e15994e517c89757ed3",
+                  "name": "Datenschutzbehörde",
+                  "name_en": "Data Protection Authority",
+                  "short": "DSB"
+                }
+              ]
+            },
+            "searched": "The draft implementing act in consultation since 16 December 2026; the federal statute database; the national standards body's catalogue; searches for national AI certification and notified bodies.",
+            "source_ids": [
+              "r5-eu-ai-act-article74",
+              "at-bka-ai-supervision-2026",
+              "at-ki-dg-draft-2026"
+            ]
           },
           {
             "code": "sandbox",
@@ -12604,7 +12928,10 @@
           "counts_as_aisi": false,
           "source_ids": [
             "cz-ctu-ai-department-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "cz-ai-bill-text-2026",
+            "cz-mpo-ai-council-bill-2026",
+            "r5-eu-ai-act-article74"
           ],
           "authority_roles": [
             "market_surveillance",
@@ -12613,7 +12940,8 @@
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-37a2089a60165502bdc297538657f264"
+          "id": "related_bodies-37a2089a60165502bdc297538657f264",
+          "designation_note": "A bill the government approved in November 2026 would make it the main supervisor of the AI Act and the single contact point."
         },
         {
           "name": "Úřad pro technickou normalizaci, metrologii a státní zkušebnictví (ÚNMZ)",
@@ -12622,7 +12950,9 @@
           "counts_as_aisi": false,
           "source_ids": [
             "cz-cas-ai-implementation-plan-2025",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "cz-ai-bill-text-2026",
+            "cz-mpo-ai-council-bill-2026"
           ],
           "authority_roles": [
             "notifying"
@@ -12630,7 +12960,77 @@
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+          "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1",
+          "designation_note": "A bill the government approved in November 2026 would have it approve the bodies that assess AI systems against the AI Act and set up a regulatory sandbox, a controlled environment for testing AI."
+        },
+        {
+          "name": "Česká národní banka",
+          "name_en": "Czech National Bank",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "cz-ai-bill-text-2026",
+            "cz-mpo-ai-council-bill-2026",
+            "r5-eu-ai-act-article74"
+          ],
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb",
+          "designation_note": "A bill the government approved in November 2026 would have it supervise how the firms it oversees comply with the AI Act in their licensed business."
+        },
+        {
+          "name": "Úřad pro ochranu osobních údajů",
+          "name_en": "Office for Personal Data Protection",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "cz-ai-bill-text-2026",
+            "r5-eu-ai-act-article74",
+            "cz-mpo-ai-council-bill-2026"
+          ],
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-f069cd2f21c55525b352ecfed383c469",
+          "designation_note": "A bill the government approved in November 2026 would have it supervise high-risk AI in law enforcement, migration, asylum and border control, the justice system and elections."
+        },
+        {
+          "name": "Veřejný ochránce práv",
+          "name_en": "Public Defender of Rights",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "cz-ai-bill-text-2026",
+            "cz-mpo-ai-council-bill-2026",
+            "r5-eu-ai-act-article74"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce",
+          "designation_note": "A bill the government approved in November 2026 would have it list the public bodies that protect fundamental rights and can therefore request documents on AI systems under the AI Act."
+        },
+        {
+          "name": "Česká agentura pro standardizaci",
+          "name_en": "Czech Standards Agency",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "cz-ai-bill-text-2026",
+            "cz-mpo-ai-council-bill-2026"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848",
+          "designation_note": "A bill the government approved in November 2026 would have it run an AI regulatory sandbox, a controlled environment for testing AI systems, and select the participants."
         }
       ],
       "function_coverage": {
@@ -12676,19 +13076,43 @@
                 "note": "Its online guidance tells AI providers and deployers which AI-generated content must be labelled, and suggests labels such as \"AI generated\"."
               }
             ],
+            "note": "The Office of the Government's February 2026 guide to using AI is not listed because it addresses public bodies only.",
             "source_ids": [
               "cz-ctu-digimajak-ai",
               "cz-uv-ai-public-admin-guide-2026"
-            ],
-            "note": "The Office of the Government's February 2026 guide to using AI is not listed because it addresses public bodies only."
+            ]
           },
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "Under a bill to implement the EU AI Act that the government has approved, the Czech Telecommunication Office would be the main supervisory authority and single point of contact, and the Czech National Bank and the Office for Personal Data Protection would supervise in defined areas.",
+            "pending_law": {
+              "note": "A bill the government approved in November 2026 would make ČTÚ the main AI Act supervisor, with the other two offices supervising defined areas.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-37a2089a60165502bdc297538657f264",
+                  "name": "Český telekomunikační úřad (ČTÚ)",
+                  "name_en": "Czech Telecommunication Office (ČTÚ)",
+                  "short": "ČTÚ"
+                },
+                {
+                  "body_id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb",
+                  "name": "Česká národní banka",
+                  "name_en": "Czech National Bank",
+                  "short": "ČNB"
+                },
+                {
+                  "body_id": "related_bodies-f069cd2f21c55525b352ecfed383c469",
+                  "name": "Úřad pro ochranu osobních údajů",
+                  "name_en": "Office for Personal Data Protection",
+                  "short": "ÚOOÚ"
+                }
+              ]
+            },
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; the Czech Telecommunication Office's announcements; searches for designated market surveillance authorities.",
             "source_ids": [
-              "cz-mpo-ai-council-bill-2026"
+              "cz-mpo-ai-council-bill-2026",
+              "r5-eu-ai-act-article74",
+              "cz-ai-bill-text-2026"
             ]
           },
           {
@@ -12711,12 +13135,34 @@
                 "note": "It coordinates the setting up and development of the national bodies that supervise and support AI."
               }
             ],
-            "note": "Under the government's 2025 AI Act implementation plan, ÚNMZ is to be the notifying authority.",
+            "pending_law": {
+              "note": "Under a November 2026 bill, ČTÚ would be AI Act contact point, ÚNMZ would approve bodies assessing AI, and the Defender would list fundamental-rights authorities.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-37a2089a60165502bdc297538657f264",
+                  "name": "Český telekomunikační úřad (ČTÚ)",
+                  "name_en": "Czech Telecommunication Office (ČTÚ)",
+                  "short": "ČTÚ"
+                },
+                {
+                  "body_id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1",
+                  "name": "Úřad pro technickou normalizaci, metrologii a státní zkušebnictví (ÚNMZ)",
+                  "name_en": "Office for Technical Standardisation, Metrology and State Testing (ÚNMZ)",
+                  "short": "ÚNMZ"
+                },
+                {
+                  "body_id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce",
+                  "name": "Veřejný ochránce práv",
+                  "name_en": "Public Defender of Rights"
+                }
+              ]
+            },
             "source_ids": [
               "cz-mpo-ai-act-gestor-2025",
               "cz-cas-ai-implementation-plan-2025",
               "cz-ai-commissioner-2025",
-              "cz-mpo-ai-council-bill-2026"
+              "cz-mpo-ai-council-bill-2026",
+              "cz-ai-bill-text-2026"
             ]
           },
           {
@@ -12779,23 +13225,83 @@
           {
             "code": "incident_response",
             "bodies": [],
+            "pending_law": {
+              "note": "A bill the government approved in November 2026 would have these three offices receive reports of serious incidents with high-risk AI in their fields.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-37a2089a60165502bdc297538657f264",
+                  "name": "Český telekomunikační úřad (ČTÚ)",
+                  "name_en": "Czech Telecommunication Office (ČTÚ)",
+                  "short": "ČTÚ"
+                },
+                {
+                  "body_id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb",
+                  "name": "Česká národní banka",
+                  "name_en": "Czech National Bank",
+                  "short": "ČNB"
+                },
+                {
+                  "body_id": "related_bodies-f069cd2f21c55525b352ecfed383c469",
+                  "name": "Úřad pro ochranu osobních údajů",
+                  "name_en": "Office for Personal Data Protection",
+                  "short": "ÚOOÚ"
+                }
+              ]
+            },
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for national AI incident reporting.",
-            "source_ids": []
+            "source_ids": [
+              "r5-eu-ai-act-article74",
+              "cz-mpo-ai-council-bill-2026",
+              "cz-ai-bill-text-2026"
+            ]
           },
           {
             "code": "certification",
             "bodies": [],
-            "searched": "The 2025 AI Act implementation plan; searches for national AI certification and notified bodies.",
-            "source_ids": []
+            "pending_law": {
+              "note": "A November 2026 government bill would have it check certain high-risk AI for law enforcement, immigration or asylum authorities against the AI Act's requirements.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-f069cd2f21c55525b352ecfed383c469",
+                  "name": "Úřad pro ochranu osobních údajů",
+                  "name_en": "Office for Personal Data Protection",
+                  "short": "ÚOOÚ"
+                }
+              ]
+            },
+            "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for national AI certification and notified bodies.",
+            "source_ids": [
+              "r5-eu-ai-act-article74",
+              "cz-mpo-ai-council-bill-2026",
+              "cz-ai-bill-text-2026"
+            ]
           },
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "Under a bill to implement the EU AI Act that the government has approved, the Office for Technical Standardisation, Metrology and State Testing would set up a regulatory sandbox and the Czech Standards Agency, which the government's 2025 implementation plan already made responsible for one, would run it.",
+            "pending_law": {
+              "note": "A bill the government approved in November 2026 would make ÚNMZ the founder and the Czech Standards Agency the operator of an AI regulatory sandbox.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1",
+                  "name": "Úřad pro technickou normalizaci, metrologii a státní zkušebnictví (ÚNMZ)",
+                  "name_en": "Office for Technical Standardisation, Metrology and State Testing (ÚNMZ)",
+                  "short": "ÚNMZ"
+                },
+                {
+                  "body_id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848",
+                  "name": "Česká agentura pro standardizaci",
+                  "name_en": "Czech Standards Agency",
+                  "short": "ČAS"
+                }
+              ]
+            },
+            "note": "The government's 2025 plan for implementing the AI Act already makes the Czech Standards Agency responsible for setting up and running a sandbox.",
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; the Czech Standards Agency's announcements; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "cz-cas-ai-implementation-plan-2025",
-              "cz-mpo-ai-council-bill-2026"
+              "cz-mpo-ai-council-bill-2026",
+              "cz-ai-bill-text-2026"
             ]
           }
         ]
@@ -110976,61 +111482,6 @@
       "language": "de",
       "excerpts": [
         {
-          "text": "Zudem ist in Art. 74 Abs. 8 KI-VO festgelegt, dass die für die DSGVO oder für die Richtlinie Polizei und Justiz zuständigen Aufsichtsbehörden die Funktion der Marktüberwachungsbehörde für KI-Systeme mit hohem Risiko u.a. im Bereich der Strafverfolgung",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-88b5776c2c2347c5ab8a99b113b039a0"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-88b5776c2c2347c5ab8a99b113b039a0"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-ad26f70df75e41c089c5b2847b1d63a0"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-15",
-          "gloss": "In addition, Art. 74(8) of the AI Regulation provides that the supervisory authorities responsible for the GDPR or for the Law Enforcement Directive have the function of market surveillance authority for high-risk AI systems in, among others, law enforcement"
-        },
-        {
           "text": "In Österreich kommt diese Zuständigkeit (nach aktueller Rechtslage) gemäß §§ 18, § 31 DSG der Datenschutzbehörde zu.",
           "supports": [
             [
@@ -111054,26 +111505,6 @@
               {
                 "code": "regulatory_enforcement"
               },
-              "bodies",
-              {
-                "id": "bodies-88b5776c2c2347c5ab8a99b113b039a0"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-88b5776c2c2347c5ab8a99b113b039a0"
-              },
               "note"
             ],
             [
@@ -111086,11 +111517,7 @@
               {
                 "code": "incident_response"
               },
-              "bodies",
-              {
-                "id": "bodies-ad26f70df75e41c089c5b2847b1d63a0"
-              },
-              "name"
+              "note"
             ]
           ],
           "gloss": "In Austria, under the current legal position, this responsibility falls to the Data Protection Authority under sections 18 and 31 DSG."
@@ -111127,9 +111554,64 @@
                 "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
               },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-21"
+        },
+        {
+          "text": "Es ist noch nicht fixiert, wer dies in Österreich sein wird.",
+          "gloss": "It is not yet settled who this will be in Austria.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "access_note": "The FAQ is undated. Its sectoral competence statement was read with RIS §§18 and 31 DSG. Earlier EUR-Lex access attempts failed; a later review retrieved the original Article 74 and a rendered consolidated text, registered separately. The undated statement about the general market-surveillance authority is not treated as a dated absence finding.",
@@ -118604,83 +119086,6 @@
       "language": "cs",
       "excerpts": [
         {
-          "text": "Působí jako oznamující orgán, který bude jmenovat a oznamovat subjekty posuzování shody a monitorovat jejich činnost v souladu s požadavky AI Aktu.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15",
-          "gloss": "It acts as notifying authority, which will designate and notify conformity assessment bodies and monitor their activity in line with the AI Act's requirements.",
-          "anchors": [
-            {
-              "text": "Úřad pro technickou normalizaci, metrologii a státní zkušebnictví (ÚNMZ):",
-              "kind": "definition",
-              "gloss": "Office for Technical Standardisation, Metrology and State Testing (ÚNMZ):"
-            }
-          ]
-        },
-        {
-          "text": "Zodpovídá za vytvoření a správu regulatorního sandboxu, který podpoří inovace a testování AI technologií.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15",
-          "gloss": "It is responsible for creating and running a regulatory sandbox that will support innovation and the testing of AI technologies.",
-          "anchors": [
-            {
-              "text": "Česká agentura pro standardizaci (ČAS):",
-              "kind": "definition",
-              "gloss": "Czech Standards Agency (ČAS):"
-            }
-          ]
-        },
-        {
-          "text": "Tím se v ČR stane ÚNMZ, který bude nad subjekty posuzování shody vykonávat dozor a registrovat je (oznamovat)",
-          "gloss": "In Czechia this will be ÚNMZ, which will supervise the conformity assessment bodies and register (notify) them",
-          "anchors": [
-            {
-              "text": "rozhodne tzv. „oznamující orgán“.",
-              "kind": "provision",
-              "gloss": "the so-called notifying authority decides."
-            }
-          ],
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "note"
-            ]
-          ]
-        },
-        {
           "text": "Jako gestor koordinuje implementaci AI Aktu v České republice.",
           "gloss": "[Ministry of Industry and Trade:] As lead body it coordinates the implementation of the AI Act in the Czech Republic.",
           "supports": [
@@ -118697,6 +119102,25 @@
               "bodies",
               {
                 "id": "bodies-4716f0064f7e471fbe8ca9fb60339326"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Zodpovídá za vytvoření a správu regulatorního sandboxu, který podpoří inovace a testování AI technologií.",
+          "gloss": "It is responsible for creating and running a regulatory sandbox that will support innovation and the testing of AI technologies.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
               },
               "note"
             ]
@@ -133728,18 +134152,6 @@
             [
               "jurisdictions",
               {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
                 "id": "IT"
               },
               "function_coverage",
@@ -134176,6 +134588,87 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
             ]
           ]
         },
@@ -134592,18 +135085,6 @@
         {
           "text": "(c) Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from: (i) 2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III;",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
-            ],
             [
               "jurisdictions",
               {
@@ -136327,6 +136808,19 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -136425,6 +136919,261 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "For high-risk AI systems listed in point 1 of Annex III, where, in demonstrating the compliance of a high-risk AI system",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "10. For high-risk AI systems which are safety components of devices, or are themselves devices, covered by Regulations (EU) 2017/745 and (EU) 2017/746, the notification of serious incidents shall be limited to those referred to in Article 3, point (49)(c) of this Regulation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "and shall be made to the national competent authority chosen for that purpose by the Member States where the incident occurred",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "1 of Annex III to this Regulation, in so far as the systems are used for law enforcement purposes, border management and justice and democracy, and for high-risk AI systems listed in points 6, 7 and 8 of Annex III to this Regulation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Migration, asylum and border control management",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "AI systems intended to be used for influencing the outcome of an election or referendum",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "shall have the power to request and access any information or documentation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "where the high-risk AI system is intended to be put into service by law enforcement, immigration or asylum authorities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "In demonstrating the compliance of a high-risk AI system with the requirements set out in Section 2",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
               },
               "pending_law",
               "note"
@@ -167836,11 +168585,31 @@
               {
                 "id": "CZ"
               },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
               "function_coverage",
               "cells",
               {
                 "code": "regulatory_enforcement"
               },
+              "pending_law",
               "note"
             ],
             [
@@ -167848,8 +168617,13 @@
               {
                 "id": "CZ"
               },
-              "check",
-              "why_none"
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -167909,25 +168683,6 @@
           ]
         },
         {
-          "text": "Zákon vymezí odpovědnost dozorových orgánů a podmínky pro kontrolované testování nových AI řešení prostřednictvím takzvaného regulačního sandboxu.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15",
-          "gloss": "The law will set out the responsibility of the supervisory authorities and the conditions for controlled testing of new AI solutions through a so-called regulatory sandbox."
-        },
-        {
           "text": "Zřídila Radu vlády pro umělou inteligenci a schválila návrh zákona, který v Česku zajistí uplatňování evropského aktu o umělé inteligenci a AI omnibusu.",
           "gloss": "It set up the Government Council for Artificial Intelligence and approved a bill that will ensure the application of the European AI Act and the AI omnibus in Czechia.",
           "anchors": [
@@ -167938,30 +168693,6 @@
             }
           ],
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ],
             [
               "jurisdictions",
               {
@@ -167993,6 +168724,181 @@
                 "id": "bodies-d5e5d41c52d4400f9f0607a9e7f75e67"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
             ]
           ]
         },
@@ -168005,11 +168911,45 @@
               {
                 "id": "CZ"
               },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
               "function_coverage",
               "cells",
               {
                 "code": "sandbox"
               },
+              "pending_law",
               "note"
             ]
           ],
@@ -168031,11 +168971,56 @@
               {
                 "id": "CZ"
               },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
               "function_coverage",
               "cells",
               {
                 "code": "regulatory_enforcement"
               },
+              "pending_law",
               "note"
             ]
           ],
@@ -168099,6 +169084,221 @@
                 "id": "bodies-d5e5d41c52d4400f9f0607a9e7f75e67"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "takzvaný regulační sandbox, tedy kontrolované prostředí pro testování systémů umělé inteligence",
+          "gloss": "the so-called regulatory sandbox, that is, a controlled environment for testing AI systems",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -186722,6 +187922,28 @@
       "accessed": "2026-12-15",
       "excerpts": [
         {
+          "text": "National Guidance for the Responsible and Safe Use of Artificial Intelligence in Health and Social Care Services July 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-94dd9475ec88553a8e34b507c6280a17"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
           "text": "The guidance is intended for use by all services and organisations that provide health and social care in Ireland",
           "supports": [
             [
@@ -186734,20 +187956,80 @@
               {
                 "code": "standards_guidance"
               },
-              "bodies",
+              "sector_bodies",
               {
-                "id": "bodies-42782d06de6a43338703f4816673bcac"
+                "id": "bodies-94dd9475ec88553a8e34b507c6280a17"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The service has assurances of the following from the AI developer: rigorous testing, verification of conformity assessment if required, use of representative data, evidence-based evaluation and validation in real-world settings.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-94dd9475ec88553a8e34b507c6280a17"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "There are systems in place for continuous monitoring of AI tools",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-94dd9475ec88553a8e34b507c6280a17"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Health Information and Quality Authority (HIQA) is an independent statutory body",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-94dd9475ec88553a8e34b507c6280a17"
               },
               "name"
             ]
           ],
-          "accessed": "2026-12-15",
-          "anchors": [
-            {
-              "text": "National Guidance for the Responsible and Safe Use of Artificial Intelligence in Health and Social Care Services",
-              "kind": "heading"
-            }
-          ]
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -187823,6 +189105,19 @@
               {
                 "id": "bodies-61888eaf9ed34ecb9a35e4ca7be0ddf4"
               },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
               "note"
             ]
           ],
@@ -189665,6 +190960,7 @@
       "excerpts": [
         {
           "text": "Die Finanzaufsicht BaFin hat eine Orientierungshilfe zu IKT-Risiken beim Einsatz von Künstlicher Intelligenz in Finanzunternehmen herausgegeben.",
+          "gloss": "The financial supervisor BaFin has issued guidance on ICT risks in the use of artificial intelligence in financial firms.",
           "supports": [
             [
               "jurisdictions",
@@ -189676,15 +190972,152 @@
               {
                 "code": "standards_guidance"
               },
-              "bodies",
+              "sector_bodies",
               {
-                "id": "bodies-d730c1b1b73f4bbb9d695c1471bf0ea0"
+                "id": "bodies-1b064791c8c75d998e94ffe1789a581e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "18.12.2025",
+          "gloss": "18 December 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-1b064791c8c75d998e94ffe1789a581e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Sie hilft den Unternehmen, IKT-Risiken nach den Vorgaben von DORA zu managen.",
+          "gloss": "It helps firms manage ICT risks as required by DORA [the EU's Digital Operational Resilience Act].",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-1b064791c8c75d998e94ffe1789a581e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die Orientierungshilfe ist eine unverbindliche Hilfestellung.",
+          "gloss": "The guidance is non-binding assistance.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-1b064791c8c75d998e94ffe1789a581e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die Orientierungshilfe richtet sich insbesondere an Institute, für die die Capital Requirements Regulation gilt, und für Versicherer, die nach Solvency II beaufsichtigt werden.",
+          "gloss": "The guidance is addressed in particular to institutions covered by the Capital Requirements Regulation [banks and similar institutions] and to insurers supervised under Solvency II.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-1b064791c8c75d998e94ffe1789a581e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die Orientierungshilfe betrachtet die IKT-Risiken entlang des KI-Lebenszyklus.",
+          "gloss": "The guidance looks at ICT risks along the AI life cycle.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-1b064791c8c75d998e94ffe1789a581e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Bundesanstalt für Finanzdienstleistungsaufsicht",
+          "gloss": "Federal Financial Supervisory Authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-1b064791c8c75d998e94ffe1789a581e"
               },
               "name"
             ]
           ],
-          "accessed": "2026-12-16",
-          "gloss": "The financial supervisor BaFin has issued guidance on ICT risks in the use of artificial intelligence in financial firms."
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -193563,7 +194996,7 @@
       "accessed": "2026-12-21",
       "excerpts": [
         {
-          "text": "To be eligible for funding under the CBI PhD Programme",
+          "text": "AI & Data Science PhD Funding Opportunities – Central Bank Frameworks – 2026 Call Document",
           "supports": [
             [
               "jurisdictions",
@@ -193575,17 +195008,17 @@
               {
                 "code": "research"
               },
-              "bodies",
+              "sector_bodies",
               {
-                "id": "bodies-0c5dac4b7a24580a81e1b2048f5c1025"
+                "id": "bodies-4c4d5b21438155899d621d2085e1b0f7"
               },
-              "name"
+              "note"
             ]
           ],
-          "accessed": "2026-12-21"
+          "accessed": "2026-12-22"
         },
         {
-          "text": "strengthening the Central Bank’s ability to identify and assess current and frontier AI risks",
+          "text": "2026 Call Deadline: April 10th, 2026 CENTRAL BANK OF IRELAND & INSIGHT RESEARCH IRELAND CENTRE FOR DATA ANALYTICS",
           "supports": [
             [
               "jurisdictions",
@@ -193597,14 +195030,36 @@
               {
                 "code": "research"
               },
-              "bodies",
+              "sector_bodies",
               {
-                "id": "bodies-0c5dac4b7a24580a81e1b2048f5c1025"
+                "id": "bodies-4c4d5b21438155899d621d2085e1b0f7"
               },
-              "name"
+              "note"
             ]
           ],
-          "accessed": "2026-12-21"
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Focus area 2 aims to provide enhanced public interest understanding and development of approaches to evaluating more complex agentic AI systems - thereby strengthening the Central Bank’s ability to identify and assess current and frontier AI risks.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-4c4d5b21438155899d621d2085e1b0f7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         },
         {
           "text": "developing evaluation science for complex AI systems in financial services",
@@ -193619,36 +195074,14 @@
               {
                 "code": "research"
               },
-              "bodies",
+              "sector_bodies",
               {
-                "id": "bodies-0c5dac4b7a24580a81e1b2048f5c1025"
+                "id": "bodies-4c4d5b21438155899d621d2085e1b0f7"
               },
               "note"
             ]
           ],
-          "accessed": "2026-12-21"
-        },
-        {
-          "text": "There are two focus areas for 2026",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "IE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "research"
-              },
-              "bodies",
-              {
-                "id": "bodies-0c5dac4b7a24580a81e1b2048f5c1025"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-21"
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -229023,8 +230456,230 @@
               "function_coverage",
               "cells",
               {
+                "code": "sandbox"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-66de58ae59be569ba454ff0387baea6b"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-66de58ae59be569ba454ff0387baea6b"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
                 "code": "regulatory_enforcement"
               },
+              "pending_law",
               "note"
             ],
             [
@@ -229035,17 +230690,11 @@
               "function_coverage",
               "cells",
               {
-                "code": "sandbox"
+                "code": "regulatory_support"
               },
+              "pending_law",
               "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "eine neue KI-Marktüberwachungsbehörde mit eigenen Aufgaben in den Bereichen KI (künstliche Intelligenz) in kritischer Infrastruktur, bei Notrufen und im Bereich von Funkanlagen bei der Rundfunk und Telekom Regulierungs-GmbH (RTR)",
-          "gloss": "a new AI market surveillance authority with its own tasks for AI (artificial intelligence) in critical infrastructure, in emergency calls and in radio equipment, at the broadcasting and telecoms regulator RTR",
-          "supports": [
+            ],
             [
               "jurisdictions",
               {
@@ -229054,17 +230703,11 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_enforcement"
+                "code": "risk_monitoring"
               },
+              "pending_law",
               "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "Für Medizinprodukte, Banken und Versicherungen oder Datenschutzfragen sowie KI-Themen im Medienbereich bleiben die bereits zuständigen Behörden verantwortlich. Das Gesetz soll mit 1. April 2027 in Kraft treten, vereinzelte Bestimmungen jedoch erst mit 1. Juli 2027.",
-          "gloss": "For medical devices, banks and insurers, data protection questions and AI matters in the media, the authorities already competent remain responsible. The act is to enter into force on 1 April 2027, but some provisions only on 1 July 2027.",
-          "supports": [
+            ],
             [
               "jurisdictions",
               {
@@ -229073,8 +230716,35 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_enforcement"
+                "code": "policy_advice"
               },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
               "note"
             ]
           ],
@@ -229124,6 +230794,224 @@
               {
                 "id": "bodies-cc31f34946c75e19b8faff0c8e5c3a33"
               },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Medienunternehmen: KommAustria, unter anderem bei der Kennzeichnung von KI-Inhalten und beim Verbot manipulativer KI",
+          "gloss": "Media companies: KommAustria, including on labelling AI content and the ban on manipulative AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Nach der Begutachtung soll das Gesetz mit 1. April 2027 in Kraft treten, vereinzelte Bestimmungen jedoch erst mit 1. Juli 2027.",
+          "gloss": "After the consultation the act is to enter into force on 1 April 2027, some provisions only on 1 July 2027.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
               "note"
             ]
           ],
@@ -241259,6 +243147,1946 @@
                 "id": "national_framework-25db17a11b1a565aae920d291794a7d5"
               },
               "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "at-ki-dg-draft-2026",
+      "url": "https://www.parlament.gv.at/dokument/XXVIII/ME/174/fnameorig_1796391.html",
+      "title": "Bundesgesetz, mit dem das Künstliche Intelligenz Durchführungsgesetz erlassen wird und das KommAustria-Gesetz, das Telekommunikationsgesetz 2021 und das Finanzmarktaufsichtsbehördengesetz geändert werden (Ministerialentwurf 174/ME)",
+      "title_en": "Federal act enacting the Artificial Intelligence Implementation Act and amending the KommAustria Act, the Telecommunications Act 2021 and the Financial Market Authority Act (ministerial draft 174/ME)",
+      "publisher": "Parlament Österreich",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "de",
+      "origin": "AT",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:11Z",
+        "sha256": "ebea45008003ede7bc1f190cb32153476e7575e1b392f5b1823810112a069b39",
+        "text_sha256": "74ce7f5170962a649a43a4ec1fccd1aa62c5a345c45fbb749f9a0e63e5cd23c6",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Die KI-Marktüberwachungsbehörde (§ 19) ist Marktüberwachungsbehörde für Hochrisiko-KI-Systeme der Bereiche: 1. Kritische Infrastruktur",
+          "gloss": "The AI Market Surveillance Authority (section 19) is the market surveillance authority for high-risk AI systems in the areas: 1. critical infrastructure",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die KI-Marktüberwachungsbehörde (§ 19) ist zuständige Marktüberwachungsbehörde für KI-Systeme, die nicht in § 6 Abs. 2 bis 8 genannt sind.",
+          "gloss": "The AI Market Surveillance Authority (section 19) is the competent market surveillance authority for AI systems not named in section 6(2) to (8).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Der KI-Marktüberwachungsbehörde (§ 19) obliegt die Aufsicht über die Einhaltung der Transparenzpflichten nach Art. 50 Abs. 1, 2 und 4 der KI-Verordnung, sofern durch dieses Bundesgesetz nichts anderes bestimmt wird.",
+          "gloss": "The AI Market Surveillance Authority (section 19) is responsible for overseeing compliance with the transparency duties under Art. 50(1), (2) and (4) of the AI Act, unless this act provides otherwise.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Zentrale Anlaufstelle der Marktüberwachungsbehörden nach Art. 70 Abs. 2 der KI-Verordnung ist die KI-Marktüberwachungsbehörde (§ 19).",
+          "gloss": "The central contact point of the market surveillance authorities under Art. 70(2) of the AI Act is the AI Market Surveillance Authority (section 19).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die KI-Marktüberwachungsbehörde ist bei der gemäß § 16 KOG eingerichteten RTR-GmbH angesiedelt.",
+          "gloss": "The AI Market Surveillance Authority is based at RTR-GmbH, set up under section 16 KOG.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Der Datenschutzbehörde obliegt die Aufsicht über die Einhaltung der Verbote bestimmter Praktiken nach Art. 5 der KI-Verordnung.",
+          "gloss": "The Data Protection Authority is responsible for overseeing compliance with the prohibitions of certain practices under Art. 5 of the AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die Datenschutzbehörde ist Marktüberwachungsbehörde für Hochrisiko-KI-Systeme der Bereiche: 1. Biometrische Identifikation und Kategorisierung sowie Emotionserkennung",
+          "gloss": "The Data Protection Authority is the market surveillance authority for high-risk AI systems in the areas: 1. biometric identification and categorisation and emotion recognition",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Strafverfolgung nach Art. 6 Abs. 2 und Anhang III Z 6 der KI-Verordnung",
+          "gloss": "law enforcement under Art. 6(2) and Annex III point 6 of the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Abweichend von Abs. 1 übernimmt die FMA die Aufsicht über die Einhaltung der Verbote bestimmter Praktiken nach Art. 5 der KI-Verordnung, soweit die betreffenden Praktiken",
+          "gloss": "By way of derogation from (1), the FMA takes on oversight of compliance with the prohibitions of certain practices under Art. 5 of the AI Act, in so far as the practices concerned",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Das Bundesamt für Sicherheit im Gesundheitswesen (im Folgenden: BASG) ist Marktüberwachungsbehörde für Hochrisiko-KI-Systeme der Produktkategorie: 1. Medizinprodukte",
+          "gloss": "The Federal Office for Safety in Health Care (BASG) is the market surveillance authority for high-risk AI systems of the product category: 1. medical devices",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "In-Vitro-Diagnostika nach Art. 6 Abs. 1",
+          "gloss": "in-vitro diagnostics under Art. 6(1)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Das Bundesamt für Verbrauchergesundheit (im Folgenden: BAVG) ist Marktüberwachungsbehörde für Hochrisiko-KI-Systeme der Produktkategorie Spielzeuge",
+          "gloss": "The Federal Office for Consumer Health (BAVG) is the market surveillance authority for high-risk AI systems of the product category toys",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die Oberste Seilbahnbehörde ist Marktüberwachungsbehörde für Hochrisiko-KI-Systeme der Produktkategorie Seilbahnen",
+          "gloss": "The Supreme Cableway Authority is the market surveillance authority for high-risk AI systems of the product category cableways",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Das Bundesamt für Eich- und Vermessungswesen ist Marktüberwachungsbehörde für Hochrisiko-KI-Systeme der Produktkategorie: 1. Sportboote und Wassermotorräder",
+          "gloss": "The Federal Office of Metrology and Surveying is the market surveillance authority for high-risk AI systems of the product category: 1. recreational craft and personal watercraft",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Aufzüge nach Art. 6 Abs. 1",
+          "gloss": "lifts under Art. 6(1)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die Finanzmarktaufsichtsbehörde (im Folgenden: FMA) ist Marktüberwachungsbehörde für Hochrisiko-KI-Systeme im Bereich Zugänglichkeit und Inanspruchnahme grundlegender privater und grundlegender öffentlicher Dienste und Leistungen",
+          "gloss": "The Financial Market Authority (FMA) is the market surveillance authority for high-risk AI systems in the area of access to and use of essential private and essential public services and benefits",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Kreditwürdigkeitsprüfung und Bonitätsbewertung natürlicher Personen",
+          "gloss": "creditworthiness checks and credit scoring of natural persons",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Risikobewertung und Preisbildung in Bezug auf natürliche Personen im Fall von Lebens- und Krankenversicherungen",
+          "gloss": "risk assessment and pricing in relation to natural persons for life and health insurance",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "sofern diese Anwendungen von inländischen Unternehmen, die gemäß § 2 Finanzmarktaufsichtsbehördengesetz (FMABG), BGBl. I Nr. 97/2001, der Aufsicht durch die FMA unterliegen, in Verkehr gebracht, in Betrieb genommen oder verwendet werden",
+          "gloss": "where these applications are placed on the market, put into service or used by domestic firms that are under FMA supervision under section 2 of the Financial Market Authority Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Abweichend von Abs. 2 und Abs. 3 obliegt der FMA die Aufsicht über Transparenzpflichten für KI-Systeme nach Art. 50 Abs. 1 bis 4 der KI-Verordnung",
+          "gloss": "By way of derogation from (2) and (3), the FMA is responsible for overseeing transparency duties for AI systems under Art. 50(1) to (4) of the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "und mit Tätigkeiten, die der Aufsicht nach den in § 2 FMABG genannten Bundesgesetzen unterliegen, in direktem Zusammenhang stehen",
+          "gloss": "and are directly linked to activities supervised under the federal acts named in section 2 FMABG",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die KommAustria ist für die Wahrnehmung der Aufgaben nach der KI-Verordnung hinsichtlich 1. der Verbote bestimmter Praktiken nach Art. 5 Abs. 1 lit. a und b sowie ba und bb der KI-Verordnung sowie 2. der Transparenzpflichten nach Art. 50 Abs. 1 bis 4 der KI-Verordnung zuständig",
+          "gloss": "KommAustria is responsible for the tasks under the AI Act concerning 1. the prohibitions of certain practices under Art. 5(1)(a), (b), (ba) and (bb) and 2. the transparency duties under Art. 50(1) to (4)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "der Einsatz des KI-Systems unmittelbar der inhaltlichen Gestaltung, Erzeugung, Veränderung, Auswahl, Zusammenstellung, Gewichtung oder Präsentation von für die Allgemeinheit bestimmten Medieninhalten dient",
+          "gloss": "the use of the AI system directly serves the shaping, generation, alteration, selection, compilation, weighting or presentation of media content intended for the general public",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "die diese Systeme im Rahmen von Tätigkeiten einsetzen, die in den Aufgabenbereich der KommAustria gemäß § 2 Abs. 1 KOG, fallen",
+          "gloss": "who use these systems in activities that fall within the remit of KommAustria under section 2(1) KOG",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die Telekom-Control-Kommission ist für die Durchsetzung von Korrekturmaßnahmen nach Maßgabe des Art. 14 Abs. 4 lit. k sublit. ii der Marktüberwachungsverordnung zuständig. Die Marktüberwachungsbehörde hat hiefür einen Antrag an die Telekom-Control-Kommission zu stellen.",
+          "gloss": "The Telekom-Control Commission is responsible for enforcing corrective measures under Art. 14(4)(k)(ii) of the Market Surveillance Regulation. The market surveillance authority must apply to the Commission for this.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-66de58ae59be569ba454ff0387baea6b"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-66de58ae59be569ba454ff0387baea6b"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Voraussetzung für einen solchen Antrag ist, dass die Akteurin oder der Akteur einer Anordnung der Marktüberwachungsbehörde nach Art. 14 Abs. 4 lit. k sublit. i der Marktüberwachungsverordnung nicht binnen einer angemessenen Frist Folge geleistet hat.",
+          "gloss": "Such a request requires that the operator has not followed an order of the market surveillance authority within a reasonable time.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-66de58ae59be569ba454ff0387baea6b"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-66de58ae59be569ba454ff0387baea6b"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Notifizierende Behörde nach Art. 28 der KI-Verordnung ist die für Angelegenheiten der Digitalisierung zuständige Bundesministerin oder der für Angelegenheiten der Digitalisierung zuständige Bundesminister",
+          "gloss": "The notifying authority under Art. 28 of the AI Act is the federal minister responsible for digitalisation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Über die Erteilung, die Ablehnung, den Widerruf, die Aussetzung, die Einschränkung und die Erweiterung der beantragten Notifizierung nach Art. 30 und 31 der KI-Verordnung entscheidet die notifizierende Behörde",
+          "gloss": "The notifying authority decides on granting, refusing, withdrawing, suspending, restricting and extending the notification applied for under Art. 30 and 31 of the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die nachstehend benannten Behörden übernehmen die in der KI-Verordnung genannten Aufgaben der Marktüberwachungsbehörden.",
+          "gloss": "The authorities named below take on the tasks of the market surveillance authorities set out in the AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "wird die KI-Marktüberwachungsbehörde eingerichtet",
+          "gloss": "the AI Market Surveillance Authority is set up",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Das Bundesamt für Sicherheit im Gesundheitswesen (im Folgenden: BASG) ist Marktüberwachungsbehörde für Hochrisiko-KI-Systeme der Produktkategorie",
+          "gloss": "The Federal Office for Safety in Health Care (BASG) is market surveillance authority for high-risk AI systems in the product category",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Das Bundesamt für Eich- und Vermessungswesen ist Marktüberwachungsbehörde für Hochrisiko-KI-Systeme der Produktkategorie",
+          "gloss": "The Federal Office of Metrology and Surveying is market surveillance authority for high-risk AI systems in the product category",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die Finanzmarktaufsichtsbehörde (im Folgenden: FMA) ist Marktüberwachungsbehörde für Hochrisiko-KI-Systeme im Bereich",
+          "gloss": "The Financial Market Authority (FMA) is market surveillance authority for high-risk AI systems in the area",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die KommAustria ist für die Wahrnehmung der Aufgaben nach der KI-Verordnung hinsichtlich",
+          "gloss": "The Austrian Communications Authority (KommAustria) is responsible for carrying out the tasks under the AI Act regarding",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die Telekom-Control-Kommission ist für die Durchsetzung von Korrekturmaßnahmen",
+          "gloss": "The Telekom-Control-Kommission is responsible for enforcing corrective measures",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Ein wissenschaftlicher Beirat für Künstliche Intelligenz (im Folgenden: Beirat) wird bei der für Angelegenheiten der Digitalisierung zuständigen Bundesministerin oder bei dem für Angelegenheiten der Digitalisierung zuständigen Bundesminister eingerichtet.",
+          "gloss": "A scientific advisory board for artificial intelligence (the board) is set up at the federal minister responsible for digitalisation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Beobachtung der technologischen, wirtschaftlichen und regulatorischen Entwicklung in den Bereichen KI und Datenökonomie auf nationaler, europäischer und internationaler Ebene und Bewertung der Chancen, Risiken und Handlungsbedarf für Österreich.",
+          "gloss": "observing technological, economic and regulatory developments in AI and the data economy at national, European and international level and assessing opportunities, risks and the need for action for Austria.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Der Beirat berät die Bundesregierung sowie die mit dem Aufgabenbereich des Beirats befassten Behörden",
+          "gloss": "The board advises the federal government and the authorities concerned with the board's field of work",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "in Fragen der Künstlichen Intelligenz und der Datenökonomie",
+          "gloss": "on questions of artificial intelligence and the data economy",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "§ 20c samt Überschrift entfällt.",
+          "gloss": "Section 20c, with its heading, is deleted.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Für die Durchführung von Konformitätsbewertungsverfahren nach Art. 43 Abs. 1 UAbs. 3 der KI-Verordnung ist ein angemessener Aufwandersatz an die Datenschutzbehörde zu entrichten.",
+          "gloss": "An appropriate reimbursement of costs is to be paid to the Data Protection Authority for carrying out conformity assessment procedures under the third subparagraph of Art. 43(1) of the AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "cz-ai-bill-text-2026",
+      "url": "https://www.zakonyprolidi.cz/media2/file/2611/File86910.pdf?attachment-filename=8163146-2025-10-23-text-navrhu-8291072.pdf",
+      "title": "Návrh zákona o implementaci předpisu Evropské unie v oblasti umělé inteligence a o změně některých souvisejících zákonů",
+      "title_en": "Bill on implementing the European Union regulation on artificial intelligence and amending certain related acts",
+      "publisher": "Zákony pro lidi",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "cs",
+      "origin": "CZ",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:12Z",
+        "sha256": "2b48ef6402bc6292c8866791e0506dfd310d089a8e5a99be48da7b8947b112d8",
+        "text_sha256": "279d027f45f47fdc1e79f72c9a11756d92afe6e194147c1b0365bd5088976942",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Orgány dozoru nad trhem podle čl. 70 odst. 1 nařízení o umělé inteligenci jsou Český telekomunikační úřad, Česká národní banka a Úřad pro ochranu osobních údajů.",
+          "gloss": "[Section 3(1) of the bill:] The market surveillance authorities under Article 70(1) of the AI Act are the Czech Telecommunication Office, the Czech National Bank and the Office for Personal Data Protection.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "kontroluje dodržování povinností, které vyplývají z nařízení o umělé inteligenci a tohoto zákona, a vykonává další činnosti orgánu dozoru nad trhem vyplývající z nařízení o umělé inteligenci, není-li v odstavcích 3 a 4 nebo § 2 odst. 2 stanoveno jinak",
+          "gloss": "[Czech Telecommunication Office:] checks compliance with the obligations under the AI Act and this act, and carries out the other activities of a market surveillance authority under the AI Act, unless subsections 3 and 4 or section 2(2) provide otherwise",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "je jednotným kontaktním místem podle čl. 70 odst. 2 nařízení o umělé inteligenci",
+          "gloss": "[Czech Telecommunication Office:] is the single point of contact under Article 70(2) of the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "je příslušným orgánem podle čl. 73 odst. 10 nařízení o umělé inteligenci",
+          "gloss": "[Czech Telecommunication Office:] is the competent authority under Article 73(10) of the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Česká národní banka kontroluje dodržování povinností, které z nařízení o umělé inteligenci a tohoto zákona vyplývají osobám podléhajícím dohledu České národní banky podle jiného zákona při výkonu činnosti, kterou tyto osoby vykonávají na základě povolení",
+          "gloss": "The Czech National Bank checks compliance with the obligations that the AI Act and this act place on persons under its supervision under another act, when they carry on an activity under an authorisation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Úřad pro ochranu osobních údajů kontroluje dodržování povinností, které z nařízení o umělé inteligenci a tohoto zákona vyplývají v souvislosti s vysoce rizikovými systémy umělé inteligence podle čl. 74 odst. 8 nařízení o umělé inteligenci",
+          "gloss": "The Office for Personal Data Protection checks compliance with the obligations under the AI Act and this act in connection with high-risk AI systems under Article 74(8) of the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Úřad pro ochranu osobních údajů jedná jako oznámený subjekt v případech uvedení vysoce rizikového systému umělé inteligence na trh nebo do provozu orgánem České republiky podle čl. 43 odst. 1 věty poslední nařízení o umělé inteligenci.",
+          "gloss": "The Office for Personal Data Protection acts as notified body where an authority of the Czech Republic places a high-risk AI system on the market or puts it into service under the last sentence of Article 43(1) of the AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Oznamujícím orgánem podle čl. 70 odst. 1 nařízení o umělé inteligenci je Úřad pro technickou normalizaci, metrologii a státní zkušebnictví.",
+          "gloss": "The notifying authority under Article 70(1) of the AI Act is the Office for Technical Standardisation, Metrology and State Testing.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "rozhoduje o žádostech o oznámení subjektů posuzování shody podle čl. 29 nařízení o umělé inteligenci",
+          "gloss": "decides on applications for the notification of conformity assessment bodies under Article 29 of the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Zřizovatelem regulačního sandboxu podle čl. 57 odst. 1 nařízení o umělé inteligenci je Úřad pro technickou normalizaci, metrologii a státní zkušebnictví.",
+          "gloss": "The founder of the regulatory sandbox under Article 57(1) of the AI Act is the Office for Technical Standardisation, Metrology and State Testing.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Veřejný ochránce práv zjišťuje orgány veřejné moci a další subjekty chránící základní práva podle čl. 77 odst. 2 nařízení o umělé inteligenci, vede a aktualizuje jejich seznam",
+          "gloss": "The Public Defender of Rights identifies the public authorities and other bodies protecting fundamental rights under Article 77(2) of the AI Act and keeps and updates the list of them",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Česká agentura pro standardizaci je provozovatelem regulačního sandboxu",
+          "gloss": "The Czech Standards Agency is the operator of the regulatory sandbox",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "provádí výběr účastníků regulačního sandboxu",
+          "gloss": "selects the participants in the regulatory sandbox",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ie-cbi-supervisory-outlook-2026",
+      "url": "https://www.centralbank.ie/docs/default-source/publications/regulatory-and-supervisory-outlook-reports/regulatory-supervisory-outlook-report-2026.pdf",
+      "title": "Regulatory & Supervisory Outlook, February 2026",
+      "publisher": "Central Bank of Ireland",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "IE",
+      "published": "2026-02",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:15Z",
+        "sha256": "637fc3bcc42209a446b9cd1d0ec21363f986d28a8ce507dffbdc58865c7c0aa3",
+        "text_sha256": "4275d20fefc2203e726246f6b2c016d7100c3059034538237080e2e2112745b0",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "The Central Bank continues to undertake market monitoring and supervisory risk assessment work relating to the use of AI across the Irish financial sector and internationally.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-c19cb8b37eb25958b62828a3de72c78a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Central Bank of Ireland Regulatory & Supervisory Outlook February 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-c19cb8b37eb25958b62828a3de72c78a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-4c4d5b21438155899d621d2085e1b0f7"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
