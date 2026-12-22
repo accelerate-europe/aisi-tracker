@@ -42414,7 +42414,7 @@
             "sources_read": [
               "https://www.nist.gov/caissi",
               "https://www.nist.gov/news-events/news/2026/05/caisi-signs-agreements-regarding-frontier-ai-national-security-testing",
-              "https://content.govdelivery.com/accounts/USNIST/bulletins/415cadf?trk=public_post_comment-text",
+              "https://content.govdelivery.com/accounts/USNIST/bulletins/415cadf",
               "https://www.nist.gov/news-events/news/2024/08/us-ai-safety-institute-signs-agreements-regarding-ai-safety-research",
               "https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/",
               "https://www.nist.gov/super-intelligence",
@@ -117389,7 +117389,7 @@
     },
     {
       "id": "r5-us-nist-renegotiation-bulletin",
-      "url": "https://content.govdelivery.com/accounts/USNIST/bulletins/415cadf?trk=public_post_comment-text",
+      "url": "https://content.govdelivery.com/accounts/USNIST/bulletins/415cadf",
       "title": "CAISI Signs Agreements Regarding Frontier AI National Security Testing With Google DeepMind, Microsoft and xAI",
       "publisher": "National Institute of Standards and Technology",
       "type": "primary",
@@ -119236,7 +119236,7 @@
     },
     {
       "id": "br-r6-anpd-sandbox",
-      "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-metodologia-de-testagem-do-sandbox-regulatorio-em-inteligencia-artificial-e-protecao-de-dados?trk=article-ssr-frontend-pulse_little-text-block",
+      "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-metodologia-de-testagem-do-sandbox-regulatorio-em-inteligencia-artificial-e-protecao-de-dados",
       "title": "ANPD publica metodologia de testagem do Sandbox Regulatório em IA e Proteção de Dados",
       "title_en": "ANPD publishes testing methodology for the AI and Data Protection Regulatory Sandbox",
       "publisher": "Agência Nacional de Proteção de Dados",
