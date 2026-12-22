@@ -3087,6 +3087,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var NONE_OPENING = /^(?:No qualifying (?:national )?(?:government )?(?:institute|designation)(?: or commitment)? (?:identified|confirmed)[.;]|No qualifying institute identified as of (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\.)\s*/;
   var STATUS_OPENING = /^(Planned|Proposed|Exploring) (?:since )?(?:(?:\d{1,2} )?[A-Z][a-z]+ )?\d{4}(?:: |\.$)/; // the generated summary's "Exploring 1 June 2026: ", or all of a state without an institute's "Exploring since 1 June 2026." (answer 75, 17 Dec 2026), which the status line above already says: the rest is the finding, possibly nothing
   function findingText(j) { var said = STATUS_OPENING.exec(j.summary), t = j.status === "none_identified" ? j.summary.replace(NONE_OPENING, "") : said && said[1].toLowerCase() === j.status ? j.summary.slice(said[0].length) : j.summary; if (!t && said) return ""; t = t || j.summary; return t.charAt(0).toUpperCase() + t.slice(1); }
+  // The Finding with its sources. The main page has no Timeline, so there a state whose summary is its status alone reads the step
+  // that set it (owner, 18 Dec 2026, answer 76); its own page has one.
+  function shownFinding(j) {
+    var text = findingText(j), step = !STATE_PAGES && !text && j.status_step;
+    return step ? { text: step.text, ids: step.citations.text } : { text: text, ids: fieldCitations(j, ["finding"]) };
+  }
   function asOf(day, lead) {
     // The date a figure holds for, in brackets after its lead phrase, if any; only the phrase's last word stays on the date's line, so a long phrase wraps at narrow widths.
     var words = lead ? lead.split(" ") : [], last = words.pop(), span = el("span", "date-text", (last ? last + " " : "") + "(");
@@ -3624,10 +3630,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         noted(row("Status", qualified(statusSince(j), statusQualifiers(j), true), fieldCitations(j, ["since"])));
       };
       steps.Finding = function () {
-        /* A card has no Timeline, so a state whose summary is its status alone reads the step that set it (owner, 18 Dec 2026, answer 76); its own page has one. */
-        var finding = findingText(j), step = !STATE_PAGES && !finding && j.status_step;
-        if (step) row("Finding", step.text, step.citations.text);
-        else row("Finding", finding, fieldCitations(j, ["finding"]));
+        var finding = shownFinding(j); row("Finding", finding.text, finding.ids);
       };
     }
     (STATE_PAGES ? stateRowOrder(j, inst) : CARD_ROWS).forEach(function (label) {
@@ -5440,7 +5443,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           if (label === "Form" && rr && rr.members) dd.appendChild(membersValue(rr.members, cite, inst)); // a network's members belong to its Form, as on the card
         });
       } else {
-        row("Finding", findingText(j), fieldCitations(j, ["finding"]));
+        var finding = shownFinding(j); row("Finding", finding.text, finding.ids);
         // A state without an institute record shows its newest development too, unless that is the act the status and the finding already give.
         var news = j.display.latest_development;
         if (news && !latestIsStatusAct(j, news)) row("Latest", developmentItem(news, cite, null, null, true));

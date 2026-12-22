@@ -10266,14 +10266,19 @@ def check_finding_repeats(html: str, data: dict) -> list[str]:
             for fault in [finding_repeat_fault(row, j) for row in finding_rows(card)] + [status_step_fault(card, j)] if fault]
 
 
+def status_step_line(record: dict) -> list[str]:
+    """The short line of the step that set a state's status, or nothing where the timeline has none."""
+    kind = {"exploring": "exploration_started", "proposed": "proposed", "planned": "commitment"}.get(record["status"])
+    return [" ".join(e["short"].split()) for e in record.get("timeline", [])
+            if e["event"] == kind and e["date"] == record.get("status_since") and e.get("short")][:1]  # authored order: the first sets it
+
+
 def status_step_fault(card, record: dict) -> str | None:
     """Owner, 18 Dec 2026, answer 76: the card of a state with a status but no institute names the step that set the status, in
     that event's own short line (a card has no Timeline; the state's page has, so its Finding leaves the step out)."""
     if record["status"] == "none_identified" or record.get("institute_id"):
         return None
-    kind = {"exploring": "exploration_started", "proposed": "proposed", "planned": "commitment"}.get(record["status"])
-    wanted = [" ".join(e["short"].split()) for e in record.get("timeline", [])
-              if e["event"] == kind and e["date"] == record.get("status_since") and e.get("short")][:1]  # authored order: the first sets it
+    wanted = status_step_line(record)
     said = []
     for row in finding_rows(card):
         value = copy.copy(row.select_one(".v"))
@@ -13068,6 +13073,37 @@ def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict
     return errors
 
 
+def check_record_findings(browser, base_url: str, data: dict) -> list[str]:
+    """The map panel of a state without an institute record says its Finding in words, never a citation alone: with a status,
+    the line of the step that set it where the summary is the status alone (owner, 18 Dec 2026, answer 76). Every state with
+    a status is opened, and two of each region without one, which all share one rule."""
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    errors, read = [], Counter()
+    try:
+        hydrated(page, base_url)
+        for region in LIST_REGIONS:
+            map_ready(page)
+            page.locator(f'#region-chips button[data-region="{region}"]').click()
+            map_ready(page)
+            pool = [state for state in region_map_pool(data, region) if not state.get("institute_id")]
+            none = [state for state in pool if state["status"] == "none_identified"]
+            for state in [state for state in pool if state not in none] + none[:2]:
+                open_record(page, state["id"])
+                said = page.evaluate("""() => { const r = document.getElementById('record'), dt = [...r.querySelectorAll('.record-rows dt')].find(n => n.textContent === 'Finding');
+                  if (!dt || !dt.nextElementSibling.getClientRects().length) return [r.dataset.j, null]; // absent or hidden
+                  const dd = dt.nextElementSibling.cloneNode(true); dd.querySelectorAll('.cites').forEach(n => n.remove()); return [r.dataset.j, dd.textContent.replace(/\\s+/g, ' ').trim()]; }""")
+                read[state["status"]] += 1
+                bare = re.fullmatch(r"\w+ since [^.]+\.", state["summary"])
+                wanted = status_step_line(state) if bare else []
+                if said[0] != state["id"] or not said[1] or (wanted and said[1] != wanted[0]):
+                    errors.append(f"map panel {state['id']}: the Finding reads {said}, expected {wanted or 'the finding in words'}")
+    finally:
+        page.close()
+    if not read["none_identified"] or not sum(n for status, n in read.items() if status != "none_identified"):
+        errors.append(f"map panel: the Finding was not read for states with and without a status: {dict(read)}")
+    return errors
+
+
 def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
     """Every rendered Latest uses the shared dateline and lines, including newer outputs and paired developments.
 
@@ -15655,6 +15691,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         *(("interactions", check, args) for check, args in passes),
         ("interactions", shared_links, (dist,)),
         ("interactions", check_development_edges, (data,)),
+        ("interactions", check_record_findings, (data,)),
         ("interactions", check_latest_news, (data,)),
         ("interactions", check_publications_browser, (data,)),
         ("interactions", check_publications_filters, (data,)),
