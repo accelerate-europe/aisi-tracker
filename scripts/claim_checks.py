@@ -422,6 +422,34 @@ def schema_node(path: str) -> bool:
     return True
 
 
+NO_TOPIC = "none"
+
+
+def check_topics(d: dict) -> list[str]:
+    """Every output says what it is about: known topics in vocabulary order, or the single entry 'none'."""
+    errors: list[str] = []
+    order = list(d["dataset"].get("vocabularies", {}).get("topic", {}))
+    by_lineage: dict[str, tuple[str, list[str]]] = {}
+    for institute in d["institutes"]:
+        for output in institute.get("outputs", []):
+            where, topics = f"{institute['id']} output {output['lineage']}", output.get("topics")
+            if not topics:
+                errors.append(f"{where}: no topics: give one or two codes of dataset.vocabularies.topic, or ['{NO_TOPIC}'] (docs/research-passes.md, Topics)")
+                continue
+            if topics != [NO_TOPIC]:
+                unknown = [topic for topic in topics if topic not in order]
+                if unknown:
+                    errors.append(f"{where}: topics lists {unknown}, not in dataset.vocabularies.topic; '{NO_TOPIC}' stands alone")
+                elif topics != sorted(topics, key=order.index):
+                    errors.append(f"{where}: topics must stand in vocabulary order")
+            if ("topics_note" in output) != (len(topics) > 2):
+                errors.append(f"{where}: topics_note gives the reason exactly when there are three topics")
+            first, agreed = by_lineage.setdefault(output["lineage"], (institute["id"], topics))
+            if topics != agreed:
+                errors.append(f"{where}: topics {topics} differ from {first}'s record of the same work, {agreed}")
+    return errors
+
+
 def check_claims(d: dict) -> list[str]:
     """Cross-field checks JSON Schema cannot express; d has resolved excerpt pointers."""
     errors: list[str] = []

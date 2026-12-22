@@ -135,7 +135,7 @@ def build_env(tmp_path, monkeypatch):
     shutil.copytree(ROOT / "site" / "assets", build.SITE.parent / "assets")
     for name in ("LICENSE", "LICENSE-DATA"):
         (tmp_path / name).write_bytes((ROOT / name).read_bytes())
-    build.SITE.write_text("<!doctype html><title>Synthetic page</title>\n<!-- build:head -->\n<!-- build:using-data -->\n")
+    build.SITE.write_text("<!doctype html><title>Synthetic page</title>\n<!-- build:head -->\n<!-- build:using-data -->\n  // shared-script:start\n  // shared-script:end\n")
     write_roster(build.ROSTER)
     return tmp_path
 
@@ -165,6 +165,7 @@ def dataset(build_env):
                 "model_access": {code: {"label": code, "definition": "Synthetic definition."} for code in ("recent_access", "earlier_access", "by_law", "access_agreed", "none_found")},
                 "staffing_model": {code: {"label": code, "definition": "Synthetic definition."} for code in ("own_staff", "member_bodies", "core_with_partners", "host_unit", "planned", "not_published")},
                 "membership_body": {"test-network": "Synthetic network."},
+                "topic": {"cyber": {"label": "Cyber", "definition": "Synthetic definition.", "source_heading": "Synthetic heading."}},
                 "timeline_event": dict.fromkeys(EVENTS, "Synthetic event definition."),
             },
             "network_milestones": [{"id": "test-founded", "body": "test-network", "type": "founding", "date": "2024-11", "description": "Synthetic network founding.", "short": "Network founded.", "source_ids": ["gb-source"]}],
@@ -201,7 +202,7 @@ def dataset(build_env):
                        "confidence": "high", "source_ids": ["gb-source"]}],
             "people": [{"id": "test-lead", "name": "Synthetic lead", "role": "Director", "title_status": "published", "since": "2024-02", "source_ids": ["gb-source"]}],
             "names": [{"id": "test-old-name", "name": "Synthetic predecessor", "event": "plan", "from": "2023", "source_ids": ["gb-source"]}, {"id": "test-name", "name": "Synthetic institute", "event": "act", "from": "2024", "source_ids": ["gb-source"]}],
-            "outputs": [{"lineage": "evaluation-report", "attribution": "institutional_author", "qualifies_as": "published_work", "qualification_note": "Synthetic evaluation result credited to the institute.", "date": "2024-10", "type": "report", "title": "Synthetic evaluation report", "functions": [], "functions_note": "Synthetic: judged to show no function.", "source_ids": ["gb-source"]}],
+            "outputs": [{"lineage": "evaluation-report", "attribution": "institutional_author", "qualifies_as": "published_work", "qualification_note": "Synthetic evaluation result credited to the institute.", "date": "2024-10", "type": "report", "title": "Synthetic evaluation report", "functions": [], "functions_note": "Synthetic: judged to show no function.", "topics": ["none"], "source_ids": ["gb-source"]}],
             "agreements": [{"id": "test-agreement", "participation": "institute_party", "domestic_interagency": False, "counterparty": "Synthetic developer", "counterparty_type": "developer", "date": "2024-09", "state": "signed", "news": "The institute signs an agreement with a developer.", "source_ids": ["gb-source"]}],
             "testing_capacity": {"state": "not_published", "searches": [FLAG_SEARCH]},
             "model_access": {"searches": [FLAG_SEARCH], "value": "none_found"},

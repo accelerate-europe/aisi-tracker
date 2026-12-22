@@ -11,7 +11,7 @@ if __package__:
     from .reader_text import check_reader_text, lint_errors, lint_report, lint_warnings  # type: ignore[import-not-found]
     from .row_checks import check_lines, check_rows, check_websites, required_row_pointers, search_log_rows
     from .flag_checks import check_flags, required_flag_pointers
-    from .claim_checks import check_claims, required_claim_pointers
+    from .claim_checks import check_claims, check_topics, required_claim_pointers
     from .versioning import check_work_dates
 else:
     from method_copy import check_method_copy
@@ -20,7 +20,7 @@ else:
     from reader_text import check_reader_text, lint_errors, lint_report, lint_warnings  # type: ignore[import-not-found, no-redef]
     from row_checks import check_lines, check_rows, check_websites, required_row_pointers, search_log_rows  # type: ignore[import-not-found, no-redef]
     from flag_checks import check_flags, required_flag_pointers  # type: ignore[import-not-found, no-redef]
-    from claim_checks import check_claims, required_claim_pointers  # type: ignore[import-not-found, no-redef]
+    from claim_checks import check_claims, check_topics, required_claim_pointers  # type: ignore[import-not-found, no-redef]
     from versioning import check_work_dates
 
 
@@ -615,6 +615,7 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
     errors += check_websites(d)
     errors += check_flags(d)
     errors += check_claims(d)
+    errors += check_topics(d)
     try:
         errors += migrated_unquoted_errors(authored)
         errors += lint_errors(d, migrated_ids(authored))  # mechanical reader-text classes; elsewhere counted by reader_text_warnings

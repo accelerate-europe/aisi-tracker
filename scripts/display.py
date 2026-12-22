@@ -86,6 +86,9 @@ NON_DISPLAY_FIELDS = {
     "institutes[].outputs[].attribution_note": "Audit note on the credit coding, downloads only.",
     "institutes[].outputs[].qualification_note": "Audit note on the Evaluation work qualification, downloads only.",
     "institutes[].outputs[].functions_note": "Audit note on an output that shows no function, downloads only.",
+    "institutes[].outputs[].topics_note": "Audit note on an output with three topics, downloads only.",
+    "dataset.vocabularies.topic.*.definition": "Read when a topic is chosen and in the downloads; the Publications page shows the label.",
+    "dataset.vocabularies.topic.*.source_heading": "Where a topic comes from, downloads only.",
     "jurisdictions[].region.subregion_id": "M49 code for downloads; the page groups by its own regions.",
     "jurisdictions[].related_bodies[].counts_as_aisi": "Classification flag for the checks and downloads.",
     "sources[].instrument_status_checked": "Verification date for the release checks.",
@@ -1163,7 +1166,7 @@ def publication_works(data):
     """Every credited work once, by lineage, with all the institutes it credits; newest first.
 
     One credit leads: the earliest, then a credit as the work's author or publisher before one as a named contributor, then
-    the institute's id, which no renaming moves. It gives the work its date, title, link, kind and feed id; the other credits
+    the institute's id, which no renaming moves. It gives the work its date, title, link, kind, topics (the same on every credit; claim_checks.check_topics) and feed id; the other credits
     add their institute only. The link is work_source's; `language` is that of the linked source, `title_language` that of the title where a source records it. A work named for its publisher (publication_rows) keeps it: "OpenAI, with UK AISI (United Kingdom)".
     """
     institutes = {i["id"]: i for i in data.get("institutes", [])}
@@ -1187,7 +1190,7 @@ def publication_works(data):
         output = outputs[lead["institute_id"], lineage]
         linked = work_source(output, sources)
         works.append({**lead, "url": offline.get(linked["url"], linked["url"]), "language": linked.get("language"), "title_language": lead["language"],
-                      "type": output["type"], "institutes": credited,
+                      "type": output["type"], "institutes": credited, "topics": [topic for topic in output.get("topics", []) if topic != "none"],
                       "name": f"{publisher}, with {names}" if contribution else names})
     works.sort(key=lambda work: (work["title_en"] or work["title"], work["lineage"]))
     works.sort(key=lambda work: work["date"], reverse=True)

@@ -294,7 +294,8 @@
   "qualifies_as",
   "qualification_note",
   "source_ids",
-  "source_urls"
+  "source_urls",
+  "topics"
  ],
  "network_milestones": [
   "id",

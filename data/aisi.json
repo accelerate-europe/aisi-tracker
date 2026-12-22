@@ -581,6 +581,48 @@
           "group": "Rules"
         }
       },
+      "topic": {
+        "cyber": {
+          "label": "Cyber",
+          "definition": "AI used to find or exploit weaknesses in computer systems.",
+          "source_heading": "Cyberattacks (International AI Safety Report 2026, 2.1.3)"
+        },
+        "bio_chemical": {
+          "label": "Bio and chemical",
+          "definition": "AI that could help someone make or use biological, chemical, radiological or nuclear weapons.",
+          "source_heading": "Biological and chemical risks (International AI Safety Report 2026, 2.1.4)"
+        },
+        "loss_of_control": {
+          "label": "Loss of control",
+          "definition": "AI acting outside human control, for example by deception, sabotage or evading oversight, and ways to keep it under human control.",
+          "source_heading": "Loss of control (International AI Safety Report 2026, 2.2.2)"
+        },
+        "influence": {
+          "label": "Influence",
+          "definition": "AI that persuades or manipulates people, or changes what they believe.",
+          "source_heading": "Influence and manipulation (International AI Safety Report 2026, 2.1.2)"
+        },
+        "crime_fakes": {
+          "label": "Crime and fakes",
+          "definition": "AI used for fraud, abuse or other crime, and AI-generated fakes.",
+          "source_heading": "AI-generated content and criminal activity (International AI Safety Report 2026, 2.1.1)"
+        },
+        "reliability": {
+          "label": "Reliability",
+          "definition": "AI that gives wrong or made-up output or fails in use, and how to prevent it.",
+          "source_heading": "Reliability challenges (International AI Safety Report 2026, 2.2.1)"
+        },
+        "safeguards": {
+          "label": "Safeguards",
+          "definition": "Technical measures against the misuse of AI, such as filters and refusals, and the monitoring of AI systems.",
+          "source_heading": "Technical safeguards and monitoring (International AI Safety Report 2026, 3.3)"
+        },
+        "privacy_security": {
+          "label": "Privacy and security",
+          "definition": "Attacks on AI systems themselves, such as prompt injection or data poisoning, and leaks of personal or confidential data.",
+          "source_heading": "Privacy & security (MIT AI Risk Repository, domain 2)"
+        }
+      },
       "development": {
         "public_body": {
           "label": "Named public body or programme",
@@ -596,6 +638,8 @@
       "institutes[].functions",
       "institutes[].outputs[].functions",
       "institutes[].outputs[].functions_note",
+      "institutes[].outputs[].topics",
+      "institutes[].outputs[].topics_note",
       "jurisdictions[].function_coverage",
       "jurisdictions[].timeline[].by",
       "jurisdictions[].next_step",
@@ -606,6 +650,7 @@
       "institutes[].eu_position",
       "institutes[].ai_office_links",
       "vocabularies.function",
+      "vocabularies.topic",
       "vocabularies.development",
       "institutes[].funding[].announced_in"
     ],
@@ -35130,6 +35175,9 @@
             "institute_id": "gb-aisi",
             "date": "2023-09-07"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [],
           "functions_note": "Not function evidence: it reports recruitment, partnerships and plans, not completed work."
         },
@@ -35149,6 +35197,9 @@
             "institute_id": "gb-aisi",
             "date": "2024-02-09"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -35170,6 +35221,9 @@
             "institute_id": "gb-aisi",
             "date": "2024-05-10"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35192,6 +35246,9 @@
             "institute_id": "gb-aisi",
             "date": "2024-05-17"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "research"
           ]
@@ -35212,6 +35269,9 @@
             "institute_id": "gb-aisi",
             "date": "2024-05-20"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -35232,6 +35292,9 @@
             "institute_id": "gb-aisi",
             "date": "2024-09-23"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35252,6 +35315,9 @@
             "institute_id": "gb-aisi",
             "date": "2024-10-24"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods",
@@ -35275,6 +35341,9 @@
             "institute_id": "gb-aisi",
             "date": "2024-11-12"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -35296,6 +35365,9 @@
             "institute_id": "gb-aisi",
             "date": "2024-11-13"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35318,6 +35390,12 @@
             "institute_id": "gb-aisi",
             "date": "2024-11-19"
           },
+          "topics": [
+            "cyber",
+            "bio_chemical",
+            "safeguards"
+          ],
+          "topics_note": "It reports separate results on biological skill, on cyber skill and on resistance to jailbreaks.",
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -35339,6 +35417,9 @@
             "institute_id": "gb-aisi",
             "date": "2024-11-20"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -35360,6 +35441,9 @@
             "institute_id": "gb-aisi",
             "date": "2024-12-03"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35382,6 +35466,10 @@
             "institute_id": "gb-aisi",
             "date": "2024-12-18"
           },
+          "topics": [
+            "cyber",
+            "bio_chemical"
+          ],
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -35404,6 +35492,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-02-04"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -35430,6 +35521,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-06-26"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -35452,6 +35546,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-02-10"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -35473,6 +35570,10 @@
             "institute_id": "gb-aisi",
             "date": "2025-04-11"
           },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35494,6 +35595,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-04-22"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -35516,6 +35620,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-05-06"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -35540,6 +35647,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-05-08"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35561,6 +35671,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-05-29"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -35582,6 +35695,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-06-26"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35603,6 +35719,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-07-09"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35624,6 +35743,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-07-16"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35646,6 +35768,12 @@
             "institute_id": "gb-aisi",
             "date": "2025-07-17"
           },
+          "topics": [
+            "cyber",
+            "crime_fakes",
+            "privacy_security"
+          ],
+          "topics_note": "The joint test has separate parts on leaks of sensitive information, on fraud and on cybersecurity.",
           "functions": [
             "model_testing",
             "evaluation_methods",
@@ -35669,6 +35797,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-12-04"
           },
+          "topics": [
+            "influence"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -35690,6 +35821,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-08-07"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35711,6 +35845,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-09-30"
           },
+          "topics": [
+            "influence"
+          ],
           "functions": [
             "research"
           ]
@@ -35732,6 +35869,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-10-09"
           },
+          "topics": [
+            "privacy_security"
+          ],
           "functions": [
             "research"
           ]
@@ -35753,6 +35893,10 @@
             "institute_id": "gb-aisi",
             "date": "2025-10-22"
           },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35774,6 +35918,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-10-23"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "foresight"
           ]
@@ -35795,6 +35942,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-11-26"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -35817,6 +35967,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-12-09"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35838,6 +35991,10 @@
             "institute_id": "gb-aisi",
             "date": "2025-12-16"
           },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35859,6 +36016,9 @@
             "institute_id": "gb-aisi",
             "date": "2025-12-18"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing",
             "risk_monitoring"
@@ -35880,6 +36040,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-02-03"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "risk_monitoring"
           ]
@@ -35901,6 +36064,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-02-17"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -35923,6 +36089,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-02-26"
           },
+          "topics": [
+            "crime_fakes"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -35945,6 +36114,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-02-25"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -35966,6 +36138,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-04-28"
           },
+          "topics": [
+            "reliability"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -35987,6 +36162,10 @@
             "institute_id": "gb-aisi",
             "date": "2026-03-23"
           },
+          "topics": [
+            "cyber",
+            "loss_of_control"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -36009,6 +36188,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-03-16"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -36030,6 +36212,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-03-26"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "research"
           ]
@@ -36052,6 +36237,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-04-24"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -36074,6 +36262,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-04-27"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -36097,6 +36288,10 @@
             "institute_id": "gb-aisi",
             "date": "2026-05-21"
           },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
           "functions": [
             "standards_guidance",
             "foresight"
@@ -36119,6 +36314,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-06-08"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -36140,6 +36338,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-06-18"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -36161,6 +36362,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-07-23"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "international_cooperation"
           ]
@@ -36182,6 +36386,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-07-23"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -36204,6 +36411,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-08-04"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -36225,6 +36435,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-08-27"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -36246,6 +36459,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-09-28"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -36268,6 +36484,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-10-07"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -36289,6 +36508,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-10-23"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -36310,6 +36532,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-08-26"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -36331,6 +36556,10 @@
             "institute_id": "gb-aisi",
             "date": "2026-10-26"
           },
+          "topics": [
+            "bio_chemical",
+            "safeguards"
+          ],
           "functions": [
             "research"
           ]
@@ -36352,6 +36581,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-10-26"
           },
+          "topics": [
+            "bio_chemical"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -36374,6 +36606,10 @@
             "institute_id": "gb-aisi",
             "date": "2026-11-22"
           },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -36396,6 +36632,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-11-30"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "model_testing",
             "foresight",
@@ -36418,6 +36657,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-11-30"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [],
           "functions_note": "Not function evidence: a background explainer; the test results and estimates it cites come from other work."
         },
@@ -36438,6 +36680,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-12-01"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods",
@@ -36461,6 +36706,10 @@
             "institute_id": "gb-aisi",
             "date": "2026-12-02"
           },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
           "functions": [
             "model_testing",
             "risk_monitoring"
@@ -36482,6 +36731,10 @@
             "institute_id": "gb-aisi",
             "date": "2026-12-02"
           },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -36502,6 +36755,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-11-17"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -36522,6 +36778,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-12-07"
           },
+          "topics": [
+            "influence"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -36542,6 +36801,9 @@
             "institute_id": "gb-aisi",
             "date": "2026-12-08"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods",
@@ -36567,6 +36829,10 @@
             "institute_id": "gb-aisi",
             "date": "2026-12-10"
           },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -37796,6 +38062,9 @@
             "institute_id": "fr-inesia",
             "date": "2025-06-26"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "international_cooperation"
           ]
@@ -37819,6 +38088,12 @@
             "institute_id": "fr-inesia",
             "date": "2025-07-17"
           },
+          "topics": [
+            "cyber",
+            "crime_fakes",
+            "privacy_security"
+          ],
+          "topics_note": "The joint test has separate parts on leaks of sensitive information, on fraud and on cybersecurity.",
           "functions": [
             "model_testing",
             "evaluation_methods",
@@ -37841,6 +38116,9 @@
             "institute_id": "fr-inesia",
             "date": "2026-02-12"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [],
           "functions_note": "Not function evidence: a roadmap of planned work; the joint tests it looks back on are credited to member bodies by name."
         },
@@ -37862,6 +38140,9 @@
             "institute_id": "fr-inesia",
             "date": "2026-07-08"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods",
             "international_cooperation"
@@ -37884,6 +38165,10 @@
             "institute_id": "fr-inesia",
             "date": "2026-12-11"
           },
+          "topics": [
+            "bio_chemical",
+            "safeguards"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -37907,6 +38192,10 @@
             "institute_id": "fr-inesia",
             "date": "2026-12-07"
           },
+          "topics": [
+            "cyber",
+            "privacy_security"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -37930,6 +38219,9 @@
             "institute_id": "fr-inesia",
             "date": "2026-12-07"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -37953,6 +38245,9 @@
             "institute_id": "fr-inesia",
             "date": "2026-12-07"
           },
+          "topics": [
+            "influence"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -37976,6 +38271,9 @@
             "institute_id": "fr-inesia",
             "date": "2026-12-07"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "research"
           ]
@@ -37998,6 +38296,9 @@
             "institute_id": "fr-inesia",
             "date": "2026-12-07"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -38021,6 +38322,9 @@
             "institute_id": "fr-inesia",
             "date": "2026-12-07"
           },
+          "topics": [
+            "privacy_security"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -38749,6 +39053,9 @@
             "institute_id": "de-aisi",
             "date": "2026-11-26"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "research"
           ]
@@ -38770,6 +39077,9 @@
             "institute_id": "de-aisi",
             "date": "2026-11-27"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "evaluation_methods",
             "standards_guidance"
@@ -38792,6 +39102,10 @@
             "institute_id": "de-aisi",
             "date": "2026-09-01"
           },
+          "topics": [
+            "cyber",
+            "privacy_security"
+          ],
           "functions": [
             "risk_monitoring"
           ]
@@ -38813,6 +39127,10 @@
             "institute_id": "de-aisi",
             "date": "2026-10-13"
           },
+          "topics": [
+            "loss_of_control",
+            "privacy_security"
+          ],
           "functions": [
             "risk_monitoring"
           ]
@@ -38834,6 +39152,10 @@
             "institute_id": "de-aisi",
             "date": "2026-11-01"
           },
+          "topics": [
+            "loss_of_control",
+            "privacy_security"
+          ],
           "functions": [
             "risk_monitoring"
           ]
@@ -38855,6 +39177,10 @@
             "institute_id": "de-aisi",
             "date": "2026-12-04"
           },
+          "topics": [
+            "cyber",
+            "privacy_security"
+          ],
           "functions": [
             "evaluation_methods",
             "risk_monitoring"
@@ -39925,6 +40251,9 @@
             "institute_id": "no-ki-norge",
             "date": "2026-06-02"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -39946,6 +40275,9 @@
             "institute_id": "no-ki-norge",
             "date": "2026-11-16"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "standards_guidance",
             "talent"
@@ -40517,6 +40849,12 @@
             "institute_id": "eu-ai-office",
             "date": "2025-07-17"
           },
+          "topics": [
+            "cyber",
+            "crime_fakes",
+            "privacy_security"
+          ],
+          "topics_note": "The joint test has separate parts on leaks of sensitive information, on fraud and on cybersecurity.",
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -40538,6 +40876,9 @@
             "institute_id": "eu-ai-office",
             "date": "2026-10-21"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [],
           "functions_note": "Not function evidence: a workshop report on criteria for external evaluators, addressed to neither developers, providers nor deployers."
         },
@@ -40558,6 +40899,9 @@
             "institute_id": "eu-ai-office",
             "date": "2026-11-16"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -40579,6 +40923,9 @@
             "institute_id": "eu-ai-office",
             "date": "2026-12-02"
           },
+          "topics": [
+            "crime_fakes"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -40600,6 +40947,9 @@
             "institute_id": "eu-ai-office",
             "date": "2026-12-09"
           },
+          "topics": [
+            "influence"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods"
@@ -41712,6 +42062,9 @@
             "institute_id": "us-caissi",
             "date": "2024-05-21"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [],
           "functions_note": "Not function evidence: a strategic vision setting out what the institute intends to do; every activity is stated as a plan or aim, not work done."
         },
@@ -41732,6 +42085,12 @@
             "institute_id": "us-caissi",
             "date": "2024-07"
           },
+          "topics": [
+            "cyber",
+            "bio_chemical",
+            "safeguards"
+          ],
+          "topics_note": "It gives separate guidance on cyber misuse, on chemical and biological misuse and on safeguards.",
           "functions": [
             "standards_guidance"
           ]
@@ -41753,6 +42112,12 @@
             "institute_id": "us-caissi",
             "date": "2024-11-19"
           },
+          "topics": [
+            "cyber",
+            "bio_chemical",
+            "safeguards"
+          ],
+          "topics_note": "It reports separate results on biological skill, on cyber skill and on resistance to jailbreaks.",
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -41774,6 +42139,9 @@
             "institute_id": "us-caissi",
             "date": "2024-11-20"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -41796,6 +42164,10 @@
             "institute_id": "us-caissi",
             "date": "2024-12-18"
           },
+          "topics": [
+            "cyber",
+            "bio_chemical"
+          ],
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -41818,6 +42190,9 @@
             "institute_id": "us-caissi",
             "date": "2025-01-17"
           },
+          "topics": [
+            "privacy_security"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods",
@@ -41841,6 +42216,12 @@
             "institute_id": "us-caissi",
             "date": "2025-09-30"
           },
+          "topics": [
+            "cyber",
+            "safeguards",
+            "privacy_security"
+          ],
+          "topics_note": "It reports separate results on cyber skill, on resistance to jailbreaks and on agents being hijacked.",
           "functions": [
             "model_testing"
           ]
@@ -41861,6 +42242,9 @@
             "institute_id": "us-caissi",
             "date": "2025-12-12"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -41882,6 +42266,9 @@
             "institute_id": "us-caissi",
             "date": "2026-01-30"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -41904,6 +42291,9 @@
             "institute_id": "us-caissi",
             "date": "2026-02-17"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -41926,6 +42316,9 @@
             "institute_id": "us-caissi",
             "date": "2026-03-06"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "research"
           ]
@@ -41946,6 +42339,9 @@
             "institute_id": "us-caissi",
             "date": "2026-05-01"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -41967,6 +42363,12 @@
             "institute_id": "us-caissi",
             "date": "2026-07-17"
           },
+          "topics": [
+            "cyber",
+            "safeguards",
+            "privacy_security"
+          ],
+          "topics_note": "It reports separate results on cyber skill, on refusing harmful requests and on agents being hijacked.",
           "functions": [
             "model_testing"
           ]
@@ -41987,6 +42389,9 @@
             "institute_id": "us-caissi",
             "date": "2026-07-23"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -42008,6 +42413,9 @@
             "institute_id": "us-caissi",
             "date": "2026-09-17"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -42029,6 +42437,10 @@
             "institute_id": "us-caissi",
             "date": "2026-10-16"
           },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -42049,6 +42461,9 @@
             "institute_id": "us-caissi",
             "date": "2025-12-02"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -42069,6 +42484,9 @@
             "institute_id": "us-caissi",
             "date": "2026-02-18"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -42089,6 +42507,9 @@
             "institute_id": "us-caissi",
             "date": "2026-03-23"
           },
+          "topics": [
+            "privacy_security"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -42109,6 +42530,9 @@
             "institute_id": "us-caissi",
             "date": "2026-11-24"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods",
             "standards_guidance"
@@ -43377,6 +43801,9 @@
             "institute_id": "ca-caisi",
             "date": "2025-06-26"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -43399,6 +43826,10 @@
             "institute_id": "ca-caisi",
             "date": "2025-07"
           },
+          "topics": [
+            "crime_fakes",
+            "safeguards"
+          ],
           "functions": [
             "international_cooperation"
           ]
@@ -43421,6 +43852,12 @@
             "institute_id": "ca-caisi",
             "date": "2025-07-17"
           },
+          "topics": [
+            "cyber",
+            "crime_fakes",
+            "privacy_security"
+          ],
+          "topics_note": "The joint test has separate parts on leaks of sensitive information, on fraud and on cybersecurity.",
           "functions": [
             "international_cooperation"
           ]
@@ -43444,6 +43881,9 @@
             "institute_id": "ca-caisi",
             "date": "2026-07-08"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods",
             "international_cooperation"
@@ -43468,6 +43908,9 @@
             "institute_id": "ca-caisi",
             "date": "2026-11-30"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -44273,6 +44716,9 @@
             "institute_id": "jp-aisi",
             "date": "2024-04-30"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [],
           "functions_note": "Not function evidence: a terminology mapping with the US NIST, which is not a network, joint test or agreement and gives developers no guidance of its own."
         },
@@ -44294,6 +44740,9 @@
             "institute_id": "jp-aisi",
             "date": "2024-09-18"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [],
           "functions_note": "Not function evidence: a concept mapping between two existing frameworks by others; its sources do not name joint work with NIST."
         },
@@ -44318,6 +44767,9 @@
             "institute_id": "jp-aisi",
             "date": "2024-09-18"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods",
             "standards_guidance"
@@ -44343,6 +44795,9 @@
             "institute_id": "jp-aisi",
             "date": "2024-09-25"
           },
+          "topics": [
+            "privacy_security"
+          ],
           "functions": [
             "evaluation_methods",
             "standards_guidance"
@@ -44365,6 +44820,9 @@
             "institute_id": "jp-aisi",
             "date": "2025-02-07"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [],
           "functions_note": "Not function evidence: a discussion paper mapping AI safety activities and terms; it prescribes no activity."
         },
@@ -44389,6 +44847,9 @@
             "institute_id": "jp-aisi",
             "date": "2025-02-07"
           },
+          "topics": [
+            "reliability"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -44411,6 +44872,9 @@
             "institute_id": "jp-aisi",
             "date": "2025-02-07"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "policy_advice",
             "international_cooperation",
@@ -44441,6 +44905,9 @@
             "institute_id": "jp-aisi",
             "date": "2025-06-26"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -44465,6 +44932,9 @@
             "institute_id": "jp-aisi",
             "date": "2025-03"
           },
+          "topics": [
+            "privacy_security"
+          ],
           "functions": [
             "risk_monitoring"
           ]
@@ -44487,6 +44957,9 @@
             "institute_id": "jp-aisi",
             "date": "2025-03-26"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -44512,6 +44985,9 @@
             "institute_id": "jp-aisi",
             "date": "2025-03-31"
           },
+          "topics": [
+            "privacy_security"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -44534,6 +45010,9 @@
             "institute_id": "jp-aisi",
             "date": "2025-06-30"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "convening"
           ]
@@ -44557,6 +45036,12 @@
             "institute_id": "jp-aisi",
             "date": "2025-07-17"
           },
+          "topics": [
+            "cyber",
+            "crime_fakes",
+            "privacy_security"
+          ],
+          "topics_note": "The joint test has separate parts on leaks of sensitive information, on fraud and on cybersecurity.",
           "functions": [
             "international_cooperation"
           ]
@@ -44578,6 +45063,9 @@
             "institute_id": "jp-aisi",
             "date": "2025-09-12"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -44599,6 +45087,9 @@
             "institute_id": "jp-aisi",
             "date": "2025-10-31"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "research"
           ]
@@ -44621,6 +45112,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-02-05"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -44643,6 +45137,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-02-05"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -44666,6 +45163,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-04-02"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods",
             "standards_guidance"
@@ -44688,6 +45188,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-04-15"
           },
+          "topics": [
+            "reliability"
+          ],
           "functions": [
             "convening"
           ]
@@ -44709,6 +45212,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-04-15"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "convening"
           ]
@@ -44730,6 +45236,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-04-15"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [],
           "functions_note": "Not function evidence: no text we found says what the dataset tests or whom it is for."
         },
@@ -44750,6 +45259,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-04-23"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "convening"
           ]
@@ -44772,6 +45284,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-04-28"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods",
             "standards_guidance",
@@ -44798,6 +45313,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-05-14"
           },
+          "topics": [
+            "reliability"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -44820,6 +45338,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-07-07"
           },
+          "topics": [
+            "privacy_security"
+          ],
           "functions": [
             "international_cooperation"
           ]
@@ -44841,6 +45362,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-07-23"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods",
             "standards_guidance"
@@ -44863,6 +45387,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-10-02"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -44884,6 +45411,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-10-02"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -44905,6 +45435,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-07-08"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -44927,6 +45460,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-01-09"
           },
+          "topics": [
+            "reliability"
+          ],
           "functions": [
             "standards_guidance"
           ]
@@ -44949,6 +45485,9 @@
             "institute_id": "jp-aisi",
             "date": "2026-10-30"
           },
+          "topics": [
+            "cyber"
+          ],
           "functions": [
             "model_testing"
           ]
@@ -45811,6 +46350,9 @@
             "institute_id": "kr-aisi",
             "date": "2025-06-26"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "international_cooperation"
           ]
@@ -45834,6 +46376,12 @@
             "institute_id": "kr-aisi",
             "date": "2025-07-17"
           },
+          "topics": [
+            "cyber",
+            "crime_fakes",
+            "privacy_security"
+          ],
+          "topics_note": "The joint test has separate parts on leaks of sensitive information, on fraud and on cybersecurity.",
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -45857,6 +46405,10 @@
             "institute_id": "kr-aisi",
             "date": "2026-01-19"
           },
+          "topics": [
+            "reliability",
+            "privacy_security"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods",
@@ -45879,6 +46431,9 @@
             "institute_id": "kr-aisi",
             "date": "2026-12-10"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "risk_monitoring",
             "foresight"
@@ -45900,6 +46455,9 @@
             "institute_id": "kr-aisi",
             "date": "2026-09-03"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "risk_monitoring",
             "foresight"
@@ -45922,6 +46480,9 @@
             "institute_id": "kr-aisi",
             "date": "2026-09-18"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -45942,6 +46503,9 @@
             "institute_id": "kr-aisi",
             "date": "2026-10-02"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "risk_monitoring"
           ]
@@ -45962,6 +46526,9 @@
             "institute_id": "kr-aisi",
             "date": "2026-11-27"
           },
+          "topics": [
+            "loss_of_control"
+          ],
           "functions": [
             "risk_monitoring"
           ]
@@ -46634,6 +47201,9 @@
             "institute_id": "sg-aisi",
             "date": "2024-11-20"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -46660,6 +47230,9 @@
             "institute_id": "sg-aisi",
             "date": "2025-02-10"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods",
@@ -46685,6 +47258,12 @@
             "institute_id": "sg-aisi",
             "date": "2025-07-17"
           },
+          "topics": [
+            "cyber",
+            "crime_fakes",
+            "privacy_security"
+          ],
+          "topics_note": "The joint test has separate parts on leaks of sensitive information, on fraud and on cybersecurity.",
           "functions": [
             "model_testing",
             "international_cooperation"
@@ -46708,6 +47287,10 @@
             "institute_id": "sg-aisi",
             "date": "2026-01-19"
           },
+          "topics": [
+            "reliability",
+            "privacy_security"
+          ],
           "functions": [
             "model_testing",
             "evaluation_methods",
@@ -46731,6 +47314,9 @@
             "institute_id": "sg-aisi",
             "date": "2026-07-08"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods"
           ]
@@ -47345,6 +47931,9 @@
             "institute_id": "au-aisi",
             "date": "2026-07-24"
           },
+          "topics": [
+            "none"
+          ],
           "functions": [
             "evaluation_methods",
             "international_cooperation"
@@ -47367,6 +47956,9 @@
             "institute_id": "au-aisi",
             "date": "2026-08-10"
           },
+          "topics": [
+            "reliability"
+          ],
           "functions": [
             "research"
           ]
@@ -47388,6 +47980,10 @@
             "institute_id": "au-aisi",
             "date": "2026-10-08"
           },
+          "topics": [
+            "loss_of_control",
+            "influence"
+          ],
           "functions": [
             "research"
           ]
@@ -47410,6 +48006,10 @@
             "institute_id": "au-aisi",
             "date": "2026-11-10"
           },
+          "topics": [
+            "cyber",
+            "loss_of_control"
+          ],
           "functions": [
             "policy_advice"
           ]
@@ -48739,6 +49339,9 @@
             "institute_id": "ke-ai-safety-institute",
             "date": "2025-06-26"
           },
+          "topics": [
+            "safeguards"
+          ],
           "functions": [
             "international_cooperation"
           ]
@@ -48762,6 +49365,12 @@
             "institute_id": "ke-ai-safety-institute",
             "date": "2025-07-17"
           },
+          "topics": [
+            "cyber",
+            "crime_fakes",
+            "privacy_security"
+          ],
+          "topics_note": "The joint test has separate parts on leaks of sensitive information, on fraud and on cybersecurity.",
           "functions": [
             "evaluation_methods",
             "international_cooperation"
