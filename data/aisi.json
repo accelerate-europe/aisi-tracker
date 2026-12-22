@@ -192287,14 +192287,32 @@
           "accessed": "2026-12-22",
           "anchors": [
             {
-              "kind": "heading",
-              "text": "The Cyber Security Council has established this policy to enhance cyber security in artificial intelligence"
-            },
-            {
               "kind": "definition",
               "text": "enhance the security posture of organisations and individuals within the UAE using artificial intelligence."
             }
           ]
+        },
+        {
+          "text": "The Cyber Security Council has established this policy to enhance cyber security in artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c60c5c4224de426c8192c356567fb33f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
