@@ -35,6 +35,7 @@ if __package__:
     from .published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from .shared_claims import check_shared_claims, shared_claim_coverage  # type: ignore[import-not-found]
     from .method_copy import METHOD_TITLE, full_method_page, page_heading
+    from .state_pages import SCRIPT as STATE_SCRIPT, state_script
     from .publications_page import publications_page
     from .row_checks import with_aside
     from .wordmark import fill_wordmarks
@@ -54,6 +55,7 @@ else:  # Direct script execution.
     from published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from shared_claims import check_shared_claims, shared_claim_coverage
     from method_copy import METHOD_TITLE, full_method_page, page_heading
+    from state_pages import SCRIPT as STATE_SCRIPT, state_script
     from publications_page import publications_page
     from row_checks import with_aside  # type: ignore[no-redef]
     from wordmark import fill_wordmarks
@@ -907,7 +909,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
         "id": output["lineage"], "institute_id": i["id"], "date": output["date"], "credited_from": output.get("credited_from", ""),
         "credit_institute_id": output.get("credit", {}).get("institute_id", ""), "credit_date": output.get("credit", {}).get("date", ""), "type": output["type"], "title": output["title"],
         "lineage": output["lineage"], "attribution": output["attribution"], "qualifies_as": output["qualifies_as"], "qualification_note": output["qualification_note"],
-        "source_ids": join(output["source_ids"]), "source_urls": links(output["source_ids"]),
+        "source_ids": join(output["source_ids"]), "source_urls": links(output["source_ids"]), "topics": join(output["topics"]),
     } for i in d["institutes"] for output in i.get("outputs", [])]
     milestones = [{
         "id": m["id"], "body": m["body"], "type": m["type"], "date": m["date"], "description": m["description"], "short": m.get("short", ""),
@@ -995,6 +997,7 @@ FIELD_DOCS = {
     "credited_from": "Compatibility field generated from credit.date when it differs from the lineage publication date.",
     "credit_institute_id": "The output record's credit.institute_id in aisi.json; see the credit object in the JSON schema.",
     "credit_date": "The output record's credit.date in aisi.json; see the credit object in the JSON schema.",
+    "topics": "What the work is about: codes of dataset.vocabularies.topic, joined with '; ', or none. See institutes[].outputs[].topics in the JSON schema.",
     "short": "Plain one-line event summary, at most 12 whitespace-delimited words. Canonical for timeline and network milestones; empty for other event origins.",
     "supports": "JSON-encoded array of RFC 6901 pointers supported by this excerpt in this exact dataset version.",
     "identifier_source_ids": "Citations supporting identifiers, distinct from citations for status; see sources.csv.",
@@ -1118,7 +1121,7 @@ EMPTY_COLUMNS = {
     "agreements": ["id", "institute_id", "counterparty", "counterparty_type", "state", "participation", "date", "scope", "source_ids", "source_urls"],
     "events": ["id", "jurisdiction_id", "jurisdiction", "institute_id", "institute", "type", "news_kind", "date", "description", "short", "news", "origin_kind", "origin_id", "source_pointer", "withdraws", "scheduled", "source_ids", "source_urls"],
     "news": ["date", "jurisdiction", "institute", "news_kind", "headline", "source_urls", "id"],
-    "outputs": ["id", "institute_id", "date", "credited_from", "credit_institute_id", "credit_date", "type", "title", "lineage", "attribution", "qualifies_as", "qualification_note", "source_ids", "source_urls"],
+    "outputs": ["id", "institute_id", "date", "credited_from", "credit_institute_id", "credit_date", "type", "title", "lineage", "attribution", "qualifies_as", "qualification_note", "source_ids", "source_urls", "topics"],
     "known_activity": ["id", "institute_id", "kind", "date", "lineage", "source_ids", "source_urls"],
     "network_milestones": ["id", "body", "type", "date", "description", "short", "source_ids", "source_urls"],
     "source_excerpts": ["id", "source_id", "source_url", "text", "gloss", "language", "supports", "url", "accessed", "anchors"],
@@ -1397,6 +1400,9 @@ def main() -> None:
         (build / PUBLICATIONS_FEED_PATH).write_text(publications_feed_xml(d), encoding="utf-8")
         (build / "llms.txt").write_text(llms_txt(d), encoding="utf-8")
         (build / FEED_PATH).write_text(feed_xml(d), encoding="utf-8")
+        # Full method and Publications use the state pages' script, also in a build without state pages.
+        (build / STATE_SCRIPT).parent.mkdir(exist_ok=True)
+        (build / STATE_SCRIPT).write_text(state_script(page_source), encoding="utf-8")
         prerender(build, args.state_pages)
         # Listed last, so the sitemap covers every file written above; the page is its directory URL.
         built = ["" if p.name == "index.html" and p.parent == build else p.relative_to(build).as_posix() for p in build.rglob("*") if p.is_file()]

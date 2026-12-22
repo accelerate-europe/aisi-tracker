@@ -13,14 +13,14 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 
 if __package__:
-    from .agent_files import PUBLIC_URL, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
-    from .display import institute_names
-    from .method_copy import METHOD_TITLE, page_heading
+    from .agent_files import FEED_PATH, PUBLIC_URL, PUBLICATIONS_FEED_PATH, PUBLICATIONS_PATH, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
+    from .display import institute_names, publication_works
+    from .method_copy import METHOD_TITLE, page_heading, rule_label
     from .summaries import long_date
 else:
-    from agent_files import PUBLIC_URL, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
-    from display import institute_names
-    from method_copy import METHOD_TITLE, page_heading
+    from agent_files import FEED_PATH, PUBLIC_URL, PUBLICATIONS_FEED_PATH, PUBLICATIONS_PATH, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
+    from display import institute_names, publication_works
+    from method_copy import METHOD_TITLE, page_heading, rule_label
     from summaries import long_date
 
 INDEX = state_index()
@@ -215,6 +215,18 @@ def state_script(site_source: str) -> str:
     return "(function () {\n" + shared + "  externalLinks(document.body);\n  statePalette();\n  euTableHeads();\n  printFolds();\n  openHashFolds();\n})();\n"
 
 
+def static_page_palette(site_source: str) -> str:
+    """The dialog and script of a page at the site's root that has no script of its own data (Full method, Publications):
+    the same as a state page's, from the site's root. The script's address carries its content's hash; the palette file is
+    written later (write_state_pages), so its address is the plain one."""
+    dialog = re.search(r'<dialog class="palette" id="palette".*?</dialog>', site_source, re.S)
+    if dialog is None:  # as with the style and fonts in static_page; the gate requires all of them on the built pages
+        return ""
+    version = hashlib.sha256(state_script(site_source).encode("utf-8")).hexdigest()[:10]
+    return (dialog.group() + '<span id="opens-new-tab" hidden>opens in a new tab</span>'
+            f'<script src="{SCRIPT}?v={version}" defer></script>')
+
+
 def fix_depth(fragment_html: str, page_ids: frozenset[str] = frozenset()) -> str:
     """Keep local anchors local (the fragment's own ids and the page's other parts' ids); other root-page links go back to the tracker."""
     fragment = BeautifulSoup(fragment_html, "html.parser")
@@ -234,13 +246,29 @@ def fix_depth(fragment_html: str, page_ids: frozenset[str] = frozenset()) -> str
     return str(fragment)
 
 
+def site_index(published: dict, downloads: list[dict]) -> dict:
+    """What the palette offers of the site beyond its states and the tracker page's sections (siteRows in site/index.html):
+    pages and feeds [name, path, search words], publications [title, lineage, institutes, original title], Method rules
+    [name, id] and downloads [title, path], from the datapackage's resources."""
+    listed = [["State pages", INDEX, "all states index countries list"]] if state_pages_listed() else []
+    return {
+        "pages": [["Publications", PUBLICATIONS_PATH, "reports topics institutes papers"], ["Full method", "method.html", "rules definition"], *listed,
+                  ["Version history", "index.html#changes", "changelog changes releases"], ["Suggest a correction", "index.html#corrections", "correct error report contact"],
+                  ["Follow news", FEED_PATH, "feed rss atom subscribe developments"], ["Subscribe to publications (RSS)", PUBLICATIONS_FEED_PATH, "feed atom"],
+                  ["API index", api_root(published) + "/index.html", "json scripts agents endpoints"]],
+        "works": [[work["title_en"] or work["title"], work["lineage"], work["name"], *([work["title"]] if work["title_en"] else [])] for work in publication_works(published)],
+        "rules": [[rule_label(rule), rule["id"]] for rule in published["dataset"].get("method", [])],
+        "downloads": [[resource["title"], "data/" + resource["path"]] for resource in downloads],
+    }
+
+
 def palette_dialog(site_source: str, palette_url: str) -> str:
     """The tracker page's own palette dialog, with the way back to the site's root and the address of the palette file."""
     dialog = re.search(r'<dialog class="palette" id="palette".*?</dialog>', site_source, re.S)
     if dialog is None:
         raise ValueError("the site source has no palette dialog")
     places = f' data-root="{DEPTH}"' + (f' data-states="{html.escape(palette_url, quote=True)}"' if palette_url else "")
-    return dialog.group().replace('<dialog class="palette" id="palette"', '<dialog class="palette" id="palette"' + places, 1)
+    return re.sub(r'<dialog class="palette" id="palette"(?: data-states="[^"]*")?', lambda _: '<dialog class="palette" id="palette"' + places, dialog.group(), count=1)
 
 
 def static_fragment(fragment_html: str, *, drop_id: bool = False) -> str:
@@ -409,7 +437,9 @@ def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *
     script_url = posixpath.relpath(SCRIPT, posixpath.dirname(STATE_PAGE)) + f"?v={hashlib.sha256(script).hexdigest()[:10]}"
     palette_url = ""
     if palette is not None:
-        listed = json.dumps(palette, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        package = dist / "data/datapackage.json"
+        downloads = json.loads(package.read_text(encoding="utf-8"))["resources"] if package.is_file() else []
+        listed = json.dumps({**palette, **site_index(published, downloads)}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         (dist / PALETTE).write_bytes(listed)
         palette_url = posixpath.relpath(PALETTE, posixpath.dirname(STATE_PAGE)) + f"?v={hashlib.sha256(listed).hexdigest()[:10]}"
     sizes = {}

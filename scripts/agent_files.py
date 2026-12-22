@@ -214,7 +214,7 @@ def orientation(published: dict) -> list[tuple[str, str]]:
          "- Jurisdiction (`jurisdictions`): the AISI status of one of the 193 UN member states, Taiwan or the EU.\n"
          f"- AISI (`institutes`): a body that meets the definition below, or a named body planned or formally proposed for that role. {dataset['definition']}\n"
          "- Related body (a jurisdiction's `related_bodies`): a body that could be mistaken for an AISI, such as an AI Act authority. Its record says what it does.\n"
-         "- Output (an AISI's `outputs`): a report, joint test, guidance, evaluation, tool or dataset credited to the AISI or a predecessor. Joint work appears under each of the involved AISIs.\n"
+         "- Output (an AISI's `outputs`): a report, joint test, guidance, evaluation, tool or dataset credited to the AISI or a predecessor. Joint work appears under each of the involved AISIs. Its topics (`topics`) are codes of `dataset.vocabularies.topic`, or `none`.\n"
          "- Agreement (an AISI's `agreements`): an agreement that names the AISI as a party or implementer. A company's pledge to give the AISI model access is listed too. Each is signed, announced or pledged (`state`).\n"
          "- Network milestone (`dataset.network_milestones`): an event of the international network of AISIs, such as its founding or a joint testing exercise. It does not by itself show which members took part.\n"
          "- Source (`sources`): a document we cite, with the passages we quote from it. Each quoted passage names the facts it supports (`supports`).\n"
@@ -320,8 +320,8 @@ def llms_txt(published: dict) -> str:
         ("One AISI", f"{api}/institutes/{{id}}.json", gb_aisi and f"{gb_aisi}.json", "the ID is in the jurisdictions list. Holds the AISI and the sources it cites."),
         ("API index", f"{api}/index.json", None, "file locations, URL patterns, AISI IDs, status definitions and this text, as JSON"),
         ("Page", "./", None, "the tracker page"),
-        ("Publications", PUBLICATIONS_PATH, None, "every publication credited to an AISI, each work once, newest first"),
-        ("Publications feed", PUBLICATIONS_FEED_PATH, None, "the same list as an Atom feed"),
+        ("Publications", PUBLICATIONS_PATH, None, "publications by AI security institutes, newest first"),
+        ("Publications feed", PUBLICATIONS_FEED_PATH, None, "the same list as an Atom feed, with each work's topics as categories"),
     ]
     items = []
     for name, path, example, text in links:
@@ -528,7 +528,8 @@ def atom_feed(dataset: dict, entries: list[dict], *, feed_id: str, title: str, s
         '<link rel="alternate"' + (' type="text/html"' if e["kind"] != "publication" else '') + f' href="{esc(e["link"])}"/>\n'
         + (f"<summary>{esc(e['summary'])}</summary>\n" if e.get("summary") else "")
         + f'<content type="html">{esc(e["content"])}</content>\n'
-        "</entry>\n" for e in entries)
+        + "".join(f'<category term="{esc(term)}" label="{esc(label)}"/>\n' for term, label in e.get("categories", []))
+        + "</entry>\n" for e in entries)
     return ('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
             f"<id>{feed_id}</id>\n"
             f"<title>{esc(title)}</title>\n"
@@ -557,8 +558,10 @@ def publications_feed_xml(published: dict) -> str:
         from display import publication_works
 
     dataset = published["dataset"]
-    return atom_feed(dataset, [publication_entry(work) for work in publication_works(published)], feed_id=PUBLICATIONS_FEED_ID, title=f"{dataset['title']}: publications",
-                     subtitle="Publications credited to AI security institutes, each work once", path=PUBLICATIONS_FEED_PATH, page=PUBLICATIONS_PATH)
+    topics = dataset["vocabularies"]["topic"]
+    entries = [publication_entry(work) | {"categories": [(topic, topics[topic]["label"]) for topic in work["topics"]]} for work in publication_works(published)]
+    return atom_feed(dataset, entries, feed_id=PUBLICATIONS_FEED_ID, title=f"{dataset['title']}: publications",
+                     subtitle="Publications by AI security institutes, newest first", path=PUBLICATIONS_FEED_PATH, page=PUBLICATIONS_PATH)
 
 
 CFF_HEADER = "# Generated from data/aisi.json by scripts/build.py --update-readme; do not edit.\n"

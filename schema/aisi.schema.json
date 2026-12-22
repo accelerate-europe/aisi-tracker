@@ -241,7 +241,8 @@
             "testing_capacity",
             "model_access",
             "staffing_model",
-            "membership_body"
+            "membership_body",
+            "topic"
           ],
           "additionalProperties": false,
           "properties": {
@@ -388,6 +389,39 @@
                 }
               },
               "description": "Function codes for claims of kind function (institutes, and related bodies through body_id) and for institutes[].functions, in display order, each with its label, test (definition), reader's sentence (summary) and group. Provisional (dataset.provisional): codes may be added, split, renamed or removed in a minor version, with a changelog line; a retired code stays with deprecated and replaced_by."
+            },
+            "topic": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "pattern": "^(?!none$)[a-z_]+$"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "definition",
+                  "source_heading"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "definition": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "What a work with this topic is about, in one line."
+                  },
+                  "source_heading": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The published heading the topic is taken from, with its report and section."
+                  }
+                }
+              },
+              "description": "Topic codes for institutes[].outputs[].topics, in display order, each with its short label, definition and source heading. Provisional (dataset.provisional)."
             },
             "development": {
               "type": "object",
@@ -2192,7 +2226,8 @@
                 "lineage",
                 "attribution",
                 "qualifies_as",
-                "qualification_note"
+                "qualification_note",
+                "topics"
               ],
               "properties": {
                 "date": {
@@ -2228,6 +2263,22 @@
                   "minLength": 1,
                   "pattern": "\\S",
                   "description": "Authored: why this output shows no function, given exactly when functions is empty."
+                },
+                "topics": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Authored: what the work is about, as codes of dataset.vocabularies.topic in its order, or the single entry 'none' for a work with no topic of its own: about something none of them covers, about AI safety, evaluation or governance in general, or about four or more of them side by side. Two at most, or three with the reason in topics_note. Validation refuses an output without it, and different topics on two outputs of one lineage. How to choose: docs/research-passes.md, Topics."
+                },
+                "topics_note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "description": "Authored: why this output has three topics, given exactly when it has three."
                 },
                 "source_ids": {
                   "$ref": "#/$defs/source_ids_required"

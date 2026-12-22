@@ -20,10 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def sample():
     def output(lineage, day, title=None, **extra):
         return {"lineage": lineage, "title": title or lineage, "date": "2020-01-01",
-                "credit": {"institute_id": "a", "date": day}, "source_ids": ["first", "second"], **extra}
+                "credit": {"institute_id": "a", "date": day}, "source_ids": ["first", "second"], "topics": ["none"], **extra}
 
     return {
-        "dataset": {"title": "Test tracker", "publisher": "Test publisher", "license": "CC BY 4.0", "display": {"developments": []}},
+        "dataset": {"title": "Test tracker", "publisher": "Test publisher", "license": "CC BY 4.0", "display": {"developments": []},
+                    "vocabularies": {"topic": {"cyber": {"label": "Cyber", "definition": "On cyber."}, "safeguards": {"label": "Safeguards", "definition": "On safeguards."}}}},
         "changelog": [{"version": "1.0.0", "date": "2026-12-01", "summary": "Release.", "changes": ["Change."]}],
         "jurisdictions": [{"id": "AT", "name": "Austria"}, {"id": "GB", "name": "United Kingdom"}],
         "institutes": [
@@ -433,8 +434,8 @@ def joint_sample():
     for institute in data["institutes"]:
         institute["outputs"] = [{"attribution": "own_publication", "type": "report"} | o for o in institute["outputs"] if o["credit"]]
     a, b = (institute["outputs"] for institute in data["institutes"])
-    a[1] |= {"lineage": "joint", "attribution": "named_contributor", "credit": {"institute_id": "a", "date": "2026-11-20"}, "source_ids": ["second"]}
-    b[0] |= {"lineage": "joint", "type": "joint_testing", "credit": {"institute_id": "b", "date": "2026-11-10"}}
+    a[1] |= {"lineage": "joint", "attribution": "named_contributor", "credit": {"institute_id": "a", "date": "2026-11-20"}, "source_ids": ["second"], "topics": ["cyber", "safeguards"]}
+    b[0] |= {"lineage": "joint", "type": "joint_testing", "credit": {"institute_id": "b", "date": "2026-11-10"}, "topics": ["cyber", "safeguards"]}
     return data
 
 
@@ -468,7 +469,10 @@ def test_publications_page_and_feed_pass_the_gate_and_mutations_fail(tmp_path):
     entries = {e["id"] for e in agent_files.feed_entries(data) if e["kind"] == "publication"}
     assert entries & set(re.findall(r"<id>([^<]*)</id>", feed))  # one work, one id in both feeds
     for name, old, new in (("publications.html", 'data-lineage="joint"', 'data-lineage="z-2"'), ("publications.html", 'datetime="2026-11-10"', 'datetime="2026-11-20"'),
-                           ("publications.html", 'data-institutes="b a"', 'data-institutes="b"'), ("publications.html", '<option value="b"', '<option value="c"'),
+                           ("publications.html", 'data-institute="b a"', 'data-institute="b"'), ("publications.html", 'data-filter="institute" value="b"', 'data-filter="institute" value="c"'),
+                           ("publications.html", 'id="p-joint"', 'id="p-other"'),
+                           ("publications.html", 'data-topic="cyber safeguards"', 'data-topic="cyber"'), ("publications.html", " · Cyber, Safeguards<", "<"),
+                           ("publications.html", 'data-filter="topic" value="safeguards"', 'data-filter="topic" value="none"'), ("publications.xml", 'category term="cyber"', 'category term="other"'),
                            ("publications.xml", "publication/b/joint", "publication/b/other")):
         text = page if name.endswith("html") else feed
         assert old in text, old

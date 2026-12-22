@@ -255,7 +255,8 @@ def test_functions_schema_allows_optional_unique_strings_in_authored_and_downloa
     for schema in (download, authored_schema(download, strict=True)):
         node = schema["properties"]["institutes"]["items"]["properties"]["outputs"]["items"]
         validator = Draft202012Validator({**node, "$defs": schema["$defs"]})
-        assert validator.is_valid(output(**judgement)) is valid
+        assert validator.is_valid(output(topics=["none"], **judgement)) is valid
+        assert not validator.is_valid(output(**judgement)) and not validator.is_valid(output(topics=[], **judgement))  # topics are required
 
 
 def test_provisional_path_and_published_judgement(dataset):
@@ -374,3 +375,30 @@ def test_signed_agreements_listed_once_in_date_order(fragment):
 def test_no_credited_output_means_no_warning_lines(fragment):
     fragment["institutes"][0]["outputs"] = []
     assert gaps.report_lines(gaps.function_gaps(fragment)) == []
+
+
+TOPICS = {"cyber": {}, "influence": {}, "reliability": {}, "safeguards": {}}
+
+
+@pytest.mark.parametrize("fields, error", [
+    ({"topics": ["none"]}, None),
+    ({"topics": ["cyber", "safeguards"]}, None),
+    ({"topics": ["cyber", "influence", "safeguards"], "topics_note": "It tests each."}, None),
+    ({}, "no topics"),
+    ({"topics": []}, "no topics"),
+    ({"topics": ["none", "cyber"]}, "stands alone"),
+    ({"topics": ["weather"]}, "not in dataset.vocabularies.topic"),
+    ({"topics": ["safeguards", "cyber"]}, "vocabulary order"),
+    ({"topics": ["cyber", "influence", "safeguards"]}, "topics_note"),
+    ({"topics": ["cyber"], "topics_note": "Unneeded."}, "topics_note"),
+])
+def test_every_output_states_its_topics(fields, error):
+    data = {"dataset": {"vocabularies": {"topic": TOPICS}}, "institutes": [{"id": "test", "outputs": [output(**fields)]}]}
+    errors = claim_checks.check_topics(data)
+    assert [error in e for e in errors] == ([True] if error else [])
+
+
+def test_one_work_has_one_set_of_topics():
+    data = {"dataset": {"vocabularies": {"topic": TOPICS}},
+            "institutes": [{"id": "a", "outputs": [output(topics=["cyber"])]}, {"id": "b", "outputs": [output(topics=["none"])]}]}
+    assert ["differ from a's record" in e for e in claim_checks.check_topics(data)] == [True]

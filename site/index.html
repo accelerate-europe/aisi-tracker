@@ -116,7 +116,7 @@
  * Filters: the table's Status select defaults to Has or considers one (every status except none identified); the count line reads "N of M states", or "N of M states and territories" while a territory is tracked; All includes every tracked state and territory.
  * Hero: the wordmark row, section bar and title block share one full-width --surface band, with content in the page measure; the sticky section bar keeps that colour. The band ends after the title block, and the first section sits on --ground. Method shares the head and footer bands. Title and quiet update date with the linked version ("Updated 4 Nov 2026 · v1.0.2"); the Atom feed of developments, publications and releases (feed.xml) is a head alternate link and linked from Developments, Publications, the footer and Data; no lede line; the first screen follows: Headline (only the counts bold, with their "of" and "more": "11 of 193", "5 more", as the owner's mock), Region chips beside the search, then Map and Region list (legend names only, their short definitions on hover, focus or tap); one map view, no population view.
  * Developments: the first item in News; its heading follows Headings. Entries at every width have a small, muted, normal-weight, single-line "date · states" label, then the sentence at body size and colour on the same left edge. A work's quoted title, here and in a map record's Latest, links to its document (published.work_link: a PDF, arXiv or DOI copy first, else its first document source) and that source carries no number (Citation links; owner, 6 Dec 2026). Ten entries, three open; earlier entries behind the control at the list's end, followed by the foot row: the feed symbol with "Feed", then the download icon at the right end (Downloads; check_page check_news_layout).
- * Publications: the item after Developments in News; its heading follows Headings. Credited outputs, ordered by credit date newest first, then institute display name, title, institute ID and lineage lexically ascending. Five entries stay open; a counted fold holds the earlier outputs within 30 days before the newest credit date when there are two or more of them (one shows with the five; Folds). Partial dates enter that fold only when their whole range fits before the earliest possible newest date; the first five are kept regardless of age. Each entry shares the Developments dateline, date then institute display name, with the title below linking to the work itself (its own document of that title, else its first own document, else its first source); an output that credits the institute as a named contributor names its first source's publisher instead, then ", with " and the institute's short form (owner, 3 Dec 2026: never the crediting institute as byline), unless the institute published it itself; the feed entry's title uses the same name; a title in another language shows the English title its own document records, the one the Developments line uses, alone, in summary text (Naming); long names wrap on phones. The heading stands alone: no (i), no dotted word and no introduction, as the list shows what it holds (22 Dec 2026). The list ends with its fold control and foot row (Downloads), whose left end links to every publication on a page of its own (publications.html; owner, 22 Dec 2026): each work once with all its institutes, by month, newest first, the original title under its English one, the whole list open in the saved page; the filters (institute, kind, title search) need the script and keep their state in the address, so an institute's page links to its own part. Its feed lists the same works (scripts/publications_page.py, display.publication_works).
+ * Publications: the item after Developments in News; its heading follows Headings. Credited outputs, ordered by credit date newest first, then institute display name, title, institute ID and lineage lexically ascending. Five entries stay open; a counted fold holds the earlier outputs within 30 days before the newest credit date when there are two or more of them (one shows with the five; Folds). Partial dates enter that fold only when their whole range fits before the earliest possible newest date; the first five are kept regardless of age. Each entry shares the Developments dateline, date then institute display name, with the title below linking to the work itself (its own document of that title, else its first own document, else its first source); an output that credits the institute as a named contributor names its first source's publisher instead, then ", with " and the institute's short form (owner, 3 Dec 2026: never the crediting institute as byline), unless the institute published it itself; the feed entry's title uses the same name; a title in another language shows the English title its own document records, the one the Developments line uses, alone, in summary text (Naming); long names wrap on phones. The heading stands alone: no (i), no dotted word and no introduction, as the list shows what it holds (22 Dec 2026). The list ends with its fold control and foot row (Downloads), whose left end links to every publication on a page of its own (publications.html; owner, 22 Dec 2026): each work once with all its institutes, by month, newest first, the original title under its English one, its topics last in the small line, the whole list open in the saved page; two rows of toggle buttons filter it, topics and institutes, several at once ("or" within a row, "and" between the rows), each with the number of works it would leave beside the other row's choice, one that would leave none off but in its place; a phone scrolls each row sideways; there is no title search, since the browser's own search and the command palette find a title (owner, 22 Dec 2026). The filters need the script and keep their state in the address, so an institute's page links to its own part, and every work has an address of its own, which shows it whatever the filters. Its feed lists the same works (scripts/publications_page.py, display.publication_works).
  * Download placement: a download control ends at its container's right content edge, within 1px: the section foot, card foot (full and mini), Data file row, menu or palette row. Full cards and mini cards link to the state's API file, labelled "JSON, for scripts and research". Data, menu and palette downloads are full-width text rows; their text and Data's leading symbol stay in reading order inside that row. The compact map record has no download; its Full record link reaches the card (check_page check_state_download_buttons).
  * Focus: one style, the neutral --highlight-fill tint: keyboard focus on a text control other than the wordmark (link, text button, disclosure, tooltip term or value; table headers keep their label underline and ring) shows the tint behind it and a 2px underline in --focus, the page ink (the tint alone is under 3:1 on the ground; the underline is at least 3:1 in both themes); the wordmark uses only an ink outline; a region tab shows the tint alone, as its underline means selected (owner, 5 Nov 2026), and so do the current section or group link and a download row, which keep their own marker (sweep finding 16); boxed controls (buttons, fields) keep their own edge; a heading or other non-control target that a section bar, group row, anchor or palette jump focuses (the Definition paragraph too) shows no ring, only the tint, fading after about 1.5s where motion is allowed; forced colours keep a system outline (check_page shared_links).
  * Arrival: a card reached by a shared link takes the --highlight-fill tint, as a jumped-to heading does, and no outline; every jump (section bar, group rows, palette, in-page link) lands through one function, which focuses the card or heading and so gives it the tint (check_page shared_links); the tint lasts while it is the target, also after the page script takes over, and the card takes keyboard focus; arrival opens only the fold that holds the target (Folds, part 4); motion only adds a brief stronger neutral tint settling into the tint (owner, 5 Nov 2026). A jumped-to heading's tint hugs its text, whatever sits beside it (an (i) stays outside), the map record's name included; a paragraph keeps its block (10 Dec 2026, on the owner's note of an inconsistency; check_page check_arrival_tint_width).
@@ -124,7 +124,7 @@
  * Fold forms (owner, 4 Dec 2026, "Two forms", "make both folding and unfolding visually consistent"): a fold inside a block is an inline fold, its label in muted meta with the fold mark right after it (Quote, N sources, Show earlier (N), The N partners, How this is coded or chosen); a fold whose summary is a whole row is an accordion row, its heading, any count in muted ink and the fold mark at the far right (Version history, the Method fold (owner, 4 Dec 2026), the region panels, mini cards, and the grouped Functions and Funding rows, whose fold mark has its own narrow track). At 360px and narrower the phone Functions rows have no fold mark, as their columns leave no room; the row stays a button with aria-expanded and keeps its open-row highlight (owner, 4 Dec 2026). Counts read "N noun" in muted ink, never in parentheses, except a fold of records, whose label ends in its count in parentheses ("Show earlier publications (60)"; owner, 16 Dec 2026, item 60), and the related-bodies lists after their first three ("Other AI Act bodies (13)", "Other bodies (4)"; owner, 16 Dec 2026, item 60); "N of M" only where a filter or a part shows a subset of a whole. Every fold has one look (owner, 14 Dec 2026): + while closed and − while open, drawn in one square box that is neither moved nor turned, so the mark keeps its place, and no mark animates its change (owner, 10 Dec 2026, sweep finding 11). A select keeps its small arrow: it is no fold. The world table's Show all resets a filter and stays a link in link style (check_page check_fold_forms).
  * Toggle rows (owner, 16 Dec 2026, item 43): a record's toggles ("Source statement", "Note on this record") sit side by side on one row, each keeping its target; what they open stacks under the row in toggle order, and on a narrow screen the second wraps with the stacked spacing. A list of folds (the chart's records) is no record and keeps one per line.
  * Folds (owner, 18 Nov 2026, "one rule, all four"): (1) a source list of more than three sits behind a counted fold, "N sources", and lists only the sources cited in the part it belongs to (a funding row's records number their own sources); three or fewer may stay open. (2) A fold's label names what is inside and carries a count whenever it hides a list ("Funding and staff records", "The 13 partners", "The 4 members", "About" and the name for a single body, "Version history" with its muted "14 versions"). A fold of time-ordered records reads "Show earlier X (n)", the count last ("Show earlier steps (3)", "Show earlier entries (5)", "Show earlier publications (60)", "Show earlier (7)" in News); it hides at least two records (owner, 16 Dec 2026, item 60). (3) A list of like items shows three, then a counted control or "and N more" when two or more would be hidden (the AI Act authorities with role sentences of their own, Other bodies, the Members and Partners lines); nothing is cut without a count. Publications uses its own five-entry limit (Publications). One rule for every counted fold of like records (owner, 17 Dec 2026), among them Publications, Developments, a state page's earlier and other funding or staff records and its sources on record: a fold appears only when it hides two records or more; with one, that one shows. A row's evidence fold, which holds one function's own entries, is not a list fold. (4) Every fold starts closed; a link opens the fold that holds its target, and the folds around it, and no other; a fold the reader opened stays open while they are on the page. (5) A fold adds content beyond its line: at least three new content words, a new number, a figure, a link with a new content word or destination, or a button or other control with a new content word. A control that only repeats the line's words adds nothing, whatever it opens; put those links on the line itself. Compare a summary or block-level button with its own text; an inline control shares its line's surrounding text, excluding other blocks (check_page check_fold_value); reading a sweep also judges whether that addition is useful (docs/release.md#reading-a-sweep).
- * Command palette: Cmd+K on a Mac, Ctrl+K elsewhere, and "/" outside a text field open one modal dialog over the page, without moving it (a floating surface, wider than a menu, fading in only): the page's search field, then rows grouped under small muted labels, States and territories (status mark and region, as the map search), Sections (the Anchors), Regions (as the tabs) and Actions (the two theme states other than the current one, each its own row, the full JSON and states CSV downloads, copy the citation); a row's search words name only where it goes, so a typed "light" never offers a row that leads elsewhere; an empty field lists Sections and Regions first; the matcher ignores case and accents and ranks a name's start, a word's start, an institute's name, short form or former name (marked formerly), then text inside, one ranking shared by both searches; unmodified arrows, Home, End and Enter (never during input-method composition) work it without the mouse, the hovered or current row takes --highlight-fill, focus stays in the field and Esc returns it to where it was; a quiet ⌘K (or Ctrl K) hint at the map search's right end, none on touch screens and phones; a state's page has the same dialog and keys and no visible opener, its rows the commands that apply there (one command list says which page each belongs to): On this page (the page's sections), Actions (this record's JSON, Suggest a correction, the theme rows, copy the citation, the link back, Full method, Follow news), Main page (the Anchors, as links to the tracker's page) and States and territories (every other state, each to its own page), the last two from one small file fetched when the palette first opens; filters, the map's regions, the table and the full downloads stay on the tracker's page; without scripting nothing shows.
+ * Command palette: Cmd+K on a Mac, Ctrl+K elsewhere, and "/" outside a text field open one modal dialog over the page, without moving it (a floating surface, wider than a menu, fading in only): the page's search field, then rows grouped under small muted labels, States and territories (status mark and region, as the map search), Sections (the Anchors), Regions (as the tabs) and Actions (the two theme states other than the current one, each its own row, the full JSON and states CSV downloads, copy the citation); a row's search words name only where it goes, so a typed "light" never offers a row that leads elsewhere; an empty field lists Sections and Regions first; the matcher ignores case and accents and ranks a name's start, a word's start, an institute's name, short form or former name (marked formerly), then text inside, one ranking shared by both searches; unmodified arrows, Home, End and Enter (never during input-method composition) work it without the mouse, the hovered or current row takes --highlight-fill, focus stays in the field and Esc returns it to where it was; a quiet ⌘K (or Ctrl K) hint at the map search's right end, none on touch screens and phones; a state's page has the same dialog and keys and no visible opener, its rows the commands that apply there (one command list says which page each belongs to): On this page (the page's sections), Actions (this record's JSON, Suggest a correction, the theme rows, copy the citation, the link back, Full method, Follow news), Main page (the Anchors, as links to the tracker's page) and States and territories (every other state, each to its own page), the last two from one small file fetched when the palette first opens; Full method (its rules On this page) and Publications have the same dialog; on every page that file also gives Other pages (Publications, Full method, State pages, version history, corrections, the feeds, the API) and, once something is typed, Publications by title or institute, each to its entry on the Publications page, Method rules and Downloads, ten at most of each, the publications after every other row found (owner, 22 Dec 2026); filters, the map's regions and the table stay on the tracker's page; without scripting nothing shows.
  */
 /* Fonts: Inter and Source Sans 3, vendored under assets/fonts (SIL OFL 1.1, assets/LICENSES.txt) in the subsets and weights Google Fonts serves, so the page loads nothing from another origin. */
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/inter-v20-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
@@ -382,7 +382,6 @@ a.url { overflow-wrap: anywhere; } /* an address shown as its own text has no sp
 @media (width <= 460px) { .secnav.scrolled .navtitle { display: none; } } /* up to 460px the bar holds the five items alone, then also the theme toggle, one row with enlarged text */
 @media (width <= 700px) { .navtitle .long { display: none; } .navtitle .short { display: inline; } }
 .full-method .secnav .navtitle { display: inline-flex; } /* the Method page always keeps its link back to the tracker */
-@media (width <= 430px) { :root[data-js] .full-method .secnav .btn.theme-toggle { display: inline-flex; } } /* the short title beside the theme toggle, so the row fits with enlarged text */
 /* Group rows: links follow Navigation and Section bar; placement follows Sticky reading heads above.
    Its ground reaches past its box: up to the bar, so a rounded bar height leaves no strip of text between them, and
    sideways by the arrival tint's spread, so a card reached by a link shows no tint beside the row (check_page check_group_row_cover). */
@@ -1085,9 +1084,6 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 .fund-row:focus-visible { outline: var(--rule-strong) solid var(--focus); outline-offset: var(--rule-strong); }
 .fund-identity, .fund-measure { grid-row: 1; min-width: 0; padding-block: var(--sp-2); position: relative; z-index: 1; pointer-events: none; align-self: center; }
 :is(.fund-identity, .fund-measure, .fn-phone-country) :is(a, [tabindex]) { pointer-events: auto; }
-.row-name { text-decoration-line: none; }
-.row-name:focus-visible { text-decoration-line: underline; }
-@media (hover: hover) { .row-name:hover { text-decoration-line: underline; } }
 .fund-identity { grid-column: 1; padding-left: var(--sp-2); }
 .fund-identity h4 { font: var(--type-body); white-space: nowrap; }
 .fund-measure { display: grid; grid-template-columns: subgrid; gap: 0 var(--sp-2); align-content: start; align-items: first baseline; }
@@ -1431,7 +1427,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     <p class="headline" id="headline"></p>
     <div class="maptools">
       <div class="region-chips" id="region-chips" role="group" aria-label="Region"></div>
-      <div class="map-search"><span class="search ico i-search"><input class="field" id="map-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="map-search-list" placeholder="Find a state" aria-label="Find a state" autocomplete="off"><button type="button" class="palette-hint" id="palette-open" tabindex="-1" aria-label="Find a state, section or action" aria-keyshortcuts="Meta+K Control+K /"><kbd class="k-mac">⌘K</kbd><kbd class="k-other">Ctrl K</kbd></button></span>
+      <div class="map-search"><span class="search ico i-search"><input class="field" id="map-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="map-search-list" placeholder="Find a state" aria-label="Find a state" autocomplete="off"><button type="button" class="palette-hint" id="palette-open" tabindex="-1" aria-label="Find a state, publication, section or action" aria-keyshortcuts="Meta+K Control+K /"><kbd class="k-mac">⌘K</kbd><kbd class="k-other">Ctrl K</kbd></button></span>
         <ul class="suggest" id="map-search-list" role="listbox" aria-label="States and territories" hidden></ul><p class="suggest suggest-empty" id="map-search-empty" role="status" hidden></p></div>
     </div>
     <div class="explore">
@@ -1559,8 +1555,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   </div>
 </div></footer>
 <span id="opens-new-tab" hidden>opens in a new tab</span>
-<dialog class="palette" id="palette" aria-modal="true" aria-label="Find a state, section or action">
-  <div class="palette-field"><span class="search ico i-search"><input class="field" id="palette-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="palette-list" placeholder="Find a state, section or action" aria-label="Find a state, section or action" autocomplete="off" spellcheck="false"></span></div>
+<dialog class="palette" id="palette" data-states="state/palette.json" aria-modal="true" aria-label="Find a state, publication, section or action">
+  <div class="palette-field"><span class="search ico i-search"><input class="field" id="palette-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="palette-list" placeholder="Find a state, publication, section or action" aria-label="Find a state, publication, section or action" autocomplete="off" spellcheck="false"></span></div>
   <div class="palette-list" id="palette-list" role="listbox" aria-label="Results"></div>
   <p class="palette-empty" id="palette-empty" role="status" hidden></p>
   <p class="palette-keys" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></p>
@@ -2322,7 +2318,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // One command list, each command with the page it applies to; a row whose command its page does not have is never drawn.
   var PALETTE_COMMANDS = [
     ["sections", "both"], ["states", "both"], ["theme", "both"], ["cite", "both"],
-    ["regions", "main"], ["data-files", "main"], // the map's region views and the full downloads belong to the tracker's page
+    ["pages", "both"], ["works", "both"], ["rules", "both"], ["downloads", "both"], // the rest of the site, from the palette file (siteRows)
+    ["regions", "main"], ["data-files", "main"], // the map's region views and the two downloads listed before anything is typed belong to the tracker's page
     ["main-sections", "state"], ["record-json", "state"], ["correction", "state"], ["back", "state"], ["method", "state"], ["feed", "state"]
   ];
   function paletteHas(command, where) { return PALETTE_COMMANDS.some(function (c) { return c[0] === command && (c[1] === "both" || c[1] === where); }); }
@@ -2443,32 +2440,60 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // refill: the page's rows have changed (a state page's list of states has arrived); an open list keeps what is typed.
     return { prime: primeIdle, refill: function () { if (box.open) fill(rows[act] && rows[act].id); else primed = null; } }; // the chosen row stays chosen
   }
-  // A state page's palette (scripts/state_pages.py calls it): the page's sections and the links of its link line and foot are
+  // The palette file (scripts/state_pages.py), fetched once, when a page's palette first opens, so no page loads it unasked.
+  var SITE_GROUPS = { pages: "Other pages", works: "Publications", rules: "Method rules", downloads: "Downloads" };
+  function paletteFile(box, arrived) {
+    if (paletteFile.asked || !box.dataset.states) return; paletteFile.asked = true;
+    fetch(box.dataset.states, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(arrived, function () {}); // asks again each time: a page outside the state folder does not know the file's version
+  }
+  // What the rest of the site holds, the same on every page: its pages and feeds, and, once something is typed, every publication,
+  // Method rule and download. drawn: the addresses the page's own rows lead to, not offered twice. A page's own address is left out.
+  function siteRows(data, root, s, drawn) {
+    if (!data || !data.pages) return [];
+    var out = [], at = location.href.split("#")[0].replace(/index\.html$/, "");
+    function go(path) { var to = new URL(root + path, location.href).href; if (to.split("#")[0].replace(/index\.html$/, "") === at && to.indexOf("#") > -1) location.hash = to.split("#")[1]; else location.href = to; }
+    function add(command, list, cap, behind) { // behind: past the last rank a match can have, so these rows follow every other row found
+      var hits = list.map(function (x, n) { var m = s ? matchRank(x.name, x.others.map(function (t) { return { text: t }; }), s) : { rank: 0 }; return m && { x: x, rank: m.rank, n: n }; }).filter(Boolean);
+      hits.sort(function (a, b) { return a.rank - b.rank || a.n - b.n; }).slice(0, cap).forEach(function (h) {
+        out.push({ id: command + "-" + h.x.path, command: command, group: command, name: h.x.name, meta: h.x.meta || "", rank: h.rank + (behind || 0), n: h.n, run: function () { if (h.x.file) { var a = el("a"); a.href = root + h.x.path; a.download = ""; document.body.appendChild(a); a.click(); a.remove(); } else go(h.x.path); } });
+      });
+    }
+    add("pages", data.pages.map(function (x) { return { name: x[0], path: x[1], others: [x[2]] }; }).filter(function (x) { var to = new URL(root + x.path, location.href).href; return to.replace(/index\.html$/, "") !== at && drawn.indexOf(to) < 0; }), 99);
+    if (!s) return out;
+    add("works", data.works.map(function (x) { return { name: x[0], path: "publications.html#p-" + x[1], meta: x[2], others: [x[2]].concat(x[3] || []) }; }), 10, 5);
+    if (!document.querySelector("body.method-page")) add("rules", data.rules.map(function (x) { return { name: x[0], path: "method.html#" + x[1], others: ["method rule"] }; }), 10);
+    add("downloads", data.downloads.map(function (x) { return { name: x[0], path: x[1], meta: x[1].split("/").pop(), file: true, others: ["download data", x[1]] }; }).filter(function (x) { return drawn.indexOf(new URL(root + x.path, location.href).href) < 0; }), 10);
+    return out;
+  }
+  // A state page's palette (scripts/state_pages.py calls it), and that of Full method and Publications: the page's sections and the links of its link line and foot are
   // its commands, every state leads to its own page, and the tracker page's sections are links to it. The list of states and
   // of those sections is one small file, fetched when the palette first opens; until it is there, and if it never comes,
   // the page's own commands and a link to the tracker's page stand, and no row is taken away when it arrives.
   function statePalette() {
     var box = $("palette"); if (!box) return;
-    var root = box.dataset.root || "", data = null, asked = false, here = document.querySelector(".state-head[data-j]");
+    var root = box.dataset.root || "", data = null, here = document.querySelector(".state-head[data-j]");
     var feed = document.querySelector("footer .foot-feed");
     function go(href) { location.href = href; }
     function link(command, keys, a) { // a link of the page's link line, by the command its data-command names
       a = a || document.querySelector('.state-actions a[data-command="' + command + '"]');
-      return a ? [{ id: command, command: command, group: "actions", name: a.textContent.trim(), keys: [keys], run: function () { a.click(); } }] : []; }
+      return a ? [{ id: command, command: command, group: "actions", name: a.textContent.trim(), keys: [keys], href: a.href, run: function () { a.click(); } }] : []; }
     var palette = installPalette({
       where: "state",
-      groups: { page: "On this page", actions: "Actions", main: "Main page", states: "States and territories" },
-      order: function (typed) { return typed ? ["states", "page", "main", "actions"] : ["page", "actions", "main", "states"]; },
+      groups: { page: "On this page", actions: "Actions", pages: SITE_GROUPS.pages, main: "Main page", states: "States and territories", works: SITE_GROUPS.works, rules: SITE_GROUPS.rules, downloads: SITE_GROUPS.downloads },
+      order: function (typed) { return typed ? ["states", "page", "main", "pages", "works", "rules", "downloads", "actions"] : ["page", "actions", "pages", "main", "states"]; },
       rows: function (text, s, common) {
-        var out = [].map.call(document.querySelectorAll(".state-nav .group-links a"), function (a) {
+        var out = [].map.call(document.querySelectorAll("body.method-page main section[id] > h2"), function (h) {
+          var id = h.parentNode.id; return { id: "s-" + id, command: "sections", group: "page", name: h.textContent.trim(), keys: [id], run: function () { location.hash = id; } };
+        }).concat([].map.call(document.querySelectorAll(".state-nav .group-links a"), function (a) {
           var id = a.getAttribute("href").slice(1), h = $(id) && $(id).querySelector("h2");
           return { id: "s-" + id, command: "sections", group: "page", name: h ? h.textContent.trim() : a.textContent.trim(), keys: [id, a.textContent], run: function () { a.click(); } };
-        });
+        }));
         out = out.concat(link("record-json", "download json data record"), link("correction", "correct correction error report"), common.theme(), common.cite(),
           link("back", "main page tracker back"), link("method", "method rules definition"), link("feed", "feed follow news atom rss", feed));
         // The tracker's page itself: there before the file is, and after, so a row chosen while the file loads stays where it was.
         out.push({ id: "m-top", command: "main-sections", group: "main", name: "All states and sections", keys: ["main page tracker states"], run: function () { go(root + "index.html"); } });
         if (!data) return out;
+        out = out.concat(siteRows(data, root, s, out.map(function (r) { return r.href; })));
         data.sections.forEach(function (x) { out.push({ id: "m-" + x[1], command: "main-sections", group: "main", name: x[0], meta: x[2] !== x[0] ? x[2] : "", keys: [x[1]], run: function () { go(root + "index.html#" + x[1]); } }); });
         var hits = data.states.map(function (x, n) { var m = s ? matchRank(x.name, x.others, s) : { rank: 0, via: null }; return m && { x: x, rank: m.rank, via: m.via, n: n }; }).filter(Boolean);
         if (s) hits = hits.sort(function (a, b) { return a.rank - b.rank || a.n - b.n; }).slice(0, 10);
@@ -2479,12 +2504,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         return out;
       },
       opened: function () {
-        if (asked || !box.dataset.states) return; asked = true;
-        fetch(box.dataset.states).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) {
+        paletteFile(box, function (d) {
           d.states = d.states.filter(function (x) { return !here || x.id !== here.dataset.j; }); // this page's own state is where the reader is
           d.states.forEach(function (x) { x.others = x.others.map(function (o) { return { text: o[0], note: o[1] || "" }; }); });
           data = d; palette.refill();
-        }, function () {});
+        });
       }
     });
     if (palette) palette.prime();
@@ -3981,9 +4005,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     else { card.appendChild(el("p", "running-text", prose(rest))); citeTarget(card.lastElementChild).appendChild(cite(unique(fieldCitations(j, ["finding"]).concat(namedBodySources(j))))); }
     // The state's own page: the first thing under the finding, so it shows as soon as the card is open (owner, 13 Dec 2026); the head is the fold's control and carries no link.
     if (!STATE_PAGES && PAGES_LISTED) { var page = pageLink(j, "standalone"); card.appendChild(el("p", "card-page")).appendChild(page); }
+    function draw(name) { var drawn = parts && parts[name] && parts[name](cite); if (drawn) card.appendChild(drawn); }
+    draw("@framework"); // a state outside the EU: its dated lines, before the bodies as on the page (an EU member's authorities are its related bodies)
     nonIdentifiedBodies(j, cite, m).forEach(function (group) { card.appendChild(group); });
     // A state's page follows its related bodies with who covers each function, then its news: drawn, and numbered, in that order.
-    ["@coverage", "@developments"].forEach(function (name) { var drawn = parts && parts[name] && parts[name](cite); if (drawn) card.appendChild(drawn); });
+    ["@coverage", "@developments"].forEach(draw);
     var how = howWeChecked(j, cite); if (how) card.appendChild(how);
     appendUncited(order, recordSources(j), S);
     var foot = sourceFooter(j, m, order, S, how); foot.appendChild(stateDownload(j, m)); card.appendChild(foot); // a mini card's download sits in its fold, never in the summary row
@@ -5475,7 +5501,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var primePalette = null; // set by the palette, once its list can be built
     // The tracker page's palette: states, sections, regions and page actions, over the data already drawn (the dialog is installPalette's).
     (function () {
-      var SECTIONS = mainSections();
+      var SECTIONS = mainSections(), site = null; // site: the palette file, once it is there
       function heading(id) { var h = $(id); return h && /^H[1-6]$/.test(h.tagName) ? h.textContent.trim() : ""; }
       function items(common) {
         var out = [];
@@ -5484,7 +5510,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         out = out.concat(common.theme());
         [["aisi.json", "json"], ["jurisdictions.csv", "csv"]].forEach(function (f) { // the full downloads, through their links under Data
           var a = document.querySelector('#downloads a[href="data/' + f[0] + '"]'), t = a && a.querySelector(".dl-title");
-          if (t) out.push({ id: "d-" + f[0], command: "data-files", group: "actions", name: "Download " + t.textContent.charAt(0).toLowerCase() + t.textContent.slice(1), meta: f[0], keys: ["download data " + f[1]], run: function () { a.click(); } });
+          if (t) out.push({ id: "d-" + f[0], command: "data-files", group: "actions", name: "Download " + t.textContent.charAt(0).toLowerCase() + t.textContent.slice(1), meta: f[0], keys: ["download data " + f[1]], href: a.href, run: function () { a.click(); } });
         });
         return out.concat(common.cite());
       }
@@ -5503,12 +5529,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       }
       var palette = installPalette({
         where: "main",
-        groups: { states: "States and territories", sections: "Sections", regions: "Regions", actions: "Actions" },
+        groups: { states: "States and territories", sections: "Sections", regions: "Regions", pages: SITE_GROUPS.pages, actions: "Actions", works: SITE_GROUPS.works, rules: SITE_GROUPS.rules, downloads: SITE_GROUPS.downloads },
         // Empty: Sections and Regions first. Typed: the group with the best match first, ties in this order.
-        order: function (typed) { return typed ? ["states", "sections", "regions", "actions"] : ["sections", "regions", "actions", "states"]; },
+        order: function (typed) { return typed ? ["states", "sections", "pages", "regions", "works", "rules", "downloads", "actions"] : ["sections", "regions", "pages", "actions", "states"]; },
         rows: function (text, s, common) {
-          return items(common).concat((s ? findStates(text).slice(0, 10) : SEARCHABLE.map(function (x, n) { return { j: x.j, rank: 0, n: n }; })).map(stateRow));
-        }
+          var own = items(common);
+          return own.concat(siteRows(site, "", s, own.map(function (r) { return r.href; })), (s ? findStates(text).slice(0, 10) : SEARCHABLE.map(function (x, n) { return { j: x.j, rank: 0, n: n }; })).map(stateRow));
+        },
+        opened: function () { paletteFile($("palette"), function (d) { site = d; palette.refill(); }); }
       });
       if (palette) primePalette = palette.prime;
     })();
@@ -5845,7 +5873,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
               li.dataset.institute = i.id; li.dataset.name = place; button.type = "button"; line.appendChild(button); li.appendChild(line);
               button.setAttribute("aria-label", FN_COPY.show.replace("{country}", place).replace("{institute}", displayName(i)));
               button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-controls", "fn-phone-detail-" + i.id);
-              var country = el("span", "fn-phone-country"); country.appendChild(rowName(J[i.jurisdiction_id])); line.appendChild(country);
+              var country = el("span", "fn-phone-country quiet-links"); country.appendChild(rowName(J[i.jurisdiction_id])); line.appendChild(country);
               groups.forEach(function (group, n) {
                 var pips = el("span", "fn-pips"); pips.setAttribute("aria-hidden", "true"); pips.style.gridColumn = n + 2; pips.dataset.group = group;
                 columns.filter(function (code) { return vocab[code].group === group; }).forEach(function (code) { pips.appendChild(mark(rows[i.id][code].value, true)); }); line.appendChild(pips);
@@ -6512,7 +6540,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var record = select(i), row = el("li", "fund-item"); row.dataset.j = i.jurisdiction_id; row.dataset.institute = i.id; row.dataset.name = J[i.jurisdiction_id].name; /* sizes the opened row */
         if (kind === "budget") row.dataset.fundingId = record.id; else row.dataset.staffId = record.id;
         var line = row.appendChild(el("div", "row-head")), button = fundButton(i, row, kind); line.appendChild(button);
-        var identity = el("div", "fund-identity"); identity.appendChild(el("h4")).appendChild(rowName(J[i.jurisdiction_id])); line.appendChild(identity);
+        var identity = el("div", "fund-identity quiet-links"); identity.appendChild(el("h4")).appendChild(rowName(J[i.jurisdiction_id])); line.appendChild(identity);
         var measure = el("div", "fund-measure fund-" + kind); measure.appendChild(measureBar(record[field], maximum, kind === "budget" && record.commitment !== "adopted"));
         var value = el("div", "fund-value"), figure = el("strong"); figure.appendChild(fundFigure(record, kind));
         var citedFigure = el("span", "fund-figure cite-glue"); citedFigure.appendChild(figure); citedFigure.appendChild(fundRecords[i.id][kind].cite(kind === "budget" ? budgetCitations(record) : staffCitations(record))); value.appendChild(citedFigure);
