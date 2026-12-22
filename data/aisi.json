@@ -14808,18 +14808,6 @@
           "id": "related_bodies-ad23263ab86441ceb37b389b9340e068"
         },
         {
-          "name": "Federal Trade Commission",
-          "website": "https://www.ftc.gov/",
-          "role": "It enforces the platforms' duty to remove intimate images shared without consent, including those made or altered with AI.",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "us-pl-119-12",
-            "us-ftc-take-it-down"
-          ],
-          "kind": "other",
-          "id": "related_bodies-45b4bf0bd33c44a191617ffc1133afc7"
-        },
-        {
           "name": "President's Council of Advisors on Science and Technology",
           "website": "https://www.whitehouse.gov/ostp/presidents-council-of-advisors-on-science-and-technology/",
           "role": "Its members advise the President on the opportunities and challenges of new technologies.",
@@ -15013,19 +15001,13 @@
           },
           {
             "code": "regulatory_enforcement",
-            "bodies": [
-              {
-                "id": "bodies-7845f08f53354f33aadda84b1ea77092",
-                "body_id": "related_bodies-45b4bf0bd33c44a191617ffc1133afc7",
-                "name": "Federal Trade Commission",
-                "basis": "mandate",
-                "short": "FTC"
-              }
-            ],
+            "bodies": [],
             "source_ids": [
               "us-pl-119-12",
               "us-ftc-take-it-down"
-            ]
+            ],
+            "note": "The Federal Trade Commission is not listed because the rule it enforces covers all intimate images shared without consent, not only those made with AI.",
+            "searched": "The Take It Down Act and the Federal Trade Commission's releases on it; searches for a federal body that enforces rules on AI."
           },
           {
             "code": "regulatory_support",
@@ -16783,14 +16765,6 @@
                 "basis": "activity",
                 "name_en": "Ministry of Science and ICT",
                 "short": "MSIT"
-              },
-              {
-                "id": "bodies-568d4289795c4f05bfa385cc5d70ad27",
-                "body_id": "related_bodies-6e6af371f1d4400b94fec54d510cc41b",
-                "name": "한국정보통신기술협회",
-                "basis": "activity",
-                "name_en": "Telecommunications Technology Association",
-                "short": "TTA"
               }
             ],
             "source_ids": [
@@ -17826,7 +17800,8 @@
             "au-esafety-ai-companions-2026",
             "au-duty-of-care-2026",
             "au-esafety-codes-guidance-2026",
-            "au-online-safety-amendment-act-2026"
+            "au-online-safety-amendment-act-2026",
+            "au-esafety-nudify-direction-2026"
           ],
           "kind": "other",
           "id": "related_bodies-da72b30459f44acdab484e057a3c2ab9"
@@ -17988,12 +17963,13 @@
                 "id": "bodies-c970dfc9026a4763867c1181fb561b65",
                 "body_id": "related_bodies-da72b30459f44acdab484e057a3c2ab9",
                 "name": "eSafety Commissioner",
-                "basis": "mandate"
+                "basis": "activity"
               }
             ],
             "source_ids": [
               "au-online-safety-amendment-act-2026",
-              "au-duty-of-care-2026"
+              "au-esafety-nudify-direction-2026",
+              "au-esafety-codes-guidance-2026"
             ]
           },
           {
@@ -18729,7 +18705,9 @@
           "counts_as_aisi": false,
           "source_ids": [
             "tw-moj-ai-basic-act-2026",
-            "tw-moda-frontier-ai-cyber-policy-2026"
+            "tw-moda-frontier-ai-cyber-policy-2026",
+            "tw-moj-fraud-act-2026",
+            "tw-adi-ad-platform-fines-2026"
           ],
           "kind": "other",
           "id": "related_bodies-cd16ac73e6d042539af013b5b818f0e4"
@@ -19073,9 +19051,16 @@
           },
           {
             "code": "regulatory_enforcement",
-            "bodies": [],
-            "note": "The Ministry of Digital Affairs and the election commissions are not listed because their powers over AI-made images cover only advertisements on online platforms and elections.",
-            "searched": "The AI Basic Act, the act against fraud, the digital ministry's list of penalties, and the election and recall act; searches for a body that enforces rules on AI.",
+            "bodies": [
+              {
+                "id": "bodies-2a95433687624cab87ca9477c8d8f83f",
+                "body_id": "related_bodies-cd16ac73e6d042539af013b5b818f0e4",
+                "name": "Ministry of Digital Affairs",
+                "basis": "activity",
+                "short": "MODA"
+              }
+            ],
+            "note": "The election commissions are not listed because their fines for deepfakes left online cover elections only.",
             "source_ids": [
               "tw-moj-fraud-act-2026",
               "tw-adi-ad-platform-fines-2026",
@@ -175659,11 +175644,7 @@
               {
                 "code": "regulatory_enforcement"
               },
-              "bodies",
-              {
-                "id": "bodies-7845f08f53354f33aadda84b1ea77092"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -175706,22 +175687,7 @@
               {
                 "code": "regulatory_enforcement"
               },
-              "bodies",
-              {
-                "id": "bodies-7845f08f53354f33aadda84b1ea77092"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "US"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-45b4bf0bd33c44a191617ffc1133afc7"
-              },
-              "role"
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -180534,22 +180500,6 @@
                 "id": "bodies-a0a3465e975a432eae3a71eba6c95845"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "KR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "model_testing"
-              },
-              "bodies",
-              {
-                "id": "bodies-568d4289795c4f05bfa385cc5d70ad27"
-              },
-              "name"
             ]
           ],
           "accessed": "2026-12-22",
@@ -182320,6 +182270,28 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Unlawful Material Standards and Age-Restricted Material Codes: Requirements relating to ‘high impact’ generative AI services",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c970dfc9026a4763867c1181fb561b65"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -182559,7 +182531,33 @@
                 "id": "related_bodies-da72b30459f44acdab484e057a3c2ab9"
               },
               "role"
-            ],
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:55Z",
+        "sha256": "7f00cc5c74d8e45f24331c79a580b4f85ebb67bcb6110ad10c32de709469816e",
+        "text_sha256": "689a6f677570750e5735e7aa5c53fb367a94e4a5594cd0a0b4ae31da19f47264",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-esafety-nudify-direction-2026",
+      "url": "https://www.esafety.gov.au/newsroom/media-releases/esafety-takes-action-against-another-major-nudify-service-for-failing-to-protect-australian-children",
+      "title": "eSafety takes action against another major ‘nudify’ service for failing to protect Australian children",
+      "publisher": "eSafety Commissioner",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2026-05-20",
+      "archive_url": "https://web.archive.org/web/20260521040543/https://www.esafety.gov.au/newsroom/media-releases/esafety-takes-action-against-another-major-nudify-service-for-failing-to-protect-australian-children",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "eSafety has issued a formal Direction to Comply to one of the most popular ‘nudify’ services accessed in Australia, visited tens of thousands of times a month, giving the company 14 days to implement stronger protections to prevent children from accessing its service.",
+          "supports": [
             [
               "jurisdictions",
               {
@@ -182577,13 +182575,19 @@
               "name"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "eSafety has moved quickly to issue the Direction to Comply under the Age-Restricted Material Codes (ARM Codes), which commenced in March 2026."
+            }
+          ]
         }
       ],
       "snapshot": {
-        "retrieved": "2026-12-22T03:26:55Z",
-        "sha256": "7f00cc5c74d8e45f24331c79a580b4f85ebb67bcb6110ad10c32de709469816e",
-        "text_sha256": "689a6f677570750e5735e7aa5c53fb367a94e4a5594cd0a0b4ae31da19f47264",
+        "retrieved": "2026-12-22T06:14:59Z",
+        "sha256": "9bfdb9914a208a0bb1ca674e45bc1b5fb1a35c1e2321bcc64fb125efd63b9d92",
+        "text_sha256": "2e0e6232b5bede959d01d64b5669efbfa1c9063adb55f2ffc0315cc803d9d53e",
         "text_scheme": 1
       }
     },
@@ -184391,7 +184395,11 @@
               {
                 "code": "regulatory_enforcement"
               },
-              "note"
+              "bodies",
+              {
+                "id": "bodies-2a95433687624cab87ca9477c8d8f83f"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22",
@@ -184455,7 +184463,11 @@
               {
                 "code": "regulatory_enforcement"
               },
-              "note"
+              "bodies",
+              {
+                "id": "bodies-2a95433687624cab87ca9477c8d8f83f"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22",
