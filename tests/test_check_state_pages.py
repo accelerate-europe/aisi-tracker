@@ -31,8 +31,9 @@ def built_state(tmp_path):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("fixture", encoding="utf-8")
     headings = "".join(f'<h2 id="{anchor}">Section</h2>' for anchor in SECTIONS)
+    row = f'<a href="{name}">United Kingdom</a>' if check_page.state_pages_listed() else "United Kingdom"
     (tmp_path / "index.html").write_text(
-        f'<body><header>{SAVED_WORDMARK}</header>{headings}<article id="c-gb"></article><span id="status-def-established"></span><footer>{SAVED_WORDMARK}</footer></body>', encoding="utf-8")
+        f'<body><header>{SAVED_WORDMARK}</header>{headings}<article id="c-gb"></article><table class="world"><tbody id="world-rows"><tr data-j="GB"><td>{row}</td></tr></tbody></table><span id="status-def-established"></span><footer>{SAVED_WORDMARK}</footer></body>', encoding="utf-8")
     address = agent_files.PUBLIC_URL + name
     listed = check_page.state_pages_listed()  # the fixture is a site as the build makes it under the flag as committed
     (tmp_path / "sitemap.xml").write_text(
@@ -47,7 +48,7 @@ def built_state(tmp_path):
         {"id": "GB", "name": "United Kingdom", "status": "established", "where": "Europe", "path": name, "others": []}]}), encoding="utf-8")
 
     api = relative("api/v2/jurisdictions/GB.json")
-    back = relative("index.html") + "#c-gb"
+    back = relative("index.html")
     title, description = "United Kingdom | Tracker", "United Kingdom: Established."
     path.write_text(f'''<!doctype html><html><head><title>{title}</title>
       <meta name="description" content="{description}">
@@ -58,7 +59,7 @@ def built_state(tmp_path):
       <link rel="icon" href="{relative("favicon.svg")}">
       <link rel="alternate" type="application/json" href="{api}">
       <link rel="stylesheet" href="{relative("assets/style.css")}?v=123#style">
-      </head><body><header><div class="topbar">{SAVED_WORDMARK}</div><a class="navtitle" href="{back}">Back to the tracker</a>
+      </head><body><header><div class="topbar">{SAVED_WORDMARK}</div><a class="navtitle" href="{back}">Back to the tracker</a><nav class="secnav"><a href="{back}#functions">Compare the institutes</a></nav>
       <h1 id="state-name">United Kingdom<span class="vh">: Established</span><i class="sw st-established"><svg><circle class="status-fill"></circle></svg></i></h1>
       <div class="state-head" id="c-gb"><p class="state-status"><a class="status-word" href="{relative("index.html")}#status-def-established">Established</a> 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div></div></header>
       <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
@@ -66,7 +67,7 @@ def built_state(tmp_path):
       <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456"><span class="ext-tail">DOI</span></a></p>
       <p class="state-actions"><a href="{api}" download data-command="record-json">Download this record (JSON)</a>
       <a href="mailto:editor@example.org" data-command="correction">Suggest a correction</a>
-      <a href="{back}" data-command="back">United Kingdom on the main page</a>{'<a href="index.html">All states</a>' if listed else ''}<a href="{relative("method.html")}" data-command="method">Full method</a></p></section>
+      <a href="{back}" data-command="back">Main page</a><a href="{back}#functions">Compare the institutes</a>{'<a href="index.html">All states</a>' if listed else ''}<a href="{relative("method.html")}" data-command="method">Full method</a></p></section>
       </div></main><footer><div class="foot-id">{SAVED_WORDMARK}<div id="foot"><p>Code: MIT</p></div></div></footer>
       <dialog class="palette" id="palette" data-root="{relative("index.html")[:-len("index.html")]}" data-states="palette.json?v=1"><input id="palette-q"><div id="palette-list"></div></dialog></body></html>''', encoding="utf-8")
     return tmp_path, data, path
@@ -264,6 +265,7 @@ def test_missing_state_page(built_state):
     ('article a[href^="#"]', "href", "../method.html#missing", "relative links without a built file or anchor"),
     ('link[rel="alternate"]', "href", "../api/v1/jurisdictions/GB.json", "resolve to api/v2/jurisdictions/GB.json"),
     ('a.navtitle', "href", "../index.html#c-fr", "back links"),
+    ('.secnav a', "href", "../index.html#map", "links to the comparison"),
 ])
 def test_state_page_bad_links(built_state, selector, attribute, value, problem):
     dist, data, path = built_state
@@ -313,7 +315,8 @@ def test_state_page_entry_points_follow_the_listing_flag(tmp_path, public):
         (root / "data").mkdir()
         (root / "api/v2").mkdir(parents=True)
         card = '<article class="card" data-j="GB"><div class="top">' + ('<h4 class="name"><a href="state/gb.html">United Kingdom</a></h4>' if listed else '<h4 class="name">United Kingdom</h4>') + "</div></article>"
-        row = '<table><tbody id="world-rows"><tr data-j="GH"><td>' + ('<a href="state/gh.html">Ghana</a>' if listed else "<strong>Ghana</strong>") + "</td></tr></tbody></table>"
+        names = "".join(f'<tr data-j="{j["id"]}"><td>' + (f'<a href="{agent_files.state_page(j["id"])}">{j["name"]}</a>' if listed else f'<strong>{j["name"]}</strong>') + "</td></tr>" for j in data["jurisdictions"])
+        row = f'<table class="world"><tbody id="world-rows">{names}</tbody></table>'
         (root / "index.html").write_text(f"<body>{card}{row}</body>", encoding="utf-8")
         (root / "method.html").write_text("<body></body>", encoding="utf-8")
         pages = [agent_files.PUBLIC_URL + agent_files.state_page(j["id"]) for j in data["jurisdictions"]]

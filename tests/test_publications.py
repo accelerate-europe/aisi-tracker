@@ -236,12 +236,6 @@ def page(data):
     if len(rows) > 5:
         del control["hidden"]
         control.string = f"Show earlier ({len(rows) - 5})"
-    heading = soup.select_one("#publications")
-    line = soup.new_tag("div", attrs={"class": "head-line"})
-    heading.wrap(line)
-    scope = "Reports, evaluations, tools and other work credited to an institute by name, newest first."
-    info = soup.new_tag("button", attrs={"class": "info", "id": "publications-scope", "type": "button", "data-tip": scope, "aria-label": "About this: " + scope})
-    line.append(info)
     footer = soup.select_one("footer")
     footer.append(soup.new_tag("a", href="feed.xml", attrs={"class": "foot-feed", "data-tip": "Atom feed of developments, publications and releases, for a feed reader"}))
     footer.contents[-1].string = "Follow news"
@@ -280,7 +274,7 @@ def test_gate_accepts_renderer_and_rejects_old_page():
     assert check_page.check_update_links(soup)
 
 
-@pytest.mark.parametrize("mutation", ["order", "date", "name", "url", "title", "language", "dateline-last", "six-visible", "count", "window", "no-info", "term-heading", "intro", "old-tab", "old-heading", "missing-feed", "wrong-download", "no-footer-feed", "producer-and-page",
+@pytest.mark.parametrize("mutation", ["order", "date", "name", "url", "title", "language", "dateline-last", "six-visible", "count", "window", "note", "term-heading", "intro", "old-tab", "old-heading", "missing-feed", "wrong-download", "no-footer-feed", "producer-and-page",
                                      "h3-subheading", "h3-developments", "wrong-publications-heading", "reversed-items", "extra-between-items", "missing-body-style", "missing-news-row", "duplicate-news-row", "wrong-news-row-target", "wrong-news-row-name", "old-tab-mapping", "old-tab-target", "foot-before-fold", "shared-foot", "old-one-section"])
 def test_gate_rejects_mutations(mutation):
     data = sample()
@@ -304,8 +298,8 @@ def test_gate_rejects_mutations(mutation):
             control.string = "Show 99 earlier"
         else:
             control["data-tip"] = "Earlier publications"
-    elif mutation == "no-info":
-        soup.select_one("#publications-scope").decompose()
+    elif mutation == "note":
+        soup.select_one("#publications").insert_after(soup.new_tag("button", attrs={"class": "info", "type": "button", "data-tip": "Credited work."}))
     elif mutation == "term-heading":  # the former form: the heading word as a dotted term
         heading = soup.select_one("#publications")
         heading.string = ""

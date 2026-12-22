@@ -14,17 +14,19 @@ from bs4 import BeautifulSoup
 
 if __package__:
     from .agent_files import PUBLIC_URL, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
-    from .display import has_card, institute_names
+    from .display import institute_names
     from .method_copy import METHOD_TITLE, page_heading
     from .summaries import long_date
 else:
     from agent_files import PUBLIC_URL, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
-    from display import has_card, institute_names
+    from display import institute_names
     from method_copy import METHOD_TITLE, page_heading
     from summaries import long_date
 
 INDEX = state_index()
 ALL_STATES = "All states"  # the foot link to the index of the state pages
+MAIN_PAGE = "Main page"  # the foot link back; it and the bar's title lead to the top of the tracker's page (owner, 22 Dec 2026)
+COMPARE = "Compare the institutes"  # in the bar and at the foot: the first comparison on the tracker's page
 EU_LEVEL = "EU level"  # the tracker page's heading for the EU's own row
 
 
@@ -277,7 +279,6 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     record = next(j for j in published["jurisdictions"] if j["id"] == record_id)
     institutes = {i["id"]: i for i in published["institutes"]}
     institute = institutes[record["institute_id"]] if record.get("institute_id") else None
-    code = record_id.lower()
     path = state_page(record_id)
     site_name = METHOD_TITLE.split(" | ", 1)[1]
     title = f"{record['name']} | {site_name}"
@@ -287,9 +288,6 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         description += f", {institute_names(published)[institute['id']]['display']}"  # the name the page heads with, without the record's status suffix
     description += f". Record from the {site_name}, version {dataset['version']}, data as of {as_of}."
     description = html.escape(description, quote=True)
-    # A state with a card goes back to it; any other to its row in the table of all states (the page shows it there).
-    back = DEPTH + "index.html#" + (f"c-{code}" if has_card(record) else f"w-{code}")
-    back_text = html.escape(record["name"]) + (" on the main page" if has_card(record) else " in the table of all states")
     api = DEPTH + f"{api_root(published)}/jurisdictions/{record_id}.json"
     name = html.escape(record["name"])
     doi = "https://doi.org/" + dataset["doi"] if dataset.get("doi") else ""
@@ -304,7 +302,7 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         # data-command: the palette's row for the link (PALETTE_COMMANDS in site/index.html)
         f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json" data-command="record-json">Download this record (JSON)</a>'
         f'<a href="{html.escape(rendered["correctionHref"], quote=True)}" data-command="correction">{outside_text("Suggest a correction")}</a>'
-        f'<a href="{html.escape(back, quote=True)}" data-command="back">{back_text}</a>'
+        f'<a href="{DEPTH}index.html" data-command="back">{MAIN_PAGE}</a><a href="{DEPTH}index.html#functions">{COMPARE}</a>'
         # Listed, the pages' index is one step away from each page (hub, 17 Dec 2026); unlisted, nothing links to it.
         + (f'<a href="{posixpath.basename(INDEX)}">{ALL_STATES}</a>' if state_pages_listed() else "")
         + f'<a href="{DEPTH}method.html" data-command="method">Full method</a></p>'
@@ -315,14 +313,14 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     sections = [dict(section, html=fix_depth(section["html"], page_ids)) for section in rendered["sections"]] + [{"id": "cite-section", "nav": "Cite", "title": "Cite", "html": cite}]
     share = share_tags(title, path, image_alt_text(published, page_heading(site_source) or METHOD_TITLE))
     return page_frame(
-        site_source, title=title, description=description, share=share, path=path, style_url=style_url, back=back,
+        site_source, title=title, description=description, share=share, path=path, style_url=style_url,
         links=f'<link rel="alternate" type="application/json" href="{html.escape(api, quote=True)}" title="This record (JSON)">',
         heading=f'{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}', head=fix_depth(rendered["head"], page_ids),
         main=section_row(record["name"], sections) + "".join(section_html(section) for section in sections),
         topbar=topbar, footer=footer, script_url=script_url, palette_url=palette_url)
 
 
-def page_frame(site_source: str, *, title: str, description: str, share: str, path: str, style_url: str, back: str, links: str, heading: str, head: str,
+def page_frame(site_source: str, *, title: str, description: str, share: str, path: str, style_url: str, links: str, heading: str, head: str,
                main: str, topbar: str, footer: str, script_url: str, palette_url: str) -> str:
     """The frame every page in the state folder has: the main page's head, bar and footer around a name and its parts.
     description, links, heading, head and main arrive as HTML."""
@@ -344,7 +342,8 @@ def page_frame(site_source: str, *, title: str, description: str, share: str, pa
         '</head><body class="state-page"><header class="masthead">'
         + static_fragment(topbar, drop_id=True)
         + '<nav class="secnav gutter" aria-label="Site"><div class="measure">'
-        f'<a href="{html.escape(back, quote=True)}" class="navtitle" aria-label="Back to the tracker"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a>'
+        f'<a href="{DEPTH}index.html" class="navtitle" aria-label="Back to the tracker"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a>'
+        f'<a href="{DEPTH}index.html#functions">{COMPARE}</a>'
         '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
         f'<div class="panel gutter"><div class="measure">'
         f'<h1 id="state-name" class="state-name" tabindex="-1">{heading}</h1>'
@@ -390,7 +389,7 @@ def render_state_index(published: dict, rendered: dict[str, dict], site_source: 
     return page_frame(
         site_source, title=title, description=html.escape(f"State pages of the {site_name}: {summary}", quote=True),
         share=share_tags(title, INDEX.removesuffix("index.html"), image_alt_text(published, page_heading(site_source) or METHOD_TITLE)),
-        path=INDEX.removesuffix("index.html"), style_url=style_url, back=DEPTH + "index.html", links="", heading="State pages",
+        path=INDEX.removesuffix("index.html"), style_url=style_url, links="", heading="State pages",
         head=f'<p class="state-checkline">{html.escape(summary)}</p>',
         main=section_row("State pages", sections) + "".join(section_html(section) for section in sections),
         topbar=topbar, footer=footer, script_url=script_url, palette_url=palette_url)

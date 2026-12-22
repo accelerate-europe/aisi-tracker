@@ -463,6 +463,11 @@ def check_dom(html: str, data: dict, dist: Path, base_url: str) -> list[str]:
         j["kind"] != "supranational" and j["status"] != "none_identified"
         for j in jurisdictions
     )
+    # The EU's row stands first, in a body of its own, so no count or sort of the states holds it (owner, 22 Dec 2026).
+    union = [j["id"] for j in jurisdictions if j["kind"] == "supranational"]
+    first = soup.select("table.world > tbody")[:1]
+    if [r.get("data-j") for r in soup.select("#world-eu > tr")] != union or (first and first[0].get("id") != "world-eu") or any("EU level" not in r.select_one("td").get_text(" ") for r in soup.select("#world-eu > tr")):
+        errors.append(f"world table: the row of {union}, marked EU level, must stand first in its own table body")
     rows = soup.select("#world-rows > tr")
     if not soup.select_one("table.world #world-rows") or len(rows) != expected_rows:
         errors.append(
@@ -1104,7 +1109,7 @@ def mapless_controls(page, failed: bool) -> list[str]:
     if page.locator("#worldmap").get_attribute("data-map") != want or not page.locator("#worldmap").inner_text().strip() or page.locator("#worldmap svg").count():
         errors.append(f"Asia's map box does not show the {want} state with a message (it reads {page.locator('#worldmap').inner_text()!r})")
     page.locator('#regions .region-head[data-region="Europe"]').first.click()
-    first = "() => document.querySelector('table.world tbody tr:not([hidden])')?.dataset.j"
+    first = "() => document.querySelector('#world-rows tr:not([hidden])')?.dataset.j"  # below the EU's row, which stays first
     before = page.evaluate(first)
     page.evaluate("() => { const th = document.querySelector('table.world th[data-k=\"name\"]'); for (let n = 0; n < 3 && th.getAttribute('aria-sort') !== 'descending'; n++) th.querySelector('button').click(); }")
     if page.locator('table.world th[data-k="name"]').get_attribute("aria-sort") != "descending" or page.evaluate(first) == before:
@@ -1514,7 +1519,7 @@ def uncited_values(soup) -> list[str]:
         for value in row.select(".fund-measure .fund-value, .fund-staff-summary .fund-value, .fund-budget-summary .fund-value"):
             if bare(value):
                 found.append(f"funding {row.get('data-institute')}: uncited Budget or Staff figure")
-    for tr in soup.select("#world-rows > tr, #world-rest > tr"):
+    for tr in soup.select("#world-eu > tr, #world-rows > tr, #world-rest > tr"):
         jid = tr.get("data-j") or ""
         for td in tr.select("td[data-col]"):
             column = td["data-col"]
@@ -2048,7 +2053,6 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
     if soup.select(".orig, .title-en"):
         errors.append("translations: original names and translated titles must not have a second visible line or bracketed span")
     orders = card_source_orders(soup, data)
-    jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
     institutes = {i["jurisdiction_id"]: i for i in data["institutes"]}
 
     def required(selector, expected=True, root=soup, key=""):
@@ -2068,7 +2072,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
         for card in cards:
             required(".srcs li", bool(wanted), card, j["id"])
 
-    world_rows = Keyed(soup, "#world-rows tr[data-j]")
+    world_rows = Keyed(soup, "#world-eu tr[data-j], #world-rows tr[data-j]")
     for card in soup.select(".card[data-j]"):
         jid = str(card["data-j"])
         ids = [li.get("data-source-id") for li in card.select(".srcs li")]
@@ -2077,7 +2081,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
         if "mini" in card.get("class", []):
             continue
         table = world_rows.one(jid)
-        if table is None and jurisdictions.get(jid, {}).get("kind") != "supranational":
+        if table is None:
             errors.extend(zero_match_errors("source_alignment", f'#world-rows tr[data-j="{jid}"]', 0))
         rows = required(".row", root=card, key=jid)
         if table:
@@ -2684,7 +2688,7 @@ def check_operating_output(
     institutes = {i["id"]: i for i in data["institutes"]}
     errors = []
     # Structural absence is judged before hidden text is removed: the dash is aria-hidden, "Not applicable" is visually hidden.
-    structural = {id(cell) for cell in soup.select("#world-rows td") if is_structural_absence(cell)}
+    structural = {id(cell) for cell in soup.select("#world-eu td, #world-rows td") if is_structural_absence(cell)}
     orders = card_source_orders(soup, data)
     # A kind's citations end its line, after its since date (owner, 16 Dec 2026, item 27): they belong to the kind as a whole.
     clause_sources = {
@@ -2702,7 +2706,7 @@ def check_operating_output(
     kind_order_faults = {id(kind) for kind in soup.select(".activity-kind") if not cites_end_line(kind)}
     for node in soup.select(".cites, .vh"):
         node.decompose()
-    full_cards, world_rows = Keyed(soup, "article.card:not(.mini)[data-j]"), Keyed(soup, "#world-rows tr[data-j]")
+    full_cards, world_rows = Keyed(soup, "article.card:not(.mini)[data-j]"), Keyed(soup, "#world-eu tr[data-j], #world-rows tr[data-j]")
     for j in data["jurisdictions"]:
         institute = institutes.get(j.get("institute_id"))
         card_expected = expected_operating_lines(j, institute, credit_sources, expected_intervals(j, institute, data.get("dataset", {}).get("as_of"))[1])
@@ -2876,6 +2880,11 @@ def state_href(jid: str) -> str:
     """Where a state's name leads on the main page (principle State names; owner, 22 Dec 2026): its own page, or, while the
     state pages are unlisted, its row in the table of all states."""
     return state_page(jid) if state_pages_listed() else f"#w-{jid.lower()}"
+
+
+# In a row that opens, the name is a link above the row's button; the focused button must not cover it (State names).
+ROW_NAME_CLEAR_JS = """n => { const a = n.closest('.row-head').querySelector('.row-name'), r = a.getBoundingClientRect(); n.focus({ preventScroll: true });
+  return document.activeElement === n && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === a; }"""
 
 
 def leads_to(page, act, jid: str) -> str | None:
@@ -3409,7 +3418,7 @@ def check_figure_grades(soup, data: dict) -> list[str]:
     errors = []
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
     # No legend line: each source-type and confidence marker carries its own definition, wherever it shows.
-    for root in soup.select("#entries, #world-cards, #world-rows, #fund-rows"):
+    for root in soup.select("#entries, #world-cards, #world-eu, #world-rows, #fund-rows"):
         for line in root.select(".qualifiers, .fund-context, .funding-metadata"):  # whole lines: a label may be split across a wrap span
             text = " ".join(line.get_text().split())
             for label in (*FIGURE_LABELS, "high confidence", "medium confidence", "low confidence"):
@@ -3424,7 +3433,7 @@ def check_figure_grades(soup, data: dict) -> list[str]:
     words = list(FIGURE_LABELS)
     checked = expected_places = 0
     full_cards = Keyed(soup, ".card:not(.mini)[data-j]")
-    table_rows = Keyed(soup, "#world-rows tr[data-j], #world-rest tr[data-j]")
+    table_rows = Keyed(soup, "#world-eu tr[data-j], #world-rows tr[data-j], #world-rest tr[data-j]")
     chart_rows = Keyed(soup, "#fund-rows .fund-detail[data-j]")
     for inst in data["institutes"]:
         jid, display = inst["jurisdiction_id"], inst["display"]
@@ -4722,7 +4731,7 @@ def check_update_links(soup) -> list[str]:
         if [(a.get("id"), a.get("href"), a.get("download")) for a in links] != [*page, (prefix + "-feed", "feed.xml", None), (prefix + "-download", "data/" + filename, filename)]:
             errors.append(f"{section}: foot row must link {'all publications, ' if page else ''}the feed then its own {filename} download")
         feeds = [a for a in links if a.get("href") == "feed.xml"]
-        if feeds and not all(word in feeds[0].get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
+        if feeds and prefix == "news" and not all(word in feeds[0].get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
             errors.append(f"{section}: feed tooltip must name developments, publications and releases")
     footer = soup.select_one('footer a.foot-feed[href="feed.xml"]')
     if not footer or footer.get_text(strip=True) != "Follow news" or not all(word in footer.get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
@@ -4762,13 +4771,8 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
     if not section:
         return errors + ["Publications item is missing"]
     heading = section.select_one(":scope > h2#publications, :scope > .head-line > h2#publications")
-    line = heading.parent if heading else None
-    info = line.select_one(":scope > button.info#publications-scope") if line is not None and "head-line" in (line.get("class") or []) else None
-    definition = tip_of(info) if info else ""
-    if (not heading or heading.get_text(strip=True) != "Publications" or heading.select(".g, abbr, [aria-description], [data-tip]") or not info
-            or not definition.startswith("Reports, evaluations, tools and other work credited to an institute by name") or len(re.findall(r"[.!?](?:\s|$)", definition)) > 2
-            or info.get("type") != "button" or info.get("aria-label") != "About this: " + definition):
-        errors.append("Publications needs a plain heading with its short definition in an (i) after it (Tooltip cues)")
+    if not heading or heading.get_text(strip=True) != "Publications" or heading.select(".g, abbr, [aria-description], [data-tip]") or section.select("button.info"):
+        errors.append("Publications needs a plain heading, without a note (its page says what the list holds; Tooltip cues)")
     development_heading = news.select_one("#development-section > h2#developments")
     tab = soup.select_one('.secnav a[data-sections="developments publications"][href="#news"]')
     if not development_heading or development_heading.get_text(strip=True) != "Developments" or not tab or tab.get_text(strip=True) != "News":
@@ -8073,7 +8077,7 @@ NOSCRIPT_NOTES_JS = """() => [...document.querySelectorAll('button.info')].map(n
   const visible = n.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && c.clipPath === 'none';
   return { id: n.id, ok: note && visible && !!hit && (hit === n || n.contains(hit)) };
 })"""
-NOSCRIPT_INFO_IDS = ("figures-scope", "staff-scope", "test-scope", "eu-scope", "recheck-line", "publications-scope", "privileged-scope")  # every (i) in the saved page (principle: Supporting text)
+NOSCRIPT_INFO_IDS = ("figures-scope", "staff-scope", "test-scope", "eu-scope", "recheck-line", "privileged-scope")  # every (i) in the saved page (principle: Supporting text)
 
 
 CONTRAST_JS = """
@@ -8246,7 +8250,7 @@ def row_cover_errors(tint_shadow: str, rows: list) -> list[str]:
 
 
 # Where a term is marked once: a section, or a record a reader can enter by itself. A folded card's summary row is its own view.
-TERM_SCOPES = "details.card > summary, .card, #record, .fn-detail, .fund-detail, #world-rows > tr, main section"
+TERM_SCOPES = "details.card > summary, .card, #record, .fn-detail, .fund-detail, #world-eu > tr, #world-rows > tr, main section"
 STATE_TERM_SCOPES = ".state-head, .state-section"
 TERM_SKIP = ["abbr", "a", "button", "option", "select", "script", "style", "h1", "h2", "h3", "h4", "h5", "h6"]
 TERM_SKIP_CLASSES = ("conf", "original", "quotation", "source-title", "panel-identity", "vh")
@@ -8872,6 +8876,7 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
         shown: [...document.querySelectorAll('#worldmap svg')].filter(n => n.getClientRects().length).length, dots,
         open: groups.filter(g => g.classList.contains('open') && g.querySelector('.region-head').getAttribute('aria-expanded') === 'true' && !g.querySelector('.region-rows').hidden).map(g => g.dataset.region),
         rows: Object.fromEntries(groups.map(g => [g.dataset.region, [...g.querySelectorAll(':scope > .region-rows .pick')].map(b => b.dataset.pick)])),
+        none: Object.fromEntries(groups.map(g => { const box = g.querySelector('.region-none'); return [g.dataset.region, box ? { shown: box.getClientRects().length > 0, sub: box.querySelector('.region-sub')?.textContent.trim(), rows: [...box.querySelectorAll('.pick')].map(b => b.dataset.pick) } : null]; })),
         apart: Object.fromEntries(groups.map(g => { const box = g.querySelector('.region-elsewhere'); return [g.dataset.region, box ? { shown: box.getClientRects().length > 0, sub: !!box.querySelector('.region-sub')?.textContent.trim(), rows: [...box.querySelectorAll('.pick')].map(b => b.dataset.pick) } : null]; })),
         briefs: Object.fromEntries(groups.map(g => [g.dataset.region, g.querySelector('.region-brief').getClientRects().length > 0])),
         counts: Object.fromEntries(groups.map(g => [g.dataset.region, g.querySelector('.region-head .rcount').textContent.trim()]).concat([['World', (document.querySelector('.region-world .region-head .rcount') || {}).textContent?.trim()]])),
@@ -8919,6 +8924,11 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
             want = {"shown": region == name, "sub": True, "rows": [j["id"] for j in apart]} if apart else None
             if got["apart"][name] != want:
                 errors.append(f"first screen {label}: {name} lists {got['apart'][name]} apart, expected {want}")
+            # Europe names its counted states with none identified too (owner, 22 Dec 2026), only while it is the region in view.
+            unfound = sorted((j for j in region_pool(data, name) if j["status"] == "none_identified"), key=lambda j: (j["name"], j["id"])) if name == "Europe" else []
+            want = {"shown": region == name, "sub": STATUS_LABELS["none_identified"], "rows": [j["id"] for j in unfound]} if unfound else None
+            if got["none"][name] != want:
+                errors.append(f"first screen {label}: {name} lists {got['none'][name]} with none identified, expected {want}")
         pool = [j for j in region_map_pool(data, region) if region != "World" or j["status"] != "none_identified"]
         dots = got["dots"] or []
         if sorted(d[0] for d in dots) != sorted(j["id"] for j in pool):
@@ -9541,8 +9551,6 @@ def check_institute_names(html, data: dict) -> list[str]:
     rows = {str(r["data-j"]): r for r in soup.select("table.world tbody tr[data-j]")}
     kinds = {j["id"]: j["kind"] for j in data["jurisdictions"]}
     for jid, ids in by_state.items():
-        if kinds[jid] == "supranational":
-            continue  # the EU is not a state: its entry is outside the table
         if len(ids) != 1:
             errors.append(f"{jid} has several institutes; the table cell rule needs a decision")
             continue
@@ -9557,6 +9565,8 @@ def check_institute_names(html, data: dict) -> list[str]:
             errors.append(f"{jid} table cell does not show the short form with its head status {headed!r} (marked for hover only when it has a name to give)")
         elif mark is not None and tip_of(mark) != hover:
             errors.append(f"{jid} short form {shorts[iid]!r} does not give {hover!r} on hover")
+        if kinds[jid] == "supranational":
+            continue  # its row in the region list is named by the institute, with no short form beside it
         # The region list is a tight place too: its short form, cut off where long, gives the same name on hover or focus.
         pick = soup.select_one(f'#regions .region-rows .pick[data-pick="{jid}"]')
         short = pick.parent.select_one(":scope > .small") if pick else None
@@ -12051,7 +12061,7 @@ def check_budget_output(html, data, expected=None):
     soup = BeautifulSoup(html, "html.parser")
     errors = []
     jurisdictions = {row["id"]: row for row in data["jurisdictions"]}
-    cards, world_rows = Keyed(soup, ".card[data-j]"), Keyed(soup, "#world-rows tr[data-j]")
+    cards, world_rows = Keyed(soup, ".card[data-j]"), Keyed(soup, "#world-eu tr[data-j], #world-rows tr[data-j]")
     for institute in data["institutes"]:
         identity, jid = institute["id"], institute["jurisdiction_id"]
         if identity not in expected:
@@ -13855,6 +13865,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         opener.evaluate(OPEN_IN_VIEW_JS)
         require(opener.evaluate(FUNDING_RECORD_PLACEMENT_JS),
                 'funding records must open immediately beneath their whole-row control')
+        require(opener.evaluate(ROW_NAME_CLEAR_JS), 'the open Funding row covers the link of its state name')
         page.locator('.fund-row[aria-expanded=true], .fund-detail[open]:not(.fund-item > *) > summary').first.evaluate('n=>n.click()')
 
     lap("expanded sources")
@@ -13916,6 +13927,17 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
             len(csv_rows) == 1 and csv_rows[0]["id"] == "GB",
             "filtered CSV export differs from view",
         )
+        # The file holds the rows in view, in their order; the EU's, in a table body of its own, comes first.
+        for wanted in ("European Union", ""):
+            page.locator("#world-filter").fill(wanted)
+            trigger.click()
+            with page.expect_download() as download:
+                click_control_text(page, page.locator("#world-csv"))
+            got = [r["id"] for r in csv.DictReader(io.StringIO(Path(download.value.path()).read_text()))]
+            view = page.evaluate("() => [...document.querySelectorAll('#world-eu > tr, #world-rows > tr')].filter(r => !r.hidden).map(r => r.dataset.j)")
+            require(got == view and got[0] == "EU" and (len(got) == 1) == bool(wanted), f"CSV of the view {wanted or 'without a search'!r} differs from its rows: {got[:3]}, {len(got)} rows, {len(view)} in view")
+        require(page.locator("#world-eu > tr > td").first.evaluate("n => parseFloat(getComputedStyle(n).borderBottomWidth) > 0"), "no rule between the EU's row and the states' rows")
+        page.locator("#world-filter").fill("United Kingdom")
         trigger.click()
         # The link as assistive technology sees it: a role query with a non-empty computed name (it leaves out anything
         # hidden from the accessibility tree), narrowed to the structural target.
@@ -14711,10 +14733,8 @@ def functions_structure(html: str, data: dict) -> list[str]:
     legend_values = ["activity", "mandate", "not_found"] + (["not_coded"] if wanted_counts["not_coded"] else [])
     need(legend and [(li.get("data-value"), li.get_text()) for li in legend.select("li[data-value]")] == [(v, "Blank: not found in public texts, which may not cover all of an institute's work" if v == "not_found" else FN_NAMES[v]) for v in legend_values], "Functions legend differs from its two marks and absent values")
     need(not section.select('.fn-intro, .fn-blank'), "Functions obsolete lede or blank sentence is present")
-    order = section.select_one('.fn-order')
-    need(order and order.get_text() == "Rows: by the year the institute's current status began, oldest first.", "Functions row order explanation missing")
     provisional = section.select_one('.fn-provisional')
-    need(provisional and provisional.get_text() == "The list of functions is provisional.", "Functions provisional line missing")
+    need(provisional and provisional.get_text() == "Functions may still be added, merged or renamed.", "Functions provisional line missing")
     how = section.select_one('details.fn-how')
     need(how and not how.has_attr("open") and how.select_one('summary') and how.summary.get_text() == "How this is coded",
          "Functions coding fold missing or open by default")
@@ -14723,11 +14743,9 @@ def functions_structure(html: str, data: dict) -> list[str]:
     need(box and how and foot is how.parent and "section-foot" in (foot.get("class") or []) and foot.select_one(":scope > .section-foot-actions > a.section-dl[download]"),
          "Functions coding fold must follow the table and legends, in the foot row with the download")
     need(not summary or box and summary is box.find(recursive=False), "Functions head must start with the most-common line")
-    need(how and order and provisional and how.find_all(recursive=False)[-2:] == [order, provisional]
-         and order.parent is how and provisional.parent is how
-         and len(section.select('.fn-order, .fn-provisional')) == 2,
-         "Functions row order and provisional lines must end the coding fold")
-    need(section.get_text().lower().count("provisional") == 1, "Functions provisional caveat repeated")
+    need(how and provisional and how.find_all(recursive=False)[-1:] == [provisional] and len(section.select('.fn-provisional')) == 1,
+         "Functions provisional line must end the coding fold")
+    need(provisional and section.get_text().count(provisional.get_text(strip=True)) == 1, "Functions caveat on the list repeated")
     need(not status_parentheses(section.get_text(" ")), "Functions status word alone in parentheses")
     heads = section.select(".fn-table > tbody > .fn-group > th, .fn-phone > .fn-phone-block > h3:first-child")  # checked word for word above and in the grouped view's check
     need(not FN_STATUS_WORD.search(" ".join(t for t in section.find_all(string=True) if not any(parent is head for parent in t.parents for head in heads))), "Functions labels contain a status word")
@@ -14751,7 +14769,7 @@ def functions_forms_structure(html: str, data: dict) -> list[str]:
             errors.append(f"Functions needs exactly one saved {selector}")
     how = box.select_one('.fn-how')
     for form, tail in (("desktop", "Select a mark to see the quote and source."),
-                       ("phone", "Select a country to see its functions, then a function for its quote and source.")):
+                       ("phone", "Select a country's row to see its functions, then a function for its quote and source.")):
         instructions = box.select('.fn-use.fn-' + form + '-only')
         if len(instructions) != 1 or instructions[0].parent is not how or instructions[0].get_text() != tail:
             errors.append(f"Functions {form} instructions missing from coding fold")
@@ -15046,7 +15064,7 @@ def function_phone_model(data: dict) -> dict:
     columns = [code for group in groups for code in group["codes"]]
     base_names = expected_base_names(data)
     return {"groups": groups, "rows": [
-        {"id": i["id"], "country": states[i["jurisdiction_id"]]["name"], "name": function_display_name(i),
+        {"id": i["id"], "jurisdiction_id": i["jurisdiction_id"], "country": states[i["jurisdiction_id"]]["name"], "name": function_display_name(i),
          "head_name": states[i["jurisdiction_id"]]["name"] + ', ' + base_names[i['id']],
          "block": FN_BLOCKS[states[i["jurisdiction_id"]]["status"]],
          "functions": [{"code": code, "label": vocab[code]["label"], "group": vocab[code]["group"], **lookup[i["id"]][code],
@@ -15100,10 +15118,12 @@ def functions_phone_structure(html: str, data: dict) -> list[str]:
              button.get("aria-label") == f"{expected['country']}, {expected['name']}: show functions", key + ': phone row control/name differs')
         controls.append(button.get("aria-controls"))
         need(not button.find() and not button.get_text(), key + ': phone row button must be empty')
-        need(row.select('button, [tabindex], a[href], input, select, textarea, [contenteditable="true"]') == [button], key + ': phone row has other focus targets')
         country = head.select_one(':scope > span.fn-phone-country')
+        name = country.select_one(':scope > a.row-name') if country else None  # the state's name leads to its page (State names; owner, 22 Dec 2026)
+        need(name and name.get("href") == state_href(expected["jurisdiction_id"]), key + ": phone row name does not lead to its state page")
+        need(row.select('button, [tabindex], a[href], input, select, textarea, [contenteditable="true"]') == [button, name], key + ': phone row has other focus targets')
         need(country and country.get_text() == expected["country"], key + ': phone country label differs')
-        need(country and country.get("aria-hidden") == "true", key + ': decorative phone country is exposed')
+        need(country and not country.has_attr("aria-hidden"), key + ': phone row name is hidden from assistive technology')
         need(not row.select('abbr, .g, [data-tip], [aria-description], [title]'), key + ': phone country has a tooltip')
         need(row.get_text(strip=True) == expected["country"] and not FN_STATUS_WORD.search(button.get("aria-label", "")), key + ': phone row has counts or status words')
         pip_groups = head.select(':scope > .fn-pips')
@@ -15483,6 +15503,8 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
         if touch.locator('.fn-phone-detail').count() != 1:
             errors.append('Functions phone: touch row does not open its detail')
         else:
+            if not row.evaluate(ROW_NAME_CLEAR_JS):
+                errors.append('Functions phone: the open row covers the link of its state name')
             function = touch.locator('.fn-phone-detail button.fn-function-label').first
             if function.count():
                 function.tap()
@@ -15493,7 +15515,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                 errors.append('Functions phone: a second tap on the row does not close/return focus')
     for item in touch.locator('.fn-phone-block > ul > li').all():
         button = item.locator(':scope > .row-head > button.fn-phone-row')
-        for visual in item.locator('.fn-phone-country, .row-head > .fn-pips').all():
+        for visual in item.locator('.row-head > .fn-pips').all():  # the name is a link of its own
             button.evaluate("n => n.scrollIntoView({block: 'center', behavior: 'instant'})")
             point = visual.evaluate("""node => {
               /* PHONE_BOUNDS */
@@ -16444,8 +16466,8 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
 def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]:
     """The state pages' entry points, in both states of agent_files.STATE_PAGES_LISTED (owner, 14 Dec 2026). Unlisted:
     no link on the main page or the Method page leads to a state page, the sitemap names none, every state page is
-    marked noindex, and the downloads and the API give no page address. Listed: every card links to its state's page,
-    a table row without a card does, the sitemap names every page, none is marked noindex and every jurisdiction
+    marked noindex, and the downloads and the API give no page address. Listed: every card and
+    every table row links to its state's page, the sitemap names every page, none is marked noindex and every jurisdiction
     carries its page address."""
     errors = []
     index = BeautifulSoup((dist / "index.html").read_text(encoding="utf-8"), "html.parser")
@@ -16458,11 +16480,11 @@ def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]
     if public:
         for j in data["jurisdictions"]:
             code = j["id"].lower()
-            card, row = index.select_one(f'.card[data-j="{j["id"]}"]'), index.select_one(f'#world-rows tr[data-j="{j["id"]}"]')
+            card, row = index.select_one(f'.card[data-j="{j["id"]}"]'), index.select_one(f'table.world tbody tr[data-j="{j["id"]}"]')
             if card is not None and not [a for a in card.select(":scope > .top > .name > a, :scope > .card-page > a") if a.get("href") == state_page(j["id"])]:
                 errors.append(f"{j['id']}: its card has no link to its state page")
-            if card is None and row is not None and not row.select_one(f'td a[href="{state_page(j["id"])}"]'):
-                errors.append(f"{j['id']}: its table row (no card) has no link to state/{code}.html")
+            if row is None or not row.select_one(f'td a[href="{state_page(j["id"])}"]'):
+                errors.append(f"{j['id']}: its table row has no link to state/{code}.html")
     else:
         for name in ("index.html", "method.html"):
             soup = index if name == "index.html" else BeautifulSoup((dist / name).read_text(encoding="utf-8"), "html.parser")
@@ -17185,13 +17207,10 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if len(soup.find_all(id=f"c-{code}")) != 1:
             problem(f"expected one #c-{code} record")
         links = soup.select("main .state-actions > a")
-        # A state with a card goes back to it; any other to its row in the table of all states, and the link says which.
-        carded = has_card(record)
-        back_text, back_anchor = (f"{record['name']} on the main page", f"c-{code}") if carded else (f"{record['name']} in the table of all states", f"w-{code}")
         listed_index = ["All states"] if state_pages_listed() else []  # listed, each page links to the pages' index (hub, 17 Dec 2026)
-        if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", back_text, *listed_index, "Full method"]:
-            problem(f"link line must contain download, Suggest a correction, {back_text}, {'All states, ' if listed_index else ''}Full method in order")
-        elif listed_index and target(links[3].get("href")) != dist / state_index():
+        if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", "Main page", "Compare the institutes", *listed_index, "Full method"]:
+            problem(f"link line must contain download, Suggest a correction, Main page, Compare the institutes, {'All states, ' if listed_index else ''}Full method in order")
+        elif listed_index and target(links[4].get("href")) != dist / state_index():
             problem("the All states link must lead to the index of the state pages")
         else:
             if not links[0].has_attr("download") or target(links[-1].get("href")) != dist / "method.html":
@@ -17204,9 +17223,11 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             problem("the page needs the palette dialog, with the site's root and the palette file")
         if soup.select(".state-crumbs"):
             problem("a state page has no breadcrumb: the header's title and the foot link lead back (owner, 14 Dec 2026)")
-        back_links = soup.select("a.navtitle") + [a for a in links if a.get_text(strip=True) == back_text]
-        if len(back_links) != 2 or any(target(a.get("href")) != dist / "index.html" or urlsplit(a.get("href", "")).fragment not in anchors & {back_anchor} for a in back_links):
-            problem(f"back links must resolve to index.html with an existing #{back_anchor}")
+        # The way back (owner, 22 Dec 2026): to the top of the tracker's page, and to its first comparison, from the bar and the foot alike.
+        for label, found, anchor in (("back links", soup.select("a.navtitle, .state-actions > a[data-command=back]"), ""),
+                                     ("links to the comparison", [a for a in soup.select("header .secnav a, .state-actions > a") if a.get_text(strip=True) == "Compare the institutes"], "functions")):
+            if len(found) != 2 or any(target(a.get("href")) != dist / "index.html" or urlsplit(a.get("href", "")).fragment != anchor for a in found) or (anchor and anchor not in anchors):
+                problem(f"{label} must be two, in the bar and at the foot, to index.html{'#' + anchor if anchor else ''}")
         broken = set()
         ids[path.resolve()] = {node["id"] for node in soup.find_all(id=True)}
         for node in soup.select("[href], [src]"):

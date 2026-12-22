@@ -229,7 +229,7 @@ def rendered(tmp_path):
       <input id="map-search" placeholder="Find a state" aria-label="Find a state"><ul id="map-search-list" aria-label="States and territories"></ul>
       <input id="world-filter" placeholder="Search state or institute" aria-label="Search state or institute">
       <span id="world-count">Showing 1 of 3</span>
-      <table class="world"><tbody id="world-rows"><tr><td>GB</td></tr></tbody></table>
+      <table class="world"><tbody id="world-eu"><tr data-j="EU"><td>European Union EU level</td></tr></tbody><tbody id="world-rows"><tr><td>GB</td></tr></tbody></table>
       <span class="cites"><a class="cn" href="{SOURCE_URL}">1</a></span>
       <ul class="dlist" id="dl-a"><li><a href="data/jurisdictions.csv">CSV</a></li></ul>
       <ul class="dlist" id="dl-b"><li><a href="data/aisi.json">JSON</a></li></ul>
@@ -1664,15 +1664,17 @@ def test_source_alignment_unknown_figures_need_missing_marks(alignment_case):
     assert 'source_alignment: .missing:not(.na) matched 0' in check_page.check_source_alignment(str(soup), data)
 
 
-def test_source_alignment_allows_source_free_records_and_eu_without_table(alignment_case):
+def test_source_alignment_allows_source_free_records_and_needs_the_eu_row(alignment_case):
     soup, data = alignment_case
     for node in soup.select('.srcs, .cites'):
         node.decompose()
     data['jurisdictions'][0].update(source_ids=[], citations={})
     assert check_page.check_source_alignment(str(soup), data) == []
     data['jurisdictions'][0]['kind'] = 'supranational'
-    soup.select_one('#world-rows').decompose()
+    soup.select_one('#world-rows')['id'] = 'world-eu'
     assert check_page.check_source_alignment(str(soup), data) == []
+    soup.select_one('#world-eu').decompose()
+    assert any('tr[data-j="XX"]' in e for e in check_page.check_source_alignment(str(soup), data))
 
 
 @pytest.mark.parametrize("selector, message", [

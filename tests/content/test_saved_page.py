@@ -16,7 +16,10 @@ def test_every_jurisdiction_has_its_card_and_its_row(saved_soup, authored):
     carded = Counter(j["id"] for j in authored["jurisdictions"] if j.get("europe_scope") or j.get("institute_id"))
     cards = Counter(card["data-j"] for card in saved_soup.select("article.card[data-j], .card.mini[data-j]"))
     assert cards == carded
-    # One world-table row for every state and territory (the EU, a supranational body, has its own entry instead).
-    tabled = Counter(j["id"] for j in authored["jurisdictions"] if j["kind"] != "supranational")
+    # One world-table row for every state and territory, and one for the EU, a supranational body, in a table body of its own.
+    def tabled(select):
+        return Counter(j["id"] for j in authored["jurisdictions"] if select(j["kind"] == "supranational"))
+
     rows = Counter(row["data-j"] for row in saved_soup.select("#world-rows tr[data-j], #world-rest tr[data-j]"))
-    assert rows == tabled
+    assert rows == tabled(lambda union: not union)
+    assert Counter(row["data-j"] for row in saved_soup.select("#world-eu tr[data-j]")) == tabled(lambda union: union)
