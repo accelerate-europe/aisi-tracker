@@ -205,12 +205,15 @@ def entered_agreements(institute: dict, sources_of) -> set[str]:
 
 
 def agreement_days(institute: dict, sources_of) -> dict[str, str]:
-    """The day of each cooperation entry that reports a dated agreement: the agreement's own, signed or announced, so that one act
+    """The days of the entries that their source does not date: the claim's own `date` where the record gives one; else, for a cooperation
+    entry that reports a dated agreement, the agreement's own, signed or announced, so that one act
     has one date under Partners and under Functions; the source may be published later. Matched as in entered_agreements; an entry whose source
     reports agreements of several days keeps its source's date."""
     days = {}
     for claim in institute.get("claims", []):
-        if claim.get("kind") == "function" and claim.get("code") == AGREEMENT_FUNCTION and (quoted := set(sources_of("claims", claim["id"], "text"))):
+        if claim.get("kind") == "function" and claim.get("date"):
+            days[claim["id"]] = claim["date"]
+        elif claim.get("kind") == "function" and claim.get("code") == AGREEMENT_FUNCTION and (quoted := set(sources_of("claims", claim["id"], "text"))):
             found = {a["date"] for a in institute.get("agreements", []) if a.get("date") and quoted & set(sources_of("agreements", a["id"], "state"))}
             if len(found) == 1:
                 days[claim["id"]] = found.pop()
@@ -302,7 +305,7 @@ def function_rows(institute: dict, vocabularies: dict, text_sources: dict | None
 def required_claim_pointers(d: dict, authored: dict | None = None) -> set[str]:
     """Exact leaves that need a bound excerpt.
 
-    Every claim's text, and a development's act and date; the gap of a closest body that names its
+    Every claim's text, a development's act and date, and the date of an institute's function claim where it has one; the gap of a closest body that names its
     related body (closest_body.body_id) in a migrated record, judged on the authored input (no authored
     summary); each designation_step's text and date; each body's name, unless the body is linked to a claim,
     and each note, a cell's or a body's, in function_coverage.
@@ -312,7 +315,7 @@ def required_claim_pointers(d: dict, authored: dict | None = None) -> set[str]:
     for collection in ("jurisdictions", "institutes"):
         for n, record in enumerate(d[collection]):
             for k, claim in enumerate(record.get("claims", [])):
-                keys = CLAIM_LEAVES.get(claim.get("kind"), ("text",))
+                keys = {*CLAIM_LEAVES.get(claim.get("kind"), ("text",)), *(["date"] if "date" in claim else [])}
                 required.update(f"/{collection}/{n}/claims/{k}/{key}" for key in keys)
     for n, record in enumerate(d["jurisdictions"]):
         if "body_id" in record.get("closest_body", {}) and not authored_summary.get(record["id"], False):
@@ -513,6 +516,8 @@ def check_claims(d: dict) -> list[str]:
                 errors.append(f"{record['id']}: a jurisdiction has at most one development claim")
             roles = [c for c in claims if c["kind"] == "function" and closest_id is not None and c.get("body_id") == closest_id]
             leads = sum(bool(c.get("lead")) for c in claims)
+            if collection == "jurisdictions" and any(c["kind"] == "function" and "date" in c for c in claims):
+                errors.append(f"{record['id']}: only an institute's function claim has a date of its own")
             if collection == "institutes":  # the strongest example of a function, which the state's page shows first
                 marked = [c.get("code") for c in claims if c.get("lead")]
                 errors += [f"{record['id']}: at most one claim on {code} is marked lead" for code in sorted({str(c) for c in marked if marked.count(c) > 1})]

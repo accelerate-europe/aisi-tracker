@@ -698,6 +698,7 @@
                   "lineage": {"type": "string"},
                   "name": {"type": "string"},
                   "date": {"$ref": "#/$defs/date_or_partial"},
+                  "first_published": {"const": true, "description": "The output's date_basis is first_published: the title names a later version than date does."},
                   "title": {"type": "string"},
                   "title_en": {"type": ["string", "null"]},
                   "url": {"type": "string", "format": "uri"},
@@ -1997,8 +1998,7 @@
                     "fact"
                   ]
                 },
-                "body_id": false,
-                "lead": false
+                "body_id": false
               }
             }
           },
@@ -5362,7 +5362,7 @@
         },
         "date": {
           "$ref": "#/$defs/date",
-          "description": "For a development: the date of the act, within three years before check.last_checked. One excerpt binds it."
+          "description": "For a development: the date of the act, within three years before check.last_checked. For an institute's function claim, optional: the day of the act its text reports, where its source was published later; the pages date the entry by it. One excerpt binds it."
         },
         "source_ids": {
           "$ref": "#/$defs/source_ids_required",
@@ -5398,8 +5398,7 @@
               "basis"
             ],
             "properties": {
-              "act": false,
-              "date": false
+              "act": false
             }
           }
         },

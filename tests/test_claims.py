@@ -522,3 +522,9 @@ def test_held_output_uses_credit_date_then_output_date_and_shared_precision():
     coarse = {"outputs": [{"type": "evaluation", "date": "2025-06", "credit": {"institute_id": "x", "date": "2025-06"}}]}
     assert held_row("model_testing", coarse, entry_day="2025-06-15")["since"] == "2025-06-15"
     assert held_row("model_testing", coarse, entry_day="2025-07-01")["since"] is None
+
+
+def test_an_entrys_own_date_comes_before_its_sources():
+    """An act that a later report tells is dated by the act (hub, 22 Dec 2026)."""
+    institute = {"claims": [{"id": "entry", "kind": "function", "code": "convening", "basis": "mandate", "date": "2025-06-27"}, {"id": "undated", "kind": "function", "code": "convening", "basis": "mandate"}]}
+    assert claim_checks.agreement_days(institute, lambda *field: set()) == {"entry": "2025-06-27"}

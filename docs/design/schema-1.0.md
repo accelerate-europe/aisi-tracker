@@ -120,6 +120,7 @@ For the state page's table of who does what (1.7.0, provisional), one line each:
 - `cells[].bodies[].member_id`: the same body in the institute's `national_partners`, where it is a member of the institute's network.
 - `national_framework[].opening`: the line opens the table as text; on the EU's record, on every member state's page.
 - `related_bodies[].setup_kind`, `institutes[].host_kind`: the body, or the institute's host, is a research institute or an AI supervisor.
+- `date` on an institute's function claim, where the act its text reports is older than its source: the entry's date in place of the source's, with its own excerpt.
 - `lead` on an institute's function claim, at most one per function: the example the state's page shows first.
 
 Checks in `scripts/claim_checks.py`: every note and every sector regulator's name has its excerpt (the pending law's note stands for the names in it), no body stands twice in a cell, and every id names the same body in a record of the same state.

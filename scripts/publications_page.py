@@ -118,8 +118,9 @@ def entry(work: dict, topics: dict) -> str:
     lang = f' lang="{e(work["title_language"])}"' if (work["title_language"] or "en").split("-")[0] != "en" else ""
     link = f'<a class="standalone source-title ext" data-title href="{e(work["url"])}"{"" if english else lang}>{outside_text(english or original)}</a>'
     facts = [work["name"], KINDS[work["type"]], *([f"in {LANGUAGE_NAMES[language]}"] if language != "en" else []), *([", ".join(topics[topic]["label"] for topic in work["topics"])] if work["topics"] else [])]
+    first = '<span class="date-basis">First published </span>' if work.get("first_published") else ""  # the title names a later version
     return (f'<li class="publication-row" id="p-{e(work["lineage"])}" tabindex="-1" data-lineage="{e(work["lineage"])}" data-institute="{e(" ".join(i["id"] for i in work["institutes"]))}" data-topic="{" ".join(work["topics"])}">'
-            f'<span class="development-label"><time class="development-date" datetime="{e(work["date"])}">{day_name(work["date"])}</time></span>'
+            f'<span class="development-label">{first}<time class="development-date" datetime="{e(work["date"])}">{day_name(work["date"])}</time></span>'
             f'<p class="development-text publication-title">{link}</p>'
             + (f'<p class="small" data-title{lang}>{e(original)}</p>' if english and english != original else "")
             + f'<p class="small publication-facts">{e(" · ".join(facts))}</p></li>')

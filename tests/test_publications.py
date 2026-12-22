@@ -424,6 +424,17 @@ def test_method_rename_only_and_generated_contract():
     assert display.recent_publications(data) == check_page.expected_publications(data)
 
 
+def test_a_first_version_is_marked_where_the_date_is_its_own():
+    """The mark follows the output's date; a credit of another day says nothing about publication."""
+    data = sample()
+    output = next(o for i in data["institutes"] for o in i["outputs"] if o.get("credit"))
+    output |= {"date_basis": "first_published", "date": output["credit"]["date"]}
+    marked = lambda: [r["lineage"] for r in display.publication_rows(data) if r.get("first_published")]  # noqa: E731
+    assert marked() == [output["lineage"]] and check_page.expected_publications(data) == display.recent_publications(data)
+    output["date"] = "2020-01-01"
+    assert marked() == []
+
+
 def joint_sample():
     """Two institutes credited for one work: b first, as its author; a later, as a named contributor to another document."""
     data = sample()

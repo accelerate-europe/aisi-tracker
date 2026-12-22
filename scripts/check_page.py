@@ -4711,7 +4711,8 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
                 byline = credited + ", with " + (institute.get("short_name") or names[institute["id"]])
             by_date[output["credit"]["date"]].append({
                 "institute_id": institute["id"], "lineage": output["lineage"], "name": byline, "order_name": names[institute["id"]],
-                "date": output["credit"]["date"], "title": output["title"], "title_en": english.pop() if len(english) == 1 else None,
+                "date": output["credit"]["date"], **({"first_published": True} if output.get("date_basis") == "first_published" and output["date"] == output["credit"]["date"] else {}),
+                "title": output["title"], "title_en": english.pop() if len(english) == 1 else None,
                 "url": source_href(linked), "language": next((sources[sid].get("language") for sid in output["source_ids"]
                                                        if sid in sources and sources[sid].get("title") == output["title"]), None),
             })
@@ -4770,6 +4771,8 @@ def check_publications_page(dist: Path, data: dict) -> list[str]:
         lead, link, date = leads[lineage], row.select_one(".publication-title a"), row.select_one("time")
         if not link or link.get("href") != lead["url"] or not date or date.get("datetime") != lead["date"] or " ".join(link.get_text().split()) != " ".join((lead["title_en"] or lead["title"]).split()):
             errors.append(f"publications.html: {lineage} must give the date, link and title of its leading credit")
+        if ("First published" in row.select_one(".development-label").get_text()) != bool(lead.get("first_published")):
+            errors.append(f"publications.html: {lineage} must say whether its date is that of a first version")
         if lead["title_en"] and lead["title"] not in [p.get_text(strip=True) for p in row.select("p[data-title]")]:
             errors.append(f"publications.html: {lineage} lacks its original title")
         if (" · in " in row.select_one(".publication-facts").get_text()) != ((lead["language"] or "en").split("-")[0] != "en"):
@@ -5010,8 +5013,8 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
             errors.append(f"Publications row {n}: needs a dateline then a title link")
             continue
         # Naming (originals by layer): summary text, the English title alone; an untranslated title carries its language.
-        actual = (row.get("data-institute"), row.get("data-lineage"), stamp.get("data-date"), stamp.get_text().replace("\xa0", " "), name.get_text(), link.get_text(), link.get("href"), link.get("lang"), link.get("aria-description"), "original-text" in link.get("class", []))
-        wanted = (want["institute_id"], want["lineage"], want["date"], expected_date(want["date"]), want["name"], want["title_en"] or want["title"], want["url"],
+        actual = (row.get("data-institute"), row.get("data-lineage"), stamp.get("data-date"), " ".join(stamp.get_text().split()), name.get_text(), link.get_text(), link.get("href"), link.get("lang"), link.get("aria-description"), "original-text" in link.get("class", []))
+        wanted = (want["institute_id"], want["lineage"], want["date"], ("First published " if want.get("first_published") else "") + expected_date(want["date"]), want["name"], want["title_en"] or want["title"], want["url"],
                   None if want["title_en"] else want["language"], None, False)
         if actual != wanted or text.get_text() != link.get_text() or label.get_text() != stamp.get_text() + " " + name.get_text():
             errors.append(f"Publications row {n}: identity, dateline, title, link or language differs")
@@ -7280,7 +7283,7 @@ STATE_READING_WIDTH_JS = """() => {
     const cs = getComputedStyle(section), edge = section.getBoundingClientRect().left + parseFloat(cs.paddingLeft) + parseFloat(cs.getPropertyValue('--text-edge'));
     if (!isFinite(edge)) { out.push((section.id || '?') + ': no resolved --text-edge'); continue; }
     for (const box of section.querySelectorAll('*')) {
-      if (box.closest('table, .partner-chips, nav, .vh, [hidden]') || box.closest('.state-section > h2')) continue;
+      if (box.closest('table, .partner-chips, nav, .vh, [hidden], .work-head') || box.closest('.state-section > h2')) continue;  // .work-head: a row's label column
       if (!box.getClientRects().length) continue;
       const card = box.parentElement && box.parentElement.closest('.ev-actor'), cardStyle = card && getComputedStyle(card);  // an actor's block holds the card's padding
       const end = card ? card.getBoundingClientRect().right - parseFloat(cardStyle.borderRightWidth) - parseFloat(cardStyle.paddingRight) : edge;
@@ -7292,7 +7295,7 @@ STATE_READING_WIDTH_JS = """() => {
         if (!lines) continue;  // a wrapper of other blocks, not a box that lays out lines
       }
       const right = box.getBoundingClientRect().right;  // the box itself: a right margin that shortens it is a fault
-      if (Math.abs(right - end) > 2) out.push(box.tagName + '.' + [...box.classList].join('.') + ' ' + (section.id || '?') + ': "' + box.textContent.trim().slice(0, 40) + '" ends at ' + Math.round(right) + 'px, the ' + (card ? "card's inner edge" : row ? "row's inner edge" : 'edge') + ' is ' + Math.round(end) + 'px');
+      if (Math.abs(right - end) > 2) out.push(box.tagName + '.' + [...box.classList].join('.') + ' ' + (section.id || '?') + ': "' + box.textContent.trim().slice(0, 40) + '" ends at ' + Math.round(right) + 'px, the ' + (card ? "card's inner edge" : 'edge') + ' is ' + Math.round(end) + 'px');
     }
   }
   return out;
@@ -7308,13 +7311,14 @@ COLUMN_EDGE_JS = """() => {
   const box = measure.getBoundingClientRect(), ms = getComputedStyle(measure);
   const left = box.left + parseFloat(ms.paddingLeft);
   const inner = box.right - parseFloat(ms.paddingRight), right = state ? Math.min(inner, left + parseFloat(ms.getPropertyValue('--text-edge'))) : inner;
+  const edgeOf = (el, text) => state && (el.closest('.who-table') || !text && el.matches('.state-section:has(.who-table)')) ? inner : right;  // a table of several bodies takes the page's width, the text around it the text edge
   const free = '.topbar, .secnav, .state-nav, .skip, dialog, .vh, [hidden], .tip, .popover';  // the site bar, the section rows, controls shown on focus and floating layers
   const out = [];
   // Each block of the page's measures spans the column exactly: a section narrowed or centred inside it is a fault, however ragged its text.
   for (const el of document.querySelectorAll(':is(.panel, main, footer) > .measure > *')) {
     if (el.closest(free) || !el.getClientRects().length || ['fixed', 'sticky', 'absolute'].includes(getComputedStyle(el).position)) continue;
     const r = el.getBoundingClientRect();
-    if (Math.abs(r.left - left) > 2 || Math.abs(r.right - right) > 2) out.push('block ' + el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + '.' + [...el.classList].slice(0, 2).join('.') + ' spans ' + Math.round(r.left) + '-' + Math.round(r.right) + ', the column is ' + Math.round(left) + '-' + Math.round(right));
+    if (Math.abs(r.left - left) > 2 || Math.abs(r.right - edgeOf(el)) > 2) out.push('block ' + el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + '.' + [...el.classList].slice(0, 2).join('.') + ' spans ' + Math.round(r.left) + '-' + Math.round(r.right) + ', the column is ' + Math.round(left) + '-' + Math.round(right));
   }
   for (const el of document.querySelectorAll('body *')) {
     if (el.closest(free) || !el.getClientRects().length) continue;
@@ -7333,7 +7337,7 @@ COLUMN_EDGE_JS = """() => {
       rr = 0; ll = Infinity;  // its own text only: a child, a visually hidden one included, is measured as itself
       for (const n of el.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const q of rg.getClientRects()) { if (q.width) { rr = Math.max(rr, q.right); ll = Math.min(ll, q.left); } } }
     }
-    if (rr > right + 2 || ll < left - 2) out.push(el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + '.' + [...el.classList].slice(0, 3).join('.') + ' ' + Math.round(ll) + '-' + Math.round(rr) + ' column ' + Math.round(left) + '-' + Math.round(right));
+    if (rr > edgeOf(el, text) + 2 || ll < left - 2) out.push(el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + '.' + [...el.classList].slice(0, 3).join('.') + ' ' + Math.round(ll) + '-' + Math.round(rr) + ' column ' + Math.round(left) + '-' + Math.round(right));
   }
   return out;
 }"""
@@ -7511,9 +7515,12 @@ def check_evidence_views(browser, base_url: str, data: dict) -> list[str]:
                 shown = path
             row = evidence_views(state, f"#fn-{code}", [".work-head .ev-status", ".work-body > .fn-claim:first-child .claim-text"])
             date = expected_short_date(function, quotes)
-            marked = any(c.get("lead") and c["id"] in function["claim_ids"] for c in institute.get("claims", []))  # a marked example leads the state's page alone
-            if not row[0] or not row[1] or grid[:2] != (row[0], date) or not marked and grid[2] != row[1]:
-                errors.append(f"evidence views: {institute['id']} {code} reads grid {grid}, state row {row}; expected date {date!r}")
+            marked = next((c["id"] for c in institute.get("claims", []) if c.get("lead") and c["id"] in function["claim_ids"]), None)
+            # The grid tells the assigning text or the newest work, the state's page its marked example, else the newest work (owner, 22 Dec 2026).
+            told = {c["id"]: " ".join(page_currency(c["text"]).split()) for c in institute.get("claims", [])}
+            first = marked or function.get("newest") or function["lead"]
+            if not row[0] or grid != (row[0], date, told[function["lead"]]) or row[1] != told[first]:
+                errors.append(f"evidence views: {institute['id']} {code} reads grid {grid}, state row {row}; expected {(date, told[function['lead']], told[first])}")
         errors.extend(grouped_card_faults(main, cases, words, data["dataset"]["vocabularies"]["function"]))
     finally:
         main.close()
@@ -15032,10 +15039,10 @@ def function_quotes(data: dict) -> dict:
                 bound = pointers[f"/institutes/{n}/claims/{k}/text"]
                 if len(bound) != 1:
                     raise ValueError(f"function claim {claim['id']}: expected one bound quote, got {len(bound)}")
-                # Dated by its source; a cooperation entry whose source also shows one dated agreement's state, by that agreement's day.
+                # Dated by its own day where the record gives one, else by its source; a cooperation entry whose source also shows one dated agreement's state, by that agreement's day.
                 days = {a["date"] for m, a in enumerate(institute.get("agreements", [])) if a.get("date") and claim["code"] == "international_cooperation"
                         and any(b["source"]["id"] == bound[0]["source"]["id"] for b in pointers[f"/institutes/{n}/agreements/{m}/state"])}
-                result[claim["id"]] = {"claim": claim, **bound[0], "day": days.pop() if len(days) == 1 else bound[0]["source"].get("published")}
+                result[claim["id"]] = {"claim": claim, **bound[0], "day": claim.get("date") or (days.pop() if len(days) == 1 else bound[0]["source"].get("published"))}
     return result
 
 
@@ -17209,6 +17216,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
     if not cells:
         return []
     faults, table = [], table[0]
+    members = {e["id"] for e in ((institute or {}).get("national_partners") or {}).get("entries", []) if e["relation"] == "member"}
     own = {row["code"]: row["value"] for row in (institute or {}).get("functions", [])}
     roles = {row["code"]: row["value"] for row in (office or {}).get("functions", [])} if record.get("eu_member") else {}
     columns = [c for c, drawn in (("institute", institute), ("other", True), ("office", roles), ("peer", True)) if drawn]
@@ -17231,14 +17239,16 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
         if (cell := cells.get(code := row["data-code"])) is None:
             continue
         parts = {td.get("data-col"): td for td in row.select(":scope > td")}
-        if list(parts) != columns:
-            faults.append(f"{code}: the row has the columns {list(parts)}, expected {columns}")
+        if (drawn := [td.get("data-col") for td in row.select(":scope > td")]) != columns:
+            faults.append(f"{code}: the row has the columns {drawn}, expected {columns}")
             continue
         if (label := row.select_one(":scope > th")) is None or words(label) != vocab[code]["label"]:
             faults.append(f"{code}: the row is labelled {label and words(label)!r}")
         if (labels := {c: td.get("data-label") for c, td in parts.items()}) != {c: heads[c] for c in columns}:
             faults.append(f"{code}: on a phone the columns read {labels}")
         other, sector = parts["other"], parts["other"].select_one(".who-sector")
+        if (sector and words(sector.select_one(".who-label") or sector)) != ("Sector regulators" if cell.get("sector_bodies") else None):
+            faults.append(f"{code}: the sector regulators' label does not follow the record")
         for group, bodies in (("bodies", cell["bodies"]), ("sector_bodies", cell.get("sector_bodies", []))):
             names = [n for n in other.select(".who-name[data-body]") if (sector is not None and sector in n.parents) == (group == "sector_bodies")]
             if [n["data-body"] for n in names] != [b["id"] for b in bodies]:
@@ -17248,6 +17258,8 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
                 said, name = words(node), " ".join((body.get("name_en") or body["name"]).split())
                 if not said.startswith(name) or not said.endswith(BASIS_WORDS[body["basis"]]) or body.get("short", "") not in said:
                     faults.append(f"{code}: {said!r} does not give {name!r} in full with {BASIS_WORDS[body['basis']]}")
+                if (tag := node.select_one(".who-tag")) is not None and words(tag) != f"{heads['institute']} member" or (tag is not None) != (body.get("member_id") in members and "member_id" in body):
+                    faults.append(f"{code}: {name}'s membership tag does not follow the record")
                 if EV_WORDS.get(mark(node)) != BASIS_WORDS[body["basis"]]:
                     faults.append(f"{code}: {name} has the mark {mark(node)!r} beside {BASIS_WORDS[body['basis']]}")
                 if [a["href"] for a in node.select("a[href]:not(.cn)")] != [body[k] for k in ("website",) if body.get(k)]:
@@ -17266,7 +17278,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
             if told != (want := [" ".join(page_currency(n["text"]).split()) for n in (holder or {}).get("function_notes", []) if col in parts and kept and n["code"] == code]):
                 faults.append(f"{code}: the {col}'s notes read {told}, the record {want}")
         pending, named = other.select(".who-pending"), cell.get("pending_law")
-        if len(pending) != int(bool(named)) or named and (not words(pending[0]).startswith("Pending law") or page_currency(named["note"]) not in words(pending[0]) or not sources(pending[0])
+        if len(pending) != int(bool(named)) or named and (not words(pending[0]).startswith("Pending law") or page_currency(named["note"]) not in words(pending[0]) or sources(pending[0]) != sorted(citation_fields(named, ["note"]))
                                                           or any((b.get("name_en") or b["name"]) not in words(pending[0]) for b in named["named_bodies"])):
             faults.append(f"{code}: the pending law is not told as the record has it")
         if bool(cell.get("note")) != bool(own_note := other.select_one(".who-cell")):
@@ -17333,6 +17345,9 @@ def publications_faults(soup, listed: list[dict], institute: dict, whole: Counte
     shown, count = [row["data-lineage"] for row in soup.select("main #outputs .publication-row")], len(listed)
     if shown != [row["lineage"] for row in listed[:5]]:
         return [f"Publications shows {shown}, expected the newest of {count}: {[row['lineage'] for row in listed[:5]]}"]
+    dates = ["First published" in row.select_one(".development-date").get_text() for row in soup.select("main #outputs .publication-row")]
+    if dates != [bool(row.get("first_published")) for row in listed[:5]]:
+        return ["Publications does not say of each date whether it is that of a first version"]
     link = next((a for a in soup.select("main #outputs a[href]") if "publications.html#institute=" in a["href"]), None)
     if (link is not None) != (count > 5):
         return [f"{count} publications, but {'a' if link else 'no'} link to all of them"]
@@ -17383,14 +17398,18 @@ def designation_note_faults(soup, record: dict) -> list[str]:
     return ([] if shown == want else [f"designation notes on the page {shown}, in the record {want}"]) + [f"the designation note of {body} is not under the first role line that names it" for body in astray]
 
 
-def function_note_faults(soup, record: dict, institute: dict | None, office: dict | None) -> list[str]:
+def function_note_faults(soup, record: dict, institute: dict | None, office: dict | None, vocab: dict) -> list[str]:
     """State pages: the function_notes that stand on the page are the institute's own and, on an EU member's page, the EU AI Office's on the functions
-    the table of who does what has, each once, with its text and its sources. That table's own check gives a note its row (who_table_faults)."""
+    the table of who does what has, each once, in its function's row, with its text and its sources; a note with no row of its own stands under the function's name."""
     cells = {cell["code"] for cell in record.get("function_coverage", {}).get("cells", [])}
-    due = [("fn-own-note", note) for note in (institute or {}).get("function_notes", []) if institute.get("functions")]
+    has_row = cells | {row["code"] for row in (institute or {}).get("functions", []) if row["value"] in EV_WORDS}
+    for code in {note["code"] for note in (institute or {}).get("function_notes", [])} - has_row:
+        if [plain_text(note.find_previous_sibling()) for note in soup.select(f'.work-note[data-code="{code}"] > .work-name:first-child + .fn-own-note')] != [vocab[code]["label"]]:
+            return [f"the note on {code} does not stand under its function's name"]
+    due = [("fn-own-note", note) for note in (institute or {}).get("function_notes", [])]
     due += [("fn-office-note", note) for note in (office or {}).get("function_notes", []) if record.get("eu_member") and note["code"] in cells]
-    want = sorted((kind, " ".join(page_currency(note["text"]).split()), sorted(citation_fields(note, ["text"]))) for kind, note in due)
-    shown = sorted((kind, plain_text(note), sorted({a.get("data-source-id") for a in note.select("a.cn")})) for kind in ("fn-own-note", "fn-office-note") for note in soup.select(f".{kind}"))
+    want = sorted((note["code"], kind, " ".join(page_currency(note["text"]).split()), sorted(citation_fields(note, ["text"]))) for kind, note in due)
+    shown = sorted(((note.find_parent(attrs={"data-code": True}) or {}).get("data-code") or "", kind, plain_text(note), sorted({a.get("data-source-id") for a in note.select("a.cn")})) for kind in ("fn-own-note", "fn-office-note") for note in soup.select(f".{kind}"))
     return [] if shown == want else [f"function notes on the page {shown}, in the records {want}"]
 
 
@@ -18064,7 +18083,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for fault in parliament_step_faults(soup, data):
             problem(fault)
         for fault in (functions_vocabulary_faults(soup, record, data) + source_label_faults(soup)
-                      + evidence_fold_faults(soup) + who_table_faults(soup, record, institute, office, vocabulary) + peer_count_faults(soup, data, record) + designation_note_faults(soup, record) + function_note_faults(soup, record, institute, office) + body_link_faults(soup, institute)
+                      + evidence_fold_faults(soup) + who_table_faults(soup, record, institute, office, vocabulary) + peer_count_faults(soup, data, record) + designation_note_faults(soup, record) + function_note_faults(soup, record, institute, office, vocabulary) + body_link_faults(soup, institute)
                       + finding_section_repeats(soup)
                       + evidence_status_faults(soup, institute, function_quotes(data) if institute else {})):
             problem(fault)

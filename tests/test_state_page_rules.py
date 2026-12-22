@@ -76,9 +76,10 @@ def test_what_the_institute_does_follows_its_entries(shown, fault):
 WHO_VOCAB = {"research": {"group": "science", "label": "Research"}, "enforcement": {"group": "rules", "label": "Enforcement"}}
 WHO_RECORD = {"id": "FR", "name": "France", "eu_member": True, "claims": [{"id": "c1", "text": "It leads the programme.", "citations": {"text": ["s1"]}}], "function_coverage": {"cells": [
     {"code": "research", "searched": "Two sites.", "note": "It has two sites.", "citations": {"note": ["s2"]},
-     "bodies": [{"id": "b1", "name": "Centre national", "name_en": "National Centre", "short": "CN", "basis": "activity", "claim_id": "c1", "website": "https://cn.example/"}]},
-    {"code": "enforcement", "bodies": [], "pending_law": {"note": "A bill would name it.", "named_bodies": [{"name": "Regulator"}]}}]}}
-WHO_INSTITUTE = {"short_name": "FRA", "functions": [{"code": "research", "value": "not_found"}, {"code": "enforcement", "value": "mandate"}]}
+     "bodies": [{"id": "b1", "name": "Centre national", "name_en": "National Centre", "short": "CN", "basis": "activity", "claim_id": "c1", "website": "https://cn.example/", "member_id": "m1"}],
+     "sector_bodies": [{"id": "b2", "name": "Bank", "basis": "mandate", "note": "It guides banks.", "citations": {"note": ["s6"]}}]},
+    {"code": "enforcement", "bodies": [], "pending_law": {"note": "A bill would name it.", "citations": {"note": ["s3"]}, "named_bodies": [{"name": "Regulator"}]}}]}}
+WHO_INSTITUTE = {"short_name": "FRA", "national_partners": {"entries": [{"id": "m1", "relation": "member"}]}, "functions": [{"code": "research", "value": "not_found"}, {"code": "enforcement", "value": "mandate"}]}
 WHO_OFFICE = {"functions": [{"code": "research", "value": "not_found"}, {"code": "enforcement", "value": "activity", "claim_ids": ["e1", "e2"], "newest": "e1"}],
               "claims": [{"id": "e1", "text": "It fined one firm.", "citations": {"text": ["s4"]}}, {"id": "e2", "text": "It opened a case.", "lead": True, "citations": {"text": ["s5"]}}]}
 
@@ -90,9 +91,10 @@ def who_cite(source):
 WHO_PAGE = f"""<main><div id="fn-enforcement"></div><section id="coverage"><p class="who-legend">Active Assigned Not found Pending law</p><div class="who-box"><button class="who-toggle">Show</button>
 <table class="who-table"><thead><tr><th>Function</th><th>FRA</th><th>Other national bodies</th><th>EU AI Office</th><th>AISIs with this role</th></tr></thead><tbody>
 <tr data-code="research"><th>Research</th><td data-col="institute" data-label="FRA"></td><td data-col="other" data-label="Other national bodies">
-<p class="who-name" data-body="b1"><span class="fn-mark fn-activity"></span><a href="https://cn.example/">National Centre (CN)</a> <span>Active</span></p>
+<p class="who-name" data-body="b1"><span class="fn-mark fn-activity"></span><a href="https://cn.example/">National Centre (CN)</a> <span class="who-tag">FRA member</span> <span>Active</span></p>
 <div class="who-said">It leads the programme.{who_cite("s1")}<details class="quote" data-quote-claim="c1"></details></div>
-<p class="who-cell">It has two sites.{who_cite("s2")}</p><details class="who-checked"><summary>What we checked</summary><p>Two sites.</p></details></td>
+<p class="who-cell">It has two sites.{who_cite("s2")}</p><div class="who-sector"><p class="who-label">Sector regulators</p>
+<p class="who-name" data-body="b2"><span class="fn-mark fn-mandate"></span>Bank <span>Assigned</span></p><div class="who-said">It guides banks.{who_cite("s6")}</div></div><details class="who-checked"><summary>What we checked</summary><p>Two sites.</p></details></td>
 <td data-col="office" data-label="EU AI Office"><span class="who-word">Not found</span></td><td data-col="peer" data-label="AISIs with this role"></td></tr>
 <tr data-code="enforcement"><th>Enforcement</th><td data-col="institute" data-label="FRA"><span class="fn-mark fn-mandate"></span><span class="who-word">Assigned</span><a href="#fn-enforcement">See the evidence</a></td>
 <td data-col="other" data-label="Other national bodies"><div class="who-pending"><span>Pending law</span> Regulator A bill would name it.{who_cite("s3")}</div></td>
@@ -113,9 +115,13 @@ WHO_PAGE = f"""<main><div id="fn-enforcement"></div><section id="coverage"><p cl
     ("who-cell", "other", "the cell's own note does not follow"),
     ("Pending law</span>", "Assigned</span>", "the pending law is not told"),
     (who_cite("s3"), "", "the pending law is not told"),
+    (who_cite("s3"), who_cite("s1"), "the pending law is not told"),  # another source
+    ("Sector regulators", "Others", "the sector regulators' label"),
+    ('<span class="who-tag">FRA member</span>', "", "membership tag"),
+    ('<td data-col="other"', '<td data-col="other"></td><td data-col="other"', "the row has the columns"),
     ('<div class="who-pending">', '<span class="who-word who-none">Not found</span><div class="who-pending">', "'Not found' stands 1 times"),
     ('href="#fn-enforcement"', 'href="#fn-research"', "does not lead to its evidence"),
-    ("fn-mark fn-mandate", "fn-mark fn-activity", "the institute has the mark"),
+    ('fn-mandate"></span><span class="who-word">', 'fn-activity"></span><span class="who-word">', "the institute has the mark"),
     ('<span class="who-word">Active</span>', '<span class="who-word">Assigned</span>', "the EU AI Office's cell reads"),
     ("It opened a case.", "It fined one firm.", "the EU AI Office has the sentence"),
     ("<p>Two sites.</p>", "<p>One site.</p>", "what was read does not follow"),
@@ -156,6 +162,7 @@ def test_the_peer_column_counts_established_national_institutes():
         return peer_count_faults(BeautifulSoup(page.format(said, link, count), "html.parser"), data, next(j for j in data["jurisdictions"] if j["id"] == state))
     assert faults("2 of 2", "GB") == [] and faults("2 of 2", None, "FR") == []
     assert "the records give 2 of 2" in faults("3 of 3", "GB")[0]  # a planned institute counted
+    assert "the records give 2 of 2" in faults("1 of 2", "GB")[0]
     assert "no other institute" in faults("2 of 2", "DE")[0]
     assert "is missing" in faults("2 of 2", None)[0]
     assert "beside the own institute" in faults("2 of 2", "GB", "DE")[0]  # a planned institute has the role too
@@ -170,11 +177,29 @@ def test_the_peer_column_counts_established_national_institutes():
 def test_publications_shows_five_and_links_the_rest(count, entries, link, whole, fault):
     from collections import Counter
     from scripts.check_page import publications_faults
-    rows = "".join(f'<li class="publication-row" data-lineage="w{n}"></li>' for n in range(entries))
+    rows = "".join(f'<li class="publication-row" data-lineage="w{n}"><span class="development-date">May 2026</span></li>' for n in range(entries))
     more = f'<a href="../publications.html#institute={link[1]}">{link[0]}</a>' if link else ""
     faults = publications_faults(BeautifulSoup(f'<main><section id="outputs"><ol>{rows}</ol>{more}</section></main>', "html.parser"),
                                  [{"lineage": f"w{n}"} for n in range(count)], {"id": "gb"}, Counter({"gb": whole}))
     assert faults == [] if fault is None else fault in " ".join(faults), faults
+
+
+@pytest.mark.parametrize("shown", ["w0 w1 w2 w3 w5", "w1 w0 w2 w3 w4"])  # an older work for a newer one; the right five in another order
+def test_publications_shows_the_newest_five_in_order(shown):
+    from collections import Counter
+    from scripts.check_page import publications_faults
+    page = "".join(f'<li class="publication-row" data-lineage="{lineage}"><span class="development-date">May 2026</span></li>' for lineage in shown.split())
+    faults = publications_faults(BeautifulSoup(f'<main><section id="outputs">{page}</section></main>', "html.parser"), [{"lineage": f"w{n}"} for n in range(6)], {"id": "gb"}, Counter({"gb": 6}))
+    assert "expected the newest of 6" in faults[0]
+
+
+def test_a_date_of_a_first_version_says_so():
+    from collections import Counter
+    from scripts.check_page import publications_faults
+    page = '<main><section id="outputs"><li class="publication-row" data-lineage="w"><span class="development-date">{}May 2026</span></li></section></main>'
+    faults = lambda words, row: publications_faults(BeautifulSoup(page.format(words), "html.parser"), [{"lineage": "w", **row}], {"id": "gb"}, Counter())  # noqa: E731
+    assert faults("", {}) == faults("First published ", {"first_published": True}) == []
+    assert "first version" in faults("", {"first_published": True})[0] and "first version" in faults("First published ", {})[0]
 
 
 def test_a_function_quote_names_its_source():
@@ -326,22 +351,28 @@ def test_members_and_the_parent_body_link_to_their_sites():
     assert body_link_faults(BeautifulSoup("<main></main>", "html.parser"), None) == []
 
 
-def noted(kind, text, source):
-    return f'<p class="{kind}">{text}<span class="cites"><a class="cn" data-source-id="{source}">1</a></span></p>'
+def noted(kind, text, source, code):
+    return f'<div data-code="{code}"><p class="{kind}">{text}<span class="cites"><a class="cn" data-source-id="{source}">1</a></span></p></div>'
 
 
-OWN, OFFICE_NOTE = noted("fn-own-note", "It may set one up.", "s"), noted("fn-office-note", "It may open one.", "o")
+OWN, OFFICE_NOTE = noted("fn-own-note", "It may set one up.", "s", "a"), noted("fn-office-note", "It may open one.", "o", "b")
+BARE = OWN  # no row has the function of this note, so its own name heads it
+OWN = BARE.replace('<div data-code="a">', '<div class="work-note" data-code="a"><p class="work-name">Alpha</p>')
 
 
 @pytest.mark.parametrize(("page", "right"), [
     (OWN + OFFICE_NOTE, True), (OWN, False), (OFFICE_NOTE, False), (OWN + OFFICE_NOTE + OWN, False), (OWN + OFFICE_NOTE + OFFICE_NOTE, False),
     (OWN.replace("may", "will") + OFFICE_NOTE, False), (OWN.replace('id="s"', 'id="x"') + OFFICE_NOTE, False), (OWN + OFFICE_NOTE.replace('id="o"', 'id="x"'), False),
+    (OWN.replace('code="a"', 'code="c"') + OFFICE_NOTE, False),  # under another function
+    (BARE + OFFICE_NOTE, False), (OWN.replace("Alpha", "Beta") + OFFICE_NOTE, False), (OWN.replace('<p class="work-name">Alpha</p>', "") + OFFICE_NOTE, False),
+    (OWN.replace('<p class="work-name">Alpha</p>', "").replace("</p></div>", '</p><p class="work-name">Alpha</p></div>') + OFFICE_NOTE, False),  # the name below its note
+    ('<div class="work-note" data-code="a"><p class="work-name">Alpha</p></div>' + BARE + OFFICE_NOTE, False),  # the note elsewhere
 ])
 def test_every_function_note_stands_once_with_its_own_sources(page, right):
     record = {"id": "FR", "status": "established", "eu_member": True, "function_coverage": {"cells": [{"code": "b", "bodies": []}]}}
     own = {**WHO_INSTITUTE, "function_notes": [{"code": "a", "text": "It may set one up.", "citations": {"text": ["s"]}}]}
     office = {"functions": [], "function_notes": [{"code": "b", "text": "It may open one.", "citations": {"text": ["o"]}}, {"code": "a", "text": "On a function the table has no row for."}]}
-    assert (function_note_faults(BeautifulSoup(f"<main>{page}</main>", "html.parser"), record, own, office) == []) == right
+    assert (function_note_faults(BeautifulSoup(f"<main>{page}</main>", "html.parser"), record, own, office, {"a": {"label": "Alpha"}, "b": {"label": "Beta"}, "c": {"label": "Gamma"}}) == []) == right
 
 
 def named(body, source, text="A decree names it."):

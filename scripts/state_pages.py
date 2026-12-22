@@ -91,16 +91,17 @@ STATE_STYLE = """
 :is(.who-body, .who-bodies) + :is(.who-body, .who-bodies, .who-cell) { margin-top: var(--sp-3); }
 .who-sector:not(:first-child) { margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: var(--rule) dashed var(--line); } .who-box > .who-count { margin-top: var(--sp-4); } .who-pending > .who-name { font-weight: 400; } .who-label { font: var(--type-meta); font-weight: var(--weight-emphasis); }
 .who-table details { font: var(--type-meta); }
-@media screen { :root[data-js] .who-box:not(.who-peers) .who-peer { display: none; } } :root:not([data-js]) .who-tool { display: none; } /* on paper the comparison stands open */
+@media (640px < width <= 1000px) { .who-table thead .who-institute { width: 19%; } } /* a name of one long word keeps to its column */
+@media screen { :root[data-js] .who-box:not(.who-peers) .who-peer { display: none; } } :root:not([data-js]) .who-tool { display: none; } .state-section .who-box > .who-tool { max-width: var(--text-edge); } /* on paper the comparison stands open */
 .state-page .state-work > h3 { font: var(--type-label); margin: var(--sp-5) 0 var(--sp-2); } .state-page .state-work > h3:first-child { margin-top: 0; }
 .work-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); padding: var(--sp-3) 0; border-top: var(--rule) solid var(--line); scroll-margin-top: calc(var(--reading-top) + var(--sp-2)); }
-.work-row p { margin: 0; } .work-head .ev-status { font: var(--type-meta); }
+.work-row p, .work-note p { margin: 0; } .work-row .work-body > * + * { margin-top: var(--sp-3); } .work-row .work-body > .fn-access { margin-top: var(--sp-4); } /* clear of the Quote above: its (i) keeps its hit area */ .work-body > details.work-more.quiet { margin-top: var(--fold-in); } .work-note { padding: var(--sp-3) 0; border-top: var(--rule) solid var(--line); } .work-head .ev-status { font: var(--type-meta); }
 @media (width <= 640px) {
   .work-row { grid-template-columns: minmax(0, 1fr); }
   .who-table, .who-table :is(tbody, tr, th, td) { display: block; width: auto; } .who-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .who-table :is(tbody th, tbody td) { border: 0; padding: 0; } .who-table tbody tr:not(.who-lane) { border-top: var(--rule) solid var(--line); padding: var(--sp-3) 0; } .who-table .who-lane { padding: var(--sp-5) 0 var(--sp-2); } .who-table .who-lane td { display: none; }
   .who-table tbody th[scope="row"] { font-weight: var(--weight-emphasis); }
-  .who-table td[data-label] { margin-top: var(--sp-2); padding-inline: 0; } .who-table td.who-institute { padding: var(--sp-2); } .setup-table td { width: auto; }
+  .who-table td[data-label] { margin-top: var(--sp-2); padding-inline: 0; } .who-table td.who-institute { padding: var(--sp-2); } .setup-table td, .who-table .who-peer { width: auto; }
   .who-table td[data-label]::before { content: attr(data-label); display: block; font: var(--type-meta); color: var(--muted); }
 }
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
@@ -138,7 +139,7 @@ STATE_STYLE = """
 .state-page .publication-rule { margin-bottom: var(--sp-4); }
 .state-page #outputs .development-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--gap-date); } /* compact rows (owner, 16 Dec 2026): the date in its own narrow column, as wide as the longest date */
 .state-page #outputs .publication-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; align-items: baseline; } /* the title beside its date, wrapping under itself; the list's gap, not the row's own */
-.state-page #outputs .development-date { white-space: nowrap; }
+.state-page #outputs .development-date { white-space: nowrap; } .state-page #outputs .date-basis { display: block; } /* over the date, so the column keeps its width */
 .state-page #outputs .publication-credit { grid-column: 2; margin: 0; color: var(--muted); } /* a co-publisher, under its title */
 .state-page #outputs .publication-shared { margin: 0 0 var(--sp-3); color: var(--muted); } /* or once above the list, where every entry has the same */
 .state-page .partner-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }

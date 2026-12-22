@@ -359,6 +359,7 @@ def record_elsewhere(soup):
 
 
 
+FOLDED = "a state whose list of bodies folds"  # which one that is changes with the data
 BODY_FAULTS = [
     ("KZ", "closest body gone", drops("#why .body-group.closest"), "bodies stand in"),
     ("KZ", "closest body elsewhere", closest_moved, "does not stand in No institute"),
@@ -374,8 +375,8 @@ BODY_FAULTS = [
     ("IT", "another link", relabels("#bodies .body-name a", "href", "https://example.org/"), "does not link to its recorded site"),
     ("VN", "another role", rewords("#bodies .det"), "Something else."),
     ("VN", "a body without sources", drops("#bodies .cites"), "its record"),
-    ("ZA", "bodies not folded", unfolded, "of them folded, expected"),
-    ("ZA", "the first bodies folded", first_bodies_folded, "of them folded, expected"),
+    (FOLDED, "bodies not folded", unfolded, "of them folded, expected"),
+    (FOLDED, "the first bodies folded", first_bodies_folded, "of them folded, expected"),
     ("SI", "a body gone", drops("#bodies .body-group > ul:not(.authority-roles) > li"), "group lists"),
     ("MZ", "stage gone", drops(".status-phrase"), "not yet set up"),
     ("PL", "a claim gone", drops("#why .closest .claim"), "once each"),
@@ -407,6 +408,8 @@ BODY_FAULTS = [
 
 @pytest.mark.parametrize("jid, change, message", [case[:1] + case[2:] for case in BODY_FAULTS], ids=[case[1] for case in BODY_FAULTS])
 def test_a_fault_in_bodies_claims_or_funding_is_seen(jid, change, message, pages, published):
+    if jid == FOLDED:
+        jid = next(j["id"] for j in published["jurisdictions"] if j["status"] == "none_identified" and pages(j["id"]).select_one("#bodies details.more > ul"))
     soup = pages(jid)
     assert body_faults(soup, jid, published) == []
     change(soup)

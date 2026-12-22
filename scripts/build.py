@@ -908,7 +908,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
         "legal_text": val(s.get("legal_text")), "instrument_status_checked": s.get("instrument_status_checked", ""),
     } for s in d["sources"]]
     outputs = [{
-        "id": output["lineage"], "institute_id": i["id"], "date": output["date"], "credited_from": output.get("credited_from", ""),
+        "id": output["lineage"], "institute_id": i["id"], "date": output["date"], "date_basis": output.get("date_basis", ""), "credited_from": output.get("credited_from", ""),
         "credit_institute_id": output.get("credit", {}).get("institute_id", ""), "credit_date": output.get("credit", {}).get("date", ""), "type": output["type"], "title": output["title"],
         "lineage": output["lineage"], "attribution": output["attribution"], "qualifies_as": output["qualifies_as"], "qualification_note": output["qualification_note"],
         "source_ids": join(output["source_ids"]), "source_urls": links(output["source_ids"]), "topics": join(output["topics"]),
@@ -1123,7 +1123,7 @@ EMPTY_COLUMNS = {
     "agreements": ["id", "institute_id", "counterparty", "counterparty_type", "state", "participation", "date", "scope", "source_ids", "source_urls"],
     "events": ["id", "jurisdiction_id", "jurisdiction", "institute_id", "institute", "type", "news_kind", "date", "description", "short", "news", "origin_kind", "origin_id", "source_pointer", "withdraws", "scheduled", "source_ids", "source_urls"],
     "news": ["date", "jurisdiction", "institute", "news_kind", "headline", "source_urls", "id"],
-    "outputs": ["id", "institute_id", "date", "credited_from", "credit_institute_id", "credit_date", "type", "title", "lineage", "attribution", "qualifies_as", "qualification_note", "source_ids", "source_urls", "topics"],
+    "outputs": ["id", "institute_id", "date", "date_basis", "credited_from", "credit_institute_id", "credit_date", "type", "title", "lineage", "attribution", "qualifies_as", "qualification_note", "source_ids", "source_urls", "topics"],
     "known_activity": ["id", "institute_id", "kind", "date", "lineage", "source_ids", "source_urls"],
     "network_milestones": ["id", "body", "type", "date", "description", "short", "source_ids", "source_urls"],
     "source_excerpts": ["id", "source_id", "source_url", "text", "gloss", "language", "supports", "url", "accessed", "anchors"],

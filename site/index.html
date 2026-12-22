@@ -3699,9 +3699,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     return fragment;
   }
-  function updateDateline(day, name, latest) { /* latest: the act was on or before the day (date_basis) */
+  function updateDateline(day, name, latest, first) { /* latest: the act was on or before the day; first: the title names a later version (date_basis) */
     var label = el("div", "development-label");
     var date = el(day.length > 4 ? "time" : "span", "development-date", fmtDate(day)), clock = date; if (date.tagName === "TIME") date.setAttribute("datetime", day);
+    if (first) { date.className = ""; clock = el("span", "development-date"); clock.appendChild(el("span", "date-basis", "First published ")); clock.appendChild(date); }
     if (latest) { date.className = ""; clock = el("span", "development-date", "By "); clock.appendChild(date); }
     clock.dataset.date = day; date = clock;
     label.appendChild(name ? separated([date, el("span", "development-name", name)]) : date);
@@ -3710,7 +3711,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function outputAnchor(item) { return "output-" + item.lineage; }
   function publicationItem(item, byUrl) {
     var row = el("li", "publication-row"); row.dataset.institute = item.institute_id; row.dataset.lineage = item.lineage;
-    row.appendChild(updateDateline(item.date, item.name));
+    row.appendChild(updateDateline(item.date, item.name, false, item.first_published));
     var text = el("p", "development-text publication-title"), link = el("a", "standalone source-title", item.title_en || item.title); // a list item's title, not a sentence: its link is quiet (item 28)
     // Archived copies: an offline source leads to its copy, as everywhere (sweep finding 10). The row's URL is its first
     // source's, and the build refuses two sources sharing a URL, so the URL names the source.
@@ -4138,7 +4139,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var box = el("div", "who-bodies"), members = {}, last = null;
     (inst && inst.national_partners && inst.national_partners.entries || []).forEach(function (e) { if (e.relation === "member") members[e.id] = true; });
     bodies.forEach(function (b) {
-      var status = b.basis, claim = b.claim_id && CLAIM_INDEX[b.claim_id].claim, told = b.note || claim && claim.text || "", key = [status, b.claim_id || "", told].join("|"); // the body's own sentence, else its claim's
+      var status = b.basis, claim = b.claim_id && CLAIM_INDEX[b.claim_id].claim, told = b.note || claim && claim.text || "", ids = b.note ? fieldCitations(b, ["note"]) : claim ? fieldCitations(claim, ["text"]) : [], key = [status, b.claim_id || "", told, ids.join(" ")].join("|"); // the body's own sentence, else its claim's
       if (!last || !told || last.key !== key) { last = { key: key, node: el("div", "who-body"), said: null }; box.appendChild(last.node); }
       var line = el("p", "who-name"); line.dataset.body = b.id;
       if (fnCoded(status)) line.appendChild(fnMark(status, true));
@@ -4148,7 +4149,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (!told) line.appendChild(cite(fieldCitations(b, ["name"])));
       last.node.insertBefore(line, last.said);
       if (told && !last.said) {
-        last.said = el("div", "who-said running-text fn-entry"); var sentence = last.said.appendChild(el("span", "claim-text", prose(told))); sentence.appendChild(cite(b.note ? fieldCitations(b, ["note"]) : fieldCitations(claim, ["text"])));
+        last.said = el("div", "who-said running-text fn-entry"); var sentence = last.said.appendChild(el("span", "claim-text", prose(told))); sentence.appendChild(cite(ids));
         if (claim) { last.said.dataset.claimId = claim.id; } // its quotation stands under either sentence: it has no other home on the page
         last.node.appendChild(last.said); if (claim) quoteOnSourceLine(quoteDisclosure(claim), last.said);
       }
@@ -4191,7 +4192,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var i = R.I[found.institute_id], page = el("a", null, i.short_name || i.name_en || i.name); page.href = R.J[i.jurisdiction_id].page_path; box.appendChild(document.createTextNode(". Example: ")); box.appendChild(page);
       if (found.work) {
         var src = R.SOURCE_BY_URL[found.work.url], work = el("a", null, found.work.title_en || found.work.title); work.href = src ? sourceHref(src) : found.work.url;
-        box.appendChild(document.createTextNode(", ")); box.appendChild(work); box.appendChild(document.createTextNode(" (" + fmtDate(found.work.date.slice(0, 7)) + ")"));
+        box.appendChild(document.createTextNode(", ")); box.appendChild(work); box.appendChild(document.createTextNode(" (" + (found.work.first_published ? "first published " : "") + fmtDate(found.work.date.slice(0, 7)) + ")"));
       }
       return box;
     } };
@@ -4204,7 +4205,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var out = [], named = (inst ? [name, "other national bodies"] : ["national bodies"]).concat(office ? ["the EU AI Office"] : []), sub = andJoin(named);
     out.push(el("p", "who-sub", sub.charAt(0).toUpperCase() + sub.slice(1)));
     var opening = (j.eu_member ? eu : j).national_framework || []; opening = opening.filter(function (line) { return line.opening; });
-    if (opening.length) { var open = el("p", "running-text who-opening"); opening.forEach(function (line, n) { if (n) open.appendChild(document.createTextNode(" ")); open.appendChild(document.createTextNode(prose(line.text))); open.appendChild(cite(fieldCitations(line, ["date", "text"]))); }); out.push(open); }
+    opening.forEach(function (line) { var open = el("p", "running-text who-opening", prose(line.text)); open.appendChild(cite(fieldCitations(line, ["date", "text"]))); out.push(open); });
     var legend = el("p", "small who-legend");
     [["activity", "a public text reports the work"], ["mandate", ACTIVITY_WORDS.assignedBy]].forEach(function (k) { var one = el("span"); one.appendChild(whoWord(k[0])); one.appendChild(document.createTextNode(": " + k[1] + ".")); legend.appendChild(one); legend.appendChild(document.createTextNode(" ")); });
     var none = el("span"); none.appendChild(whoWord("not_found")); none.appendChild(document.createTextNode(": not found in public texts, which may not cover all of a body's work.")); legend.appendChild(none);
@@ -4255,14 +4256,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     row("In " + inState(j.name), function (k) { return k.own.map(function (b) {
       var line = el("p"), told = j.function_coverage.cells.reduce(function (all, cell) { return all.concat(cell.bodies.filter(function (e) { return e.body_id === b.id && (e.note || e.claim_id); }).map(function (e) { return { code: cell.code, entry: e }; })); }, []), pick = k.kind === "network" ? null : k.kind === "ai_supervisor" && told.filter(function (t) { return t.code === "regulatory_enforcement"; })[0] || told[0], entry = pick && pick.entry, claim = entry && entry.claim_id && CLAIM_INDEX[entry.claim_id].claim;
       line.appendChild(bodyLink(b.name_en || b.name, b.website));
-      if (entry) { line.appendChild(document.createTextNode(". " + prose(claim ? claim.text : entry.note))); line.appendChild(cite(claim ? fieldCitations(claim, ["text"]) : fieldCitations(entry, ["note"]))); } else line.appendChild(cite(b.display.source_links)); return line;
+      if (entry) { line.appendChild(document.createTextNode(". " + prose(entry.note || claim.text))); line.appendChild(cite(entry.note ? fieldCitations(entry, ["note"]) : fieldCitations(claim, ["text"]))); } else line.appendChild(cite(b.display.source_links)); return line;
     }); });
     table.appendChild(body); return [el("p", "running-text", lead), table];
   }
   // What the institute does: every function it has an entry for, the Ecosystem group included, as on the tracker's Compare section. A row gives
   // its one sentence and its quotation; the other entries open below it.
   function stateWork(i, m, cite, j) {
-    var vocab = m.vocabularies.function || {}, cols = fnColumns(vocab), rows = fnRows(i, cols.codes), own = cols.columns.filter(function (code) { return fnCoded(rows[code].value); }), box = el("div", "state-work"); if (!own.length) return null;
+    var vocab = m.vocabularies.function || {}, cols = fnColumns(vocab), rows = fnRows(i, cols.codes), own = cols.columns.filter(function (code) { return fnCoded(rows[code].value); }), box = el("div", "state-work");
+    var cells = coverageCells(j) || {}, loose = (i.function_notes || []).filter(function (n) { return own.indexOf(n.code) < 0 && !cells[n.code]; }); if (!own.length && !loose.length) return null;
     fnGroups(own, vocab).forEach(function (group) {
       box.appendChild(el("h3", null, group.head));
       group.codes.forEach(function (code) {
@@ -4280,8 +4282,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         line.appendChild(body); box.appendChild(line);
       });
     });
-    var cells = coverageCells(j) || {}; // a note on a function without an entry stands in the table of who does what, or here where the page has no row for it
-    (i.function_notes || []).filter(function (n) { return own.indexOf(n.code) < 0 && !cells[n.code]; }).forEach(function (n) { var p = el("p", "running-text fn-own-note", prose(n.text)); p.id = "fn-" + n.code; p.appendChild(cite(fieldCitations(n, ["text"]))); box.appendChild(p); });
+    // A note on a function without an entry stands in the table of who does what, or here, under the function's name, where the page has no row for it.
+    loose.forEach(function (n) { var line = el("div", "work-note"), name = el("p", "work-name"), p = el("p", "running-text fn-own-note", prose(n.text)); line.id = "fn-" + n.code; line.dataset.code = n.code; name.appendChild(term(vocab[n.code].label, vocab[n.code].definition)); p.appendChild(cite(fieldCitations(n, ["text"]))); line.appendChild(name); line.appendChild(p); box.appendChild(line); });
     return box;
   }
   // The set-up steps (display.setup_steps: oldest first, each with its line and sources), each under its date and what it was (owner, 15 Dec 2026).
