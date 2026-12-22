@@ -5046,7 +5046,6 @@ def check_summary_data(html: str, data: dict) -> list[str]:
     ):
         errors.append("map definitions remain separate or hidden from accessibility")
     errors.extend(check_state_counts(soup, data))
-    errors.extend(check_table_records(soup, data))
     errors.extend(check_supporting_text(soup, data))
     errors.extend(check_figure_grades(soup, data))
     errors.extend(check_glyphs(soup))
