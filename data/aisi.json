@@ -655,7 +655,10 @@
       "institutes[].funding[].announced_in",
       "institutes[].agreements[].date_basis",
       "institutes[].outputs[].co_authors",
-      "jurisdictions[].timeline[].date_basis"
+      "jurisdictions[].timeline[].date_basis",
+      "institutes[].function_notes",
+      "institutes[].host_kind",
+      "jurisdictions[].related_bodies[].setup_kind"
     ],
     "network_milestones": [
       {
@@ -2576,6 +2579,27 @@
             "gb-si-2026-1147-memorandum",
             "gb-si-2026-1147"
           ]
+        },
+        {
+          "id": "national_framework-25db17a11b1a565aae920d291794a7d5",
+          "date": "2026-11-10",
+          "text": "The UK has no general AI law of its own; existing regulators oversee most AI systems according to how they are used. Since November 2026, parts of the EU AI Act have applied in Northern Ireland to AI built into physical products.",
+          "source_ids": [
+            "gb-commons-library-ai-2026",
+            "gb-jchr-ai-response-2026",
+            "gb-ai-act-ni-guidance-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-51ff565692b456a2a5c276077a53008d",
+          "date": "2026-10-14",
+          "text": "The AI Security Institute is not a regulator and has not been given statutory powers.",
+          "source_ids": [
+            "gb-cp960-2023",
+            "gb-commons-library-ai-2026"
+          ],
+          "opening": true
         }
       ],
       "related_bodies": [
@@ -3002,7 +3026,20 @@
                 "note": "Its Engineering and Physical Sciences Research Council funds the AI Safety and Security Network with £297,793, until June 2027."
               }
             ],
-            "note": "The sector regulators, such as the Health and Safety Executive and the Office for Product Safety and Standards, are not listed because their research on AI concerns their own fields.",
+            "sector_bodies": [
+              {
+                "id": "bodies-791edea291395a2693b8223d863d4419",
+                "name": "Health and Safety Executive",
+                "basis": "activity",
+                "note": "It examined how AI affects process safety where major accidents are possible, in research supported by the AI Security Institute."
+              },
+              {
+                "id": "bodies-64ebe2e0ec1659fc8ad33be26d343d47",
+                "name": "Office for Product Safety and Standards",
+                "basis": "activity",
+                "note": "With Ofgem, it commissioned a project on AI in smart, connected devices and the hazards it may present."
+              }
+            ],
             "source_ids": [
               "gb-aria-safeguarded-ai",
               "gb-ncsc-review-2025-ai",
@@ -3049,7 +3086,26 @@
                 "note": "Its March 2026 guidance tells businesses that they are responsible if an AI agent they use does something illegal."
               }
             ],
-            "note": "The sector regulators, such as the Financial Conduct Authority, the Medicines and Healthcare products Regulatory Agency and Ofgem, are not listed because their guidance on AI concerns their own fields.",
+            "sector_bodies": [
+              {
+                "id": "bodies-7a633027471c58debcf43fa5f33ed697",
+                "name": "Financial Conduct Authority",
+                "basis": "activity",
+                "note": "Its good practice on AI says that financial firms using AI-supported tools remain responsible for consumer outcomes."
+              },
+              {
+                "id": "bodies-96248b51a58d57fc9e30a105c3ac31fe",
+                "name": "Medicines and Healthcare products Regulatory Agency",
+                "basis": "activity",
+                "note": "Its July 2026 guidance clarifies when AI tools that turn speech into text qualify as medical devices."
+              },
+              {
+                "id": "bodies-fd353ac605e253ccbf58bea56c744bff",
+                "name": "Ofgem",
+                "basis": "activity",
+                "note": "Its May 2026 guidance for the energy sector recommends human oversight of AI from the earliest stage, to control and reduce risk."
+              }
+            ],
             "source_ids": [
               "gb-si-2026-425",
               "gb-ncsc-secure-ai-guidelines",
@@ -3058,7 +3114,9 @@
               "gb-fca-ai-good-practice-2026",
               "gb-mhra-ambient-voice-2026",
               "gb-ofgem-ethical-ai-2026",
-              "gb-ncsc-agentic-risk-2026"
+              "gb-ncsc-agentic-risk-2026",
+              "gb-fca-ai-lab",
+              "gb-mhra-ai-airlock"
             ]
           },
           {
@@ -3073,11 +3131,20 @@
                 "claim_id": "claims-f3e0f85b691344699b67ff04b4613cfa"
               }
             ],
+            "sector_bodies": [
+              {
+                "id": "bodies-e82d26c2d79158d69d0b8f5d05a0ca13",
+                "name": "Ofcom",
+                "basis": "activity",
+                "note": "It is investigating whether X met its Online Safety Act duties after reports that Grok was used to make sexual deepfakes (last update: October 2026)."
+              }
+            ],
+            "note": "The UK has no single AI regulator.",
             "source_ids": [
               "gb-cma-publisher-requirement-2026",
-              "gb-commons-library-ai-2026"
-            ],
-            "note": "The UK has no single AI regulator."
+              "gb-commons-library-ai-2026",
+              "gb-ofcom-x-update-2026-10"
+            ]
           },
           {
             "code": "regulatory_support",
@@ -3118,7 +3185,26 @@
                 "note": "It has published assessments of AI's impact on the cyber threat in January 2024, May 2025 and November 2026."
               }
             ],
-            "note": "The sector regulators, such as the Bank of England, the Health and Safety Executive and Ofqual, are not listed because they monitor AI in their own fields.",
+            "sector_bodies": [
+              {
+                "id": "bodies-f98d2c57dec2531b951510635953de3c",
+                "name": "Bank of England",
+                "basis": "mandate",
+                "note": "Its Financial Policy Committee monitors the risks to financial stability from AI in financial services."
+              },
+              {
+                "id": "bodies-0b91c3785c3e504583be766b6111c5a5",
+                "name": "Ofqual",
+                "basis": "mandate",
+                "note": "It gathers and publishes data on the misuse of AI in qualifications and monitors trends."
+              },
+              {
+                "id": "bodies-e92cf560f763572aa6999861e15475d7",
+                "name": "Health and Safety Executive",
+                "basis": "mandate",
+                "note": "It identifies AI developments that matter to its work by horizon scanning and by monitoring AI developments in the UK and abroad."
+              }
+            ],
             "source_ids": [
               "gb-ncsc-ai-threat-2027",
               "gb-boe-stability-strategy-2026",
@@ -3160,13 +3246,21 @@
                 "claim_id": "claims-ee868b3fdac244d7aa699dcb641d6120"
               }
             ],
-            "note": "The Financial Conduct Authority is not listed because its review of how AI could develop by 2030 and beyond concerns retail financial services.",
+            "sector_bodies": [
+              {
+                "id": "bodies-aae09a53708e512a9b88a347160b0dc1",
+                "name": "Financial Conduct Authority",
+                "basis": "activity",
+                "note": "The Mills Review, which its board requested, sets out how AI could reshape retail financial services by 2030 and beyond."
+              }
+            ],
             "source_ids": [
               "gb-go-science-ai-2030",
               "gb-ai-economics-institute-2026",
               "gb-ncsc-ai-intrusion-2026",
               "gb-ico-agentic-ai-futures",
-              "gb-fca-mills-review-2026"
+              "gb-fca-mills-review-2026",
+              "gb-fca-ai-lab"
             ]
           },
           {
@@ -3197,11 +3291,20 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "The Medicines and Healthcare products Regulatory Agency is not listed because it takes reports about AI as a medical device, nor is the National Agentic Security Unit for incidents involving unsafe AI agents, because it is still planned.",
+            "sector_bodies": [
+              {
+                "id": "bodies-2ae95851afad531ba23f8479c9248e5c",
+                "name": "Medicines and Healthcare products Regulatory Agency",
+                "basis": "mandate",
+                "note": "Its Yellow Card scheme takes reports of safety concerns about AI as a medical device."
+              }
+            ],
+            "note": "The National Agentic Security Unit, for incidents involving unsafe AI agents, is not listed because it is still planned.",
             "searched": "The medicines regulator's reporting scheme and the cyber security centre's pages; searches for a national body that collects AI incidents.",
             "source_ids": [
               "gb-mhra-yellow-card-ai",
-              "gb-national-cyber-action-plan-2026"
+              "gb-national-cyber-action-plan-2026",
+              "gb-mhra-ai-airlock"
             ]
           },
           {
@@ -3213,7 +3316,20 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The Financial Conduct Authority and the Medicines and Healthcare products Regulatory Agency are not listed because their schemes for testing AI concern their own fields.",
+            "sector_bodies": [
+              {
+                "id": "bodies-4b9422ed147d55668e744b2cafc3d95d",
+                "name": "Financial Conduct Authority",
+                "basis": "mandate",
+                "note": "Its AI Live Testing lets firms test AI systems in real-world conditions with regulatory support and oversight."
+              },
+              {
+                "id": "bodies-1a6b7975a1b45427bbcbc6f9d92b524e",
+                "name": "Medicines and Healthcare products Regulatory Agency",
+                "basis": "mandate",
+                "note": "Its AI Airlock, a regulatory sandbox for medical devices that use AI, has completed two testing phases with 11 innovators since 2024."
+              }
+            ],
             "searched": "The pages of the financial, medicines and data protection regulators and the plans for AI Growth Labs; searches for a cross-sector AI sandbox.",
             "source_ids": [
               "gb-fca-ai-lab",
@@ -3392,7 +3508,8 @@
           "source_ids": [
             "fr-dgccrf-ai-governance-2025",
             "fr-dge-ai-governance-plan-2025",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "fr-senate-ddadue-bill-2026"
           ],
           "designation_basis": "none_yet",
           "designation_state": "proposed",
@@ -3401,7 +3518,8 @@
             "single_point_of_contact"
           ],
           "kind": "ai_act_authority",
-          "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0"
+          "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0",
+          "designation_note": "A bill the Senate adopted in February 2026 would let it investigate breaches of certain AI Act bans, transparency duties, rules for vocational-training AI and rules for high-risk AI in some consumer products."
         },
         {
           "name": "Autorité de régulation de la communication audiovisuelle et numérique (Arcom)",
@@ -3410,7 +3528,8 @@
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dge-ai-governance-plan-2025",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "fr-senate-ddadue-bill-2026"
           ],
           "authority_roles": [
             "market_surveillance"
@@ -3418,7 +3537,8 @@
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-c01fd9ea79105752a0863587f779b4ce"
+          "id": "related_bodies-c01fd9ea79105752a0863587f779b4ce",
+          "designation_note": "A bill the Senate adopted in February 2026 would have it check two of the AI Act's bans and some transparency duties."
         },
         {
           "name": "Commission nationale de l'informatique et des libertés (CNIL)",
@@ -3427,7 +3547,9 @@
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dge-ai-governance-plan-2025",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "fr-senate-ddadue-bill-2026",
+            "r5-eu-ai-act-article74"
           ],
           "authority_roles": [
             "market_surveillance"
@@ -3435,7 +3557,8 @@
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+          "id": "related_bodies-f610ed0737415b45919de7073ff161f1",
+          "designation_note": "A bill the Senate adopted in February 2026 would have it check compliance with most of the AI Act's bans and supervise most of the uses the Act lists as high-risk, for example in biometrics and employment. It would also certify biometric AI systems intended for police, immigration or asylum authorities when these undergo an outside assessment under the Act."
         },
         {
           "name": "Autorité de contrôle prudentiel et de résolution (ACPR)",
@@ -3444,7 +3567,8 @@
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dge-ai-governance-plan-2025",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "fr-senate-ddadue-bill-2026"
           ],
           "authority_roles": [
             "market_surveillance"
@@ -3452,7 +3576,8 @@
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-e863af4b955f5a5f8c9c175544c92aaf"
+          "id": "related_bodies-e863af4b955f5a5f8c9c175544c92aaf",
+          "designation_note": "A bill the Senate adopted in February 2026 would have it check financial firms' AI for credit scoring and for life and health insurance pricing."
         },
         {
           "name": "Conseil d'État",
@@ -3461,7 +3586,8 @@
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dge-ai-governance-plan-2025",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "fr-senate-ddadue-bill-2026"
           ],
           "authority_roles": [
             "market_surveillance"
@@ -3469,7 +3595,8 @@
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-01cac79d68a1576dbc66fe1e08d97e79"
+          "id": "related_bodies-01cac79d68a1576dbc66fe1e08d97e79",
+          "designation_note": "A bill the Senate adopted in February 2026 would have it supervise high-risk AI systems that administrative courts use in their judicial work."
         },
         {
           "name": "Cour de cassation",
@@ -3477,7 +3604,8 @@
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dge-ai-governance-plan-2025",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "fr-senate-ddadue-bill-2026"
           ],
           "authority_roles": [
             "market_surveillance"
@@ -3485,7 +3613,8 @@
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-b82c636a549e5ab08ae7b1d3a744b104"
+          "id": "related_bodies-b82c636a549e5ab08ae7b1d3a744b104",
+          "designation_note": "A bill the Senate adopted in February 2026 would have it supervise high-risk AI that civil and criminal courts and prosecutors use in judicial work."
         },
         {
           "name": "Cour des comptes",
@@ -3494,7 +3623,8 @@
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dge-ai-governance-plan-2025",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "fr-senate-ddadue-bill-2026"
           ],
           "authority_roles": [
             "market_surveillance"
@@ -3502,7 +3632,8 @@
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-a7c2e5c4b9ee5515b38ca398b1caaa31"
+          "id": "related_bodies-a7c2e5c4b9ee5515b38ca398b1caaa31",
+          "designation_note": "A bill the Senate adopted in February 2026 would have it supervise high-risk AI systems that financial courts use in their judicial work."
         },
         {
           "name": "Hauts fonctionnaires de défense et de sécurité des ministères de l'Économie et de l'Aménagement du territoire",
@@ -3527,7 +3658,8 @@
           "counts_as_aisi": false,
           "source_ids": [
             "fr-senate-ai-notifier-proposal-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "fr-senate-ddadue-bill-2026"
           ],
           "authority_roles": [
             "notifying"
@@ -3536,7 +3668,7 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9",
-          "designation_note": "The DGE would be the notifying authority for the toy sector. An amendment that the Senate adopted on 17 February 2026 provides for this."
+          "designation_note": "A bill the Senate adopted in February 2026 would let its officers investigate breaches of the AI Act by the bodies that assess toys' conformity. The government told the Senate that this lets the DGE act as notifying authority, which oversees those bodies, for the toy sector."
         }
       ],
       "claims": [],
@@ -3553,7 +3685,8 @@
                 "short": "LNE",
                 "website": "https://www.lne.fr/",
                 "basis": "activity",
-                "note": "It reports carrying out more than 1,500 evaluations of different types of AI system, in language processing, image processing and robotics."
+                "note": "It reports carrying out more than 1,500 evaluations of different types of AI system, in language processing, image processing and robotics.",
+                "member_id": "np-fr-lne"
               },
               {
                 "id": "bodies-10052f8b45ae58b6b9c3bdd6894e6a7a",
@@ -3562,7 +3695,8 @@
                 "short": "PEReN",
                 "website": "https://www.peren.gouv.fr/",
                 "basis": "activity",
-                "note": "It put 800 questions to three generative AI models and checked the sources they cited, for a 2025 study with the electronic communications regulator, Arcep."
+                "note": "It put 800 questions to three generative AI models and checked the sources they cited, for a 2025 study with the electronic communications regulator, Arcep.",
+                "member_id": "np-fr-peren"
               }
             ],
             "source_ids": [
@@ -3588,8 +3722,9 @@
                 "name_en": "National Metrology and Testing Laboratory",
                 "short": "LNE",
                 "website": "https://www.lne.fr/",
-                "basis": "both",
-                "note": "With the Digital Regulation Expertise Centre, it won a European Commission contract in November 2025 to supply an interface for evaluating agentic AI models."
+                "basis": "mandate",
+                "note": "With the Digital Regulation Expertise Centre, it won a European Commission contract in November 2025 to supply an interface for evaluating agentic AI models.",
+                "member_id": "np-fr-lne"
               },
               {
                 "id": "bodies-9e0b59672acc563b8693de0a98993506",
@@ -3630,7 +3765,8 @@
                 "short": "PEReN",
                 "website": "https://www.peren.gouv.fr/",
                 "basis": "mandate",
-                "note": "Its 2026 research programme covers auditing AI systems, in particular the security questions raised by large language models and agentic AI models."
+                "note": "Its 2026 research programme covers auditing AI systems, in particular the security questions raised by large language models and agentic AI models.",
+                "member_id": "np-fr-peren"
               },
               {
                 "id": "bodies-43bb8e0d99165c00acaed4bb49395cf0",
@@ -3639,7 +3775,8 @@
                 "short": "Inria",
                 "website": "https://www.inria.fr/",
                 "basis": "activity",
-                "note": "Its ARTISHAU team, joint with the University of Rennes, works on measuring neural networks' vulnerabilities, auditing black-box algorithms and detecting deepfakes made with generative AI."
+                "note": "Its ARTISHAU team, joint with the University of Rennes, works on measuring neural networks' vulnerabilities, auditing black-box algorithms and detecting deepfakes made with generative AI.",
+                "member_id": "np-fr-inria"
               },
               {
                 "id": "bodies-7b5633b371ae562084f3537d3c1dae4f",
@@ -3686,7 +3823,8 @@
                 "short": "ANSSI",
                 "website": "https://cyber.gouv.fr/en/",
                 "basis": "activity",
-                "note": "Its 2024 guide aims to alert administrations and companies to generative AI risks and promote good practice, from a model's design to its use."
+                "note": "Its 2024 guide aims to alert administrations and companies to generative AI risks and promote good practice, from a model's design to its use.",
+                "member_id": "np-fr-anssi"
               },
               {
                 "id": "bodies-c9f1a734d8935acb8a10dcd1e1a683d8",
@@ -3707,10 +3845,70 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "The DGE says the government's scheme for the AI Act's authorities will be put into effect only if Parliament accepts it in a bill.",
+            "pending_law": {
+              "note": "A bill that the Senate adopted and sent to the National Assembly in February 2026 would divide supervision under the AI Act among these and other authorities.",
+              "named_bodies": [
+                {
+                  "name": "Commission nationale de l'informatique et des libertés",
+                  "name_en": "National Commission for Information Technology and Civil Liberties",
+                  "short": "CNIL"
+                },
+                {
+                  "name": "Autorité de régulation de la communication audiovisuelle et numérique",
+                  "name_en": "Regulatory Authority for Audiovisual and Digital Communication",
+                  "short": "Arcom"
+                },
+                {
+                  "name": "Direction générale de la concurrence, de la consommation et de la répression des fraudes",
+                  "name_en": "Directorate-General for Competition, Consumer Affairs and Fraud Control",
+                  "short": "DGCCRF"
+                },
+                {
+                  "name": "Autorité de contrôle prudentiel et de résolution",
+                  "name_en": "Prudential Supervision and Resolution Authority",
+                  "short": "ACPR"
+                },
+                {
+                  "name": "Direction générale des entreprises",
+                  "name_en": "Directorate-General for Enterprise",
+                  "short": "DGE"
+                },
+                {
+                  "body_id": "related_bodies-01cac79d68a1576dbc66fe1e08d97e79",
+                  "name": "Conseil d'État",
+                  "name_en": "Council of State"
+                },
+                {
+                  "body_id": "related_bodies-b82c636a549e5ab08ae7b1d3a744b104",
+                  "name": "Cour de cassation",
+                  "name_en": "Court of Cassation"
+                },
+                {
+                  "body_id": "related_bodies-a7c2e5c4b9ee5515b38ca398b1caaa31",
+                  "name": "Cour des comptes",
+                  "name_en": "Court of Audit"
+                },
+                {
+                  "name": "Agence nationale des fréquences",
+                  "name_en": "National Frequency Agency",
+                  "short": "ANFR"
+                },
+                {
+                  "name": "Agence nationale de sécurité du médicament et des produits de santé",
+                  "name_en": "National Agency for the Safety of Medicines and Health Products",
+                  "short": "ANSM"
+                },
+                {
+                  "name": "Ministre chargé des transports",
+                  "name_en": "Minister responsible for transport"
+                }
+              ]
+            },
             "searched": "The government's AI Act governance scheme; bill no. 192 (2026-2027), articles 1 to 15, and the earlier DDADUE bill; Law 2023-451 on influencers, article 5; the CNIL's 2026 work programme; searches for designated market surveillance authorities.",
             "source_ids": [
-              "fr-dge-ai-governance-plan-2025"
+              "fr-dge-ai-governance-plan-2025",
+              "fr-senate-ddadue-bill-2026",
+              "fr-senate-ddadue-dossier-2025"
             ]
           },
           {
@@ -3732,15 +3930,28 @@
                 "short": "PEReN",
                 "website": "https://www.peren.gouv.fr/",
                 "basis": "mandate",
-                "note": "To prepare for the EU AI Act, it runs pilot trials with supervisory authorities to develop methods for evaluating products that contain AI."
+                "note": "To prepare for the EU AI Act, it runs pilot trials with supervisory authorities to develop methods for evaluating products that contain AI.",
+                "member_id": "np-fr-peren"
               }
             ],
+            "pending_law": {
+              "note": "A bill that the Senate adopted and sent to the National Assembly in February 2026 would let AI Act authorities use its expertise to check AI security.",
+              "named_bodies": [
+                {
+                  "name": "Agence nationale de la sécurité des systèmes d'information",
+                  "name_en": "National Cybersecurity Agency of France",
+                  "short": "ANSSI"
+                }
+              ]
+            },
+            "searched": "The DGE's page on the government's AI Act governance scheme; searches for national support to AI regulators.",
             "source_ids": [
               "fr-dge-ai-governance-plan-2025",
               "fr-peren-roadmap-2026",
-              "fr-peren-activity-report-2025"
-            ],
-            "searched": "The DGE's page on the government's AI Act governance scheme; searches for national support to AI regulators."
+              "fr-peren-activity-report-2025",
+              "fr-senate-ddadue-bill-2026",
+              "fr-senate-ddadue-dossier-2025"
+            ]
           },
           {
             "code": "risk_monitoring",
@@ -3821,13 +4032,27 @@
                 "short": "LNE",
                 "website": "https://www.lne.fr/",
                 "basis": "mandate",
-                "note": "It offers security audits of AI systems, which look for vulnerabilities and check that cybersecurity rules beyond the AI Act are met."
+                "note": "It offers security audits of AI systems, which look for vulnerabilities and check that cybersecurity rules beyond the AI Act are met.",
+                "member_id": "np-fr-lne"
               }
             ],
+            "pending_law": {
+              "note": "A bill the Senate adopted in February 2026 would have it certify biometric AI systems for police, immigration and asylum authorities that undergo outside assessment.",
+              "named_bodies": [
+                {
+                  "name": "Commission nationale de l'informatique et des libertés",
+                  "name_en": "National Commission for Information Technology and Civil Liberties",
+                  "short": "CNIL"
+                }
+              ]
+            },
+            "note": "LNE's certificates under its own framework and ISO 42001 cover organisations' AI processes.",
             "source_ids": [
-              "fr-lne-ai-evaluation-service"
-            ],
-            "note": "LNE's certificates under its own framework and ISO 42001 cover organisations' AI processes."
+              "fr-lne-ai-evaluation-service",
+              "r5-eu-ai-act-article74",
+              "fr-senate-ddadue-bill-2026",
+              "fr-senate-ddadue-dossier-2025"
+            ]
           },
           {
             "code": "sandbox",
@@ -5842,7 +6067,9 @@
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "nl-college-ai-authority",
+            "r5-eu-ai-act-article74"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -5852,7 +6079,8 @@
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+          "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
+          "designation_note": "A draft law published for consultation in April 2026 would have the minister supervise high-risk AI in radio equipment and in critical infrastructure, for the latter in categories still to be specified. With the Dutch Data Protection Authority, the minister would also coordinate national supervision and help supervisors build AI expertise. The minister would also be the national contact point and the notifying authority for biometric AI, except systems for police, immigration or asylum authorities."
         },
         {
           "name": "Autoriteit Persoonsgegevens (AP)",
@@ -5861,7 +6089,9 @@
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "r5-eu-ai-act-article74",
+            "nl-college-ai-authority"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -5869,7 +6099,8 @@
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+          "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
+          "designation_note": "A draft law published for consultation in April 2026 would have it supervise high-risk AI, for example in biometrics and employment, and receive reports of serious incidents in such areas. It would also supervise banned AI practices, for operators still to be specified."
         },
         {
           "name": "Autoriteit Financiële Markten (AFM)",
@@ -5878,7 +6109,9 @@
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "r5-eu-ai-act-article74",
+            "nl-college-ai-authority"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -5886,7 +6119,8 @@
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+          "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3",
+          "designation_note": "A draft law published for consultation in April 2026 would have it, alongside other authorities, check compliance with the AI Act's bans and transparency duties. It would also supervise high-risk AI for credit scoring and life and health insurance; which types of AI providers and users it covers in all these areas is still to be specified."
         },
         {
           "name": "De Nederlandsche Bank (DNB)",
@@ -5894,7 +6128,9 @@
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "r5-eu-ai-act-article74",
+            "nl-college-ai-authority"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -5902,7 +6138,8 @@
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+          "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0",
+          "designation_note": "A draft law published for consultation in April 2026 would have it supervise banned AI practices and AI for credit scoring and life and health insurance, for operators still to be specified."
         },
         {
           "name": "Minister van Infrastructuur en Waterstaat",
@@ -5910,7 +6147,8 @@
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "nl-college-ai-authority"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -5918,7 +6156,8 @@
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+          "id": "related_bodies-26e3961ed09359058e50c370b047722a",
+          "designation_note": "A draft law published for consultation in April 2026 would have the minister supervise high-risk AI in cableways, recreational craft and critical infrastructure, for the last in categories still to be specified."
         },
         {
           "name": "Procureur-generaal bij de Hoge Raad",
@@ -5926,7 +6165,8 @@
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "nl-college-ai-authority"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -5934,7 +6174,8 @@
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+          "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02",
+          "designation_note": "A draft law published for consultation in April 2026 would have this office supervise high-risk AI that most courts, including the Supreme Court, use in administering justice, without power to fine."
         },
         {
           "name": "Voorzitter van de Afdeling bestuursrechtspraak van de Raad van State",
@@ -5942,7 +6183,8 @@
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "nl-college-ai-authority"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -5950,7 +6192,8 @@
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+          "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d",
+          "designation_note": "A draft law published for consultation in April 2026 would have this office supervise high-risk AI that the division it presides over uses in administering justice, without power to fine."
         },
         {
           "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd (IGJ)",
@@ -5958,7 +6201,8 @@
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "nl-college-ai-authority"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -5966,7 +6210,8 @@
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+          "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f",
+          "designation_note": "A draft law published for consultation in April 2026 would have this office check that high-risk AI systems covered by medical device rules comply with the AI Act."
         }
       ],
       "next_check": {
@@ -6533,10 +6778,55 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for Chapter II of the AI Act, and its changes to sector laws would designate further authorities, such as the Inspector General of the Health and Youth Care Inspectorate for medical devices.",
+            "pending_law": {
+              "note": "A draft law published for consultation in April 2026 would divide supervision of banned AI practices and high-risk AI among these and other authorities.",
+              "named_bodies": [
+                {
+                  "name": "Autoriteit Persoonsgegevens",
+                  "name_en": "Dutch Data Protection Authority",
+                  "short": "AP"
+                },
+                {
+                  "name": "Autoriteit Financiële Markten",
+                  "name_en": "Netherlands Authority for the Financial Markets",
+                  "short": "AFM"
+                },
+                {
+                  "name": "De Nederlandsche Bank",
+                  "short": "DNB"
+                },
+                {
+                  "body_id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
+                  "name": "Minister van Economische Zaken en Klimaat",
+                  "name_en": "Minister of Economic Affairs and Climate Policy"
+                },
+                {
+                  "body_id": "related_bodies-26e3961ed09359058e50c370b047722a",
+                  "name": "Minister van Infrastructuur en Waterstaat",
+                  "name_en": "Minister of Infrastructure and Water Management"
+                },
+                {
+                  "body_id": "related_bodies-7a969e2da108523d9a58b53d5b23df02",
+                  "name": "Procureur-generaal bij de Hoge Raad",
+                  "name_en": "Procurator General at the Supreme Court"
+                },
+                {
+                  "body_id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d",
+                  "name": "Voorzitter van de Afdeling bestuursrechtspraak van de Raad van State",
+                  "name_en": "President of the Administrative Jurisdiction Division of the Council of State"
+                },
+                {
+                  "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd",
+                  "name_en": "Inspector General of the Health and Youth Care Inspectorate",
+                  "short": "IGJ"
+                }
+              ]
+            },
             "searched": "The draft AI Act Implementation Act (consultation 20 April to 1 June 2026) and the cabinet's letters on AI Act supervision; the Netherlands Institute for Human Rights' page on its AI Act role; searches for a designating act.",
             "source_ids": [
-              "nl-ai-act-consultation-bill-2026"
+              "nl-ai-act-consultation-bill-2026",
+              "r5-eu-ai-act-article74",
+              "nl-college-ai-authority"
             ]
           },
           {
@@ -6569,11 +6859,19 @@
                 "note": "Its December 2025 overview of fundamental rights protection in the AI Act supports supervisors, policymakers and others in preparing to implement the act."
               }
             ],
-            "note": "Under a draft implementing act, the Minister of Economic Affairs and Climate Policy would be the notifying authority for high-risk AI systems used for biometrics (AI Act, Annex III, point 1), except systems meant for use by law enforcement, immigration or asylum authorities.",
+            "pending_law": {
+              "note": "A draft law published for consultation in April 2026 would have the minister and the Dutch Data Protection Authority coordinate national supervision and build supervisors' AI expertise.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
+                  "name": "Minister van Economische Zaken en Klimaat",
+                  "name_en": "Minister of Economic Affairs and Climate Policy"
+                }
+              ]
+            },
             "source_ids": [
               "nl-ai-act-consultation-bill-2026",
               "nl-inrichtingsnota-algoritmetoezicht-2022",
-              "r5-eu-ai-act-article74",
               "nl-ap-rdi-ai-safety-advice-2026",
               "nl-college-ai-authority"
             ]
@@ -6608,13 +6906,13 @@
                 "note": "It monitors the impact of AI on fundamental rights and flags possible risks."
               }
             ],
+            "note": "The supervision of fundamental rights for high-risk AI systems under the AI Act starts on 2 December 2027.",
             "source_ids": [
               "nl-ap-coordinatie-algoritmes-2026",
               "nl-rdi-jaarbericht-2025",
               "nl-college-ai-authority",
               "nl-ap-rdi-ai-safety-advice-2026"
-            ],
-            "note": "The supervision of fundamental rights for high-risk AI systems under the AI Act starts on 2 December 2027."
+            ]
           },
           {
             "code": "foresight",
@@ -6732,12 +7030,57 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "Under a draft implementing act, the AP would be the market surveillance authority for high-risk AI systems used in biometrics, education, employment, public benefits, emergency calls, law enforcement, migration and border control, and elections (AI Act, Annex III, points 1, 3, 4, 5(a) and (d), 6, 7 and 8(b)). Its tasks would include the rules on sharing information about serious incidents (Chapter IX, section 2). The AP and the RDI say in their joint advice of 10 December 2026 that they have been given a coordinating role in the supervision, meant to offer one central contact point, for example for reports of incidents.",
+            "pending_law": {
+              "note": "A draft law published for consultation in April 2026 would have these bodies receive reports of serious incidents involving high-risk AI, each in its own field.",
+              "named_bodies": [
+                {
+                  "name": "Autoriteit Persoonsgegevens",
+                  "name_en": "Dutch Data Protection Authority",
+                  "short": "AP"
+                },
+                {
+                  "name": "Autoriteit Financiële Markten",
+                  "name_en": "Netherlands Authority for the Financial Markets",
+                  "short": "AFM"
+                },
+                {
+                  "name": "De Nederlandsche Bank",
+                  "short": "DNB"
+                },
+                {
+                  "body_id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
+                  "name": "Minister van Economische Zaken en Klimaat",
+                  "name_en": "Minister of Economic Affairs and Climate Policy"
+                },
+                {
+                  "body_id": "related_bodies-26e3961ed09359058e50c370b047722a",
+                  "name": "Minister van Infrastructuur en Waterstaat",
+                  "name_en": "Minister of Infrastructure and Water Management"
+                },
+                {
+                  "body_id": "related_bodies-7a969e2da108523d9a58b53d5b23df02",
+                  "name": "Procureur-generaal bij de Hoge Raad",
+                  "name_en": "Procurator General at the Supreme Court"
+                },
+                {
+                  "body_id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d",
+                  "name": "Voorzitter van de Afdeling bestuursrechtspraak van de Raad van State",
+                  "name_en": "President of the Administrative Jurisdiction Division of the Council of State"
+                },
+                {
+                  "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd",
+                  "name_en": "Inspector General of the Health and Youth Care Inspectorate",
+                  "short": "IGJ"
+                }
+              ]
+            },
+            "note": "The AP and the RDI say that their coordinating role is meant to offer one central contact point, for example for reports of incidents.",
             "searched": "The draft AI Act Implementation Act and the data protection authority's pages; the joint advice of the AP and the RDI of 10 December 2026; the cyber security centre's pages; searches for a designating act and for AI incident reporting.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026",
               "r5-eu-ai-act-article74",
-              "nl-ap-rdi-ai-safety-advice-2026"
+              "nl-ap-rdi-ai-safety-advice-2026",
+              "nl-college-ai-authority"
             ]
           },
           {
@@ -6768,10 +7111,49 @@
                 "note": "It offers AI developers guidance in the Dutch AI Regulatory Sandbox, a joint initiative with the Dutch Data Protection Authority opened in December 2026."
               }
             ],
-            "note": "The Dutch AI Regulatory Sandbox of the AP and the RDI opened on 9 December 2026; a draft act implementing the EU AI Act would make setting up such a sandbox a joint task of the market surveillance authorities.",
+            "pending_law": {
+              "note": "A draft law published for consultation in April 2026 would have the market surveillance authorities for AI, including these bodies, jointly set up an AI regulatory sandbox.",
+              "named_bodies": [
+                {
+                  "name": "Autoriteit Financiële Markten",
+                  "name_en": "Netherlands Authority for the Financial Markets",
+                  "short": "AFM"
+                },
+                {
+                  "name": "De Nederlandsche Bank",
+                  "short": "DNB"
+                },
+                {
+                  "body_id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
+                  "name": "Minister van Economische Zaken en Klimaat",
+                  "name_en": "Minister of Economic Affairs and Climate Policy"
+                },
+                {
+                  "body_id": "related_bodies-26e3961ed09359058e50c370b047722a",
+                  "name": "Minister van Infrastructuur en Waterstaat",
+                  "name_en": "Minister of Infrastructure and Water Management"
+                },
+                {
+                  "body_id": "related_bodies-7a969e2da108523d9a58b53d5b23df02",
+                  "name": "Procureur-generaal bij de Hoge Raad",
+                  "name_en": "Procurator General at the Supreme Court"
+                },
+                {
+                  "body_id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d",
+                  "name": "Voorzitter van de Afdeling bestuursrechtspraak van de Raad van State",
+                  "name_en": "President of the Administrative Jurisdiction Division of the Council of State"
+                },
+                {
+                  "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd",
+                  "name_en": "Inspector General of the Health and Youth Care Inspectorate",
+                  "short": "IGJ"
+                }
+              ]
+            },
             "source_ids": [
               "nl-ai-act-consultation-bill-2026",
-              "nl-rdi-dars-2026"
+              "nl-rdi-dars-2026",
+              "nl-college-ai-authority"
             ]
           }
         ]
@@ -8095,7 +8477,8 @@
             "it-ai4i-jailbreak-report-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-38dc6d141cd2545c9d348c4d88c99f90"
+          "id": "related_bodies-38dc6d141cd2545c9d348c4d88c99f90",
+          "setup_kind": "research_institute"
         }
       ],
       "closest_body": {
@@ -8330,13 +8713,13 @@
                 "note": "Its September 2026 report tested three Anthropic language models with hundreds of thousands of automated attempts to bypass their safeguards, covering 7,826 harmful requests."
               }
             ],
+            "note": "The National Cybersecurity Agency (ACN) is not listed because the preventive tests of AI software on its page are security checks of software components.",
             "source_ids": [
               "it-ai4i-ais-lab-2026",
               "it-ai4i-jailbreak-report-2026",
               "it-dl73-2021-art62bis",
               "it-acn-divisions-2026"
-            ],
-            "note": "The National Cybersecurity Agency (ACN) is not listed because the preventive tests of AI software on its page are security checks of software components."
+            ]
           },
           {
             "code": "evaluation_methods",
@@ -8489,6 +8872,7 @@
                 "note": "It imposes the AI Act's fines on bodies that check AI systems' conformity when they breach their obligations."
               }
             ],
+            "note": "An October 2026 decree gives the National Cybersecurity Agency supervisory and inspection powers over AI systems, and a separate regulation is to set how it exercises them.",
             "source_ids": [
               "it-dlgs179-2026-art5",
               "it-dlgs179-2026-art15",
@@ -8496,8 +8880,7 @@
               "r5-eu-ai-act-article74",
               "it-gu-law132-2025-art20",
               "it-agid-lg-adozione-ia-pa-2026"
-            ],
-            "note": "An October 2026 decree gives the National Cybersecurity Agency supervisory and inspection powers over AI systems, and a separate regulation is to set how it exercises them."
+            ]
           },
           {
             "code": "regulatory_support",
@@ -8673,30 +9056,33 @@
                 "short": "ACN",
                 "basis": "mandate",
                 "note": "An October 2026 decree established Italy's AI sandbox, whose controlled testing environment these bodies are to manage jointly."
-              },
+              }
+            ],
+            "sector_bodies": [
               {
-                "id": "bodies-28b2853c36404567b2c8d6de7b081b04",
+                "id": "bodies-cf93512e156f5673afd88351c30a47d0",
                 "body_id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a",
                 "name": "Banca d'Italia",
                 "name_en": "Bank of Italy",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Each decides, within its remit, on admission to the FinTech sandbox, which covers testing AI systems in banking, finance and insurance."
               },
               {
-                "id": "bodies-98063b9ddcc648a690d88fec6faaa9b3",
+                "id": "bodies-e6d2705b7a3a597298c4846779558239",
                 "body_id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28",
                 "name": "CONSOB",
-                "short": "CONSOB",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Each decides, within its remit, on admission to the FinTech sandbox, which covers testing AI systems in banking, finance and insurance."
               },
               {
-                "id": "bodies-cdf841c94f274ae7b2ba050cf5283e64",
+                "id": "bodies-61c0512227ae5c3085ed9913e149c46d",
                 "body_id": "related_bodies-4e74849e95025a8a87dd5a67d9253985",
                 "name": "IVASS",
-                "short": "IVASS",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Each decides, within its remit, on admission to the FinTech sandbox, which covers testing AI systems in banking, finance and insurance."
               }
             ],
-            "note": "AgID and ACN are to set the rules for access to the Italian AI sandbox, its management and its operation by a joint decree, and the FinTech sandbox keeps its rules and competence for testing AI systems in banking, finance and insurance.",
+            "note": "AgID and ACN are to set the rules for access to the Italian AI sandbox, its management and its operation by a joint decree.",
             "source_ids": [
               "it-gu-law132-2025-art20",
               "it-dlgs179-2026-art30",
@@ -47862,6 +48248,16 @@
           "id": "people-90acfa8557cd4057be6d430fc974c98b",
           "notes": "Presented as the institute's new director on 7 December 2026, under the authority of the Secretary-General for Defence and National Security; no appointment act or start date was found."
         }
+      ],
+      "function_notes": [
+        {
+          "id": "function_notes-66d470151da65b4dbeaa0ea1f617dd3a",
+          "code": "model_testing",
+          "text": "Its members ANSSI, Inria and PEReN tested how well AI models carry out cyberattacks, with Inria putting 57 models through 1,591 runs.",
+          "source_ids": [
+            "fr-sgdsn-cybersecurity-evaluation-report-2026"
+          ]
+        }
       ]
     },
     {
@@ -78704,6 +79100,74 @@
             ]
           ],
           "accessed": "2026-12-13"
+        },
+        {
+          "text": "This report describes the work conducted within INESIA to evaluate AI capabilities in cybersecurity",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-66d470151da65b4dbeaa0ea1f617dd3a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "evaluations were carried out collaboratively by ANSSI teams, Inria research teams, and PEReN’s technical team.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-66d470151da65b4dbeaa0ea1f617dd3a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Inria’s PIRAT team assessed agents on a benchmark of ten network scenarios",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-66d470151da65b4dbeaa0ea1f617dd3a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Overall, 57 models from 12 providers were evaluated across 1,591 runs",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-66d470151da65b4dbeaa0ea1f617dd3a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -111317,6 +111781,17 @@
                 "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
               },
               "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
             ]
           ],
           "gloss": "The Minister [of Economic Affairs and Climate Policy] is the single point of contact referred to in Article 70(2) of the AI Act.",
@@ -111330,12 +111805,11 @@
               {
                 "id": "NL"
               },
-              "function_coverage",
-              "cells",
+              "related_bodies",
               {
-                "code": "regulatory_support"
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
               },
-              "note"
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -111349,46 +111823,8 @@
           ]
         },
         {
-          "text": "De markttoezichtautoriteiten dragen gezamenlijk zorg voor het opzetten van een",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15",
-          "gloss": "The market surveillance authorities are jointly responsible for setting up a",
-          "anchors": [
-            {
-              "text": "Artikel 4.1 (AI-testomgeving voor regelgeving)",
-              "kind": "provision",
-              "gloss": "Article 4.1 (AI regulatory sandbox)"
-            }
-          ]
-        },
-        {
           "text": "b. hoofdstuk II: de Autoriteit persoonsgegevens, de Autoriteit Financiële Markten en de Nederlandsche Bank;",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "note"
-            ],
             [
               "jurisdictions",
               {
@@ -111465,6 +111901,52 @@
                 "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
               },
               "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -111493,11 +111975,102 @@
               {
                 "id": "NL"
               },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
               "function_coverage",
               "cells",
               {
                 "code": "incident_response"
               },
+              "pending_law",
               "note"
             ]
           ]
@@ -111511,11 +112084,36 @@
               {
                 "id": "NL"
               },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
               "function_coverage",
               "cells",
               {
                 "code": "incident_response"
               },
+              "pending_law",
               "note"
             ]
           ]
@@ -111567,6 +112165,80 @@
                 "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
               },
               "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-10-17",
@@ -111661,6 +112333,56 @@
                 "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-10-17",
@@ -111671,25 +112393,6 @@
               "gloss": "Article 2.2 (designation of market surveillance authorities)"
             }
           ]
-        },
-        {
-          "text": "met uitzondering van de AI-systemen die zijn bedoeld om door rechtshandhavingsinstanties, immigratie- of asielautoriteiten als bedoeld in artikel 43, eerste lid, tweede alinea, tweede volzin, van de verordening artificiële intelligentie in gebruik te worden gesteld.",
-          "gloss": "except for the AI systems intended to be put into service by law enforcement authorities, immigration authorities or asylum authorities as referred to in Article 43(1), second subparagraph, second sentence, of the AI Act.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-19"
         },
         {
           "text": "De inspecteur-generaal van de Inspectie gezondheidszorg en jeugd wordt aangewezen als markttoezichtautoriteit als bedoeld in artikel 10, tweede lid, van Verordening (EU) 2019/1020",
@@ -111733,11 +112436,49 @@
               {
                 "id": "NL"
               },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
               "function_coverage",
               "cells",
               {
                 "code": "regulatory_enforcement"
               },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
               "note"
             ]
           ],
@@ -111781,19 +112522,1115 @@
               {
                 "id": "NL"
               },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
               "function_coverage",
               "cells",
               {
                 "code": "regulatory_enforcement"
               },
+              "pending_law",
               "note"
             ]
           ],
           "accessed": "2026-12-22"
         },
         {
-          "text": "Onze Minister is de markttoezichtautoriteit bedoeld in artikel 10, tweede lid, van Verordening (EU) 2019/1020",
-          "gloss": "Our Minister is the market surveillance authority referred to in Article 10(2) of Regulation (EU) 2019/1020",
+          "text": "De markttoezichtautoriteiten, bedoeld in artikel 70, eerste lid, van de verordening artificiële intelligentie, zijn voor de volgende onderdelen van de verordening artificiële intelligentie:",
+          "gloss": "The market surveillance authorities referred to in Article 70(1) of the AI Act are, for the following parts of the AI Act:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "De markttoezichtautoriteiten, bedoeld in artikel 2.2, eerste lid, onderdeel b, van deze wet zijn bevoegd tot oplegging van een bestuurlijke boete",
+          "gloss": "The market surveillance authorities referred to in Article 2.2(1)(b) of this act have the power to impose an administrative fine",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "De markttoezichtautoriteiten, bedoeld in artikel 2.2, eerste lid, onderdeel c, van deze wet zijn bevoegd tot oplegging van een bestuurlijke boete",
+          "gloss": "The market surveillance authorities referred to in Article 2.2(1)(c) of this act have the power to impose an administrative fine",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "3˚. onderdeel 5, onder b en c, van bijlage III: de Autoriteit Financiële Markten, de Nederlandsche Bank en de Autoriteit persoonsgegevens;",
+          "gloss": "3. point 5(b) and (c) of Annex III: the Netherlands Authority for the Financial Markets, De Nederlandsche Bank and the Dutch Data Protection Authority;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "e. hoofdstuk IV: de Autoriteit persoonsgegevens en de Autoriteit Financiële Markten.",
+          "gloss": "e. Chapter IV: the Dutch Data Protection Authority and the Netherlands Authority for the Financial Markets.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "De markttoezichtautoriteiten, bedoeld in artikel 2.2, eerste lid, onderdeel e, van deze wet zijn bevoegd tot oplegging van een bestuurlijke boete",
+          "gloss": "The market surveillance authorities referred to in Article 2.2(1)(e) of this act have the power to impose an administrative fine",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "beperkt tot daarbij aan te wijzen categorieën van operatoren",
+          "gloss": "limited to categories of operators to be named there",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "categorieën kritieke infrastructuur als bedoeld in bijlage III, onderdeel 2, van de verordening artificiële intelligentie",
+          "gloss": "categories of critical infrastructure as referred to in Annex III, point 2, of the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Onze Minister is de markttoezichtautoriteit, bedoeld in artikel 70, eerste lid, van de verordening artificiële intelligentie voor de toepassing van de hoofdstukken III, afdeling 3, VI en IX, afdelingen 1 tot en met 3, van die verordening",
+          "gloss": "The Minister is the market surveillance authority referred to in Article 70(1) of the AI Act for the application of Chapters III (section 3), VI and IX (sections 1 to 3) of that regulation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "De Telecommunicatiewet wordt als volgt gewijzigd:",
+          "gloss": "The Telecommunications Act is amended as follows:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Onze Minister en de Autoriteit persoonsgegevens hebben tot taak: a. het coördineren op nationaal niveau van het toezicht op de naleving, de handhaving en de uitvoering van de verordening artificiële intelligentie;",
+          "gloss": "The Minister and the Dutch Data Protection Authority have the task of: a. coordinating at national level the supervision of compliance with, and the enforcement and implementation of, the AI Act;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "het ondersteunen van de markttoezichtautoriteiten bij de ontwikkeling van relevante kennis en expertise met betrekking tot artificiële intelligentie",
+          "gloss": "supporting the market surveillance authorities in developing relevant knowledge and expertise on artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "beperkt tot daarbij aan te wijzen categorieën kritieke infrastructuur",
+          "gloss": "limited to categories of critical infrastructure to be named there",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "met uitzondering van de AI-systemen die zijn bedoeld om door rechtshandhavingsinstanties, immigratie- of asielautoriteiten",
+          "gloss": "except the AI systems meant to be used by law enforcement, immigration or asylum authorities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "voor zover die hoofdstukken betrekking hebben op de in bijlage I van die verordening, onder 6 genoemde richtlijn.",
+          "gloss": "in so far as those chapters concern the directive named in Annex I, point 6, of that regulation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van radioapparatuur",
+          "gloss": "on the harmonisation of the laws of the Member States on making radio equipment available on the market",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Onze Minister is, voor zover uitvoering wordt gegeven aan de verordening kabelbaaninstallaties, markttoezichtautoriteit",
+          "gloss": "The Minister [of Infrastructure and Water Management] is, as far as the Cableways Regulation is being implemented, market surveillance authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Onze Minister is, voor zover uitvoering wordt gegeven aan de richtlijn, markttoezichtautoriteit",
+          "gloss": "The Minister is, as far as the directive [on recreational craft] is being implemented, market surveillance authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Onze Minister: Onze Minister van Infrastructuur en Waterstaat;",
+          "gloss": "Our Minister: the Minister of Infrastructure and Water Management;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "De Wet pleziervaartuigen 2016 wordt als volgt gewijzigd:",
+          "gloss": "The Recreational Craft Act 2016 is amended as follows:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "ten aanzien van AI-systemen van de rechtbanken, de gerechtshoven, de Hoge Raad, de Centrale Raad van Beroep, het College van Beroep voor het bedrijfsleven en het parket bij de Hoge Raad",
+          "gloss": "for AI systems of the district courts, the courts of appeal, the Supreme Court, the Central Appeals Tribunal, the Trade and Industry Appeals Tribunal and the office at the Supreme Court",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "zijn de volgende bepalingen niet van toepassing: a. hoofdstuk 3 van deze wet",
+          "gloss": "the following provisions do not apply: a. chapter 3 of this act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "het parket bij de Hoge Raad: de procureur-generaal bij de Hoge Raad",
+          "gloss": "the office at the Supreme Court: the Procurator General at the Supreme Court",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Ten aanzien van de in artikel 2.2, eerste lid, onderdeel c, onder 4°, aangewezen markttoezichtautoriteiten zijn de volgende bepalingen niet van toepassing: a. hoofdstuk 3 van deze wet;",
+          "gloss": "The following provisions do not apply to the market surveillance authorities designated in Article 2.2(1)(c)(4): a. Chapter 3 of this act;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "4˚. onderdeel 8, onder a, van bijlage III:",
+          "gloss": "4. point 8(a) of Annex III:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "de Centrale Raad van Beroep, het College van Beroep voor het bedrijfsleven en het parket bij de Hoge Raad: de procureur-generaal bij de Hoge Raad;",
+          "gloss": "the Central Appeals Tribunal, the Trade and Industry Appeals Tribunal and the office of the Procurator General at the Supreme Court: the Procurator General at the Supreme Court;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "De ambtenaren van de Inspectie gezondheidszorg en jeugd zijn belast met het toezicht op de naleving van het bepaalde bij of krachtens:",
+          "gloss": "The officials of the Health and Youth Care Inspectorate are charged with supervising compliance with the provisions laid down by or under:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Verordening (EU) 2024/1689, voor zover het een AI-systeem met een hoog risico betreft",
+          "gloss": "Regulation (EU) 2024/1689, as far as a high-risk AI system is concerned",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Onze Minister: Onze Minister van Economische Zaken en Klimaat.",
+          "gloss": "Our Minister: Our Minister of Economic Affairs and Climate Policy.",
           "supports": [
             [
               "jurisdictions",
@@ -111805,6 +113642,106 @@
               {
                 "code": "regulatory_enforcement"
               },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "c. de hoofdstukken III, afdeling 3, VI, VIII en IX, afdelingen 1 tot en met 4, ten aanzien van AI-systemen met een hoog risico",
+          "gloss": "c. chapters III, section 3, VI, VIII and IX, sections 1 to 4, for high-risk AI systems",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "e. de hoofdstukken III, afdelingen 2 tot en met 4, VI, en IX, afdelingen 1 tot en met 3",
+          "gloss": "e. chapters III, sections 2 to 4, VI and IX, sections 1 to 3",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "De markttoezichtautoriteiten dragen gezamenlijk zorg voor het opzetten van een AI- testomgeving voor regelgeving.",
+          "gloss": "The market surveillance authorities jointly take care of setting up an AI regulatory sandbox.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
               "note"
             ]
           ],
@@ -117004,25 +118941,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "Le schéma retenu par le Gouvernement sera mis en œuvre, sous réserve qu’il soit accepté par le Parlement par le biais d'un projet de loi.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "FR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "The scheme the government has chosen will be put into effect, provided that Parliament accepts it through a bill."
-        },
-        {
           "text": "La DGE continue d’apporter son soutien à la mise en œuvre de ce texte en tant qu’autorité réglementaire en charge du règlement IA et de son rôle au sein du Comité européen de l’IA, où elle représente la France.",
           "supports": [
             [
@@ -117060,6 +118978,77 @@
           ],
           "accessed": "2026-12-16",
           "gloss": "The DGE continues to support the implementation of this text as the regulatory authority in charge of the AI Act and of its role in the European AI Board, where it represents France."
+        },
+        {
+          "text": "évaluer la solvabilité des personnes physiques, établir leur note de crédit et évaluer les risques et la tarification en matière d’assurance-vie et d’assurance maladie",
+          "gloss": "assess the creditworthiness of natural persons, establish their credit score and assess risks and pricing in life and health insurance",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e863af4b955f5a5f8c9c175544c92aaf"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "La DGCCRF et l’Arcom seront quant à elles chargées du contrôle des systèmes d’IA destinés à interagir directement avec des personnes",
+          "gloss": "The DGCCRF and Arcom will be in charge of checking AI systems meant to interact directly with people",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "l’Autorité de contrôle prudentiel et de résolution (ACPR) sera responsable des systèmes d’IA destinés à être utilisés pour évaluer la solvabilité des personnes physiques",
+          "gloss": "the Prudential Supervision and Resolution Authority (ACPR) will be responsible for AI systems meant to be used to assess people's creditworthiness",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "FR",
@@ -117126,7 +119115,7 @@
               "designation_note"
             ]
           ],
-          "accessed": "2026-12-21"
+          "accessed": "2026-12-22"
         },
         {
           "text": "Séance du 17 février 2026",
@@ -117144,7 +119133,7 @@
               "designation_note"
             ]
           ],
-          "accessed": "2026-12-21"
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "FR",
@@ -132163,23 +134152,17 @@
                 "id": "bodies-363185cd0b58442b98ac3c625a4185ea"
               },
               "note"
-            ]
-          ]
-        },
-        {
-          "text": "High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas: 1. Biometrics, in so far as their use is permitted under relevant Union or national law:",
-          "supports": [
+            ],
             [
               "jurisdictions",
               {
                 "id": "NL"
               },
-              "function_coverage",
-              "cells",
+              "related_bodies",
               {
-                "code": "regulatory_support"
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
               },
-              "note"
+              "designation_note"
             ],
             [
               "jurisdictions",
@@ -132191,8 +134174,14 @@
               {
                 "code": "incident_response"
               },
+              "pending_law",
               "note"
-            ],
+            ]
+          ]
+        },
+        {
+          "text": "High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas: 1. Biometrics, in so far as their use is permitted under relevant Union or national law:",
+          "supports": [
             [
               "jurisdictions",
               {
@@ -132240,44 +134229,30 @@
           "accessed": "2026-12-19"
         },
         {
-          "text": "3. Education and vocational training:",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-19"
-        },
-        {
           "text": "4. Employment, workers’ management and access to self-employment:",
           "supports": [
             [
               "jurisdictions",
               {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
                 "id": "NL"
               },
-              "function_coverage",
-              "cells",
+              "related_bodies",
               {
-                "code": "incident_response"
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
               },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-19"
-        },
-        {
-          "text": "AI systems intended to be used by public authorities or on behalf of public authorities to evaluate the eligibility of natural persons for essential public assistance benefits and services, including healthcare services",
-          "supports": [
+              "designation_note"
+            ],
             [
               "jurisdictions",
               {
@@ -132286,26 +134261,9 @@
               "function_coverage",
               "cells",
               {
-                "code": "incident_response"
+                "code": "regulatory_enforcement"
               },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-19"
-        },
-        {
-          "text": "AI systems intended to evaluate and classify emergency calls by natural persons",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
+              "pending_law",
               "note"
             ]
           ],
@@ -132314,18 +134272,6 @@
         {
           "text": "6. Law enforcement, in so far as their use is permitted under relevant Union or national law:",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
-            ],
             [
               "jurisdictions",
               {
@@ -132341,13 +134287,18 @@
                 "id": "bodies-b5a3e8de70ba4a6f901b9daec1aea2f7"
               },
               "note"
-            ]
-          ],
-          "accessed": "2026-12-19"
-        },
-        {
-          "text": "7. Migration, asylum and border control management, in so far as their use is permitted under relevant Union or national law:",
-          "supports": [
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
             [
               "jurisdictions",
               {
@@ -132356,26 +134307,9 @@
               "function_coverage",
               "cells",
               {
-                "code": "incident_response"
+                "code": "regulatory_enforcement"
               },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-19"
-        },
-        {
-          "text": "AI systems intended to be used for influencing the outcome of an election or referendum or the voting behaviour of natural persons in the exercise of their vote in elections or referenda.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
+              "pending_law",
               "note"
             ]
           ],
@@ -132389,11 +134323,23 @@
               {
                 "id": "NL"
               },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
               "function_coverage",
               "cells",
               {
                 "code": "incident_response"
               },
+              "pending_law",
               "note"
             ]
           ],
@@ -133645,6 +135591,52 @@
                 "id": "bodies-d0c6831bee6c4ff6a3f894c0a683f3b5"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -134304,6 +136296,137 @@
               {
                 "id": "bodies-374968e1451542428e233369abebf4b0"
               },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "where the high-risk AI system is intended to be put into service by law enforcement, immigration or asylum authorities or by Union institutions, bodies, offices or agencies, the market surveillance authority referred to in Article 74(8) or (9), as applicable, shall act as a notified body.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "For high-risk AI systems listed in point 1 of Annex III",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "evaluate the creditworthiness of natural persons or establish their credit score",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "risk assessment and pricing in relation to natural persons in the case of life and health insurance",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
               "note"
             ]
           ],
@@ -168098,6 +170221,17 @@
                 "id": "national_framework-f1bc483e43a4501aa8269aaed03416a8"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-51ff565692b456a2a5c276077a53008d"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-15"
@@ -180880,6 +183014,10 @@
               {
                 "code": "sandbox"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-cf93512e156f5673afd88351c30a47d0"
+              },
               "note"
             ],
             [
@@ -180892,11 +183030,11 @@
               {
                 "code": "sandbox"
               },
-              "bodies",
+              "sector_bodies",
               {
-                "id": "bodies-28b2853c36404567b2c8d6de7b081b04"
+                "id": "bodies-e6d2705b7a3a597298c4846779558239"
               },
-              "name"
+              "note"
             ],
             [
               "jurisdictions",
@@ -180908,27 +183046,11 @@
               {
                 "code": "sandbox"
               },
-              "bodies",
+              "sector_bodies",
               {
-                "id": "bodies-98063b9ddcc648a690d88fec6faaa9b3"
+                "id": "bodies-61c0512227ae5c3085ed9913e149c46d"
               },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "bodies",
-              {
-                "id": "bodies-cdf841c94f274ae7b2ba050cf5283e64"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-15"
@@ -180955,8 +183077,8 @@
       "accessed": "2026-12-15",
       "excerpts": [
         {
-          "text": "la Banca d'Italia, la CONSOB e l'IVASS, nell'ambito delle proprie competenze e delle materie seguite, adottano i provvedimenti per l'ammissione alla sperimentazione delle attività di cui al comma 2-bis e ogni altra iniziativa ad essi propedeutica",
-          "gloss": "the Bank of Italy, CONSOB and IVASS, within their remits and the matters they oversee, adopt the measures for admission to the testing of the activities referred to in paragraph 2-bis and any other preparatory initiative",
+          "text": "la Banca d'Italia, la CONSOB e l'IVASS, nell'ambito delle proprie competenze e delle materie seguite, adottano i provvedimenti per l'ammissione alla sperimentazione delle attività di cui al comma 2-bis",
+          "gloss": "the Bank of Italy, CONSOB and IVASS, within their remits and the matters they oversee, adopt the measures for admission to the testing of the activities referred to in paragraph 2-bis",
           "supports": [
             [
               "jurisdictions",
@@ -180968,9 +183090,25 @@
               {
                 "code": "sandbox"
               },
-              "bodies",
+              "sector_bodies",
               {
-                "id": "bodies-28b2853c36404567b2c8d6de7b081b04"
+                "id": "bodies-cf93512e156f5673afd88351c30a47d0"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-cf93512e156f5673afd88351c30a47d0"
               },
               "name"
             ],
@@ -180984,9 +183122,25 @@
               {
                 "code": "sandbox"
               },
-              "bodies",
+              "sector_bodies",
               {
-                "id": "bodies-98063b9ddcc648a690d88fec6faaa9b3"
+                "id": "bodies-e6d2705b7a3a597298c4846779558239"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-e6d2705b7a3a597298c4846779558239"
               },
               "name"
             ],
@@ -181000,14 +183154,30 @@
               {
                 "code": "sandbox"
               },
-              "bodies",
+              "sector_bodies",
               {
-                "id": "bodies-cdf841c94f274ae7b2ba050cf5283e64"
+                "id": "bodies-61c0512227ae5c3085ed9913e149c46d"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-61c0512227ae5c3085ed9913e149c46d"
               },
               "name"
             ]
           ],
-          "accessed": "2026-12-15"
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -181658,25 +183828,6 @@
               "gloss": "Dutch AI Regulatory Sandbox gives developers clarity on AI rules"
             }
           ]
-        },
-        {
-          "text": "Staatssecretaris Willemijn Aerdts van Digitale Economie en Soevereiniteit heeft vandaag de Dutch AI Regulatory Sandbox geopend.",
-          "gloss": "State Secretary Willemijn Aerdts for the Digital Economy and Sovereignty opened the Dutch AI Regulatory Sandbox today.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
         },
         {
           "text": "AI-ontwikkelaars kunnen vanaf vandaag bij toezichthouders terecht voor deskundige begeleiding bij de ontwikkeling van innovatieve AI-systemen.",
@@ -186393,25 +188544,6 @@
       "accessed": "2026-12-15",
       "excerpts": [
         {
-          "text": "Le modalita' di accesso, di gestione e di funzionamento dello Spazio di sperimentazione italiano, di cui al primo periodo, sono stabilite con decreto adottato in forma congiunta dai direttori generali dell'AgID e dell'ACN",
-          "gloss": "The arrangements for access to, management of and operation of the Italian sandbox referred to in the first sentence are set by a decree adopted jointly by the directors-general of AgID and ACN",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15"
-        },
-        {
           "text": "E' istituito, sotto la vigilanza diretta delle Autorita' nazionali per l'intelligenza artificiale, lo Spazio di sperimentazione italiano per l'IA",
           "gloss": "The Italian AI sandbox is established under the direct supervision of the national authorities for artificial intelligence",
           "supports": [
@@ -186483,6 +188615,25 @@
               "bodies",
               {
                 "id": "bodies-3dd278c3828043a5bc8b1380f56ac25d"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Le modalita' di accesso, di gestione e di funzionamento dello Spazio di sperimentazione italiano, di cui al primo periodo, sono stabilite con decreto adottato in forma congiunta dai direttori generali dell'AgID e dell'ACN",
+          "gloss": "The arrangements for access to, management of and operation of the Italian sandbox referred to in the first sentence are set by a decree adopted jointly by the directors-general of AgID and ACN",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
               },
               "note"
             ]
@@ -189771,6 +191922,17 @@
               },
               "closest_body",
               "stage"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-38dc6d141cd2545c9d348c4d88c99f90"
+              },
+              "setup_kind"
             ]
           ],
           "accessed": "2026-12-21"
@@ -189995,6 +192157,42 @@
             ]
           ],
           "accessed": "2026-12-21"
+        },
+        {
+          "text": "è autorizzata la spesa di 20 milioni di euro annui a decorrere dall'anno 2021",
+          "gloss": "expenditure of 20 million euros a year is authorised from 2021",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-38dc6d141cd2545c9d348c4d88c99f90"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "DECRETO-LEGGE 25 maggio 2021, n. 73",
+          "gloss": "Decree-Law no. 73 of 25 May 2021",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-38dc6d141cd2545c9d348c4d88c99f90"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -190484,44 +192682,6 @@
               "bodies",
               {
                 "id": "bodies-a8af6346fcb25999a7ebe60b6cccec72"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "Daarom hebben de AP en de RDI een coördinerende rol gekregen, die zij via het AITCC gezamenlijk invullen.",
-          "gloss": "The AP and the RDI have therefore been given a coordinating role, which they fulfil together through the AITCC.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "één centraal aanspreekpunt te bieden voor burgers, ondernemingen en Europese actoren, bijvoorbeeld voor (sandbox)vragen en incidentmeldingen",
-          "gloss": "to offer one central contact point for the public, companies and European actors, for example for (sandbox) questions and incident reports",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
               },
               "note"
             ]
@@ -191143,6 +193303,44 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Daarom hebben de AP en de RDI een coördinerende rol gekregen, die zij via het AITCC gezamenlijk invullen.",
+          "gloss": "The AP and the RDI have therefore been given a coordinating role, which they fulfil together through the AITCC.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "één centraal aanspreekpunt te bieden voor burgers, ondernemingen en Europese actoren, bijvoorbeeld voor (sandbox)vragen en incidentmeldingen",
+          "gloss": "to offer one central contact point for the public, companies and European actors, for example for (sandbox) questions and incident reports",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -191649,6 +193847,10 @@
               {
                 "code": "incident_response"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-2ae95851afad531ba23f8479c9248e5c"
+              },
               "note"
             ]
           ],
@@ -191831,6 +194033,10 @@
               {
                 "code": "research"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-791edea291395a2693b8223d863d4419"
+              },
               "note"
             ]
           ],
@@ -191849,7 +194055,49 @@
               {
                 "code": "risk_monitoring"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-e92cf560f763572aa6999861e15475d7"
+              },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "HSE’s regulatory approach to artificial intelligence (AI)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-791edea291395a2693b8223d863d4419"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-e92cf560f763572aa6999861e15475d7"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -191922,7 +194170,33 @@
               {
                 "code": "research"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-64ebe2e0ec1659fc8ad33be26d343d47"
+              },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Office for Product Safety and Standards (OPSS) is the UK’s national product regulator",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-64ebe2e0ec1659fc8ad33be26d343d47"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192092,6 +194366,10 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-7a633027471c58debcf43fa5f33ed697"
+              },
               "note"
             ]
           ],
@@ -192165,6 +194443,10 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-96248b51a58d57fc9e30a105c3ac31fe"
+              },
               "note"
             ]
           ],
@@ -192175,6 +194457,28 @@
               "text": "Ambient voice technologies are AI-powered tools that automatically capture and convert spoken words into text and/or other outputs."
             }
           ]
+        },
+        {
+          "text": "Ambient voice technologies are AI-powered tools that automatically capture and convert spoken words into text and/or other outputs.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-96248b51a58d57fc9e30a105c3ac31fe"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -192208,7 +194512,55 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-fd353ac605e253ccbf58bea56c744bff"
+              },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "As such, human oversight from the earliest stage is recommended as a risk control and mitigation measure.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-fd353ac605e253ccbf58bea56c744bff"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "wider work by Ofgem to evolve our regulatory approach to AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-fd353ac605e253ccbf58bea56c744bff"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192323,7 +194675,33 @@
               {
                 "code": "risk_monitoring"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-f98d2c57dec2531b951510635953de3c"
+              },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Bank’s Financial Stability Strategy | Bank of England",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-f98d2c57dec2531b951510635953de3c"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192411,7 +194789,49 @@
               {
                 "code": "risk_monitoring"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-0b91c3785c3e504583be766b6111c5a5"
+              },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Ofqual gathers and publishes data on AI misuse specifically.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-0b91c3785c3e504583be766b6111c5a5"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-0b91c3785c3e504583be766b6111c5a5"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192535,6 +194955,32 @@
               "cells",
               {
                 "code": "foresight"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-aae09a53708e512a9b88a347160b0dc1"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The FCA Board asked executive director Sheldon Mills to lead a review into how these advances in AI could transform retail financial services.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-aae09a53708e512a9b88a347160b0dc1"
               },
               "note"
             ]
@@ -192770,7 +195216,65 @@
               {
                 "code": "sandbox"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-4b9422ed147d55668e744b2cafc3d95d"
+              },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Financial Conduct Authority (FCA)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-7a633027471c58debcf43fa5f33ed697"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-aae09a53708e512a9b88a347160b0dc1"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-4b9422ed147d55668e744b2cafc3d95d"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192922,6 +195426,86 @@
               "cells",
               {
                 "code": "sandbox"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-1a6b7975a1b45427bbcbc6f9d92b524e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "From: Medicines and Healthcare products Regulatory Agency",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-96248b51a58d57fc9e30a105c3ac31fe"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-2ae95851afad531ba23f8479c9248e5c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-1a6b7975a1b45427bbcbc6f9d92b524e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Since its launch in 2024 the AI Airlock has now completed 2 testing phases with 11 innovators across 7 regulatory challenges.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-1a6b7975a1b45427bbcbc6f9d92b524e"
               },
               "note"
             ]
@@ -212476,6 +215060,57 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Under the Windsor Framework, the EU AI Act applies in Northern Ireland only where an AI system is closely integrated into a physical product placed on the market.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-25db17a11b1a565aae920d291794a7d5"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Article 5 prohibited practices are already in effect in the EU and come into effect in NI on 10 November 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-25db17a11b1a565aae920d291794a7d5"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "come into effect in NI on 10 November 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-25db17a11b1a565aae920d291794a7d5"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -219432,6 +222067,153 @@
               {
                 "id": "bodies-23b9e8870d865d40aea7fa54c8dfe646"
               },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "April tot juni 2026 – consultatie uitvoeringswet AI-verordening",
+          "gloss": "April to June 2026: consultation on the act implementing the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
               "note"
             ]
           ],
@@ -234416,6 +237198,74 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "The UK does not have any AI-specific regulation or legislation covering AI as a technology.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-25db17a11b1a565aae920d291794a7d5"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Instead, AI is regulated in the context in which it is used, through existing legal frameworks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-25db17a11b1a565aae920d291794a7d5"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "To date, the AISI has not been given statutory powers.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-51ff565692b456a2a5c276077a53008d"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "14 October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-51ff565692b456a2a5c276077a53008d"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -237334,6 +240184,1081 @@
                 "id": "bodies-c12c1927263f42b3b24dcdd605474f96"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "fr-senate-ddadue-bill-2026",
+      "url": "https://www.senat.fr/leg/tas25-063.html",
+      "title": "Projet de loi portant diverses dispositions d’adaptation au droit de l’Union européenne en matière économique, financière, environnementale, énergétique, d’information, de transport, de santé, d’agriculture et de pêche (texte adopté n° 63)",
+      "title_en": "Bill containing various provisions adapting to European Union law on economic, financial, environmental, energy, information, transport, health, agricultural and fisheries matters (text no. 63, as adopted)",
+      "publisher": "Sénat",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "fr",
+      "origin": "FR",
+      "published": "2026-02-18",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:09Z",
+        "sha256": "5b4abda9e40b3d72b4bf221fad564468cb6f4fd24d3ba1df683b6507559baaf4",
+        "text_sha256": "9f0f4752f2fda80c190363c275de501ebbf6c53a5b6c302a9229b0521434d292",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "La Commission nationale de l’informatique et des libertés contrôle le respect du chapitre II du règlement (UE) 2024/1689 du Parlement européen et du Conseil du 13 juin 2024 établissant des règles harmonisées concernant l’intelligence artificielle",
+          "gloss": "The CNIL checks compliance with chapter II of Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "pour les pratiques interdites en matière d’intelligence artificielle au sens des c à h du paragraphe 1 de l’article 5 du même règlement.",
+          "gloss": "for the prohibited artificial intelligence practices within the meaning of points c to h of Article 5(1) of the same regulation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "délivre les certificats de conformité conformément aux paragraphes 1 et 2 de l’article 44 du même règlement et en assure la surveillance conformément à l’annexe VII dudit règlement.",
+          "gloss": "issues the certificates of conformity in line with Article 44(1) and (2) of the same regulation and monitors them in line with Annex VII to that regulation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "La Commission nationale de l’informatique et des libertés, en tant qu’organisme notifié au titre du règlement (UE) 2024/1689",
+          "gloss": "The CNIL, as a notified body under Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Les systèmes d’intelligence artificielle mentionnés aux points 1, 4, 6, 7 et 8",
+          "gloss": "The artificial intelligence systems mentioned in points 1, 4, 6, 7 and 8",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Elle agit, à ce titre, en tant qu’organisme notifié, en application du dernier alinéa du paragraphe 1 de l’article 43 du règlement (UE) 2024/1689",
+          "gloss": "In this it acts as a notified body under the last subparagraph of Article 43(1) of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "contrôle le respect du chapitre III, des sections 1 à 3 du chapitre IX et de l’article 86 du règlement (UE) 2024/1689",
+          "gloss": "checks compliance with chapter III, sections 1 to 3 of chapter IX and Article 86 of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Délibéré en séance publique, à Paris, le 18 février 2026.",
+          "gloss": "Adopted in public session in Paris on 18 February 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c01fd9ea79105752a0863587f779b4ce"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e863af4b955f5a5f8c9c175544c92aaf"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-01cac79d68a1576dbc66fe1e08d97e79"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b82c636a549e5ab08ae7b1d3a744b104"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a7c2e5c4b9ee5515b38ca398b1caaa31"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "contrôle le respect du chapitre II du même règlement pour les systèmes d’intelligence artificielle qui constituent des pratiques interdites en matière d’intelligence artificielle au sens des a et b du paragraphe 1 de l’article 5 dudit règlement.",
+          "gloss": "checks compliance with chapter II of the same regulation for the artificial intelligence systems that are prohibited practices within the meaning of points a and b of Article 5(1) of that regulation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c01fd9ea79105752a0863587f779b4ce"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Elle contrôle le respect du chapitre IV du même règlement pour les systèmes d’intelligence artificielle qui sont soumis à des obligations de transparence en application des paragraphes 1, 2 et 4 de l’article 50 du même règlement.",
+          "gloss": "It checks compliance with chapter IV of the same regulation for artificial intelligence systems subject to transparency duties under Article 50(1), (2) and (4) of the same regulation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c01fd9ea79105752a0863587f779b4ce"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Des a, b et c du paragraphe 1 de l’article 5, des paragraphes 1 et 2 et du premier alinéa du paragraphe 4 de l’article 50 du règlement (UE) 2024/1689",
+          "gloss": "points (a), (b) and (c) of Article 5(1), and Article 50(1), (2) and first subparagraph of (4), of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "pour ce qui concerne le domaine de la formation professionnelle",
+          "gloss": "as regards the field of vocational training",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "pour les systèmes d’intelligence artificielle à haut risque relevant du paragraphe 1 de l’article 6 du même règlement lorsqu’ils sont destinés à être utilisés comme composants de sécurité au sens dudit règlement, d’un produit, réglementé sur le fondement de l’article L. 412-1",
+          "gloss": "for high-risk AI systems under Article 6(1) of the same regulation where they are meant to be used as safety components, within the meaning of that regulation, of a product regulated on the basis of Article L. 412-1 [of the Consumer Code]",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "De veiller au respect, par les personnes soumises à son contrôle, du chapitre III, des sections 1 à 3 du chapitre IX et de l’article 86 du règlement (UE) 2024/1689",
+          "gloss": "To ensure that the persons under its supervision comply with chapter III, sections 1 to 3 of chapter IX and Article 86 of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e863af4b955f5a5f8c9c175544c92aaf"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "systèmes d’IA” à haut risque définis au paragraphe 2 de l’article 6 et mentionnés aux b et c du point 5 de l’annexe III du même règlement",
+          "gloss": "high-risk AI systems defined in Article 6(2) and listed in points 5(b) and (c) of Annex III to the same regulation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e863af4b955f5a5f8c9c175544c92aaf"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Des agents de la direction générale de entreprises sont habilités à rechercher et constater les infractions et les manquements à la section 4 du chapitre III du règlement (UE) 2024/1689",
+          "gloss": "Officers of the Directorate-General for Enterprise are empowered to investigate and record offences and breaches of section 4 of chapter III of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "lorsqu’ils sont mis en œuvre par les organismes notifiés dans le secteur du jouet",
+          "gloss": "when committed by notified bodies in the toy sector",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "mis en service ou utilisés par les juridictions administratives dans l’exercice de leur fonction juridictionnelle",
+          "gloss": "put into service or used by the administrative courts in their judicial work",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-01cac79d68a1576dbc66fe1e08d97e79"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "le Conseil d’État est chargé du contrôle de la surveillance après commercialisation et de la surveillance du marché",
+          "gloss": "the Council of State is responsible for post-market monitoring checks and market surveillance",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-01cac79d68a1576dbc66fe1e08d97e79"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "mis en service ou utilisés par les juridictions judiciaires et leur ministère public dans l’exercice de leur fonction juridictionnelle",
+          "gloss": "put into service or used by the ordinary courts and their public prosecutors in their judicial work",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b82c636a549e5ab08ae7b1d3a744b104"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "la Cour de cassation est chargée du contrôle de la surveillance après commercialisation et de la surveillance du marché",
+          "gloss": "the Court of Cassation is responsible for checking post-market monitoring and for market surveillance",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b82c636a549e5ab08ae7b1d3a744b104"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "mis en service ou utilisés par les juridictions financières régies par le présent code dans l’exercice de leur fonction juridictionnelle",
+          "gloss": "put into service or used by the financial courts governed by this code in their judicial work",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a7c2e5c4b9ee5515b38ca398b1caaa31"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "la Cour des comptes est chargée du contrôle de la surveillance après commercialisation et de la surveillance du marché",
+          "gloss": "the Court of Audit is responsible for checking post-market monitoring and for market surveillance",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a7c2e5c4b9ee5515b38ca398b1caaa31"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "L’Agence nationale des fréquences assure le respect du chapitre III et des sections 1 à 3 du chapitre IX du règlement (UE) 2024/1689",
+          "gloss": "The National Frequency Agency ensures compliance with chapter III and sections 1 to 3 of chapter IX of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "L’Agence nationale de sécurité du médicament et des produits de santé peut prononcer, à l’encontre de l’auteur d’un manquement mentionné aux articles L. 5461-10 et L. 5462-9, une sanction financière selon les modalités prévues à l’article 99 du règlement (UE) 2024/1689",
+          "gloss": "The National Agency for the Safety of Medicines and Health Products may impose a financial penalty for breaches mentioned in Articles L. 5461-10 and L. 5462-9, under Article 99 of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Le ministre chargé des transports peut prononcer les amendes administratives mentionnées à l’article 99 du règlement (UE) 2024/1689",
+          "gloss": "The minister responsible for transport may impose the administrative fines mentioned in Article 99 of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "dans le cadre du contrôle de la conformité des systèmes d’IA avec les obligations relatives à la sécurité des systèmes d’information",
+          "gloss": "when checking that AI systems comply with the duties on information system security",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "recourir notamment à l’expertise technique de l’autorité nationale de sécurité des systèmes d’information",
+          "gloss": "draw in particular on the technical expertise of the national authority for information system security",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "fr-senate-ddadue-dossier-2025",
+      "url": "https://www.senat.fr/dossier-legislatif/pjl25-118.html",
+      "title": "Adaptation au droit de l'Union européenne",
+      "title_en": "Adaptation to European Union law (bill file)",
+      "publisher": "Sénat",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "fr",
+      "origin": "FR",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:10Z",
+        "sha256": "c7b41233d34a914603a99ae5439b3e5bde2686a0c82eb5a14ba50605b4969300",
+        "text_sha256": "98fa088c51c2d8b9427339c047b9b50e98df915d22b514692198e7ae8d2396ca",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Texte n° 2518 transmis à l'Assemblée nationale le 20 février 2026",
+          "gloss": "Text no. 2518 sent to the National Assembly on 20 February 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "gb-ofcom-x-update-2026-10",
+      "url": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-update-monitoring-xs-response-to-hate-and-terror-content-and-grok-investigation-latest",
+      "title": "Ofcom update: Monitoring X’s response to hate and terror content, and Grok investigation latest",
+      "publisher": "Ofcom",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "GB",
+      "archive_url": "https://web.archive.org/web/20261209053539/https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-update-monitoring-xs-response-to-hate-and-terror-content-and-grok-investigation-latest",
+      "published": "2026-10-14",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:19:17Z",
+        "sha256": "f4eb134e3d285ab347786f428e2080cb904524001a2d8726d4a8e9a8519b457f",
+        "text_sha256": "0b1d5f306f22ac91b7966073d2034a5a2789bdf76291c9a4d882e50d305ef506",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Ofcom was one of the first regulators in the world to act on concerning reports of the Grok AI chatbot account on X being used to create and share demeaning sexual deepfakes of real people, including children, which may amount to illegal content.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-e82d26c2d79158d69d0b8f5d05a0ca13"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-e82d26c2d79158d69d0b8f5d05a0ca13"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Our investigation will now determine whether – based on the evidence we have gathered – we consider X has complied with its duties to protect people in the UK from illegal content.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-e82d26c2d79158d69d0b8f5d05a0ca13"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "14 October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-e82d26c2d79158d69d0b8f5d05a0ca13"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "gb-jchr-ai-response-2026",
+      "url": "https://publications.parliament.uk/pa/jt5902/jtselect/jtrights/844/report.html",
+      "title": "Human Rights and the Regulation of AI: Government Response",
+      "publisher": "Joint Committee on Human Rights",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "GB",
+      "archive_url": "https://web.archive.org/web/20261125073910/https://publications.parliament.uk/pa/jt5902/jtselect/jtrights/844/report.html",
+      "published": "2026-11-20",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:19:18Z",
+        "sha256": "e7a6e4438df36daa833d68d684dc662a301c4064d8e43fc0550da0f28b19388c",
+        "text_sha256": "3eb517704cb99db06cef8f86abf828a21d6a8075738a3b953268a9f3875a21de",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Most AI systems are currently regulated at the point of use by existing expert regulators",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-25db17a11b1a565aae920d291794a7d5"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
