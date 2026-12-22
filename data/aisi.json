@@ -2317,7 +2317,21 @@
           }
         ],
         "last_checked_basis": "historical_upper_bound",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "GB"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "gb-aisi-launch",
@@ -2326,7 +2340,41 @@
         "gb-pm-speech-2023",
         "gb-approach-2024",
         "gb-taskforce-rename",
-        "gb-govuk-organisation"
+        "gb-govuk-organisation",
+        "gb-npl-ai-measurement",
+        "gb-ncsc-review-2025-ai",
+        "gb-daic-model-arena",
+        "gb-national-cyber-action-plan-2026",
+        "gb-mhra-yellow-card-ai",
+        "gb-ehrc-ai-white-paper-2023",
+        "gb-ico-agentic-ai-futures",
+        "gb-ai-economics-institute-2026",
+        "gb-aria-safeguarded-ai",
+        "gb-hse-ai-approach-2026",
+        "gb-ukri-braid-2024",
+        "gb-opss-delivery-2026",
+        "gb-si-2026-425",
+        "gb-fca-ai-good-practice-2026",
+        "gb-ncsc-secure-ai-guidelines",
+        "gb-mhra-ambient-voice-2026",
+        "gb-ofgem-ethical-ai-2026",
+        "gb-jchr-ai-response-2026",
+        "gb-cma-publisher-requirement-2026",
+        "gb-digital-plan-update-2026",
+        "gb-boe-stability-strategy-2026",
+        "gb-ncsc-ai-threat-2027",
+        "gb-ofqual-ai-approach",
+        "gb-go-science-ai-2030",
+        "gb-ncsc-ai-intrusion-2026",
+        "gb-fca-mills-review-2026",
+        "gb-cst-ai-sovereignty-2026",
+        "gb-ai-labelling-taskforce-2026",
+        "gb-fca-ai-lab",
+        "gb-co-hidden-ai-risks-toolkit",
+        "gb-drcf-workplan-2026",
+        "gb-mhra-ai-airlock",
+        "gb-si-2026-1147",
+        "gb-si-2026-1147-memorandum"
       ],
       "region": {
         "id": "150",
@@ -2454,8 +2502,656 @@
           "source_ids": [
             "gb-pq-48060-2026"
           ]
+        },
+        {
+          "id": "national_framework-26ecb4fff8774f8891aa1852751d12ba",
+          "date": "2026-11-11",
+          "text": "Responsibility for AI is shared between the Department for Business, Innovation, Science and Trade, the Department for Digital, Culture, Media and Sport and the Cabinet Office.",
+          "source_ids": [
+            "gb-si-2026-1147-memorandum",
+            "gb-si-2026-1147"
+          ]
         }
-      ]
+      ],
+      "related_bodies": [
+        {
+          "name": "National Physical Laboratory",
+          "website": "https://www.npl.co.uk/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-npl-ai-measurement"
+          ],
+          "kind": "other",
+          "id": "related_bodies-7d4a98440fd546d882d0e0954bf36f48"
+        },
+        {
+          "name": "Advanced Research and Invention Agency",
+          "website": "https://aria.org.uk/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-aria-safeguarded-ai"
+          ],
+          "kind": "other",
+          "id": "related_bodies-e1cf08bd1ccd4e49b284969b07b0ee22"
+        },
+        {
+          "name": "UK Research and Innovation",
+          "website": "https://www.ukri.org/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-ukri-braid-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-72816578e3eb4bdcb9c44e4b86ed464b"
+        },
+        {
+          "name": "Information Commission",
+          "website": "https://ico.org.uk/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-si-2026-425",
+            "gb-ico-agentic-ai-futures"
+          ],
+          "kind": "other",
+          "id": "related_bodies-e75a231a8c9a4bca895f291693a0c3d4"
+        },
+        {
+          "name": "Competition and Markets Authority",
+          "website": "https://www.gov.uk/government/organisations/competition-and-markets-authority",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-cma-publisher-requirement-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-c123a0db7fdc4d44af6af03bb68c6523"
+        },
+        {
+          "name": "National Cyber Security Centre",
+          "website": "https://www.ncsc.gov.uk/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-ncsc-review-2025-ai",
+            "gb-ncsc-secure-ai-guidelines",
+            "gb-ncsc-ai-threat-2027",
+            "gb-ncsc-ai-intrusion-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-c06e371ad0ed47e1b3084e9fd5e8466f"
+        },
+        {
+          "name": "Ministry of Defence",
+          "website": "https://www.gov.uk/government/organisations/ministry-of-defence",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-daic-model-arena"
+          ],
+          "kind": "other",
+          "id": "related_bodies-6133962ff8fe4ee19687a0d407363f16"
+        },
+        {
+          "name": "Regulatory Innovation Office",
+          "website": "https://www.gov.uk/government/organisations/regulatory-innovation-office",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-digital-plan-update-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-a3efb656d0604e15b18b5dc5aaef282a"
+        },
+        {
+          "name": "Government Office for Science",
+          "website": "https://www.gov.uk/government/organisations/government-office-for-science",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-go-science-ai-2030"
+          ],
+          "kind": "other",
+          "id": "related_bodies-28e27289e9b6493ea5cfaa3e0bb39491"
+        },
+        {
+          "name": "Council for Science and Technology",
+          "website": "https://www.gov.uk/government/organisations/council-for-science-and-technology",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-cst-ai-sovereignty-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-a7665da37a5444a3acc1de9fcc3c632e"
+        },
+        {
+          "name": "AI Labelling Taskforce",
+          "website": "https://www.gov.uk/guidance/ai-labelling-taskforce",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-ai-labelling-taskforce-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-05ac4622718b4a0dba744be2473b9fbe"
+        },
+        {
+          "name": "Digital Regulation Cooperation Forum",
+          "website": "https://www.drcf.org.uk/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-drcf-workplan-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-104fcdc4e8bb401ab7e6a7fc48c38a9a"
+        },
+        {
+          "name": "Equality and Human Rights Commission",
+          "website": "https://www.equalityhumanrights.com/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-ehrc-ai-white-paper-2023"
+          ],
+          "kind": "other",
+          "id": "related_bodies-1dd03b22710a4a16b63b634309c3d544"
+        },
+        {
+          "name": "Cabinet Office",
+          "website": "https://www.gov.uk/government/organisations/cabinet-office",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-co-hidden-ai-risks-toolkit"
+          ],
+          "kind": "other",
+          "id": "related_bodies-1d88a255f8cf4ded9c8ce5bcf5924e8c"
+        },
+        {
+          "name": "AI Economics Institute",
+          "website": "https://www.gov.uk/government/publications/introducing-the-ai-economics-institute",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "gb-ai-economics-institute-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-39b2026edc9d46bdaee41031932b4517"
+        }
+      ],
+      "claims": [
+        {
+          "id": "claims-51a428aab6ba4b3991b2b0c3ffdf519d",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "mandate",
+          "body_id": "related_bodies-6133962ff8fe4ee19687a0d407363f16",
+          "text": "Its Model Arena tests AI models for performance, robustness, reliability and security.",
+          "source_ids": [
+            "gb-daic-model-arena"
+          ]
+        },
+        {
+          "id": "claims-aa5670e4e65046a6a05bb4d9f2a2827e",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "mandate",
+          "body_id": "related_bodies-7d4a98440fd546d882d0e0954bf36f48",
+          "text": "It leads the Centre for AI Measurement, which develops the measurement science needed to test, evaluate and assure AI systems.",
+          "source_ids": [
+            "gb-npl-ai-measurement"
+          ]
+        },
+        {
+          "id": "claims-cb5798260ceb4263a8528b7efc6b7ace",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "body_id": "related_bodies-e1cf08bd1ccd4e49b284969b07b0ee22",
+          "text": "It funds the Safeguarded AI programme with £59 million.",
+          "source_ids": [
+            "gb-aria-safeguarded-ai"
+          ]
+        },
+        {
+          "id": "claims-3740c0140e5144249af0fa89c5a3fee4",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "body_id": "related_bodies-c06e371ad0ed47e1b3084e9fd5e8466f",
+          "text": "It is the main government sponsor and technical lead of the Laboratory for AI Security Research and has shaped its research agenda.",
+          "source_ids": [
+            "gb-ncsc-review-2025-ai"
+          ]
+        },
+        {
+          "id": "claims-06dac5a964bf44f9b2d18fbbd8681ecb",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "body_id": "related_bodies-72816578e3eb4bdcb9c44e4b86ed464b",
+          "text": "Its Arts and Humanities Research Council funded projects in the Bridging Responsible AI Divides programme with £2 million.",
+          "source_ids": [
+            "gb-ukri-braid-2024"
+          ]
+        },
+        {
+          "id": "claims-8c219a0f8ebb4d88ad9117d7095b94b1",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "mandate",
+          "body_id": "related_bodies-e75a231a8c9a4bca895f291693a0c3d4",
+          "text": "It must prepare a code of practice on processing personal data in developing and using AI and automated decision-making.",
+          "source_ids": [
+            "gb-si-2026-425"
+          ]
+        },
+        {
+          "id": "claims-f7910a435a4c4a5184f8013582f7b6a3",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "body_id": "related_bodies-c06e371ad0ed47e1b3084e9fd5e8466f",
+          "text": "It publishes guidelines for providers of systems that use AI.",
+          "source_ids": [
+            "gb-ncsc-secure-ai-guidelines"
+          ]
+        },
+        {
+          "id": "claims-3c6175cf90924ba2a479186e95143e8a",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "body_id": "related_bodies-1d88a255f8cf4ded9c8ce5bcf5924e8c",
+          "text": "Its toolkit on hidden AI risks is for teams that implement AI tools or are involved in AI governance.",
+          "source_ids": [
+            "gb-co-hidden-ai-risks-toolkit"
+          ]
+        },
+        {
+          "id": "claims-f3e0f85b691344699b67ff04b4613cfa",
+          "kind": "function",
+          "code": "regulatory_enforcement",
+          "basis": "activity",
+          "body_id": "related_bodies-c123a0db7fdc4d44af6af03bb68c6523",
+          "text": "It requires Google to give publishers effective controls to withhold their search content from generative AI services and features.",
+          "source_ids": [
+            "gb-cma-publisher-requirement-2026"
+          ]
+        },
+        {
+          "id": "claims-02c1e28e48a249888432e8d1cbeefa15",
+          "kind": "function",
+          "code": "regulatory_support",
+          "basis": "mandate",
+          "body_id": "related_bodies-a3efb656d0604e15b18b5dc5aaef282a",
+          "text": "It supports regulators to assess, adopt and safely regulate frontier technologies such as AI.",
+          "source_ids": [
+            "gb-digital-plan-update-2026"
+          ]
+        },
+        {
+          "id": "claims-85b75a43db1b4744814b700144f3b7ca",
+          "kind": "function",
+          "code": "regulatory_support",
+          "basis": "activity",
+          "body_id": "related_bodies-104fcdc4e8bb401ab7e6a7fc48c38a9a",
+          "text": "It began a series of events and discussions with an emphasis on agentic AI, generating insights for its member regulators.",
+          "source_ids": [
+            "gb-drcf-workplan-2026"
+          ]
+        },
+        {
+          "id": "claims-e0568e8c116049afb0c7f9aa8b8e66d6",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "activity",
+          "body_id": "related_bodies-c06e371ad0ed47e1b3084e9fd5e8466f",
+          "text": "Its 2025 assessment of AI's impact on the cyber threat builds on an assessment published in January 2024.",
+          "source_ids": [
+            "gb-ncsc-ai-threat-2027"
+          ]
+        },
+        {
+          "id": "claims-c90e279ba90846c697477f0f5965ee4b",
+          "kind": "function",
+          "code": "foresight",
+          "basis": "activity",
+          "body_id": "related_bodies-28e27289e9b6493ea5cfaa3e0bb39491",
+          "text": "Its Foresight report sets out five scenarios for how AI could develop by 2030.",
+          "source_ids": [
+            "gb-go-science-ai-2030"
+          ]
+        },
+        {
+          "id": "claims-4a026ce1d6684ce1b3d99083deb1f42b",
+          "kind": "function",
+          "code": "foresight",
+          "basis": "mandate",
+          "body_id": "related_bodies-39b2026edc9d46bdaee41031932b4517",
+          "text": "It is tasked with developing models and scenarios that link AI's possible development and adoption to economic outcomes.",
+          "source_ids": [
+            "gb-ai-economics-institute-2026"
+          ]
+        },
+        {
+          "id": "claims-f1fe2590c1694a9faa294cfb1ab0092b",
+          "kind": "function",
+          "code": "foresight",
+          "basis": "activity",
+          "body_id": "related_bodies-c06e371ad0ed47e1b3084e9fd5e8466f",
+          "text": "Its November 2026 assessment projects the AI-enabled threat landscape to 2028 in three scenarios.",
+          "source_ids": [
+            "gb-ncsc-ai-intrusion-2026"
+          ]
+        },
+        {
+          "id": "claims-ee868b3fdac244d7aa699dcb641d6120",
+          "kind": "function",
+          "code": "foresight",
+          "basis": "activity",
+          "body_id": "related_bodies-e75a231a8c9a4bca895f291693a0c3d4",
+          "text": "Its report uses four scenarios to explore how agentic AI might be adopted and develop over two to five years.",
+          "source_ids": [
+            "gb-ico-agentic-ai-futures"
+          ]
+        },
+        {
+          "id": "claims-9b7f037edd88458ba13588d2161e6d32",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "activity",
+          "body_id": "related_bodies-a7665da37a5444a3acc1de9fcc3c632e",
+          "text": "It advised the government to set up clear strategy and governance arrangements for choices on AI sovereignty.",
+          "source_ids": [
+            "gb-cst-ai-sovereignty-2026"
+          ]
+        },
+        {
+          "id": "claims-8b189c49f0694a71a7514376c2586c5b",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "mandate",
+          "body_id": "related_bodies-05ac4622718b4a0dba744be2473b9fbe",
+          "text": "It is to advise on best practice for labelling content that AI has generated or modified.",
+          "source_ids": [
+            "gb-ai-labelling-taskforce-2026"
+          ]
+        },
+        {
+          "id": "claims-cd49fd446b2349c1befec25c1a4fbab6",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "activity",
+          "body_id": "related_bodies-1dd03b22710a4a16b63b634309c3d544",
+          "text": "It gave the government written advice on its approach to AI regulation in 2023.",
+          "source_ids": [
+            "gb-ehrc-ai-white-paper-2023"
+          ]
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-b8d6761b75784eb18f7c609762045bf3",
+                "body_id": "related_bodies-6133962ff8fe4ee19687a0d407363f16",
+                "name": "Ministry of Defence",
+                "basis": "mandate",
+                "short": "MOD",
+                "claim_id": "claims-51a428aab6ba4b3991b2b0c3ffdf519d"
+              }
+            ],
+            "source_ids": [
+              "gb-daic-model-arena"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-3dbe9ffaf11b427196cc3febd19200fe",
+                "body_id": "related_bodies-7d4a98440fd546d882d0e0954bf36f48",
+                "name": "National Physical Laboratory",
+                "basis": "mandate",
+                "short": "NPL",
+                "claim_id": "claims-aa5670e4e65046a6a05bb4d9f2a2827e"
+              }
+            ],
+            "source_ids": [
+              "gb-npl-ai-measurement"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-835219d2bdcb4909b8d923204137b868",
+                "body_id": "related_bodies-e1cf08bd1ccd4e49b284969b07b0ee22",
+                "name": "Advanced Research and Invention Agency",
+                "basis": "activity",
+                "short": "ARIA",
+                "claim_id": "claims-cb5798260ceb4263a8528b7efc6b7ace"
+              },
+              {
+                "id": "bodies-b778d7c677494282aca1543327df3268",
+                "body_id": "related_bodies-c06e371ad0ed47e1b3084e9fd5e8466f",
+                "name": "National Cyber Security Centre",
+                "basis": "mandate",
+                "short": "NCSC",
+                "claim_id": "claims-3740c0140e5144249af0fa89c5a3fee4"
+              },
+              {
+                "id": "bodies-19b8250579b445898ca64d1f6f2e85ad",
+                "body_id": "related_bodies-72816578e3eb4bdcb9c44e4b86ed464b",
+                "name": "UK Research and Innovation",
+                "basis": "activity",
+                "short": "UKRI",
+                "claim_id": "claims-06dac5a964bf44f9b2d18fbbd8681ecb"
+              }
+            ],
+            "note": "The Health and Safety Executive and the Office for Product Safety and Standards are among the sector regulators that carry out or commission research on AI in their fields.",
+            "source_ids": [
+              "gb-aria-safeguarded-ai",
+              "gb-ncsc-review-2025-ai",
+              "gb-ukri-braid-2024",
+              "gb-hse-ai-approach-2026",
+              "gb-opss-delivery-2026"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-f1058c87d2544a25b57756d98fb2d74a",
+                "body_id": "related_bodies-e75a231a8c9a4bca895f291693a0c3d4",
+                "name": "Information Commission",
+                "basis": "mandate",
+                "claim_id": "claims-8c219a0f8ebb4d88ad9117d7095b94b1"
+              },
+              {
+                "id": "bodies-907911096bbd490893ee2309d3d020bc",
+                "body_id": "related_bodies-c06e371ad0ed47e1b3084e9fd5e8466f",
+                "name": "National Cyber Security Centre",
+                "basis": "activity",
+                "short": "NCSC",
+                "claim_id": "claims-f7910a435a4c4a5184f8013582f7b6a3"
+              },
+              {
+                "id": "bodies-72bf4e534b96415e94f2f82fdfd31c48",
+                "body_id": "related_bodies-1d88a255f8cf4ded9c8ce5bcf5924e8c",
+                "name": "Cabinet Office",
+                "basis": "activity",
+                "claim_id": "claims-3c6175cf90924ba2a479186e95143e8a"
+              }
+            ],
+            "note": "The Financial Conduct Authority, the Medicines and Healthcare products Regulatory Agency and Ofgem are among the sector regulators that also publish guidance on AI in their fields.",
+            "source_ids": [
+              "gb-si-2026-425",
+              "gb-ncsc-secure-ai-guidelines",
+              "gb-co-hidden-ai-risks-toolkit",
+              "gb-fca-ai-good-practice-2026",
+              "gb-mhra-ambient-voice-2026",
+              "gb-ofgem-ethical-ai-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-c97788842705452cb43f7f4767646486",
+                "body_id": "related_bodies-c123a0db7fdc4d44af6af03bb68c6523",
+                "name": "Competition and Markets Authority",
+                "basis": "activity",
+                "short": "CMA",
+                "claim_id": "claims-f3e0f85b691344699b67ff04b4613cfa"
+              }
+            ],
+            "note": "The Information Commission enforces data protection law, which includes rules on solely automated decision-making.",
+            "source_ids": [
+              "gb-cma-publisher-requirement-2026",
+              "gb-jchr-ai-response-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-fabcabc0d69242fdbe9eff3b8b50655d",
+                "body_id": "related_bodies-a3efb656d0604e15b18b5dc5aaef282a",
+                "name": "Regulatory Innovation Office",
+                "basis": "mandate",
+                "claim_id": "claims-02c1e28e48a249888432e8d1cbeefa15"
+              },
+              {
+                "id": "bodies-3ace681453f2476bb9994b19040d5a2d",
+                "body_id": "related_bodies-104fcdc4e8bb401ab7e6a7fc48c38a9a",
+                "name": "Digital Regulation Cooperation Forum",
+                "basis": "activity",
+                "short": "DRCF",
+                "claim_id": "claims-85b75a43db1b4744814b700144f3b7ca"
+              }
+            ],
+            "source_ids": [
+              "gb-digital-plan-update-2026",
+              "gb-drcf-workplan-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-8131cef6246e4cff9b0e7e98ab53e504",
+                "body_id": "related_bodies-c06e371ad0ed47e1b3084e9fd5e8466f",
+                "name": "National Cyber Security Centre",
+                "basis": "activity",
+                "short": "NCSC",
+                "claim_id": "claims-e0568e8c116049afb0c7f9aa8b8e66d6"
+              }
+            ],
+            "note": "The Bank of England, the Health and Safety Executive and Ofqual are among the sector regulators that monitor AI in their fields.",
+            "source_ids": [
+              "gb-ncsc-ai-threat-2027",
+              "gb-boe-stability-strategy-2026",
+              "gb-hse-ai-approach-2026",
+              "gb-ofqual-ai-approach"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [
+              {
+                "id": "bodies-e7144d9ee80142988fe8b951566ade45",
+                "body_id": "related_bodies-28e27289e9b6493ea5cfaa3e0bb39491",
+                "name": "Government Office for Science",
+                "basis": "activity",
+                "claim_id": "claims-c90e279ba90846c697477f0f5965ee4b"
+              },
+              {
+                "id": "bodies-61fb738dbb134f14952405dc1e8314f2",
+                "body_id": "related_bodies-39b2026edc9d46bdaee41031932b4517",
+                "name": "AI Economics Institute",
+                "basis": "mandate",
+                "claim_id": "claims-4a026ce1d6684ce1b3d99083deb1f42b"
+              },
+              {
+                "id": "bodies-84842c14ad6845d8a43dcce46e52eee8",
+                "body_id": "related_bodies-c06e371ad0ed47e1b3084e9fd5e8466f",
+                "name": "National Cyber Security Centre",
+                "basis": "activity",
+                "short": "NCSC",
+                "claim_id": "claims-f1fe2590c1694a9faa294cfb1ab0092b"
+              },
+              {
+                "id": "bodies-5779043448864da1aa1b8ca56d9a323b",
+                "body_id": "related_bodies-e75a231a8c9a4bca895f291693a0c3d4",
+                "name": "Information Commission",
+                "basis": "activity",
+                "claim_id": "claims-ee868b3fdac244d7aa699dcb641d6120"
+              }
+            ],
+            "note": "The Financial Conduct Authority published a review of how AI could reshape retail financial services by 2030 and beyond.",
+            "source_ids": [
+              "gb-go-science-ai-2030",
+              "gb-ai-economics-institute-2026",
+              "gb-ncsc-ai-intrusion-2026",
+              "gb-ico-agentic-ai-futures",
+              "gb-fca-mills-review-2026"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-085a1bb250d04876b77223b5e3f9aa0b",
+                "body_id": "related_bodies-a7665da37a5444a3acc1de9fcc3c632e",
+                "name": "Council for Science and Technology",
+                "basis": "activity",
+                "claim_id": "claims-9b7f037edd88458ba13588d2161e6d32"
+              },
+              {
+                "id": "bodies-b8d02de486db4977830bfaae9b5beb70",
+                "body_id": "related_bodies-05ac4622718b4a0dba744be2473b9fbe",
+                "name": "AI Labelling Taskforce",
+                "basis": "mandate",
+                "claim_id": "claims-8b189c49f0694a71a7514376c2586c5b"
+              },
+              {
+                "id": "bodies-f0d4c8abc52a4beda145fd137166371d",
+                "body_id": "related_bodies-1dd03b22710a4a16b63b634309c3d544",
+                "name": "Equality and Human Rights Commission",
+                "basis": "activity",
+                "short": "EHRC",
+                "claim_id": "claims-cd49fd446b2349c1befec25c1a4fbab6"
+              }
+            ],
+            "source_ids": [
+              "gb-cst-ai-sovereignty-2026",
+              "gb-ai-labelling-taskforce-2026",
+              "gb-ehrc-ai-white-paper-2023"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "note": "The Medicines and Healthcare products Regulatory Agency takes reports of safety concerns about AI as a medical device, and the government plans a National Agentic Security Unit to detect, investigate and respond to incidents involving unsafe AI agents.",
+            "searched": "The medicines regulator's reporting scheme and the cyber security centre's pages; searches for a national body that collects AI incidents.",
+            "source_ids": [
+              "gb-mhra-yellow-card-ai",
+              "gb-national-cyber-action-plan-2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The self-driving vehicle pilot scheme, the accreditation service's bulletin on AI and the medicines regulator's AI pages; searches for national certification of AI products.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The Financial Conduct Authority and the Medicines and Healthcare products Regulatory Agency run schemes for testing AI in their own fields.",
+            "searched": "The pages of the financial, medicines and data protection regulators and the plans for AI Growth Labs; searches for a cross-sector AI sandbox.",
+            "source_ids": [
+              "gb-fca-ai-lab",
+              "gb-mhra-ai-airlock"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "FR",
@@ -164697,6 +165393,1296 @@
         "retrieved": "2026-12-21T18:31:31Z",
         "sha256": "19409f4f6f96e52be51da51a2cf18ac5243e18fd6bac7bec5c72c953c99b78a2",
         "text_sha256": "040c26bed1ece920bda17454e2a4285134d2687435afcb9e477b0b8af91ba9cb",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-npl-ai-measurement",
+      "url": "https://www.npl.co.uk/research/data-science-and-ai/centre-for-ai-measurement",
+      "title": "Centre for AI Measurement",
+      "publisher": "National Physical Laboratory",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Centre for AI Measurement is a national initiative led by the National Physical Laboratory (NPL), developing the measurement science needed to test, evaluate and assure the quality and trustworthiness of AI systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-aa5670e4e65046a6a05bb4d9f2a2827e"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:48Z",
+        "sha256": "676c7b84cde0f2cc80943b1b12a1c1d029803486778fba8aa49f659e6da1d09c",
+        "text_sha256": "d1879d6cfc1523cd9447587627b320e4284f370533164af5c1c88642f74118c2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ncsc-review-2025-ai",
+      "url": "https://www.ncsc.gov.uk/collection/ncsc-annual-review-2025/chapter-03-keeping-pace-with-evolving-technology/artificial-intelligence",
+      "title": "NCSC Annual Review 2025: Artificial intelligence",
+      "publisher": "National Cyber Security Centre",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2025-10-14",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "As the primary government sponsor and technical lead, the NCSC has shaped LASR’s research agenda, coordinated cross-sector engagement, and ensured alignment with national cyber defence priorities.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-3740c0140e5144249af0fa89c5a3fee4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:29:40Z",
+        "sha256": "8709ab6abeeeb0a34ff8c5f4cddda6c2119ae4f9453768ff8529b8c32095bd17",
+        "text_sha256": "e9452cfb133e9dcd87a527112b90d1319cd1d5e93d65b6e2401cad9fa2756825",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-daic-model-arena",
+      "url": "https://www.digital.mod.uk/daic/model-arena",
+      "title": "DAIC Model Arena",
+      "publisher": "Ministry of Defence",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "test your models against Defence-relevant challenges receive structured data-driven feedback benchmark across the following 4 key categories: performance robustness reliability security",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-51a428aab6ba4b3991b2b0c3ffdf519d"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "A secure, standardised and vendor-neutral platform to evaluate AI models against real Defence use cases."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:29:40Z",
+        "sha256": "50b5e749e539086166a9f0a5752e35fddd06604e7d90eeb1810c1b9122e76a90",
+        "text_sha256": "cf1a41440622fd78b2d8ddb746fe812fe616265d1048dacd07a5fb0af6d5fd3b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-national-cyber-action-plan-2026",
+      "url": "https://assets.publishing.service.gov.uk/media/6b19270b7bccb8c5459df365/National_Cyber_Action_Plan_2026_CP1733.pdf",
+      "title": "National Cyber Action Plan 2026 (CP 1733)",
+      "publisher": "UK Government",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-12",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "We will invest £40 million into a new National Agentic Security Unit to develop new capabilities to detect, investigate and respond to incidents involving rogue or unsafe agentic systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T01:45:58Z",
+        "sha256": "cb2a695212b357e237e2b9c50e67c56ffebbf02c307087949eb67dabaf437dfc",
+        "text_sha256": "0ff336605118e28fe3cd1674bb8b61452ae3472e0d355e28928858e056999054",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-mhra-yellow-card-ai",
+      "url": "https://yellowcard.mhra.gov.uk/software-apps-and-artificial-intelligence",
+      "title": "Software, apps and Artificial Intelligence (AI) reporting",
+      "publisher": "Medicines and Healthcare products Regulatory Agency",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2021-09-10",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "You can report any safety concerns involving software and artificial intelligence (AI) also known as software as a medical device (SaMD) or AI as a medical device (AIaMD) to our Yellow Card scheme.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:29:40Z",
+        "sha256": "21ae604e3c49946d4eca69362347403f9c7997b6aa46226b619e0531a73aad1c",
+        "text_sha256": "81285822e47c2dfbe4fc9e6ea9fc4c11e82e005386d1fcbba5b83e552b45b524",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ehrc-ai-white-paper-2023",
+      "url": "https://www.equalityhumanrights.com/our-work/advising-parliament-and-governments/department-science-innovation-and-technology-pro",
+      "title": "A pro-innovation approach to AI regulation White Paper consultation response, 23 June 2023",
+      "publisher": "Equality and Human Rights Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2023-06-26",
+      "archive_url": "https://web.archive.org/web/20251214222528/https://www.equalityhumanrights.com/our-work/advising-parliament-and-governments/department-science-innovation-and-technology-pro",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Equality and Human Rights Commission has provided written advice to the Department for Science, Innovation and Technology on a pro-innovation approach to artificial intelligence (AI) regulation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-cd49fd446b2349c1befec25c1a4fbab6"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:29:41Z",
+        "sha256": "679ad677c0b2ef5b6435fb5f69296d6d3466718d96b3fbc156f059d6b094c40e",
+        "text_sha256": "32b66f627131da392b1af86facdd4d6bba1dfc447d90e5c3daf2c5f942dd0758",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ico-agentic-ai-futures",
+      "url": "https://ico.org.uk/about-the-ico/research-reports-impact-and-evaluation/research-and-reports/technology-and-innovation/tech-horizons-and-ico-tech-futures/ico-tech-futures-agentic-ai/",
+      "title": "ICO tech futures: Agentic AI",
+      "publisher": "Information Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "archive_url": "https://web.archive.org/web/20261004121529/https://ico.org.uk/about-the-ico/research-reports-impact-and-evaluation/research-and-reports/technology-and-innovation/tech-horizons-and-ico-tech-futures/ico-tech-futures-agentic-ai/",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "We are using scenarios of four different potential futures to explore the uncertainty about how agentic AI might be adopted and how its capabilities might develop over the next two to five years.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-ee868b3fdac244d7aa699dcb641d6120"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:29:41Z",
+        "sha256": "695023c060ca6d188cf78740d4c57cc98880758fed5a09c77d80ee519078f5c5",
+        "text_sha256": "d8f5075a7610d45563876e1241e4e1393e7aab26e4e689e104f61b232e3068c3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ai-economics-institute-2026",
+      "url": "https://www.gov.uk/government/publications/introducing-the-ai-economics-institute/introducing-the-ai-economics-institute",
+      "title": "Introducing the AI Economics Institute",
+      "publisher": "UK Government",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-06-08",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Develop models and scenarios: connecting potential pathways for AI’s development and adoption to economy-wide outcomes, testing assumptions, and ensuring policy conclusions are robust to the uncertainty that remains.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-4a026ce1d6684ce1b3d99083deb1f42b"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:48Z",
+        "sha256": "59c4a707d2ac3684f07cb21d4d6d35cad3b94a31f7181fe4f1b4247d85c14288",
+        "text_sha256": "4bb1fc0a0e64715615feb5bcc36656a1d0a1e45fc698199aa48cdaafd48eb523",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-aria-safeguarded-ai",
+      "url": "https://aria.org.uk/opportunity-spaces/mathematics-for-safe-ai/safeguarded-ai/",
+      "title": "Safeguarded AI",
+      "publisher": "Advanced Research and Invention Agency",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Backed by £59m, Safeguarded AI sits within the Trust Everything, Everywhere opportunity space",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-cb5798260ceb4263a8528b7efc6b7ace"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:48Z",
+        "sha256": "289b9c1d1175c6d0061f7779a3ec4b3e52313bb79919aa38056ea4869d0aa98f",
+        "text_sha256": "d35815e56d8c9c7087a1c57557182ab1d7c5dededc4c8efc9088b15459a880d8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-hse-ai-approach-2026",
+      "url": "https://press.hse.gov.uk/2026/06/12/hses-regulatory-approach-to-artificial-intelligence-ai/",
+      "title": "HSE’s regulatory approach to artificial intelligence (AI)",
+      "publisher": "Health and Safety Executive",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-06-12",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "examined the interaction between AI and process safety and systemic safety, in major accident hazard environments, through the Safe Use of Artificial Intelligence in Process Safety Applications’ research, supported by the AI Security Institute",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "identifying AI developments of interest to HSE through horizon scanning and monitoring national and international AI developments",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:48Z",
+        "sha256": "a5faf6bb555a4332b9a95b89f2e0f1fc8b7b1e1959c51ab36d6567db87840fc4",
+        "text_sha256": "0e47aeb37d02dd17e7a9db06353b263de198fecc71fc12dd1954df9655083304",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ukri-braid-2024",
+      "url": "https://www.ukri.org/news/100m-boost-in-ai-research-will-propel-transformative-innovations/",
+      "title": "£100m boost in AI research will propel transformative innovations",
+      "publisher": "UK Research and Innovation",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2024-02-06",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The projects are supported with £2 million AHRC funding through the Bridging Responsible AI Divides (BRAID) programme.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-06dac5a964bf44f9b2d18fbbd8681ecb"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:48Z",
+        "sha256": "efb45c3bcfdea92e00c780f32a14a93c0ad6374af1d6e877a142f9e512801d67",
+        "text_sha256": "7b0b4e038c56ecaf3d69c6a1cb677409aaf6610b28bd1ab9f6ee4d6c3435fe04",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-opss-delivery-2026",
+      "url": "https://www.gov.uk/government/publications/opss-delivery-report-2025-2026/opss-delivery-report-2025-2026",
+      "title": "OPSS Delivery Report 2025-2026",
+      "publisher": "Office for Product Safety and Standards",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-08-05",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "We jointly commissioned a project with Ofgem on AI in smart, connected devices and the hazards, harms and risks it may present.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:48Z",
+        "sha256": "a514597224f4b6c4675e782495f2f4eec291103dc4901a4cde5db25f9b19e825",
+        "text_sha256": "9631857f9f600fc0d877b4ae02b150445cf6a4830ceb39a3f9beab0ad075797f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-si-2026-425",
+      "url": "https://www.legislation.gov.uk/uksi/2026/425/made",
+      "title": "The Data Protection Act 2018 (Code of Practice on Artificial Intelligence and Automated Decision-Making) Regulations 2026",
+      "publisher": "The National Archives (legislation.gov.uk)",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-04-16",
+      "legal_text": true,
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "to prepare a code of practice on the processing of personal data under relevant data protection legislation in relation to developing and using artificial intelligence and automated decision-making",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-8c219a0f8ebb4d88ad9117d7095b94b1"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:48Z",
+        "sha256": "de09a6008519a46f855934dc0a982bcd68105d48691c81fbfc4d0294637e58eb",
+        "text_sha256": "5f3731e08b387b97371c9804ccaf2009d3a23d542ee8aaa530094b8183015e9d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-fca-ai-good-practice-2026",
+      "url": "https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services",
+      "title": "AI in financial services",
+      "publisher": "Financial Conduct Authority",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-10-19",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Where firms are deploying AI-supported tools, they remain responsible for consumer outcomes.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:50Z",
+        "sha256": "c9034b9f2de358711669fbfe6ecfa44e94c117db51db461abe2aeb182860486f",
+        "text_sha256": "095da46ec4952e80cd975c50ab1d3f96e99f186e46ad8158b669472833975721",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ncsc-secure-ai-guidelines",
+      "url": "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/guidelines",
+      "title": "Guidelines for secure AI system development",
+      "publisher": "National Cyber Security Centre",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2023-11-27",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Guidelines for providers of any systems that use artificial intelligence (AI), whether those systems have been created from scratch or built on top of tools and services provided by others.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-f7910a435a4c4a5184f8013582f7b6a3"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:49Z",
+        "sha256": "10638b964f9c028fd7cf8a0dd3c3e3672c0002665e9e227cdd275d2d021fe376",
+        "text_sha256": "db016c8171249c0c3f9ef7641334d53f8741251f14b6259cf2429ac528ac0e4f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-mhra-ambient-voice-2026",
+      "url": "https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products",
+      "title": "Ambient voice technology-enabled products",
+      "publisher": "Medicines and Healthcare products Regulatory Agency",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-07-29",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "intended to provide clarity on the qualification and classification of ambient voice technology-enabled products",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Ambient voice technologies are AI-powered tools that automatically capture and convert spoken words into text and/or other outputs."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:50Z",
+        "sha256": "77dcbf58ea6110253216d0387a647a91354ed74fdb11d4fb277369df7d6c365e",
+        "text_sha256": "096e67d2f20f3c6c6da114e4daf0eba727fa55ce0c46be52c3d93d5eb71db039",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ofgem-ethical-ai-2026",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2026-05/ethical-ai-use-in-the-energy-sector.pdf",
+      "title": "Ethical AI use in the energy sector (version 2)",
+      "publisher": "Office of Gas and Electricity Markets",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-05-13",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Where necessary, stakeholders employing AI in their operations should establish clear and proportionate guidelines and policies for its use.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:49Z",
+        "sha256": "a83cc3b4cd1652b0d8c7b2b29d9c4199166f6f19b765ec8fda0751f294bbb90b",
+        "text_sha256": "21cd2eff191948b0a88584e21c2eaf7d7aeb8fd5991207d4114f92513122cfcc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-jchr-ai-response-2026",
+      "url": "https://publications.parliament.uk/pa/jt5902/jtselect/jtrights/844/report.html",
+      "title": "Human Rights and the Regulation of AI: Government Response",
+      "publisher": "UK Parliament",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-11-20",
+      "archive_url": "https://web.archive.org/web/20261125073910/https://publications.parliament.uk/pa/jt5902/jtselect/jtrights/844/report.html",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Government reformed the rules on solely automated decision-making in the UK GDPR in the Data (Use and Access) Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "The Information Commissioner’s Office enforces the UK General Data Protection Regulation and the Data Protection Act 2018 wherever those requirements apply."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:52Z",
+        "sha256": "81bd66baee41c26b499e91117558d98c601ff63881ae5d9482fad43ce8676700",
+        "text_sha256": "3eb517704cb99db06cef8f86abf828a21d6a8075738a3b953268a9f3875a21de",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-cma-publisher-requirement-2026",
+      "url": "https://assets.publishing.service.gov.uk/media/6a1ec73a59fb7a60f827f64e/Publisher_CR_Notice.pdf",
+      "title": "Publisher Conduct Requirement Notice",
+      "publisher": "Competition and Markets Authority",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-06-03",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Google shall provide publishers with effective controls to withhold their Search Content from being used in generative AI services and features.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-f3e0f85b691344699b67ff04b4613cfa"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:50Z",
+        "sha256": "63194ab186c8caaff9de7fd288ccdfe34db4aa5b1da71cba4b91240d77e4d802",
+        "text_sha256": "1e4b97581073b9455840f02378b306ea5c7320210427679065d12677af0f931a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-digital-plan-update-2026",
+      "url": "https://www.gov.uk/government/publications/digital-and-technologies-sector-plan-year-one-update/digital-and-technologies-sector-plan-year-one-update",
+      "title": "Digital and Technologies Sector Plan: Year One Update",
+      "publisher": "UK Government",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-06-10",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The RIO is supporting regulators to assess, adopt and safely regulate frontier technologies such as AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-02c1e28e48a249888432e8d1cbeefa15"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "the Regulatory Innovation Office (RIO) works closely with businesses and regulators to tackle regulatory barriers"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T01:45:58Z",
+        "sha256": "bbae91fb7af21c4b1f31750b873d03a24d13bdcb9479880acc18e7aad492ae5c",
+        "text_sha256": "e82e4a06df7e9ae5c68fb4f69874ffc3c6117f3f4fa47e654ae0df609b77459f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-boe-stability-strategy-2026",
+      "url": "https://www.bankofengland.co.uk/financial-stability/financial-stability-strategy",
+      "title": "The Bank’s Financial Stability Strategy",
+      "publisher": "Bank of England",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-04-17",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The FPC is continuing to monitor and assess the broader risks to financial stability from the investment in and widespread adoption of artificial intelligence (AI) in financial services.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:53Z",
+        "sha256": "0822408a521c133926b153dbee0bcc1f8e5de68cbc2756ca6b02fad5006e9439",
+        "text_sha256": "2d19adb91d565fa8f4e8aedf2d52cb7dbe97834e73b97feb545e1d062caa6390",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ncsc-ai-threat-2027",
+      "url": "https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027",
+      "title": "Impact of AI on cyber threat from now to 2027",
+      "publisher": "National Cyber Security Centre",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2025-05-07",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This report builds on NCSC Assessment of near-term impact of AI on cyber threat published in January 2024.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-e0568e8c116049afb0c7f9aa8b8e66d6"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:50Z",
+        "sha256": "d08948b102ad092fe79a0038d64839db50e9dd0f2f75f93da6eae0fbb5325135",
+        "text_sha256": "a08586cae643b97c88045b0f73fbb6a754ffedc33a6c3ecb019da6a7b3b543f0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ofqual-ai-approach",
+      "url": "https://www.gov.uk/government/publications/ofquals-approach-to-regulating-the-use-of-artificial-intelligence-in-the-qualifications-sector/ofquals-approach-to-regulating-the-use-of-artificial-intelligence-in-the-qualifications-sector--2",
+      "title": "Ofqual's approach to regulating the use of artificial intelligence in the qualifications sector",
+      "publisher": "Office of Qualifications and Examinations Regulation",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "monitor trends in AI-related misuse and use this evidence to inform our approach",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:53Z",
+        "sha256": "77f22af2956296879d69f2f7fb5eed6f87cd51e8e728068d34cfdbac71fd6f03",
+        "text_sha256": "b5b0edd82ad9857cc0ffec2e45033b5a17798c2b39fa29d6f1b69927cc742280",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-go-science-ai-2030",
+      "url": "https://www.gov.uk/government/publications/ai-scenarios-2030-helping-policymakers-plan-for-the-future-of-ai",
+      "title": "AI Scenarios 2030: Helping policymakers plan for the future of AI",
+      "publisher": "Government Office for Science",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-06-15",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This Foresight report sets out 5 scenarios for how AI could develop by 2030",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-c90e279ba90846c697477f0f5965ee4b"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:53Z",
+        "sha256": "a340b60ebab40bc3c633442a01b15a7b01327c4784b2b6014323683104203b73",
+        "text_sha256": "3c9dc67c9ec30dc95044731426b1488a3a1898afa0f2474e2d6cfa81ff7858d6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ncsc-ai-intrusion-2026",
+      "url": "https://www.ncsc.gov.uk/report/artificial-intelligence-and-cyber-intrusion",
+      "title": "Artificial intelligence and cyber intrusion",
+      "publisher": "National Cyber Security Centre",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-11-03",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This assessment examines current AI-enabled threat trends and projections of the threat landscape to 2028 through three scenarios.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-f1fe2590c1694a9faa294cfb1ab0092b"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:55Z",
+        "sha256": "2b33d71f148fe447cea300a3854bdf6c91dfb0876edce8c14615609e6b947c3d",
+        "text_sha256": "2585af23dd83dff9e129ed1e5aab586ce670c34fe032d73c87e03fa15f91b457",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-fca-mills-review-2026",
+      "url": "https://www.fca.org.uk/publications/corporate-documents/mills-review",
+      "title": "AI and the future of retail financial services (The Mills Review)",
+      "publisher": "Financial Conduct Authority",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-07-06",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Mills Review sets out how AI could reshape retail financial services by 2030 and beyond, and makes priority recommendations to the FCA on how it could respond.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:53Z",
+        "sha256": "c09c0e52b21d2e0d5e31e786dbb0aaf86f3fa9d8f34a143e935b198cd2ad7bd2",
+        "text_sha256": "ed8f79da279860d41de22d3f1f7affbad8309d00be5a36a658d3d644655b17cc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-cst-ai-sovereignty-2026",
+      "url": "https://www.gov.uk/government/publications/ai-sovereignty-preserving-uk-agency-in-an-ai-enabled-world/ai-sovereignty-preserving-uk-agency-in-an-ai-enabled-world-web-version",
+      "title": "AI sovereignty: preserving UK agency in an AI-enabled world",
+      "publisher": "Council for Science and Technology",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-10-19",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Our advice recommends that government establishes clear strategy and governance arrangements to guide and coordinate choices on AI sovereignty",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-9b7f037edd88458ba13588d2161e6d32"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:54Z",
+        "sha256": "f4b4aa2bb504d84da6b2726ba7de580d2a9b83db48460c68f2be6ad529e3619f",
+        "text_sha256": "0a7a6724cd7a4ff8025c122fe1739e9638896d8c079ceeea243540325b279ea7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ai-labelling-taskforce-2026",
+      "url": "https://www.gov.uk/government/publications/ai-labelling-taskforce-terms-of-reference/ai-labelling-taskforce-terms-of-reference",
+      "title": "AI Labelling Taskforce: terms of reference",
+      "publisher": "Department for Digital, Culture, Media and Sport",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-12-08",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The AI Labelling Taskforce will advise on best practice for labelling AI-generated and AI-modified content,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-8b189c49f0694a71a7514376c2586c5b"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:57Z",
+        "sha256": "8b5cca7c2d74c34d8ba5edc1b1aa6438b99b341e0e9093af37db671d3151298f",
+        "text_sha256": "52c0fb912f39788ac2e66a9e75c3cc7432a570fc557de922d79245c9cc9011a3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-fca-ai-lab",
+      "url": "https://www.fca.org.uk/firms/innovation/ai-lab",
+      "title": "AI Lab",
+      "publisher": "Financial Conduct Authority",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "AI Live Testing provides firms with a safe place to test AI systems in real-world conditions, with appropriate regulatory support and oversight.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:54Z",
+        "sha256": "67c6a2d1ba194e96f01e32f3d9c661f9ad9fdea256100569b5dff5d06fb39232",
+        "text_sha256": "ede38ba531a06324b9141bfc7745aabc0c71ad09a705a70e44b5ecec7a079ea1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-co-hidden-ai-risks-toolkit",
+      "url": "https://www.gov.uk/government/publications/a-human-centred-approach-to-scaling-and-de-risking-ai-tools/the-mitigating-hidden-ai-risks-toolkit-html",
+      "title": "The Mitigating Hidden AI Risks Toolkit",
+      "publisher": "Cabinet Office",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2025-06-04",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This toolkit is designed for individuals and teams responsible for implementing AI tools and services within organisations and those involved in AI governance.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-3c6175cf90924ba2a479186e95143e8a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:46:28Z",
+        "sha256": "c4153d6d755e6fdcd136740c111b1c57d07a4127f1d03c88cef98c8993624e78",
+        "text_sha256": "3d2dfa86749017aa5e124bc7baa292c0349085223d4d7cd7e333f8e10b64d595",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-drcf-workplan-2026",
+      "url": "https://www.drcf.org.uk/siteassets/drcf/pdf-files/drcf-workplan-2026-27.pdf?v=416509",
+      "title": "DRCF 2026/27 Workplan",
+      "publisher": "Digital Regulation Cooperation Forum",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-04-27",
+      "archive_url": "https://web.archive.org/web/20261204002058if_/https://www.drcf.org.uk/siteassets/drcf/pdf-files/drcf-workplan-2026-27.pdf?v=416509",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "We began the series with an emphasis on agentic AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-85b75a43db1b4744814b700144f3b7ca"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "a topic-based series of events and discussions to engage innovators proactively, helping them understand cross-regulatory expectations while generating insights for DRCF regulators"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:46:30Z",
+        "sha256": "f2b76c050bb853866f718180fa619e9e89ff81af88c28e4fc14f45f0f5ecb5da",
+        "text_sha256": "f034f6d4186397a2c9608063e2866a4f356dda9e1030eb272c363a40afb02d16",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-mhra-ai-airlock",
+      "url": "https://www.gov.uk/government/collections/ai-airlock-a-regulatory-sandbox-for-ai-enabled-medical-devices",
+      "title": "AI Airlock: a regulatory sandbox for AI enabled Medical Devices",
+      "publisher": "Medicines and Healthcare products Regulatory Agency",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The MHRA AI Airlock was launched in Spring 2024 and is the MHRA’s first exploratory regulatory sandbox for AI enabled Medical Devices.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:55Z",
+        "sha256": "ada8a42da4cf3cfa4a7e0515174f016cc80457aa686665662209ef69a9bc4571",
+        "text_sha256": "a47df74c2c65fc7163a459b2465107651589a3b9e33d76651bd0ca99cb580350",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-si-2026-1147",
+      "url": "https://www.legislation.gov.uk/uksi/2026/1147/made",
+      "title": "S.I. 2026/1147 (Chancellor of the Duchy of Lancaster)",
+      "publisher": "The National Archives (legislation.gov.uk)",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-11-11",
+      "legal_text": true,
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Made 11th November 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-26ecb4fff8774f8891aa1852751d12ba"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:57Z",
+        "sha256": "a91173dc0032c58158488bdb30eef6f71a47da25e0df7de63d045ee501fa5ebd",
+        "text_sha256": "243c131af5c1c67fc5d81141cbbb6099049ef79f32b98346936b92728c8d3710",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-si-2026-1147-memorandum",
+      "url": "https://www.legislation.gov.uk/uksi/2026/1147/pdfs/uksiem_20261147_en_001.pdf",
+      "title": "Explanatory Memorandum to S.I. 2026/1147",
+      "publisher": "The National Archives (legislation.gov.uk)",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-11-11",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Department for Business, Innovation, Science and Trade, the Department for Digital, Culture, Media and Sport and the Cabinet Office.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-26ecb4fff8774f8891aa1852751d12ba"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "AI responsibilities are distributed between the"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:54Z",
+        "sha256": "3ed1ba38602e4a8d720e18a1a29d79ea5f4012923d629ac7175acd68cd3f4d6c",
+        "text_sha256": "5f682bc4c4465713697ee4229fd9840c7f212ffb44e69067a4111454e47f5ec7",
         "text_scheme": 1
       }
     }
