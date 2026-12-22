@@ -36844,6 +36844,50 @@
           "source_ids": [
             "ke-kna-network-2024"
           ]
+        },
+        {
+          "name": "Office of the Data Protection Commissioner",
+          "website": "https://www.odpc.go.ke/",
+          "role": "Its guidance note tells developers and deployers of AI systems what data protection law asks of them.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ke-odpc-ai-guidance-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-469aaaed17fe410692715a425053d2c4"
+        },
+        {
+          "name": "Kenya Bureau of Standards",
+          "website": "https://www.kebs.org/",
+          "role": "It publishes a national code of practice for AI applications.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ke-kebs-ks-3007-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-a03353563c774bf287942cf162662c8f"
+        },
+        {
+          "name": "National Computer and Cybercrimes Coordination Committee",
+          "website": "https://nc4.go.ke/",
+          "role": "Its guidance asks organisations in Kenya to set clear rules for the use of generative AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ke-nc4-generative-ai"
+          ],
+          "kind": "other",
+          "id": "related_bodies-6194b784dd5a4028a26103cbe99b432a"
+        },
+        {
+          "name": "National Commission for Science, Technology and Innovation",
+          "website": "https://www.nacosti.go.ke/",
+          "role": "It advised that Kenya should pass laws on AI faster.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ke-nacosti-ai-advisory-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-7a43ae1a12e0455b84fd77ecf26fdc5b"
         }
       ],
       "next_check": {
@@ -36875,7 +36919,26 @@
             "scope": "Status confidence raised to high: the adopted National AI Strategy 2025-2030, a primary text, names the institute in flagship project 5.2.3. Partial check, not a full record re-check."
           }
         ],
-        "last_checked_basis": "historical_upper_bound"
+        "last_checked_basis": "historical_upper_bound",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "Kenya Law",
+              "the ministries' and agencies' sites",
+              "the regulators' sites",
+              "Parliament's site",
+              "the technology envoy's reports",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "ke-ai-strategy-2025",
@@ -36887,7 +36950,12 @@
         "network-2025",
         "network-multilingual-2025",
         "fix-output-network-multilingual-arxiv",
-        "r5-sg-multilingual-full-report-page"
+        "r5-sg-multilingual-full-report-page",
+        "ke-odpc-ai-guidance-2026",
+        "ke-kebs-ks-3007-2025",
+        "ke-nc4-generative-ai",
+        "ke-nacosti-ai-advisory-2025",
+        "ke-cabinet-news-2026-06-30"
       ],
       "notes": "The AI strategy's implementation roadmap says that the planned national institute is to lead research, oversight and capacity building in AI safety and governance. That wording does not mention testing AI models; the draft AI policy of July 2026, which has not been adopted, does. Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science.",
       "region": {
@@ -36963,6 +37031,144 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The reports of the international network's joint tests and the draft AI policy of July 2026; searches for a national body that tests AI models.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The reports of the international network's joint tests and the technology envoy's activity reports; searches for published test methods and benchmarks.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The National Research Fund's calls and the Data Protection Act; searches for research on AI risks by a national body.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-6fe129f75b5f48bb89a524bb587381f6",
+                "body_id": "related_bodies-469aaaed17fe410692715a425053d2c4",
+                "name": "Office of the Data Protection Commissioner",
+                "basis": "activity",
+                "short": "ODPC"
+              },
+              {
+                "id": "bodies-ec3f9b68265743b2998555e2b77763f2",
+                "body_id": "related_bodies-a03353563c774bf287942cf162662c8f",
+                "name": "Kenya Bureau of Standards",
+                "basis": "activity",
+                "short": "KEBS"
+              },
+              {
+                "id": "bodies-279cfe5d4e894960b16a528d87ab37bf",
+                "body_id": "related_bodies-6194b784dd5a4028a26103cbe99b432a",
+                "name": "National Computer and Cybercrimes Coordination Committee",
+                "basis": "activity",
+                "short": "NC4"
+              }
+            ],
+            "source_ids": [
+              "ke-odpc-ai-guidance-2026",
+              "ke-kebs-ks-3007-2025",
+              "ke-nc4-generative-ai"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "The Data Protection Act, the AI bill before the Senate and the Competition Authority's texts; searches for a body that enforces rules on AI.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [],
+            "searched": "The draft AI policy of July 2026 and the Cabinet's decision of June 2026; searches for a body that supports AI regulators.",
+            "source_ids": []
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The Communications Authority's quarterly cyber security reports and the order on the National Cybersecurity Agency; searches for a body that tracks AI risks over time.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The innovation agency's outlook reports and the act that sets its tasks; searches for scenarios about the future of AI.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-2430514472554b14ad3fa8ae07b3db82",
+                "body_id": "related_bodies-7a43ae1a12e0455b84fd77ecf26fdc5b",
+                "name": "National Commission for Science, Technology and Innovation",
+                "basis": "activity",
+                "short": "NACOSTI"
+              }
+            ],
+            "source_ids": [
+              "ke-nacosti-ai-advisory-2025"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-bcecd1b1aaf34cf798e24db766f04f2d",
+                "body_id": "related_bodies-469aaaed17fe410692715a425053d2c4",
+                "name": "Office of the Data Protection Commissioner",
+                "basis": "mandate",
+                "short": "ODPC"
+              }
+            ],
+            "source_ids": [
+              "ke-odpc-ai-guidance-2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The pages of the Bureau of Standards' certification body and the national accreditation service, and the AI bill before the Senate; searches for certification of AI systems.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "searched": "The Communications Authority's sandbox for telecommunications, the AI strategy and the AI bill before the Senate; searches for a regulatory sandbox for AI.",
+            "source_ids": []
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-08a6129bc420490ab2a1bb82f112ebb4",
+          "date": "2026-06-30",
+          "text": "The Cabinet set up a standing committee on AI to steer the national strategy and coordinate policy.",
+          "source_ids": [
+            "ke-cabinet-news-2026-06-30"
+          ]
+        },
+        {
+          "id": "national_framework-e934c208ab0d4123bd955110de90903c",
+          "date": "2025-03-27",
+          "text": "The ministry reported the launch of the AI strategy for 2025 to 2030.",
+          "source_ids": [
+            "ke-launch-2025"
+          ]
+        }
       ]
     },
     {
@@ -72620,6 +72826,40 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Strategy 2025-2030 launched at the KICC, Nairobi",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e934c208ab0d4123bd955110de90903c"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "on March 27, 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e934c208ab0d4123bd955110de90903c"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "KE",
@@ -191404,6 +191644,306 @@
         "retrieved": "2026-12-22T06:50:48Z",
         "sha256": "bb8228286396dcbe884ed976e633a21201b02253b0e206b2156566b4755b09ef",
         "text_sha256": "8afcf257a6fdc75ec6702b4ea92dd7bbcb7f23fdc920dbaa8f16a49d09e5790b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ke-odpc-ai-guidance-2026",
+      "url": "https://www.odpc.go.ke/wp-content/uploads/2026/11/GUIDANCE-NOTE-ON-ARTIFICIAL-INTELLIGENCE-.pdf",
+      "title": "Guidance Note on Artificial Intelligence",
+      "publisher": "Office of the Data Protection Commissioner",
+      "type": "primary",
+      "language": "en",
+      "origin": "KE",
+      "published": "2026-11-11",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This Guidance Note on Artificial Intelligence has been developed to provide data controllers, data processors, developers, and deployers of AI systems with clear and practical direction on their obligations under the Data Protection Act and the attendant Regulations.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-6fe129f75b5f48bb89a524bb587381f6"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-469aaaed17fe410692715a425053d2c4"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Entities should notify the Office of any personal data breach affecting AI systems, including unauthorised access to training datasets, model extraction attacks, or adversarial manipulation of AI outputs within seventy-two (72) hours of becoming aware of the breach",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-bcecd1b1aaf34cf798e24db766f04f2d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:00Z",
+        "sha256": "ff339d44d00007ec3750079f6bf2b6ff592538be288af46af36e3050506a2901",
+        "text_sha256": "9b80d747ae5337a22638b9c9ec46259e90a05843a78b87a6665f91cef03fc9e3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ke-kebs-ks-3007-2025",
+      "url": "https://webstore.kebs.go.ke/index.php?product_id=19208&route=product%2Fproduct",
+      "title": "KS 3007:2025 Information technology - Artificial Intelligence - Code of practice for AI Applications",
+      "publisher": "Kenya Bureau of Standards",
+      "type": "primary",
+      "language": "en",
+      "origin": "KE",
+      "published": "2025",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Provides a set of recommendations intended to help the organization develop, provide, or use AI systems responsibly in pursuing its objectives and meet applicable requirements, obligations related to interested parties and expectations from them.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-ec3f9b68265743b2998555e2b77763f2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a03353563c774bf287942cf162662c8f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "KS 3007:2025 Information technology - Artificial Intelligence - Code of practice for AI Applications"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:00Z",
+        "sha256": "ff6e57163dcd5b8b3e9a4651ea71558b08ea7fd8781cda5b55c54e537718da47",
+        "text_sha256": "a0749d2babd987d8d0eb5441aaf821644747b42f6cdc59b60a1d0ec7b86fe75b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ke-nc4-generative-ai",
+      "url": "https://nc4.go.ke/resources/responsible-use-of-generative-ai-in-kenyan-organisations",
+      "title": "Responsible Use of Generative AI in Kenyan Organisations",
+      "publisher": "National Computer and Cybercrimes Coordination Committee",
+      "type": "primary",
+      "language": "en",
+      "origin": "KE",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Kenyan government agencies, companies, universities, professional bodies and other institutions should establish clear rules governing the use of generative AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-279cfe5d4e894960b16a528d87ab37bf"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6194b784dd5a4028a26103cbe99b432a"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "National Computer and Cybercrimes Coordination Committee"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:00Z",
+        "sha256": "1a83573329d39c75e1bd05d72a9471278e1bbf1b55e31ba3b3e93baf5f39d566",
+        "text_sha256": "079647ecc318b28b529f07be1febd24ba257caca0400db67abfb2bd46c944871",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ke-nacosti-ai-advisory-2025",
+      "url": "https://www.nacosti.go.ke/nacosti/Docs/Advisories/Opportunities%20to%20Advance%20Artificial%20Intelligence%20and%20Cybersecurity%20in%20Kenya.pdf",
+      "title": "Opportunities to Advance Artificial Intelligence and Cybersecurity in Kenya",
+      "publisher": "National Commission for Science, Technology and Innovation",
+      "type": "primary",
+      "language": "en",
+      "origin": "KE",
+      "published": "2025-05",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Kenya must expedite the development and enactment of AI-specific legislation, including the AI Bill and the Robotics and AI Society Bill, to harmonize regulations and close existing legal gaps.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2430514472554b14ad3fa8ae07b3db82"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a43ae1a12e0455b84fd77ecf26fdc5b"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Advisory NACOSTI/HQ/00002"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:00Z",
+        "sha256": "83cc041cfe755412cdbacc82214e5ed916fc18f41ee987425e179e3799c65077",
+        "text_sha256": "469e505ad05b4cf74b04da2c8bc733cebbc0159644165ecd58ac111de44fa818",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ke-cabinet-news-2026-06-30",
+      "url": "https://www.president.go.ke/wp-content/uploads/2026/06/cabinet-news-june-30-2026.pdf",
+      "title": "Cabinet News, June 30, 2026",
+      "publisher": "State House, Nairobi",
+      "type": "primary",
+      "language": "en",
+      "origin": "KE",
+      "published": "2026-06-30",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Cabinet established a Standing Cabinet Committee on Artificial Intelligence to steer Kenya’s national AI strategy, coordinate policy across Government",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-08a6129bc420490ab2a1bb82f112ebb4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "CABINET NEWS | JUNE 30, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-08a6129bc420490ab2a1bb82f112ebb4"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:00Z",
+        "sha256": "3f72638b1c827a1bbc8c0a3217edd263b8e3191025a7edf9ede3c3869482990d",
+        "text_sha256": "261fe52f864a9dc41eb73d9bda77a67d9acbc65f912893eaaf363b8bd61bd32d",
         "text_scheme": 1
       }
     }
