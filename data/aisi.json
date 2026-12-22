@@ -4514,7 +4514,10 @@
           "source_ids": [
             "no-ai-law-consultation-2025-authorities",
             "no-government-ai-law-consultation",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "no-nkom-provider-duties-2026",
+            "no-nkom-allocation-letter-2026",
+            "no-datatilsynet-allocation-letter-2026"
           ],
           "authority_roles": [
             "market_surveillance",
@@ -4539,6 +4542,116 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-71e07cd6efa150f092d7a0dc37460fe4"
+        },
+        {
+          "name": "Simula Research Laboratory",
+          "website": "https://www.simula.no/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "no-simula-caiss"
+          ],
+          "kind": "other",
+          "id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015"
+        },
+        {
+          "name": "Forsvarets forskningsinstitutt",
+          "name_en": "Norwegian Defence Research Establishment",
+          "website": "https://www.ffi.no/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "no-ffi-seal",
+            "no-ffi-llm-security-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-33aa7a7f8c434cbebfe73e7b56db385c"
+        },
+        {
+          "name": "Norges forskningsråd",
+          "name_en": "Research Council of Norway",
+          "website": "https://www.forskningsradet.no/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "no-research-council-ai-centres-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-6d475656830a42c78f393aa301c7e87a"
+        },
+        {
+          "name": "Datatilsynet",
+          "name_en": "Norwegian Data Protection Authority",
+          "website": "https://www.datatilsynet.no/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "no-datatilsynet-allocation-letter-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-c647192e336a4dc8a5f7ef79f5b92253"
+        },
+        {
+          "name": "Nasjonal sikkerhetsmyndighet",
+          "name_en": "Norwegian National Security Authority",
+          "website": "https://nsm.no/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "no-nsm-risiko-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-9ea16daa369042af974ebe0f7169206c"
+        },
+        {
+          "name": "Teknologirådet",
+          "name_en": "Norwegian Board of Technology",
+          "website": "https://teknologiradet.no/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "no-teknologiradet-superintelligence-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-4714c7ed39db40ebafb10e255d284561"
+        },
+        {
+          "name": "Norges institusjon for menneskerettigheter",
+          "name_en": "Norwegian National Human Rights Institution",
+          "website": "https://www.nhri.no/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "no-teknologiradet-superintelligence-2025",
+            "no-nim-ai-recommendations"
+          ],
+          "kind": "other",
+          "id": "related_bodies-e57f677ab2eb46aca3d81d7e00a31710"
+        },
+        {
+          "name": "Konkurransetilsynet",
+          "name_en": "Norwegian Competition Authority",
+          "website": "https://konkurransetilsynet.no/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "no-competition-authority-annual-report-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-80edafa02fa642c4b025945e5586688c"
+        },
+        {
+          "name": "Likestillings- og diskrimineringsombudet",
+          "name_en": "Equality and Anti-Discrimination Ombud",
+          "website": "https://ldo.no/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "no-ldo-ai"
+          ],
+          "kind": "other",
+          "id": "related_bodies-522c905d54ae4973810ef69981766089"
+        },
+        {
+          "name": "Ekspertgruppe om kunstig intelligens og grunnleggende sikkerhetsinteresser",
+          "name_en": "Expert group on AI and fundamental security interests",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "no-expert-group-ai-security-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-f96fcaed9c634adf8979180316eb8ce9"
         }
       ],
       "next_check": {
@@ -4571,7 +4684,22 @@
           }
         ],
         "last_checked_basis": "historical_upper_bound",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en",
+              "no"
+            ],
+            "places": [
+              "NO"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "no-budget",
@@ -4583,7 +4711,24 @@
         "no-storting-sak-200447-2026",
         "no-innst-16s-2026-27",
         "no-storting-votes-200447-2026",
-        "no-prop1s-2026-27-dfd"
+        "no-prop1s-2026-27-dfd",
+        "no-simula-caiss",
+        "no-ffi-seal",
+        "no-ffi-llm-security-2026",
+        "no-research-council-ai-centres-2025",
+        "no-research-council-ai-centres-call-2025",
+        "no-digdir-allocation-letter-2026",
+        "no-nkom-provider-duties-2026",
+        "no-nsm-risiko-2025",
+        "no-nkom-allocation-letter-2026",
+        "no-datatilsynet-allocation-letter-2026",
+        "no-competition-authority-annual-report-2025",
+        "no-ldo-ai",
+        "no-teknologiradet-superintelligence-2025",
+        "no-expert-group-ai-security-2026",
+        "no-nim-ai-recommendations",
+        "no-government-ai-omnibus-2026",
+        "no-government-ai-law-changes-2026"
       ],
       "region": {
         "id": "150",
@@ -4640,6 +4785,477 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "claims": [
+        {
+          "id": "claims-b83e89981c524050ab4f1015d7a2633b",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "mandate",
+          "body_id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015",
+          "text": "Its Centre for AI Security and Safety evaluates the security and safety of AI systems.",
+          "source_ids": [
+            "no-simula-caiss"
+          ]
+        },
+        {
+          "id": "claims-37334c2a0fbb4ba482c6217322ee9737",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "mandate",
+          "body_id": "related_bodies-33aa7a7f8c434cbebfe73e7b56db385c",
+          "text": "Its SEAL lab evaluates the capabilities and safety of large language models for uses in national security.",
+          "source_ids": [
+            "no-ffi-seal"
+          ]
+        },
+        {
+          "id": "claims-c4bbf808111b4925ba6250827e7964b6",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "mandate",
+          "body_id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015",
+          "text": "Its Centre for AI Security and Safety builds tools and frameworks to test the security and safety of AI models.",
+          "source_ids": [
+            "no-simula-caiss"
+          ]
+        },
+        {
+          "id": "claims-ee8d933a72c845869189f8fe89d329db",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "body_id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015",
+          "text": "Its Centre for AI Security and Safety researches and evaluates the security and safety of AI systems.",
+          "source_ids": [
+            "no-simula-caiss"
+          ]
+        },
+        {
+          "id": "claims-d5aea1abb35f42b78d168791d3215f2f",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "body_id": "related_bodies-33aa7a7f8c434cbebfe73e7b56db385c",
+          "text": "Its report of 2026 explains the security challenges of large language models and measures that can reduce the risk.",
+          "source_ids": [
+            "no-ffi-llm-security-2026"
+          ]
+        },
+        {
+          "id": "claims-dafbca8e6e214432a355f9e58c7be5df",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "body_id": "related_bodies-6d475656830a42c78f393aa301c7e87a",
+          "text": "It funds national AI research centres, one of which is to study the ethics, risk and robustness of AI models.",
+          "source_ids": [
+            "no-research-council-ai-centres-2025"
+          ]
+        },
+        {
+          "id": "claims-ad828186d3de48509d989680fd5c146a",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "body_id": "related_bodies-b4d2d434bb295ee0bb53655409c68c01",
+          "text": "Its guidance explains the duties of providers of high-risk AI systems under the EU AI Act.",
+          "source_ids": [
+            "no-nkom-provider-duties-2026"
+          ]
+        },
+        {
+          "id": "claims-731b91afb3fe40328aa96beb789a248a",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "body_id": "related_bodies-9ea16daa369042af974ebe0f7169206c",
+          "text": "It recommends that organisations design their AI models for security and secure the supply chain.",
+          "source_ids": [
+            "no-nsm-risiko-2025"
+          ]
+        },
+        {
+          "id": "claims-c17e8ab9db8e4299b96a80ac2d90e4a6",
+          "kind": "function",
+          "code": "regulatory_support",
+          "basis": "mandate",
+          "body_id": "related_bodies-b4d2d434bb295ee0bb53655409c68c01",
+          "text": "It is to facilitate an effective and coherent implementation of the EU AI Act in Norway in 2026.",
+          "source_ids": [
+            "no-nkom-allocation-letter-2026"
+          ]
+        },
+        {
+          "id": "claims-546d4ad1075a47149f5f8f7d13e69648",
+          "kind": "function",
+          "code": "regulatory_support",
+          "basis": "mandate",
+          "body_id": "related_bodies-c647192e336a4dc8a5f7ef79f5b92253",
+          "text": "It is to work with two other agencies on coordinating their guidance on AI.",
+          "source_ids": [
+            "no-datatilsynet-allocation-letter-2026"
+          ]
+        },
+        {
+          "id": "claims-fab8ad4bd48146f0be7ea393d83a6413",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "mandate",
+          "body_id": "related_bodies-80edafa02fa642c4b025945e5586688c",
+          "text": "It follows how algorithms and the use of AI affect competition.",
+          "source_ids": [
+            "no-competition-authority-annual-report-2025"
+          ]
+        },
+        {
+          "id": "claims-37a16dbdce534cbca90f6f822d5835a4",
+          "kind": "function",
+          "code": "foresight",
+          "basis": "activity",
+          "body_id": "related_bodies-4714c7ed39db40ebafb10e255d284561",
+          "text": "Its joint report explores scenarios for a 2030 with superintelligence and what they mean for human rights.",
+          "source_ids": [
+            "no-teknologiradet-superintelligence-2025"
+          ]
+        },
+        {
+          "id": "claims-bca5e03be90442d284199db53718603a",
+          "kind": "function",
+          "code": "foresight",
+          "basis": "activity",
+          "body_id": "related_bodies-e57f677ab2eb46aca3d81d7e00a31710",
+          "text": "It co-wrote a report that explores scenarios for a 2030 with superintelligence and what they mean for human rights.",
+          "source_ids": [
+            "no-teknologiradet-superintelligence-2025"
+          ]
+        },
+        {
+          "id": "claims-04a605db47fc4036afc47d8fbd3f969a",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "mandate",
+          "body_id": "related_bodies-f96fcaed9c634adf8979180316eb8ce9",
+          "text": "It is to advise the government on what AI means for fundamental security interests.",
+          "source_ids": [
+            "no-expert-group-ai-security-2026"
+          ]
+        },
+        {
+          "id": "claims-4474335c427f46eaa464ba2790cdc1f9",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "activity",
+          "body_id": "related_bodies-e57f677ab2eb46aca3d81d7e00a31710",
+          "text": "It recommends that parliament ask the government for study and research on protecting human rights when AI is used.",
+          "source_ids": [
+            "no-nim-ai-recommendations"
+          ]
+        },
+        {
+          "id": "claims-439d5fb6b6024878b3e0c13d7acab678",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "mandate",
+          "body_id": "related_bodies-522c905d54ae4973810ef69981766089",
+          "text": "It says on its page about AI that it gives input to politicians and authorities.",
+          "source_ids": [
+            "no-ldo-ai"
+          ]
+        },
+        {
+          "id": "claims-96905c8c3b524f30915636b4f92d899a",
+          "kind": "function",
+          "code": "sandbox",
+          "basis": "mandate",
+          "body_id": "related_bodies-c647192e336a4dc8a5f7ef79f5b92253",
+          "text": "It is to keep running its sandbox, where organisations get guidance on developing and using AI in a way that protects privacy.",
+          "source_ids": [
+            "no-datatilsynet-allocation-letter-2026"
+          ]
+        },
+        {
+          "id": "claims-46e1f66d49a84c47b56d1803bb8633e1",
+          "kind": "function",
+          "code": "sandbox",
+          "basis": "mandate",
+          "body_id": "related_bodies-b4d2d434bb295ee0bb53655409c68c01",
+          "text": "It is to share responsibility for the regulatory AI sandbox under the EU AI Act.",
+          "source_ids": [
+            "no-datatilsynet-allocation-letter-2026"
+          ]
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-37522cd97b544c239daa04784340f9bb",
+                "body_id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015",
+                "name": "Simula Research Laboratory",
+                "basis": "mandate",
+                "short": "Simula",
+                "claim_id": "claims-b83e89981c524050ab4f1015d7a2633b"
+              },
+              {
+                "id": "bodies-0d364850f90f4edd98f5e6d419a6d381",
+                "body_id": "related_bodies-33aa7a7f8c434cbebfe73e7b56db385c",
+                "name": "Forsvarets forskningsinstitutt",
+                "basis": "mandate",
+                "name_en": "Norwegian Defence Research Establishment",
+                "short": "FFI",
+                "claim_id": "claims-37334c2a0fbb4ba482c6217322ee9737"
+              }
+            ],
+            "source_ids": [
+              "no-simula-caiss",
+              "no-ffi-seal"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-2cba4541af594eaf94495bf5711bb028",
+                "body_id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015",
+                "name": "Simula Research Laboratory",
+                "basis": "mandate",
+                "short": "Simula",
+                "claim_id": "claims-c4bbf808111b4925ba6250827e7964b6"
+              }
+            ],
+            "source_ids": [
+              "no-simula-caiss"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-944059b0fc094abd8948a3b8cadd40e9",
+                "body_id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015",
+                "name": "Simula Research Laboratory",
+                "basis": "mandate",
+                "short": "Simula",
+                "claim_id": "claims-ee8d933a72c845869189f8fe89d329db"
+              },
+              {
+                "id": "bodies-7d55138cc64d48abaf7152fb6301b843",
+                "body_id": "related_bodies-33aa7a7f8c434cbebfe73e7b56db385c",
+                "name": "Forsvarets forskningsinstitutt",
+                "basis": "activity",
+                "name_en": "Norwegian Defence Research Establishment",
+                "short": "FFI",
+                "claim_id": "claims-d5aea1abb35f42b78d168791d3215f2f"
+              },
+              {
+                "id": "bodies-90372352cabd4895afd2616fec83f310",
+                "body_id": "related_bodies-6d475656830a42c78f393aa301c7e87a",
+                "name": "Norges forskningsråd",
+                "basis": "activity",
+                "name_en": "Research Council of Norway",
+                "claim_id": "claims-dafbca8e6e214432a355f9e58c7be5df"
+              }
+            ],
+            "source_ids": [
+              "no-simula-caiss",
+              "no-ffi-llm-security-2026",
+              "no-research-council-ai-centres-2025"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-c6c8d0f3f15e45d2bb870eee16ab9cbe",
+                "body_id": "related_bodies-b4d2d434bb295ee0bb53655409c68c01",
+                "name": "Nasjonal kommunikasjonsmyndighet (Nkom)",
+                "basis": "activity",
+                "name_en": "Norwegian Communications Authority (Nkom)",
+                "claim_id": "claims-ad828186d3de48509d989680fd5c146a"
+              },
+              {
+                "id": "bodies-e3192ec03d5e4f2da4931fbf45b4e605",
+                "body_id": "related_bodies-9ea16daa369042af974ebe0f7169206c",
+                "name": "Nasjonal sikkerhetsmyndighet",
+                "basis": "activity",
+                "name_en": "Norwegian National Security Authority",
+                "short": "NSM",
+                "claim_id": "claims-731b91afb3fe40328aa96beb789a248a"
+              }
+            ],
+            "source_ids": [
+              "no-nkom-provider-duties-2026",
+              "no-nsm-risiko-2025"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "The government's announcements on the AI bill, the entry for the EU AI Act in the EEA law register, and the communications authority's page on enforcement; searches for a body that enforces rules on AI.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-95b98a1f8bc34d6ca5efe79d81d7b240",
+                "body_id": "related_bodies-b4d2d434bb295ee0bb53655409c68c01",
+                "name": "Nasjonal kommunikasjonsmyndighet (Nkom)",
+                "basis": "mandate",
+                "name_en": "Norwegian Communications Authority (Nkom)",
+                "claim_id": "claims-c17e8ab9db8e4299b96a80ac2d90e4a6"
+              },
+              {
+                "id": "bodies-438b561325ef479685f86d3f02d6a21a",
+                "body_id": "related_bodies-c647192e336a4dc8a5f7ef79f5b92253",
+                "name": "Datatilsynet",
+                "basis": "mandate",
+                "name_en": "Norwegian Data Protection Authority",
+                "claim_id": "claims-546d4ad1075a47149f5f8f7d13e69648"
+              }
+            ],
+            "source_ids": [
+              "no-nkom-allocation-letter-2026",
+              "no-datatilsynet-allocation-letter-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-0e520c5022204092a0befc6d6987c238",
+                "body_id": "related_bodies-80edafa02fa642c4b025945e5586688c",
+                "name": "Konkurransetilsynet",
+                "basis": "mandate",
+                "name_en": "Norwegian Competition Authority",
+                "claim_id": "claims-fab8ad4bd48146f0be7ea393d83a6413"
+              }
+            ],
+            "source_ids": [
+              "no-competition-authority-annual-report-2025"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [
+              {
+                "id": "bodies-f3a2b6f0faa4468e8c24e68881f9ede1",
+                "body_id": "related_bodies-4714c7ed39db40ebafb10e255d284561",
+                "name": "Teknologirådet",
+                "basis": "activity",
+                "name_en": "Norwegian Board of Technology",
+                "claim_id": "claims-37a16dbdce534cbca90f6f822d5835a4"
+              },
+              {
+                "id": "bodies-3f0dbe715dc443c794b099ca42d3b759",
+                "body_id": "related_bodies-e57f677ab2eb46aca3d81d7e00a31710",
+                "name": "Norges institusjon for menneskerettigheter",
+                "basis": "activity",
+                "name_en": "Norwegian National Human Rights Institution",
+                "short": "NIM",
+                "claim_id": "claims-bca5e03be90442d284199db53718603a"
+              }
+            ],
+            "source_ids": [
+              "no-teknologiradet-superintelligence-2025"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-1f7b64fae2e74ec1a0ac36af1f3f0906",
+                "body_id": "related_bodies-f96fcaed9c634adf8979180316eb8ce9",
+                "name": "Ekspertgruppe om kunstig intelligens og grunnleggende sikkerhetsinteresser",
+                "basis": "mandate",
+                "name_en": "Expert group on AI and fundamental security interests",
+                "claim_id": "claims-04a605db47fc4036afc47d8fbd3f969a"
+              },
+              {
+                "id": "bodies-6671c06a0f044eea9f0c02ecf0083ee1",
+                "body_id": "related_bodies-e57f677ab2eb46aca3d81d7e00a31710",
+                "name": "Norges institusjon for menneskerettigheter",
+                "basis": "activity",
+                "name_en": "Norwegian National Human Rights Institution",
+                "short": "NIM",
+                "claim_id": "claims-4474335c427f46eaa464ba2790cdc1f9"
+              },
+              {
+                "id": "bodies-52c12c6f3a774ab9891617ca1e5351d7",
+                "body_id": "related_bodies-522c905d54ae4973810ef69981766089",
+                "name": "Likestillings- og diskrimineringsombudet",
+                "basis": "mandate",
+                "name_en": "Equality and Anti-Discrimination Ombud",
+                "claim_id": "claims-439d5fb6b6024878b3e0c13d7acab678"
+              }
+            ],
+            "source_ids": [
+              "no-expert-group-ai-security-2026",
+              "no-nim-ai-recommendations",
+              "no-ldo-ai"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The communications authority's guidance for providers and the national security authority's risk report for 2025; searches for a body that collects AI incidents.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The communications authority's page on enforcement, the government's announcement of March 2025 and the national accreditation body's site; searches for certification of AI systems.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-7d7e10c62e7f49a99d9fb0fdcba71e65",
+                "body_id": "related_bodies-c647192e336a4dc8a5f7ef79f5b92253",
+                "name": "Datatilsynet",
+                "basis": "mandate",
+                "name_en": "Norwegian Data Protection Authority",
+                "claim_id": "claims-96905c8c3b524f30915636b4f92d899a"
+              },
+              {
+                "id": "bodies-efa9395ddb1341a5922f829225f7c912",
+                "body_id": "related_bodies-b4d2d434bb295ee0bb53655409c68c01",
+                "name": "Nasjonal kommunikasjonsmyndighet (Nkom)",
+                "basis": "mandate",
+                "name_en": "Norwegian Communications Authority (Nkom)",
+                "claim_id": "claims-46e1f66d49a84c47b56d1803bb8633e1"
+              }
+            ],
+            "note": "The Norwegian Digitalisation Agency is not listed because the sandbox it is to run with the other two agencies is placed in the institute, KI Norge.",
+            "source_ids": [
+              "no-datatilsynet-allocation-letter-2026",
+              "no-digdir-allocation-letter-2026"
+            ]
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-763bb6143649449f9ea011518578e0f3",
+          "date": "2026-10-30",
+          "text": "The ministry was still preparing the bill that will bring the EU AI Act into Norwegian law.",
+          "source_ids": [
+            "no-government-ai-omnibus-2026"
+          ]
+        },
+        {
+          "id": "national_framework-e1ebb32559834fd69e2ccc64a75420e3",
+          "date": "2026-08-04",
+          "text": "The government said that existing law, such as data protection, criminal and copyright law, also applies to developing and using AI.",
+          "source_ids": [
+            "no-government-ai-law-changes-2026"
+          ]
+        }
       ]
     },
     {
@@ -178040,6 +178656,819 @@
         "retrieved": "2026-12-22T03:26:31Z",
         "sha256": "e1ef81f3b396f341c118e2e3be353fc785df8c55c659923f50f5c8230553a7ca",
         "text_sha256": "24d7c113dc22f121fa5067245c66ae9b9d3db3cbd80b061fcd3b9f8ccaecd660",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-simula-caiss",
+      "url": "https://www.simula.no/research/research-centres/caiss-centre-ai-security-and-safety",
+      "title": "CAISS: Centre for AI Security and Safety",
+      "publisher": "Simula",
+      "type": "primary",
+      "language": "en",
+      "origin": "NO",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Centre for AI Security and Safety conducts research on the challenges this brings, and evaluates the security and safety of these systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-b83e89981c524050ab4f1015d7a2633b"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-ee8d933a72c845869189f8fe89d329db"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "hosted at Simula Research Laboratory"
+            }
+          ]
+        },
+        {
+          "text": "Researchers in this centre build practical tools and frameworks to test the security and safety of AI models and systems, including simulated cyber attacks (red teaming).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-c4bbf808111b4925ba6250827e7964b6"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "hosted at Simula Research Laboratory"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:48Z",
+        "sha256": "3d7e897a7e92c9a6dae91de612d92b9df2555b6cdfc9a6613cd70fbcc9917a8e",
+        "text_sha256": "39a47a2f33a791671661b5bbc65ed49bfa78c59c39b56ca65f3cf340c0a0a77e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-ffi-seal",
+      "url": "https://www.ffi.no/forskning/prosjekter/seal",
+      "title": "SEAL",
+      "publisher": "Forsvarets forskningsinstitutt",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Vi fokuseres spesielt på evalueringer av kapabiliteter og sikkerhetsaspekter av store språkmodeller for relevante bruksområder for nasjonal sikkerhet og spesielt Forsvaret.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-37334c2a0fbb4ba482c6217322ee9737"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "We focus especially on evaluating the capabilities and safety aspects of large language models for uses relevant to national security and especially the Armed Forces.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Dette arbeidet har nå blitt samlet under en felles lab kalt SEAL",
+              "gloss": "This work has now been brought together in a joint lab called SEAL"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:45Z",
+        "sha256": "31475171c4d26a1cc3e464d79f20015ab8023a910a3ef9222f2d30d374b7c660",
+        "text_sha256": "71c2f7522ec4b524fa981825ab721786db000d6f8e2d3efe8b38c85220773f49",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-ffi-llm-security-2026",
+      "url": "https://www.ffi.no/publikasjoner/arkiv/store-sprakmodeller-og-forsvarlig-sikkerhet-en-studie-av-sarbarheter-trusler-og-mulige-tiltak-for-bruk-i-egen-infrastruktur",
+      "title": "Store språkmodeller og forsvarlig sikkerhet – en studie av sårbarheter, trusler og mulige tiltak for bruk i egen infrastruktur",
+      "publisher": "Forsvarets forskningsinstitutt",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2026",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Målet med denne rapporten er å bidra til et bedre grunnlag for en slik avveining ved å forklare sentrale sikkerhetsutfordringer og beskrive tiltak som kan redusere risikoen.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-d5aea1abb35f42b78d168791d3215f2f"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The aim of this report is to contribute to a better basis for such a weighing by explaining central security challenges and describing measures that can reduce the risk.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Store språkmodeller og forsvarlig sikkerhet",
+              "gloss": "Large language models and adequate security"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:29:02Z",
+        "sha256": "162ed5f51faf6bb7b17841ec40459595966d11aac19d9435e10cc5e3c5829bcc",
+        "text_sha256": "f3e8c7084152c7fec2ff94f2a17c79e634e49e376bd0c9ff2a04bb692a8a1dc9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-research-council-ai-centres-2025",
+      "url": "https://www.forskningsradet.no/nyheter/2025/forskningssentre-kunstig-intelligens/",
+      "title": "Regjeringens milliardsatsing: Dette er Norges seks nye forskningssentre for kunstig intelligens",
+      "publisher": "Norges forskningsråd",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2025-06-11",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Senteret vil forske på hvordan man kan utvikle KI som svarer på bærekraftsmål om energiforbruk, sikkerhet og ansvarlighet, bl.a. ved å se på KI-modellers miljøpåvirkning, etikk, risiko og robusthet.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-dafbca8e6e214432a355f9e58c7be5df"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The centre will research how to develop AI that meets sustainability goals on energy use, safety and responsibility, among other things by looking at AI models' environmental impact, ethics, risk and robustness.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "KI-sentrene skal utløse økt nasjonal KI-innsats utover den innsatsen som Forskningsrådet finansierer.",
+              "gloss": "The AI centres are to bring about more national work on AI beyond the work that the Research Council funds.",
+              "source_id": "no-research-council-ai-centres-call-2025"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:49Z",
+        "sha256": "b872f90aa602c8b538f0c475b368547d7277df5cd4023b28a582119555efb42c",
+        "text_sha256": "632a5bff1e29ebdd16bcfad729317ea03abc6c4ce1ac296194159c10285bf148",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-research-council-ai-centres-call-2025",
+      "url": "https://www.forskningsradet.no/utlysninger/2025/forskningssentre-kunstig-intelligens/",
+      "title": "Forskningssentre for kunstig intelligens (KI-senter)",
+      "publisher": "Norges forskningsråd",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2025",
+      "accessed": "2026-12-22",
+      "excerpts": [],
+      "snapshot": {
+        "retrieved": "2026-12-22T05:48:57Z",
+        "sha256": "460c26053c7f989d6208af362c33a4fe01a706f59ee2d1af5222fec4fe4cfd67",
+        "text_sha256": "c9de4e89c0b7392d598c062a733969aa0bf4c577d3ea5441f1b75f7f12a34413",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-digdir-allocation-letter-2026",
+      "url": "https://www.regjeringen.no/contentassets/9c922694cba941a5884132809284fe07/2026-tildelingsbrev-digitaliseringsdirektoratet.pdf",
+      "title": "Tildelingsbrev 2026 – Digitaliseringsdirektoratet",
+      "publisher": "Digitaliserings- og forvaltningsdepartementet",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2026-02-06",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Sandkassa skal vere plassert i KI Noreg og etablerast og driftast innanfor eit formalisert samarbeid mellom Digdir, Nasjonal kommunikasjonsmyndigheit og Datatilsynet.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The sandbox is to be placed in KI Norge and set up and run within a formalised cooperation between Digdir, the Norwegian Communications Authority and the Data Protection Authority."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T05:48:57Z",
+        "sha256": "af018b90f466c41a74ca9ee2edaf394e3e586047e1f7baec1f3dc171b81e2bc1",
+        "text_sha256": "bd617167d680b1900bc3d53c46909110f34691192b8f39daf20889ac1676b693",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-nkom-provider-duties-2026",
+      "url": "https://nkom.no/ki/regulering/forpliktelser-leverandor",
+      "title": "Forpliktelser til leverandører av høyrisiko KI",
+      "publisher": "Nasjonal kommunikasjonsmyndighet",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2026-03-24",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Er du leverandør av et KI-system med høy risiko? Da har du det overordnede ansvaret for at systemet oppfyller kravene i KI-forordningen både før og etter at det slippes på markedet.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-ad828186d3de48509d989680fd5c146a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Are you a provider of a high-risk AI system? Then you have the overall responsibility for making sure that the system meets the requirements of the AI Act both before and after it is placed on the market.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Forpliktelser til leverandører av høyrisiko KI - Nkom",
+              "gloss": "Obligations of providers of high-risk AI - Nkom"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:46Z",
+        "sha256": "f761fd8084a08e3d9f140d88ea5b06c92bc05993758904770799655be335aece",
+        "text_sha256": "838376da7e3d3383c9ec09f98506e0421917f463f9ca67e0ce74f3ac54b513b9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-nsm-risiko-2025",
+      "url": "https://nsm.no/getfile.php/1314212-1738741587/NSM/Filer/Dokumenter/Rapporter/Risiko%202025.pdf",
+      "title": "Risiko 2025",
+      "publisher": "Nasjonal sikkerhetsmyndighet",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2025",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Design KI-modellene dine for sikkerhet i like stor grad som for funksjonalitet og ytelse, og sikre leverandørkjeden under utviklingen av KI-verktøy.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-731b91afb3fe40328aa96beb789a248a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Design your AI models for security as much as for functionality and performance, and secure the supply chain when developing AI tools.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Risiko fra Nasjonal sikkerhetsmyndighet (NSM)",
+              "gloss": "Risk, from the Norwegian National Security Authority (NSM)"
+            },
+            {
+              "kind": "heading",
+              "text": "Anbefalinger til virksomheter for sikker utvikling og bruk av KI-verktøy",
+              "gloss": "Recommendations to organisations for the secure development and use of AI tools"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:46Z",
+        "sha256": "7e1d52f5606a1756c40eb50d7904abe706e2e74f620003560b016e31a072ce3c",
+        "text_sha256": "d7f8055ac331783ec96f0149e8ea962b6db1f8f2dca5b786eec3cb86ccc9c2bc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-nkom-allocation-letter-2026",
+      "url": "https://www.regjeringen.no/contentassets/a4e341d613e244a48ed8146d7e345b32/2026_tildelingsbrev-nasjonal-kommunikasjonsmyndighet.pdf",
+      "title": "Tildelingsbrev for 2026 til Nasjonal kommunikasjonsmyndigheit",
+      "publisher": "Digitaliserings- og forvaltningsdepartementet",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2026-02-16",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Nkom skal i 2026, som nasjonal koordinerande marknadstilsynsmyndigheit og nasjonalt kontaktpunkt overfor EU-organ og relevante myndigheiter i andre land etter KI-forordninga, legge til rette for ei effektiv og heilskapleg gjennomføring av dette regelverket.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-c17e8ab9db8e4299b96a80ac2d90e4a6"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "In 2026 Nkom, as national coordinating market surveillance authority and national contact point for EU bodies and relevant authorities in other countries under the AI Act, is to facilitate an effective and coherent implementation of these rules."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:53Z",
+        "sha256": "ae19bcc43e727ac743a1150831c78baf60ecaca79e205cf65bdde20e7c688310",
+        "text_sha256": "47bd9eb0f4da5cdee449112e08e893510d7da14afb5e3ede9e0f7ef9fab770f3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-datatilsynet-allocation-letter-2026",
+      "url": "https://www.regjeringen.no/contentassets/9c922694cba941a5884132809284fe07/2026-tildelingsbrev-datatilsynet.pdf",
+      "title": "Tildelingsbrev 2026 – Datatilsynet",
+      "publisher": "Digitaliserings- og forvaltningsdepartementet",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2026-02-16",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "samt arbeide vidare med korleis dei skal samordne rettleiinga om KI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-546d4ad1075a47149f5f8f7d13e69648"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "and to continue working on how they are to coordinate the guidance on AI",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "I 2025 inngjekk Digdir, Nkom og Datatilsynet ein overordna samarbeidsavtale",
+              "gloss": "In 2025 Digdir, Nkom and the Data Protection Authority entered into an overall cooperation agreement"
+            }
+          ]
+        },
+        {
+          "text": "I sandkassa kan offentlege og private verksemder få tilpassa og dialogbasert rettleiing slik at dei kan utvikle og ta i bruk kunstig intelligens og annan innovativ teknologi på ein personvernvenleg måte.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-96905c8c3b524f30915636b4f92d899a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "In the sandbox, public and private organisations can get tailored guidance through dialogue so that they can develop and use artificial intelligence and other innovative technology in a way that protects privacy.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "skal Datatilsynet vidareføre drifta av ei regulatorisk sandkasse",
+              "gloss": "the Data Protection Authority is to continue running a regulatory sandbox"
+            }
+          ]
+        },
+        {
+          "text": "Datatilsynet, Nasjonal kommunikasjonsmyndigheit (Nkom) og Digdir skal i samarbeid ha ansvar for den regulatoriske KI-sandkassa etter KI-forordninga.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-46e1f66d49a84c47b56d1803bb8633e1"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The Data Protection Authority, the Norwegian Communications Authority (Nkom) and the Digitalisation Agency (Digdir) are together to be responsible for the regulatory AI sandbox under the AI Act."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:47Z",
+        "sha256": "c1a305f9496d1582b8160304bbfa19405b12c0d1868117f1ee362723e8c7c9cc",
+        "text_sha256": "15ce550b8bfb0ece44e9ca6da6384c0101630f2220681f75f9e6d8eac0cf690a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-competition-authority-annual-report-2025",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Konkurransetilsynets-arsrapport-2025.pdf",
+      "title": "Konkurransetilsynets årsrapport 2025",
+      "publisher": "Konkurransetilsynet",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2026-04",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Konkurransetilsynet følgjer med på korleis digitalisering, algoritmar og bruk av kunstig intelligens påverkar konkurransen i ulike marknadar.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-fab8ad4bd48146f0be7ea393d83a6413"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The Competition Authority follows how digitalisation, algorithms and the use of artificial intelligence affect competition in different markets.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Tilsynet følgjer utviklinga tett og vurderer løpande om nye teknologiar gir opphav til nye former for konkurransehindringar.",
+              "gloss": "The authority follows developments closely and continually assesses whether new technologies give rise to new kinds of obstacles to competition."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T05:28:09Z",
+        "sha256": "6fad60bc0eb9604a64c79fe09f23458adcc3684701a38334433c70b3a003024a",
+        "text_sha256": "226efbcaa00d249a54bf65ab5be26f21faf511fe8fa69c5dc2cfc34a7137cb71",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-ldo-ai",
+      "url": "https://ldo.no/om-ombudet-og-vart-padriverarbeid/ki-og-digitalisering/",
+      "title": "KI og digitalisering",
+      "publisher": "Likestillings- og diskrimineringsombudet",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Vi gir innspill til politikere og myndigheter.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-439d5fb6b6024878b3e0c13d7acab678"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "We give input to politicians and authorities.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "KI og digitalisering",
+              "gloss": "AI and digitalisation"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T05:15:02Z",
+        "sha256": "9137b80f85d1738443bfa89038efa73034be6ceac5da092338e3bdb919235682",
+        "text_sha256": "ebb48ebefcbdd7fa4a578404e713abffb16ae545363d813391d8f06048b5d39b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-teknologiradet-superintelligence-2025",
+      "url": "https://teknologiradet.no/publication/superintelligens-makt-og-menneskerettigheter/",
+      "title": "Superintelligens, makt og menneskerettigheter",
+      "publisher": "Teknologirådet",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2025-12-05",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "I denne rapporten utforsker vi ulike framtidsscenarioer for et 2030 med superintelligens, og vurderer konsekvenser for menneskerettighetene avhengig av hvem som kontrollerer teknologien: selskaper, stater, globalt samarbeid eller et økosystem av ulike aktører.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-37a16dbdce534cbca90f6f822d5835a4"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-bca5e03be90442d284199db53718603a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "In this report we explore different future scenarios for a 2030 with superintelligence and assess the consequences for human rights depending on who controls the technology: companies, states, global cooperation or an ecosystem of different actors.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "har Teknologirådet og Norges institusjon for menneskerettigheter (NIM) kombinert vår ekspertise",
+              "gloss": "the Norwegian Board of Technology and the Norwegian National Human Rights Institution (NIM) have combined our expertise"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:29:05Z",
+        "sha256": "0fd075f560e7e1614c1c8138717db5d25abac51ef4bfad95638f6e403fd4de27",
+        "text_sha256": "2c054a564a9892c1be9dce799e17d044507a80ada7655c7370ff71672f21efc9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-expert-group-ai-security-2026",
+      "url": "https://www.regjeringen.no/no/aktuelt/skal-vurdere-konsekvensen-av-ki-for-grunnleggende-sikkerhetsinteresser/id3192830/",
+      "title": "Skal vurdere konsekvensen av KI for grunnleggende sikkerhetsinteresser",
+      "publisher": "Digitaliserings- og forvaltningsdepartementet",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2026-11-13",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Ekspertgruppen skal gi strategiske råd og forslag til prioriteringer.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-04a605db47fc4036afc47d8fbd3f969a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The expert group is to give strategic advice and propose priorities.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Nå setter Digitaliserings- og forvaltningsdepartementet ned en hurtigarbeidende ekspertgruppe som skal vurdere konsekvenser av kunstig intelligens for grunnleggende sikkerhetsinteresser.",
+              "gloss": "The Ministry of Digitalisation and Public Governance is now setting up a fast-working expert group to assess the consequences of artificial intelligence for fundamental security interests."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:56Z",
+        "sha256": "9f06e0d92d740f87e1ae03409a6219f099ed7d329fa2b0bdf1abc22509977cd2",
+        "text_sha256": "31ae8ae5869af964ada386101029615360ad88b3b349d7ee9e9697d7fe9427e6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-nim-ai-recommendations",
+      "url": "https://www.nhri.no/anbefalinger/menneskerettigheter-og-nye-teknologier/",
+      "title": "Menneskerettigheter, ny teknologi og kunstig intelligens",
+      "publisher": "Norges institusjon for menneskerettigheter",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2024-03",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Stortinget bør derfor be regjeringen om å prioritere utredning om og forskning på hvordan menneskerettighetene kan ivaretas når det offentlige implementerer regler om KI, og når KI brukes.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "claims",
+              {
+                "id": "claims-4474335c427f46eaa464ba2790cdc1f9"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Parliament should therefore ask the government to give priority to study of and research on how human rights can be protected when public bodies implement rules on AI, and when AI is used."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:52Z",
+        "sha256": "c44413b58a37632a8411b325f6359565b28f26c18e2268f6319c55f1e3f99616",
+        "text_sha256": "13d933259a40c2c137e8fafd5e89aa65be8432e483c4fc0998469c7bbe16a3ce",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-government-ai-omnibus-2026",
+      "url": "https://www.regjeringen.no/no/aktuelt/regjeringen-sender-forenklinger-i-ki-forordningen-pa-horing/id3187283/",
+      "title": "Regjeringen sender forenklinger i KI-forordningen på høring",
+      "publisher": "Digitaliserings- og forvaltningsdepartementet",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2026-10-30",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Departementet mottok omtrent 150 høringssvar, og jobber for tiden med lovproposisjonen om gjennomføring av KI-forordningen i norsk rett.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-763bb6143649449f9ea011518578e0f3"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The ministry received about 150 consultation responses and is currently working on the bill to implement the AI Act in Norwegian law."
+        },
+        {
+          "text": "Dato: 30.10.2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-763bb6143649449f9ea011518578e0f3"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Date: 30 October 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:29:06Z",
+        "sha256": "8fc9fb7bef1301fb7e02fdd40a6995907815a5cda237a61030315bf70271d458",
+        "text_sha256": "d992672fd301c1f40fb616b95c6493abfda928d795f24ee8ab248f493326b2a2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-government-ai-law-changes-2026",
+      "url": "https://www.regjeringen.no/no/aktuelt/tung-vil-sende-ki-loven-med-endringer-pa-horing/id3169693/",
+      "title": "Tung vil sende KI-loven med endringer på høring",
+      "publisher": "Digitaliserings- og forvaltningsdepartementet",
+      "type": "primary",
+      "language": "no",
+      "origin": "NO",
+      "published": "2026-08-04",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Eksisterende regelverk, som personvernregelverket, straffeloven og åndsverkloven, gjelder også ved utvikling og bruk av KI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e1ebb32559834fd69e2ccc64a75420e3"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Existing rules, such as data protection law, the penal code and the copyright act, also apply when AI is developed and used."
+        },
+        {
+          "text": "Published Time: 2026-08-04T08:11:09+02:00",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e1ebb32559834fd69e2ccc64a75420e3"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Published on 4 August 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:57Z",
+        "sha256": "d7fd673245fa8b5e6641914994c530d92bafa12a26eb8ae35da4c27183d8399f",
+        "text_sha256": "684f6e6598f23e533d7210b8de60037ee5bff4d438f3390d0317ad53713bd404",
         "text_scheme": 1
       }
     }
