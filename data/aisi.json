@@ -11691,7 +11691,7 @@
                 "body_id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
               }
             ],
-            "note": "The federal government agreement says the supervisory and coordination powers under the AI Act will be given to the BIPT.",
+            "note": "The Flemish Regulator for the Media is a market surveillance authority only for Article 50(4) of the AI Act, in broadcasting, and the federal government agreement says the supervisory and coordination powers under the AI Act will be given to the BIPT.",
             "source_ids": [
               "be-vl-media-decree-2026",
               "be-coalition-agreement-2025"
@@ -48141,11 +48141,12 @@
         ]
       },
       "eu_position": {
-        "text": "In its first phase, AISI Deutschland is run by the BSI and the Federal Network Agency, the founding announcement of 31 August 2026 says; BSI's digest for November 2026 also names ZITiS as part of its operational core. The Federal Network Agency is also Germany's market surveillance authority under the AI Act, unless the implementing law (KI-MIG) provides otherwise.",
+        "text": "In its first phase, AISI Deutschland is run by the BSI and the Federal Network Agency, the founding announcement of 31 August 2026 says; BSI's digest for November 2026 also names ZITiS as part of its operational core, while BSI's page on the institute names only the other two. The Federal Network Agency is also Germany's market surveillance authority under the AI Act, unless the implementing law (KI-MIG) provides otherwise.",
         "source_ids": [
           "de-bmds",
           "de-ki-mig-2026",
-          "de-bsi-digest-2026-11"
+          "de-bsi-digest-2026-11",
+          "de-bsi-aisi"
         ]
       },
       "ai_office_links": [
@@ -52503,7 +52504,7 @@
           "co_authors": [
             "International Network of AI Safety Institutes"
           ],
-          "attribution_note": "The full report explicitly credits Canada AISI. Credit begins with its retrieved 26 June 2025 publication listing. The earlier February summary does not name Canada AISI; a Canadian government briefing note says that CAISI jointly published model testing results in February 2025, but does not name this report, so it does not establish earlier credit for this lineage.",
+          "attribution_note": "The full report explicitly credits Canada AISI. Credit begins with its retrieved 26 June 2025 publication listing. The earlier February summary does not name Canada AISI; a Canadian Question Period note says that CAISI is taking part in multilingual model evaluations led by Singapore and the UK and that it jointly published model testing results in February 2025, but does not name this report, so it does not establish earlier credit for this lineage.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report. Use the recorded credit date, not an earlier version without established institute credit.",
           "credit": {
@@ -76361,6 +76362,14 @@
                 "id": "de-aisi"
               },
               "host"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "eu_position",
+              "text"
             ]
           ],
           "gloss": "In a first phase, BSI and BNetzA form a “virtual” nucleus of the AI security institute and were entrusted with the corresponding tasks by BMI and BMDS.",
@@ -97967,7 +97976,7 @@
           "accessed": "2026-12-22",
           "anchors": [
             {
-              "text": "Today, NIST's Center for Advancing Innovation and Standards for Super Intelligence (NIST CAISSI), the National Security Agency's Super Intelligence Security Center (NSA SISC), and the Cybersecurity and Infrastructure Security Agency (CISA) published ten key practices",
+              "text": "Today, NIST’s Center for Advancing Innovation and Standards for Super Intelligence (NIST CAISSI), the National Security Agency’s Super Intelligence Security Center (NSA SISC), and the Cybersecurity and Infrastructure Security Agency (CISA) published ten key practices",
               "kind": "definition"
             }
           ]
@@ -175832,6 +175841,18 @@
                 "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
               },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
