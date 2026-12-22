@@ -5124,15 +5124,15 @@
                 "note": "Its December 2026 guide helps organisations use AI systems securely, covering risk classification, human oversight and when 30 security measures in Spain's National Security Framework apply."
               }
             ],
+            "note": "The judiciary council's instruction on AI is not listed because it addresses only judges.",
+            "searched": "AESIA's statute; the 16 AI Act compliance guides from the ministry's sandbox (December 2025); searches for national AI guidance.",
             "source_ids": [
               "es-cgpj-instruccion-2-2026",
               "es-mtdfp-ai-guide-2026",
               "es-aepd-agentic-ai-guidance-2026",
               "es-ccn-stic-863-2026",
               "es-sandbox-results-2026"
-            ],
-            "searched": "AESIA's statute; the 16 AI Act compliance guides from the ministry's sandbox (December 2025); searches for national AI guidance.",
-            "note": "The judiciary council's instruction on AI is not listed because it addresses only judges."
+            ]
           },
           {
             "code": "regulatory_enforcement",
@@ -5239,11 +5239,11 @@
                 "note": "It assesses AI systems and offers its own VerifIA mark, valid for two years, to those it finds to meet the EU AI Act's requirements."
               }
             ],
+            "note": "AESIA, the AI supervision agency, is not listed because its statute of 2023 has it design a voluntary certification scheme and monitor certification, without saying that it certifies systems itself.",
             "source_ids": [
               "es-fnmt-verifia-2026",
               "es-rd729-2023-aesia-statute"
-            ],
-            "note": "AESIA, the AI supervision agency, is not listed because its statute of 2023 has it design a voluntary certification scheme and monitor certification, without saying that it certifies systems itself."
+            ]
           },
           {
             "code": "sandbox",
@@ -5332,10 +5332,12 @@
           "website": "https://www.simula.no/",
           "counts_as_aisi": false,
           "source_ids": [
-            "no-simula-caiss"
+            "no-simula-caiss",
+            "no-simula-state-of-ai-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015"
+          "id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015",
+          "setup_kind": "research_institute"
         },
         {
           "name": "Forsvarets forskningsinstitutt",
@@ -5347,7 +5349,8 @@
             "no-ffi-llm-security-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-33aa7a7f8c434cbebfe73e7b56db385c"
+          "id": "related_bodies-33aa7a7f8c434cbebfe73e7b56db385c",
+          "setup_kind": "research_institute"
         },
         {
           "name": "Norges forskningsråd",
@@ -5873,12 +5876,24 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
+            "pending_law": {
+              "note": "Under the draft AI law that the government put out for consultation in 2025, it would coordinate the market surveillance of AI.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-b4d2d434bb295ee0bb53655409c68c01",
+                  "name": "Nasjonal kommunikasjonsmyndighet (Nkom)",
+                  "name_en": "Norwegian Communications Authority (Nkom)",
+                  "short": "Nkom"
+                }
+              ]
+            },
+            "note": "The 2026 allocation letter of the Norwegian Communications Authority (Nkom) already calls it the national coordinating market surveillance authority under the EU AI Act, but the bill to bring that act into Norwegian law was still being prepared in October 2026.",
             "searched": "The government's announcements on the AI bill, the entry for the EU AI Act in the EEA law register, and the communications authority's page on enforcement; searches for a body that enforces rules on AI.",
             "source_ids": [
               "no-government-ai-omnibus-2026",
-              "no-nkom-allocation-letter-2026"
-            ],
-            "note": "The Norwegian Communications Authority (Nkom), which its 2026 allocation letter calls the national coordinating market surveillance authority under the EU AI Act, is not listed because the bill to bring that act into Norwegian law was still being prepared in October 2026."
+              "no-nkom-allocation-letter-2026",
+              "no-ai-law-consultation-2025-authorities"
+            ]
           },
           {
             "code": "regulatory_support",
@@ -5974,12 +5989,12 @@
                 "note": "It gives input to politicians and authorities, and wants authorities to control and regulate the use of AI to protect equality and non-discrimination."
               }
             ],
+            "note": "An expert group on AI and fundamental security interests is not listed because its task, proposals to the government by 1 March 2027, is a single one that is still under way.",
             "source_ids": [
               "no-expert-group-ai-security-2026",
               "no-nim-ai-recommendations",
               "no-ldo-ai"
-            ],
-            "note": "An expert group on AI and fundamental security interests is not listed because its task, proposals to the government by 1 March 2027, is a single one that is still under way."
+            ]
           },
           {
             "code": "incident_response",
@@ -6038,6 +6053,27 @@
           "source_ids": [
             "no-government-ai-law-changes-2026"
           ]
+        },
+        {
+          "id": "national_framework-1c446fe8a7df5418af033122ac74e969",
+          "date": "2026-10-30",
+          "text": "Norway has not yet brought the EU AI Act into national law: in October 2026 the ministry was still preparing the bill. Existing law, such as data protection, criminal and copyright law, already applies to developing and using AI.",
+          "source_ids": [
+            "no-government-ai-omnibus-2026",
+            "no-government-ai-law-changes-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-922cd01caebd5079acd879b1be20ec85",
+          "date": "2026-08-19",
+          "text": "Under the government's instructions for 2026, KI Norge is set up as a unit in the Norwegian Digitalisation Agency; by August 2026 it had a director.",
+          "source_ids": [
+            "no-datatilsynet-allocation-letter-2026",
+            "no-simula-state-of-ai-2026",
+            "no-digdir-allocation-letter-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -7552,12 +7588,12 @@
                 "note": "Its June 2026 recommendations tell decision-makers and organisations to build security into every part of an AI system and limit what AI agents can reach."
               }
             ],
+            "note": "A one-off government assignment tasked Digg, together with IMY, with drawing up guidelines for the use of generative AI in public administration.",
             "source_ids": [
               "se-gov-genai-guidelines-assignment-2024",
               "se-imy-gdpr-ai-2026",
               "se-ncsc-ai-attack-advice-2026"
-            ],
-            "note": "A one-off government assignment tasked Digg, together with IMY, with drawing up guidelines for the use of generative AI in public administration."
+            ]
           },
           {
             "code": "regulatory_enforcement",
@@ -7589,12 +7625,12 @@
                 "note": "Each is responsible for checking compliance with the AI Act's bans in its assigned areas, under a government assignment that runs until 1 September 2027."
               }
             ],
+            "note": "The Medical Products Agency is not listed because the high-risk AI rules it is to supervise for medical devices apply only from 2 August 2028.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "se-ai-act-assignment-extended-2026",
               "r5-eu-ai-act-article74"
-            ],
-            "note": "The Medical Products Agency is not listed because the high-risk AI rules it is to supervise for medical devices apply only from 2 August 2028."
+            ]
           },
           {
             "code": "regulatory_support",
@@ -7678,12 +7714,12 @@
             "code": "incident_response",
             "bodies": [],
             "note": "PTS, IMY, the Financial Supervisory Authority and the Medical Products Agency are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73), but the government decision that makes them market surveillance authorities runs only until 1 September 2027, before the rules for those systems apply, from 2 December 2027 for those in Annex III.",
+            "searched": "The government's decisions of 4 June and 10 December 2026 on the AI Act's authorities; its assignment to the National Defence Radio Establishment on AI-driven cyber threats; the agencies' AI pages; searches for national AI incident reporting.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "r5-eu-ai-act-article74",
               "se-ai-act-assignment-extended-2026"
-            ],
-            "searched": "The government's decisions of 4 June and 10 December 2026 on the AI Act's authorities; its assignment to the National Defence Radio Establishment on AI-driven cyber threats; the agencies' AI pages; searches for national AI incident reporting."
+            ]
           },
           {
             "code": "certification",
@@ -8187,10 +8223,20 @@
                 "note": "Its October 2026 guidance, written with the Federal Data Protection and Information Commissioner, tells organisations to set clear internal AI rules and train staff."
               }
             ],
+            "sector_bodies": [
+              {
+                "id": "bodies-661ad118b0535991b7c7edee16fa4c2c",
+                "name": "Eidgenössische Finanzmarktaufsicht",
+                "name_en": "Swiss Financial Market Supervisory Authority",
+                "basis": "activity",
+                "note": "Its December 2024 guidance tells the financial institutions it supervises to identify, assess, manage and monitor the risks of using AI."
+              }
+            ],
             "source_ids": [
               "ch-bakom-ai-code-guide-2026",
               "ch-edoeb-ai-data-protection",
-              "ch-bacs-ai-at-work-2026"
+              "ch-bacs-ai-at-work-2026",
+              "ch-finma-ai-guidance-2024"
             ]
           },
           {
@@ -8337,6 +8383,25 @@
           "source_ids": [
             "ch-bakom-ai-regulation-status-2026"
           ]
+        },
+        {
+          "id": "national_framework-b95b72857e405cd2930baabcf6c56544",
+          "date": "2025-09-24",
+          "text": "Switzerland has no dedicated AI law. The data protection law applies directly to data processing that uses AI.",
+          "source_ids": [
+            "ch-seco-ai-accreditation",
+            "ch-edoeb-ai-data-protection"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-e726547749c558909176cbd53ae6db5a",
+          "date": "2026-10-28",
+          "text": "In February 2025 the Federal Council decided to ratify the Council of Europe's AI convention, and consultation on binding measures is planned for spring 2027.",
+          "source_ids": [
+            "ch-bakom-ai-regulation-status-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -9146,7 +9211,8 @@
             "pl-r8-research-teams"
           ],
           "kind": "other",
-          "id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb"
+          "id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
+          "setup_kind": "research_institute"
         },
         {
           "name": "Minister właściwy do spraw informatyzacji",
@@ -9468,12 +9534,12 @@
                 "note": "It regularly runs simulated attacks (red teaming) on AI models; in February 2026 it reported that success rates reach tens of per cent in some cases."
               }
             ],
+            "note": "NASK and OpenAI call NASK's AI Safety Research Centre the Polish AI Safety Institute, which is their description and not a designation by the government.",
             "source_ids": [
               "pl-nask-red-team-2026",
               "pl-nask-openai-2026",
               "pl-openai-nask-2026"
-            ],
-            "note": "NASK and OpenAI call NASK's AI Safety Research Centre the Polish AI Safety Institute, which is their description and not a designation by the government."
+            ]
           },
           {
             "code": "evaluation_methods",
@@ -9632,6 +9698,15 @@
                 "note": "It is to give Poland's AI market surveillance authority, or participants in its regulatory sandbox, opinions on regulatory expectations for processing personal data there."
               }
             ],
+            "sector_bodies": [
+              {
+                "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca",
+                "name": "Komisja Nadzoru Finansowego (KNF)",
+                "name_en": "Financial Supervision Authority (KNF)",
+                "basis": "mandate",
+                "note": "It cooperates with Poland's AI market surveillance authority on supervising high-risk AI used in financial services."
+              }
+            ],
             "source_ids": [
               "pl-ai-act1003-2026",
               "r5-eu-ai-act-article74"
@@ -9700,13 +9775,13 @@
                 "note": "Its June 2025 recommendations for the government's update of Poland's AI policy include ongoing monitoring of AI development and its use in economic sectors."
               }
             ],
+            "note": "The digital affairs ministry says it does not plan the Office for AI Security that the Digitalisation Council had recommended considering as a counterpart of the UK institute.",
             "source_ids": [
               "pl-ai-act1003-2026",
               "pl-grai-decision-2026",
               "pl-pie-ai-priorities-2025",
               "pl-ai-policy-comments-opinions-2026"
-            ],
-            "note": "The digital affairs ministry says it does not plan the Office for AI Security that the Digitalisation Council had recommended considering as a counterpart of the UK institute."
+            ]
           },
           {
             "code": "incident_response",
@@ -11759,13 +11834,13 @@
                 "note": "Its guidance tells organisations developing or deploying AI systems to assess the risks to individuals before they start processing personal data."
               }
             ],
+            "note": "The Digital and Population Data Services Agency's guide to safe AI is not listed because it dates from June 2023, more than three years ago.",
             "source_ids": [
               "fi-traficom-ai-agents-2026",
               "fi-dpo-ai-guidance",
               "fi-dvv-safe-ai-guide",
               "fi-traficom-cyber-year-2025"
-            ],
-            "note": "The Digital and Population Data Services Agency's guide to safe AI is not listed because it dates from June 2023, more than three years ago."
+            ]
           },
           {
             "code": "regulatory_enforcement",
@@ -11904,8 +11979,8 @@
           {
             "code": "foresight",
             "bodies": [],
-            "source_ids": [],
-            "searched": "The government's publication archive and the agencies' AI pages; Traficom's cyber security scenarios to 2035; searches for national AI forecasts and scenarios."
+            "searched": "The government's publication archive and the agencies' AI pages; Traficom's cyber security scenarios to 2035; searches for national AI forecasts and scenarios.",
+            "source_ids": []
           },
           {
             "code": "policy_advice",
@@ -12007,7 +12082,52 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "Under a government bill, Traficom would set up and run an AI regulatory sandbox.",
+            "pending_law": {
+              "note": "A government bill of October 2026 would have Traficom run an AI regulatory sandbox, with the other authorities guiding and supervising tests in their fields.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-dc971bc50f795549805c194a52e7fe38",
+                  "name": "Traficom",
+                  "short": "Traficom"
+                },
+                {
+                  "body_id": "related_bodies-eb6cf2c4cb3d5d8cbb4f6fd8030df070",
+                  "name": "Turvallisuus- ja kemikaalivirasto (Tukes)",
+                  "name_en": "Safety and Chemicals Agency (Tukes)",
+                  "short": "Tukes"
+                },
+                {
+                  "body_id": "related_bodies-c1f33f9a17125821838ac1bbc2d66a59",
+                  "name": "Lupa- ja valvontavirasto",
+                  "name_en": "Finnish Supervisory Agency",
+                  "short": "Lupa- ja valvontavirasto"
+                },
+                {
+                  "body_id": "related_bodies-b932134d2cda50d9af2101d00a1b6aff",
+                  "name": "Lääkealan turvallisuus- ja kehittämiskeskus (Fimea)",
+                  "name_en": "Finnish Medicines Agency (Fimea)",
+                  "short": "Fimea"
+                },
+                {
+                  "body_id": "related_bodies-b094c15418d859fdb87453a9806e34da",
+                  "name": "Energiavirasto",
+                  "name_en": "Energy Authority",
+                  "short": "Energiavirasto"
+                },
+                {
+                  "body_id": "related_bodies-9ec8b098ed3656c5826ed643db278854",
+                  "name": "Tietosuojavaltuutettu",
+                  "name_en": "Data Protection Ombudsman",
+                  "short": "Tietosuojavaltuutettu"
+                },
+                {
+                  "body_id": "related_bodies-26df67295a9b5ae5ba47949989b2d0ef",
+                  "name": "Finanssivalvonta",
+                  "name_en": "Financial Supervisory Authority",
+                  "short": "Finanssivalvonta"
+                }
+              ]
+            },
             "searched": "Act 1377/2025 and bill HE 270/2026; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "fi-he-270-2026"
@@ -12279,12 +12399,12 @@
                 "note": "Its December 2026 guidance explains the AI Act's transparency rules, including on disclosing deepfakes, to providers and deployers of certain AI systems."
               }
             ],
+            "note": "The Data Protection Agency's October 2023 guidance on AI is not listed because it addresses public authorities only.",
             "source_ids": [
               "dk-digst-ai-guides",
               "dk-datatilsynet-ai-guidance-2023",
               "dk-digst-ai-labelling-guide-2026"
-            ],
-            "note": "The Data Protection Agency's October 2023 guidance on AI is not listed because it addresses public authorities only."
+            ]
           },
           {
             "code": "regulatory_enforcement",
@@ -12377,8 +12497,8 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "source_ids": [],
-            "searched": "Law 467/2025 and bill L 3 (2026-27); the National Centre for AI in Society's project on AI incidents; searches for national AI incident reporting."
+            "searched": "Law 467/2025 and bill L 3 (2026-27); the National Centre for AI in Society's project on AI incidents; searches for national AI incident reporting.",
+            "source_ids": []
           },
           {
             "code": "certification",
@@ -12743,14 +12863,14 @@
                 "note": "Its July 2026 opinion recommended regular monitoring and evaluation to follow progress, learn AI's impact on society and adjust the federal AI strategy if needed."
               }
             ],
+            "note": "The Steering Committee on Artificial Intelligence, set up in 2024 to advise the federal government, is not listed because it appears not to be meeting: in July 2026 the Central Economic Council asked for it to be reconvened.",
             "source_ids": [
               "be-rd-ai-steering-committee-2024",
               "be-iefh-ai-recruitment-2026",
               "be-cse-ai-labour-2026",
               "be-hrw-ai-report-2026",
               "be-cce-ai-opinion-2026"
-            ],
-            "note": "The Steering Committee on Artificial Intelligence, set up in 2024 to advise the federal government, is not listed because it appears not to be meeting: in July 2026 the Central Economic Council asked for it to be reconvened."
+            ]
           },
           {
             "code": "incident_response",
@@ -16813,6 +16933,26 @@
           ],
           "kind": "other",
           "id": "related_bodies-37c9ea7f5e1b74ab17d6fcc2295fb100"
+        }
+      ],
+      "national_framework": [
+        {
+          "id": "national_framework-cff9d18f75085ba5b3dc781da1b76903",
+          "date": "2024-06-13",
+          "text": "Only the European Commission can enforce the AI Act's rules on general-purpose AI models; it entrusts this task to its AI Office.",
+          "source_ids": [
+            "r5-eu-ai-act-article74"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-5144d96d8fcb55a9a137f35a8d0f00e6",
+          "date": "2024-06-13",
+          "text": "The AI Act does not affect the member states' powers over national security.",
+          "source_ids": [
+            "r5-eu-ai-act-article74"
+          ],
+          "opening": true
         }
       ]
     },
@@ -49942,7 +50082,8 @@
           "es-congreso-121-000096-2026",
           "es-rd-806-2026"
         ]
-      }
+      },
+      "host_kind": "ai_supervisor"
     },
     {
       "id": "no-ki-norge",
@@ -62068,6 +62209,13 @@
               },
               "eu_position",
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "es-isia"
+              },
+              "host_kind"
             ]
           ],
           "gloss": "The Institute will be set up within AESIA, which will direct it and bring its status as a supervisory authority",
@@ -115380,6 +115528,22 @@
                 "id": "bodies-363185cd0b58442b98ac3c625a4185ea"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-10-17"
@@ -116227,6 +116391,75 @@
                 "id": "bodies-6ec1d9917dd4423b8981f88d062e6509"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Komisja współpracuje z Komisją Rozwoju i Bezpieczeństwa Sztucznej Inteligencji.",
+          "gloss": "The Commission [KNF, the financial supervision authority] cooperates with the Commission for the Development and Security of Artificial Intelligence.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Komisją Nadzoru Finansowego – w zakresie spraw, o których mowa w art. 74 ust. 6 rozporządzenia 2024/1689 i ustawie",
+          "gloss": "the Financial Supervision Authority – on matters referred to in Article 74(6) of Regulation 2024/1689 and in this act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Komisją Nadzoru Finansowego",
+          "gloss": "the Financial Supervision Authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -119273,6 +119506,26 @@
             ]
           ],
           "accessed": "2026-11-14"
+        },
+        {
+          "text": "Nasjonal kommunikasjonsmyndighet er koordinerende markedstilsynsmyndighet",
+          "gloss": "The Norwegian Communications Authority is the coordinating market surveillance authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "NO",
@@ -135078,6 +135331,17 @@
                 "id": "eu-ai-office"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-5144d96d8fcb55a9a137f35a8d0f00e6"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-21"
@@ -137177,6 +137441,90 @@
               },
               "pending_law",
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "For high-risk AI systems placed on the market, put into service, or used by financial institutions regulated by Union financial services law, the market surveillance authority for the purposes of this Regulation shall be the relevant national authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Commission shall have exclusive powers to supervise and enforce Chapter V, taking into account the procedural guarantees under Article 94. The Commission shall entrust the implementation of these tasks to the AI Office",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-cff9d18f75085ba5b3dc781da1b76903"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "CHAPTER V GENERAL-PURPOSE AI MODELS",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-cff9d18f75085ba5b3dc781da1b76903"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "of the European Parliament and of the Council of 13 June 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-cff9d18f75085ba5b3dc781da1b76903"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-5144d96d8fcb55a9a137f35a8d0f00e6"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-12-22"
@@ -140085,6 +140433,17 @@
                 "id": "bodies-92ffd98793fb4cb5ba8fe2e29fa788c3"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb"
+              },
+              "setup_kind"
             ]
           ]
         },
@@ -170309,7 +170668,8 @@
       "origin": "FI",
       "excerpts": [
         {
-          "text": "Liikenne- ja viestintäviraston tehtävänä olisi perustaa tekoälyn sääntelyn testiympäristö, ylläpitää sen toimintaa ja vastata siihen liittyvästä yhteistyöstä.",
+          "text": "Liikenne- ja viestintävirasto vastaa tekoälyasetuksen 57 artiklassa tarkoitetun tekoälyn sääntelyn testiympäristön (sääntelyn testiympäristö) toiminnan järjestämisestä, sen ylläpidosta ja kehittämisestä",
+          "gloss": "[Section 11 a of the bill:] The Transport and Communications Agency is responsible for organising, maintaining and developing the AI regulatory sandbox referred to in Article 57 of the AI Act",
           "supports": [
             [
               "jurisdictions",
@@ -170321,11 +170681,131 @@
               {
                 "code": "sandbox"
               },
+              "pending_law",
               "note"
             ]
           ],
-          "accessed": "2026-12-15",
-          "gloss": "The Finnish Transport and Communications Agency would be tasked with setting up an AI regulatory sandbox, running it and being responsible for the related cooperation."
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Edellä 3–5 §:ssä mainittu toimivaltainen markkinavalvontaviranomainen, jonka valvonnan alaan kuuluva tekoälyjärjestelmä on testauksen kohteena, vastaa tekoälyasetuksen 57 artiklan 6 kohdassa tarkoitetusta ohjauksesta, valvonnasta ja tuesta",
+          "gloss": "[Section 11 d of the bill:] The competent market surveillance authority named in sections 3 to 5 whose field covers the AI system being tested is responsible for the guidance, supervision and support referred to in Article 57(6) of the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Mitä 11 b–11 f §:ssä säädetään markkinavalvontaviranomaisen toimivallasta sääntelyn testiympäristössä, ei sovelleta Tulliin.",
+          "gloss": "[Section 11 g of the bill:] What sections 11 b to 11 f provide on the powers of a market surveillance authority in the regulatory sandbox does not apply to Customs.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Hallituksen esitys eduskunnalle laeiksi eräiden tekoälyjärjestelmien valvonnasta annetun lain ja Finanssivalvonnasta annetun lain 71 §:n muuttamisesta",
+          "gloss": "Government bill to parliament for acts amending the Act on the Supervision of Certain AI Systems and section 71 of the Act on the Financial Supervisory Authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Helsingissä 22.10.2026",
+          "gloss": "Helsinki, 22 October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Asetuksen III liitteessä tarkoitettujen suuririskisten tekoälyjärjestelmien osalta markkinavalvontatehtäviä osoitetaan Energiavirastolle, Tukesille, Liikenne- ja viestintävirastolle, tietosuojavaltuutetulle, Lupa- ja valvontaviranomaiselle ja Finanssivalvonnalle.",
+          "gloss": "For the high-risk AI systems meant in Annex III of the regulation, market surveillance tasks are given to the Energy Authority, Tukes, Traficom, the Data Protection Ombudsman, the Finnish Supervisory Agency and the Financial Supervisory Authority.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Tullille, Liikenne- ja viestintävirastolle, Lupa- ja valvontavirastolle ja Lääkealan turvallisuus- ja kehittämiskeskukselle",
+          "gloss": "to Customs, Traficom, the Finnish Supervisory Agency and the Finnish Medicines Agency",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -211288,6 +211768,24 @@
               "gloss": "This work has now been brought together in a joint lab called SEAL"
             }
           ]
+        },
+        {
+          "text": "FFI har forsket på KI over lang tid, med flere aktiviteter på både sikkerhet og evaluering av KI-modeller og applikasjoner.",
+          "gloss": "FFI has done research on AI for a long time, with several activities on both the safety and the evaluation of AI models and applications.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-33aa7a7f8c434cbebfe73e7b56db385c"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -211514,6 +212012,24 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "The sandbox is to be placed in KI Norge and set up and run within a formalised cooperation between Digdir, the Norwegian Communications Authority and the Data Protection Authority."
+        },
+        {
+          "text": "Frå 2026 vil Digdir òg ha ansvar for å fremje ansvarleg innovasjon med KI, ved at KI Noreg blir etablert som ein del av verksemda.",
+          "gloss": "From 2026 the Digitalisation Agency will also be responsible for promoting responsible innovation with AI, as KI Norge is set up as part of the agency.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-922cd01caebd5079acd879b1be20ec85"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -211699,7 +212215,11 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_enforcement"
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-95b98a1f8bc34d6ca5efe79d81d7b240"
               },
               "note"
             ],
@@ -211711,11 +212231,7 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-95b98a1f8bc34d6ca5efe79d81d7b240"
+                "code": "regulatory_enforcement"
               },
               "note"
             ]
@@ -211885,6 +212401,24 @@
                 "id": "bodies-438b561325ef479685f86d3f02d6a21a"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "KI Noreg blir etablert som ei eining i Digitaliseringsdirektoratet (Digdir).",
+          "gloss": "KI Norge is being set up as a unit in the Digitalisation Agency (Digdir).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-922cd01caebd5079acd879b1be20ec85"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -212315,6 +212849,17 @@
                 "code": "regulatory_enforcement"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-1c446fe8a7df5418af033122ac74e969"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -212331,6 +212876,17 @@
               "national_framework",
               {
                 "id": "national_framework-763bb6143649449f9ea011518578e0f3"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-1c446fe8a7df5418af033122ac74e969"
               },
               "date"
             ]
@@ -212369,6 +212925,17 @@
               "national_framework",
               {
                 "id": "national_framework-e1ebb32559834fd69e2ccc64a75420e3"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-1c446fe8a7df5418af033122ac74e969"
               },
               "text"
             ]
@@ -213086,6 +213653,17 @@
                 "id": "national_framework-d21ab2dbf26546579ef91863ec98809e"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e726547749c558909176cbd53ae6db5a"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-12-22",
@@ -213131,6 +213709,17 @@
                 "id": "bodies-b4da385464214431bf6659a1c7f6216c"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e726547749c558909176cbd53ae6db5a"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -213155,6 +213744,42 @@
                 "id": "bodies-b4da385464214431bf6659a1c7f6216c"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Das Bundesamt für Justiz (BJ) erarbeitet die rechtlich verbindlichen Massnahmen zur Umsetzung der KI-Konvention des Europarats.",
+          "gloss": "The Federal Office of Justice is drawing up the legally binding measures to implement the AI convention of the Council of Europe.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e726547749c558909176cbd53ae6db5a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die Eröffnung der Vernehmlassung ist für den Frühling 2027 geplant.",
+          "gloss": "The opening of the consultation is planned for spring 2027.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e726547749c558909176cbd53ae6db5a"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -213232,6 +213857,35 @@
                 "id": "bodies-c53ed8c313b846e3b26a3f40be6e6e69"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b95b72857e405cd2930baabcf6c56544"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Der EDÖB weist darauf hin, dass das Schweizer Datenschutzgesetz (DSG) auf KI-gestützte Datenbearbeitungen direkt anwendbar ist.",
+          "gloss": "The Commissioner points out that the Swiss Data Protection Act applies directly to AI-supported data processing.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b95b72857e405cd2930baabcf6c56544"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -240505,6 +241159,28 @@
                 "id": "bodies-37522cd97b544c239daa04784340f9bb"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-922cd01caebd5079acd879b1be20ec85"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-922cd01caebd5079acd879b1be20ec85"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-12-22"
@@ -240593,6 +241269,34 @@
                 "id": "bodies-2cba4541af594eaf94495bf5711bb028"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Hans Christian Holte (Director, KI Norge)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-922cd01caebd5079acd879b1be20ec85"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -245087,6 +245791,130 @@
                 "id": "bodies-4c4d5b21438155899d621d2085e1b0f7"
               },
               "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ch-finma-ai-guidance-2024",
+      "url": "https://www.finma.ch/de/news/2024/12/20241218-mm-finma-am-08-24/",
+      "title": "FINMA-Aufsichtsmitteilung zu Governance und Risikomanagement beim Einsatz von Künstlicher Intelligenz",
+      "title_en": "FINMA guidance on governance and risk management when using artificial intelligence",
+      "publisher": "Eidgenössische Finanzmarktaufsicht FINMA",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "de",
+      "origin": "CH",
+      "published": "2024-12-18",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:16Z",
+        "sha256": "d56e3a6f9e2dca2e89e08eac9fa8d7ebf0a6acb000cf84d8efcf062933814db4",
+        "text_sha256": "437764deac34e8254e48eb1c46277d067d8ab5c1e942cde7ab22c964cff55450",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Vor diesem Hintergrund weist die FINMA die Beaufsichtigten auf die Notwendigkeit einer angemessenen Erfassung, Beurteilung, Steuerung und Überwachung der aus der Nutzung von KI resultierenden Risiken hin.",
+          "gloss": "Against this background FINMA draws supervised institutions' attention to the need for appropriate identification, assessment, management and monitoring of the risks arising from the use of AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-661ad118b0535991b7c7edee16fa4c2c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "18. Dezember 2024",
+          "gloss": "18 December 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-661ad118b0535991b7c7edee16fa4c2c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Die Eidgenössische Finanzmarktaufsicht FINMA veröffentlicht ihre Aufsichtsmitteilung zu Governance und Risikomanagement beim Einsatz von Künstlicher Intelligenz",
+          "gloss": "The Swiss Financial Market Supervisory Authority FINMA publishes its guidance on governance and risk management when using artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-661ad118b0535991b7c7edee16fa4c2c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ch-seco-ai-accreditation",
+      "url": "https://www.seco.admin.ch/en/accreditation-sector-cybersecurity-and-data-protection",
+      "title": "SAS accreditation in the field of Cybersecurity and data protection",
+      "publisher": "State Secretariat for Economic Affairs",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "CH",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:17Z",
+        "sha256": "d926aafee6af77398d1529a90b953da58a128211a0f66267cc75866940554c48",
+        "text_sha256": "397ac6b58a412dd9a6aeac464663a15ad00e0bb0a8e1792e93790928eb0a22e4",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "While Switzerland does not have dedicated AI legislation, accreditation ensures that assessments of AI systems are compatible with international frameworks and accepted in the market.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b95b72857e405cd2930baabcf6c56544"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
