@@ -433,7 +433,7 @@ const document={createTextNode:t=>el('#text','',t),createDocumentFragment:()=>el
 const sepGap=()=>el('span','sep-gap',' '), STATE_WORDS={read:'Checked: '}, EU_ROLE={both:'Active',activity:'Active',mandate:'Assigned',not_found:'Not found',not_coded:'Not yet coded'};
 const fnCoded=value=>['mandate','activity','both'].includes(value), fnMark=value=>el('span','fn-mark fn-pip fn-'+value);
 const fnEntry=(id,cite,preview,undated)=>el('div','entry','['+id+']'), FOLD_MIN=2, foldOpen=(total,open)=>total-open>=FOLD_MIN?open:total;
-const CLAIM_INDEX={a:{claim:{basis:'activity'},excerpts:[{source:{published:'2024-11-20'}}]},m:{claim:{basis:'mandate'},excerpts:[{source:{}}]},
+const ENTRY_DAYS={},CLAIM_INDEX={a:{claim:{basis:'activity'},excerpts:[{source:{published:'2024-11-20'}}]},m:{claim:{basis:'mandate'},excerpts:[{source:{}}]},
   m2:{claim:{basis:'mandate'},excerpts:[{source:{published:'2022-06-15'}}]},m3:{claim:{basis:'mandate'},excerpts:[{source:{published:'2024-03'}}]},
   expired:{claim:{basis:'activity',expired:true},excerpts:[{source:{published:'2020'}}]}};
 DATES
@@ -539,7 +539,7 @@ const archiveCopy=(node,s)=>{if(s.archive_url){node.appendChild(sepGap());node.a
 const S={other:{id:'other',publisher:'Other Publisher',title:'Other source',url:'https://example.org/other',published:'1999'},
   bound:{id:'bound',publisher:'Bound Publisher',title:'Original title',title_en:'Source title',url:'https://example.org/bound',archive_url:'https://example.org/archive'},
   later:{id:'later',publisher:'Later Publisher',title:'Later assignment',url:'https://example.org/later',published:'2025'}};
-const CLAIM_INDEX={a:{claim:{id:'a',basis:'activity',text:'It ran tests.',source_ids:['other','bound','later'],citations:{text:['other','bound','other']}},excerpts:[{source:S.bound,excerpt:{text:'Quote',failed:true}}]},
+const ENTRY_DAYS={},CLAIM_INDEX={a:{claim:{id:'a',basis:'activity',text:'It ran tests.',source_ids:['other','bound','later'],citations:{text:['other','bound','other']}},excerpts:[{source:S.bound,excerpt:{text:'Quote',failed:true}}]},
   m:{claim:{id:'m',basis:'mandate',text:'It shall test.',source_ids:['other','bound'],citations:{text:['other','bound']}},excerpts:[{source:S.bound,excerpt:{text:'Task',failed:true}}]},
   m2:{claim:{id:'m2',basis:'mandate'},excerpts:[{source:S.later,excerpt:{text:'Later task'}}]}};
 HELPERS

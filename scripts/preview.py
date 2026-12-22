@@ -337,14 +337,14 @@ def mark_json(value, meta: dict, citation: str, allow_preview: bool = True, froz
     return result
 
 
-def mark_feed(text: str, frozen: str, citation: str) -> str:
+def mark_feed(text: str, frozen: str, citation: str, name: str = "feed.xml") -> str:
     ns = "{http://www.w3.org/2005/Atom}"
     ET.register_namespace("", ns[1:-1])
     root = ET.fromstring(text.replace(LIVE_URL, frozen).replace(citation, NOTICE))
     for node in root.iter(ns + "id"):
         old = node.text or ""
         if old.startswith("tag:" + urlsplit(LIVE_URL).hostname):
-            node.text = frozen + "feed.xml#" + quote(old.split(":", 2)[-1], safe="")
+            node.text = frozen + name + "#" + quote(old.split(":", 2)[-1], safe="")
     title = root.find(ns + "title")
     if title is not None:
         title.text = f"{title.text} (unpublished preview build)"
@@ -462,8 +462,9 @@ def transform(dist: Path, out: Path, *, branch: str, sha: str, run_url: str, bui
         if released not in text:
             raise ValueError(f"llms.txt: expected {released!r} to mark as a preview")
         llms.write_text(text.replace(released, "unpublished preview build; " + released), encoding="utf-8")
-        feed = target / "feed.xml"
-        feed.write_text(mark_feed(feed.read_text(encoding="utf-8"), frozen, dataset["citation"]), encoding="utf-8")
+        for name in ("feed.xml", "publications.xml"):
+            feed = target / name
+            feed.write_text(mark_feed(feed.read_text(encoding="utf-8"), frozen, dataset["citation"], name), encoding="utf-8")
         (target / "robots.txt").write_text(ROBOTS, encoding="utf-8")
         if declared:
             extra.update(declared_entry(declared, target))

@@ -1459,7 +1459,7 @@ def check_origins(browser, base_url: str, dist: Path) -> list[str]:
     """The tracker and its Method page request nothing from another origin (fonts, scripts and map are vendored
     under assets/), and both text faces load from the vendored font files."""
     errors = []
-    for name in ("index.html", "method.html"):
+    for name in ("index.html", "method.html", "publications.html"):
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         foreign, fonts = [], []
         local = lambda url: url.startswith((base_url, "data:", "blob:"))  # noqa: E731
@@ -1963,7 +1963,10 @@ def card_source_orders(soup, data) -> dict:
         for card in soup.select(".card[data-j]")
         if card.select(".srcs li")
     }
-    institutes = {i.get("id"): i for i in data.get("institutes", [])}
+    # The page numbers the sources its own data carries; only exported records have the generated list that data shortens.
+    exported = any("source_links" in (j.get("display") or {}) for j in data.get("jurisdictions", []))
+    drawn = served_page_data(data) if exported else data
+    institutes = {i.get("id"): i for i in drawn.get("institutes", [])}
 
     def links(record):
         # The page's recordSources(record): the record's own catalogue links, in catalogue order.
@@ -1974,7 +1977,7 @@ def card_source_orders(soup, data) -> dict:
             return list(shown)
         return sorted({sid for sid in entry_sources(record) if sid in catalogue}, key=catalogue.__getitem__)
 
-    for jurisdiction in data.get("jurisdictions", []):
+    for jurisdiction in drawn.get("jurisdictions", []):
         if jurisdiction["id"] not in orders:
             # As the page: the jurisdiction's links, then its institute's, first occurrence kept.
             cited = links(jurisdiction) + links(institutes.get(jurisdiction.get("institute_id")))
@@ -4515,7 +4518,11 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
             own = [sources[sid] for sid in output["source_ids"] if sid in sources and sources[sid].get("output_role") == "document"
                    and sources[sid].get("output_lineage") == output["lineage"] and sources[sid].get("title") == output["title"]]
             english = {source["title_en"] for source in own if source.get("title_en")}
-            # A named contribution is bylined to whoever published the linked document, with the institute's short form;
+            # The title opens the work itself: its own document of that title, else its first own document, else its first source.
+            documents = [sources[sid] for sid in output["source_ids"] if sid in sources and sources[sid].get("output_role") == "document"
+                         and sources[sid].get("output_lineage") == output["lineage"]]
+            linked = (own or documents or [first])[0]
+            # A named contribution is bylined to its first source's publisher, with the institute's short form;
             # a document the institute published itself keeps the institute's own name (owner, 3 Dec 2026).
             itself = {n.casefold() for n in (institute["name"], re.sub(r" \((planned|proposed)\)$", "", institute["name"]),
                                              names[institute["id"]], institute.get("short_name"), institute.get("name_local")) if n}
@@ -4525,7 +4532,7 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
             by_date[output["credit"]["date"]].append({
                 "institute_id": institute["id"], "lineage": output["lineage"], "name": byline, "order_name": names[institute["id"]],
                 "date": output["credit"]["date"], "title": output["title"], "title_en": english.pop() if len(english) == 1 else None,
-                "url": source_href(first), "language": next((sources[sid].get("language") for sid in output["source_ids"]
+                "url": source_href(linked), "language": next((sources[sid].get("language") for sid in output["source_ids"]
                                                        if sid in sources and sources[sid].get("title") == output["title"]), None),
             })
     rows = [row for day in sorted(by_date, reverse=True)
@@ -4543,13 +4550,136 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
     return result
 
 
+def check_publications_page(dist: Path, data: dict) -> list[str]:
+    """publications.html and its feed against the canonical outputs: every credited lineage once, dated and linked by its
+    earliest credit, with every institute it credits; newest first under its month; a filter option for each institute and
+    kind; and a feed of the same works, in the same order, under ids of feed.xml's form."""
+    path = dist / "publications.html"
+    if not path.is_file():
+        return ["publications.html: missing"]
+    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    address = PUBLIC_URL + "publications.html"
+    errors = check_share_tags(soup, "publications.html", soup.title.get_text(strip=True) if soup.title else "", address)
+    errors += [f"publications.html: {error}" for error in check_footer_licence(soup)]
+    if [a.get("href") for a in soup.select("a.navtitle, #foot > a")] != ["index.html#publications"] * 2:
+        errors.append("publications.html: the bar and the footer must lead back to the tracker's Publications section")
+    if [n.get("href") for n in soup.select('head link[rel="alternate"][type="application/atom+xml"], .feed-link')] != ["publications.xml"] * 2:
+        errors.append("publications.html: must link publications.xml in its head and once on the page")
+    credits = defaultdict(list)
+    for row in expected_publications(data, window=False):
+        credits[row["lineage"]].append(row)
+    outputs = {(i["id"], o["lineage"]): o for i in data["institutes"] for o in i.get("outputs", [])}
+    sources = {source["id"]: source for source in data["sources"]}
+    rows = Keyed(soup, "main .publication-row", "data-lineage")
+    listed = [str(row.get("data-lineage")) for row in soup.select("main .publication-row")]
+    if sorted(listed) != sorted(credits):
+        errors.append(f"publications.html: must list each credited work once: {len(listed)} entries, {len(set(listed))} works, {len(credits)} expected")
+    leads = {}
+    for lineage, credited in credits.items():
+        # The earliest credit leads, on one date the author or publisher, then the institute's id.
+        lead = min(credited, key=lambda c: (c["date"], outputs[c["institute_id"], c["lineage"]].get("attribution") == "named_contributor", c["institute_id"]))
+        # Its link opens the work itself: its own document of the title shown, else its first own document, else the first source.
+        cited = [sources[sid] for sid in outputs[lead["institute_id"], lineage]["source_ids"]]
+        linked = min(cited, key=lambda s: (not (own := (s.get("output_role"), s.get("output_lineage")) == ("document", lineage)), not (own and s.get("title") == lead["title"])))
+        leads[lineage] = {**lead, "url": source_href(linked), "language": linked.get("language")}
+    for lineage, credited in credits.items():
+        row = rows.one(lineage)
+        if row is None:
+            continue
+        lead, link, date = leads[lineage], row.select_one(".publication-title a"), row.select_one("time")
+        if not link or link.get("href") != lead["url"] or not date or date.get("datetime") != lead["date"] or " ".join(link.get_text().split()) != " ".join((lead["title_en"] or lead["title"]).split()):
+            errors.append(f"publications.html: {lineage} must give the date, link and title of its leading credit")
+        if lead["title_en"] and lead["title"] not in [p.get_text(strip=True) for p in row.select("p[data-title]")]:
+            errors.append(f"publications.html: {lineage} lacks its original title")
+        if (" · in " in row.select_one(".publication-facts").get_text()) != ((lead["language"] or "en").split("-")[0] != "en"):
+            errors.append(f"publications.html: {lineage} must name the language of the document it links where that is not English")
+        if sorted(str(row.get("data-institutes")).split()) != sorted(c["institute_id"] for c in credited) or row.get("data-kind") != outputs[lead["institute_id"], lineage]["type"]:
+            errors.append(f"publications.html: {lineage} must name every institute it credits and its kind")
+    dates = [str(t.get("datetime")) for t in soup.select("main .publication-row time")]
+    if dates != sorted(dates, reverse=True) or any({str(t.get("datetime"))[:7] for t in section.select("time")} != {str(section.get("aria-labelledby")).removeprefix("month-")} for section in soup.select("main section")):
+        errors.append("publications.html: works must stand newest first, each under its own month")
+    total = soup.select_one("#publication-count")
+    if not total or total.get_text(strip=True) != (count := f"{len(credits)} publication{'' if len(credits) == 1 else 's'}"):
+        errors.append(f"publications.html: the count must read {count}")
+    for name, want in (("institute", {c["institute_id"] for group in credits.values() for c in group}), ("kind", {outputs[c["institute_id"], c["lineage"]]["type"] for c in leads.values()})):
+        got = [str(o.get("value")) for o in soup.select(f"#publication-{name} option") if o.get("value")]
+        if sorted(got) != sorted(want):
+            errors.append(f"publications.html: the {name} filter offers {sorted(got)}, expected {sorted(want)}")
+    try:
+        root = ElementTree.parse(dist / "publications.xml").getroot()
+    except (OSError, ElementTree.ParseError) as exc:
+        return errors + [f"publications.xml missing or invalid: {exc}"]
+    ns = "{http://www.w3.org/2005/Atom}"
+    if root.tag != ns + "feed" or not all(root.findtext(ns + t) for t in ("id", "title", "updated")) or root.find(f"{ns}author/{ns}name") is None or root.findtext(ns + "id") == FEED_ID:
+        errors.append("publications.xml: not an Atom feed with its own id, a title, updated and an author")
+    got = [(e.findtext(ns + "id"), e.findtext(ns + "updated"), [n.get("href") for n in e.findall(ns + "link")]) for e in root.findall(ns + "entry")]
+    entry_id = "tag:aisi.accelerate-europe.org,2026:publication/{}/{}".format
+    if len(got) != len(listed):
+        errors.append(f"publications.xml: {len(got)} entries for {len(listed)} works")
+    for lineage, (identity, updated, links) in zip(listed, got):
+        if lineage in leads and (identity != entry_id(url_quote(leads[lineage]["institute_id"], safe=""), url_quote(lineage, safe="")) or links != [leads[lineage]["url"]] or not str(updated).startswith(leads[lineage]["date"])):
+            errors.append(f"publications.xml: the entry for {lineage} must carry the id, date and link of its leading credit, in the page's order")
+    return errors
+
+
+def check_publications_filters(browser, base_url: str, data: dict) -> list[str]:
+    """The Publications page's filters: an institute page's address opens its own part, a filter goes into the address, Show all
+    clears them, an unknown value filters nothing, and without the script the whole list stands without controls."""
+    errors, credited = [], defaultdict(set)
+    for row in expected_publications(data, window=False):
+        credited[row["lineage"]].add(row["institute_id"])
+    total = len(credited)
+    if not total:
+        return []
+    institute = min(sorted({i for group in credited.values() for i in group}), key=lambda i: sum(i in group for group in credited.values()))
+    own = sum(institute in group for group in credited.values())
+    url, shown = base_url + "publications.html", ".publication-row:visible"
+    for width in (1440, 390, 320):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        faults = []
+        page.on("pageerror", lambda error: faults.append(f"JavaScript error: {error}"))  # noqa: B023 - read before the next width
+        try:
+            page.goto(f"{url}#institute={institute}", wait_until="load")
+            if page.locator(shown).count() != own or page.locator("#publication-institute").input_value() != institute or not page.locator("#publication-count").inner_text().startswith(f"{own} " if own == total else f"{own} of {total} "):
+                faults.append(f"#institute={institute} must show its {own} of {total} works")
+            page.locator("#publications-show-all").click()
+            if page.locator(shown).count() != total or page.evaluate("location.hash"):
+                faults.append("Show all must clear every filter and the address")
+            title = page.locator(".publication-title a").first.inner_text()
+            page.locator("#publication-search").fill(title)  # as shown: the script alone decides how text is folded
+            if not page.locator(".publication-row").first.is_visible() or "q=" not in page.evaluate("location.hash"):
+                faults.append("a search for a title must find its work and enter the address")
+            page.locator("#publication-search").fill("qqzzxx")
+            if page.locator(shown).count():
+                faults.append("a search for a word no title has must find nothing")
+            page.goto(f"{url}?unknown#institute=none", wait_until="load")
+            if page.locator(shown).count() != total:
+                faults.append("an unknown institute must filter nothing")
+            if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
+                faults.append("scrolls sideways")
+        finally:
+            page.close()
+        errors.extend(f"publications.html {width}px: {fault}" for fault in faults)
+    context = browser.new_context(java_script_enabled=False)
+    try:
+        page = context.new_page()
+        page.goto(f"{url}#institute={institute}", wait_until="load")
+        if page.locator(shown).count() != total or page.locator("main .tbar").is_visible():
+            errors.append("publications.html without the script: must show the whole list and no filter")
+    finally:
+        context.close()
+    return errors
+
+
 def check_update_links(soup) -> list[str]:
     errors = []
     for section, prefix, filename in (("development-section", "news", "news.csv"), ("publication-section", "publications", "outputs.csv")):
         links = soup.select(f'.group#news > section#{section} > .section-body > .section-foot a')
-        if [(a.get("id"), a.get("href"), a.get("download")) for a in links] != [(prefix + "-feed", "feed.xml", None), (prefix + "-download", "data/" + filename, filename)]:
-            errors.append(f"{section}: foot row must link the feed then its own {filename} download")
-        if links and not all(word in links[0].get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
+        page = [("publications-all", "publications.html", None)] if prefix == "publications" else []  # the page of every publication, at the row's left end
+        if [(a.get("id"), a.get("href"), a.get("download")) for a in links] != [*page, (prefix + "-feed", "feed.xml", None), (prefix + "-download", "data/" + filename, filename)]:
+            errors.append(f"{section}: foot row must link {'all publications, ' if page else ''}the feed then its own {filename} download")
+        feeds = [a for a in links if a.get("href") == "feed.xml"]
+        if feeds and not all(word in feeds[0].get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
             errors.append(f"{section}: feed tooltip must name developments, publications and releases")
     footer = soup.select_one('footer a.foot-feed[href="feed.xml"]')
     if not footer or footer.get_text(strip=True) != "Follow news" or not all(word in footer.get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
@@ -4617,7 +4747,7 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
         wanted = (want["institute_id"], want["lineage"], want["date"], expected_date(want["date"]), want["name"], want["title_en"] or want["title"], want["url"],
                   None if want["title_en"] else want["language"], None, False)
         if actual != wanted or text.get_text() != link.get_text() or label.get_text() != stamp.get_text() + " " + name.get_text():
-            errors.append(f"Publications row {n}: identity, dateline, title, first source or language differs")
+            errors.append(f"Publications row {n}: identity, dateline, title, link or language differs")
         if row.has_attr("hidden") != (n >= open_rows and not expanded) or ("earlier" in row.get("class", [])) != (n >= open_rows):
             errors.append(f"Publications row {n}: only the first five may be open before expanding (six when one more would fold)")
     control = section.select_one("#publications-more")
@@ -6694,19 +6824,19 @@ def check_panel_tips(browser, base_url: str) -> list[str]:
     return errors
 
 
-TINT_JS = """(sel) => { const n = document.querySelector(sel); if (!n) return 'missing';
-  return rgb(getComputedStyle(n).backgroundColor).join() === rgb(token('--highlight-fill')).join(); }"""
+TINT_JS = """(sel, ground = '--highlight-fill') => { const n = document.querySelector(sel); if (!n) return 'missing';
+  return rgb(getComputedStyle(n).backgroundColor).join() === rgb(token(ground)).join(); }"""
 
 
 def check_highlight_tint(browser, base_url: str) -> list[str]:
     """Sweep finding 1 (principle: Highlight): a Funding row, a grouped Functions row (its list item, as the button lies under
     its cells), a function button and a download row take the one --highlight-fill tint on hover and on keyboard focus; the
-    theme toggle on hover, and an open region, take it too."""
+    theme toggle on hover takes it too, and an open region the opened panels' one ground."""
     errors = []
     page = browser.new_page(viewport={"width": 1440, "height": 900})
 
-    def tinted(sel: str):
-        return page.evaluate("s => {" + CONTRAST_JS + " return (" + TINT_JS + ")(s); }", sel)
+    def tinted(sel: str, ground: str = "--highlight-fill"):
+        return page.evaluate("([s, g]) => {" + CONTRAST_JS + " return (" + TINT_JS + ")(s, g); }", [sel, ground])
 
     def point_at(selector: str) -> bool:
         box = page.evaluate("""s => { const n = [...document.querySelectorAll(s)].find(x => x.checkVisibility()); if (!n) return null;
@@ -6755,8 +6885,8 @@ def check_highlight_tint(browser, base_url: str) -> list[str]:
             errors.append("highlight: hovering a function button does not give it the --highlight-fill tint")
         page.evaluate("[...document.querySelectorAll('.region:not(.region-world) .region-head')].find(x => x.checkVisibility()).click()")
         page.wait_for_timeout(300)
-        if tinted(".region.open") is not True:
-            errors.append("highlight: an open region does not take the --highlight-fill tint")
+        if tinted(".region.open", "--selection-detail-ground") is not True:
+            errors.append("highlight: an open region does not take the opened panels' --selection-detail-ground")
     finally:
         page.close()
     return errors
@@ -6896,7 +7026,8 @@ STATE_READING_WIDTH_JS = """() => {
       if (box.closest('table, .partner-chips, nav, .vh, [hidden]') || box.closest('.state-section > h2')) continue;
       if (!box.getClientRects().length) continue;
       const card = box.parentElement && box.parentElement.closest('.ev-actor'), cardStyle = card && getComputedStyle(card);  // an actor's block holds the card's padding
-      const end = card ? card.getBoundingClientRect().right - parseFloat(cardStyle.borderRightWidth) - parseFloat(cardStyle.paddingRight) : edge;
+      const row = box.parentElement && box.parentElement.closest('.fn-fold-body');  // an opened row is as wide as the table and holds its text inside its own padding (Disclosure)
+      const end = card ? card.getBoundingClientRect().right - parseFloat(cardStyle.borderRightWidth) - parseFloat(cardStyle.paddingRight) : row ? edge - parseFloat(getComputedStyle(row).paddingRight) : edge;
       if (!box.matches('.row > .v, .ev-tray, .ev-head > .ev-status, .ev-line > .ev-val')) {  // the card's status lines and values are grid items with text of their own  // a label and value row's value cell is always measured: it holds the row's text, whatever its markup
         const style = getComputedStyle(box), parent = box.parentElement && getComputedStyle(box.parentElement);
         if (!['block', 'list-item', 'flex', 'grid', 'flow-root'].includes(style.display) || !parent || !flow.has(parent.display) || ['absolute', 'fixed'].includes(style.position) || style.float !== 'none') continue;
@@ -6904,9 +7035,8 @@ STATE_READING_WIDTH_JS = """() => {
         const lines = [...box.childNodes].some(n => n.nodeType === Node.TEXT_NODE ? n.textContent.trim() : n.nodeType === Node.ELEMENT_NODE && getComputedStyle(n).display.startsWith('inline') && n.textContent.trim());
         if (!lines) continue;  // a wrapper of other blocks, not a box that lays out lines
       }
-      const step = box.matches('.fn-fold[open] > *') ? parseFloat(getComputedStyle(box).paddingRight) : 0;  // an opened row's ground reaches a step past the edge; its lines end at it (Disclosure)
-      const right = box.getBoundingClientRect().right - step;  // the box itself: a right margin that shortens it is a fault
-      if (Math.abs(right - end) > 2) out.push(box.tagName + '.' + [...box.classList].join('.') + ' ' + (section.id || '?') + ': "' + box.textContent.trim().slice(0, 40) + '" ends at ' + Math.round(right) + 'px, the ' + (card ? "card's inner edge" : 'edge') + ' is ' + Math.round(end) + 'px');
+      const right = box.getBoundingClientRect().right;  // the box itself: a right margin that shortens it is a fault
+      if (Math.abs(right - end) > 2) out.push(box.tagName + '.' + [...box.classList].join('.') + ' ' + (section.id || '?') + ': "' + box.textContent.trim().slice(0, 40) + '" ends at ' + Math.round(right) + 'px, the ' + (card ? "card's inner edge" : row ? "row's inner edge" : 'edge') + ' is ' + Math.round(end) + 'px');
     }
   }
   return out;
@@ -6942,8 +7072,7 @@ COLUMN_EDGE_JS = """() => {
     const text = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     const draws = text || el.matches('table, img, svg, canvas, hr') || ['Top', 'Bottom', 'Right', 'Left'].some(s => parseFloat(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none') || cs.backgroundColor !== 'rgba(0, 0, 0, 0)';
     if (!draws) continue;
-    const step = el.matches('.fn-fold[open] > *');  // an opened row's ground reaches a step past the column on both sides, within the gutter; its lines stay in it (Disclosure)
-    let rr = r.right - (step ? parseFloat(cs.paddingRight) : 0), ll = r.left + (step ? parseFloat(cs.paddingLeft) : 0);
+    let rr = r.right, ll = r.left;
     if (text && !el.matches('table, img, svg') && cs.backgroundColor === 'rgba(0, 0, 0, 0)' && !['Top','Bottom','Right','Left'].some(s => parseFloat(cs['border' + s + 'Width']) > 0)) {
       rr = 0; ll = Infinity;  // its own text only: a child, a visually hidden one included, is measured as itself
       for (const n of el.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const q of rg.getClientRects()) { if (q.width) { rr = Math.max(rr, q.right); ll = Math.min(ll, q.left); } } }
@@ -9103,7 +9232,7 @@ def check_theme_default(browser, base_url: str, dist: Path) -> list[str]:
         if not theme_state_matches(state(page), "dark", "dark", "dark") or page.evaluate(stored) != "dark":
             errors.append(f"theme: a toggle before the script takes over is lost ({state(page)})")
         api = sorted(dist.glob("api/v*/index.html"))
-        others = {"Method": "method.html", "404": "404.html"} | ({"API index": api[-1].relative_to(dist).as_posix()} if api else {})
+        others = {"Method": "method.html", "Publications": "publications.html", "404": "404.html"} | ({"API index": api[-1].relative_to(dist).as_posix()} if api else {})
         if not api:
             errors.append("theme: no API index page to check")
         for theme in ("dark", "light", None):  # None: nothing stored, so the dark system decides
@@ -14058,7 +14187,7 @@ def check_wordmark_states(browser, base_url: str, dist: Path) -> list[str]:
     including inactive media rules, and reject any :visited rule (wordmark_visited_errors).
     """
     errors = []
-    paths = ["", "method.html", *(path.relative_to(dist).as_posix() for path in sorted(dist.glob("api/v*/index.html"))), "404.html"]
+    paths = ["", "method.html", "publications.html", *(path.relative_to(dist).as_posix() for path in sorted(dist.glob("api/v*/index.html"))), "404.html"]
     snapshot = """n => [n, n.querySelector('.wm'), n.querySelector('sup')].map(e => {
       if (!e) return null;
       const s = getComputedStyle(e); return {color: s.color, line: s.textDecorationLine};
@@ -14416,7 +14545,10 @@ def function_quotes(data: dict) -> dict:
                 bound = pointers[f"/institutes/{n}/claims/{k}/text"]
                 if len(bound) != 1:
                     raise ValueError(f"function claim {claim['id']}: expected one bound quote, got {len(bound)}")
-                result[claim["id"]] = {"claim": claim, **bound[0]}
+                # Dated by its source; a cooperation entry whose source also shows one dated agreement's state, by that agreement's day.
+                days = {a["date"] for m, a in enumerate(institute.get("agreements", [])) if a.get("date") and claim["code"] == "international_cooperation"
+                        and any(b["source"]["id"] == bound[0]["source"]["id"] for b in pointers[f"/institutes/{n}/agreements/{m}/state"])}
+                result[claim["id"]] = {"claim": claim, **bound[0], "day": days.pop() if len(days) == 1 else bound[0]["source"].get("published")}
     return result
 
 
@@ -14749,7 +14881,7 @@ const checkEntry = (item, q, key, preview, panelOrder, only) => {
   const lineKey = item?.closest('.ev-line')?.querySelector(':scope > .ev-key'), day = lineKey?.textContent ? lineKey : null;
   need(text?.textContent.replace(/\u00a0/g, ' ') === q.claim.text, key + ': claim text differs');
   need(!assigned, key + ': an entry repeats its status label; the function heading says assigned or active (owner, 16 Dec 2026)');
-  need(q.source.published && !only ? day?.textContent.replace(/\u00a0/g, ' ') === entryDate(q.source.published) : !day, key + ': entry date differs from its bound source, or repeats the status line\'s');
+  need(q.day && !only ? day?.textContent.replace(/\u00a0/g, ' ') === entryDate(q.day) : !day, key + ': entry date differs from its bound source, or repeats the status line\'s');
   const parts = [...item?.querySelectorAll(':scope > .meta-item') || []].map(n => n.firstElementChild);
   need(JSON.stringify(parts.map(n => n?.className)) === JSON.stringify([sentence?.className]) && !item?.querySelector('.fn-entry-date'), key + ': entry must read its cited sentence, with its date as the line\'s key');
   const links = [...cites?.querySelectorAll('a.cn') || []], institute = item?.closest('[data-institute]')?.dataset.institute;
@@ -14785,7 +14917,7 @@ const statusText = node => { const copy = node?.cloneNode(true); copy?.querySele
 const checkClaims = async (detail, cell, key) => {
   const items = [...detail.querySelectorAll('.fn-claim')];
   // One list, newest first (owner, 21 Dec 2026): a less precise date after the fuller ones, undated last, ties in the row's own order.
-  const newest = id => Number((quotes[id]?.source.published || '').replaceAll('-', '').padEnd(8, '0'));
+  const newest = id => Number((quotes[id]?.day || '').replaceAll('-', '').padEnd(8, '0'));
   const order = [...cell.claim_ids].sort((a, b) => newest(b) - newest(a));
   need(JSON.stringify(items.map(n => n.dataset.claim)) === JSON.stringify(order), key + ': claims are not in one list, newest first');
   const earlierIds = order.length - 3 >= 2 ? order.slice(3) : []; // a fold hides two or more (item 60)
@@ -15357,6 +15489,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_development_edges, (data,)),
         ("interactions", check_latest_news, (data,)),
         ("interactions", check_publications_browser, (data,)),
+        ("interactions", check_publications_filters, (data,)),
         ("interactions", check_access_edges, (data,)),
         ("interactions", check_clickable_widths, ()),
         ("interactions", check_info_geometry, ()),
@@ -16175,7 +16308,7 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     dataset version and the file's hash; and the page script reads none of the fields the build leaves out
     (display.PAGE_DATA_DROPPED, the one list of them)."""
     import hashlib
-    from display import BODY_FIELDS, PAGE_DATA_DROPPED, page_data
+    from display import BODY_FIELDS, PAGE_DATA_DROPPED, draws_bodies, page_data
 
     errors = []
     path = dist / "data/page.json"
@@ -16206,6 +16339,23 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     package = (dist / "data/datapackage.json").read_text(encoding="utf-8")
     if len(meta) == 1 and meta[0].get("data-package") != f"data/datapackage.json?v={data['dataset']['version']}-{hashlib.sha256(package.encode('utf-8')).hexdigest()[:10]}":
         errors.append(f"index.html: the data package URL {meta[0].get('data-package')!r} is not versioned by its content")
+    # A card lists fewer sources than the record has only where the state's own page lists the rest, and it says how many.
+    if page.get("source_counts") != (totals := {"all": len(data["sources"]), "primary": sum(s.get("type") == "primary" for s in data["sources"])}):
+        errors.append(f"data/page.json: source_counts is {page.get('source_counts')}, expected {totals}")
+    links = {name: {r["id"]: set(r["display"]["source_links"]) for r in [*file["jurisdictions"], *file["institutes"]]} for name, file in (("full", data), ("page", page))}
+    for j in page["jurisdictions"]:
+        full, shown = (links[name][j["id"]] | links[name].get(j.get("institute_id"), set()) for name in ("full", "page"))
+        left = full - shown
+        if j.get("more_sources", 0) != len(left):
+            errors.append(f"data/page.json: {j['id']} says {j.get('more_sources', 0)} more sources, expected {len(left)}")
+        path = dist / j["page_path"]
+        listed = {li["data-source-id"] for li in BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser").select("#sources li[data-source-id]")} if left and path.is_file() else set()
+        if missing := sorted(left - listed):
+            errors.append(f"{j['page_path']}: does not list {', '.join(missing)}, which the main page's data leaves to it")
+        link = soup.select_one(f'.card[data-j="{j["id"]}"] details.srcs > a.source-more')
+        want = f"{len(left)} more source{'' if len(left) == 1 else 's'} on the {j['name']} page" if left and j["card"] and page["state_pages_listed"] else None
+        if (link.get_text() if link else None) != want or link and link.get("href") != j["page_path"] + "#sources":
+            errors.append(f"index.html: {j['id']}'s card must end its sources with {want!r}")
     # The fields only the state pages draw: out of the main page's data, in every record's full download (the API record file).
     from agent_files import api_root
 
@@ -16216,7 +16366,8 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
             linked = [f"{f} {b}" for f in BODY_FIELDS for b in only["bodies"] if f'"{b}":' in json.dumps(shown.get(record["id"], {}).get(f))]
             if linked:
                 errors.append(f"data/page.json: {kind} {record['id']} carries {', '.join(linked)}, which only the state pages draw")
-            names = (*only[kind], *(only["without_card"] if kind == "jurisdictions" and not has_card(record) else ()))
+            names = (*only[kind], *(only["without_card"] if kind == "jurisdictions" and not has_card(record) else ()),
+                     *(only["without_bodies"] if kind == "jurisdictions" and not draws_bodies(record) else ()))
             fields = [f for f in names if f in record] + [f"timeline {e['id']} {f}" for e in record.get("timeline", []) for f in only["timeline"] if f in e]
             if not fields:
                 continue
@@ -16334,7 +16485,7 @@ def expected_evidence_status(row: dict, quotes: dict) -> str:
         return {"not_found": "Not found", "not_coded": "\u2013 Not yet coded"}[row["value"]]  # a dash where the mark would be
     word = EV_WORDS[row["value"]]
     claims = {cid: quotes[cid]["claim"] for cid in row["claim_ids"]}
-    day = {cid: quotes[cid]["source"].get("published") for cid in row["claim_ids"]}
+    day = {cid: quotes[cid]["day"] for cid in row["claim_ids"]}
     live = [cid for cid, c in claims.items() if c["basis"] == "activity" and not c.get("expired")]
     given = [cid for cid, c in claims.items() if c["basis"] == "mandate"]
     only = day[row["claim_ids"][0]] if len(row["claim_ids"]) == 1 and (live or given) else None
@@ -16355,7 +16506,7 @@ def expected_short_date(row: dict, quotes: dict) -> str:
         return ""
     ids = row["claim_ids"]  # the lead, worked here: the assigning text, else the newest live work, else the newest
     lead = next((c for c in ids if quotes[c]["claim"]["basis"] == "mandate"), next((c for c in ids if not quotes[c]["claim"].get("expired")), ids[0]))
-    day = quotes[lead]["source"].get("published")
+    day = quotes[lead]["day"]
     date = expected_date(day) if day else ""
     said = re.split(r" ?(?:since|assigned|Assigned|Active) ", expected_evidence_status(row, quotes))
     return "" if date in said else date
@@ -16571,6 +16722,9 @@ def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
         return faults + (["coverage lead missing above the coverage table"] if not record.get("institute_id") else [])
     working = [c for c in cells if any(b["basis"] != "mandate" for b in c["bodies"])]  # reported work reads and counts as active, assigned too or not
     want_assigned = sum(bool(c["bodies"]) for c in cells) - len(working)
+    # In the table's order: the groups as the vocabulary first names them, its own order within each.
+    groups = list(dict.fromkeys(v.get("group") for v in vocab.values()))
+    working.sort(key=lambda c: groups.index(vocab[c["code"]].get("group")) if c["code"] in vocab else len(groups))
     want_active = [vocab.get(c["code"], {}).get("label", c["code"]) for c in working]
     want_none = sum(not c["bodies"] for c in cells)
     text = " ".join(lead.get_text().split())
@@ -16597,13 +16751,19 @@ def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
     return faults
 
 
-def function_place_faults(soup, record: dict, institute: dict | None) -> list[str]:
+def function_place_faults(soup, record: dict, institute: dict | None, office: dict | None = None) -> list[str]:
     """State pages (owner, 21 Dec 2026): an institute's Functions has a row for each function assigned to it or reported, and no other;
-    an EU member's EU framework has one for each function it has no entry for, and no other page has that table."""
+    the state's coverage table has one for each function it has no entry for: in EU framework for an EU member, in National framework
+    for another state. A function searched for neither the national bodies nor, in an EU member, the EU AI Office (office) has no row,
+    and no other page has that table."""
     if not institute or not institute.get("functions"):
         return []
     values = {row["code"]: row["value"] in EV_WORDS for row in institute["functions"]}
-    want = {"does": sorted(code for code, held in values.items() if held), "framework": sorted(code for code, held in values.items() if not held) if record.get("eu_member") else []}
+    want = {"does": sorted(code for code, held in values.items() if held), "framework": [], "national": []}
+    searched = {cell["code"] for cell in record.get("function_coverage", {}).get("cells", [])}
+    if record.get("eu_member"):
+        searched |= {row["code"] for row in (office or {}).get("functions", []) if row["value"] != "not_coded"}
+    want["framework" if record.get("eu_member") else "national"] = sorted(code for code, held in values.items() if not held and code in searched)
     got = {name: sorted(row["data-code"] for row in soup.select(f"main #{name} .fn-fold-table > .fn-fold[data-code]")) for name in want}
     return [f"#{name} has the functions {got[name]}, the record gives it {want[name]}" for name in want if got[name] != want[name]]
 
@@ -16774,6 +16934,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         # The Functions table (owner, 16 and 17 Dec 2026, item 37): the institute's column head names it with its derived status; every row has one cell per head, each naming its column for screen readers, and a
         # row's line holds nothing interactive.
         institute = next((i for i in data.get("institutes", []) if i["id"] == record.get("institute_id")), None)
+        office = next((i for i in data.get("institutes", []) if i["jurisdiction_id"] == "EU"), None)
         if institute:
             short = institute.get("short_name") or institute["name"]
             heads = soup.select(".fn-fold-head > [data-col=institute]")
@@ -16796,7 +16957,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for fault in parliament_step_faults(soup, data):
             problem(fault)
         for fault in (functions_vocabulary_faults(soup, record, data) + coverage_scope_faults(soup, record) + source_label_faults(soup)
-                      + evidence_fold_faults(soup) + function_place_faults(soup, record, institute) + body_link_faults(soup, institute) + gap_partition_faults(soup, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
+                      + evidence_fold_faults(soup) + function_place_faults(soup, record, institute, office) + body_link_faults(soup, institute) + gap_partition_faults(soup, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + coverage_lead_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + finding_section_repeats(soup)
                       + evidence_status_faults(soup, institute, function_quotes(data) if institute else {})):
@@ -17169,7 +17330,7 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
             return write_shard(chrome, dist, data, shard, results, jobs, quarantine)
         skip_static = skip_static or merge_only
         html, base_url = ("", None) if skip_static else render(chrome, dist)
-        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_finding_repeats(html, data) + check_parliament_steps(html, data) + check_launch_assets(dist) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
+        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_finding_repeats(html, data) + check_parliament_steps(html, data) + check_launch_assets(dist) + check_publications_page(dist, data) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
         if not errors and not static_only:
             errors.extend(check_merged(dist, data, merge, timings) if merge else check_browser(chrome, dist, data, screenshots, jobs, timings, only, quarantine, job_limit(deadline)))
     except JobsNotRun:

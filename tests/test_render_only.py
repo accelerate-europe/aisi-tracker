@@ -634,11 +634,14 @@ def test_card_source_orders_follow_the_page_without_a_card():
     from scripts.check_page import card_source_orders
 
     data = {
-        "sources": [{"id": "a"}, {"id": "b"}, {"id": "c"}],
-        "jurisdictions": [{"id": "XX", "institute_id": "xx-i", "display": {"source_links": ["b", "c"]}}],
+        "dataset": {"version": "1.2.3"},
+        "sources": [{"id": "a"}, {"id": "b"}, {"id": "c"}, {"id": "body"}],
+        "jurisdictions": [{"id": "XX", "kind": "state", "europe_scope": False, "status": "none_identified", "institute_id": "xx-i",
+                           "related_bodies": [{"id": "b", "source_ids": ["body"]}], "display": {"source_links": ["b", "body", "c"]}}],
         "institutes": [{"id": "xx-i", "display": {"source_links": ["a", "b"]}}],
     }
-    # No card: the jurisdiction's links, then the institute's, first occurrence kept (the page's recordSources).
+    # No card: the jurisdiction's links, then the institute's, first occurrence kept (the page's recordSources); a source only a
+    # related body cites is not in the main page's data, so it takes no number.
     assert card_source_orders(BeautifulSoup("", "html.parser"), data) == {"XX": ["b", "c", "a"]}
     # A card's source list wins; an empty one does not count.
     card = '<article class="card" data-j="XX"><div class="srcs"><ol><li data-source-id="c"></li><li data-source-id="a"></li></ol></div></article>'

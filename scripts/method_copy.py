@@ -118,13 +118,53 @@ def page_heading(page: str) -> str | None:
     return html.unescape(found[1]) if found else None
 
 
-def full_method_page(dataset: dict, site: str, share: str = "") -> str:
-    """Static, escaped full rules. Reuse the main page's style rather than fork it. share: the page's Open Graph and Twitter tags."""
-    style = re.search(r"<style>.*?</style>", site, re.S)
+def static_page(dataset: dict, site: str, *, title: str, heading: str, description: str, back: str, main: str, share: str = "",
+                links: str = "", style: str = "", head: str = "", body_class: str = "", script: str = "") -> str:
+    """The frame of every static page at the site's root (method.html, publications.html): the main page's style, fonts, theme
+    choice, wordmark row, section bar and footer around one page's parts. back: the main page's section the page belongs to.
+    title, heading and description arrive as text; share, links, style, head, main and script as HTML."""
+    shared_style = re.search(r"<style>.*?</style>", site, re.S)
     theme = re.search(r'<script id="theme-boot">.*?</script>', site, re.S)  # the tracker's theme choice, before the style
     fonts = re.findall(r'<link rel="preload"[^>]+as="font"[^>]*>', site)  # the vendored fonts' @font-face rules travel in the style
-    title = "Full method"
-    description = html.escape(METHOD_DESCRIPTION, quote=True)
+    description = html.escape(description, quote=True)
+    back = html.escape(back, quote=True)
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>{html.escape(title)}</title>"
+        f'<meta name="description" content="{description}">'
+        f'<meta property="og:description" content="{description}"><meta name="twitter:description" content="{description}">'
+        + share
+        + links
+        + '<link rel="icon" href="favicon.svg" type="image/svg+xml">'
+        + (theme.group() if theme else "")
+        + "".join(fonts)
+        + (shared_style.group() if shared_style else "")
+        + style
+        + f'</head><body class="{" ".join(["full-method", body_class]).strip()}"><header class="masthead">'
+        f'<div class="topbar gutter"><div class="measure">{WORDMARK_HTML}</div></div>'
+        # The main page's section bar: its title links back to the tracker, the theme toggle at its end.
+        f'<nav class="secnav gutter" aria-label="Site"><div class="measure"><a href="{back}" class="navtitle" aria-label="Back to the tracker"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a>'
+        '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
+        f'<div class="panel gutter"><div class="measure"><h1>{html.escape(heading)}</h1>{head}</div></div></header>'
+        '<main class="gutter"><div class="measure">'
+        + main
+        + '</div></main><footer class="gutter"><div class="measure"><div class="foot-id">'
+        f'{WORDMARK_HTML}<div id="foot">'
+        # The tracker's credits and the licences on one line, as the main page's footer gives them (agent_files.credits).
+        + f'<p class="running-text">{" · ".join(html.escape(item) for item in [*credits(dataset), "Code: MIT; data, page text and documentation: " + dataset["license"]])}</p>'
+        # The licence note, one sentence per line, split as the main page's footer splits it.
+        + "".join(f'<p class="running-text">{html.escape(sentence)}</p>' for sentence in re.split(r"(?<=\.) +(?=[A-Z])", dataset["license_note"]))
+        + f'<a href="{back}">Back to the tracker</a></div></div>'
+        '</div></footer>'
+        + THEME_SCRIPT
+        + script
+        + "</body></html>\n"
+    )
+
+
+def full_method_page(dataset: dict, site: str, share: str = "") -> str:
+    """Static, escaped full rules. Reuse the main page's style rather than fork it. share: the page's Open Graph and Twitter tags."""
     sections = []
     for rule in dataset["method"]:
         rid = html.escape(rule["id"], quote=True)
@@ -134,36 +174,8 @@ def full_method_page(dataset: dict, site: str, share: str = "") -> str:
             + "".join(f'<p class="running-text">{lead_in(part, rule_label(rule)) if n == 0 else html.escape(part)}</p>' for n, part in enumerate(rule_paragraphs(rule["text"])))
             + "</div></section>"
         )
-    return (
-        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>{html.escape(METHOD_TITLE)}</title>"
-        f'<meta name="description" content="{description}">'
-        f'<meta property="og:description" content="{description}"><meta name="twitter:description" content="{description}">'
-        + share
-        + '<link rel="icon" href="favicon.svg" type="image/svg+xml">'
-        + (theme.group() if theme else "")
-        + "".join(fonts)
-        + (style.group() if style else "")
-        + '</head><body class="full-method"><header class="masthead">'
-        f'<div class="topbar gutter"><div class="measure">{WORDMARK_HTML}</div></div>'
-        # The main page's section bar: its title links back to the tracker, the theme toggle at its end.
-        '<nav class="secnav gutter" aria-label="Site"><div class="measure"><a href="index.html#method-sec" class="navtitle" aria-label="Back to the tracker"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a>'
-        '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
-        f'<div class="panel gutter"><div class="measure"><h1>{title}</h1></div></div></header>'
-        '<main class="gutter"><div class="measure">'
-        + "".join(sections)
-        + '</div></main><footer class="gutter"><div class="measure"><div class="foot-id">'
-        f'{WORDMARK_HTML}<div id="foot">'
-        # The tracker's credits and the licences on one line, as the main page's footer gives them (agent_files.credits).
-        + f'<p class="running-text">{" · ".join(html.escape(item) for item in [*credits(dataset), "Code: MIT; data, page text and documentation: " + dataset["license"]])}</p>'
-        # The licence note, one sentence per line, split as the main page's footer splits it.
-        + "".join(f'<p class="running-text">{html.escape(sentence)}</p>' for sentence in re.split(r"(?<=\.) +(?=[A-Z])", dataset["license_note"]))
-        + '<a href="index.html#method-sec">Back to the tracker</a></div></div>'
-        '</div></footer>'
-        + THEME_SCRIPT
-        + "</body></html>\n"
-    )
+    return static_page(dataset, site, title=METHOD_TITLE, heading="Full method", description=METHOD_DESCRIPTION, share=share,
+                       back="index.html#method-sec", main="".join(sections))
 
 
 def main() -> None:

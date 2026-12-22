@@ -161,7 +161,7 @@ def test_abbreviations_neither_hide_nor_make_a_repeat():
 
 
 def evidence_quotes(*claims):
-    return {cid: {"claim": {"basis": basis, **({"expired": True} if expired else {})}, "source": {"published": day}} for cid, basis, day, expired in claims}
+    return {cid: {"claim": {"basis": basis, **({"expired": True} if expired else {})}, "day": day} for cid, basis, day, expired in claims}
 
 
 def test_the_status_line_is_worked_from_the_claims():
@@ -213,7 +213,7 @@ def test_a_function_quote_names_its_source():
     assert quote_source_text({"title": "Titel", "title_en": "Title", "publisher": "Pub"}) == "Title Pub"
     assert quote_source_text({"title": "Pub", "publisher": "Pub"}) == "Pub"  # a publisher that is its own title stands once
     assert quote_source_text({"title": "T"}) == "T"
-    quotes = {"work": {"claim": {"basis": "activity"}, "source": {"id": "s", "title": "T", "publisher": "P", "published": "2024"}}}
+    quotes = {"work": {"claim": {"basis": "activity"}, "source": {"id": "s", "title": "T", "publisher": "P"}, "day": "2024"}}
 
     def page(line):
         return BeautifulSoup('<div class="state-functions"><div class="claim fn-claim" data-claim="work"><details class="quote"><div class="quote-body">'

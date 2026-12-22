@@ -193,6 +193,19 @@ def entered_agreements(institute: dict, sources_of) -> set[str]:
     return {a["id"] for a in institute.get("agreements", []) if entries and entries & set(sources_of("agreements", a["id"], "state"))}
 
 
+def agreement_days(institute: dict, sources_of) -> dict[str, str]:
+    """The day of each cooperation entry that reports a dated agreement: the agreement's own, signed or announced, so that one act
+    has one date under Partners and under Functions; the source may be published later. Matched as in entered_agreements; an entry whose source
+    reports agreements of several days keeps its source's date."""
+    days = {}
+    for claim in institute.get("claims", []):
+        if claim.get("kind") == "function" and claim.get("code") == AGREEMENT_FUNCTION and (quoted := set(sources_of("claims", claim["id"], "text"))):
+            found = {a["date"] for a in institute.get("agreements", []) if a.get("date") and quoted & set(sources_of("agreements", a["id"], "state"))}
+            if len(found) == 1:
+                days[claim["id"]] = found.pop()
+    return days
+
+
 def held_work_dates(institute: dict, entered: frozenset[str] | set[str] = frozenset()) -> dict[str, list[str]]:
     """Dates of credited outputs and signed non-developer agreements, by the function they show.
 
@@ -235,7 +248,8 @@ def undated_faults(published: dict) -> list[str]:
 def function_rows(institute: dict, vocabularies: dict, text_sources: dict | None = None, entered: frozenset[str] | set[str] = frozenset()) -> list[dict] | None:
     """One row per current code: the bases of the institute's function claims, else not_found or not_coded.
 
-    text_sources maps claim IDs to the sources bound to their text leaves; entered: entered_agreements. None when the
+    text_sources maps claim IDs to the sources bound to their text leaves, whose published date dates the entry (the caller puts
+    agreement_days' day there where it applies); entered: entered_agreements. None when the
     dataset defines no function vocabulary. Equal dates retain the authored claim order.
     """
     if not vocabularies.get("function"):

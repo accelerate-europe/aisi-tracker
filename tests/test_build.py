@@ -949,6 +949,31 @@ def test_the_page_data_leaves_out_what_only_a_state_without_a_card_draws():
     assert published == before
 
 
+def test_a_card_leaves_the_sources_it_never_draws_to_the_state_page():
+    """page.json holds only what the main page draws (hub, 22 Dec 2026): an established state's card names no related bodies, so
+    their claims, quotes and sources go; a kept claim's quote follows it to its new place, and the counts stay the dataset's."""
+    def claim(cid, source, **more):
+        return {"id": cid, "kind": "function", "code": "x", "text": cid, "source_ids": [source], "citations": {"text": [source]}, **more}
+    state = {"id": "XX", "kind": "state", "europe_scope": True, "status": "established", "name": "X", "summary": "S.",
+             "related_bodies": [{"id": "b", "name": "Body", "source_ids": ["body"]}], "claims": [claim("on-body", "body", body_id="b"), claim("own", "both")],
+             "source_ids": ["body", "both", "listed"], "citations": {"summary": ["both"], "related_bodies": ["body"], "display": ["body", "both"]},
+             "display": {"source_links": ["body", "both", "listed"]}}
+    def source(sid, *supports):
+        return {"id": sid, "type": "primary", "excerpts": [{"text": sid, "supports": list(supports)}] if supports else []}
+    published = {"dataset": {"version": "1.2.3"}, "jurisdictions": [state], "institutes": [],
+                 "sources": [source("body", "/jurisdictions/0/related_bodies/0/name", "/jurisdictions/0/claims/0/text"), source("both", "/jurisdictions/0/claims/1/text"), source("listed")]}
+    page = json.loads(build.page_data(published))
+    shown = page["jurisdictions"][0]
+    assert [c["id"] for c in shown["claims"]] == ["own"] and "related_bodies" not in shown
+    assert [s["id"] for s in page["sources"]] == shown["source_ids"] == shown["display"]["source_links"] == ["both", "listed"]
+    assert page["sources"][0]["excerpts"][0]["supports"] == ["/jurisdictions/0/claims/0/text"]
+    assert shown["more_sources"] == 1 and page["source_counts"] == {"all": 3, "primary": 3}
+    full = json.loads(build.page_data(published, state_render=True))
+    assert full["sources"] == published["sources"] and full["jurisdictions"][0]["claims"] == state["claims"] and "more_sources" not in full["jurisdictions"][0]
+    published["jurisdictions"][0]["status"] = "none_identified"  # whose card names its bodies
+    assert len(json.loads(build.page_data(published))["sources"]) == 3
+
+
 def test_the_page_data_carries_its_build_mark_last():
     """A mixed release: the page compares its data-build with the build_mark in the data it loads."""
     published = {"dataset": {"version": "1.2.3"}, "jurisdictions": [], "sources": []}
