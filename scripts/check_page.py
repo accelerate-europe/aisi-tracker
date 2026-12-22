@@ -16569,7 +16569,11 @@ def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
     if lead is None:  # the lead opens a state's coverage block where it has no institute; an institute's table has the gap lines instead
         return faults + (["coverage lead missing above the coverage table"] if not record.get("institute_id") else [])
     want_assigned = sum(any(b["basis"] != "activity" for b in c["bodies"]) for c in cells)
-    want_active = [vocab.get(c["code"], {}).get("label", c["code"]) for c in cells if c["bodies"] and all(b["basis"] == "activity" for b in c["bodies"])]
+    # The lead names functions in the order the table below it draws them, which groups them, not in the order of the record's cells.
+    drawn = [row["data-code"] for row in soup.select("main .fn-fold-table > .fn-fold[data-code]")]
+    active_codes = [c["code"] for c in cells if c["bodies"] and all(b["basis"] == "activity" for b in c["bodies"])]
+    active_codes.sort(key=lambda code: drawn.index(code) if code in drawn else len(drawn))
+    want_active = [vocab.get(code, {}).get("label", code) for code in active_codes]
     want_none = sum(not c["bodies"] for c in cells)
     text = " ".join(lead.get_text().split())
     total = int((re.search(r"(?:these|All) (\d+)", text) or [0, 0])[1])
