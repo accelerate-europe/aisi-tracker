@@ -1230,9 +1230,10 @@ def catalogue_union(sources):
 NEWS_LINES = ("items", "texts", "pairs", "line_source_ids", "line_links", "line_kinds")  # a Developments group's parallel lists
 
 
-def without_agreements(group, union):
-    """A Developments group without its agreement lines, or None when it holds nothing else."""
-    kept = [n for n, kind in enumerate(group["line_kinds"]) if kind != "agreement"]
+def state_news(group, union, in_timeline):
+    """A Developments group as News on a state's page gives it: without its agreement lines, which stand under Partners, and
+    without the acts the page's Timeline gives (in_timeline: their ids), or None when it holds nothing else."""
+    kept = [n for n, (kind, item) in enumerate(zip(group["line_kinds"], group["items"], strict=True)) if kind != "agreement" and item.rpartition(":")[2] not in in_timeline]
     if len(kept) == len(group["line_kinds"]):
         return group
     if not kept:
@@ -1375,12 +1376,38 @@ def entry_dates(data):
     return dict(sorted(days.items()))
 
 
+def role_examples(published):
+    """For each state whose national bodies were searched, by function: another established national institute that is active in it, as the
+    example beside how many have the role, with its newest credited work that shows the function. EU member states first, then the newest
+    work, then the state's name; none where the state's own institute has the role."""
+    states = {j["id"]: j for j in published.get("jurisdictions", [])}
+    works, shows = {(row["institute_id"], row["lineage"]): row for row in publication_rows(published)}, {}
+    candidates = {}
+    for institute in published.get("institutes", []):
+        state = states[institute["jurisdiction_id"]]
+        peer = state["status"] == "established" and state.get("kind") != "supranational"
+        for row in institute.get("functions", []):
+            shows[institute["jurisdiction_id"], row["code"]] = row["value"] in ("mandate", "activity", "both")  # a planned institute's roles too
+            if peer and row["value"] in ("activity", "both"):
+                own = [works[institute["id"], o["lineage"]] for o in institute.get("outputs", []) if row["code"] in o.get("functions", []) and o.get("credit")]
+                work = next(iter(sorted(sorted(own, key=lambda w: (w["title"], w["lineage"])), key=lambda w: w["date"], reverse=True)), None)
+                candidates.setdefault(row["code"], []).append((state, {"institute_id": institute["id"], **({"work": work} if work else {})}))
+    for found in candidates.values():
+        found.sort(key=lambda pair: pair[0]["name"])
+        found.sort(key=lambda pair: pair[1].get("work", {}).get("date", ""), reverse=True)
+        found.sort(key=lambda pair: not pair[0].get("eu_member"))
+    return {j["id"]: {cell["code"]: example for cell in j["function_coverage"]["cells"] if not shows.get((j["id"], cell["code"]))
+                      if (example := next((one for state, one in candidates.get(cell["code"], []) if state["id"] != j["id"]), None))}
+            for j in states.values() if j.get("function_coverage")}
+
+
 def state_page_lists(published):
     """What a state's page lists in full and the long page only in part, by jurisdiction id: every Developments group
     (recent_developments without its row limit; a line shared by two states is a group under each) and every credited
     output (publication_rows without the Publications fold), each newest first, in the shapes the page's own lists use;
     the institute's agreements by partner; the state's set-up steps and the next dated step; its national framework
-    lines outside the EU; the institute's dated links with the EU AI Office, newest first; and the
+    lines outside the EU; the institute's dated links with the EU AI Office, newest first; an example of another institute for each
+    function (role_examples); and the
     languages searched for a state without an institute (Method, None identified entries). An agreement stands under Partners and networks only, so the
     Developments groups leave it out (owner, 15 Dec 2026).
     The build hands them to the state-page render (scripts/prerender.py); they are no part of the downloads."""
@@ -1402,6 +1429,8 @@ def state_page_lists(published):
             of(jurisdiction["id"])["next"] = dated_lines([jurisdiction["next_step"]], union)[0]
         if jurisdiction.get("national_framework"):
             of(jurisdiction["id"])["framework"] = dated_lines(jurisdiction["national_framework"], union)
+    for jurisdiction, examples in role_examples(published).items():
+        of(jurisdiction)["examples"] = examples
     in_timeline = {j["id"]: {event for step in lists.get(j["id"], {}).get("steps", []) for event in (step["id"], *step["also"])}
                    for j in published.get("jurisdictions", []) if j["status"] != "none_identified"}
     for institute in published.get("institutes", []):
@@ -1410,11 +1439,11 @@ def state_page_lists(published):
 
     for group in recent_developments(published.get("jurisdictions", []), union, published.get("institutes", []),
                                      dataset.get("shared_claims", []), limit=None, sources=published.get("sources", [])):
-        # News leaves out the acts the page's Timeline already gives (owner, 16 Dec 2026, item 50): a group whose every event
-        # stands in a drawn step, its own or merged into it. A page with no qualifying step towards an AISI draws no Timeline.
+        # News leaves out the acts the page's Timeline already gives (owner, 16 Dec 2026, item 50), as a whole group or one line of it: a
+        # reader meets an event once. A page with no qualifying step towards an AISI draws no Timeline.
         if set(group["events"]) <= in_timeline.get(group["jurisdiction"], set()):
             continue
-        if kept := without_agreements(group, union):
+        if kept := state_news(group, union, in_timeline.get(group["jurisdiction"], set())):
             of(group["jurisdiction"])["developments"].append(kept)
     for row in publication_rows(published):
         of(institutes[row["institute_id"]])["publications"].append(row)

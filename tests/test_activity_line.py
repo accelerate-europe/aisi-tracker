@@ -44,6 +44,7 @@ function html(n){if('text' in n)return esc(n.text);return '<'+n.tag+
 function cite(ids){const n=el('span','cites');[...new Set(ids)].forEach((id,i)=>{
   const a=el('a','cn',String(i+1));a.dataset.sourceId=id;n.appendChild(a);});return n;}
 function bodyClaims(j,id){return (j.claims||[]).filter(c=>c.kind==='function'&&c.body_id===id&&!c.lead);}
+function coverageEntries(){return [];}
 function claimBlock(c){return el('span','claim',c.text||'Role sentence.');}
 function rereadLine(){return null;}
 function fmtDate(s){return s;}

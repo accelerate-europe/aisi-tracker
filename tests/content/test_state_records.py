@@ -321,6 +321,10 @@ def groups_swapped(soup):
     first.insert_before(second.extract())
 
 
+def sections_swapped(soup):
+    soup.select_one("#coverage").insert_before(soup.select_one("#bodies").extract())
+
+
 def unfolded(soup):
     fold = soup.select_one("#bodies details.more")
     fold.replace_with(fold.select_one("ul").extract())
@@ -359,31 +363,34 @@ BODY_FAULTS = [
     ("KZ", "closest body gone", drops("#why .body-group.closest"), "bodies stand in"),
     ("KZ", "closest body elsewhere", closest_moved, "does not stand in No institute"),
     ("CY", "groups in another order", groups_swapped, "bodies stand in"),
+    ("AT", "sections in another order", sections_swapped, "the sections stand in"),
     ("KZ", "another reason", rewords(".closest-reason"), "reason does not say"),
     ("KZ", "reason gone", drops(".closest-reason"), "does not follow its recorded gap"),
     ("PL", "source of a named body gone", drops("#why p.running-text .cites"), "lacks citation marks"),
     ("KZ", "label gone", drops("#why .closest > .gl"), "label is missing"),
     ("KZ", "label too many", adds("#bodies .body-group", '<p class="gl">Other bodies</p>'), "one too many"),
-    ("AT", "an authority gone", drops("#bodies .authority-roles .authority"), "names"),
+    ("CY", "an authority gone", drops("#bodies .authority-roles .authority"), "names"),
     ("KZ", "another body", rewords("#bodies .body-name"), "a body is named"),
     ("IT", "another link", relabels("#bodies .body-name a", "href", "https://example.org/"), "does not link to its recorded site"),
     ("VN", "another role", rewords("#bodies .det"), "Something else."),
     ("VN", "a body without sources", drops("#bodies .cites"), "its record"),
-    ("CH", "bodies not folded", unfolded, "of them folded, expected"),
+    ("ZA", "bodies not folded", unfolded, "of them folded, expected"),
     ("ZA", "the first bodies folded", first_bodies_folded, "of them folded, expected"),
     ("SI", "a body gone", drops("#bodies .body-group > ul:not(.authority-roles) > li"), "group lists"),
     ("MZ", "stage gone", drops(".status-phrase"), "not yet set up"),
     ("PL", "a claim gone", drops("#why .closest .claim"), "once each"),
     ("PL", "the finding's claim among the bodies", lead_among_the_bodies, "among the bodies"),
-    ("CH", "another claim", rewords("#bodies .claim-text"), "sentence"),
-    ("CH", "a claim without sources", drops("#bodies .claim-text .cites"), "citations"),
-    ("CH", "a claim without its quote", drops("#bodies .claim details.quote"), "missing or mismatched quote disclosure"),
+    ("CY", "another claim", rewords("#bodies .claim-text"), "sentence"),
+    ("CY", "a claim without sources", drops("#bodies .claim-text .cites"), "citations"),
+    ("CY", "a claim without its quote", drops("#bodies .claim details.quote"), "missing or mismatched quote disclosure"),
     ("KZ", "no warning on an expired claim", drops("#why .claim > .reread"), "expired role lacks its re-read warning"),
     ("AT", "another check note", rewords("#how > p:last-of-type"), "not the record's notes"),
     ("KR", "another check date", rewords("#how > p"), "How we checked: the check line must open"),
     ("ZM", "a check note without sources", drops("#how .cites"), "not the sources of its notes"),
-    ("CH", "another quotation", rewords("#bodies .quote-text"), "a quoted text differs"),
-    ("CH", "another original", rewords("#bodies .quote-original"), "original differs"),
+    ("GR", "the development's quotation gone", drops("#why details.quote"), "not of its developments"),
+    ("CY", "another quotation", rewords("#bodies .quote-text"), "a quoted text differs"),
+    ("CH", "another quotation in the table", rewords("#coverage .quote-text"), "a quoted text differs"),
+    ("CY", "another original", rewords("#bodies .quote-original"), "original differs"),
     ("PL", "anchor line gone", drops(".quote-anchor"), "a quoted text differs"),
     ("KZ", "no re-read line in a quote", drops(".quote-excerpt .reread"), "re-read line does not follow"),
     ("GB", "another quotation in functions", rewords("#does .quote-text"), "a quoted text differs"),
@@ -405,12 +412,3 @@ def test_a_fault_in_bodies_claims_or_funding_is_seen(jid, change, message, pages
     change(soup)
     found = body_faults(soup, jid, published)
     assert any(message in fault for fault in found), found[:5]
-
-
-@pytest.mark.parametrize("jid", sorted(check_page.DEVELOPMENT_NOT_SHOWN))
-def test_a_page_listed_as_not_showing_a_claim_has_one_to_show(jid, pages, published):
-    """The two lists name pages whose claim stands nowhere: one that shows it, or has none any more, leaves its list."""
-    record = next(j for j in published["jurisdictions"] if j["id"] == jid)
-    kind = "development" if jid in check_page.DEVELOPMENT_NOT_SHOWN else "lead"
-    claims = [c for c in record["claims"] if (c["kind"] == kind if kind == "development" else c.get("lead"))]
-    assert claims and not pages(jid).select(f'[data-claim-id="{claims[0]["id"]}"]')

@@ -60,44 +60,48 @@ STATE_STYLE = """
 .state-page { --text-edge: var(--text-width); } /* resolved in the page's body type, inherited as a length by the head, main and footer alike */
 .state-page :is(.panel, main, footer) > .measure > :not(.state-nav) { max-width: var(--text-edge); }
 .state-section :is(p, li, h3, blockquote, .original, .small, .running-text, .development-label, .quote-text, .body-name, .fn-row, .partner-lines, .publication-rule), .state-section .row > .v { max-width: none; }
-.state-section > :not(h2, .state-part), .state-part > :not(table, .partner-chips, .state-functions), .state-functions > :not(.fn-fold-table) { max-width: var(--text-edge); } /* after the fill rule, which it outranks or ties */
-/* The Functions fold table (owner, 16 and 17 Dec 2026, item 37): one grid per group, the function's name then one fixed track per
-   column and the fold mark's; a row's evidence opens full width under it. Every width shows each mark with its word under its column's
-   head; on phones a table of several columns gives the function's name a line of its own, so the words keep their room. */
-.fn-fold-table { --fn-cell: 8rem; margin-bottom: var(--sp-5); }
-.fn-fold-head, .fn-fold-line { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--fn-cols), var(--fn-cell)) var(--fold-box); column-gap: var(--sp-3); align-items: first baseline; }
-.fn-fold-head { font: var(--type-meta); color: var(--muted); padding-bottom: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
-/* Its head row stays under the section row while the group is in view and leaves with it, so a mark never loses its column's name
-   (owner, 16 Dec 2026, item 23); a jump or focus inside lands below it. */
-.fn-fold-head { position: sticky; top: var(--reading-top); z-index: 3; background: var(--ground); }
+.state-section > :not(h2, .state-part), .state-part > :not(table, .partner-chips) { max-width: var(--text-edge); } /* after the fill rule, which it outranks or ties */
 :root[data-js] .state-page { --reading-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height))); } /* under the section row too, which sticks only with the script */
-.fn-fold-table { --fn-heads: var(--reading-head-height, calc(var(--size-meta) * var(--leading-meta) + var(--sp-2))); }
-.fn-fold-body :is([id], a, button, summary, [tabindex]) { scroll-margin-top: calc(var(--reading-top) + var(--fn-heads) + var(--reading-head-height, var(--control)) + var(--sp-2)); }
-.fn-fold-table :is(.fn-fold, .fn-fold > summary, .fn-fold-head a) { scroll-margin-top: calc(var(--reading-top) + var(--fn-heads) + var(--sp-2)); } /* measured by the page; one line on the saved page */
-.fn-fold-line { min-height: var(--control); padding-block: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
-.fn-fold > summary::after { content: ""; align-self: center; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; print-color-adjust: exact; }
-.fn-fold-cell { font: var(--type-meta); color: var(--ink); }
-.fn-fold-name.g { white-space: normal; } /* a function's name wraps in its column, as in a row that opens */
-.fn-fold-name.g:not(:hover, :focus-visible) { text-decoration-line: none; } /* as the grid's names: the dotted line on hover and focus only (Tooltip cues) */
-@media (hover: hover) { .fn-fold > summary > .fn-fold-name:hover { text-decoration: underline dotted; text-underline-offset: .2em; } .fn-definition { display: none; } }
-.fn-definition { margin: 0 0 var(--sp-3); }
-.fn-fold-cell .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
-/* An opened row is its panel's head (Disclosure): one ground and one bar, as wide as the table's rules. Every row keeps the panel's
-   inset, open or closed, so its words keep their place; it sticks under the column heads until its panel ends. */
-.fn-fold-head, .fn-fold-line, .fn-fold-body { padding-inline: var(--sp-2); }
-.fn-fold[open] > summary { position: sticky; top: calc(var(--reading-top) + var(--fn-heads, 0px)); z-index: 2; border-bottom: 0; padding-bottom: calc(var(--sp-2) + var(--rule)); }
-.fn-fold-body { padding-bottom: var(--sp-2); }
-.fn-fold-cell > .fn-uncoded { display: none; } /* the cell's word says it */
-.fn-uncoded { display: inline-block; width: var(--sp-3); margin-inline-end: var(--sp-1); color: var(--muted); } /* an uncoded cell's dash, the width of a mark */
-.fn-body-line { display: grid; grid-template-columns: var(--fn-mark) minmax(0, 1fr); column-gap: var(--sp-1); align-items: first baseline; } /* the mark hangs: a wrapped name lines up past it */
-.fn-body-tail { white-space: nowrap; } /* its space cannot break, so the qualifier and its dot stay with the name's last word and its citations: the dot never starts a line */
 @media (width <= 640px) {
   .state-page .card .row:has(> .v > ul) { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-1); } /* a list takes the full width under its label */
-  .fn-multi :is(.fn-fold-head, .fn-fold-line) { grid-template-columns: repeat(var(--fn-cols), minmax(0, 1fr)) var(--fold-box); }
-  .fn-multi > .fn-fold-head > :first-child { display: none; } /* the name's empty head */
-  .fn-multi .fn-fold-name { grid-column: 1 / -2; }
-  .fn-multi .fn-fold-cell { grid-row: 2; }
-  .fn-multi > .fn-fold > summary::after { grid-area: 1 / -2; }
+}
+/* Who does what (owner, 22 Dec 2026): a table on wide screens, with the institute's column on a light ground; on phones each function is a block with its columns' names. */
+.state-page .who-sub { font: var(--type-body); color: var(--muted); margin: calc(-1 * var(--sp-2)) 0 var(--sp-4); }
+.state-page .who-legend { color: var(--muted); } .state-page .who-legend > span { margin-inline-end: var(--sp-2); }
+.state-page main > .measure > .state-section:is(#coverage, #setups), .state-page .state-section > .state-part:has(> .who-box, > .who-table), .state-page .state-part > .who-box { max-width: none; } /* a table of several bodies takes the page's width; the text around it keeps the one edge */
+:is(.who-table, .work-name) abbr.g { white-space: normal; }
+.who-table { width: 100%; border-collapse: collapse; table-layout: fixed; font: var(--type-body); }
+.who-table :is(th, td) { text-align: start; vertical-align: top; font-weight: 400; padding: var(--sp-3) var(--sp-4) var(--sp-3) 0; border-top: var(--rule) solid var(--line); overflow-wrap: break-word; }
+.who-table thead th { font: var(--type-meta); font-weight: var(--weight-emphasis); border-top: 0; border-bottom: var(--rule-strong) solid var(--ink); vertical-align: bottom; }
+/* Its head row stays under the section row while the table is in view, so a mark never loses its column's name (owner, 16 Dec 2026, item 23); a jump lands below it. */
+.who-box > .who-table > thead > tr > th { position: sticky; top: var(--reading-top); z-index: 3; background: var(--ground); } .who-box > .who-table > thead > tr > .who-institute { background: var(--surface); }
+.who-table tbody :is(tr, a, button, summary, [tabindex]) { scroll-margin-top: calc(var(--reading-top) + var(--reading-head-height, var(--control)) + var(--sp-2)); }
+.who-table thead th:first-child { width: 18%; } .who-table thead .who-institute { width: 15%; } .setup-table thead :first-child:is(td) { width: 14%; border: 0; border-bottom: var(--rule-strong) solid var(--ink); } .who-table .who-peer { width: 19%; }
+.who-table tbody :is(th, td) { border-bottom: 0; }
+.who-table .who-lane th { font: var(--type-label); font-size: var(--size-body); border-top: 0; padding-top: var(--sp-5); overflow-wrap: normal; } .who-table .who-lane td { border-top: 0; }
+.who-table .who-institute { background: var(--surface); padding-inline: var(--sp-3); }
+.who-table td + .who-other, .who-table th + .who-other:not(:nth-child(2)) { padding-inline-start: var(--sp-4); }
+.who-table p { margin: 0; }
+.who-name .fn-mark, .who-status .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
+.who-name, .who-status .who-word { font-weight: var(--weight-emphasis); }
+.who-name .who-word { font: var(--type-meta); color: var(--muted); margin-inline-start: var(--sp-2); white-space: nowrap; }
+.who-tag { font: var(--type-meta); border: var(--rule) solid var(--line); padding: 0 var(--sp-1); margin-inline-start: var(--sp-2); white-space: nowrap; }
+.who-none, .who-none .who-word { color: var(--muted); font-weight: 400; }
+.who-said { font: var(--type-meta); color: var(--muted); } .who-said a { color: var(--ink); }
+:is(.who-body, .who-bodies) + :is(.who-body, .who-bodies, .who-cell) { margin-top: var(--sp-3); }
+.who-sector:not(:first-child) { margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: var(--rule) dashed var(--line); } .who-box > .who-count { margin-top: var(--sp-4); } .who-pending > .who-name { font-weight: 400; } .who-label { font: var(--type-meta); font-weight: var(--weight-emphasis); }
+.who-table details { font: var(--type-meta); }
+@media screen { :root[data-js] .who-box:not(.who-peers) .who-peer { display: none; } } :root:not([data-js]) .who-tool { display: none; } /* on paper the comparison stands open */
+.state-page .state-work > h3 { font: var(--type-label); margin: var(--sp-5) 0 var(--sp-2); } .state-page .state-work > h3:first-child { margin-top: 0; }
+.work-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); padding: var(--sp-3) 0; border-top: var(--rule) solid var(--line); scroll-margin-top: calc(var(--reading-top) + var(--sp-2)); }
+.work-row p { margin: 0; } .work-head .ev-status { font: var(--type-meta); }
+@media (width <= 640px) {
+  .work-row { grid-template-columns: minmax(0, 1fr); }
+  .who-table, .who-table :is(tbody, tr, th, td) { display: block; width: auto; } .who-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .who-table :is(tbody th, tbody td) { border: 0; padding: 0; } .who-table tbody tr:not(.who-lane) { border-top: var(--rule) solid var(--line); padding: var(--sp-3) 0; } .who-table .who-lane { padding: var(--sp-5) 0 var(--sp-2); } .who-table .who-lane td { display: none; }
+  .who-table tbody th[scope="row"] { font-weight: var(--weight-emphasis); }
+  .who-table td[data-label] { margin-top: var(--sp-2); padding-inline: 0; } .who-table td.who-institute { padding: var(--sp-2); } .setup-table td { width: auto; }
+  .who-table td[data-label]::before { content: attr(data-label); display: block; font: var(--type-meta); color: var(--muted); }
 }
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
 .state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: .09em; } /* the status mark follows the name by a period's gap, its centre at half the x-height, so it reads as the name's mark and not as a full stop */
@@ -114,15 +118,12 @@ STATE_STYLE = """
 .state-page .closest-reason, .state-page .authority-note { margin: var(--sp-2) 0 0; }
 .state-page .state-part { max-width: var(--content-width); }
 .state-page .state-part > * + * { margin-top: var(--sp-5); }
-.state-page .state-functions > h3 { font: var(--type-label); margin: var(--sp-5) 0 var(--sp-2); }
-.state-page .state-functions > h3:first-child { margin-top: 0; }
 .state-page .state-part > h3 { font: var(--type-label); margin: var(--sp-6) 0 var(--sp-3); }
 .state-page .state-part > h3:first-child { margin-top: 0; }
 .state-page .state-part > h3 + * { margin-top: 0; }
 .state-page .setup-steps { list-style: none; margin: 0; padding: 0; }
 .state-page .setup-steps > li { position: relative; display: grid; grid-template-columns: var(--sp-5) minmax(0, 1fr); padding: 0 0 var(--sp-4); } /* the mark has its own column, so no mark reaches the date */
 .state-page .setup-steps > li:last-child { padding-bottom: 0; }
-.state-page :is(.coverage-count, .fn-gaps) { margin: 0 0 var(--sp-4); } /* the sentences above the functions, one spacing on every page type */
 .state-page .steps-earlier { margin-bottom: var(--gap-row); } /* the earlier steps fold above the latest ones */
 .state-page .steps-earlier > .setup-steps { margin-top: var(--sp-3); }
 .state-page .setup-steps .step-mark { display: flex; align-items: center; height: calc(var(--size-body) * var(--leading-body)); } /* on the step's first line: the legend's status mark, or a neutral dot */
@@ -185,7 +186,7 @@ STATE_STYLE = """
 .state-page .secnav .navtitle { display: inline-flex; border-right: 0; }
 :root[data-js] .state-page .secnav .btn.theme-toggle { display: inline-flex; }
 @media print { /* what only these pages have; the policy is the tracker page's print section */
-  .state-page .state-nav, .state-page .state-actions, .state-page .partner-chips { display: none !important; }
+  .state-page .state-nav, .state-page .state-actions, .state-page .partner-chips, .who-tool { display: none !important; }
   :root[data-js] .state-page .partner-lines > .partner-line:not(.open) { display: flex; }
   .state-page details::details-content { content-visibility: visible; display: contents; }
 }

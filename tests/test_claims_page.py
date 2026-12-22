@@ -132,7 +132,7 @@ def test_bindings_use_required_leaves_and_deduplicate_a_shared_act_and_date_exce
 def test_lead_keeps_its_authored_quoted_substring_with_the_translation_alone(ending):
     data = bound_data()
     claim = data["jurisdictions"][0]["claims"][0]
-    claim.update(lead=True, text='It says "fact"' + ending)
+    claim.update(lead=True, body_id="body", text='It says "fact"' + ending)
     line = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimSentence(CLAIM_INDEX.fact.claim, CLAIM_INDEX.fact.claim.text))")
     assert texts(line) == "It says \u201cfact\u201d" + ending  # a quote inside a line takes curly marks
     quotation = line["children"][1]
@@ -143,7 +143,7 @@ def test_lead_keeps_its_authored_quoted_substring_with_the_translation_alone(end
 def test_currency_conversion_preserves_quoted_lead_and_original_gloss():
     data = bound_data()
     claim = data["jurisdictions"][0]["claims"][0]
-    claim.update(lead=True, text='EUR 10m for "GBP 20m" and USD 30m.')
+    claim.update(lead=True, body_id="body", text='EUR 10m for "GBP 20m" and USD 30m.')
     data["sources"][0]["excerpts"][0].update(text="GBP 20m original", gloss="GBP 20m")
     line = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimSentence(CLAIM_INDEX.fact.claim, CLAIM_INDEX.fact.claim.text))")
     assert texts(line) == "€10m for \u201cGBP 20m\u201d and US$30m."
@@ -251,9 +251,9 @@ def test_other_copy_anchor_shows_its_source_title_language_and_original():
     anchor = {"kind": "provision", "text": "Le laboratoire appartient à l'institut.", "gloss": "The lab belongs to the institute.", "source_id": named["id"]}
     data["sources"][0]["excerpts"][0]["anchors"].append(anchor)
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
-    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("In the provision")]
+    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("In the source")]
     # the quote, its muted original (a block), then the copy's title on its own line
-    assert texts(line) == "In the provision \u201cThe lab belongs to the institute.\u201d\u201c" + anchor["text"] + "\u201dFrench(Unit <membership>)"
+    assert texts(line) == "In the source \u201cThe lab belongs to the institute.\u201d\u201c" + anchor["text"] + "\u201dFrench(Unit <membership>)"
     assert line["children"][-1]["className"] == "anchor-copy"
     quote, original, tag = line["children"][1]["children"]
     assert texts(tag) == "French"
@@ -270,7 +270,7 @@ def test_other_copy_anchor_title_shows_english_then_the_original_muted():
     anchor = {"kind": "provision", "text": "Le laboratoire appartient à l'institut.", "gloss": "The lab belongs to the institute.", "source_id": named["id"]}
     data["sources"][0]["excerpts"][0]["anchors"].append(anchor)
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
-    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("In the provision")]
+    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("In the source")]
     assert texts(line).endswith("(Unit <membership> Unité <membership>)")
     copy = line["children"][-1]  # after the quote's muted original, the copy's title takes its own line
     assert copy["className"] == "anchor-copy" and texts(copy) == "(Unit <membership> Unité <membership>)"

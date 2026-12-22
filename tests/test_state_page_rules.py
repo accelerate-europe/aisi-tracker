@@ -1,147 +1,9 @@
-"""State page rules from the owner's answers of 17 Dec 2026: the other-bodies column says "Not searched" exactly where the coverage
-search has no cell, the coverage lead's counts match the cells and the table, and the source list is named."""
-
-import copy
+"""State page rules: the table of who does what and the institute's functions follow the record, evidence stays findable, no text repeats."""
 
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import coverage_scope_faults, evidence_fold_faults, framework_order_faults, key_gap_faults, shared_credit_faults
-
-RECORD = {"function_coverage": {"date": "2026-12-01", "cells": [{"code": "research", "bodies": [], "source_ids": []}]}}
-
-
-def page(words):
-    rows = "".join(f'<details class="fn-fold" data-code="{code}"><summary class="fn-fold-line"><span class="fn-fold-cell" data-col="other">'
-                   f'<span class="fn-fold-word">{word}</span></span></summary></details>' for code, word in words.items())
-    return BeautifulSoup(f'<main><div class="fn-fold-table">{rows}</div></main>', "html.parser")
-
-
-def test_a_function_outside_the_search_reads_not_searched():
-    assert coverage_scope_faults(page({"research": "No body named", "talent": "Not searched"}), RECORD) == []
-
-
-def test_the_check_refuses_the_wrong_word_either_way():
-    assert len(coverage_scope_faults(page({"research": "Not searched", "talent": "Not searched"}), RECORD)) == 1
-    assert len(coverage_scope_faults(page({"research": "No body named", "talent": "Not yet coded"}), RECORD)) == 1
-
-
-def test_a_state_without_a_coverage_search_is_not_checked():
-    assert coverage_scope_faults(page({"talent": "Not yet coded"}), {}) == []
-
-
-def lead_page(lead, marks):
-    rows = "".join(f'<details class="fn-fold" data-code="{code}"><summary class="fn-fold-line"><span class="fn-fold-cell" data-col="other">'
-                   f'<span class="fn-mark fn-{mark}"></span></span></summary></details>' for code, mark in marks.items())
-    return BeautifulSoup(f'<main><p class="coverage-count">{lead}</p><div class="fn-fold-table">{rows}</div></main>', "html.parser")
-
-
-CELLS = {"function_coverage": {"date": "2026-12-01", "cells": [
-    {"code": "a", "bodies": [{"basis": "mandate"}], "source_ids": []}, {"code": "b", "bodies": [{"basis": "activity"}], "source_ids": []},
-    {"code": "c", "bodies": [], "source_ids": []}]}}
-VOCAB = {"a": {"label": "Alpha"}, "b": {"label": "Beta"}, "c": {"label": "Gamma"}}
-MARKS = {"a": "mandate", "b": "activity", "c": "not_found"}
-RIGHT = ("In Italy, 1 of these 3 functions is assigned to national bodies, and 1 more has active national work (Beta). "
-         "For the other 1, no national body is named.")
-
-
-def test_the_lead_matches_the_cells_and_the_table():
-    from scripts.check_page import coverage_lead_faults
-    assert coverage_lead_faults(lead_page(RIGHT, MARKS), CELLS, VOCAB) == []
-
-
-def test_the_lead_names_functions_in_the_order_of_the_table():
-    from scripts.check_page import coverage_lead_faults
-    cells = copy.deepcopy(CELLS)
-    cells["function_coverage"]["cells"][2]["bodies"] = [{"basis": "activity"}]
-    vocab = {"a": {"label": "Alpha", "group": "one"}, "b": {"label": "Beta", "group": "two"}, "c": {"label": "Gamma", "group": "one"}}
-    lead = "In Italy, 1 of these 3 functions is assigned to national bodies, and 2 more have active national work ({})."
-    table = {"a": "mandate", "c": "activity", "b": "activity"}  # the table draws group one, then group two
-    assert coverage_lead_faults(lead_page(lead.format("Gamma; Beta"), table), cells, vocab) == []
-    assert coverage_lead_faults(lead_page(lead.format("Beta; Gamma"), table), cells, vocab)
-
-
-@pytest.mark.parametrize("lead,marks", [
-    (RIGHT.replace("(Beta)", "(Gamma)"), MARKS),  # the wrong function named
-    (RIGHT.replace("1 more has", "2 more have"), MARKS),  # the count beside the right name
-    (RIGHT, {**MARKS, "a": "activity"}),  # the table draws an assigned function as active work
-    ("In Italy, 1 of these 3 functions is assigned to national bodies. For the other 2, no national body is named.", MARKS),
-    (RIGHT, {**MARKS, "c": "activity"}),  # the table draws no blank
-])
-def test_the_lead_check_refuses_a_count_that_does_not_match(lead, marks):
-    from scripts.check_page import coverage_lead_faults
-    assert coverage_lead_faults(lead_page(lead, marks), CELLS, VOCAB)
-
-
-@pytest.mark.parametrize("label,faults", [("<h3>Sources on record</h3>", 0), ("", 1), ("<h3>Sources</h3>", 1)])
-def test_the_source_list_under_the_check_line_is_named(label, faults):
-    from scripts.check_page import source_label_faults
-    html = f'<main><div class="srcs state-sources"><div class="how"><p>Last full check</p></div>{label}<ol><li>A</li></ol></div></main>'
-    assert len(source_label_faults(BeautifulSoup(html, "html.parser"))) == faults
-
-
-def test_every_commitment_and_proposal_instrument_has_a_status_word():
-    import json
-    from pathlib import Path
-
-    from scripts.display import status_word_errors
-    data = json.loads((Path(__file__).parents[1] / "data/aisi.json").read_text())
-    assert status_word_errors(data) == []
-    data["jurisdictions"][0].setdefault("timeline", []).append({"id": "x", "event": "commitment", "instrument": "unknown"})
-    assert len(status_word_errors(data)) == 1
-
-
-
-def test_functions_outside_the_search_do_not_count_in_the_lead_table():
-    from scripts.check_page import coverage_lead_faults
-    assert coverage_lead_faults(lead_page(RIGHT, {**MARKS, "talent": "not_found"}), CELLS, VOCAB) == []
-
-
-def test_a_lead_with_no_assigned_function_starts_with_the_active_work():
-    from scripts.check_page import coverage_lead_faults
-    cells = {"function_coverage": {"date": "2026-12-01", "cells": [c if c["code"] != "a" else {**c, "bodies": []} for c in CELLS["function_coverage"]["cells"]]}}
-    lead = "In Italy, 1 of these 3 functions has active national work (Beta). For the other 2, no national body is named."
-    assert coverage_lead_faults(lead_page(lead, {**MARKS, "a": "not_found"}), cells, VOCAB) == []
-
-
-@pytest.mark.parametrize("cites,label,faults", [(True, "Sources cited", 0), (False, "Sources on record", 0), (True, "Sources on record", 1), (False, "Sources cited", 1)])
-def test_the_source_label_follows_whether_the_page_cites(cites, label, faults):
-    from scripts.check_page import source_label_faults
-    cn = '<p>Fact<a class="cn" href="#s1">1</a></p>' if cites else ""
-    html = f'<main>{cn}<div class="srcs state-sources"><div class="how"></div><h3>{label}</h3><ol><li>A</li></ol></div></main>'
-    assert len(source_label_faults(BeautifulSoup(html, "html.parser"))) == faults
-
-
-def test_a_missing_lead_fails_and_the_table_is_still_checked():
-    from scripts.check_page import coverage_lead_faults
-    without = lambda marks: BeautifulSoup(str(lead_page(RIGHT, marks)).replace('<p class="coverage-count">' + RIGHT + "</p>", ""), "html.parser")  # noqa: E731
-    assert coverage_lead_faults(without(MARKS), CELLS, VOCAB) == ["coverage lead missing above the coverage table"]
-    assert coverage_lead_faults(without(MARKS), {**CELLS, "institute_id": "x"}, VOCAB) == []  # an institute's table has no lead
-    assert len(coverage_lead_faults(without({**MARKS, "a": "activity"}), {**CELLS, "institute_id": "x"}, VOCAB)) == 1
-
-
-def test_the_interval_oracle_reads_the_instrument_and_refuses_an_unknown_one():
-    from scripts.check_page import expected_intervals
-    institute = {"id": "i", "outputs": []}
-
-    def state(**event):
-        return {"id": "A", "status": "established", "timeline": [
-            {"id": "c", "date": "2024-01-01", "event": "commitment", **event},
-            {"id": "d", "date": "2024-01-11", "event": "designated", "instrument": "decision"}]}
-    assert expected_intervals(state(instrument="decision"), institute, "2026-01-01")[0].startswith("Decided 1 Jan 2024")
-    assert expected_intervals(state(instrument="speech"), institute, "2026-01-01")[0].startswith("Announced 1 Jan 2024")
-    assert expected_intervals(state(), institute, "2026-01-01")[0].startswith("Announced 1 Jan 2024")  # no instrument: the event's word
-    with pytest.raises(ValueError, match="no Status qualifier word"):
-        expected_intervals(state(instrument="law"), institute, "2026-01-01")
-
-
-def test_an_all_lead_must_say_assigned():
-    from scripts.check_page import coverage_lead_faults
-    cells = {"function_coverage": {"date": "2026-12-01", "cells": [{"code": "a", "bodies": [{"basis": "mandate"}], "source_ids": []}]}}
-    ok = "All 1 of these functions are assigned to national bodies."
-    assert coverage_lead_faults(lead_page(ok, {"a": "mandate"}), cells, VOCAB) == []
-    assert coverage_lead_faults(lead_page("All 1 of these functions have no national body named.", {"a": "mandate"}), cells, VOCAB)
-
+from scripts.check_page import agreement_date_faults, designation_note_faults, evidence_fold_faults, framework_order_faults, function_note_faults, key_gap_faults, shared_credit_faults
 
 def finding_page(finding, entry, section="steps"):
     shape = {"steps": '<ol class="setup-steps"><li><div class="step-body"><p class="running-text">{}</p></div></li></ol>',
@@ -186,37 +48,133 @@ def test_the_status_line_is_worked_from_the_claims():
     assert expected_evidence_status({"value": "not_found", "claim_ids": []}, quotes) == "Not found"
 
 
-def evidence_page(status, word="Active", cell="Active"):
-    return BeautifulSoup('<main><div class="state-functions"></div><details class="fn-fold" data-code="research"><summary class="fn-fold-line">'
-                         f'<span class="fn-fold-cell" data-col="institute"><span class="fn-fold-word">{cell}</span></span></summary>'
-                         '<div class="fn-fold-body ev-tray"><div class="ev-actor" data-col="institute"><div class="ev-head">'
-                         f'<p class="ev-status"><span class="fn-mark"></span><strong class="ev-word">{word}</strong>{status}</p></div></div></div></details></main>', "html.parser")
+def work_page(status, first="work", rest=("text",), code="research"):
+    def claim(cid):
+        return f'<div class="fn-claim" data-claim="{cid}"><p>{cid}</p></div>'
+    return BeautifulSoup(f'<main><section id="does"><div class="work-row" data-code="{code}"><div class="work-head"><p class="ev-status">{status}</p></div>'
+                         f'<div class="work-body">{claim(first)}<details><summary>More</summary>{"".join(claim(c) for c in rest)}</details></div></div></section></main>', "html.parser")
 
 
-def test_evidence_status_faults():
+@pytest.mark.parametrize("shown, fault", [
+    (work_page("Active since 9 Feb 2024 assigned 2 Nov 2023"), None),
+    (work_page("Active since Feb 2024 assigned 2 Nov 2023"), "the status line reads"),  # the month, not the source's day
+    (work_page("Active since 9 Feb 2024 assigned 2 Nov 2023", rest=()), "the row shows"),  # an entry is lost
+    (work_page("Active since 9 Feb 2024 assigned 2 Nov 2023", rest=("text", "work")), "the row shows"),  # an entry stands twice
+    (work_page("Active since 9 Feb 2024 assigned 2 Nov 2023", first="text", rest=("work",)), "expected work first"),
+    (work_page("", code="talent"), "Functions has the rows"),
+])
+def test_what_the_institute_does_follows_its_entries(shown, fault):
     from scripts.check_page import evidence_status_faults
-    quotes = evidence_quotes(("work", "activity", "2024-02-09", False))
-    institute = {"functions": [{"code": "research", "value": "activity", "claim_ids": ["work"], "since": "2024-02-09"}]}
-    assert evidence_status_faults(evidence_page(' <span class="ev-dates">since 9 Feb 2024</span>'), institute, quotes) == []
-    assert evidence_status_faults(evidence_page(' <span class="ev-dates">since Feb 2024</span>'), institute, quotes)  # month, not the source's day
-    assert evidence_status_faults(evidence_page(' <span class="ev-dates">since 9 Feb 2024</span>', cell="Assigned"), institute, quotes)
-    wrong = {"functions": [{**institute["functions"][0], "since": "2025-01-01"}]}  # a wrong generated date: the line follows the claims
-    assert evidence_status_faults(evidence_page(' <span class="ev-dates">since 1 Jan 2025</span>'), wrong, quotes)
-    page = evidence_page(' <span class="ev-dates">since 9 Feb 2024</span>')
-    page.select_one(".ev-actor").decompose()
-    assert evidence_status_faults(page, institute, quotes)  # a missing block
-    page = evidence_page(' <span class="ev-dates">since 9 Feb 2024</span>')
-    page.select_one(".ev-head").append(copy.copy(page.select_one(".ev-status")))
-    assert evidence_status_faults(page, institute, quotes)  # two status lines
-    blank = {"functions": [{"code": "research", "value": "not_found", "claim_ids": []}]}
-    page = evidence_page("")
-    page.select_one(".ev-actor").decompose()
-    assert evidence_status_faults(page, blank, quotes) == []  # no entries, not Model testing: no block, rightly
-    page = evidence_page(' <span class="ev-dates">since 9 Feb 2024</span>')
-    fold = page.select_one("details.fn-fold")
-    fold.name = "div"
-    fold.select_one(".ev-tray").decompose()
-    assert evidence_status_faults(page, institute, quotes)  # a coded row drawn without its fold
+    quotes = {cid: {**q, "source": {"id": "s", "title": "T"}} for cid, q in evidence_quotes(("text", "mandate", "2023-11-02", False), ("work", "activity", "2024-02-09", False)).items()}
+    for block in shown.select(".fn-claim"):
+        block.append(BeautifulSoup('<div class="quote-excerpt" data-source-id="s"><p class="quote-source">T</p></div>', "html.parser"))
+    institute = {"functions": [{"code": "research", "value": "both", "claim_ids": ["text", "work"], "since": "2024-02-09", "newest": "work"}, {"code": "talent", "value": "not_found", "claim_ids": []}]}
+    faults = evidence_status_faults(shown, institute, quotes)
+    assert faults == [] if fault is None else fault in " ".join(faults), faults
+
+
+WHO_VOCAB = {"research": {"group": "science", "label": "Research"}, "enforcement": {"group": "rules", "label": "Enforcement"}}
+WHO_RECORD = {"id": "FR", "name": "France", "eu_member": True, "claims": [{"id": "c1", "text": "It leads the programme.", "citations": {"text": ["s1"]}}], "function_coverage": {"cells": [
+    {"code": "research", "searched": "Two sites.", "note": "It has two sites.", "citations": {"note": ["s2"]},
+     "bodies": [{"id": "b1", "name": "Centre national", "name_en": "National Centre", "short": "CN", "basis": "activity", "claim_id": "c1", "website": "https://cn.example/"}]},
+    {"code": "enforcement", "bodies": [], "pending_law": {"note": "A bill would name it.", "named_bodies": [{"name": "Regulator"}]}}]}}
+WHO_INSTITUTE = {"short_name": "FRA", "functions": [{"code": "research", "value": "not_found"}, {"code": "enforcement", "value": "mandate"}]}
+WHO_OFFICE = {"functions": [{"code": "research", "value": "not_found"}, {"code": "enforcement", "value": "activity", "claim_ids": ["e1", "e2"], "newest": "e1"}],
+              "claims": [{"id": "e1", "text": "It fined one firm.", "citations": {"text": ["s4"]}}, {"id": "e2", "text": "It opened a case.", "lead": True, "citations": {"text": ["s5"]}}]}
+
+
+def who_cite(source):
+    return f'<span class="cites"><a class="cn" data-source-id="{source}" href="#">1</a></span>'
+
+
+WHO_PAGE = f"""<main><div id="fn-enforcement"></div><section id="coverage"><p class="who-legend">Active Assigned Not found Pending law</p><div class="who-box"><button class="who-toggle">Show</button>
+<table class="who-table"><thead><tr><th>Function</th><th>FRA</th><th>Other national bodies</th><th>EU AI Office</th><th>AISIs with this role</th></tr></thead><tbody>
+<tr data-code="research"><th>Research</th><td data-col="institute" data-label="FRA"></td><td data-col="other" data-label="Other national bodies">
+<p class="who-name" data-body="b1"><span class="fn-mark fn-activity"></span><a href="https://cn.example/">National Centre (CN)</a> <span>Active</span></p>
+<div class="who-said">It leads the programme.{who_cite("s1")}<details class="quote" data-quote-claim="c1"></details></div>
+<p class="who-cell">It has two sites.{who_cite("s2")}</p><details class="who-checked"><summary>What we checked</summary><p>Two sites.</p></details></td>
+<td data-col="office" data-label="EU AI Office"><span class="who-word">Not found</span></td><td data-col="peer" data-label="AISIs with this role"></td></tr>
+<tr data-code="enforcement"><th>Enforcement</th><td data-col="institute" data-label="FRA"><span class="fn-mark fn-mandate"></span><span class="who-word">Assigned</span><a href="#fn-enforcement">See the evidence</a></td>
+<td data-col="other" data-label="Other national bodies"><div class="who-pending"><span>Pending law</span> Regulator A bill would name it.{who_cite("s3")}</div></td>
+<td data-col="office" data-label="EU AI Office"><span class="fn-mark fn-activity"></span><span class="who-word">Active</span><p class="who-said">It opened a case.{who_cite("s5")}</p></td>
+<td data-col="peer" data-label="AISIs with this role"></td></tr></tbody></table></div></section></main>"""
+
+
+@pytest.mark.parametrize("old, new, fault", [
+    ("", "", None),
+    ("National Centre (CN)", "CN", "does not give 'National Centre' in full"),
+    ("<span>Active</span></p>", "<span>Assigned</span></p>", "in full with Active"),
+    ("fn-mark fn-activity", "fn-mark fn-mandate", "National Centre has the mark"),
+    ("https://cn.example/", "https://example.org/", "does not lead to its own site"),
+    ("It leads the programme.", "It leads.", "has the sentence"),
+    (who_cite("s1"), "", "National Centre cites []"),
+    ('data-quote-claim="c1"', 'data-quote-claim="c2"', "without the quotation"),
+    ("It has two sites.", "It has three.", "the cell's note has the sentence"),
+    ("who-cell", "other", "the cell's own note does not follow"),
+    ("Pending law</span>", "Assigned</span>", "the pending law is not told"),
+    (who_cite("s3"), "", "the pending law is not told"),
+    ('<div class="who-pending">', '<span class="who-word who-none">Not found</span><div class="who-pending">', "'Not found' stands 1 times"),
+    ('href="#fn-enforcement"', 'href="#fn-research"', "does not lead to its evidence"),
+    ("fn-mark fn-mandate", "fn-mark fn-activity", "the institute has the mark"),
+    ('<span class="who-word">Active</span>', '<span class="who-word">Assigned</span>', "the EU AI Office's cell reads"),
+    ("It opened a case.", "It fined one firm.", "the EU AI Office has the sentence"),
+    ("<p>Two sites.</p>", "<p>One site.</p>", "what was read does not follow"),
+    ("<th>EU AI Office</th>", "<th>Brussels</th>", "the column heads read"),
+    ("<th>Research</th>", "<th>Enforcement</th>", "the row is labelled"),
+    ('data-label="FRA"', 'data-label="Other national bodies"', "on a phone the columns read"),
+    ("who-toggle", "other", "no one button"),
+    ("Not found Pending law</p>", "Not found</p>", "the legend reads"),
+    ('data-code="research"', 'data-code="talent"', "the table's rows are"),
+    ('class="who-table"', 'class="other"', "0 tables of who does what"),
+])
+def test_the_table_of_who_does_what_follows_the_record(old, new, fault):
+    from scripts.check_page import who_table_faults
+    assert old in WHO_PAGE
+    faults = who_table_faults(BeautifulSoup(WHO_PAGE.replace(old, new, 1) if old else WHO_PAGE, "html.parser"), WHO_RECORD, WHO_INSTITUTE, WHO_OFFICE, WHO_VOCAB)
+    assert faults == [] if fault is None else fault in " ".join(faults), faults
+
+
+def test_a_note_stands_in_its_own_row():
+    from scripts.check_page import who_table_faults
+    office = {**WHO_OFFICE, "function_notes": [{"code": "research", "text": "It may fund some."}]}
+    note = '<p class="fn-office-note">It may fund some.<span class="cites">3</span></p></td>'
+    right = WHO_PAGE.replace('<span class="who-word">Not found</span></td>', '<span class="who-word">Not found</span>' + note)
+    wrong = WHO_PAGE.replace(who_cite("s5") + "</p></td>", who_cite("s5") + "</p>" + note)
+    faults = [who_table_faults(BeautifulSoup(page, "html.parser"), WHO_RECORD, WHO_INSTITUTE, office, WHO_VOCAB) for page in (right, wrong)]
+    assert faults[0] == [] and len(faults[1]) == 2 and all("the office's notes read" in f for f in faults[1]), faults
+
+
+def test_the_peer_column_counts_established_national_institutes():
+    from scripts.check_page import peer_count_faults, state_page
+    states = [("FR", "established"), ("GB", "established"), ("DE", "planned"), ("AT", "none_identified")]
+    data = {"jurisdictions": [{"id": c, "status": s, "institute_id": c.lower() if c != "AT" else None} for c, s in states],
+            "institutes": [{"id": c.lower(), "jurisdiction_id": c, "functions": [{"code": "research", "value": "activity"}]} for c, _ in states[:3]]}
+    page = '<main><section id="coverage"><div class="who-box"><table><tr data-code="research"><td class="who-peer">{} {}</td></tr></table><p class="who-count">The {} national institutes on record</p></div></section></main>'
+
+    def faults(said, example, state="AT", count=2):
+        link = f'<a href="{state_page(example).rsplit("/", 1)[-1]}">Example</a>' if example else ""
+        return peer_count_faults(BeautifulSoup(page.format(said, link, count), "html.parser"), data, next(j for j in data["jurisdictions"] if j["id"] == state))
+    assert faults("2 of 2", "GB") == [] and faults("2 of 2", None, "FR") == []
+    assert "the records give 2 of 2" in faults("3 of 3", "GB")[0]  # a planned institute counted
+    assert "no other institute" in faults("2 of 2", "DE")[0]
+    assert "is missing" in faults("2 of 2", None)[0]
+    assert "beside the own institute" in faults("2 of 2", "GB", "DE")[0]  # a planned institute has the role too
+    assert "does not count 2 institutes" in faults("2 of 2", "GB", count=3)[0]
+
+
+@pytest.mark.parametrize("count, entries, link, whole, fault", [
+    (5, 5, None, 5, None), (6, 5, ("All 6 publications", "gb"), 6, None),
+    (6, 6, ("All 6 publications", "gb"), 6, "expected the newest of 6"), (6, 5, None, 6, "no link"), (5, 5, ("All 5 publications", "gb"), 5, "but a link"),
+    (6, 5, ("All 6 publications", "gb"), 7, "the whole list holds 7"), (6, 5, ("All 6 publications", "fr"), 6, "leads to"),
+])
+def test_publications_shows_five_and_links_the_rest(count, entries, link, whole, fault):
+    from collections import Counter
+    from scripts.check_page import publications_faults
+    rows = "".join(f'<li class="publication-row" data-lineage="w{n}"></li>' for n in range(entries))
+    more = f'<a href="../publications.html#institute={link[1]}">{link[0]}</a>' if link else ""
+    faults = publications_faults(BeautifulSoup(f'<main><section id="outputs"><ol>{rows}</ol>{more}</section></main>', "html.parser"),
+                                 [{"lineage": f"w{n}"} for n in range(count)], {"id": "gb"}, Counter({"gb": whole}))
+    assert faults == [] if fault is None else fault in " ".join(faults), faults
 
 
 def test_a_function_quote_names_its_source():
@@ -227,8 +185,8 @@ def test_a_function_quote_names_its_source():
     quotes = {"work": {"claim": {"basis": "activity"}, "source": {"id": "s", "title": "T", "publisher": "P"}, "day": "2024"}}
 
     def page(line):
-        return BeautifulSoup('<div class="state-functions"><div class="claim fn-claim" data-claim="work"><details class="quote"><div class="quote-body">'
-                             f'<div class="quote-excerpt" data-source-id="s">{line}</div></div></details></div></div>', "html.parser")
+        return BeautifulSoup('<main><section id="does"><div class="claim fn-claim" data-claim="work"><details class="quote"><div class="quote-body">'
+                             f'<div class="quote-excerpt" data-source-id="s">{line}</div></div></details></div></section></main>', "html.parser")
     shown = '<p class="quote-source"><span class="meta-item">T</span><span class="sep-gap"> </span><span class="meta-item">P</span></p>'
     assert evidence_status_faults(page(shown), {"functions": []}, quotes) == []
     assert evidence_status_faults(page(""), {"functions": []}, quotes)  # no source line
@@ -344,17 +302,13 @@ def test_the_eu_framework_opens_with_the_institute(page, bodies, institute, faul
     assert faults == [] if fault is None else len(faults) == 1 and fault in faults[0]
 
 
-ROW = '<div class="state-functions">{before}<details class="fn-fold" id="fn-x"><summary>Model testing</summary><div class="fn-fold-body">{body}</div></details></div>'
+ROW = '<main><section id="does"><details><summary>More evidence (2)</summary>{}</details></section></main>'
 
 
 @pytest.mark.parametrize("html, fault", [
-    (ROW.format(before='<button class="info">i</button>', body='<details class="quote"><summary>Quote</summary><p>Text</p></details>'), None),
-    (ROW.format(before="", body='<p hidden="until-found">Text</p>'), None),
-    (ROW.format(before='<button class="cite-group">2,3</button>', body='<p>Text<button class="cite-group">13,14</button></p>'), None),
-    (ROW.format(before="<button>Show all evidence</button>", body="<p>Text</p>"), "a control over the evidence rows"),
-    (ROW.format(before="", body=""), "opens on no text"),
-    (ROW.format(before="", body="<p>Text</p><p hidden>More</p>"), "hides evidence from find-in-page"),
-    ('<div class="state-functions"><div class="fn-fold" id="fn-x"><div class="fn-fold-body">Text</div></div></div>', "no native disclosure"),
+    (ROW.format('<p hidden="until-found">Text</p>'), None),
+    (ROW.format(""), "opens on no text"),
+    (ROW.format("<p>Text</p><p hidden>More</p>"), "hides evidence from find-in-page"),
 ])
 def test_evidence_rows_stay_findable(html, fault):
     faults = evidence_fold_faults(BeautifulSoup(html, "html.parser"))
@@ -370,3 +324,101 @@ def test_members_and_the_parent_body_link_to_their_sites():
     assert body_link_faults(BeautifulSoup(page.format('<a href="https://d.example/">D</a>'), "html.parser"), institute) == []
     assert body_link_faults(BeautifulSoup(page.format("D"), "html.parser"), institute) == ["D is not linked to its site https://d.example/"]
     assert body_link_faults(BeautifulSoup("<main></main>", "html.parser"), None) == []
+
+
+def noted(kind, text, source):
+    return f'<p class="{kind}">{text}<span class="cites"><a class="cn" data-source-id="{source}">1</a></span></p>'
+
+
+OWN, OFFICE_NOTE = noted("fn-own-note", "It may set one up.", "s"), noted("fn-office-note", "It may open one.", "o")
+
+
+@pytest.mark.parametrize(("page", "right"), [
+    (OWN + OFFICE_NOTE, True), (OWN, False), (OFFICE_NOTE, False), (OWN + OFFICE_NOTE + OWN, False), (OWN + OFFICE_NOTE + OFFICE_NOTE, False),
+    (OWN.replace("may", "will") + OFFICE_NOTE, False), (OWN.replace('id="s"', 'id="x"') + OFFICE_NOTE, False), (OWN + OFFICE_NOTE.replace('id="o"', 'id="x"'), False),
+])
+def test_every_function_note_stands_once_with_its_own_sources(page, right):
+    record = {"id": "FR", "status": "established", "eu_member": True, "function_coverage": {"cells": [{"code": "b", "bodies": []}]}}
+    own = {**WHO_INSTITUTE, "function_notes": [{"code": "a", "text": "It may set one up.", "citations": {"text": ["s"]}}]}
+    office = {"functions": [], "function_notes": [{"code": "b", "text": "It may open one.", "citations": {"text": ["o"]}}, {"code": "a", "text": "On a function the table has no row for."}]}
+    assert (function_note_faults(BeautifulSoup(f"<main>{page}</main>", "html.parser"), record, own, office) == []) == right
+
+
+def named(body, source, text="A decree names it."):
+    return f'<p class="designation-note" data-authority-note="{body}">{text}<span class="cites"><a class="cn" data-source-id="{source}">1</a></span></p>'
+
+
+def role_lines(first="", second="", elsewhere="", above=""):
+    """x and y hold the first role, x and z the second."""
+    held = lambda *bodies: "".join(f'<span class="authority" data-authority="{body}">{body}</span>' for body in bodies)  # noqa: E731
+    return f'<ul class="authority-roles"><li>{above}{held("x", "y")}{first}</li><li>{held("x", "z")}{second}</li></ul><section id="news">{elsewhere}</section>'
+
+
+@pytest.mark.parametrize(("page", "right"), [
+    (role_lines(named("x", "s") + named("y", "t")), True),  # one wording, two sources
+    (role_lines(named("x", "t") + named("y", "s")), False), (role_lines(named("x", "s")), False), (role_lines(named("x", "s") + named("y", "t", "It names it.")), False),
+    (role_lines(named("x", "s") + named("y", "t"), elsewhere=named("y", "t")), False),  # a copy elsewhere
+    (role_lines(named("x", "s") + named("y", "t"), named("z", "s")), False),  # a note the record does not have
+    (role_lines(named("y", "t"), named("x", "s")), False),  # under the second line that names its body
+    (role_lines(named("x", "s"), named("y", "t")), False),  # under a line that does not name it
+    (role_lines(named("x", "s"), elsewhere=named("y", "t")), False),  # in another section
+    (role_lines(named("y", "t"), above=named("x", "s")), False),  # in the right line, above its names
+])
+def test_every_designation_note_stands_once_under_its_first_role_line(page, right):
+    bodies = [{"id": body, "kind": "ai_act_authority", "designation_note": "A decree names it.", "citations": {"designation_note": [source]}} for body, source in (("x", "s"), ("y", "t"))]
+    record = {"id": "FR", "status": "established", "related_bodies": [*bodies, {"id": "z", "kind": "ai_act_authority"}]}
+    assert (designation_note_faults(BeautifulSoup(f"<main>{page}</main>", "html.parser"), record) == []) == right
+
+
+def test_each_agreement_says_what_its_own_date_is():
+    line = '<div class="partner-line"><p class="partner-name">{}</p><p class="running-text"><span class="value-line">Tests models.</span> <span class="qualifiers">{} 5 May 2026<span class="cites">1</span></span></p></div>'
+    institute = {"agreements": [{"counterparty": "A", "scope": "Tests models.", "state": "signed", "date": "2026-05-05", "date_basis": "announced"},
+                                {"counterparty": "B", "scope": "Tests models.", "state": "signed", "date": "2026-05-05"}]}
+
+    def faults(first, second, extra=""):
+        return agreement_date_faults(BeautifulSoup(f'<main><section id="partners">{line.format("A", first)}{line.format("B", second)}{extra}</section></main>', "html.parser"), institute)
+    assert faults("Signed by", "Signed") == []
+    assert len(faults("Signed", "Signed by")) == 2  # one text, one date: only the two words are swapped
+    assert len(faults("Signed", "Signed", "<p>Signed by 5 May 2026</p>")) == 1  # said elsewhere
+    assert len(faults("Signed", "Signed by", "<button>A</button><button>B</button>")) == 2  # a button that controls no line names none
+
+
+@pytest.mark.parametrize("label,faults", [("<h3>Sources on record</h3>", 0), ("", 1), ("<h3>Sources</h3>", 1)])
+def test_the_source_list_under_the_check_line_is_named(label, faults):
+    from scripts.check_page import source_label_faults
+    html = f'<main><div class="srcs state-sources"><div class="how"><p>Last full check</p></div>{label}<ol><li>A</li></ol></div></main>'
+    assert len(source_label_faults(BeautifulSoup(html, "html.parser"))) == faults
+
+
+def test_every_commitment_and_proposal_instrument_has_a_status_word():
+    import json
+    from pathlib import Path
+
+    from scripts.display import status_word_errors
+    data = json.loads((Path(__file__).parents[1] / "data/aisi.json").read_text())
+    assert status_word_errors(data) == []
+    data["jurisdictions"][0].setdefault("timeline", []).append({"id": "x", "event": "commitment", "instrument": "unknown"})
+    assert len(status_word_errors(data)) == 1
+
+
+@pytest.mark.parametrize("cites,label,faults", [(True, "Sources cited", 0), (False, "Sources on record", 0), (True, "Sources on record", 1), (False, "Sources cited", 1)])
+def test_the_source_label_follows_whether_the_page_cites(cites, label, faults):
+    from scripts.check_page import source_label_faults
+    cn = '<p>Fact<a class="cn" href="#s1">1</a></p>' if cites else ""
+    html = f'<main>{cn}<div class="srcs state-sources"><div class="how"></div><h3>{label}</h3><ol><li>A</li></ol></div></main>'
+    assert len(source_label_faults(BeautifulSoup(html, "html.parser"))) == faults
+
+
+def test_the_interval_oracle_reads_the_instrument_and_refuses_an_unknown_one():
+    from scripts.check_page import expected_intervals
+    institute = {"id": "i", "outputs": []}
+
+    def state(**event):
+        return {"id": "A", "status": "established", "timeline": [
+            {"id": "c", "date": "2024-01-01", "event": "commitment", **event},
+            {"id": "d", "date": "2024-01-11", "event": "designated", "instrument": "decision"}]}
+    assert expected_intervals(state(instrument="decision"), institute, "2026-01-01")[0].startswith("Decided 1 Jan 2024")
+    assert expected_intervals(state(instrument="speech"), institute, "2026-01-01")[0].startswith("Announced 1 Jan 2024")
+    assert expected_intervals(state(), institute, "2026-01-01")[0].startswith("Announced 1 Jan 2024")  # no instrument: the event's word
+    with pytest.raises(ValueError, match="no Status qualifier word"):
+        expected_intervals(state(instrument="law"), institute, "2026-01-01")

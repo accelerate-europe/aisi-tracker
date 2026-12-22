@@ -411,9 +411,9 @@ def test_evidence_renderer_status_lines_and_entries():
     import subprocess
 
     source = (Path(__file__).resolve().parents[1] / 'site/index.html').read_text()
-    renderer = source[source.index('  // One evidence renderer (owner, 17 Dec 2026'):source.index("  // The functions fold table (owner, 16, 17")]
+    renderer = source[source.index('  // One evidence renderer (owner, 17 Dec 2026'):source.index("  function fnGroups(")]
     renderer += source[source.index('  // A date once (owner, 16 Dec 2026, item 36'):source.index('  function fnEntry(')]
-    renderer += source[source.index('  // A short view (a hover card'):source.index("  // A state page's card reads the row's own opened evidence")]
+    renderer += source[source.index('  // A short view (a hover card'):source.index("  // The external marker is one drawn arrow")]
     renderer += source[source.index('  var FN_EARLIER'):source.index('  // Testing and access, one home')]
     renderer += source[source.index('  function separated('):source.index('\n  }\n', source.index('  function separated(')) + 4]
     dates = source[source.index('  var MON ='):source.index('  // A date inside running text')]
@@ -485,18 +485,16 @@ for(const [ids,want] of [[['m','a1'],['a1','m']],[['m','m2','a2','a1'],['a1','a2
 
 def test_only_the_renderer_makes_evidence_markup():
     """One renderer for every view (owner, 17 Dec 2026, answers 70 to 73): the elements that carry a function's evidence (status
-    lines, blocks, lines, entries, the earlier fold) are made only inside it. A state page's hover card for a cell with
-    no block writes that cell's own word as its status line; everything else it shows is cloned from the saved rows."""
+    lines, blocks, lines, entries, the earlier fold) are made only inside it."""
     import re
 
     source = (Path(__file__).resolve().parents[1] / "site/index.html").read_text()
-    renderer = (source.index("  // One evidence renderer (owner, 17 Dec 2026"), source.index("  // The functions fold table (owner, 16, 17"))
-    card = (source.index("  function stateCellCard("), source.index("  function bindArrow("))
+    renderer = (source.index("  // One evidence renderer (owner, 17 Dec 2026"), source.index("  function fnGroups("))
     evidence = {"ev-status", "ev-word", "ev-actor", "ev-head", "ev-line", "ev-entry", "fn-claim", "fn-earlier"}  # not the layout boxes (ev-tray, ev-lines)
     made = [(m.start(), set(" ".join(re.findall(r'"([^"]*)"', m.group(2))).split() if m.group(2) else m.group(1).split()) & evidence)
             for m in re.finditer(r'el\("[a-z0-9]+", "([^"]*)"|classList\.add\(("[^)]*)\)', source)]
     outside = [(source.count("\n", 0, at) + 1, sorted(classes)) for at, classes in made
-               if classes and not renderer[0] <= at < renderer[1] and not (card[0] <= at < card[1] and classes <= {"ev-status", "ev-word"})]
+               if classes and not renderer[0] <= at < renderer[1]]
     assert outside == []
     assert {"ev-line", "fn-claim", "ev-status"} <= set().union(*(classes for at, classes in made if renderer[0] <= at < renderer[1]))
 
