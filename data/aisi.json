@@ -18781,7 +18781,6 @@
         "sg-mddi-ai-incidents-2026",
         "sg-sac-ai-management-2025",
         "sg-aivf-tester-accreditation",
-        "sg-sal-ai-law-reform-2020",
         "sg-pdpc-ai-governance",
         "sg-mddi-pq-access-2026",
         "sg-mddi-ai-risk-thresholds-2026"
@@ -18920,17 +18919,6 @@
           ],
           "kind": "other",
           "id": "related_bodies-342fa89445084d76bab8805c8dbcebd1"
-        },
-        {
-          "name": "Singapore Academy of Law, Law Reform Committee",
-          "website": "https://sal.org.sg/",
-          "role": "It set up a subcommittee to make recommendations on applying the law to AI systems.",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "sg-sal-ai-law-reform-2020"
-          ],
-          "kind": "other",
-          "id": "related_bodies-d062a0cae5bf4192816bfb8d477b6db9"
         }
       ],
       "function_coverage": {
@@ -18944,14 +18932,16 @@
                 "body_id": "related_bodies-5d3fd4591c784b529b8b7dba5b0d9351",
                 "name": "Infocomm Media Development Authority",
                 "basis": "activity",
-                "short": "IMDA"
+                "short": "IMDA",
+                "note": "With Humane Intelligence, it ran a 2024 safety exercise in which more than 350 participants tested four large language models for cultural bias."
               },
               {
                 "id": "bodies-c70abe11b93043e0bc7b1e84d965e630",
                 "body_id": "related_bodies-37463dff20ab4e7d95578a3a5092ca03",
                 "name": "Government Technology Agency of Singapore",
                 "basis": "activity",
-                "short": "GovTech"
+                "short": "GovTech",
+                "note": "In August 2025, it published tests of 28 AI models for safety, robustness and fairness, including whether they refuse harmful requests."
               }
             ],
             "source_ids": [
@@ -18967,40 +18957,46 @@
                 "body_id": "related_bodies-5d3fd4591c784b529b8b7dba5b0d9351",
                 "name": "Infocomm Media Development Authority",
                 "basis": "activity",
-                "short": "IMDA"
+                "short": "IMDA",
+                "note": "Its October 2026 starter kit sets out four steps for testing AI agents, from identifying risks such as unauthorised actions to continuous monitoring."
               },
               {
                 "id": "bodies-d7ec5b2e04554ce490db817efc7e9012",
                 "body_id": "related_bodies-bb17f1dd16ac4a589145e6c291452bdb",
                 "name": "AI Verify Foundation",
-                "basis": "mandate"
+                "basis": "both",
+                "note": "With the Infocomm Media Development Authority, it launched a 2025 pilot to set out emerging good practice in testing generative AI applications."
               },
               {
                 "id": "bodies-33598eb3a01e4de6b04d5440b67075bf",
                 "body_id": "related_bodies-37463dff20ab4e7d95578a3a5092ca03",
                 "name": "Government Technology Agency of Singapore",
                 "basis": "activity",
-                "short": "GovTech"
+                "short": "GovTech",
+                "note": "With researchers from the Singapore University of Technology and Design, it developed a test of AI safety in Singlish, Chinese, Malay and Tamil."
               },
               {
                 "id": "bodies-e75a510f1daf487f8b65e59f6b953ac7",
                 "body_id": "related_bodies-1e5a3b5c96bd4cba94fc52fce02708ea",
                 "name": "Cyber Security Agency of Singapore",
                 "basis": "activity",
-                "short": "CSA"
+                "short": "CSA",
+                "note": "Its October 2026 handbook gives security practitioners and developers a method for assessing the security of AI coding assistants."
               },
               {
                 "id": "bodies-16c2e237eb5647c0b47db5a68afa3479",
                 "body_id": "related_bodies-14bb18ab487a467e8b4d77c59889d00f",
                 "name": "Competition and Consumer Commission of Singapore",
                 "basis": "activity",
-                "short": "CCS"
+                "short": "CCS",
+                "note": "With the Infocomm Media Development Authority, it developed a toolkit that can test how explainable and fair some types of AI model are."
               },
               {
                 "id": "bodies-aaf9d467d3a14c3f98e5e0935aeec18e",
                 "body_id": "related_bodies-3ea9bfcddc274a079f36d03eea1945b1",
                 "name": "AI Singapore",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its test suite SEA-HELM assesses large language models in Southeast Asian languages, with safety as one of its five main areas."
               }
             ],
             "source_ids": [
@@ -19009,7 +19005,9 @@
               "sg-govtech-rabakbench",
               "sg-csa-coding-handbook-2026",
               "sg-ccs-aim-toolkit-2025",
-              "sg-aisg-sea-helm"
+              "sg-aisg-sea-helm",
+              "sg-imda-ai",
+              "sg-govtech-rabakbench-blog"
             ]
           },
           {
@@ -19019,21 +19017,24 @@
                 "id": "bodies-5d6b4350b94e422c9e6f2c0d95fbeac5",
                 "body_id": "related_bodies-3ea9bfcddc274a079f36d03eea1945b1",
                 "name": "AI Singapore",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It supports research that mitigates the risks of AI by promoting fairness, accountability, transparency, ethics and safety."
               },
               {
                 "id": "bodies-3ef3b3a5b803428b9884c47ae7c36beb",
                 "body_id": "related_bodies-1e5a3b5c96bd4cba94fc52fce02708ea",
                 "name": "Cyber Security Agency of Singapore",
                 "basis": "activity",
-                "short": "CSA"
+                "short": "CSA",
+                "note": "In July 2024, its research office and AI Singapore launched a competition to find ways of protecting large language models against jailbreaking attacks."
               },
               {
                 "id": "bodies-86d026cbc7c8431ab1e701af6f5d4c6f",
                 "body_id": "related_bodies-14bb18ab487a467e8b4d77c59889d00f",
                 "name": "Competition and Consumer Commission of Singapore",
                 "basis": "activity",
-                "short": "CCS"
+                "short": "CCS",
+                "note": "Its November 2026 study examined market power in AI markets, anti-competitive practices that use AI, and the risks of AI to consumers."
               }
             ],
             "source_ids": [
@@ -19050,34 +19051,39 @@
                 "body_id": "related_bodies-5d3fd4591c784b529b8b7dba5b0d9351",
                 "name": "Infocomm Media Development Authority",
                 "basis": "activity",
-                "short": "IMDA"
+                "short": "IMDA",
+                "note": "Its 2026 framework guides organisations that deploy AI agents, for example on limiting what agents can do, and holds humans ultimately accountable."
               },
               {
                 "id": "bodies-cb48e5e01e9943a2a23df9d9b85fd539",
                 "body_id": "related_bodies-bb17f1dd16ac4a589145e6c291452bdb",
                 "name": "AI Verify Foundation",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "With the Infocomm Media Development Authority, it developed the 2024 governance framework for generative AI, whose draft gave practical suggestions to model developers and policymakers."
               },
               {
                 "id": "bodies-f333ab877b4e4a30938edf44bc161c97",
                 "body_id": "related_bodies-1e5a3b5c96bd4cba94fc52fce02708ea",
                 "name": "Cyber Security Agency of Singapore",
                 "basis": "activity",
-                "short": "CSA"
+                "short": "CSA",
+                "note": "Its 2024 guidelines help system owners secure AI throughout its lifecycle, and a 2025 addition covers the greater autonomy of AI agents."
               },
               {
                 "id": "bodies-528ce630f94a4ee8835d22b93b1d6515",
                 "body_id": "related_bodies-342fa89445084d76bab8805c8dbcebd1",
                 "name": "Personal Data Protection Commission",
                 "basis": "activity",
-                "short": "PDPC"
+                "short": "PDPC",
+                "note": "Its July 2026 guidelines explain how personal data can be collected and used to develop generative AI models."
               },
               {
                 "id": "bodies-a304559405924e2a86cdb8d0e4951a91",
                 "body_id": "related_bodies-14bb18ab487a467e8b4d77c59889d00f",
                 "name": "Competition and Consumer Commission of Singapore",
                 "basis": "activity",
-                "short": "CCS"
+                "short": "CCS",
+                "note": "Its eight principles of November 2026 encourage businesses to develop and deploy AI in ways that promote competition, fairness, transparency and consumer trust."
               }
             ],
             "note": "The Ministry of Health and the Ministry of Law are not listed because their guidance covers AI in healthcare and in legal services.",
@@ -19089,7 +19095,8 @@
               "sg-pdpc-genai-guidelines-2026",
               "sg-ccs-ai-market-study-2026",
               "sg-moh-ai-healthcare",
-              "sg-mlaw-genai-guide-2026"
+              "sg-mlaw-genai-guide-2026",
+              "sg-csa-coding-handbook-2026"
             ]
           },
           {
@@ -19121,20 +19128,13 @@
           },
           {
             "code": "policy_advice",
-            "bodies": [
-              {
-                "id": "bodies-1ef1465c79aa432db32e9e93d40eb97e",
-                "body_id": "related_bodies-d062a0cae5bf4192816bfb8d477b6db9",
-                "name": "Singapore Academy of Law, Law Reform Committee",
-                "basis": "mandate"
-              }
-            ],
+            "bodies": [],
             "note": "The National AI Council is not listed because it sets strategic direction, nor is the Advisory Council on the Ethical Use of AI and Data, because its published membership is for the term 2022-2025.",
             "source_ids": [
-              "sg-sal-ai-law-reform-2020",
               "sg-mddi-pq-access-2026",
               "sg-pdpc-ai-governance"
-            ]
+            ],
+            "searched": "The digital ministry's answers in parliament, the privacy commission's page on AI governance and the Law Reform Committee's reports on AI; searches for a body that advises the government on AI."
           },
           {
             "code": "incident_response",
@@ -21072,34 +21072,39 @@
                 "body_id": "related_bodies-b99e96dc6b88504faf9248e18a9b61eb",
                 "name": "AI Product and System Evaluation Center (AIEC)",
                 "basis": "activity",
-                "claim_id": "claims-224d4c07a01a4cc4893ad07fba5c96c9"
+                "claim_id": "claims-224d4c07a01a4cc4893ad07fba5c96c9",
+                "note": "By the end of September 2026 it had published test results for 203 open-source language models, including on Chinese, social studies and Taiwanese values."
               },
               {
                 "id": "bodies-956caf3b39b44ee8b8001649c36bdbed",
                 "body_id": "related_bodies-ad99656201255d8690cf43829abf205b",
                 "name": "National Institute of Cyber Security (NICS)",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "In May 2026 it reported that neither of two AI agent tools it tested could withstand all three of the attack scenarios used."
               },
               {
                 "id": "bodies-fa26104fda97457d9a432467f0bc59b5",
                 "body_id": "related_bodies-3fe811b6688847379fa947bdd006af7f",
                 "name": "Industrial Technology Research Institute",
                 "basis": "activity",
-                "short": "ITRI"
+                "short": "ITRI",
+                "note": "By May 2026 it had helped with more than 110 tests of AI models, mostly for companies, including large language models and customer service systems."
               },
               {
                 "id": "bodies-a9096cabc81f4d39a916d6a55ffcf088",
                 "body_id": "related_bodies-edcf4d540a6a46df9fee7dfa2dbe5661",
                 "name": "Research Institute for Democracy, Society and Emerging Technology",
                 "basis": "activity",
-                "short": "DSET"
+                "short": "DSET",
+                "note": "In 2026 it tested ChatGPT-5.2 and Gemini 3 with 400 terms in English and Chinese and found bias from Chinese censorship in the Chinese answers."
               },
               {
                 "id": "bodies-7c4db55e280b4c7e9cc6d3e6a9c859ea",
                 "body_id": "related_bodies-851251ea0a9543a1bc0f6e53b49d91ec",
                 "name": "Telecom Technology Center",
                 "basis": "activity",
-                "short": "TTC"
+                "short": "TTC",
+                "note": "In 2025 it applied its method for testing the safety of AI models to one case in the medical field."
               }
             ],
             "source_ids": [
@@ -21107,7 +21112,9 @@
               "tw-r6-nics-deepseek",
               "tw-itri-ai-testing-2026",
               "tw-dset-sanitized-corpus-2026",
-              "tw-ttc-annual-report-2025"
+              "tw-ttc-annual-report-2025",
+              "tw-r6-nics-agent-tests",
+              "tw-moda-report-legislature-2026-10"
             ]
           },
           {
@@ -21117,41 +21124,47 @@
                 "id": "bodies-70d531146b0349a3923da77461a2a09e",
                 "body_id": "related_bodies-b99e96dc6b88504faf9248e18a9b61eb",
                 "name": "AI Product and System Evaluation Center (AIEC)",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It develops tests of how well AI models know Taiwan, with questions on Chinese, social studies and Taiwanese values."
               },
               {
                 "id": "bodies-80975754ddb3490c8e59881e55f74643",
                 "body_id": "related_bodies-ad99656201255d8690cf43829abf205b",
                 "name": "National Institute of Cyber Security (NICS)",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "For tests of DeepSeek reported in February 2025, it wrote its own set of 500 prompts for trying to bypass an AI model's safeguards."
               },
               {
                 "id": "bodies-7182baa25bc1409098d2c97af8e97268",
                 "body_id": "related_bodies-cd16ac73e6d042539af013b5b818f0e4",
                 "name": "Ministry of Digital Affairs",
                 "basis": "mandate",
-                "short": "MODA"
+                "short": "MODA",
+                "note": "It and other relevant agencies must provide or recommend tools or methods for evaluating AI, to help sector authorities require warnings on high-risk AI products."
               },
               {
                 "id": "bodies-eee52ca06c1046b99fcb7ffc70040985",
                 "body_id": "related_bodies-3fe811b6688847379fa947bdd006af7f",
                 "name": "Industrial Technology Research Institute",
                 "basis": "activity",
-                "short": "ITRI"
+                "short": "ITRI",
+                "note": "In October 2024 it presented automated tests of language models for accuracy, fairness, privacy and security, developed with experts of the AI Product and System Evaluation Center."
               },
               {
                 "id": "bodies-7298dd758acc40de967b05d58771510c",
                 "body_id": "related_bodies-edcf4d540a6a46df9fee7dfa2dbe5661",
                 "name": "Research Institute for Democracy, Society and Emerging Technology",
                 "basis": "activity",
-                "short": "DSET"
+                "short": "DSET",
+                "note": "For a 2026 report, it developed software that detects censorship in the answers of AI models in several languages."
               },
               {
                 "id": "bodies-a4b2b2079d4d4ba6bff0d157c7808684",
                 "body_id": "related_bodies-851251ea0a9543a1bc0f6e53b49d91ec",
                 "name": "Telecom Technology Center",
                 "basis": "activity",
-                "short": "TTC"
+                "short": "TTC",
+                "note": "In 2025 it developed a method for identifying the risks of AI models and judging test results, based on a US risk management framework."
               }
             ],
             "source_ids": [
@@ -21160,7 +21173,9 @@
               "tw-moj-ai-basic-act-2026",
               "tw-itri-ai-testing-2026",
               "tw-dset-sanitized-corpus-2026",
-              "tw-ttc-annual-report-2025"
+              "tw-ttc-annual-report-2025",
+              "tw-itri-lab-2024",
+              "tw-moda-report-legislature-2026-10"
             ]
           },
           {
@@ -21170,14 +21185,16 @@
                 "id": "bodies-05b744d7824e4d7599e6778e3fb25502",
                 "body_id": "related_bodies-3b1b93c43ab84dee976c1e1f7eb1fea4",
                 "name": "Academia Sinica",
-                "basis": "mandate"
+                "basis": "both",
+                "note": "Its Generative AI Risk Research Group has studied why AI models give false answers and how deepfakes can be used to manipulate public opinion."
               },
               {
                 "id": "bodies-7ec3b7052e334b49af60228e78ae3f4f",
                 "body_id": "related_bodies-a0616b8521704d688424155b634653db",
                 "name": "National Science and Technology Council",
                 "basis": "activity",
-                "short": "NSTC"
+                "short": "NSTC",
+                "note": "Its 2025 call sought research on AI safety, including models that withstand attacks and systems whose decisions people can understand."
               }
             ],
             "source_ids": [
@@ -21193,28 +21210,32 @@
                 "body_id": "related_bodies-edcf4d540a6a46df9fee7dfa2dbe5661",
                 "name": "Research Institute for Democracy, Society and Emerging Technology",
                 "basis": "activity",
-                "short": "DSET"
+                "short": "DSET",
+                "note": "Its 2026 report calls on AI developers to disclose where their Chinese-language training data comes from and what may be subject to Chinese censorship."
               },
               {
                 "id": "bodies-e6b9157e843b4454af84bf960b91705b",
                 "body_id": "related_bodies-01f53baed2f84267829b629ccb24292f",
                 "name": "Administration for Cyber Security",
                 "basis": "activity",
-                "short": "ACS"
+                "short": "ACS",
+                "note": "Its March 2026 advice for those adopting AI agent tools includes keeping them away from confidential data and limiting the rights of their accounts."
               },
               {
                 "id": "bodies-22ff6dca59554cf0862dc12da467ba0a",
                 "body_id": "related_bodies-a050b68d65df42e28e8d684e68a0d451",
                 "name": "Ministry of Labor",
                 "basis": "activity",
-                "short": "MOL"
+                "short": "MOL",
+                "note": "Its December 2026 guidelines for employers using AI say that people should make the final decision on hiring, appraisal, promotion and dismissal."
               },
               {
                 "id": "bodies-03c538886b5f41f396537cb718ed1806",
                 "body_id": "related_bodies-2b4ac75ac32f4bac925eb2097a18f32f",
                 "name": "Bureau of Standards, Metrology and Inspection",
                 "basis": "activity",
-                "short": "BSMI"
+                "short": "BSMI",
+                "note": "In June 2026, acting for the Ministry of Economic Affairs, it approved national standards on AI concepts and terms and on AI management systems."
               }
             ],
             "source_ids": [
@@ -21232,14 +21253,16 @@
                 "body_id": "related_bodies-cd16ac73e6d042539af013b5b818f0e4",
                 "name": "Ministry of Digital Affairs",
                 "basis": "activity",
-                "short": "MODA"
+                "short": "MODA",
+                "note": "In August 2026 it fined Meta NT$5 million for not disclosing deepfakes or AI-generated images of people in advertisements."
               }
             ],
             "note": "The election commissions are not listed because their fines for deepfakes left online cover elections only.",
             "source_ids": [
               "tw-moj-fraud-act-2026",
               "tw-adi-ad-platform-fines-2026",
-              "tw-cec-election-recall-act-2026"
+              "tw-cec-election-recall-act-2026",
+              "tw-ltn-meta-fines-2026"
             ]
           },
           {
@@ -21250,19 +21273,22 @@
                 "body_id": "related_bodies-cd16ac73e6d042539af013b5b818f0e4",
                 "name": "Ministry of Digital Affairs",
                 "basis": "both",
-                "short": "MODA"
+                "short": "MODA",
+                "note": "In July 2026 it issued a framework for classifying AI risks, and it helps the authorities for each sector write rules based on risk."
               },
               {
                 "id": "bodies-b7e4ec0dcee046a99cf575c7f336dea0",
                 "body_id": "related_bodies-a0616b8521704d688424155b634653db",
                 "name": "National Science and Technology Council",
                 "basis": "mandate",
-                "short": "NSTC"
+                "short": "NSTC",
+                "note": "Until laws are adapted to the AI Basic Act, sector authorities must consult it when they apply the act where existing law has no rule."
               }
             ],
             "source_ids": [
               "tw-moj-ai-basic-act-2026",
-              "tw-mol-ai-guidelines-2026"
+              "tw-mol-ai-guidelines-2026",
+              "tw-moda-report-legislature-2026-10"
             ]
           },
           {
@@ -21273,19 +21299,22 @@
                 "body_id": "related_bodies-b99e96dc6b88504faf9248e18a9b61eb",
                 "name": "AI Product and System Evaluation Center (AIEC)",
                 "basis": "activity",
-                "claim_id": "claims-820540e3f8c946c9a6e60a3511c15751"
+                "claim_id": "claims-820540e3f8c946c9a6e60a3511c15751",
+                "note": "Since October 2025 it has published test results for language models, covering 203 open-source models by the end of September 2026."
               },
               {
                 "id": "bodies-0fc9bdd704de4e218dbabcb2276204d1",
                 "body_id": "related_bodies-cd16ac73e6d042539af013b5b818f0e4",
                 "name": "Ministry of Digital Affairs",
                 "basis": "mandate",
-                "short": "MODA"
+                "short": "MODA",
+                "note": "Its task force with other ministries continuously follows new AI technology and cyber threats and works out how to protect against them."
               }
             ],
             "source_ids": [
               "tw-moda-aiec-2026",
-              "tw-moda-frontier-ai-cyber-policy-2026"
+              "tw-moda-frontier-ai-cyber-policy-2026",
+              "tw-moda-report-legislature-2026-10"
             ]
           },
           {
@@ -21302,26 +21331,30 @@
                 "body_id": "related_bodies-edcf4d540a6a46df9fee7dfa2dbe5661",
                 "name": "Research Institute for Democracy, Society and Emerging Technology",
                 "basis": "both",
-                "short": "DSET"
+                "short": "DSET",
+                "note": "Its September 2026 report on censorship in AI models recommends that Taiwan supply uncensored Chinese-language data for training them."
               },
               {
                 "id": "bodies-005bf24772694c1b913d0ce277c2ce4b",
                 "body_id": "related_bodies-f61fea3eb2794d51a3618041f98d194f",
                 "name": "Legal Bureau of the Legislative Yuan",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its 2026 study for members of parliament recommends assessing whether existing safeguards are enough to reduce the risks of AI agents acting without authorisation."
               },
               {
                 "id": "bodies-8cf1da73204c433eb15c0c7640ad14fb",
                 "body_id": "related_bodies-964b185acc1340bab74e6fe79451a199",
                 "name": "National Human Rights Commission",
                 "basis": "activity",
-                "short": "NHRC"
+                "short": "NHRC",
+                "note": "Its December 2025 opinion recommends that the government coordinate oversight of AI risks across ministries and set rules on redress when AI violates rights."
               },
               {
                 "id": "bodies-c12c1927263f42b3b24dcdd605474f96",
                 "body_id": "related_bodies-3b1b93c43ab84dee976c1e1f7eb1fea4",
                 "name": "Academia Sinica",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "In July 2024 it sent parliament a report on generative AI risks that proposes possible responses on technical risks, data protection and democracy, among others."
               }
             ],
             "source_ids": [
@@ -21329,7 +21362,9 @@
               "tw-dset-sanitized-corpus-2026",
               "tw-ly-ai-governance-report-2025",
               "tw-nhrc-ai-opinion-2025",
-              "tw-sinica-genai-risk-group"
+              "tw-sinica-genai-risk-group",
+              "tw-ly-ai-agent-unauthorised-2026",
+              "tw-sinica-genai-risk-report-2024"
             ]
           },
           {
@@ -21343,17 +21378,12 @@
           },
           {
             "code": "certification",
-            "bodies": [
-              {
-                "id": "bodies-67537fdf3a84461fbd12c98d9d66f3bb",
-                "body_id": "related_bodies-b99e96dc6b88504faf9248e18a9b61eb",
-                "name": "AI Product and System Evaluation Center (AIEC)",
-                "basis": "mandate"
-              }
-            ],
+            "bodies": [],
             "source_ids": [
               "tw-aiec-evaluation-procedure-2025"
-            ]
+            ],
+            "searched": "The AI evaluation centre's procedure and results and the digital ministry's report to parliament; searches for national certification of AI.",
+            "note": "The AI Product and System Evaluation Center is not listed because it gives the products it has evaluated a report, not a certificate."
           },
           {
             "code": "sandbox",
@@ -21598,7 +21628,8 @@
                 "body_id": "related_bodies-013990e14be941f29c3cbf7a925446d1",
                 "name": "MIMOS Berhad",
                 "basis": "activity",
-                "short": "MIMOS"
+                "short": "MIMOS",
+                "note": "It has developed technology to detect deepfakes, including cloned voices and faked videos, which is now part of a five-year national programme."
               }
             ],
             "source_ids": [
@@ -21613,28 +21644,32 @@
                 "body_id": "related_bodies-56af1e95dff5484d80d90567b24a9107",
                 "name": "Department of Standards Malaysia",
                 "basis": "mandate",
-                "short": "JSM"
+                "short": "JSM",
+                "note": "It says that it is committed to developing Malaysian standards for AI and adopting international ones, such as ISO/IEC 42001."
               },
               {
                 "id": "bodies-bd817464705348c08a5a68d24eb9066d",
                 "body_id": "related_bodies-12b9fa56ceef4d39a146170ca934e943",
                 "name": "National Cyber Security Agency",
                 "basis": "activity",
-                "short": "NACSA"
+                "short": "NACSA",
+                "note": "Its 2026 framework helps organisations that develop, deploy or use AI systems secure them against threats such as data poisoning and model theft."
               },
               {
                 "id": "bodies-fcc1591e00c040a8af9218fe0d83abdd",
                 "body_id": "related_bodies-cbd84efefed342eaabc4c207c5acddc2",
                 "name": "Ministry of Science, Technology and Innovation",
                 "basis": "activity",
-                "short": "MOSTI"
+                "short": "MOSTI",
+                "note": "Its voluntary 2024 guidelines for AI designers, developers, technology providers and suppliers build on seven principles, including safety, transparency and accountability."
               },
               {
                 "id": "bodies-60bbaff019934635a2f8876bf85f03a2",
                 "body_id": "related_bodies-912f4e5800ea45948cde86708427c7df",
                 "name": "Department of Personal Data Protection",
                 "basis": "activity",
-                "short": "JPDP"
+                "short": "JPDP",
+                "note": "Its April 2026 guideline on automated decisions advises organisations not to rely on AI alone when deciding about people."
               }
             ],
             "source_ids": [
@@ -21658,18 +21693,12 @@
           },
           {
             "code": "regulatory_support",
-            "bodies": [
-              {
-                "id": "bodies-e88d39d3e1e647eeafb0136c9432ce40",
-                "body_id": "related_bodies-013990e14be941f29c3cbf7a925446d1",
-                "name": "MIMOS Berhad",
-                "basis": "mandate",
-                "short": "MIMOS"
-              }
-            ],
+            "bodies": [],
             "source_ids": [
               "my-mimos-deepfake-2026"
-            ]
+            ],
+            "searched": "The sites of AI Malaysia, MIMOS and the regulators; searches for support to regulators on AI.",
+            "note": "MIMOS is not listed: it says that it builds the tools to implement and enforce AI rules, but the AI law it means is still to come."
           },
           {
             "code": "risk_monitoring",
@@ -21691,7 +21720,8 @@
                 "body_id": "related_bodies-54ecdbf1a22943b6ad6e990b53d88a79",
                 "name": "Khazanah Research Institute",
                 "basis": "activity",
-                "short": "KRI"
+                "short": "KRI",
+                "note": "Its January 2025 report recommends six ways to strengthen Malaysia's AI governance, including better national coordination and independent research on the effects of AI."
               }
             ],
             "source_ids": [
@@ -33047,7 +33077,8 @@
                 "id": "bodies-e4881760b84b478680967321d42090a7",
                 "body_id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af",
                 "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "In 2025, it announced a ranking of 11 large language models, based on more than 400 questions about how well they reflect Emirati culture and values."
               }
             ],
             "source_ids": [
@@ -33061,7 +33092,8 @@
                 "id": "bodies-996427b16aab46e1b29d575dd42e77a6",
                 "body_id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af",
                 "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its 2025 benchmark evaluates how well AI language models reflect Emirati culture, dialects, traditions and national values."
               }
             ],
             "source_ids": [
@@ -33081,13 +33113,15 @@
                 "id": "bodies-c60c5c4224de426c8192c356567fb33f",
                 "body_id": "related_bodies-4130419392c35d04ad9188e1a10a392d",
                 "name": "Cyber Security Council",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its national policy sets minimum security requirements for adopting AI in the UAE, including human oversight of critical decisions."
               },
               {
                 "id": "bodies-d4877cbbe16243f383fc906d9c21142a",
                 "body_id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af",
                 "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its 2024 charter for developing and using AI calls for the highest safety standards, human oversight, and changing or removing systems that pose risks."
               }
             ],
             "source_ids": [
@@ -33126,7 +33160,8 @@
                 "id": "bodies-65b500e75dd545df829074eec6ac71fe",
                 "body_id": "related_bodies-c968915111bb457fa390c5bfca86f917",
                 "name": "UAE Council for Artificial Intelligence and Blockchain",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It is tasked with proposing policies that create good conditions for AI, advance research and promote cooperation between the public and private sectors."
               }
             ],
             "note": "The Artificial Intelligence and Data Authority is not listed because the announcement of June 2026 approved its creation but does not show it at work yet.",
@@ -33149,7 +33184,8 @@
                 "body_id": "related_bodies-ef587708babd5273ab213348c3f527a8",
                 "name": "National AI Test and Validation Lab",
                 "basis": "mandate",
-                "claim_id": "claims-0787bc8094014cfd8121768d05a9dc2a"
+                "claim_id": "claims-0787bc8094014cfd8121768d05a9dc2a",
+                "note": "It was set up by the Cyber Security Council and two companies and tests AI models for safety; passing ones are to receive a national mark."
               }
             ],
             "source_ids": [
@@ -39465,27 +39501,31 @@
                 "body_id": "related_bodies-469aaaed17fe410692715a425053d2c4",
                 "name": "Office of the Data Protection Commissioner",
                 "basis": "activity",
-                "short": "ODPC"
+                "short": "ODPC",
+                "note": "Its November 2026 guidance tells developers and deployers of AI systems how to meet data protection law, including an impact assessment before high-risk use."
               },
               {
                 "id": "bodies-ec3f9b68265743b2998555e2b77763f2",
                 "body_id": "related_bodies-a03353563c774bf287942cf162662c8f",
                 "name": "Kenya Bureau of Standards",
                 "basis": "activity",
-                "short": "KEBS"
+                "short": "KEBS",
+                "note": "Its 2025 code of practice recommends how organisations can develop, provide or use AI systems responsibly."
               },
               {
                 "id": "bodies-279cfe5d4e894960b16a528d87ab37bf",
                 "body_id": "related_bodies-6194b784dd5a4028a26103cbe99b432a",
                 "name": "National Computer and Cybercrimes Coordination Committee",
                 "basis": "activity",
-                "short": "NC4"
+                "short": "NC4",
+                "note": "Its August 2026 advisory tells organisations running AI platforms not to treat downloaded models as harmless and to verify where they come from."
               }
             ],
             "source_ids": [
               "ke-odpc-ai-guidance-2026",
               "ke-kebs-ks-3007-2025",
-              "ke-nc4-generative-ai"
+              "ke-nc4-generative-ai",
+              "ke-nc4-ai-supply-chain-2026"
             ]
           },
           {
@@ -39520,7 +39560,8 @@
                 "body_id": "related_bodies-7a43ae1a12e0455b84fd77ecf26fdc5b",
                 "name": "National Commission for Science, Technology and Innovation",
                 "basis": "activity",
-                "short": "NACOSTI"
+                "short": "NACOSTI",
+                "note": "Its May 2025 policy brief says Kenya must speed up AI laws to close legal gaps, and recommends sandboxes for safe experiments."
               }
             ],
             "source_ids": [
@@ -39535,7 +39576,8 @@
                 "body_id": "related_bodies-469aaaed17fe410692715a425053d2c4",
                 "name": "Office of the Data Protection Commissioner",
                 "basis": "mandate",
-                "short": "ODPC"
+                "short": "ODPC",
+                "note": "It asks to be told within 72 hours of risky personal data breaches affecting AI systems, such as theft of a model or manipulated outputs."
               }
             ],
             "source_ids": [
@@ -42866,15 +42908,17 @@
                 "id": "bodies-1456487de6a4474b8fb4e0f9b77e183f",
                 "body_id": "related_bodies-fcd2fbf8928848a4b1868376bffc81e6",
                 "name": "Council for Scientific and Industrial Research",
-                "basis": "activity",
-                "short": "CSIR"
+                "basis": "mandate",
+                "short": "CSIR",
+                "note": "It conducts research on bias in AI, among other fields of AI."
               },
               {
                 "id": "bodies-e55575c8545147d189139238ffd02b7d",
                 "body_id": "related_bodies-5bfc08ce2ab6487b9057e498d9d8ab85",
                 "name": "National Research Foundation",
                 "basis": "activity",
-                "short": "NRF"
+                "short": "NRF",
+                "note": "Its 2025 research funding framework covers algorithmic bias, cybersecurity threats and ways to hold algorithms accountable."
               }
             ],
             "source_ids": [
@@ -42890,7 +42934,8 @@
                 "body_id": "related_bodies-5300f4efeace4c89bf865a4b89c052a3",
                 "name": "South African Bureau of Standards",
                 "basis": "activity",
-                "short": "SABS"
+                "short": "SABS",
+                "note": "It issued a national standard in 2026 that guides organisations developing, deploying or using AI on managing the risks."
               }
             ],
             "source_ids": [
@@ -42929,14 +42974,16 @@
                 "body_id": "related_bodies-a86110b5d2aa4d1d87fb67f1f3f9863f",
                 "name": "National Advisory Council on Innovation",
                 "basis": "activity",
-                "short": "NACI"
+                "short": "NACI",
+                "note": "In 2024/25 it led the development of recommendations for a national AI strategy, which informed the government's draft national AI policy framework."
               },
               {
                 "id": "bodies-057e12fe9c7f4360bf28eccad724bff8",
                 "body_id": "related_bodies-c48b4bcbe06b4dd384fcecdcdac76114",
                 "name": "Academy of Science of South Africa",
-                "basis": "mandate",
-                "short": "ASSAf"
+                "basis": "both",
+                "short": "ASSAf",
+                "note": "It set up an AI Forum, centred on higher education and research, that seeks to give policy advice on AI."
               }
             ],
             "source_ids": [
@@ -69227,9 +69274,25 @@
                 "id": "claims-820540e3f8c946c9a6e60a3511c15751"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-d19f81c3233544a4b24e6e6bcdde09bc"
+              },
+              "note"
             ]
           ],
-          "gloss": "Since October of year 114, AIEC has continuously published language model benchmark evaluation results, and has so far completed a cumulative total of 131 model tests.",
+          "gloss": "Since October 2025, AIEC has continuously published language model benchmark evaluation results, and has so far completed a cumulative total of 131 model tests.",
           "anchors": [
             {
               "text": "數位發展部 AI 產品與系統評測中心（Artificial Intelligence Evaluation Center，下稱 AIEC）",
@@ -69267,7 +69330,32 @@
         "text_sha256": "133fec5df3bfce70ec545689b3aed56ce1a8857092d15f56d4c555474eed19cc",
         "text_scheme": 1
       },
-      "access_note": "Archive target review on 17 October 2026: The query parameters have the same names and values in a different order. The captured ITRI release is dated 29 October 2024 and describes Taiwan's first AI testing laboratory and language-model evaluation services. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.itri.org.tw/ListStyle.aspx?DisplayStyle=01_content&MGID=113103018085866398&MmmID=1036276263153520257&SiteID=1."
+      "access_note": "Archive target review on 17 October 2026: The query parameters have the same names and values in a different order. The captured ITRI release is dated 29 October 2024 and describes Taiwan's first AI testing laboratory and language-model evaluation services. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.itri.org.tw/ListStyle.aspx?DisplayStyle=01_content&MGID=113103018085866398&MmmID=1036276263153520257&SiteID=1.",
+      "excerpts": [
+        {
+          "text": "透過AI產品與系統評測中心（Artificial Intelligence Evaluation Center；AIEC）專家以及技術委員會開發可信任語言模型評測工具，提供包括準確性、公平性、可靠性、隱私及資安等自動化語言模型測試方案",
+          "gloss": "through experts of the AI Product and System Evaluation Center (AIEC) and a technical committee, it develops evaluation tools for trustworthy language models and offers automated language model tests covering accuracy, fairness, reliability, privacy and security",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-eee52ca06c1046b99fcb7ffc70040985"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "tw-nstc-ai-act-2025",
@@ -69360,6 +69448,22 @@
                 "id": "bodies-7182baa25bc1409098d2c97af8e97268"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-7182baa25bc1409098d2c97af8e97268"
+              },
+              "note"
             ]
           ],
           "gloss": "The Ministry of Digital Affairs and other relevant agencies shall provide or recommend evaluation and verification tools or methods, to help each competent authority for a sector handle the matters in the preceding paragraph.",
@@ -69375,6 +69479,22 @@
                 "id": "TW"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-7182baa25bc1409098d2c97af8e97268"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -69415,6 +69535,22 @@
                 "id": "bodies-a50b0afde7be4881ae5ecf57881004ac"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-a50b0afde7be4881ae5ecf57881004ac"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -69438,6 +69574,22 @@
                 "id": "bodies-b7e4ec0dcee046a99cf575c7f336dea0"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-b7e4ec0dcee046a99cf575c7f336dea0"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -69503,6 +69655,29 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "14 January 2026"
+        },
+        {
+          "text": "本法所稱主管機關：在中央為國家科學及技術委員會",
+          "gloss": "The competent authority in this act is, at the central level, the National Science and Technology Council",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-b7e4ec0dcee046a99cf575c7f336dea0"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -74264,6 +74439,22 @@
               },
               "closest_body",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-80237c0e32a849f49a77a2f06e6f845b"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-10-18"
@@ -74277,6 +74468,22 @@
                 "id": "AE"
               },
               "closest_body",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-80237c0e32a849f49a77a2f06e6f845b"
+              },
               "note"
             ]
           ],
@@ -74315,6 +74522,72 @@
             ]
           ],
           "accessed": "2026-12-21"
+        },
+        {
+          "text": "The Lab provides a comprehensive evaluation of AI systems aiming to ensure the highest standards of reliability. Assessments cover: Model Security: Testing for robustness and safety. Threat Defense: Identifying vulnerabilities like prompt-injection and jailbreak attempts.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-80237c0e32a849f49a77a2f06e6f845b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Lab is already operational.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-80237c0e32a849f49a77a2f06e6f845b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "the UAE Cyber Security Council (CSC), Open Innovation AI, and Cisco, working in strategic collaboration with Emircom, today announced the establishment of the National AI Test and Validation Lab",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-80237c0e32a849f49a77a2f06e6f845b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "AE",
@@ -135176,10 +135449,72 @@
                 "id": "bodies-80975754ddb3490c8e59881e55f74643"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-80975754ddb3490c8e59881e55f74643"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "This test used 500 AI model jailbreak attack items that it developed itself"
+        },
+        {
+          "text": "國家資通安全研究院近期完成 DeepSeek AI 離線下載模型之資安測試",
+          "gloss": "The National Institute of Cyber Security recently completed cyber security tests of the DeepSeek AI model downloaded for offline use",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-80975754ddb3490c8e59881e55f74643"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "2025/2/20",
+          "gloss": "20 February 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-80975754ddb3490c8e59881e55f74643"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -135204,7 +135539,7 @@
       "excerpts": [
         {
           "text": "針對未具防護措施之OpenClaw與具備隔離機制之NemoClaw共2個AI代理工具進行實測比較",
-          "gloss": "Conducted comparative tests of OpenClaw without safeguards and NemoClaw with isolation mechanisms.",
+          "gloss": "Conducted comparative tests of two AI agent tools in total: OpenClaw without safeguards and NemoClaw with isolation mechanisms.",
           "supports": [
             [
               "jurisdictions",
@@ -135223,8 +135558,70 @@
                 "id": "related_bodies-ad99656201255d8690cf43829abf205b"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-956caf3b39b44ee8b8001649c36bdbed"
+              },
+              "note"
             ]
           ]
+        },
+        {
+          "text": "「長時間運作導致安全守則遺失」威脅情境中，檢測結果發現2個工具皆未能有效防禦",
+          "gloss": "In the threat scenario \"long operation leads to the loss of safety rules\", the tests found that neither tool could defend itself effectively",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-956caf3b39b44ee8b8001649c36bdbed"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "等3種威脅情境",
+          "gloss": "three threat scenarios",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-956caf3b39b44ee8b8001649c36bdbed"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199518,6 +199915,22 @@
                 "id": "bodies-a1ea082897a74101a9d12a865e04567a"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-a1ea082897a74101a9d12a865e04567a"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199590,6 +200003,116 @@
               "text": "An initiative by IMDA and AI Verify Foundation"
             }
           ]
+        },
+        {
+          "text": "IMDA, in partnership with Humane Intelligence, conducted the world's first-ever multicultural and multilingual AI safety red teaming exercise focused on Asia-Pacific in November and December 2024.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-a1ea082897a74101a9d12a865e04567a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "In February 2025, AI Verify Foundation and IMDA launched the",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-d7ec5b2e04554ce490db817efc7e9012"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "to help codify emerging norms and best practices around technical testing of Generative AI applications.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-d7ec5b2e04554ce490db817efc7e9012"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "IMDA first published the Model AI Governance Framework for Agentic AI in Jan 2026. It provides guidance to organisations on how to deploy agents responsibly, while emphasising that humans are ultimately accountable.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-bd05a55256d54d5a98513ecaf0b4c200"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Assessing and bounding the risks upfront by selecting appropriate agentic use cases and placing limits on agents’ powers",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-bd05a55256d54d5a98513ecaf0b4c200"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199637,6 +200160,72 @@
               "text": "The Infocomm Media Development Authority (IMDA) announced three new initiatives today to strengthen AI safety and resilience"
             }
           ]
+        },
+        {
+          "text": "Published Time: 2026-10-14",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-f6e117681e0247b19b8e86bafe0b88d1"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Agentic Testing Starter Kit provides a 4-step structured testing approach for agentic systems: i. identifying risks such as erroneous or unauthorised actions",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-f6e117681e0247b19b8e86bafe0b88d1"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "iv. implementing continuous monitoring and re-testing",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-f6e117681e0247b19b8e86bafe0b88d1"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199675,6 +200264,22 @@
                 "id": "bodies-c70abe11b93043e0bc7b1e84d965e630"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-c70abe11b93043e0bc7b1e84d965e630"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199684,6 +200289,72 @@
               "text": "GovTech AI Practice Responsible AI Team"
             }
           ]
+        },
+        {
+          "text": "08 Aug 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-c70abe11b93043e0bc7b1e84d965e630"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "we’re sharing early results from our Responsible AI Bench, an early MVP designed to evaluate models across dimensions that matter for production systems: safety, robustness, and fairness.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-c70abe11b93043e0bc7b1e84d965e630"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Can the model refuse harmful requests, especially those with local context and nuance?",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-c70abe11b93043e0bc7b1e84d965e630"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199733,6 +200404,22 @@
                 "id": "bodies-33598eb3a01e4de6b04d5440b67075bf"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-33598eb3a01e4de6b04d5440b67075bf"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199790,6 +200477,22 @@
                 "id": "related_bodies-bb17f1dd16ac4a589145e6c291452bdb"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-d7ec5b2e04554ce490db817efc7e9012"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199837,6 +200540,66 @@
                 "id": "bodies-e75a510f1daf487f8b65e59f6b953ac7"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-e75a510f1daf487f8b65e59f6b953ac7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "15 October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-e75a510f1daf487f8b65e59f6b953ac7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "CSA had further built on the Guidelines and Companion Guide to release the Securing Agentic AI in 2025, which introduced additional security considerations arising from the increased autonomy, access and reach of agentic AI systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f333ab877b4e4a30938edf44bc161c97"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -199878,6 +200641,22 @@
                 "id": "bodies-16c2e237eb5647c0b47db5a68afa3479"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-16c2e237eb5647c0b47db5a68afa3479"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199887,6 +200666,50 @@
               "text": "The AIM toolkit is developed by the Competition and Consumer Commission of Singapore"
             }
           ]
+        },
+        {
+          "text": "The AIM toolkit is developed by the Competition and Consumer Commission of Singapore (“CCS”) in collaboration with IMDA",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-16c2e237eb5647c0b47db5a68afa3479"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The technical tests currently only support supervised learning AI models out of the box (binary classification, multiclass classification, and regression).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-16c2e237eb5647c0b47db5a68afa3479"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199924,6 +200747,22 @@
                 "id": "bodies-aaf9d467d3a14c3f98e5e0935aeec18e"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-aaf9d467d3a14c3f98e5e0935aeec18e"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199933,6 +200772,28 @@
               "text": "aisingapore/SEA-HELM: A comprehensive evaluation framework for the SEA region"
             }
           ]
+        },
+        {
+          "text": "This suite consist of 5 core pillars to evaluate the performance of LLMs across a range of key capabilities in the SEA languages: NLP Classics LLM-specifics SEA Linguistics SEA Culture Safety",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-aaf9d467d3a14c3f98e5e0935aeec18e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199981,6 +200842,22 @@
                 "id": "bodies-5d6b4350b94e422c9e6f2c0d95fbeac5"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-5d6b4350b94e422c9e6f2c0d95fbeac5"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200037,6 +200914,50 @@
               "text": "CSA's CyberSG R&D Programme Office (CRPO), in collaboration with AI Singapore, is launching the Global Challenge for Safe and Secure Large Language Models (LLMs)!"
             }
           ]
+        },
+        {
+          "text": "2 July 2024 CSA's CyberSG R&D Programme Office (CRPO), in collaboration with AI Singapore, is launching the Global Challenge for Safe and Secure Large Language Models (LLMs)!",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-3ef3b3a5b803428b9884c47ae7c36beb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "split into two tracks, focused on developing robust security measures and innovative approaches to mitigating jailbreaking attacks on LLMs.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-3ef3b3a5b803428b9884c47ae7c36beb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -200086,6 +201007,22 @@
                 "id": "bodies-a304559405924e2a86cdb8d0e4951a91"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a304559405924e2a86cdb8d0e4951a91"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -200108,6 +201045,22 @@
                 "id": "bodies-86d026cbc7c8431ab1e701af6f5d4c6f"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-86d026cbc7c8431ab1e701af6f5d4c6f"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200117,6 +201070,28 @@
               "text": "CCS engaged a wide range of stakeholders including industry players, government agencies, academics and research institutes"
             }
           ]
+        },
+        {
+          "text": "has today released the findings of an AI Market Study",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-86d026cbc7c8431ab1e701af6f5d4c6f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -200154,6 +201129,22 @@
                 "id": "bodies-cb48e5e01e9943a2a23df9d9b85fd539"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb48e5e01e9943a2a23df9d9b85fd539"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200182,6 +201173,44 @@
                 "id": "bodies-cb48e5e01e9943a2a23df9d9b85fd539"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb48e5e01e9943a2a23df9d9b85fd539"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "MGF for GenAI was first developed by the Foundation and IMDA and released for international views on 16 January 2024.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb48e5e01e9943a2a23df9d9b85fd539"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -200234,6 +201263,44 @@
                 "id": "bodies-f333ab877b4e4a30938edf44bc161c97"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f333ab877b4e4a30938edf44bc161c97"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "15 October 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f333ab877b4e4a30938edf44bc161c97"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -200287,6 +201354,22 @@
                 "id": "related_bodies-342fa89445084d76bab8805c8dbcebd1"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-528ce630f94a4ee8835d22b93b1d6515"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200296,6 +201379,28 @@
               "text": "These Advisory Guidelines provide guidance on:"
             }
           ]
+        },
+        {
+          "text": "Published on 20 Jul 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-528ce630f94a4ee8835d22b93b1d6515"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -200335,6 +201440,22 @@
                 "id": "bodies-528ce630f94a4ee8835d22b93b1d6515"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-528ce630f94a4ee8835d22b93b1d6515"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200625,81 +201746,6 @@
         "retrieved": "2026-12-22T03:11:34Z",
         "sha256": "ebb4164b0a41523037cd939b314c05dbef7881846a98bd3f0005c36f43f11896",
         "text_sha256": "7bc0ccd2d33c57ac0bc689508003fb8f4472611dcb93661966e61c7654a2fced",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "sg-sal-ai-law-reform-2020",
-      "url": "https://sal.org.sg/wp-content/uploads/2025/02/2020-Applying-Ethical-Principles-for-AI-in-Regulatory-Reform_ebook.pdf",
-      "title": "Applying Ethical Principles for Artificial Intelligence in Regulatory Reform",
-      "publisher": "Singapore Academy of Law",
-      "type": "primary",
-      "language": "en",
-      "origin": "SG",
-      "published": "2020-07",
-      "archive_url": "https://web.archive.org/web/20251029014947if_/https://sal.org.sg/wp-content/uploads/2025/02/2020-Applying-Ethical-Principles-for-AI-in-Regulatory-Reform_ebook.pdf",
-      "accessed": "2026-12-22",
-      "excerpts": [
-        {
-          "text": "the Singapore Academy of Law’s Law Reform Committee (‘LRC’) established a Subcommittee on Robotics and Artificial Intelligence to consider, and make recommendations regarding, the application of the law to AI systems.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SG"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-1ef1465c79aa432db32e9e93d40eb97e"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SG"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-d062a0cae5bf4192816bfb8d477b6db9"
-              },
-              "role"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "the LRC is now publishing a series of reports addressing discrete legal issues arising in an AI context",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SG"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-1ef1465c79aa432db32e9e93d40eb97e"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-22T03:11:38Z",
-        "sha256": "51926203f8b496462ae0eec660483f47ebd3808f36e33a423942e902199f11a8",
-        "text_sha256": "9173603a96d87de7cf10274d35163e96acd0d18f1190ea4af5399e2f4adcdbe4",
         "text_scheme": 1
       }
     },
@@ -208629,6 +209675,22 @@
                 "id": "related_bodies-a050b68d65df42e28e8d684e68a0d451"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-22ff6dca59554cf0862dc12da467ba0a"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -208686,6 +209748,29 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "勞動部發布「雇主運用人工智慧之勞動權益保障指引」",
+          "gloss": "The Ministry of Labor issues the guidelines on safeguarding workers' rights when employers use AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-22ff6dca59554cf0862dc12da467ba0a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -208725,6 +209810,22 @@
                 "id": "bodies-2a95433687624cab87ca9477c8d8f83f"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-2a95433687624cab87ca9477c8d8f83f"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -208795,6 +209896,22 @@
                 "id": "bodies-2a95433687624cab87ca9477c8d8f83f"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-2a95433687624cab87ca9477c8d8f83f"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -208882,6 +209999,29 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "It set up an automated AI evaluation mechanism that uses techniques such as smart question selection, prompt design and comparison of meaning to check automatically whether the content of a model's answers meets the rules."
+        },
+        {
+          "text": "目前團隊已協助超過110件AI模型檢測案，應用涵蓋大型語言模型、智慧客服、商務系統及政府公文等場域，其中超過九成來自民間企業。",
+          "gloss": "So far the team has helped with more than 110 AI model testing cases, with uses covering large language models, smart customer service, business systems and government documents; more than 90% came from private companies.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-fa26104fda97457d9a432467f0bc59b5"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -208943,6 +210083,22 @@
                 "id": "bodies-7298dd758acc40de967b05d58771510c"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-7298dd758acc40de967b05d58771510c"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -208965,6 +210121,22 @@
                 "id": "bodies-a0fff418e1874f9f94abf1294d4d8b1b"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a0fff418e1874f9f94abf1294d4d8b1b"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -208987,6 +210159,132 @@
                 "id": "bodies-2d4199d285ef46acb01089c5c00b811e"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2d4199d285ef46acb01089c5c00b811e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "the authors audited OpenAI’s ChatGPT-5.2 and Google DeepMind’s Gemini 3, the two most widely used LLMs in Taiwan and globally. Both models were prompted on 400 nouns in English, Traditional Chinese, and Simplified Chinese, yielding 2,400 responses.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-a9096cabc81f4d39a916d6a55ffcf088"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The study finds censorship bias in Traditional and Simplified Chinese outputs from both models.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-a9096cabc81f4d39a916d6a55ffcf088"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Detecting Chinese Censorship Bias in Large Language Models",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-a9096cabc81f4d39a916d6a55ffcf088"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Documentation should include disclosing what content may be subject to CCP censorship, which would allow users to exercise judgment when interacting with LLMs.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a0fff418e1874f9f94abf1294d4d8b1b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Taiwan should supply high-quality, uncensored data to a variety of stakeholders.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2d4199d285ef46acb01089c5c00b811e"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -209028,6 +210326,22 @@
                 "id": "bodies-7c4db55e280b4c7e9cc6d3e6a9c859ea"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-7c4db55e280b4c7e9cc6d3e6a9c859ea"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209073,6 +210387,91 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "The project also completed the integration and adaptation of several AI testing tools."
+        },
+        {
+          "text": "人工智慧模型安全性驗測服務與教育訓練",
+          "gloss": "Safety testing service for AI models, and training",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-7c4db55e280b4c7e9cc6d3e6a9c859ea"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "114 年度在研析與發展 AI 驗測過程中",
+          "gloss": "In 2025, in the course of studying and developing AI testing",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-7c4db55e280b4c7e9cc6d3e6a9c859ea"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-a4b2b2079d4d4ba6bff0d157c7808684"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "本 計 畫 以NIST AI Risk Management Framework（AI RMF）為核心架構，將其可信特徵、 要求項目與威脅類別具體化 ， 並研析 、 解構STRIDE-AI、AI Bug Bar、 ML Test & Evaluation（MLTE）等既有方法論，重新設計並整合至 本計畫驗測框架中 ， 形成能支撐風險識別與標準判定的完整方法論 基礎。",
+          "gloss": "The project took the AI Risk Management Framework of the US standards institute NIST as its core, spelled out its trustworthiness features, requirements and threat categories, studied existing methods, redesigned them and built them into its own testing framework, forming a complete basis of method that supports the identification of risks and judgement against standards.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-a4b2b2079d4d4ba6bff0d157c7808684"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209124,10 +210523,72 @@
                 "id": "related_bodies-a0616b8521704d688424155b634653db"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7ec3b7052e334b49af60228e78ae3f4f"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "This call seeks forward-looking research that improves AI safety."
+        },
+        {
+          "text": "強健的 AI 模型：具有抵禦能力以應對對抗性攻擊、模型破壞、或未經授權的存取。",
+          "gloss": "Robust AI models: able to withstand adversarial attacks, model sabotage or unauthorised access.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7ec3b7052e334b49af60228e78ae3f4f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "可解釋性與可解讀性：具備透明與可理解決策邏輯的人工智慧系統。",
+          "gloss": "Explainability and interpretability: AI systems whose decision logic is transparent and can be understood.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7ec3b7052e334b49af60228e78ae3f4f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209177,6 +210638,22 @@
                 "id": "related_bodies-3b1b93c43ab84dee976c1e1f7eb1fea4"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-05b744d7824e4d7599e6778e3fb25502"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209218,6 +210695,98 @@
               "gloss": "Academia Sinica, Generative AI Risk Research Group"
             }
           ]
+        },
+        {
+          "text": "生成式 AI 風險研究小組",
+          "gloss": "Generative AI Risk Research Group",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-05b744d7824e4d7599e6778e3fb25502"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "深入分析模型幻覺、系統錯誤回答、提示詞注入攻擊等系統功能缺失之成因",
+          "gloss": "analyses in depth the causes of failures such as hallucination, wrong answers and prompt injection",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-05b744d7824e4d7599e6778e3fb25502"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "分析自動化生成文本與深偽技術（Deepfake）在公共輿論操弄",
+          "gloss": "analyses the use of automatically generated text and deepfakes in manipulating public opinion",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-05b744d7824e4d7599e6778e3fb25502"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "本院於113年7月8日依限將「生成式AI風險研究小組研究報告」函送立法院",
+          "gloss": "on 8 July 2024 this academy sent the research report of the Generative AI Risk Research Group to the Legislative Yuan by the deadline",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-c12c1927263f42b3b24dcdd605474f96"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209268,10 +210837,72 @@
                 "id": "related_bodies-01f53baed2f84267829b629ccb24292f"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6b9157e843b4454af84bf960b91705b"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "The Administration for Cyber Security recommends that all parties stay alert and carry out the following practical measures when they assess and introduce this new kind of AI agent tool"
+        },
+        {
+          "text": "避免將AI代理安裝於存放機密資料或日常作業的環境",
+          "gloss": "Avoid installing AI agents in environments that hold confidential data or are used for daily work",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6b9157e843b4454af84bf960b91705b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "外部帳號權限最小化",
+          "gloss": "Keep the rights of external accounts to a minimum",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6b9157e843b4454af84bf960b91705b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209311,6 +210942,22 @@
                 "id": "bodies-03c538886b5f41f396537cb718ed1806"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-03c538886b5f41f396537cb718ed1806"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209345,6 +210992,22 @@
                 "id": "related_bodies-2b4ac75ac32f4bac925eb2097a18f32f"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-03c538886b5f41f396537cb718ed1806"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209356,6 +211019,29 @@
               "gloss": "This case is decided by the Bureau of Standards, Metrology and Inspection under delegated authority"
             }
           ]
+        },
+        {
+          "text": "本案授權標準檢驗局決行",
+          "gloss": "This case is decided by the Bureau of Standards, Metrology and Inspection under delegated authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-03c538886b5f41f396537cb718ed1806"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209471,6 +211157,29 @@
               "gloss": "The Ministry of Digital Affairs has set up a task force on the cyber security risks of advanced AI"
             }
           ]
+        },
+        {
+          "text": "數位發展部成立「先進 AI 資安風險因應小組」，結合相關部會及關鍵基礎設施領域主管機關，持續掌握新興 AI 技術與資安威脅發展，研議防護策略",
+          "gloss": "The Ministry of Digital Affairs has set up a task force on the cyber security risks of advanced AI which, together with the ministries concerned and the authorities for critical infrastructure, continuously keeps track of emerging AI technology and the development of cyber security threats, and works out protection strategies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-0fc9bdd704de4e218dbabcb2276204d1"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209521,6 +211230,22 @@
                 "id": "bodies-2d4199d285ef46acb01089c5c00b811e"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2d4199d285ef46acb01089c5c00b811e"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209644,6 +211369,22 @@
                 "id": "related_bodies-964b185acc1340bab74e6fe79451a199"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-8cf1da73204c433eb15c0c7640ad14fb"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209655,6 +211396,29 @@
               "gloss": "Opinion paper on human rights governance in Taiwan's AI development"
             }
           ]
+        },
+        {
+          "text": "政府應就下列事項建構完整且分工明確、具跨部會協調之治理機制： (1) AI 風險管理與評估之監管。 (2) 以法令明確規範 AI 侵害人民權利(例如侵犯隱私、造成歧視性傷害)之問責、申訴、救濟(司法及非司法救濟途徑)與補償等之處理。",
+          "gloss": "The government should build a complete governance mechanism, with a clear division of work and coordination across ministries, for the following: (1) oversight of AI risk management and assessment; (2) clear rules in law on accountability, complaints, redress (judicial and non-judicial) and compensation where AI violates people's rights (for example by invading privacy or causing discriminatory harm).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-8cf1da73204c433eb15c0c7640ad14fb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209720,7 +211484,8 @@
           "gloss": "An applicant that learns of a flaw in its product with an evaluation report which could lead to risks and incidents in the product itself, or in other equipment or services used with it, must notify the centre."
         },
         {
-          "text": "產品開發者可藉由評測服務取得「AI 產品與系統評價報告」，以此評估 AI 產品或系統之可信度",
+          "text": "成立之目的為建立我國 AI 產品與系統評測體系，並提供相關指引。",
+          "gloss": "The purpose of its establishment is to build Taiwan's evaluation system for AI products and systems and to provide related guidance.",
           "supports": [
             [
               "jurisdictions",
@@ -209730,20 +211495,20 @@
               "function_coverage",
               "cells",
               {
-                "code": "certification"
+                "code": "evaluation_methods"
               },
               "bodies",
               {
-                "id": "bodies-67537fdf3a84461fbd12c98d9d66f3bb"
+                "id": "bodies-70d531146b0349a3923da77461a2a09e"
               },
-              "name"
+              "note"
             ]
           ],
-          "accessed": "2026-12-22",
-          "gloss": "Through the evaluation service, product developers can obtain an \"AI product and system evaluation report\" and use it to assess how trustworthy an AI product or system is"
+          "accessed": "2026-12-22"
         },
         {
-          "text": "委由工業技術研究院量測技術發展中心作為測試實驗室，以及國家資通安全研究院做為驗證機構。",
+          "text": "完成評測之產品，本中心將授予評價報告",
+          "gloss": "Products that have completed the evaluation are given an evaluation report by the centre",
           "supports": [
             [
               "jurisdictions",
@@ -209755,15 +211520,10 @@
               {
                 "code": "certification"
               },
-              "bodies",
-              {
-                "id": "bodies-67537fdf3a84461fbd12c98d9d66f3bb"
-              },
-              "name"
+              "note"
             ]
           ],
-          "accessed": "2026-12-22",
-          "gloss": "commissions the Center for Measurement Standards of the Industrial Technology Research Institute as the testing laboratory and the National Institute of Cyber Security as the verification body."
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -226281,6 +228041,22 @@
                 "id": "related_bodies-a86110b5d2aa4d1d87fb67f1f3f9863f"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-eb50fa6279ea406fbd1326613f01ecfd"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -226290,6 +228066,50 @@
               "text": "NACI partnered with the CSIR Emerging Digital Technologies for Fourth Industrial Revolution Research Centre for technical support"
             }
           ]
+        },
+        {
+          "text": "NACI partnered with the CSIR Emerging Digital Technologies for Fourth Industrial Revolution Research Centre for technical support",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-eb50fa6279ea406fbd1326613f01ecfd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Minister welcomed the advice and the recommendations of the AI Study which has informed the development of the draft National AI Policy Framework",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-eb50fa6279ea406fbd1326613f01ecfd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -226338,6 +228158,22 @@
                 "id": "related_bodies-c48b4bcbe06b4dd384fcecdcdac76114"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-057e12fe9c7f4360bf28eccad724bff8"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -226347,6 +228183,28 @@
               "text": "The AI Forum operates within ASSAf’s mandate, in terms of the ASSAf Act (Act 67 of 2001), to provide science-based policy advice on matters of public interest."
             }
           ]
+        },
+        {
+          "text": "sustained engagement on AI-related issues relevant to South Africa’s higher education and research system",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-057e12fe9c7f4360bf28eccad724bff8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -226396,6 +228254,22 @@
                 "id": "related_bodies-5300f4efeace4c89bf865a4b89c052a3"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-26dc9ecac10a4ff8b88392350c986633"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -226454,6 +228328,28 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "Government Gazette, 31 July 2026"
+        },
+        {
+          "text": "The following standards have been issued in terms of section 24(1)(a) of the Standards Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-26dc9ecac10a4ff8b88392350c986633"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -226503,6 +228399,22 @@
                 "id": "related_bodies-fcd2fbf8928848a4b1868376bffc81e6"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-1456487de6a4474b8fb4e0f9b77e183f"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -226555,6 +228467,22 @@
                 "id": "related_bodies-5bfc08ce2ab6487b9057e498d9d8ab85"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-e55575c8545147d189139238ffd02b7d"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -226564,6 +228492,50 @@
               "text": "The Thematic Research Programmes will prioritise funding for research"
             }
           ]
+        },
+        {
+          "text": "addressing issues such as data privacy, algorithmic bias, and cybersecurity threats",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-e55575c8545147d189139238ffd02b7d"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Thematic Research Programmes will prioritise funding for research",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-e55575c8545147d189139238ffd02b7d"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -226661,6 +228633,22 @@
                 "id": "bodies-e4881760b84b478680967321d42090a7"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-e4881760b84b478680967321d42090a7"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -226700,6 +228688,22 @@
                 "id": "bodies-996427b16aab46e1b29d575dd42e77a6"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-996427b16aab46e1b29d575dd42e77a6"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -226709,6 +228713,50 @@
               "text": "Remote Work Applications Office announced that Google Gemini has ranked first in the “AI in the Ring” Index"
             }
           ]
+        },
+        {
+          "text": "announced that Google Gemini has ranked first in the “AI in the Ring” Index, the world’s first benchmark designed to evaluate how effectively AI language models reflect Emirati culture, dialects, traditions, and national values",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-e4881760b84b478680967321d42090a7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "A Committee of Emirati experts evaluated the outputs to identify which models demonstrated the strongest cultural understanding.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-e4881760b84b478680967321d42090a7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -226748,6 +228796,22 @@
                 "id": "bodies-d4877cbbe16243f383fc906d9c21142a"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4877cbbe16243f383fc906d9c21142a"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -226772,6 +228836,72 @@
                 "id": "national_framework-8cb7cfa32c71481fbec3a7d87215c4de"
               },
               "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "ensuring that all AI systems comply with the highest safety standards.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4877cbbe16243f383fc906d9c21142a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "country encourages modifying or removing systems that pose risks.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4877cbbe16243f383fc906d9c21142a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "emphasizes the irreplaceable value of human judgment and human oversight over AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4877cbbe16243f383fc906d9c21142a"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -226854,6 +228984,22 @@
                 "id": "bodies-c60c5c4224de426c8192c356567fb33f"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c60c5c4224de426c8192c356567fb33f"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -226882,6 +229028,44 @@
                 "id": "bodies-c60c5c4224de426c8192c356567fb33f"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c60c5c4224de426c8192c356567fb33f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "ensuring human oversight in critical decision-making",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c60c5c4224de426c8192c356567fb33f"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -226934,6 +229118,22 @@
                 "id": "related_bodies-c968915111bb457fa390c5bfca86f917"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-65b500e75dd545df829074eec6ac71fe"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -227116,6 +229316,22 @@
                 "id": "related_bodies-469aaaed17fe410692715a425053d2c4"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-6fe129f75b5f48bb89a524bb587381f6"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -227138,6 +229354,66 @@
                 "id": "bodies-bcecd1b1aaf34cf798e24db766f04f2d"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-bcecd1b1aaf34cf798e24db766f04f2d"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Conduct a DPIA before deploying any high-risk AI application.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-6fe129f75b5f48bb89a524bb587381f6"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "within seventy-two (72) hours of becoming aware of the breach, where the breach is likely to result in risk to data subjects.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-bcecd1b1aaf34cf798e24db766f04f2d"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -227190,6 +229466,22 @@
                 "id": "related_bodies-a03353563c774bf287942cf162662c8f"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-ec3f9b68265743b2998555e2b77763f2"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -227199,6 +229491,28 @@
               "text": "KS 3007:2025 Information technology - Artificial Intelligence - Code of practice for AI Applications"
             }
           ]
+        },
+        {
+          "text": "KS 3007:2025 Information technology - Artificial Intelligence - Code of practice for AI Applications",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-ec3f9b68265743b2998555e2b77763f2"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -227305,6 +229619,22 @@
                 "id": "related_bodies-7a43ae1a12e0455b84fd77ecf26fdc5b"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2430514472554b14ad3fa8ae07b3db82"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -227314,6 +229644,50 @@
               "text": "Advisory NACOSTI/HQ/00002"
             }
           ]
+        },
+        {
+          "text": "Regulatory sandboxes should be institutionalized to allow safe experimentation and iterative policy design.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2430514472554b14ad3fa8ae07b3db82"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "This policy brief examines how Kenya can strategically harness AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2430514472554b14ad3fa8ae07b3db82"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -227417,6 +229791,22 @@
                 "id": "related_bodies-12b9fa56ceef4d39a146170ca934e943"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-bd817464705348c08a5a68d24eb9066d"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -227426,6 +229816,50 @@
               "text": "the National Cyber Security Agency (NACSA) has developed the Artificial Intelligence Systems Cyber Security Framework (AISCF)"
             }
           ]
+        },
+        {
+          "text": "Threats include data poisoning, model manipulation, adversarial attacks, prompt injection, unauthorised access, model theft, and AI supply chain compromise",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-bd817464705348c08a5a68d24eb9066d"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "This aims to provide organisations with a structured, practical, and risk-based approach for securing AI Systems throughout their lifecycle.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-bd817464705348c08a5a68d24eb9066d"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -227475,6 +229909,22 @@
                 "id": "related_bodies-cbd84efefed342eaabc4c207c5acddc2"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fcc1591e00c040a8af9218fe0d83abdd"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -227484,6 +229934,72 @@
               "text": "Published by: Ministry of Science, Technology and Innovation"
             }
           ]
+        },
+        {
+          "text": "The Malaysian government has proposed seven principles to guide the development of Trusted and Responsible AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fcc1591e00c040a8af9218fe0d83abdd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Fairness • Reliability, Safety and Control • Privacy and Security • Inclusiveness • Transparency • Accountability • Pursuit of human benefit and happiness",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fcc1591e00c040a8af9218fe0d83abdd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "these national guidelines are on a voluntary for the stakeholders",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fcc1591e00c040a8af9218fe0d83abdd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -227546,6 +230062,50 @@
               "text": "This Guideline is issued by the Personal Data Protection Commissioner"
             }
           ]
+        },
+        {
+          "text": "The data controller may adopt the following best practices for the use of AI in ADMP:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-60bbaff019934635a2f8876bf85f03a2"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "AI must not be relied upon as the sole factor when making policies and/or decisions concerning a data subject;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-60bbaff019934635a2f8876bf85f03a2"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -227594,6 +230154,22 @@
                 "id": "related_bodies-56af1e95dff5484d80d90567b24a9107"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-ef88877d136549ae909d4fda787e56bc"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -227651,7 +230227,51 @@
           "accessed": "2026-12-22"
         },
         {
-          "text": "These are complementary roles: NAIO defines the regulations, while MIMOS builds the tools to implement and enforce them.",
+          "text": "has developed multi-vector deepfake detection technology encompassing text verification, voice clone detection, frame-by-frame deepfake video analysis, and facial biometric identity verification.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-d8a077b8b0e240e88015983d859d5cf9"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "These capabilities are integrated into the Trusted Intelligence Platform (TIP), a five-year 13th Malaysia Plan programme building Malaysia’s national digital trust infrastructure.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-d8a077b8b0e240e88015983d859d5cf9"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "NAIO defines the regulations, while MIMOS builds the tools to implement and enforce them.",
           "supports": [
             [
               "jurisdictions",
@@ -227663,20 +230283,28 @@
               {
                 "code": "regulatory_support"
               },
-              "bodies",
-              {
-                "id": "bodies-e88d39d3e1e647eeafb0136c9432ce40"
-              },
-              "name"
+              "note"
             ]
           ],
-          "accessed": "2026-12-22",
-          "anchors": [
-            {
-              "kind": "definition",
-              "text": "MIMOS builds the technical infrastructure that makes AI policy enforceable in practice."
-            }
-          ]
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "risk management frameworks, hazard mitigation guidelines, and upcoming AI legislation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -227726,6 +230354,22 @@
                 "id": "related_bodies-54ecdbf1a22943b6ad6e990b53d88a79"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-f97c3a627230491cb8a5cee2b5020b8f"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -227736,6 +230380,28 @@
               "text": "was formed in 2014 as a company limited by guarantee with Khazanah Nasional Berhad (“Khazanah”) as its sole member."
             }
           ]
+        },
+        {
+          "text": "It also emphasises strengthening data governance, fostering broader AI understanding and promoting independent research and oversights on AI impacts.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-f97c3a627230491cb8a5cee2b5020b8f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -234192,6 +236858,480 @@
               "bodies",
               {
                 "id": "bodies-17b116641e0c4824be9b3d50617ad0aa"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ke-nc4-ai-supply-chain-2026",
+      "url": "https://nc4.go.ke/alerts-advisories/kenyan-organisations-using-ai-tools-must-secure-their-software-supply-chains",
+      "title": "Kenyan Organisations Using AI Tools Must Secure Their Software Supply Chains",
+      "publisher": "National Computer and Cybercrimes Coordination Committee",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "KE",
+      "published": "2026-08-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:47:36Z",
+        "sha256": "16d20d2d05a20f8cdffa4a41d0ab0e75cfe8018e58bf032c617e5451c0be2f5a",
+        "text_sha256": "6899efe0a6495ec4a401aa62e8efbdd98daa32ec93d35b22e8b4ab7b0e524e44",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Kenyan developers, universities, technology companies and organisations operating AI or machine-learning platforms should therefore avoid treating downloaded models as harmless data.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-279cfe5d4e894960b16a528d87ab37bf"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "organisations should verify the origin of models, review dependencies and separate experimental AI workloads from sensitive production systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-279cfe5d4e894960b16a528d87ab37bf"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "22 Aug 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-279cfe5d4e894960b16a528d87ab37bf"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "sg-govtech-rabakbench-blog",
+      "url": "https://blog.ai.gov.sg/rabakbench-multilingual-ai-safety-evaluation-made-local/",
+      "title": "RabakBench: Multilingual AI Safety Evaluation Made Local",
+      "publisher": "Government Technology Agency of Singapore",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "SG",
+      "published": "2025-07-11",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:47:58Z",
+        "sha256": "56d12e51faa86fe0469d8d60686288facdc5299967c84fc71fa757b04c50f911",
+        "text_sha256": "8b740007b2ef6ea2f19d231191e9fac6a5ec90d2527ada959e508f2ac32ce489",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "we developed RabakBench*, a Singapore-specific multilingual safety benchmark, in collaboration with researchers from SUTD.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-33598eb3a01e4de6b04d5440b67075bf"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "tw-moda-report-legislature-2026-10",
+      "url": "https://www-api.moda.gov.tw/File/Get/moda/zh-tw/KXkO5R5KZEr5ZLK",
+      "title": "立法院第 11 屆第 6 會期交通委員會 數位發展部業務概況報告（書面報告）",
+      "title_en": "Ministry of Digital Affairs: report on its work to the Transportation Committee, sixth session of the 11th Legislative Yuan (written report)",
+      "publisher": "Ministry of Digital Affairs",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "zh",
+      "origin": "TW",
+      "published": "2026-10",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:47:59Z",
+        "sha256": "3e5976cc0c44f629ba28e2806e8573a5b22cf72024ae7c4642eaf69251e40d89",
+        "text_sha256": "770a50a3ab90ab49dc928b79e116e10ef6e05a4bcf57283c0c33603dc9badf4c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "截至 115 年 9 月底，累計完成測試與公布 203 項國內外開源語言模型的基準評測結果",
+          "gloss": "by the end of September 2026, tests had been completed and benchmark results published for a total of 203 domestic and foreign open-source language models",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-eca72543be9e4fd880288f040f01613b"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-d19f81c3233544a4b24e6e6bcdde09bc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "包括：高中學測國文與社會，以及臺灣價值題型",
+          "gloss": "including: Chinese and social studies from the university entrance test, and questions on Taiwanese values",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-eca72543be9e4fd880288f040f01613b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "發展臺灣主權 AI 基礎評測指標，包括：高中學測國文與社會，以及臺灣價值題型",
+          "gloss": "develops basic evaluation measures for Taiwan's sovereign AI, including the Chinese and social studies parts of the university entrance test and questions on Taiwanese values",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-70d531146b0349a3923da77461a2a09e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "本部已於 115 年 7 月 7 日函頒公告「人工智慧風險分類框架」",
+          "gloss": "on 7 July 2026 this ministry issued the framework for classifying AI risks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-a50b0afde7be4881ae5ecf57881004ac"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "協助各目的事業主管機關訂定以風險為基礎之管理規範",
+          "gloss": "helps the authorities for each sector write risk-based rules",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-a50b0afde7be4881ae5ecf57881004ac"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "tw-ltn-meta-fines-2026",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5583322",
+      "title": "Meta在台1天吞2罰單！AI、涉詐廣告雙踩紅線 遭罰千萬元官方回應了",
+      "title_en": "Meta gets two fines in one day in Taiwan over AI and fraudulent advertisements, fined NT$10 million; the authorities respond",
+      "publisher": "Liberty Times",
+      "type": "secondary",
+      "accessed": "2026-12-22",
+      "language": "zh",
+      "origin": "TW",
+      "published": "2026-09-23",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:48:00Z",
+        "sha256": "2c2f3805514cd752f932deddaae17a9a484a424d233bb9589a1c3a2da15bf9a1",
+        "text_sha256": "59509bb6c1393c26ee2b1eb576890d31baa131a95a5554f1a3e22a18424b67ec",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "數產署表示，Meta於廣告中未揭露使用深度偽造技術或人工智慧生成個人影像的相關資訊，違反上述規定，因此依同條例第40條第2項裁罰500萬元，並令限期改正。",
+          "gloss": "The Administration for Digital Industries said that Meta had not disclosed in advertisements information on the use of deepfake technology or AI-generated personal images, which breaks this rule, so it was fined NT$5 million under Article 40, paragraph 2 of the act and ordered to correct this within a time limit.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-2a95433687624cab87ca9477c8d8f83f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "tw-ly-ai-agent-unauthorised-2026",
+      "url": "https://www.ly.gov.tw/Pages/ashx/File.ashx?FilePath=%7E%2FFile%2FAttach%2F265832%2FFile_19881691.pdf",
+      "title": "從比較法論 AI 代理於資安評測期間授權外行為之法制研析",
+      "title_en": "Legal analysis, from comparative law, of AI agents acting outside their authorisation during cyber security evaluations",
+      "publisher": "Legal Bureau of the Legislative Yuan",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "zh",
+      "origin": "TW",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:48:03Z",
+        "sha256": "409fe7582ccae0a40184dfeb7f5133756e40e1bb0f7d045172f9a1e9be6dad4a",
+        "text_sha256": "46bf05d8b925b155b7cc129289a7d4fd502df9a9f171765410e775fca67e663d",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "僅供委員問政所需參考",
+          "gloss": "For the reference of members in their parliamentary work only",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-005bf24772694c1b913d0ce277c2ce4b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "AI 代理於獲准連網、部分防護措施停用及監測不足之條件下對外採取未經授權行動之風險",
+          "gloss": "the risk of AI agents taking unauthorised action towards the outside when they are allowed online, some safeguards are switched off and monitoring is insufficient",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-005bf24772694c1b913d0ce277c2ce4b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "爰建議主管機關持續關注各國法制發展及實務運作經驗，同時衡酌 AI 代理發展情形，審慎評估目前是否已具備足以降低相關風險之治理配套措施",
+          "gloss": "It is therefore recommended that the competent authorities keep following legal developments and practical experience in other countries and, taking account of the development of AI agents, carefully assess whether governance measures sufficient to reduce the related risks are already in place",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-005bf24772694c1b913d0ce277c2ce4b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "最後瀏覽日期：115 年 9 月 14 日",
+          "gloss": "last viewed on 14 September 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-005bf24772694c1b913d0ce277c2ce4b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "tw-sinica-genai-risk-report-2024",
+      "url": "https://sub.daais.sinica.edu.tw/gair/download/58-6%20%E9%99%84%E4%BB%B6-%E4%B8%AD%E5%A4%AE%E7%A0%94%E7%A9%B6%E9%99%A2%E7%94%9F%E6%88%90%E5%BC%8FAI%E9%A2%A8%E9%9A%AA%E7%A0%94%E7%A9%B6%E5%B0%8F%E7%B5%84%E7%A0%94%E7%A9%B6%E5%A0%B1%E5%91%8A.pdf",
+      "title": "中央研究院 生成式 AI 風險研究小組 研究報告",
+      "title_en": "Academia Sinica research group on the risks of generative AI: research report",
+      "publisher": "Academia Sinica",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "zh",
+      "origin": "TW",
+      "published": "2024-06",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:48:10Z",
+        "sha256": "51b1106a548ab35eea328c6115c50d297df0120f299a0952c967a13af3e0d620",
+        "text_sha256": "c624c369669e52b45b0f07f5c7eca531d93cfad8e40ed74d2f746027133bf1fa",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "分成「著作權等智慧財產權保護」、「個人資料保護與資料治理」、「技術風險治理與使用者保護」、「民主影響評估與公共領域風險治理」、「社會衝擊與環境影響風險治理」五大部分，展開生成式 AI 的風險研究，並提出可能的對策方向與治理方案。",
+          "gloss": "divided into five parts, \"protection of copyright and other intellectual property\", \"personal data protection and data governance\", \"governance of technical risks and protection of users\", \"assessment of the impact on democracy and governance of risks to the public sphere\" and \"governance of the risks of social and environmental impact\", it studies the risks of generative AI and proposes possible responses and governance options.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-c12c1927263f42b3b24dcdd605474f96"
               },
               "note"
             ]
