@@ -2346,7 +2346,6 @@
         "gb-daic-model-arena",
         "gb-national-cyber-action-plan-2026",
         "gb-mhra-yellow-card-ai",
-        "gb-ehrc-ai-white-paper-2023",
         "gb-ico-agentic-ai-futures",
         "gb-ai-economics-institute-2026",
         "gb-aria-safeguarded-ai",
@@ -2640,16 +2639,6 @@
           "id": "related_bodies-104fcdc4e8bb401ab7e6a7fc48c38a9a"
         },
         {
-          "name": "Equality and Human Rights Commission",
-          "website": "https://www.equalityhumanrights.com/",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "gb-ehrc-ai-white-paper-2023"
-          ],
-          "kind": "other",
-          "id": "related_bodies-1dd03b22710a4a16b63b634309c3d544"
-        },
-        {
           "name": "Cabinet Office",
           "website": "https://www.gov.uk/government/organisations/cabinet-office",
           "counts_as_aisi": false,
@@ -2878,17 +2867,6 @@
           "text": "It is to advise on best practice for labelling content that AI has generated or modified.",
           "source_ids": [
             "gb-ai-labelling-taskforce-2026"
-          ]
-        },
-        {
-          "id": "claims-cd49fd446b2349c1befec25c1a4fbab6",
-          "kind": "function",
-          "code": "policy_advice",
-          "basis": "activity",
-          "body_id": "related_bodies-1dd03b22710a4a16b63b634309c3d544",
-          "text": "It gave the government written advice on its approach to AI regulation in 2023.",
-          "source_ids": [
-            "gb-ehrc-ai-white-paper-2023"
           ]
         }
       ],
@@ -3127,20 +3105,11 @@
                 "name": "AI Labelling Taskforce",
                 "basis": "mandate",
                 "claim_id": "claims-8b189c49f0694a71a7514376c2586c5b"
-              },
-              {
-                "id": "bodies-f0d4c8abc52a4beda145fd137166371d",
-                "body_id": "related_bodies-1dd03b22710a4a16b63b634309c3d544",
-                "name": "Equality and Human Rights Commission",
-                "basis": "activity",
-                "short": "EHRC",
-                "claim_id": "claims-cd49fd446b2349c1befec25c1a4fbab6"
               }
             ],
             "source_ids": [
               "gb-cst-ai-sovereignty-2026",
-              "gb-ai-labelling-taskforce-2026",
-              "gb-ehrc-ai-white-paper-2023"
+              "gb-ai-labelling-taskforce-2026"
             ]
           },
           {
@@ -166913,43 +166882,6 @@
         "retrieved": "2026-12-22T00:29:40Z",
         "sha256": "21ae604e3c49946d4eca69362347403f9c7997b6aa46226b619e0531a73aad1c",
         "text_sha256": "81285822e47c2dfbe4fc9e6ea9fc4c11e82e005386d1fcbba5b83e552b45b524",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "gb-ehrc-ai-white-paper-2023",
-      "url": "https://www.equalityhumanrights.com/our-work/advising-parliament-and-governments/department-science-innovation-and-technology-pro",
-      "title": "A pro-innovation approach to AI regulation White Paper consultation response, 23 June 2023",
-      "publisher": "Equality and Human Rights Commission",
-      "type": "primary",
-      "language": "en",
-      "origin": "GB",
-      "published": "2023-06-26",
-      "archive_url": "https://web.archive.org/web/20251214222528/https://www.equalityhumanrights.com/our-work/advising-parliament-and-governments/department-science-innovation-and-technology-pro",
-      "accessed": "2026-12-22",
-      "excerpts": [
-        {
-          "text": "The Equality and Human Rights Commission has provided written advice to the Department for Science, Innovation and Technology on a pro-innovation approach to artificial intelligence (AI) regulation.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "GB"
-              },
-              "claims",
-              {
-                "id": "claims-cd49fd446b2349c1befec25c1a4fbab6"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-22T00:29:41Z",
-        "sha256": "679ad677c0b2ef5b6435fb5f69296d6d3466718d96b3fbc156f059d6b094c40e",
-        "text_sha256": "32b66f627131da392b1af86facdd4d6bba1dfc447d90e5c3daf2c5f942dd0758",
         "text_scheme": 1
       }
     },
