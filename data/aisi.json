@@ -4611,6 +4611,10 @@
           {
             "date": "2026-12-22",
             "scope": "Read the AP and RDI's advice of 10 December 2026 for the RDI's standing work and the changes to sector laws in the consultation draft of the AI Act implementation law; added the Inspector General of the Health and Youth Care Inspectorate. The draft also gives AI Act roles to the ministers under the Medical Devices Act and the Commodities Act, whom it does not name; left for review. Re-read the Senate's page for the economy ministry's 2027 budget: no vote is shown. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -4727,6 +4731,22 @@
             "fields": [
               "functions"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "nl",
+              "en"
+            ],
+            "places": [
+              "the ministries' and agencies' sites",
+              "the national research bodies' sites",
+              "the advisory councils' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -4770,7 +4790,17 @@
         "nl-inrichtingsnota-algoritmetoezicht-2022",
         "nl-rdi-dars-2026",
         "nl-rdi-jaarbericht-2025",
-        "nl-ap-rdi-ai-safety-advice-2026"
+        "nl-ap-rdi-ai-safety-advice-2026",
+        "nl-ap-genai-vision-2026",
+        "nl-awti-grip-on-ai-2026",
+        "nl-ezk-ai-act-guide-2025",
+        "nl-nwo-robust",
+        "nl-rathenau-whose-ai-2026",
+        "nl-aivd-rdi-genai-cyber-2024",
+        "nl-ser-ai-work-2025",
+        "nl-ncsc-safe-ai-use",
+        "nl-aiv-ai-foreign-policy-2025",
+        "nl-college-ai-authority"
       ],
       "region": {
         "id": "150",
@@ -4902,7 +4932,7 @@
         ]
       },
       "function_coverage": {
-        "date": "2026-12-15",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
@@ -4922,10 +4952,19 @@
                 "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
                 "short": "RDI",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-738c4850aae454bd82a60ffd9e6a09f4",
+                "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
+                "name_en": "Netherlands Organisation for Applied Scientific Research",
+                "short": "TNO",
+                "website": "https://www.tno.nl/",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
-              "nl-ap-rdi-ai-safety-advice-2026"
+              "nl-ap-rdi-ai-safety-advice-2026",
+              "nl-tno-cybersecure"
             ],
             "note": "The AP and the RDI describe this work themselves, in their joint advice of 10 December 2026."
           },
@@ -4947,10 +4986,19 @@
                 "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
                 "short": "RDI",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-9612f1f7ec3f56a6ac2a4f0bcb603cbc",
+                "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
+                "name_en": "Netherlands Organisation for Applied Scientific Research",
+                "short": "TNO",
+                "website": "https://www.tno.nl/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "nl-ap-rdi-ai-safety-advice-2026"
+              "nl-ap-rdi-ai-safety-advice-2026",
+              "nl-tno-cybersecure"
             ],
             "note": "The AP and the RDI describe this work themselves, in their joint advice of 10 December 2026."
           },
@@ -4964,10 +5012,28 @@
                 "name_en": "Dutch Data Protection Authority (AP)",
                 "short": "AP",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-1fc5e1b2345b501282c99b5fce568b8d",
+                "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
+                "name_en": "Netherlands Organisation for Applied Scientific Research",
+                "short": "TNO",
+                "website": "https://www.tno.nl/",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-f6391cf7bc29584cbd74e49a7880b48c",
+                "name": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+                "name_en": "Dutch Research Council",
+                "short": "NWO",
+                "website": "https://www.nwo.nl/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "nl-ap-rdi-ai-safety-advice-2026"
+              "nl-ap-rdi-ai-safety-advice-2026",
+              "nl-tno-cybersecure",
+              "nl-nwo-robust"
             ],
             "note": "The AP describes this work itself, in the joint advice of the AP and the RDI of 10 December 2026."
           },
@@ -4981,17 +5047,59 @@
                 "name_en": "Dutch Data Protection Authority (AP)",
                 "short": "AP",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-9dcc8bf629285e8792c9de11221ae42b",
+                "name": "Algemene Inlichtingen- en Veiligheidsdienst",
+                "name_en": "General Intelligence and Security Service",
+                "short": "AIVD",
+                "website": "https://www.aivd.nl/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-772760e86c33592e96db22e18c316193",
+                "body_id": "related_bodies-88c94229d9d359b39401c860242deda6",
+                "name": "Rijksinspectie Digitale Infrastructuur (RDI)",
+                "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
+                "short": "RDI",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-76871f19f92454199b25b632cc8f7a84",
+                "name": "Nationaal Cyber Security Centrum",
+                "name_en": "National Cyber Security Centre",
+                "short": "NCSC",
+                "website": "https://www.ncsc.nl/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-4a0210b30efb5bce90cec329c0639c49",
+                "name": "Ministerie van Economische Zaken",
+                "name_en": "Ministry of Economic Affairs",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-3fcdf7096911502bb519eea5d013e7af",
+                "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
+                "name_en": "Netherlands Organisation for Applied Scientific Research",
+                "short": "TNO",
+                "website": "https://www.tno.nl/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "nl-ap-toezicht-coordinatie-ai-2026"
+              "nl-ap-toezicht-coordinatie-ai-2026",
+              "nl-aivd-rdi-genai-cyber-2024",
+              "nl-ncsc-safe-ai-use",
+              "nl-ezk-ai-act-guide-2025",
+              "nl-tno-cybersecure"
             ]
           },
           {
             "code": "regulatory_enforcement",
             "bodies": [],
             "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for Chapter II of the AI Act, and its changes to sector laws would designate further authorities, such as the Inspector General of the Health and Youth Care Inspectorate for medical devices.",
-            "searched": "The draft AI Act Implementation Act (consultation 20 April to 1 June 2026) and the cabinet's letters on AI Act supervision; searches for a designating act.",
+            "searched": "The draft AI Act Implementation Act (consultation 20 April to 1 June 2026) and the cabinet's letters on AI Act supervision; the Netherlands Institute for Human Rights' page on its AI Act role; searches for a designating act.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026"
             ]
@@ -5014,6 +5122,13 @@
                 "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
                 "short": "RDI",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-23b9e8870d865d40aea7fa54c8dfe646",
+                "name": "College voor de Rechten van de Mens",
+                "name_en": "Netherlands Institute for Human Rights",
+                "website": "https://www.mensenrechten.nl/",
+                "basis": "activity"
               }
             ],
             "note": "Under a draft implementing act, the Minister of Economic Affairs and Climate Policy would be the notifying authority for high-risk AI systems used for biometrics (AI Act, Annex III, point 1), except systems meant for use by law enforcement, immigration or asylum authorities.",
@@ -5021,7 +5136,8 @@
               "nl-ai-act-consultation-bill-2026",
               "nl-inrichtingsnota-algoritmetoezicht-2022",
               "r5-eu-ai-act-article74",
-              "nl-ap-rdi-ai-safety-advice-2026"
+              "nl-ap-rdi-ai-safety-advice-2026",
+              "nl-college-ai-authority"
             ]
           },
           {
@@ -5042,18 +5158,37 @@
                 "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
                 "short": "RDI",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-c9e815c86174579990e83fe86cef1d25",
+                "name": "College voor de Rechten van de Mens",
+                "name_en": "Netherlands Institute for Human Rights",
+                "website": "https://www.mensenrechten.nl/",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
               "nl-ap-coordinatie-algoritmes-2026",
-              "nl-rdi-jaarbericht-2025"
-            ]
+              "nl-rdi-jaarbericht-2025",
+              "nl-college-ai-authority"
+            ],
+            "note": "The supervision of fundamental rights for high-risk AI systems under the AI Act starts on 2 December 2027."
           },
           {
             "code": "foresight",
-            "bodies": [],
-            "searched": "RDI's annual report and pages; the joint advice of the AP and the RDI of 10 December 2026; the cabinet's AI vision of 2026; searches for national AI forecasts and scenarios.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-bc784238f8e259f09fe2f436072b3589",
+                "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
+                "name": "Autoriteit Persoonsgegevens (AP)",
+                "name_en": "Dutch Data Protection Authority (AP)",
+                "short": "AP",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "nl-ap-genai-vision-2026"
+            ]
           },
           {
             "code": "policy_advice",
@@ -5073,10 +5208,62 @@
                 "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
                 "short": "RDI",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-9805cbf6edca58d1b680d7cfa81a07d8",
+                "name": "Adviesraad voor wetenschap, technologie en innovatie",
+                "name_en": "Advisory Council for Science, Technology and Innovation",
+                "short": "AWTI",
+                "website": "https://www.awti.nl/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-becab853695e5d76835aaa94b609a424",
+                "name": "Rathenau Instituut",
+                "name_en": "Rathenau Institute",
+                "website": "https://www.rathenau.nl/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-ac0691a88f595c2ebc9d2f48afbccf14",
+                "name": "Adviesraad Internationale Vraagstukken",
+                "name_en": "Advisory Council on International Affairs",
+                "short": "AIV",
+                "website": "https://www.adviesraadinternationalevraagstukken.nl/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-0ad688730e83517eaa91d63c11ba7c1e",
+                "name": "Sociaal-Economische Raad",
+                "name_en": "Social and Economic Council",
+                "short": "SER",
+                "website": "https://www.ser.nl/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-86c05d4e83b5520c9b55349c512a608e",
+                "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
+                "name_en": "Netherlands Organisation for Applied Scientific Research",
+                "short": "TNO",
+                "website": "https://www.tno.nl/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-79de1349299a5038ae239dcbb56e529a",
+                "name": "College voor de Rechten van de Mens",
+                "name_en": "Netherlands Institute for Human Rights",
+                "website": "https://www.mensenrechten.nl/",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
-              "nl-ap-rdi-ai-safety-advice-2026"
+              "nl-ap-rdi-ai-safety-advice-2026",
+              "nl-awti-grip-on-ai-2026",
+              "nl-rathenau-whose-ai-2026",
+              "nl-aiv-ai-foreign-policy-2025",
+              "nl-ser-ai-work-2025",
+              "nl-tno-cybersecure",
+              "nl-college-ai-authority"
             ],
             "note": "The AP and the RDI describe this work themselves, in their joint advice of 10 December 2026."
           },
@@ -5084,7 +5271,7 @@
             "code": "incident_response",
             "bodies": [],
             "note": "Under a draft implementing act, the AP would be the market surveillance authority for high-risk AI systems used in biometrics, education, employment, public benefits, emergency calls, law enforcement, migration and border control, and elections (AI Act, Annex III, points 1, 3, 4, 5(a) and (d), 6, 7 and 8(b)). Its tasks would include the rules on sharing information about serious incidents (Chapter IX, section 2). The AP and the RDI say in their joint advice of 10 December 2026 that they have been given a coordinating role in the supervision, meant to offer one central contact point, for example for reports of incidents.",
-            "searched": "The draft AI Act Implementation Act and the data protection authority's pages; the joint advice of the AP and the RDI of 10 December 2026; searches for a designating act.",
+            "searched": "The draft AI Act Implementation Act and the data protection authority's pages; the joint advice of the AP and the RDI of 10 December 2026; the cyber security centre's pages; searches for a designating act and for AI incident reporting.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026",
               "r5-eu-ai-act-article74",
@@ -5094,7 +5281,7 @@
           {
             "code": "certification",
             "bodies": [],
-            "searched": "The draft AI Act Implementation Act; searches for national AI certification.",
+            "searched": "The draft AI Act Implementation Act; the accreditation council's and the RDI's pages; searches for national AI certification.",
             "source_ids": []
           },
           {
@@ -122985,6 +123172,154 @@
           ],
           "accessed": "2026-10-19",
           "gloss": "This led to advice to further explore establishing NL AISI (AI Security Institute)."
+        },
+        {
+          "text": "Dit heeft geleid tot het advies om de oprichting van NL AISI (AI Security Insitute) verder te verkennen.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-86c05d4e83b5520c9b55349c512a608e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-10-19",
+          "gloss": "This led to advice to further explore establishing NL AISI (AI Security Institute).",
+          "anchors": [
+            {
+              "text": "TNO is binnen het consortium verantwoordelijk voor de selectie en onboarding van technische tooling voor risicoanalyse en evaluatie. Deze expertise zetten we ook in voor Nederland. In opdracht van het Ministerie van EZK is voor Nederland onderzocht",
+              "kind": "definition",
+              "gloss": "Within the consortium TNO is responsible for selecting and onboarding technical tooling for risk analysis and evaluation. We also use this expertise for the Netherlands. Commissioned by the Ministry of Economic Affairs and Climate Policy, a study was done for the Netherlands"
+            }
+          ]
+        },
+        {
+          "text": "Met AI red teaming brengt TNO kwetsbaarheden in AI-systemen systematisch aan het licht. We simuleren realistische aanvalsscenario's om te onderzoeken hoe modellen reageren op manipulatie, misbruik en onverwachte invoer.",
+          "gloss": "With AI red teaming, TNO systematically exposes vulnerabilities in AI systems. We simulate realistic attack scenarios to study how models react to manipulation, misuse and unexpected input.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-738c4850aae454bd82a60ffd9e6a09f4"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Deze open-source methodologie en tool ondersteunt organisaties bij het zelfstandig uitvoeren van AI red teaming experimenten op eigen LLM-applicaties.",
+          "gloss": "This open-source method and tool helps organisations to carry out AI red-teaming experiments on their own LLM applications themselves.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-9612f1f7ec3f56a6ac2a4f0bcb603cbc"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Daarom ontwikkelde TNO samen met haar PCSI-partners ProViLE",
+              "kind": "definition",
+              "gloss": "TNO therefore developed ProViLE with its PCSI partners"
+            }
+          ]
+        },
+        {
+          "text": "Daarnaast onderzoeken wij ook, in samenwerking met onze vulnerability researchers, de groeiende offensieve cybercapaciteiten van geavanceerde AI.",
+          "gloss": "With our vulnerability researchers, we also study the growing offensive cyber capabilities of advanced AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-1fc5e1b2345b501282c99b5fce568b8d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "TNO ontwikkelt en test veilige AI-oplossingen",
+              "kind": "definition",
+              "gloss": "TNO develops and tests safe AI solutions"
+            }
+          ]
+        },
+        {
+          "text": "Op basis van deze kenmerken bepaalt de tool welke beveiligingsmaatregelen nodig zijn voor jouw organisatie en waar de grootste risico's en prioriteiten liggen.",
+          "gloss": "From these features the tool determines which security measures your organisation needs and where the greatest risks and priorities lie.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-3fcdf7096911502bb519eea5d013e7af"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Self-assessment: TNO AI Security Hazard Advisor (TAISHA)",
+              "kind": "heading",
+              "gloss": "Self-assessment: TNO AI Security Hazard Advisor (TAISHA)"
+            },
+            {
+              "text": "TAISHA verzamelt de kenmerken van een AI-toepassing: gebruikt model, type data en inzetcontext.",
+              "kind": "definition",
+              "gloss": "TAISHA collects the features of an AI application: the model used, the type of data and the context of use."
+            }
+          ]
         }
       ],
       "access_note": "The section AI-veiligheid in de praktijk states that the Ministry of EZK commissioned the research and links directly to TNO-2026-16238.pdf, the report cited as nl-tno. The page has no stated publication date; the June 2026 report date remains sourced to the PDF cover. The spelling Insitute is retained from the Dutch page."
@@ -170845,6 +171180,591 @@
         "text_scheme": 1
       },
       "excerpts": []
+    },
+    {
+      "id": "nl-nwo-robust",
+      "url": "https://www.nwo.nl/en/researchprogrammes/knowledge-and-innovation-covenant/kic-2020-2023/long-term-programmes-kic-2020-2023/robust-trustworthy-ai-based-systems-for-sustainable-growth",
+      "title": "ROBUST - Trustworthy AI-based Systems for Sustainable Growth",
+      "publisher": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+      "type": "primary",
+      "language": "en",
+      "origin": "NL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:35Z",
+        "sha256": "31527b2a98e85654b94a59652abf3e4df409274744b222d2a07141c686e0f4bb",
+        "text_sha256": "092c9c6ff41b56dbfc2f127772d343ba458a196ea82b5a511b29875f3c4dbd4c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "The research seeks to realise breakthroughs in five core dimensions of robust artificial intelligence (AI): accuracy, reliability, repeatability, resilience, and safety.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-f6391cf7bc29584cbd74e49a7880b48c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Of this, NWO is contributing 25 million.",
+              "kind": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nl-aivd-rdi-genai-cyber-2024",
+      "url": "https://www.aivd.nl/site/binaries/site-content/collections/documents/2024/10/17/generatieve-ai.-een-transformatieve-impact-op-cybersecurity/Generatieve+AI.+Een+transformatieve+impact+op+cybersecurity.pdf",
+      "title": "Generatieve AI: een transformatieve impact op cybersecurity",
+      "title_en": "Generative AI: a transformative impact on cyber security",
+      "publisher": "AIVD and RDI",
+      "type": "primary",
+      "published": "2024-10-17",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:41Z",
+        "sha256": "51f81159922c1c510b5cd1fb1e1bb2245a85a18756e15d8f69d66081310b41ae",
+        "text_sha256": "7dae99eaa6e7f6ef1ad3b5c386d255c737af2e02747d5e59f4a4cee99511dbc7",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "zowel om generatieve AI op een verstandige manier te gebruiken, als om de veranderende dreiging door generatieve AI tegen te kunnen gaan. Vanuit onze kennis- en expertiserol raden we organisaties dringend aan het AI Cybersecurity Kwadrant te gebruiken",
+          "gloss": "both to use generative AI sensibly and to be able to counter the changing threat from generative AI. From our role as a source of knowledge and expertise, we strongly advise organisations to use the AI Cybersecurity Quadrant",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-9dcc8bf629285e8792c9de11221ae42b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-772760e86c33592e96db22e18c316193"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "In deze publicatie lichten de AIVD en de RDI toe welke kenmerken van generatieve AI zorgen voor deze transformatieve impact.",
+              "kind": "definition",
+              "gloss": "In this publication the AIVD and the RDI explain which features of generative AI cause this transformative impact."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nl-ncsc-safe-ai-use",
+      "url": "https://www.ncsc.nl/artificial-intelligence-ai/ai-veilig-gebruiken-in-jouw-organisatie",
+      "title": "AI veilig gebruiken in jouw organisatie",
+      "title_en": "Using AI safely in your organisation",
+      "publisher": "Nationaal Cyber Security Centrum",
+      "type": "primary",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:38Z",
+        "sha256": "3cc94b23f772a900a3f5973ff7074985e55a11f74bdd50ca6efc9d4322f081e2",
+        "text_sha256": "7a599242fb342c6344d6061eab3b9acbf33099019cf1915093a29ed55236b370",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Niet alle AI-toepassingen brengen hetzelfde risico mee. Beoordeel per toepassing drie dimensies:",
+          "gloss": "Not all AI applications carry the same risk. Assess three dimensions for each application:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-76871f19f92454199b25b632cc8f7a84"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Dit artikel is voor de CISO, CIO of bestuurder die shadow-AI wil terugdringen, wil voldoen aan de Cbw, AVG en AI Act en bestuurlijke risico’s wil verkleinen.",
+              "kind": "definition",
+              "gloss": "This article is for the CISO, CIO or director who wants to curb shadow AI, wants to comply with the Cbw, the GDPR and the AI Act, and wants to reduce risks for the board."
+            },
+            {
+              "text": "AI veilig gebruiken in jouw organisatie | NCSC",
+              "kind": "heading",
+              "gloss": "Using AI safely in your organisation | NCSC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nl-ezk-ai-act-guide-2025",
+      "url": "https://open.overheid.nl/documenten/8d7b5ccb-41fc-4d92-a4c2-a7fa81e66bfb/file",
+      "title": "Gids AI-verordening, versie 1.1",
+      "title_en": "AI Act guide, version 1.1",
+      "publisher": "Ministerie van Economische Zaken",
+      "type": "primary",
+      "language": "nl",
+      "origin": "NL",
+      "published": "2025-09",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:49Z",
+        "sha256": "af20ad939dab14db54a150b8013216038f797a14110152bad3aaa6a586d1ed10",
+        "text_sha256": "ed2445d20ab09dd5a758a9663d7472e1cf30d70ee27f3c237336015c1514af6f",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "U ontwikkelt AI-systemen of wil deze misschien wel gaan toepassen in uw organisatie. Dan zult u mogelijk met de AI-verordening te maken gaan krijgen. Voor u is deze gids samengesteld",
+          "gloss": "You develop AI systems or may want to start using them in your organisation. The AI Act may then concern you. This guide has been put together for you",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-4a0210b30efb5bce90cec329c0639c49"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Dit is een uitgave van; Ministerie van Economische Zaken",
+              "kind": "definition",
+              "gloss": "This is a publication of the Ministry of Economic Affairs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nl-college-ai-authority",
+      "url": "https://www.mensenrechten.nl/themas/grondrechtenautoriteit-ai",
+      "title": "Grondrechtenautoriteit AI",
+      "title_en": "Fundamental rights authority for AI",
+      "publisher": "College voor de Rechten van de Mens",
+      "type": "primary",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:29Z",
+        "sha256": "3df91639e025dba8c6d2c27a852552a6a6d1de993426f28ad8c8f973c8bf6d3d",
+        "text_sha256": "bcf948bcd2edfcfcd6c7e0849655e27254aadf78c6756836997e8c1f85aae6be",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Het overzicht ondersteunt de voorbereiding op de uitvoering van de AI-verordening bij toezichthouders, beleidsmakers en andere betrokken partijen.",
+          "gloss": "The overview supports supervisors, policymakers and others concerned in preparing to implement the AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-23b9e8870d865d40aea7fa54c8dfe646"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Het College publiceert een praktisch overzicht van grondrechtenbescherming in de AI-verordening.",
+              "kind": "definition",
+              "gloss": "The Institute publishes a practical overview of the protection of fundamental rights in the AI Act."
+            }
+          ]
+        },
+        {
+          "text": "Wij monitoren de impact van AI op grondrechten, signaleren mogelijke risico's en werken samen met andere toezichthouders aan de bescherming van grondrechten in Nederland.",
+          "gloss": "We monitor the impact of AI on fundamental rights, flag possible risks and work with other supervisors to protect fundamental rights in the Netherlands.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-c9e815c86174579990e83fe86cef1d25"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Het College voor de Rechten van de Mens is aangewezen als grondrechtenautoriteit voor de AI-verordening.",
+              "kind": "definition",
+              "gloss": "The Netherlands Institute for Human Rights has been designated as fundamental rights authority for the AI Act."
+            }
+          ]
+        },
+        {
+          "text": "Daarnaast adviseren wij regering en parlement over AI en grondrechten en geven wij voorlichting aan toezichthouders, ontwikkelaars en gebruikers.",
+          "gloss": "We also advise government and parliament on AI and fundamental rights and give information to supervisors, developers and users.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-79de1349299a5038ae239dcbb56e529a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Het College voor de Rechten van de Mens is aangewezen als grondrechtenautoriteit voor de AI-verordening.",
+              "kind": "definition",
+              "gloss": "The Netherlands Institute for Human Rights has been designated as fundamental rights authority for the AI Act."
+            }
+          ]
+        },
+        {
+          "text": "2 december 2027 – grondrechtentoezicht voor hoog-risico AI gaat in",
+          "gloss": "2 December 2027: supervision of fundamental rights for high-risk AI starts",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "nl-ap-genai-vision-2026",
+      "url": "https://www.autoriteitpersoonsgegevens.nl/system/files?file=2026-02%2Fverantwoord-vooruit-ap-visie-op-generatieve-ai.pdf",
+      "title": "Verantwoord vooruit: AP-visie op generatieve AI",
+      "title_en": "Moving forward responsibly: the AP's view on generative AI",
+      "publisher": "Autoriteit Persoonsgegevens",
+      "type": "primary",
+      "language": "nl",
+      "origin": "NL",
+      "published": "2026-02",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:26Z",
+        "sha256": "41dd82a54d7d761e8d63a8c2f6d1d39cc8b7cc2878b842b26ed53036b827e4cf",
+        "text_sha256": "7b332dcf92c37c301879daa6be4b2d02f2805c79da8ba9d9b35426df53ccb048",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Dit hoofdstuk verkent 4 toekomstscenario’s voor de wijze waarop generatieve AI in 2030 ingebed kan zijn in onze samenleving.",
+          "gloss": "This chapter explores four future scenarios for how generative AI may be embedded in our society in 2030.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-bc784238f8e259f09fe2f436072b3589"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "nl-awti-grip-on-ai-2026",
+      "url": "https://www.awti.nl/documenten/2026/12/08/grip-op-ai-drie-sporen-naar-een-toegankelijke-en-veilige-ai-infrastructuur",
+      "title": "Grip op AI - Drie sporen naar een toegankelijke en veilige AI-infrastructuur",
+      "title_en": "Grip on AI: three tracks to an accessible and safe AI infrastructure",
+      "publisher": "Adviesraad voor wetenschap, technologie en innovatie",
+      "type": "primary",
+      "published": "2026-12-17",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:42Z",
+        "sha256": "8d353f7062b007eecabfc863c20d7c767ae74de99b83cd73ba01bf740a4c8989",
+        "text_sha256": "da6e0160bcca2001ac7c14c7aec4e11a04e443b67c795ecfb4e5abae1bebc3e5",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "De raad adviseert de overheid om drie sporen naar soevereiniteit te volgen.",
+          "gloss": "The council advises the government to follow three tracks to sovereignty.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-9805cbf6edca58d1b680d7cfa81a07d8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "is op 17 december 2026 aangeboden aan de staatssecretaris van Digitale Economie en Soevereiniteit",
+              "kind": "definition",
+              "gloss": "was presented on 17 December 2026 to the State Secretary for the Digital Economy and Sovereignty"
+            },
+            {
+              "text": "Grip op AI - Drie sporen naar een toegankelijke en veilige AI-infrastructuur",
+              "kind": "heading",
+              "gloss": "Grip on AI: three tracks to an accessible and safe AI infrastructure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nl-rathenau-whose-ai-2026",
+      "url": "https://www.rathenau.nl/sites/default/files/2026-10/Rathenau%20Instituut%20I%20Van%20wie%20is%20AI%20I%20Bericht%20aan%20het%20parlement_0.pdf",
+      "title": "Van wie is AI? Concurrentievermogen en AI",
+      "title_en": "Whose AI is it? Competitiveness and AI",
+      "publisher": "Rathenau Instituut",
+      "type": "primary",
+      "published": "2026-10-07",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:39Z",
+        "sha256": "748c2a04dd0124dda3fd4827b498ee92938300a697873f9a01791c34b284d522",
+        "text_sha256": "8d1342bb76ed75f9444a43b320770e9459bdaf5b1ca2bf2a7b20396053325792",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Het Rathenau Instituut geeft voor dit debat 3 handelingsopties mee.",
+          "gloss": "The Rathenau Institute offers three options for action for this debate.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-becab853695e5d76835aaa94b609a424"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Op de Tweede Kameragenda staat een commissiedebat aangekondigd over de gevolgen van AI voor het concurrentievermogen en de nationale veiligheid.",
+              "kind": "definition",
+              "gloss": "A committee debate on AI's consequences for competitiveness and national security is on the agenda of the House of Representatives."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nl-aiv-ai-foreign-policy-2025",
+      "url": "https://www.adviesraadinternationalevraagstukken.nl/documenten/2025/06/17/ai-technologie-macht-waarden",
+      "title": "AI: technologie, macht en democratische waarden in het Nederlandse buitenlandbeleid",
+      "title_en": "AI: technology, power, and democratic values in the foreign policy of the Netherlands",
+      "publisher": "Adviesraad Internationale Vraagstukken",
+      "type": "primary",
+      "published": "2025-06-17",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:36Z",
+        "sha256": "afff707f5eab454ce1d3737de0dd845acad482f6344640507c97d5da940fb111",
+        "text_sha256": "f1e99fefe610b149806f31c2c07c193b833843edd39bb5f5a4aa6caf4c07d198",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "In dit ongevraagde advies stelt de AIV de strategische inzet van Nederland in het AI-domein centraal.",
+          "gloss": "In this unsolicited advice the AIV focuses on the strategic position the Netherlands takes on AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-ac0691a88f595c2ebc9d2f48afbccf14"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Onafhankelijk adviesorgaan van regering en parlement voor internationale vraagstukken",
+              "kind": "definition",
+              "gloss": "Independent advisory body of government and parliament on international affairs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nl-ser-ai-work-2025",
+      "url": "https://www.ser.nl/nl/adviezen/ai-en-werk",
+      "title": "Advies AI en werk: Samen naar werkende toekomst met AI",
+      "title_en": "Advice on AI and work: together towards a working future with AI",
+      "publisher": "Sociaal-Economische Raad",
+      "type": "primary",
+      "published": "2025-05-22",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:43Z",
+        "sha256": "0a8ef844ac57231c1d97207f5e3c665a1b5cd3601d642c74df48115c05722114",
+        "text_sha256": "9347de6a5e5ebb1079f6fd76056683cc0574784a56583ff6555525d38ee14b2a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "De SER adviseert om het midden- en kleinbedrijf, waar AI nog beperkt wordt toegepast, praktisch te ondersteunen. Zo moet de overheid zorgen dat bedrijven in een netwerk met elkaar ervaringen en kennis uitwisselen.",
+          "gloss": "The SER advises giving practical support to small and medium-sized businesses, where AI is still little used. The government should, for example, make sure that companies exchange experience and knowledge in a network.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-0ad688730e83517eaa91d63c11ba7c1e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
     }
   ],
   "changelog": [
