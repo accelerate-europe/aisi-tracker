@@ -83,16 +83,6 @@ def rule_label(rule: dict) -> str:
 
 RUN_IN = re.compile(r"(?<=\. )(?=[A-Z][A-Za-z()'-]*(?: [A-Za-z()'-]+){0,4}: )")  # a sentence led by a term of at most five words and a colon ("Ladder: ", "Own staff: ")
 
-# The theme toggle of the main page's section bar, for this page alone: the same three steps and stored choice (principle: Theme).
-THEME_SCRIPT = (
-    '<script>(function () { var b = document.getElementById("theme-toggle"), NEXT = { system: "light", light: "dark", dark: "system" }, NAME = { system: "follows system", light: "light", dark: "dark" };'
-    ' function now() { var t = document.documentElement.getAttribute("data-theme"); return t === "light" || t === "dark" ? t : "system"; }'
-    ' function sync() { var t = now(); b.setAttribute("aria-label", "Theme: " + NAME[t]); b.title = "Theme: " + NAME[t] + ". Click for " + NEXT[t]; }'
-    ' b.addEventListener("click", function () { var next = NEXT[now()]; if (next === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", next);'
-    ' try { if (next === "system") localStorage.removeItem("aisi-theme"); else localStorage.setItem("aisi-theme", next); } catch (e) {} sync(); }); sync(); })();</script>'
-)
-
-
 def rule_paragraphs(text: str) -> list[str]:
     """A rule's text split before each run-in term, so "Ladder:", "Established:" and the like each start a short paragraph; joined with spaces they are the rule's text."""
     return [part.rstrip() for part in RUN_IN.split(text)]
@@ -119,10 +109,17 @@ def page_heading(page: str) -> str | None:
 
 
 def static_page(dataset: dict, site: str, *, title: str, heading: str, description: str, back: str, main: str, share: str = "",
-                links: str = "", style: str = "", head: str = "", body_class: str = "", script: str = "") -> str:
+                links: str = "", style: str = "", head: str = "", foot: str = "", body_class: str = "", script: str = "") -> str:
     """The frame of every static page at the site's root (method.html, publications.html): the main page's style, fonts, theme
     choice, wordmark row, section bar and footer around one page's parts. back: the main page's section the page belongs to.
-    title, heading and description arrive as text; share, links, style, head, main and script as HTML."""
+    title, heading, description and foot (a line above the footer's link back) arrive as text; share, links, style, head, main and script as HTML. The theme toggle, tips, new tabs and command palette
+    are the state pages' own script (state_pages.static_page_palette)."""
+    # state_pages imports this module's names, so this module imports it only when it runs.
+    if __package__:
+        from .state_pages import static_page_palette
+    else:
+        from state_pages import static_page_palette
+
     shared_style = re.search(r"<style>.*?</style>", site, re.S)
     theme = re.search(r'<script id="theme-boot">.*?</script>', site, re.S)  # the tracker's theme choice, before the style
     fonts = re.findall(r'<link rel="preload"[^>]+as="font"[^>]*>', site)  # the vendored fonts' @font-face rules travel in the style
@@ -155,9 +152,10 @@ def static_page(dataset: dict, site: str, *, title: str, heading: str, descripti
         + f'<p class="running-text">{" · ".join(html.escape(item) for item in [*credits(dataset), "Code: MIT; data, page text and documentation: " + dataset["license"]])}</p>'
         # The licence note, one sentence per line, split as the main page's footer splits it.
         + "".join(f'<p class="running-text">{html.escape(sentence)}</p>' for sentence in re.split(r"(?<=\.) +(?=[A-Z])", dataset["license_note"]))
+        + (f'<p class="running-text">{html.escape(foot)}</p>' if foot else "")
         + f'<a href="{back}">Back to the tracker</a></div></div>'
         '</div></footer>'
-        + THEME_SCRIPT
+        + static_page_palette(site)
         + script
         + "</body></html>\n"
     )
@@ -175,7 +173,7 @@ def full_method_page(dataset: dict, site: str, share: str = "") -> str:
             + "</div></section>"
         )
     return static_page(dataset, site, title=METHOD_TITLE, heading="Full method", description=METHOD_DESCRIPTION, share=share,
-                       back="index.html#method-sec", main="".join(sections))
+                       back="index.html#method-sec", body_class="method-page", main="".join(sections))
 
 
 def main() -> None:

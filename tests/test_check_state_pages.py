@@ -19,14 +19,14 @@ SECTIONS = sorted({*check_page.SECTION_HEADINGS, *(group["anchor"] for group in 
 
 @pytest.fixture
 def built_state(tmp_path):
-    data = {"dataset": {"version": "2.0.0", "status_definitions": {"established": "Created.", "exploring": "Studied.", "none_identified": "Nothing found."}}, "jurisdictions": [
+    data = {"dataset": {"version": "2.0.0", "status_definitions": {"established": "Created.", "exploring": "Studied.", "none_identified": "Nothing found."}}, "institutes": [], "sources": [], "jurisdictions": [
         {"id": "GB", "name": "United Kingdom", "kind": "state", "europe_scope": True, "status": "established", "status_since": "2023-11-02", "institute_id": "gb-aisi",
          "check": {"last_checked": "2026-10-16", "last_checked_basis": "historical_upper_bound", "method": "individual"}},
     ]}
     name = agent_files.state_page("GB")
     path = tmp_path / name
     path.parent.mkdir(parents=True)
-    for asset in ("favicon.svg", "method.html", "api/v2/jurisdictions/GB.json", "assets/style.css"):
+    for asset in ("favicon.svg", "method.html", "publications.html", "publications.xml", "feed.xml", "api/v2/jurisdictions/GB.json", "assets/style.css"):
         target = tmp_path / asset
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("fixture", encoding="utf-8")
@@ -44,7 +44,11 @@ def built_state(tmp_path):
     if listed:  # the pages' index, which each page's foot links to while listed
         (tmp_path / agent_files.state_index()).write_text("fixture", encoding="utf-8")
     (path.parent / "palette.json").write_text(json.dumps({"labels": {}, "sections": [["Section", anchor, ""] for anchor in SECTIONS], "states": [
-        {"id": "GB", "name": "United Kingdom", "status": "established", "where": "Europe", "path": name, "others": []}]}), encoding="utf-8")
+        {"id": "GB", "name": "United Kingdom", "status": "established", "where": "Europe", "path": name, "others": []}],
+        "pages": [["Page", target, ""] for target in ("publications.html", "method.html", "index.html#world", "publications.xml", "feed.xml", *([agent_files.state_index()] if listed else []))],
+        "works": [], "rules": [], "downloads": [["Staff", "data/staff.csv"]]}), encoding="utf-8")
+    (tmp_path / "data").mkdir(exist_ok=True)
+    (tmp_path / "data/datapackage.json").write_text('{"resources": [{"name": "staff", "path": "staff.csv"}]}', encoding="utf-8")
 
     api = relative("api/v2/jurisdictions/GB.json")
     back = relative("index.html") + "#c-gb"
@@ -293,6 +297,8 @@ def test_state_page_gzip_budget(built_state, monkeypatch):
     (lambda dist, page: (page.parent / "palette.json").write_text('{"labels": {}, "sections": [], "states": []}', encoding="utf-8"), "palette.json must list every jurisdiction with its page"),
     (lambda dist, page: (page.parent / "palette.json").write_text((page.parent / "palette.json").read_text(encoding="utf-8").replace('"world"', '"gone"'), encoding="utf-8"), "sections without an anchor on the tracker's page: ['gone']"),
     (lambda dist, page: (page.parent / "palette.json").write_text((page.parent / "palette.json").read_text(encoding="utf-8").replace('["Section", "map", ""], ', ""), encoding="utf-8"), "palette.json must list the tracker page's sections once each"),
+    (lambda dist, page: (page.parent / "palette.json").write_text((page.parent / "palette.json").read_text(encoding="utf-8").replace("data/staff.csv", "data/other.csv"), encoding="utf-8"), "palette.json must list the downloads once each"),
+    (lambda dist, page: (page.parent / "palette.json").write_text((page.parent / "palette.json").read_text(encoding="utf-8").replace('"publications.html"', '"gone.html"'), encoding="utf-8"), "palette.json: pages missing: ['publications.html']"),
     (lambda dist, page: page.write_text(page.read_text(encoding="utf-8").replace(' data-states="palette.json?v=1"', ""), encoding="utf-8"), "the page needs the palette dialog"),
     (lambda dist, page: page.write_text(page.read_text(encoding="utf-8").replace('<dialog class="palette" id="palette"', '<dialog class="palette" id="other"'), encoding="utf-8"), "the page needs the palette dialog"),
 ])

@@ -4552,8 +4552,8 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
 
 def check_publications_page(dist: Path, data: dict) -> list[str]:
     """publications.html and its feed against the canonical outputs: every credited lineage once, dated and linked by its
-    earliest credit, with every institute it credits; newest first under its month; a filter option for each institute and
-    kind; and a feed of the same works, in the same order, under ids of feed.xml's form."""
+    earliest credit, with every institute it credits; newest first under its month; a filter button for each institute
+    and topic, with its number of works; and a feed of the same works, in the same order, under ids of feed.xml's form."""
     path = dist / "publications.html"
     if not path.is_file():
         return ["publications.html: missing"]
@@ -4574,7 +4574,8 @@ def check_publications_page(dist: Path, data: dict) -> list[str]:
     listed = [str(row.get("data-lineage")) for row in soup.select("main .publication-row")]
     if sorted(listed) != sorted(credits):
         errors.append(f"publications.html: must list each credited work once: {len(listed)} entries, {len(set(listed))} works, {len(credits)} expected")
-    leads = {}
+    leads, vocabulary = {}, data["dataset"]["vocabularies"]["topic"]
+    label_sets = {", ".join(vocabulary[t]["label"] for t in o["topics"] if t != "none") for o in outputs.values()} - {""}
     for lineage, credited in credits.items():
         # The earliest credit leads, on one date the author or publisher, then the institute's id.
         lead = min(credited, key=lambda c: (c["date"], outputs[c["institute_id"], c["lineage"]].get("attribution") == "named_contributor", c["institute_id"]))
@@ -4593,18 +4594,25 @@ def check_publications_page(dist: Path, data: dict) -> list[str]:
             errors.append(f"publications.html: {lineage} lacks its original title")
         if (" · in " in row.select_one(".publication-facts").get_text()) != ((lead["language"] or "en").split("-")[0] != "en"):
             errors.append(f"publications.html: {lineage} must name the language of the document it links where that is not English")
-        if sorted(str(row.get("data-institutes")).split()) != sorted(c["institute_id"] for c in credited) or row.get("data-kind") != outputs[lead["institute_id"], lineage]["type"]:
-            errors.append(f"publications.html: {lineage} must name every institute it credits and its kind")
+        if sorted(str(row.get("data-institute")).split()) != sorted(c["institute_id"] for c in credited):
+            errors.append(f"publications.html: {lineage} must name every institute it credits")
+        if row.get("id") != f"p-{lineage}":
+            errors.append(f"publications.html: {lineage} lacks the address the palette leads to")
+        about = [t for t in outputs[lead["institute_id"], lineage]["topics"] if t != "none"]
+        named = ", ".join(vocabulary[t]["label"] for t in about)
+        if str(row.get("data-topic")).split() != about or bool(about) != (row.select_one(".publication-facts").get_text().rpartition(" · ")[2] in label_sets) or named and not row.select_one(".publication-facts").get_text().endswith(f" · {named}"):
+            errors.append(f"publications.html: {lineage} must carry and end with its topics, or name none")
     dates = [str(t.get("datetime")) for t in soup.select("main .publication-row time")]
     if dates != sorted(dates, reverse=True) or any({str(t.get("datetime"))[:7] for t in section.select("time")} != {str(section.get("aria-labelledby")).removeprefix("month-")} for section in soup.select("main section")):
         errors.append("publications.html: works must stand newest first, each under its own month")
     total = soup.select_one("#publication-count")
     if not total or total.get_text(strip=True) != (count := f"{len(credits)} publication{'' if len(credits) == 1 else 's'}"):
         errors.append(f"publications.html: the count must read {count}")
-    for name, want in (("institute", {c["institute_id"] for group in credits.values() for c in group}), ("kind", {outputs[c["institute_id"], c["lineage"]]["type"] for c in leads.values()})):
-        got = [str(o.get("value")) for o in soup.select(f"#publication-{name} option") if o.get("value")]
-        if sorted(got) != sorted(want):
-            errors.append(f"publications.html: the {name} filter offers {sorted(got)}, expected {sorted(want)}")
+    for name, want in (("institute", Counter(c["institute_id"] for group in credits.values() for c in group)),
+                       ("topic", Counter(t for c in leads.values() for t in outputs[c["institute_id"], c["lineage"]]["topics"] if t != "none"))):
+        got = [(str(b.get("value")), b.select_one(".n").get_text(strip=True)) for b in soup.select(f'.filter-row button[data-filter="{name}"]')]
+        if sorted(got) != sorted((value, str(n)) for value, n in want.items()):
+            errors.append(f"publications.html: the {name} filter offers {sorted(got)}, expected {sorted(want.items())}")
     try:
         root = ElementTree.parse(dist / "publications.xml").getroot()
     except (OSError, ElementTree.ParseError) as exc:
@@ -4612,49 +4620,79 @@ def check_publications_page(dist: Path, data: dict) -> list[str]:
     ns = "{http://www.w3.org/2005/Atom}"
     if root.tag != ns + "feed" or not all(root.findtext(ns + t) for t in ("id", "title", "updated")) or root.find(f"{ns}author/{ns}name") is None or root.findtext(ns + "id") == FEED_ID:
         errors.append("publications.xml: not an Atom feed with its own id, a title, updated and an author")
-    got = [(e.findtext(ns + "id"), e.findtext(ns + "updated"), [n.get("href") for n in e.findall(ns + "link")]) for e in root.findall(ns + "entry")]
+    got = [(e.findtext(ns + "id"), e.findtext(ns + "updated"), [n.get("href") for n in e.findall(ns + "link")], [(n.get("term"), n.get("label")) for n in e.findall(ns + "category")]) for e in root.findall(ns + "entry")]
     entry_id = "tag:aisi.accelerate-europe.org,2026:publication/{}/{}".format
     if len(got) != len(listed):
         errors.append(f"publications.xml: {len(got)} entries for {len(listed)} works")
-    for lineage, (identity, updated, links) in zip(listed, got):
+    for lineage, (identity, updated, links, categories) in zip(listed, got):
+        if lineage in leads and categories != [(t, vocabulary[t]["label"]) for t in outputs[leads[lineage]["institute_id"], lineage]["topics"] if t != "none"]:
+            errors.append(f"publications.xml: the entry for {lineage} must carry its topics as categories")
         if lineage in leads and (identity != entry_id(url_quote(leads[lineage]["institute_id"], safe=""), url_quote(lineage, safe="")) or links != [leads[lineage]["url"]] or not str(updated).startswith(leads[lineage]["date"])):
             errors.append(f"publications.xml: the entry for {lineage} must carry the id, date and link of its leading credit, in the page's order")
     return errors
 
 
 def check_publications_filters(browser, base_url: str, data: dict) -> list[str]:
-    """The Publications page's filters: an institute page's address opens its own part, a filter goes into the address, Show all
-    clears them, an unknown value filters nothing, and without the script the whole list stands without controls."""
-    errors, credited = [], defaultdict(set)
+    """The Publications page's filters: an institute page's address opens its own part, several topics widen the list and an
+    institute narrows it, the buttons' numbers follow, the address keeps the choice, Clear ends it, an unknown value filters
+    nothing, an entry's address shows it, and without the script the whole list stands without controls."""
+    errors, credited, about = [], defaultdict(set), defaultdict(set)
+    topics_of = {o["lineage"]: set(o["topics"]) - {"none"} for i in data["institutes"] for o in i.get("outputs", [])}
     for row in expected_publications(data, window=False):
-        credited[row["lineage"]].add(row["institute_id"])
-    total = len(credited)
-    if not total:
+        credited[row["institute_id"]].add(row["lineage"])
+        for topic in topics_of[row["lineage"]]:
+            about[topic].add(row["lineage"])
+    every = {lineage for works in credited.values() for lineage in works}
+    if not every or not about:
         return []
-    institute = min(sorted({i for group in credited.values() for i in group}), key=lambda i: sum(i in group for group in credited.values()))
-    own = sum(institute in group for group in credited.values())
-    url, shown = base_url + "publications.html", ".publication-row:visible"
+    institute = min(sorted(credited), key=lambda i: len(credited[i]))
+    pair = sorted(about, key=lambda t: (-len(about[t]), t))[:2]
+    either = set().union(*(about[t] for t in pair))
+    two = sorted(credited, key=lambda i: (-len(credited[i] & either), i))[:2]
+    theirs = set().union(*(credited[i] for i in two))
+    url = base_url + "publications.html"
     for width in (1440, 390, 320):
         page = browser.new_page(viewport={"width": width, "height": 900})
         faults = []
         page.on("pageerror", lambda error: faults.append(f"JavaScript error: {error}"))  # noqa: B023 - read before the next width
+
+        def shows(want: set, what: str, filtered: bool = True) -> None:
+            got = set(page.locator(".publication-row:visible").evaluate_all("rows => rows.map(r => r.dataset.lineage)"))  # noqa: B023
+            count, whole = page.locator("#publication-count").inner_text(), f"{len(every)} publication{'' if len(every) == 1 else 's'}"  # noqa: B023
+            if got != want or count != (f"{len(want)} of {whole}" if filtered else whole):
+                faults.append(f"{what} must show its {len(want)} works and say so, not {len(got)} ({count})")  # noqa: B023
+
         try:
             page.goto(f"{url}#institute={institute}", wait_until="load")
-            if page.locator(shown).count() != own or page.locator("#publication-institute").input_value() != institute or not page.locator("#publication-count").inner_text().startswith(f"{own} " if own == total else f"{own} of {total} "):
-                faults.append(f"#institute={institute} must show its {own} of {total} works")
-            page.locator("#publications-show-all").click()
-            if page.locator(shown).count() != total or page.evaluate("location.hash"):
-                faults.append("Show all must clear every filter and the address")
-            title = page.locator(".publication-title a").first.inner_text()
-            page.locator("#publication-search").fill(title)  # as shown: the script alone decides how text is folded
-            if not page.locator(".publication-row").first.is_visible() or "q=" not in page.evaluate("location.hash"):
-                faults.append("a search for a title must find its work and enter the address")
-            page.locator("#publication-search").fill("qqzzxx")
-            if page.locator(shown).count():
-                faults.append("a search for a word no title has must find nothing")
+            shows(credited[institute], f"#institute={institute}")
+            if page.evaluate("scrollY"):
+                faults.append("a filter's address must open the page at its top")
+            page.locator("#publications-clear").click()
+            shows(every, "Clear", filtered=False)
+            if page.evaluate("location.hash"):
+                faults.append("Clear must clear the address")
+            for topic in pair:
+                page.locator(f'.filter-row button[value="{topic}"]').click()
+            shows(either, " or ".join(pair))
+            for institute_id in two:
+                page.locator(f'.filter-row button[value="{institute_id}"]').click()
+            shows(theirs & either, f"{' or '.join(pair)}, and {' or '.join(two)}")
+            for button in page.locator(".filter-row button").evaluate_all("list => list.map(b => ({ id: b.value, row: b.dataset.filter, n: +b.querySelector('.n').textContent, off: b.disabled }))"):
+                left = len(credited[button["id"]] & either if button["row"] == "institute" else about[button["id"]] & theirs)
+                if (button["n"], button["off"]) != (left, not left and button["id"] not in (*pair, *two)):
+                    faults.append(f"{button['id']}'s button must say {left} beside the other row's choice: {button}")
+            address = page.evaluate("location.href")
+            page.goto("about:blank")
+            page.goto(address, wait_until="load")
+            shows(theirs & either, "the kept address")
+            hidden = min(every - (theirs & either), default=None)
+            if hidden:
+                page.evaluate("id => { location.hash = id; }", f"p-{hidden}")
+                page.wait_for_function("id => { const r = document.getElementById(id); return !r.hidden && document.activeElement === r; }", arg=f"p-{hidden}", timeout=3000)
+            page.goto(f"{url}?all#institute={','.join(sorted(credited))}", wait_until="load")
+            shows(every, "all institutes together")
             page.goto(f"{url}?unknown#institute=none", wait_until="load")
-            if page.locator(shown).count() != total:
-                faults.append("an unknown institute must filter nothing")
+            shows(every, "an unknown institute", filtered=False)
             if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
                 faults.append("scrolls sideways")
         finally:
@@ -4664,10 +4702,64 @@ def check_publications_filters(browser, base_url: str, data: dict) -> list[str]:
     try:
         page = context.new_page()
         page.goto(f"{url}#institute={institute}", wait_until="load")
-        if page.locator(shown).count() != total or page.locator("main .tbar").is_visible():
+        if page.locator(".publication-row:visible").count() != len(every) or page.locator("main .tbar").is_visible():
             errors.append("publications.html without the script: must show the whole list and no filter")
     finally:
         context.close()
+    return errors
+
+
+def palette_site_errors(dist: Path, data: dict, palette: dict) -> list[str]:
+    """What the palette file says of the rest of the site: every publication, Method rule and download once, and pages that exist."""
+    errors = []
+    for part, got, want in (
+        ("publications", [work[1] for work in palette.get("works", [])], {row["lineage"] for row in expected_publications(data, window=False)}),
+        ("Method rules", [rule[1] for rule in palette.get("rules", [])], {rule["id"] for rule in data["dataset"].get("method", [])}),
+        ("downloads", [file[1] for file in palette.get("downloads", [])], {f"data/{r['path']}" for r in json.loads((dist / "data/datapackage.json").read_text(encoding="utf-8"))["resources"]}),
+    ):
+        if sorted(got) != sorted(want):
+            errors.append(f"palette.json must list the {part} once each: {len(got)} listed, {len(want)} expected")
+    pages = {page[1].partition("#")[0] for page in palette.get("pages", [])}
+    if gone := sorted(path for path in pages if not (dist / path).is_file()):
+        errors.append(f"palette.json: pages that do not exist: {gone}")
+    wanted = {"publications.html", "method.html", "publications.xml", "feed.xml", *([state_index()] if state_pages_listed() else [])}
+    if missing := sorted(wanted - pages):
+        errors.append(f"palette.json: pages missing: {missing}")
+    return errors
+
+
+def check_site_palette(browser, base_url: str, data: dict) -> list[str]:
+    """Every kind of page opens the palette with Ctrl+K, fetches its file only then, and finds a publication, a Method rule, a
+    download, a state and the other pages; a publication's row leads to its entry."""
+    errors = []
+    work = expected_publications(data, window=False)[0]
+    rule, state = data["dataset"]["method"][0]["id"], "FR"
+    title = work["title_en"] or work["title"]
+    for path in ("", "method.html", "publications.html", state_index(), state_page("DE")):
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        asked = []
+        page.on("request", lambda request: asked.append(request.url) if "palette.json" in request.url else None)  # noqa: B023
+        try:
+            page.goto(base_url + path, wait_until="load")
+            page.wait_for_function("() => document.querySelector('#palette .close-control')", timeout=15000)  # the page's script has it ready
+            if asked:
+                errors.append(f"{path or 'index.html'}: the palette file must wait for the palette to open")
+            page.keyboard.press("Control+k")
+            page.wait_for_selector('#palette-list [data-row^="pages-"]', timeout=5000)
+            for typed, row in ((rule.replace("-", " "), rule), ("exchange rates", "downloads-data/exchange_rates.csv"), ("France", f"j-{state}"), ("INESIA", f"j-{state}"), ("rss", "pages-publications.xml"), (title, f"works-publications.html#p-{work['lineage']}")):
+                page.locator("#palette-q").fill(typed)
+                rows = page.locator("#palette-list [role=option]").evaluate_all("list => list.map(o => o.dataset.row)")
+                kinds = [r.startswith("works-") for r in rows]
+                if kinds != sorted(kinds):
+                    errors.append(f"{path or 'index.html'}: publications must follow every other row found by {typed!r}")
+                if not (row in rows or row == rule and {f"rules-method.html#{rule}", f"s-{rule}"} & set(rows)):
+                    errors.append(f"{path or 'index.html'}: the palette does not find {row} by {typed!r}")
+            page.locator(f'#palette-list [data-row="works-publications.html#p-{work["lineage"]}"]').click()
+            page.wait_for_function("id => document.activeElement && document.activeElement.id === id", arg=f"p-{work['lineage']}", timeout=8000)
+        except Exception as exc:  # noqa: BLE001 - reported as the gate's own error, with the page
+            errors.append(f"{path or 'index.html'}: the palette failed: {str(exc).splitlines()[0]}")
+        finally:
+            page.close()
     return errors
 
 
@@ -15520,6 +15612,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_map_highlights, (data,)),
         ("interactions", check_anchor_aliases, ()),
         ("interactions", check_state_palette, (data,)),
+        ("interactions", check_site_palette, (data,)),
         ("interactions", check_state_reading_width, (data,)),
         ("interactions", check_evidence_views, (data,)),
         ("interactions", check_fold_gaps, (data,)),
@@ -16905,6 +16998,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         wanted = {*SECTION_HEADINGS, *(group["anchor"] for group in GROUP_ITEMS), "definition"}
         if {section[1] for section in palette["sections"]} != wanted or len(palette["sections"]) != len(wanted):
             errors.append(f"palette.json must list the tracker page's sections once each: {sorted(wanted)}")
+        errors += palette_site_errors(dist, data, palette)
     ids = {(dist / "index.html").resolve(): anchors}  # element ids per built HTML file, for fragment links
     # A state page's wordmarks are the built tracker page's own, part for part, and the tracker's, as saved, are the
     # template's (scripts/wordmark.py); the new-tab description comes back only when the page's script runs (savedLinks).

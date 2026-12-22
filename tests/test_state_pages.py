@@ -348,7 +348,8 @@ def test_write_state_pages_sizes_and_shared_style(tmp_path, published_state, pag
     listed = {"states": [{"id": "GB", "name": "United Kingdom", "path": path}], "sections": [], "labels": {}}
     state_pages.write_state_pages(tmp_path, rendered, SITE_SOURCE, palette=listed, **page_parts)
     saved = (tmp_path / state_pages.PALETTE).read_bytes()
-    assert json.loads(saved) == listed
+    assert json.loads(saved).items() >= listed.items()  # with the rest of the site, from the published data (state_pages.site_index)
+    assert ["Publications", "publications.html"] in [entry[:2] for entry in json.loads(saved)["pages"]]
     dialog = BeautifulSoup((tmp_path / path).read_bytes(), "html.parser").select_one("dialog#palette")
     assert dialog["data-states"] == "palette.json?v=" + hashlib.sha256(saved).hexdigest()[:10]
     assert soup.select_one('link[rel="stylesheet"]')["href"] == "style.css?v=" + hashlib.sha256(style).hexdigest()[:10]
