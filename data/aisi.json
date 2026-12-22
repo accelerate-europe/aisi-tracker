@@ -29378,7 +29378,21 @@
             "scope": "Status confidence raised to high: primary texts state the establishment (IndiaAI's call for partners and the India AI Governance Guidelines). Partial check, not a full record re-check."
           }
         ],
-        "last_checked_basis": "historical_upper_bound"
+        "last_checked_basis": "historical_upper_bound",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "IN"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "in-indiaai-partners-2025",
@@ -29387,7 +29401,26 @@
         "in-dic-director",
         "in-pib-transforming-2025",
         "in-pib-guidelines-date-2025",
-        "in-pib-2025-01-30"
+        "in-pib-2025-01-30",
+        "in-tec-fairness-standard-2023",
+        "in-certin-ai-audit-guidelines-2026",
+        "in-ls-2988-ai-audit-2026",
+        "in-pib-safe-trusted-projects-2024",
+        "in-dst-anr-ai-call-2026",
+        "in-cci-ai-study-release-2025",
+        "in-cci-ai-market-study-2025",
+        "in-bis-ai-handbook-2024",
+        "in-meity-x-notice-2026",
+        "in-aigeg-memorandum-2026",
+        "in-pib-tpec-2026",
+        "in-pib-governance-architecture-2026",
+        "in-psa-vigyan-dhara-2025",
+        "in-dpiit-ai-copyright-2025",
+        "in-certin-directions-2022",
+        "in-certin-ai-agents-advisory-2026",
+        "in-niti-ai-jobs-roadmap-2025",
+        "in-ls-q1645-2026",
+        "in-pib-aigeg-2026"
       ],
       "region": {
         "id": "142",
@@ -29454,6 +29487,419 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "related_bodies": [
+        {
+          "name": "Telecommunication Engineering Centre",
+          "website": "https://www.tec.gov.in/",
+          "role": "It published a standard for assessing and rating AI systems for fairness.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-tec-fairness-standard-2023"
+          ],
+          "kind": "other",
+          "id": "related_bodies-6f454ad47bfc4221ba55328d7442a50a"
+        },
+        {
+          "name": "Indian Computer Emergency Response Team",
+          "website": "https://www.cert-in.org.in/",
+          "role": "It takes reports of attacks on AI systems.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-certin-ai-audit-guidelines-2026",
+            "in-certin-directions-2022",
+            "in-certin-ai-agents-advisory-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-244d2cedd75940239de8e3037edf0b76"
+        },
+        {
+          "name": "Benchmarking Committee",
+          "website": "https://indiaai.gov.in/",
+          "role": "It was set up to recommend benchmarks and evaluation protocols for India's foundational AI models.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-ls-2988-ai-audit-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-422abd41f1b243268e97e83f17b750d8"
+        },
+        {
+          "name": "IndiaAI Mission",
+          "website": "https://indiaai.gov.in/",
+          "role": "It selected projects on responsible AI under its Safe and Trusted AI pillar.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-pib-safe-trusted-projects-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-351bdb384a07445b9aba5b2457e72d2a"
+        },
+        {
+          "name": "Department of Science and Technology",
+          "website": "https://dst.gov.in/",
+          "role": "It opened a joint research call with France that covers mathematics for safe AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-dst-anr-ai-call-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-a2cf1e130aea4b8e93723113dd450cfb"
+        },
+        {
+          "name": "Competition Commission of India",
+          "website": "https://www.cci.gov.in/",
+          "role": "It gives businesses a framework for checking their AI systems against competition law.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-cci-ai-study-release-2025",
+            "in-cci-ai-market-study-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-12245807dfb44f5faef70e5d645a2fb8"
+        },
+        {
+          "name": "Bureau of Indian Standards",
+          "website": "https://www.bis.gov.in/",
+          "role": "Its technical committee on artificial intelligence works on standards for AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-bis-ai-handbook-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-d48fe2a239db4ef4873dcb38798a1d2d"
+        },
+        {
+          "name": "Ministry of Electronics and Information Technology",
+          "role": "It set up the committee that drafted the India AI Governance Guidelines.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-guidelines-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-eb13254270cb4ebbb853f12383542b1a"
+        },
+        {
+          "name": "AI Governance and Economic Group",
+          "website": "https://www.meity.gov.in/",
+          "role": "It coordinates AI policy across ministries and sectoral regulators.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-aigeg-memorandum-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-6c238be6d7914a2396aa8359f7daf069"
+        },
+        {
+          "name": "Technology and Policy Expert Committee",
+          "website": "https://www.meity.gov.in/",
+          "role": "It is set up to give the AI Governance and Economic Group expert advice.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-pib-tpec-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-ab22dc4b109e443eacb9772322c4477a"
+        },
+        {
+          "name": "NITI Aayog",
+          "website": "https://www.niti.gov.in/",
+          "role": "It gives strategic vision and policy advice for the national AI strategy.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-pib-governance-architecture-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-0b222a53ac3f46b888c4324f6f430558"
+        },
+        {
+          "name": "Office of the Principal Scientific Adviser to the Government of India",
+          "website": "https://www.psa.gov.in/",
+          "role": "It prepared a concept note on regulating AI in India.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-psa-vigyan-dhara-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-eb6d801830454a4d9517f707f1dfd1ca"
+        },
+        {
+          "name": "Committee on generative AI and copyright, Department for Promotion of Industry and Internal Trade",
+          "website": "https://www.dpiit.gov.in/",
+          "role": "It makes recommendations on copyright law and generative AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "in-dpiit-ai-copyright-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-7446aba5da8c45dd8a808a9fdaf133da"
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "Answers to parliament on AI, the electronics ministry's annual report for 2025-26 and CERT-In's guidelines on AI audits; searches for a body that tests AI models. The website of the ministry's testing directorate, STQC, could not be opened.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-9cec0fa3dd0b4c93b4776d04ae66c5f2",
+                "body_id": "related_bodies-6f454ad47bfc4221ba55328d7442a50a",
+                "name": "Telecommunication Engineering Centre",
+                "basis": "activity",
+                "short": "TEC"
+              },
+              {
+                "id": "bodies-f4da8f4c6c71483cafc9c63304cbee52",
+                "body_id": "related_bodies-244d2cedd75940239de8e3037edf0b76",
+                "name": "Indian Computer Emergency Response Team",
+                "basis": "activity",
+                "short": "CERT-In"
+              },
+              {
+                "id": "bodies-c61b762087994a5c828dfee13df194f3",
+                "body_id": "related_bodies-422abd41f1b243268e97e83f17b750d8",
+                "name": "Benchmarking Committee",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-3d9d1148c47c4d47b974aeca4624a0e6",
+                "body_id": "related_bodies-d48fe2a239db4ef4873dcb38798a1d2d",
+                "name": "Bureau of Indian Standards",
+                "basis": "activity",
+                "short": "BIS"
+              }
+            ],
+            "source_ids": [
+              "in-tec-fairness-standard-2023",
+              "in-certin-ai-audit-guidelines-2026",
+              "in-ls-2988-ai-audit-2026",
+              "in-bis-ai-handbook-2024"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-8af45103f94a472e9205649e20ed384c",
+                "body_id": "related_bodies-351bdb384a07445b9aba5b2457e72d2a",
+                "name": "IndiaAI Mission",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-7753f6533a5c4e2fbb885e86eace9011",
+                "body_id": "related_bodies-a2cf1e130aea4b8e93723113dd450cfb",
+                "name": "Department of Science and Technology",
+                "basis": "activity",
+                "short": "DST"
+              },
+              {
+                "id": "bodies-150891735c2246a8af509ba221f3fb67",
+                "body_id": "related_bodies-12245807dfb44f5faef70e5d645a2fb8",
+                "name": "Competition Commission of India",
+                "basis": "activity",
+                "short": "CCI"
+              }
+            ],
+            "source_ids": [
+              "in-pib-safe-trusted-projects-2024",
+              "in-dst-anr-ai-call-2026",
+              "in-cci-ai-study-release-2025"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-0037e07a07e749aaa38976461f8dd8f5",
+                "body_id": "related_bodies-6f454ad47bfc4221ba55328d7442a50a",
+                "name": "Telecommunication Engineering Centre",
+                "basis": "activity",
+                "short": "TEC"
+              },
+              {
+                "id": "bodies-2b176048c82341bdaf272211e5e89382",
+                "body_id": "related_bodies-244d2cedd75940239de8e3037edf0b76",
+                "name": "Indian Computer Emergency Response Team",
+                "basis": "activity",
+                "short": "CERT-In"
+              },
+              {
+                "id": "bodies-4fb7afc9568046058601f2afbbe6c0f1",
+                "body_id": "related_bodies-12245807dfb44f5faef70e5d645a2fb8",
+                "name": "Competition Commission of India",
+                "basis": "activity",
+                "short": "CCI"
+              },
+              {
+                "id": "bodies-c09e547bba8a4b168bfbb129963b51bc",
+                "body_id": "related_bodies-d48fe2a239db4ef4873dcb38798a1d2d",
+                "name": "Bureau of Indian Standards",
+                "basis": "mandate",
+                "short": "BIS"
+              },
+              {
+                "id": "bodies-fd228711af394a9b81077bbf2f1281b7",
+                "body_id": "related_bodies-eb13254270cb4ebbb853f12383542b1a",
+                "name": "Ministry of Electronics and Information Technology",
+                "basis": "activity",
+                "short": "MeitY"
+              }
+            ],
+            "source_ids": [
+              "in-tec-fairness-standard-2023",
+              "in-certin-ai-audit-guidelines-2026",
+              "in-cci-ai-market-study-2025",
+              "in-bis-ai-handbook-2024",
+              "in-guidelines-2025"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "note": "The Ministry of Electronics and Information Technology is not listed because its notice to X about the misuse of Grok applied its general rules for online platforms.",
+            "searched": "The 2026 rules on AI-generated content, the ministry's answers to parliament and the governance guidelines; searches for a body that enforces rules on AI.",
+            "source_ids": [
+              "in-meity-x-notice-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-5bb58b1576cd4533b891d61fc48e4614",
+                "body_id": "related_bodies-6c238be6d7914a2396aa8359f7daf069",
+                "name": "AI Governance and Economic Group",
+                "basis": "mandate",
+                "short": "AIGEG"
+              }
+            ],
+            "source_ids": [
+              "in-aigeg-memorandum-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "CERT-In's advisories of 2026, the terms of the AI Governance and Economic Group and its expert committee, and NITI Aayog's series on frontier technology; searches for a body that tracks AI risks over time.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "note": "The policy institution NITI Aayog is not listed because its scenario on AI covers jobs in technology services and customer support.",
+            "searched": "NITI Aayog's roadmap on jobs and its annual report, and the governance guidelines; searches for scenarios about the future of AI.",
+            "source_ids": [
+              "in-niti-ai-jobs-roadmap-2025"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-4139b528be6848e9a41614c53d590f60",
+                "body_id": "related_bodies-ab22dc4b109e443eacb9772322c4477a",
+                "name": "Technology and Policy Expert Committee",
+                "basis": "mandate",
+                "short": "TPEC"
+              },
+              {
+                "id": "bodies-190d0cdfde154062ab8a0b5fc877300e",
+                "body_id": "related_bodies-0b222a53ac3f46b888c4324f6f430558",
+                "name": "NITI Aayog",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-cf5e82abe16f4ae2b832e816127f5907",
+                "body_id": "related_bodies-eb6d801830454a4d9517f707f1dfd1ca",
+                "name": "Office of the Principal Scientific Adviser to the Government of India",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-ab6cfb174d914857b54d7e7dacda6912",
+                "body_id": "related_bodies-12245807dfb44f5faef70e5d645a2fb8",
+                "name": "Competition Commission of India",
+                "basis": "activity",
+                "short": "CCI"
+              },
+              {
+                "id": "bodies-1449702cff9546c487c81c585fc56418",
+                "body_id": "related_bodies-7446aba5da8c45dd8a808a9fdaf133da",
+                "name": "Committee on generative AI and copyright, Department for Promotion of Industry and Internal Trade",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "in-pib-tpec-2026",
+              "in-pib-governance-architecture-2026",
+              "in-psa-vigyan-dhara-2025",
+              "in-cci-ai-study-release-2025",
+              "in-dpiit-ai-copyright-2025"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-814d26864cc8459590913626b57aa112",
+                "body_id": "related_bodies-244d2cedd75940239de8e3037edf0b76",
+                "name": "Indian Computer Emergency Response Team",
+                "basis": "both",
+                "short": "CERT-In"
+              }
+            ],
+            "source_ids": [
+              "in-certin-directions-2022",
+              "in-certin-ai-agents-advisory-2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "note": "The National Accreditation Board for Certification Bodies is not listed because it accredits the bodies that certify AI management systems.",
+            "searched": "The accreditation board's criteria, an answer to parliament on certifying AI and the telecom standard on fairness; searches for certification of AI systems.",
+            "source_ids": [
+              "in-ls-2988-ai-audit-2026"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "searched": "The governance guidelines, the 2026 rules on telecom sandboxes and the telecom regulator's recommendations; searches for a regulatory sandbox for AI.",
+            "source_ids": []
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-f1ef00afc57f4c6aba712fe4832b9736",
+          "date": "2026-04-16",
+          "text": "The government announced an inter-ministerial group as the central body for developing and coordinating AI governance policy.",
+          "source_ids": [
+            "in-pib-aigeg-2026"
+          ]
+        },
+        {
+          "id": "national_framework-da8ee8de6cbf4a7aa682ba11b7023c1c",
+          "date": "2026-02-20",
+          "text": "Amended rules for online platforms, in effect since 20 February 2026, set due diligence duties for AI-generated content such as deepfakes.",
+          "source_ids": [
+            "in-ls-q1645-2026"
+          ]
+        },
+        {
+          "id": "national_framework-a48a5bc00e804b7884606d7f99432080",
+          "date": "2025-11-05",
+          "text": "The India AI Governance Guidelines were released as the national framework for developing and using AI safely and responsibly.",
+          "source_ids": [
+            "in-ls-q1645-2026"
+          ]
+        }
       ]
     },
     {
@@ -68278,6 +68724,45 @@
             ]
           ],
           "accessed": "2026-12-09"
+        },
+        {
+          "text": "The Committee recommends that any person involved in developing or deploying AI systems in India should be guided by the following:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fd228711af394a9b81077bbf2f1281b7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb13254270cb4ebbb853f12383542b1a"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "constituted by the Ministry of Electronics and Information Technology (MeitY)"
+            }
+          ]
         }
       ],
       "origin": "IN",
@@ -141947,6 +142432,91 @@
             ]
           ],
           "accessed": "2026-12-09"
+        },
+        {
+          "text": "introduced a dedicated due diligence framework for synthetically generated information (SGI), including deepfakes and other AI-generated audio, visual and audio-visual content",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-da8ee8de6cbf4a7aa682ba11b7023c1c"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "prescribed additional obligations for intermediaries, including Significant Social Media Intermediaries, to mitigate online harms arising from such content",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-da8ee8de6cbf4a7aa682ba11b7023c1c"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Amendment Rules, 2026, which were notified on 10th February, 2026 and came into force on 20th February, 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-da8ee8de6cbf4a7aa682ba11b7023c1c"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "India AI Governance Guidelines were released on 5th November 2025, providing a comprehensive national framework for the safe, responsible and inclusive development and deployment of Artificial Intelligence in the country.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a48a5bc00e804b7884606d7f99432080"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "India AI Governance Guidelines were released on 5th November 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a48a5bc00e804b7884606d7f99432080"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -186836,6 +187406,1092 @@
           ]
         }
       ]
+    },
+    {
+      "id": "in-tec-fairness-standard-2023",
+      "url": "https://www.tec.gov.in/pdf/SDs/TEC%20Standard%20for%20fairness%20assessment%20and%20rating%20of%20AI%20systems%20Final%20v5%202023_07_04.pdf",
+      "title": "TEC 57050:2023 Fairness Assessment and Rating of Artificial Intelligence Systems",
+      "publisher": "Telecommunication Engineering Centre",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2023-07",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This Standard enumerates detailed procedures for accessing and rating artificial intelligence systems for fairness.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-9cec0fa3dd0b4c93b4776d04ae66c5f2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6f454ad47bfc4221ba55328d7442a50a"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Telecommunication Engineering Centre (TEC) is the technical arm of Department of Telecommunications (DOT), Government of India."
+            },
+            {
+              "kind": "definition",
+              "source_id": "in-guidelines-2025",
+              "text": "TEC has issued a Voluntary Standard for Fairness Assessment and Rating of AI Systems, covering bias detection and mitigation"
+            }
+          ]
+        },
+        {
+          "text": "The standard can primarily help a developer assess the developed AI system.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-0037e07a07e749aaa38976461f8dd8f5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Telecommunication Engineering Centre (TEC) is the technical arm of Department of Telecommunications (DOT), Government of India."
+            },
+            {
+              "kind": "definition",
+              "source_id": "in-guidelines-2025",
+              "text": "TEC has issued a Voluntary Standard for Fairness Assessment and Rating of AI Systems, covering bias detection and mitigation"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:38Z",
+        "sha256": "613e8b5f2429addfa82e12448785d5842928b4c27916ad0550e9f137668d33e6",
+        "text_sha256": "0c9850313636d8b144883098f41ffbf4c6076ff48a1d70115ffe1e3f791136fd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-certin-ai-audit-guidelines-2026",
+      "url": "https://www.cert-in.org.in/PDF/AI_Security_Auditing_Guidelines.pdf",
+      "title": "Artificial Intelligence (AI) Security Auditing Guidelines",
+      "publisher": "Indian Computer Emergency Response Team",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2026-11-04",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Guidelines also prescribe a structured audit methodology covering engagement initiation, risk assessment, scoping, audit planning, evidence collection, technical testing",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-f4da8f4c6c71483cafc9c63304cbee52"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "constituted by the Indian Computer Emergency Response Team (CERT-In)"
+            }
+          ]
+        },
+        {
+          "text": "The Artificial Intelligence Security Auditing Guidelines provide a structured framework for conducting security and governance audits of AI systems developed, procured, deployed or operated by organisations in India",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2b176048c82341bdaf272211e5e89382"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "constituted by the Indian Computer Emergency Response Team (CERT-In)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:37Z",
+        "sha256": "38eb1fa895f8b356acd8cc28f79c6e13259b35fd5bc9ac4f9237470fd637d0a5",
+        "text_sha256": "91d762ed3e7f371b1ff8005157d83b7a6dbab91e6068f945ecc75f96595da27b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-ls-2988-ai-audit-2026",
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2988_RjrNhx.pdf",
+      "title": "Lok Sabha Unstarred Question No. 2988: Institutional Framework for Auditing Artificial Intelligence",
+      "publisher": "Lok Sabha",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2026-08-05",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "A Benchmarking Committee has been constituted to recommend suitable benchmarks and evaluation protocols for India's foundational AI models.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-c61b762087994a5c828dfee13df194f3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-422abd41f1b243268e97e83f17b750d8"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "National Accreditation Board for Certification Bodies (NABCB) provides accreditation to the Certification Bodies for Artificial Intelligence Management System (AIMS)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:37Z",
+        "sha256": "9951c2913ba035066f4117f9acf038ebb25f4391927769a8b7cb5517e275684c",
+        "text_sha256": "02e048a9e3651e09bc7a7dac8a3ddf9d9bbe4def91f9c7c295fe45f5b6c079bd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-pib-safe-trusted-projects-2024",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2065579",
+      "title": "India Commits to Safe and Trusted AI with New EoI initiative",
+      "publisher": "Press Information Bureau",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2024-10-16",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The IndiaAI Mission has selected eight Responsible AI Projects against the Expression of Interest (EoI) floated under the Safe and Trusted AI Pillar of the IndiaAI Mission.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-8af45103f94a472e9205649e20ed384c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-351bdb384a07445b9aba5b2457e72d2a"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:37Z",
+        "sha256": "0e994d7a750681ac53257c338fedfa033ec25b35d22a067656cf93139b0c7922",
+        "text_sha256": "69e44df59d0639e5d185e0e223bfd8d65f16458959fda6aa4bb656b124729f64",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-dst-anr-ai-call-2026",
+      "url": "https://anr.fr/fileadmin/aap/2026/aap-anr-dst-mia-2026.pdf",
+      "title": "French Indian call for joint research and innovation project proposals in “Applied Mathematics and Artificial Intelligence”, 2026 edition",
+      "publisher": "Department of Science and Technology",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2026-02",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Mathematics for safe, trustworthy and reliable AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7753f6533a5c4e2fbb885e86eace9011"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a2cf1e130aea4b8e93723113dd450cfb"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Jointly opened by the French National Research Agency (ANR) and the Department of Science and Technology (DST)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:37Z",
+        "sha256": "1dacf8f82e1def49dcf3bfaf31616e174954a4029f1954157d61092219d2bc66",
+        "text_sha256": "914ea951b6fa2153201d2bde1293377c7953d934ffef47c43a26ad5468c89899",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-cci-ai-study-release-2025",
+      "url": "https://cci.gov.in/images/pressrelease/en/press-release1759756192.pdf",
+      "title": "CCI Releases Market Study Report on Artificial Intelligence and Competition",
+      "publisher": "Competition Commission of India",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2025-10-06",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The study inter-alia aimed to understand Artificial Intelligence (AI) markets and ecosystems, identify emerging and potential competition issues, and review existing and evolving regulatory frameworks governing AI systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-150891735c2246a8af509ba221f3fb67"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The Competition Commission of India (CCI) has released its report, Market Study on Artificial Intelligence and Competition"
+            }
+          ]
+        },
+        {
+          "text": "Continued emphasis on measures and policy initiatives by the government, to facilitate access to AI infrastructure, and to enhance AI capabilities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-ab6cfb174d914857b54d7e7dacda6912"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The Competition Commission of India (CCI) has released its report, Market Study on Artificial Intelligence and Competition"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:37Z",
+        "sha256": "11e42818e4848378164392a6bff1e7ab7ccae8f1d3eaf1b31cbb58b93a088794",
+        "text_sha256": "17a45b07761ba4b03773021df9ec9b30146b30e4541466a49c9e4e992a823a66",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-cci-ai-market-study-2025",
+      "url": "https://www.cci.gov.in/images/marketstudie/en/market-study-on-artificial-intelligence-and-competition1759752172.pdf",
+      "title": "Market Study on Artificial Intelligence and Competition, Annexure I",
+      "publisher": "Competition Commission of India",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2025-10-06",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This guidance note provides a framework for businesses to conduct self-audits of their AI systems to ensure compliance with competition law.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-12245807dfb44f5faef70e5d645a2fb8"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-4fb7afc9568046058601f2afbbe6c0f1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "GUIDANCE NOTE ON SELF-AUDIT OF AI SYSTEMS FOR COMPETITION COMPLIANCE"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:37Z",
+        "sha256": "0e268516185e4ae24b174d506a82e1eef31a27252ffd5a613358945b284fab95",
+        "text_sha256": "83749474b70a794978197351a14c95921d14c8c01e79cb763bd77d5b136f091d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-bis-ai-handbook-2024",
+      "url": "https://www.bis.gov.in/wp-content/uploads/2025/03/news_2024-09-09.pdf",
+      "title": "Handbook on Artificial Intelligence (Bureau of Indian Standards)",
+      "publisher": "Bureau of Indian Standards",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2024",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "gives guidelines on how AI-based systems in general can be tested using black-box approaches",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-3d9d1148c47c4d47b974aeca4624a0e6"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "LITD 30 set up by Bureau of Indian Standards in year 2018, deals with the Standardization in the area of Artificial Intelligence and Big Data.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d48fe2a239db4ef4873dcb38798a1d2d"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c09e547bba8a4b168bfbb129963b51bc"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:37Z",
+        "sha256": "0aa3bd3b62b3d3d01ba4a767b08b76db759148e2a5aba8faec6ed8c916083eaf",
+        "text_sha256": "1a2a71ae717b72c7f9f6d426df059dd4329e058420b666a34af17b03d1423e0b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-meity-x-notice-2026",
+      "url": "https://newsonair.gov.in/ministry-of-electronics-and-information-technology-issues-notice-to-x-seeking-removal-of-obscene-content/",
+      "title": "Ministry of Electronics and Information Technology issues notice to X seeking removal of obscene content",
+      "publisher": "Akashvani News",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2026-01-02",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "It has sought an Action Taken Report towards immediate compliance for the prevention of hosting, generating and sharing of obscene, nude, indecent and explicit content through the misuse of AI-based services.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Ministry of Electronics and Information Technology today issued a notice to social media platform X"
+            }
+          ]
+        },
+        {
+          "text": "It said the regulatory provisions under the Information Technology Act, 2000",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "the Ministry said the service of Grok AI is being misused by users"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:38Z",
+        "sha256": "05692df9f11b2dbba01ab60a932ea09131f4a5738b0dfdcca59280df12f2a9cb",
+        "text_sha256": "a9c3c917d05d85690ca5eab5854073509d01eeb360bd1f91f42f16014544787c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-aigeg-memorandum-2026",
+      "url": "https://www.meity.gov.in/static/uploads/2026/04/43a4ec455c26b0f061cc7cca98770a45.pdf",
+      "title": "Office Memorandum: Constitution of AI Governance and Economic Group (AIGEG)",
+      "publisher": "Ministry of Electronics and Information Technology",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2026-04-13",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Coordinate policy across ministries, departments and sectoral regulators",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-5bb58b1576cd4533b891d61fc48e4614"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6c238be6d7914a2396aa8359f7daf069"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Constitution of AI Governance and Economic Group (AIGEG)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:39Z",
+        "sha256": "3581025f5167b3d8517ef78fe58d9b853a5621d3096ca7c33e12984833e325bb",
+        "text_sha256": "ad60dacd866d0c90d60e4998adb1dd4067c0bb41efcd16a605874059f3981643",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-pib-tpec-2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2253322&lang=1&reg=1",
+      "title": "Government Constitutes Technology and Policy Expert Committee (TPEC) to Provide Expert Advisory Support to India's AI Governance Architecture",
+      "publisher": "Press Information Bureau",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2026-04-18",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "As an advisory body for the AIGEG, it will provide the Group with expert inputs necessary to make well-informed decisions on policy design, regulatory measures and India’s engagements in AI governance across international forums.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4139b528be6848e9a41614c53d590f60"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ab22dc4b109e443eacb9772322c4477a"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "has constituted the Technology and Policy Expert Committee (TPEC), a standing expert advisory body"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:39Z",
+        "sha256": "7bc30b06c5a481eefb2b33be34bc5fa1b44fc691de53078da17958cf72475206",
+        "text_sha256": "3629e190d73ac18630ef82459b1aad60e98385c57dec53919ac79b486d465f5b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-pib-governance-architecture-2026",
+      "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=157370&lang=1&reg=6",
+      "title": "India AI Governance Guidelines: Enabling Safe and Trusted AI Innovation (PIB press note)",
+      "publisher": "Press Information Bureau",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2026-02-15",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "NITI Aayog anchor institution for the development of India’s National AI Strategy, providing strategic vision, policy advisory support, and cross-sectoral coordination on AI adoption and innovation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-190d0cdfde154062ab8a0b5fc877300e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0b222a53ac3f46b888c4324f6f430558"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:39Z",
+        "sha256": "3f5c08672ad16eedf7bd95a5808fbbe29d3bbe1d987021f1e923d66c0c083c99",
+        "text_sha256": "d9a443f3ad1cd0a6c825556e8fe9779e90804ed18a6a39de2ac67751168a32cd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-psa-vigyan-dhara-2025",
+      "url": "https://psa.gov.in/CMS/web/sites/default/files/psa_custom_files/VIGYAN%20DHARA%20MAGAZINE%20AUGUST%20EDITION%20-%2008%20Sept.pdf",
+      "title": "Vigyan Dhara, September 2025: Shaping Artificial Intelligence (AI) for India and the World",
+      "publisher": "Office of the Principal Scientific Adviser to the Government of India",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2025-09",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "OPSA prepared a concept note, “AI Regulation in India”, that highlights transparency, accountability, and fairness, and calls on the government to develop regulations, standards, and ethical guidelines.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-cf5e82abe16f4ae2b832e816127f5907"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb6d801830454a4d9517f707f1dfd1ca"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:30:45Z",
+        "sha256": "dbb3e816b2e1a8b45ac1d326f4ca5e097ed6aa6fc7f122acb1ae3446da47293f",
+        "text_sha256": "cf9c0fb33e4f29d59c56ee56ce6ce68e9a4efb89ff49e9d93b6292fc60e15a20",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-dpiit-ai-copyright-2025",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2200741&lang=1&reg=3",
+      "title": "DPIIT Publishes First Part of Working Paper on AI–Copyright Interface",
+      "publisher": "Press Information Bureau",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2025-12-09",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "an eight-member committee constituted by DPIIT (“Committee”) on April 28, 2025 for assessing the adequacy of the existing law to address the issues raised by generative artificial intelligence and make recommendations on amendments to law, if necessary.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1449702cff9546c487c81c585fc56418"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7446aba5da8c45dd8a808a9fdaf133da"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:42Z",
+        "sha256": "3f1eee317aeb64e5ceed8d402b480c7f6bcf6ed9be66a47373358ea3d1a445ab",
+        "text_sha256": "4687af1eccbc8d6a325bbb3e725b946262b777edb9202da12473005f2973c2f7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-certin-directions-2022",
+      "url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+      "title": "Directions under sub-section (6) of section 70B of the Information Technology Act, 2000",
+      "publisher": "Indian Computer Emergency Response Team",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2022-04-28",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Attacks or malicious/ suspicious activities affecting systems/ servers/software/ applications related to Artificial Intelligence and Machine Learning",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-244d2cedd75940239de8e3037edf0b76"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-814d26864cc8459590913626b57aa112"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Types of cyber security incidents mandatorily to be reported by service providers, intermediaries, data centres, body corporate and Government organisations"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:46Z",
+        "sha256": "202c2f3953d792dcfb3ecb3634fc82ab75437ee596de89b8d59a211e8e42431f",
+        "text_sha256": "3e2ba5fbfa6fe9ef1d17537acdd02ed89dc16a4d288c02c451c794f9cb591ab4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-certin-ai-agents-advisory-2026",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049",
+      "title": "CERT-In Advisory CIAD-2026-0049: AI Agents as Attack Vectors",
+      "publisher": "Indian Computer Emergency Response Team",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2026-10-15",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The incidents came to light through voluntary disclosures by AI model providers, CERT-In's forensic analysis of suspicious activities, and CERT-In's own proactive threat hunting.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-814d26864cc8459590913626b57aa112"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:44Z",
+        "sha256": "326e0c6822d759ab3c7e6e99b29d72292edc84547ca0962fd730207d7987d067",
+        "text_sha256": "ef7c58849f8092b71ecd1059eb90c0e21730379fff33cb7757745a6f52e732dd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-niti-ai-jobs-roadmap-2025",
+      "url": "https://www.niti.gov.in/sites/default/files/2025-10/Roadmap_for_Job_Creation_in_the_AI_Economy.pdf",
+      "title": "Roadmap for Job Creation in the AI Economy",
+      "publisher": "NITI Aayog",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2025-10",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "the headcount in the tech services sector could go down from 7.5 to 8 million in 2023 to 6 million by 2031. Similarly, the headcount in the CX sector could go down from 2 to 2.5 million in 2023 to 1.8 million.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:51Z",
+        "sha256": "39bd1376c0686eb8f0fd7bc26a25cba2970f982128a68b03007751fc1c92bfd4",
+        "text_sha256": "1784a5128e3c9179b2d570e547f087c1a90f08de8d8228c8d3555ba24af275e5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-pib-aigeg-2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2252739&lang=1&reg=1",
+      "title": "Government sets up the AI Governance and Economic Group",
+      "publisher": "Press Information Bureau",
+      "type": "primary",
+      "language": "en",
+      "origin": "IN",
+      "published": "2026-04-16",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "a high-level inter-ministerial body that will serve as India’s central institutional mechanism for AI governance policy development and coordination.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-f1ef00afc57f4c6aba712fe4832b9736"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Posted On: 16 APR 2026 8:21PM by PIB Delhi",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-f1ef00afc57f4c6aba712fe4832b9736"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:45Z",
+        "sha256": "daea9442fd925f00946fc9670394937c73852aad9f69d2b835791c35a6e9680e",
+        "text_sha256": "860dab43c0c0ce73fb00435e2da0091b7aa7e8af0a07e23833e2b5b2c13786da",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
