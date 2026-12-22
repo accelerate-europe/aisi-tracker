@@ -5897,6 +5897,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and Italian, with the digital innovation ministry's news pages (articles newest 11 September, press releases 23 July, interventions 22 September). No qualifying item was found, and the listing showed no items in the window. The current text and history of Article 20 of Law 132/2025 could not be read on Normattiva, so its status check is not advanced. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -5950,6 +5954,22 @@
             "fields": [
               "functions"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "it",
+              "en"
+            ],
+            "places": [
+              "the Official Gazette",
+              "the ministries' and agencies' sites",
+              "the national research bodies' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -5972,7 +5992,14 @@
         "it-dl34-2019-art36",
         "it-ai4i-ais-lab-2026",
         "it-ai4i-jailbreak-report-2026",
-        "it-dl73-2021-art62bis"
+        "it-dl73-2021-art62bis",
+        "it-cnr-trustworthy-ai",
+        "it-acn-g7-sbom-ai-2026",
+        "it-acn-divisions-2026",
+        "it-dlgs179-2026-art20",
+        "it-cnel-remit",
+        "it-cnel-ai-act-opinion-2024",
+        "it-labour-ministry-ai-guidelines-2026"
       ],
       "region": {
         "id": "150",
@@ -6050,7 +6077,7 @@
         }
       ],
       "function_coverage": {
-        "date": "2026-12-15",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
@@ -6099,11 +6126,28 @@
                 "short": "AI4I",
                 "basis": "mandate",
                 "note": "AI4I's AI Security Lab studies how adversarial attacks reveal vulnerabilities in AI models and agents."
+              },
+              {
+                "id": "bodies-c6d1abbb03ce538b905259ce30dff25d",
+                "body_id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766",
+                "name": "Agenzia per la cybersicurezza nazionale (ACN)",
+                "name_en": "National Cybersecurity Agency (ACN)",
+                "short": "ACN",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-10445947e9635f67a193c6525336a709",
+                "name": "Consiglio Nazionale delle Ricerche",
+                "name_en": "National Research Council",
+                "short": "CNR",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
               "it-ai4i-ais-lab-2026",
-              "it-dl73-2021-art62bis"
+              "it-dl73-2021-art62bis",
+              "it-acn-divisions-2026",
+              "it-cnr-trustworthy-ai"
             ]
           },
           {
@@ -6116,12 +6160,37 @@
                 "name_en": "Agency for Digital Italy (AgID)",
                 "short": "AgID",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-6d149024b9725147bb0c65b865bbde37",
+                "body_id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766",
+                "name": "Agenzia per la cybersicurezza nazionale (ACN)",
+                "name_en": "National Cybersecurity Agency (ACN)",
+                "short": "ACN",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-c726e572764c545a86d123893fb6a473",
+                "name": "Ministero del lavoro e delle politiche sociali",
+                "name_en": "Ministry of Labour and Social Policies",
+                "website": "https://www.lavoro.gov.it/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-f9b49a67b49f55e1a9f714254316eb91",
+                "name": "Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
+                "name_en": "Observatory on the Adoption of AI Systems in the World of Work",
+                "website": "https://lavoro.gov.it/pagine/osservatorio-sulladozione-di-sistemi-di-intelligenza-artificiale-nel-mondo-del-lavoro",
+                "basis": "mandate"
               }
             ],
             "note": "AgID's guidelines are addressed to the bodies covered by Article 2(2) of the Digital Administration Code.",
             "source_ids": [
               "it-gu-agid-lg-ia-pa-2026",
-              "it-agid-lg-adozione-ia-pa-2026"
+              "it-agid-lg-adozione-ia-pa-2026",
+              "it-acn-g7-sbom-ai-2026",
+              "it-labour-ministry-ai-guidelines-2026",
+              "it-dm173-2025"
             ]
           },
           {
@@ -6166,11 +6235,20 @@
                 "name_en": "Italian Data Protection Authority",
                 "basis": "mandate",
                 "claim_id": "claims-3d356c439f29421d96cd6dc9c19bc484"
+              },
+              {
+                "id": "bodies-e2ec10bf94bf5c47a8b6c9ada0b2f091",
+                "body_id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890",
+                "name": "Agenzia per l'Italia digitale (AgID)",
+                "name_en": "Agency for Digital Italy (AgID)",
+                "short": "AgID",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
               "it-dlgs179-2026-art5",
-              "it-dlgs179-2026-art15"
+              "it-dlgs179-2026-art15",
+              "it-dlgs179-2026-art20"
             ]
           },
           {
@@ -6190,11 +6268,20 @@
                 "name_en": "Coordination Committee at the Presidency of the Council of Ministers",
                 "basis": "mandate",
                 "short": "Comitato di coordinamento"
+              },
+              {
+                "id": "bodies-78f78eff450855f8a25268a633c2df64",
+                "body_id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766",
+                "name": "Agenzia per la cybersicurezza nazionale (ACN)",
+                "name_en": "National Cybersecurity Agency (ACN)",
+                "short": "ACN",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
               "it-dlgs179-2026-art4",
-              "it-dlgs179-2026-art1"
+              "it-dlgs179-2026-art1",
+              "it-gu-law132-2025-art20"
             ]
           },
           {
@@ -6238,10 +6325,20 @@
                 "website": "https://lavoro.gov.it/pagine/osservatorio-sulladozione-di-sistemi-di-intelligenza-artificiale-nel-mondo-del-lavoro",
                 "note": "The observatory is tasked with defining a strategy on the use of AI in the world of work.",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-9604852f6b315b17858a0f8ec2fe7367",
+                "name": "Consiglio Nazionale dell'Economia e del Lavoro",
+                "name_en": "National Council for Economics and Labour",
+                "short": "CNEL",
+                "website": "https://www.cnel.it/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "it-dm173-2025"
+              "it-dm173-2025",
+              "it-cnel-ai-act-opinion-2024",
+              "it-cnel-remit"
             ]
           },
           {
@@ -6294,7 +6391,7 @@
           {
             "code": "certification",
             "bodies": [],
-            "searched": "Legislative Decree 179/2026 and Law 132/2025, in full; the statute of the cyber security agency ACN (Decree-Law 82/2021, article 7); searches for national AI certification.",
+            "searched": "Legislative Decree 179/2026 and Law 132/2025, in full; the statute of the cyber security agency ACN (Decree-Law 82/2021, article 7) and its page on its divisions; the accreditation body's pages on AI; searches for national AI certification.",
             "source_ids": []
           },
           {
@@ -145207,6 +145304,36 @@
             ]
           ],
           "accessed": "2026-12-21"
+        },
+        {
+          "text": "Le Autorita' nazionali per l'intelligenza artificiale di cui al comma 1 assicurano il coordinamento e la collaborazione con le altre pubbliche amministrazioni e le autorita' indipendenti",
+          "gloss": "The national authorities for artificial intelligence referred to in paragraph 1 ensure coordination and collaboration with the other public administrations and the independent authorities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-78f78eff450855f8a25268a633c2df64"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "l'Agenzia per l'Italia digitale (AgID) e l'Agenzia per la cybersicurezza nazionale (ACN) sono designate quali Autorita' nazionali per l'intelligenza artificiale",
+              "kind": "definition",
+              "gloss": "the Agency for Digital Italy (AgID) and the National Cybersecurity Agency (ACN) are designated as the national authorities for artificial intelligence"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -161822,6 +161949,41 @@
               "gloss": "Functions of the Observatory"
             }
           ]
+        },
+        {
+          "text": "la definizione di linee guida per l'integrazione delle nuove tecnologie di intelligenza artificiale, garantendone un utilizzo etico e sostenibile all'interno del mondo del lavoro",
+          "gloss": "defining guidelines for integrating the new AI technologies, ensuring their ethical and sustainable use in the world of work",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f9b49a67b49f55e1a9f714254316eb91"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "fornendo ad imprese e parti sociali maggiori dettagli nel regolamentare l'utilizzo dell'intelligenza artificiale",
+              "kind": "definition",
+              "gloss": "giving companies and the social partners more detail on regulating the use of artificial intelligence"
+            },
+            {
+              "text": "L'Osservatorio, coerentemente con il Regolamento (UE) 2024/1689",
+              "kind": "heading",
+              "gloss": "The observatory, in line with Regulation (EU) 2024/1689"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -170353,6 +170515,333 @@
         "retrieved": "2026-12-22T05:05:35Z",
         "sha256": "3638c2f1c0fb469630c610704ead3c1ed467d6e66561358d19efbacca34265b0",
         "text_sha256": "43bbfe15dfbcc5ef8059ce8c7ae4fb16a99210df9b6fd796486da0129a1777fc",
+        "text_scheme": 1
+      },
+      "excerpts": []
+    },
+    {
+      "id": "it-acn-divisions-2026",
+      "url": "https://www.acn.gov.it/portale/amministrazione-trasparente/articolazione-degli-uffici",
+      "title": "Articolazione degli uffici",
+      "title_en": "Structure of the offices",
+      "publisher": "Agenzia per la cybersicurezza nazionale",
+      "type": "primary",
+      "language": "it",
+      "origin": "IT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:20Z",
+        "sha256": "4c4c0e11a1da1d91eded9e91e330227af23c21e2d9d3acff23cb706194ddfc67",
+        "text_sha256": "97557dea21a0d679b1b1ce99df1b506d7f387ebe2e32faceead59f73fb88e15a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Effettua studi e analisi sugli aspetti di sicurezza relativi alle architetture satellitari e di telecomunicazione, ai servizi cloud ed edge e alle tecnologie emergenti, incluse quelle relative all’intelligenza artificiale.",
+          "gloss": "It carries out studies and analyses on the security of satellite and telecommunications architectures, cloud and edge services and emerging technologies, including those relating to artificial intelligence.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-c6d1abbb03ce538b905259ce30dff25d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Divisione sicurezza architetture e nuove tecnologie",
+              "kind": "heading",
+              "gloss": "Division for the security of architectures and new technologies"
+            },
+            {
+              "text": "L'ACN è l'Autorità nazionale per la cybersicurezza",
+              "kind": "definition",
+              "gloss": "The ACN is the national cyber security authority"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "it-cnr-trustworthy-ai",
+      "url": "https://tsp.iit.cnr.it/ricerca/trustworthy-ai/",
+      "title": "Trustworthy AI",
+      "publisher": "Consiglio Nazionale delle Ricerche",
+      "type": "primary",
+      "language": "it",
+      "origin": "IT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:21Z",
+        "sha256": "02d751a792dda95bfa89573de223b1332f6b694e6caa81538c3c9480fbd8f1c3",
+        "text_sha256": "0b77ceaf58393342531a0cdccd616444891949ee239425cfab78324c06949df0",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "La nostra ricerca copre anche gli aspetti relativi alla fiducia, in particolare quando l’intelligenza artificiale viene utilizzata in ambienti peer-to-peer distribuiti",
+          "gloss": "Our research also covers the aspects of trust, in particular when artificial intelligence is used in distributed peer-to-peer environments",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-10445947e9635f67a193c6525336a709"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "IIT - Trust, Security and Privacy",
+              "kind": "heading",
+              "gloss": "IIT - Trust, Security and Privacy"
+            },
+            {
+              "text": "© 2020 IIT / CNR",
+              "kind": "definition",
+              "gloss": "© 2020 IIT / CNR [the informatics institute of the National Research Council]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "it-acn-g7-sbom-ai-2026",
+      "url": "https://www.acn.gov.it/portale/documents/d/guest/g7-sbom-for-ai-miminum-elements_12-may-2026",
+      "title": "Software Bill of Materials for AI - Minimum Elements",
+      "publisher": "G7 Cybersecurity Working Group",
+      "type": "primary",
+      "published": "2026-05-12",
+      "language": "en",
+      "origin": "IT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:19Z",
+        "sha256": "461f217b89e22c44d7bfaa1173c654978055cec7c9878f87f08bd7897c9ec41d",
+        "text_sha256": "8e40fd1fdca360d87113b05284aeaef521fd80c2cf6f13eb1265623e65aaafe1",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "This document provides actionable guidelines for public and private sector stakeholders on what is reasonable to expect in a Software Bill of Materials (SBOM) for AI, and to improve transparency and cybersecurity along the AI supply chain.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-6d149024b9725147bb0c65b865bbde37"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "under the work stream “Artificial Intelligence: SBOM for AI” co-led by Italy (ACN) and Germany (BSI).",
+              "kind": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "it-labour-ministry-ai-guidelines-2026",
+      "url": "https://lavoro.gov.it/notizie/pagine/intelligenza-artificiale-e-lavoro-approvate-la-strategia-2027-2029-e-le-linee-guida",
+      "title": "Intelligenza artificiale e lavoro: approvate la Strategia 2027-2029 e le Linee guida aggiornate",
+      "title_en": "Artificial intelligence and work: 2027-2029 strategy and updated guidelines approved",
+      "publisher": "Ministero del lavoro e delle politiche sociali",
+      "type": "primary",
+      "language": "it",
+      "origin": "IT",
+      "published": "2026-12-04",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:21Z",
+        "sha256": "5a30a3a471e71e25981daf67c4c3d7b6c2ab845cc4121c5795ee3d65c5936029",
+        "text_sha256": "812eca4031a61b551bc5e2dec8f43f6a19e715bbb1bddcea99894667040db6de",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Danno indicazioni a chi introduce e a chi usa l’IA, dalla prevenzione degli infortuni alla possibilità di verificare e correggere l’esito di un sistema che contribuisce a valutare una prestazione.",
+          "gloss": "They give directions to those who introduce and those who use AI, from preventing accidents to being able to check and correct the result of a system that helps assess performance.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c726e572764c545a86d123893fb6a473"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Le Linee guida, adottate con Decreto ministeriale n. 180 del 17 dicembre 2025",
+              "kind": "definition",
+              "gloss": "The guidelines, adopted by ministerial decree no. 180 of 17 December 2025"
+            },
+            {
+              "text": "Intelligenza artificiale e lavoro: approvate la Strategia 2027-2029 e le Linee guida aggiornate | Ministero del Lavoro e delle Politiche Sociali",
+              "kind": "heading",
+              "gloss": "Artificial intelligence and work: 2027-2029 strategy and updated guidelines approved | Ministry of Labour and Social Policies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "it-dlgs179-2026-art20",
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=26G00200&art.dataPubblicazioneGazzetta=2026-10-08&art.flagTipoArticolo=0&art.idArticolo=20&art.idGruppo=6&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
+      "title": "Decreto legislativo 7 ottobre 2026, n. 179, art. 20",
+      "title_en": "Legislative Decree No. 179 of 7 October 2026, Article 20",
+      "publisher": "Istituto Poligrafico e Zecca dello Stato (Gazzetta Ufficiale)",
+      "type": "primary",
+      "published": "2026-10-08",
+      "language": "it",
+      "origin": "IT",
+      "legal_text": true,
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:49:31Z",
+        "sha256": "36ac579723aa53fa1453b41f9c3cd0b5db65284a9c72ee4715cb81a1ad23114a",
+        "text_sha256": "1987baa564cfcd7554e464f02dbc4b2b33e9c847fbe86ea88ca92045d181a74f",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "L'AgID, nell'esercizio delle funzioni di autorita' di notifica ai sensi degli articoli 28, 30 e 36 del regolamento IA, irroga le sanzioni amministrative pecuniarie previste dall'articolo 99, paragrafi 4, lettera f), e 5 del medesimo regolamento.",
+          "gloss": "AgID, in carrying out its functions as notifying authority under Articles 28, 30 and 36 of the AI Act, imposes the administrative fines provided for in Article 99(4)(f) and (5) of the same regulation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-e2ec10bf94bf5c47a8b6c9ada0b2f091"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "it-cnel-ai-act-opinion-2024",
+      "url": "https://www.cnel.it/comunicazione-e-stampa/notizie/news/detail/2024/11/28/ia-parere-cnel-su-regolamento-ue",
+      "title": "IA. Parere CNEL su Regolamento UE",
+      "title_en": "AI: the CNEL's opinion on the EU regulation",
+      "publisher": "Consiglio Nazionale dell'Economia e del Lavoro",
+      "type": "primary",
+      "published": "2024-11-28",
+      "language": "it",
+      "origin": "IT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:23Z",
+        "sha256": "28039261e2205d5fc90c81cf2d22f67c2abe506972c0501332b3dc632ffab767",
+        "text_sha256": "9f562bc73df4b8d5666f8377a1da612799292f3929cb4625a1443c5f4ffac75a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Le proposte del CNEL sul tema includono anche la promozione di processi di upskilling nelle imprese e interventi di sensibilizzazione verso i cittadini",
+          "gloss": "The CNEL's proposals on the subject also include promoting upskilling in companies and awareness-raising among citizens",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-9604852f6b315b17858a0f8ec2fe7367"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Approvato dall’Assemblea del CNEL nella seduta odierna un Parere in merito al Regolamento UE 2024/1689 sull’intelligenza artificiale.",
+              "kind": "definition",
+              "gloss": "The CNEL's assembly today approved an opinion on Regulation (EU) 2024/1689 on artificial intelligence."
+            },
+            {
+              "text": "Ha funzione consultiva rispetto al Governo, alle Camere e alle Regioni",
+              "kind": "definition",
+              "gloss": "It has an advisory role towards the government, the chambers of parliament and the regions",
+              "source_id": "it-cnel-remit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "it-cnel-remit",
+      "url": "https://www.cnel.it/Chi-Siamo",
+      "title": "Il Consiglio Nazionale dell’Economia e del Lavoro",
+      "title_en": "The National Council for Economics and Labour",
+      "publisher": "Consiglio Nazionale dell'Economia e del Lavoro",
+      "type": "primary",
+      "language": "it",
+      "origin": "IT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:19:09Z",
+        "sha256": "1042b7108d3c1f33d777b58a56c55f581e6d55c208e58844580e210b5f4d9839",
+        "text_sha256": "fd7b1a753c3e0595cfd6dc704c0818f38ff61c6a84a179dd92f31b0328f17463",
         "text_scheme": 1
       },
       "excerpts": []
