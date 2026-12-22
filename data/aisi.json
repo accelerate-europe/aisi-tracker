@@ -8203,6 +8203,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and German, with the Federal Chancellery's government news listing for November (newest 9 November). No qualifying national institute or new national AI Act designation was found. Left for review: Austria's proposal of 28 October to host a UN AI cooperation centre in Vienna, whose possible model-evaluation expertise is conditional and international, and Austria's place on the endorsement list of the French presidency's Paris Call for AI Safety and Security, published on 9 November and since updated. The annual listing page showed navigation only and no item dates. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -8253,6 +8257,23 @@
             "fields": [
               "functions"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "de",
+              "en"
+            ],
+            "places": [
+              "the federal statute database",
+              "the parliament's site",
+              "the ministries' and agencies' sites",
+              "the national research institutes' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -8262,7 +8283,15 @@
         "fr-elysee-paris-call-2026",
         "at-bka-ai-centre-vienna-2026",
         "at-kog-20c",
-        "at-rtr-ki-servicestelle"
+        "at-rtr-ki-servicestelle",
+        "at-wko-ai-guidelines-2026",
+        "at-gaw-report-2024-25",
+        "at-bmimi-alait-2026",
+        "at-ait-talpiot-2026",
+        "at-ita-genai-democracy-2025",
+        "at-ait-robustifai-2025",
+        "at-forwit-ai-advice-2024",
+        "at-rtr-ai-cyber-study-2025"
       ],
       "region": {
         "id": "150",
@@ -8295,25 +8324,61 @@
         }
       ],
       "function_coverage": {
-        "date": "2026-12-15",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
             "bodies": [],
-            "searched": "The KommAustria Act and the Telecommunications Act 2021; the federal AI strategy and its implementation plan; searches for national AI model testing.",
+            "searched": "The Telecommunications Act 2021; the federal AI strategy and its implementation plan; the pages of the AIT Austrian Institute of Technology and the regulators on AI; searches for national AI model testing.",
             "source_ids": []
           },
           {
             "code": "evaluation_methods",
-            "bodies": [],
-            "searched": "The federal AI strategy and its implementation plan; RTR's and the ministries' AI pages; searches for national AI test methods and benchmarks.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-6443184813175467b5be3fe0074ecc6f",
+                "name": "AIT Austrian Institute of Technology",
+                "short": "AIT",
+                "website": "https://www.ait.ac.at/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "at-ait-talpiot-2026"
+            ]
           },
           {
             "code": "research",
-            "bodies": [],
-            "searched": "The federal AI strategy and its implementation plan; searches for national AI risk research.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-0e4ec7cd583e56ad91ca8b69be1b499a",
+                "name": "AIT Austrian Institute of Technology",
+                "short": "AIT",
+                "website": "https://www.ait.ac.at/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-7d634fdb1744551d9eb81b38cf22da22",
+                "name": "Bundesministerium für Innovation, Mobilität und Infrastruktur",
+                "name_en": "Federal Ministry for Innovation, Mobility and Infrastructure",
+                "short": "BMIMI",
+                "website": "https://www.bmimi.gv.at/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-c0624ec654aa5b4fa45d863074f004e6",
+                "name": "Rundfunk und Telekom Regulierungs-GmbH",
+                "name_en": "Austrian Regulatory Authority for Broadcasting and Telecommunications",
+                "short": "RTR",
+                "website": "https://www.rtr.at/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "at-ait-robustifai-2025",
+              "at-bmimi-alait-2026",
+              "at-rtr-ai-cyber-study-2025"
+            ]
           },
           {
             "code": "standards_guidance",
@@ -8324,10 +8389,19 @@
                 "name": "RTR KI-Servicestelle",
                 "name_en": "RTR AI Service Desk",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-322d5cca6cee5fc2ac6c91212a1ed6d9",
+                "name": "Wirtschaftskammer Österreich",
+                "name_en": "Austrian Federal Economic Chamber",
+                "short": "WKO",
+                "website": "https://www.wko.at/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "at-kog-20c"
+              "at-kog-20c",
+              "at-wko-ai-guidelines-2026"
             ]
           },
           {
@@ -8356,10 +8430,19 @@
                 "name": "RTR KI-Servicestelle",
                 "name_en": "RTR AI Service Desk",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-cc31f34946c75e19b8faff0c8e5c3a33",
+                "name": "Gleichbehandlungsanwaltschaft",
+                "name_en": "Ombud for Equal Treatment",
+                "short": "GAW",
+                "website": "https://www.gleichbehandlungsanwaltschaft.gv.at/",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
-              "at-rtr-ki-servicestelle"
+              "at-rtr-ki-servicestelle",
+              "at-gaw-report-2024-25"
             ]
           },
           {
@@ -8380,7 +8463,7 @@
           {
             "code": "foresight",
             "bodies": [],
-            "searched": "The federal AI strategy and its implementation plan; the advisory board's publications; searches for national AI forecasts and scenarios.",
+            "searched": "The federal AI strategy and its implementation plan; the Institute of Technology Assessment's report on generative AI and democracy and the parliament's technology monitoring; searches for national AI forecasts and scenarios.",
             "source_ids": []
           },
           {
@@ -8392,10 +8475,37 @@
                 "name_en": "Artificial Intelligence Advisory Board",
                 "short": "KI-Beirat",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-dcc17a7f192d544dba05bbe8fdbc2360",
+                "name": "Rat für Forschung, Wissenschaft, Innovation und Technologieentwicklung",
+                "name_en": "Austrian Council for Sciences, Technology, and Innovation",
+                "short": "FORWIT",
+                "website": "https://forwit.at/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-dfbf69b1ff4d54e48f0414c1ae1c9cbf",
+                "name": "Institut für Technikfolgen-Abschätzung der Österreichischen Akademie der Wissenschaften",
+                "name_en": "Institute of Technology Assessment of the Austrian Academy of Sciences",
+                "short": "ITA",
+                "website": "https://www.oeaw.ac.at/ita/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-9628cf51db98593f9dd5aaf645b4ef1b",
+                "name": "Gleichbehandlungsanwaltschaft",
+                "name_en": "Ombud for Equal Treatment",
+                "short": "GAW",
+                "website": "https://www.gleichbehandlungsanwaltschaft.gv.at/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "at-kog-20c"
+              "at-kog-20c",
+              "at-forwit-ai-advice-2024",
+              "at-ita-genai-democracy-2025",
+              "at-gaw-report-2024-25"
             ]
           },
           {
@@ -8419,14 +8529,14 @@
           {
             "code": "certification",
             "bodies": [],
-            "searched": "The federal statute database; searches for national AI certification and notified bodies.",
+            "searched": "The federal statute database; the national standards body's catalogue; searches for national AI certification and notified bodies.",
             "source_ids": []
           },
           {
             "code": "sandbox",
             "bodies": [],
             "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
-            "searched": "The federal budget and AI strategy; searches for a national AI regulatory sandbox.",
+            "searched": "The federal budget and AI strategy; the Court of Audit's report on AI in the federal administration; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "r5-eu-ai-act-article74"
             ]
@@ -172915,6 +173025,415 @@
               "text": "Rekommendationer för beslutsfattare och organisationer.",
               "kind": "definition",
               "gloss": "Recommendations for decision-makers and organisations."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-ait-talpiot-2026",
+      "url": "https://www.ait.ac.at/news-events/single-view/detail/10095?cHash=2d9ad8333a9f9448e016fb515e7496b7",
+      "title": "AIT und TALPIOT entwickeln internationale Plattform für vertrauenswürdige KI",
+      "title_en": "AIT and TALPIOT develop an international platform for trustworthy AI",
+      "publisher": "AIT Austrian Institute of Technology",
+      "type": "primary",
+      "published": "2026-12-14",
+      "language": "de",
+      "origin": "AT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:05:02Z",
+        "sha256": "6c2b6166e90aba1fb7eb3c3888f120d9c7a257baa9ea6495026e5046b2a25ad8",
+        "text_sha256": "c90b274f2de018b419b38b0723a0b518a0dc7a41a78ca560cce4693ca5c30083",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Das AIT Center for Digital Safety & Security und das südkoreanische Unternehmen TALPIOT bündeln daher ihre Expertise, um innovative Technologien zur objektiven Bewertung und Überprüfung von KI-Modellen und KI-Agenten zu entwickeln.",
+          "gloss": "The AIT Center for Digital Safety & Security and the South Korean company TALPIOT are therefore pooling their expertise to develop innovative technologies for the objective evaluation and verification of AI models and AI agents.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-6443184813175467b5be3fe0074ecc6f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "at-ait-robustifai-2025",
+      "url": "https://presse.ait.ac.at/news-robustheit-als-schluessel-fuer-eine-vertrauenswuerdige-generative-ki?id=219673&l=deutsch&menueid=33890",
+      "title": "Robustheit als Schlüssel für eine vertrauenswürdige Generative KI",
+      "title_en": "Robustness as the key to trustworthy generative AI",
+      "publisher": "AIT Austrian Institute of Technology",
+      "type": "primary",
+      "published": "2025-07-03",
+      "language": "de",
+      "origin": "AT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:05:02Z",
+        "sha256": "ed08e8d814a3196576c1a9e6e2ad365b33e2cd46d7b203d067590d68cfdafec0",
+        "text_sha256": "da48f6a5c483c7d13f31d12ce29857ca64be1dd41f29258c534f965e8114df04",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Das AIT Austrian Institute of Technology entwickelt gemeinsam mit der TU Wien eine neue Methodik für vertrauenswürdige Generative Künstliche Intelligenz im Rahmen des neuen europäisch geförderten Projekts RobustifAI.",
+          "gloss": "The AIT Austrian Institute of Technology is developing, together with TU Wien, a new methodology for trustworthy generative artificial intelligence in the new European-funded project RobustifAI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-0e4ec7cd583e56ad91ca8b69be1b499a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "der als technischer Leiter des Projekts fungiert",
+              "kind": "definition",
+              "gloss": "[AIT is represented in the consortium by a researcher] who acts as technical lead of the project"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-bmimi-alait-2026",
+      "url": "https://infothek.bmimi.gv.at/alait-dossier-ki-gegen-hass-im-netz-sozialleistungen/",
+      "title": "Vertrauen durch Wissen: Wie KI gegen Hass im Netz & bei der Vergabe von Transferleistungen eingesetzt werden kann",
+      "title_en": "Trust through knowledge: how AI can be used against online hate and in granting social benefits",
+      "publisher": "Bundesministerium für Innovation, Mobilität und Infrastruktur",
+      "type": "primary",
+      "published": "2026-02-18",
+      "language": "de",
+      "origin": "AT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:05:02Z",
+        "sha256": "f328638a55b3b235d320bbb999bd4cb597da5c291fd48765a799260060262056",
+        "text_sha256": "bf38bc6b96f7953c4e75c7ccb315f0a96dc41696944cd38c2ff9b4cd6a1eb71a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "im Rahmen des Forschungsprojekts zur Förderung des öffentlichen Diskurses über Vertrauen in KI entstanden. ALAIT wurde vom BMIMI in Auftrag gegeben",
+          "gloss": "[The publications were produced] as part of the research project to promote public discourse on trust in AI. ALAIT was commissioned by the BMIMI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7d634fdb1744551d9eb81b38cf22da22"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Das Projekt ALAIT unterstützt dabei, Risiken bewusst zu reflektieren",
+              "kind": "definition",
+              "gloss": "The ALAIT project helps people to reflect consciously on risks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-rtr-ai-cyber-study-2025",
+      "url": "https://www.rtr.at/TKP/aktuelles/publikationen/publikationen/kuenstliche-intelligenz-in-der-cybersicherheit.de.html",
+      "title": "Cybersicherheit und Künstliche Intelligenz: Potenziale und Herausforderungen",
+      "title_en": "Cyber security and artificial intelligence: potential and challenges",
+      "publisher": "Rundfunk und Telekom Regulierungs-GmbH",
+      "type": "primary",
+      "published": "2025-01-23",
+      "language": "de",
+      "origin": "AT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:05:02Z",
+        "sha256": "aea35143ecaa1e7dfa326e95b1797729c49126814905fe9fe668dc8d9b73bd0d",
+        "text_sha256": "d5c7c4a727d4d984d4a85711800b800e7af83ab52deaad1221a1cb07e619d763",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Im Auftrag der RTR-GmbH hat die SBA Research die Studie \"Künstliche Intelligenz in der Cybersicherheit – Chancen und Risiken\" durchgeführt.",
+          "gloss": "On behalf of RTR-GmbH, SBA Research carried out the study \"Artificial intelligence in cyber security: opportunities and risks\".",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-c0624ec654aa5b4fa45d863074f004e6"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "gezielte Angriffe auf die KI-Systeme selbst",
+              "kind": "definition",
+              "gloss": "[Risks the study points to:] targeted attacks on the AI systems themselves"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-ita-genai-democracy-2025",
+      "url": "https://www.parlament.gv.at/dokument/fachinfos/zukunftsthemen/Generative_KI_und_Demokratie_Endbericht_2025.pdf",
+      "title": "Generative KI und Demokratie: Endbericht",
+      "title_en": "Generative AI and democracy: final report",
+      "publisher": "Institut für Technikfolgen-Abschätzung",
+      "type": "primary",
+      "published": "2025-01",
+      "language": "de",
+      "origin": "AT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:05:03Z",
+        "sha256": "9f143300d9bc5f1e1be2cc807f7066778f7fd682e25cc47131dd8bd319181705",
+        "text_sha256": "983a77cd7b67c7e9af850d708e3184aa718b966f381294853af832082092bdf7",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Dieser Bericht stellt die Ergebnisse einer Technikfolgenabschätzungsstudie im Auftrag des österreichischen Parlaments dar.",
+          "gloss": "This report presents the results of a technology assessment study commissioned by the Austrian Parliament.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-dfbf69b1ff4d54e48f0414c1ae1c9cbf"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Politisch motivierte Deepfakes mit Schadensabsicht verbieten",
+              "kind": "definition",
+              "gloss": "[Conclusion for the parliament:] ban politically motivated deepfakes intended to cause harm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-wko-ai-guidelines-2026",
+      "url": "https://www.wko.at/oe/digitalisierung/ki-guidelines/ki-guidelines.pdf",
+      "title": "KI-Guidelines für KMU",
+      "title_en": "AI guidelines for small and medium-sized enterprises",
+      "publisher": "Wirtschaftskammer Österreich",
+      "type": "primary",
+      "published": "2026-04",
+      "language": "de",
+      "origin": "AT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:05:03Z",
+        "sha256": "2ef123f4c384d827baf4406b8384a0e8d49b3fa26a3ceaab952f1f888576a9b9",
+        "text_sha256": "21345f4ab37e230d5fbc869328f602ec5064a626017521d3f569ece660a864ed",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Aus diesem Grund hat die WKO diesen Leitfaden entwickelt und nun aktualisiert, der Unternehmen bei der Nutzung und Integration von KI-Anwendungen unterstützt",
+          "gloss": "For this reason the WKO has developed and now updated this guide, which supports companies in using and integrating AI applications",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-322d5cca6cee5fc2ac6c91212a1ed6d9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "at-forwit-ai-advice-2024",
+      "url": "https://forwit.at/kuenstliche-intelligenz-was-die-naechste-bundesregierung-tun-muss/",
+      "title": "Künstliche Intelligenz: Was die nächste Bundesregierung tun muss",
+      "title_en": "Artificial intelligence: what the next federal government must do",
+      "publisher": "Rat für Forschung, Wissenschaft, Innovation und Technologieentwicklung",
+      "type": "primary",
+      "published": "2024-10-08",
+      "language": "de",
+      "origin": "AT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:05:03Z",
+        "sha256": "296127f354364628b611f4c49f5837231233430b09b2aa534890ee074a341a5a",
+        "text_sha256": "77073fdf1e5816228a7a5e8649650daf2d1fb60876ab4c2ecb52ccb77afac88f",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "geben der Rat für Forschung, Wissenschaft, Innovation und Technologieentwicklung (FORWIT) und der Beirat für Künstliche Intelligenz gemeinsam dringende Empfehlungen an die nächste Bundesregierung ab.",
+          "gloss": "the Council for Sciences, Technology, and Innovation (FORWIT) and the AI Advisory Board jointly give urgent recommendations to the next federal government.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-dcc17a7f192d544dba05bbe8fdbc2360"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "at-gaw-report-2024-25",
+      "url": "https://www.gleichbehandlungsanwaltschaft.gv.at/dam/jcr:c9dc7248-bef5-4656-8a57-cb061abcdf93/Bericht%20der%20Gleichbehandlungsanwaltschaft_24-25_A4_BF.pdf",
+      "title": "Gleichbehandlungsbericht für die Privatwirtschaft 2024 und 2025, Teil II",
+      "title_en": "Equal treatment report for the private sector 2024 and 2025, part II",
+      "publisher": "Gleichbehandlungsanwaltschaft",
+      "type": "primary",
+      "published": "2026",
+      "language": "de",
+      "origin": "AT",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:05:05Z",
+        "sha256": "15ea1d69aae6fd9a072f6a08556d11b4cfe53fa6b5b0134f44a11adea12dfdeb",
+        "text_sha256": "adc7e3ea49d06a6badac9dc9c65888b2128604d8a125d6dc9e89f94daa5ca280",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "wurde die Gleichbehandlungsanwaltschaft als zuständige Stelle für den Bereich Gleichbehandlung benannt.",
+          "gloss": "[Under Article 77 of the AI Act,] the Ombud for Equal Treatment was named as the body responsible for equal treatment.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-cc31f34946c75e19b8faff0c8e5c3a33"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "KI-Systemen mitwirken, insbesondere wenn ein Verdacht auf Diskriminierung besteht",
+              "kind": "definition",
+              "gloss": "[It is to take part in supervising high-risk] AI systems, in particular where discrimination is suspected"
+            }
+          ]
+        },
+        {
+          "text": "Die GAW fordert gesetzliche Regelungen zur strukturierten Zusammenarbeit zwischen der GAW und der nach der KI-Verordnung zuständigen Marktüberwachungsbehörde",
+          "gloss": "The Ombud calls for statutory rules on structured cooperation between the Ombud and the market surveillance authority responsible under the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-9628cf51db98593f9dd5aaf645b4ef1b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "legistische Empfehlungen und der Austausch mit den zuständigen Ministerien",
+              "kind": "definition",
+              "gloss": "legislative recommendations and exchange with the ministries responsible"
             }
           ]
         }
