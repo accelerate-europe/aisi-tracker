@@ -3565,7 +3565,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (grouped) { var said = el("span", "vh", ", " + LABEL[j.status]); said.id = card.id + "-status"; top.appendChild(said); card.setAttribute("aria-labelledby", name.id + " " + said.id); }
     else top.appendChild(statusMark(j.status));
     card.appendChild(top); /* the name is the state page's link; the record's JSON ends the foot row, as every download (Downloads; owner, 17 Dec 2026) */
-    var order = SOURCE_ORDERS[j.id] = [];
+    var order = SOURCE_ORDERS[j.id] = (STATE_PAGES && SOURCE_ORDERS[j.id]) || []; // a state's page may give the order (renderStates)
     var cite = citations(S, order, true);
     function row(label, value, ids) {
       if (value == null || !(typeof value === "string" ? value : value.textContent).trim()) return null;
@@ -3998,7 +3998,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var first = firstSentence(summary);
     top.appendChild(el("span", "find running-text", prose(first))); card.appendChild(top);
     var rest = summary; // the open summary keeps only the name; the complete finding appears once beneath it
-    var order = SOURCE_ORDERS[j.id] = [], cite = citations(S, order, true);
+    var order = SOURCE_ORDERS[j.id] = (STATE_PAGES && SOURCE_ORDERS[j.id]) || [], cite = citations(S, order, true);
     // A state's page answers "why none" with the record's written reason where it has one, cited to the sources it rests on (owner, 14 Dec 2026).
     var note = statusNote(j, cite); if (note) card.appendChild(note); // a mini card has no Status row: the note opens the open card
     if (STATE_PAGES && j.check.why_none) { card.appendChild(el("p", "running-text why-none", prose(j.check.why_none))); citeTarget(card.lastElementChild).appendChild(cite(j.check.governance_source_ids)); }
@@ -4634,9 +4634,22 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     SECTIONS.push(["Definition", "definition", "Method"]);
     return SECTIONS;
   }
+  // The sources a drawn state page cites, in the order a reader meets them.
+  function citedOrder(page) {
+    var read = document.createElement("template"); read.innerHTML = page.head + page.sections.map(function (s) { return s.html; }).join("");
+    return unique([].map.call(read.content.querySelectorAll("a.cn"), function (a) { return a.dataset.sourceId; }));
+  }
   function renderStates(d) {
     var R = recordSetup(d), box = el("div", "cards"); $("entries").appendChild(box); // attached, so citation glue measures in the page's own styles
+    // Sources number by first use down the page (Citations). A record's parts are numbered as they are drawn, before statePage
+    // sorts them into sections; where that differs from the page, the page is drawn again with its own order.
     window.renderState = function (id, lists) {
+      SOURCE_ORDERS[id] = null;
+      var page = draw(id, lists), read = citedOrder(page);
+      if (read.some(function (source, n) { return SOURCE_ORDERS[id][n] !== source; })) { SOURCE_ORDERS[id] = read; page = draw(id, lists); }
+      return page;
+    };
+    function draw(id, lists) {
       var j = R.J[id]; if (!j) throw new Error("no record " + id);
       var inst = j.institute_id ? R.I[j.institute_id] : null;
       box.className = j.status === "none_identified" ? "cards minis" : "cards";
@@ -4652,7 +4665,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       card.removeAttribute("aria-labelledby"); // the page's h1 names the record
       savedLinks(card); // the saved form, as on the tracker's own saved page
       return statePage(j, card, R.m, lists || {});
-    };
+    }
     // The state pages' palette file (scripts/state_pages.py): every state as the palette lists it, and the tracker page's sections.
     window.paletteData = function () {
       return { labels: LABEL, sections: mainSections(), states: searchableStates(d.jurisdictions, R.I).map(function (x) {
