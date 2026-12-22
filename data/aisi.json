@@ -259,7 +259,7 @@
       "INCIBE": "Spanish National Cybersecurity Institute",
       "INESIA": "National Institute for AI Evaluation and Security (France)",
       "INSAIT": "Institute for Computer Science, Artificial Intelligence and Technology (Bulgaria)",
-      "IPA": "Information-technology Promotion Agency (Japan)",
+      "IPA": "Innovation Platform Agency (Japan; formerly the Information-technology Promotion Agency)",
       "ISED": "Innovation, Science and Economic Development Canada",
       "J-AISI": "Japan AI Safety Institute",
       "KRiBSI": "Commission for the Development and Security of Artificial Intelligence (Poland)",
@@ -2326,7 +2326,10 @@
         "gb-pm-speech-2023",
         "gb-approach-2024",
         "gb-taskforce-rename",
-        "gb-govuk-organisation"
+        "gb-govuk-organisation",
+        "gb-eu-jc-decision-3-2026",
+        "gb-ai-act-ni-guidance-2026",
+        "gb-pq-48060-2026"
       ],
       "region": {
         "id": "150",
@@ -2448,9 +2451,19 @@
           ]
         },
         {
+          "id": "national_framework-c6b1ac03e19c593f8a449da559b298f6",
+          "date": "2026-11-10",
+          "text": "The UK and the EU decided that the EU AI Act applies in Northern Ireland in a limited form. The UK government's guidance says that it covers only AI that is closely integrated with a physical product.",
+          "source_ids": [
+            "gb-eu-jc-decision-3-2026",
+            "gb-ai-act-ni-guidance-2026",
+            "gb-pq-48060-2026"
+          ]
+        },
+        {
           "id": "national_framework-ce019fc906b75f6aa0d2fd61ffb41bd4",
           "date": "2026-12-11",
-          "text": "The government does not intend to align with the EU AI Act. The UK and the EU agreed that the Act will apply in Northern Ireland in a limited form, mainly to physical products.",
+          "text": "The government does not intend to align with the EU AI Act.",
           "source_ids": [
             "gb-pq-48060-2026"
           ]
@@ -12753,7 +12766,9 @@
         "catalogue-jp-index",
         "catalogue-jp-29-1",
         "fix-output-jp-entry-29",
-        "jp-cao-aisi-20240214"
+        "jp-cao-aisi-20240214",
+        "jp-cao-ai-law-consultation-2026",
+        "jp-cao-ai-law-draft-report-2026"
       ],
       "region": {
         "id": "142",
@@ -12828,6 +12843,25 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "national_framework": [
+        {
+          "id": "national_framework-795492608c7056ec8133fcec9aa6cf38",
+          "date": "2025-09",
+          "text": "The law on promoting AI research, development and use took full effect in September 2025.",
+          "source_ids": [
+            "jp-cao-ai-law-consultation-2026"
+          ]
+        },
+        {
+          "id": "national_framework-a0b25a7bb9ba506a8e6ddb71171021ac",
+          "date": "2026-12-18",
+          "text": "A working group of the government's AI strategy expert panel says in a draft report that it would be appropriate for the law on IPA, the agency that hosts the institute, to let the state have the institute carry out technical investigations. The draft is open for comment from 18 December 2026 to 17 January 2027.",
+          "source_ids": [
+            "jp-cao-ai-law-draft-report-2026",
+            "jp-cao-ai-law-consultation-2026"
+          ]
+        }
       ]
     },
     {
@@ -43592,7 +43626,7 @@
       "acronym": "J-AISI",
       "short_name": "J-AISI",
       "jurisdiction_id": "JP",
-      "host": "Information-technology Promotion Agency (IPA)",
+      "host": "Innovation Platform Agency (IPA)",
       "legal_form": "unit_in_existing_body",
       "mandate": "Studies AI safety evaluation methods and standards and cooperates internationally.",
       "website": "https://aisi.go.jp/",
@@ -43911,7 +43945,8 @@
         "jp-aisi-note-exploitbench-2026",
         "jp-cao-aisi-20240214",
         "catalogue-jp-dq-103",
-        "jp-bridge-plan-aisi-fy2024-supplementary"
+        "jp-bridge-plan-aisi-fy2024-supplementary",
+        "jp-ipa-brand-2026"
       ],
       "people": [
         {
@@ -142226,7 +142261,7 @@
               },
               "national_framework",
               {
-                "id": "national_framework-ce019fc906b75f6aa0d2fd61ffb41bd4"
+                "id": "national_framework-c6b1ac03e19c593f8a449da559b298f6"
               },
               "text"
             ]
@@ -165143,6 +165178,387 @@
           "accessed": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "jp-cao-ai-law-consultation-2026",
+      "url": "https://www8.cao.go.jp/cstp/stmain/20261218ai.html",
+      "title": "人工知能戦略専門調査会 制度の在り方検討ワーキンググループとりまとめ（案）に関する御意見の募集について",
+      "title_en": "Call for comments on the draft report of the AI strategy expert panel's working group on the legal framework",
+      "publisher": "Cabinet Office of Japan",
+      "type": "primary",
+      "published": "2026-12-18",
+      "accessed": "2026-12-22",
+      "language": "ja",
+      "origin": "JP",
+      "excerpts": [
+        {
+          "text": "人工知能関連技術の研究開発及び活用の推進に関する法律",
+          "gloss": "the Act on the Promotion of Research and Development and Utilisation of AI-related Technologies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-795492608c7056ec8133fcec9aa6cf38"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "令和７年５月に成立し、同年９月に全面施行されました。",
+          "gloss": "was passed in May 2025 and came fully into force in September of the same year.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-795492608c7056ec8133fcec9aa6cf38"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-795492608c7056ec8133fcec9aa6cf38"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "人工知能戦略本部の下に設置された人工知能戦略専門調査会 制度の在り方検討ワーキンググループ",
+          "gloss": "the working group on the legal framework of the AI strategy expert panel, which is set up under the AI Strategy Headquarters",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0b25a7bb9ba506a8e6ddb71171021ac"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "令和8年12月18日（金）から令和9年1月17日（日）までの間、意見を募集します。",
+          "gloss": "Comments are invited from Friday 18 December 2026 to Sunday 17 January 2027.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0b25a7bb9ba506a8e6ddb71171021ac"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "令和8年12月18日",
+          "gloss": "18 December 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0b25a7bb9ba506a8e6ddb71171021ac"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T01:22:24Z",
+        "sha256": "8df80a736b472274801bc27de80e2279742c32db796e464ccd224db91a7df10f",
+        "text_sha256": "337f9354e9980e1db8015021040e2fc38b04b0806649ca85cab6888a91411257",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-cao-ai-law-draft-report-2026",
+      "url": "https://www8.cao.go.jp/cstp/stmain/20261218ai/seido_wg_2612_draft.pdf",
+      "title": "人工知能戦略専門調査会 制度の在り方検討ワーキンググループ とりまとめ（案）",
+      "title_en": "Draft report of the AI strategy expert panel's working group on the legal framework",
+      "publisher": "Cabinet Office of Japan",
+      "type": "primary",
+      "published": "2026-12-18",
+      "accessed": "2026-12-22",
+      "language": "ja",
+      "origin": "JP",
+      "excerpts": [
+        {
+          "text": "高度に技術的な判断が必要となる。このため、国",
+          "gloss": "highly technical judgement is needed. For this reason, that the state",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0b25a7bb9ba506a8e6ddb71171021ac"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "がＡＩＳＩに対し、適宜、技術的な調査を行わせることができるようにするとともに、その旨",
+          "gloss": "be enabled to have AISI carry out technical investigations as appropriate, and that this",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0b25a7bb9ba506a8e6ddb71171021ac"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "をＡＩＳＩが設置されている独立行政法人情報処理推進機構の固有の業務として、同機構の",
+          "gloss": "be laid down as a task proper to the incorporated administrative agency IPA, where AISI is set up, in the law that governs the agency's",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0b25a7bb9ba506a8e6ddb71171021ac"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "業務の範囲等を規定する情報処理の推進に関する法律（昭和 45 年法律第 90 号）で規定する",
+          "gloss": "scope of work, the Act on the Promotion of Information Processing (Act No. 90 of 1970),",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0b25a7bb9ba506a8e6ddb71171021ac"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "ことが妥当である。",
+          "gloss": "is appropriate.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0b25a7bb9ba506a8e6ddb71171021ac"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T01:22:25Z",
+        "sha256": "c27541647c0f241172e32775edfbe441b6c3fb72f86f358a60ed1fc1183adc1e",
+        "text_sha256": "008628fb0e10b6fc78bfaa3e019977d89d83f4848a049ca2e03a46f7ac74b0c7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ipa-brand-2026",
+      "url": "https://www.ipa.go.jp/en/about/brand.html",
+      "title": "Shaping Evolution",
+      "publisher": "Innovation Platform Agency, Japan (IPA)",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "JP",
+      "excerpts": [
+        {
+          "text": "Innovation Platform Agency, Japan (IPA)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "host"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "our English name will be changed from Information-technology Promotion Agency, Japan to Innovation Platform Agency, Japan",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "host"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T01:22:24Z",
+        "sha256": "79c043b975f3ded76d70b75d93dfaf717daaffa3695ac5e71184eb7c59b8ec25",
+        "text_sha256": "e6f75b013fbdaacc277bdb34276248a921d0a74834c3ee2b93571f55f97f63de",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-eu-jc-decision-3-2026",
+      "url": "https://assets.publishing.service.gov.uk/media/6af2edd609c35b83ba3b2906/JC_Decision_3.2026_AI_UK-EU.pdf",
+      "title": "Decision No 3/2026 of the Joint Committee established by the Agreement on the withdrawal of the United Kingdom of Great Britain and Northern Ireland from the European Union and the European Atomic Energy Community, adding a newly adopted Union act to Annex 2 to the Windsor Framework",
+      "publisher": "UK government (GOV.UK)",
+      "type": "primary",
+      "published": "2026-11-10",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "of 10 November 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c6b1ac03e19c593f8a449da559b298f6"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "adding a newly adopted Union act to Annex 2 to the Windsor Framework",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c6b1ac03e19c593f8a449da559b298f6"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T01:22:24Z",
+        "sha256": "5944facda7d857284252fef23e13e038a02e18005596d0cabb8209dc37f267d9",
+        "text_sha256": "898f2bb8ad4fc453cf2bbf9a1aa4cc4de5c4273fca1f3ad29a8ef90d172aa912",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ai-act-ni-guidance-2026",
+      "url": "https://assets.publishing.service.gov.uk/media/6ae8acf96861d7adfda2726a/guidance-on-the-eu-ai-act-in-northern-ireland.pdf",
+      "title": "Guidance on the EU AI Act in Northern Ireland",
+      "publisher": "Department for Business, Innovation, Science and Trade",
+      "type": "primary",
+      "published": "2026-11-04",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "specific and limited application of the EU AI Act in Northern Ireland",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c6b1ac03e19c593f8a449da559b298f6"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The EU AI Act rules will only apply where AI systems are closely integrated with a physical product.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c6b1ac03e19c593f8a449da559b298f6"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T01:22:25Z",
+        "sha256": "4d2ab06eef42faf756adc99c60f04eab9f4302bf311740a500acea9e7b8e3b76",
+        "text_sha256": "f38bf6678f7721cb85878abb97b4c2ac100c92fe0fd63f91b901302319573935",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
