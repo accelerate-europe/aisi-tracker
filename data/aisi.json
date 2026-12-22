@@ -3797,10 +3797,22 @@
           },
           {
             "code": "sandbox",
-            "bodies": [],
-            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
-            "searched": "Royal Decree 817/2023 on the AI sandbox; AESIA's statute; the lapsed AI bill; the 2024 AI strategy; searches for a national AI regulatory sandbox.",
+            "bodies": [
+              {
+                "id": "bodies-0a105746de245a62a9bd22f5307b2efb",
+                "name": "Dirección General de Inteligencia Artificial",
+                "name_en": "Directorate-General for Artificial Intelligence",
+                "basis": "activity",
+                "note": "The directorate-general designed and ran Spain's first AI sandbox pilot, which ran from April 2025 to June 2026 and has ended."
+              }
+            ],
+            "note": "AESIA is preparing a service contract to set up and operate the AI regulatory sandbox that the AI Act requires at national level by 2 August 2027.",
+            "searched": "Royal Decree 817/2023 on the AI sandbox and the pilot's results report; AESIA's statute and tender notices; the lapsed AI bill; the 2024 AI strategy; searches for a national AI regulatory sandbox.",
             "source_ids": [
+              "es-sandbox-results-2026",
+              "es-sandbox-page-2026",
+              "es-rd817-2023",
+              "es-ted-aesia-sandbox-2026",
               "r5-eu-ai-act-article74"
             ]
           }
@@ -38222,22 +38234,24 @@
           "amount": 68473000,
           "currency": "EUR",
           "period": "2027 federal budget",
-          "description": "EUR 68.5m for the digital ministry's budget title \"Sovereign data infrastructure, data availability and artificial intelligence\" (2401 686 12) in the 2027 budget that the Bundestag passed on 27 November 2026 and that goes to the Bundesrat on 18 December 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
+          "description": "EUR 68.5m for the digital ministry's budget title \"Sovereign data infrastructure, data availability and artificial intelligence\" (2401 686 12) in the 2027 federal budget, passed by the Bundestag on 27 November 2026, approved by the Bundesrat on 18 December and promulgated on 21 December 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
           "source_ids": [
             "de-bt-9061-2026",
             "de-br-687-2026",
-            "de-br-kompakt-1071-haushalt-2027",
             "de-bt-wa-153-2026",
             "de-hib-653-2026",
             "de-bt-8727-2026",
-            "de-bmf-2027-draft-pr"
+            "de-bmf-2027-draft-pr",
+            "de-br-kompakt-1071-ergebnis",
+            "de-br-687-2026-beschluss",
+            "de-bgbl-2026-394"
           ],
           "confidence": "high",
-          "commitment": "proposed",
+          "commitment": "adopted",
           "funding_source": "national_government",
           "decision_date": "2026-11-27",
           "annual_amount": 68473000,
-          "annual_basis": "Amount for the whole budget title for 2027 as set by the Budget Committee and passed by the Bundestag; broader than the institute and not expenditure. The institute's share is not stated.",
+          "annual_basis": "Amount for the whole budget title for 2027 as set by the Budget Committee and adopted in the 2027 budget; broader than the institute and not expenditure. The institute's share is not stated.",
           "annual_basis_code": "other",
           "annual_period": {
             "start": "2027-01-01",
@@ -154382,97 +154396,12 @@
             ]
           ],
           "accessed": "2026-12-05"
-        },
-        {
-          "text": "Fristablauf: 18.12.26",
-          "gloss": "Deadline: 18 December 2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "description"
-            ]
-          ],
-          "accessed": "2026-12-05"
         }
       ],
       "snapshot": {
         "retrieved": "2026-12-05T17:06:29Z",
         "sha256": "0dde1b2806ce0a06a4eccf4dbf489c31c7a92d5a21355ecde2cf848773f0f795",
         "text_sha256": "4bdfe44a7542ad8a6f3d2df22760bd038a744f3fbe10462c43a701aaa8eaaf89",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "de-br-kompakt-1071-haushalt-2027",
-      "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/01a.html",
-      "title": "Haushalt 2027",
-      "title_en": "2027 budget",
-      "publisher": "Bundesrat",
-      "type": "primary",
-      "published": "2026-12-08",
-      "accessed": "2026-12-11",
-      "language": "de",
-      "origin": "DE",
-      "excerpts": [
-        {
-          "text": "Der vom Bundestag beschlossene Bundeshaushalt für das Jahr 2027 beschäftigt am 18. Dezember 2026 auch den Bundesrat.",
-          "gloss": "The 2027 federal budget passed by the Bundestag also comes before the Bundesrat on 18 December 2026.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "commitment"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "description"
-            ]
-          ],
-          "accessed": "2026-12-11"
-        },
-        {
-          "text": "Die Länder entscheiden, ob sie das Haushaltsgesetz 2027 billigen.",
-          "gloss": "The Länder decide whether to approve the 2027 budget law.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "commitment"
-            ]
-          ],
-          "accessed": "2026-12-11"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-11T05:39:27Z",
-        "sha256": "e4d7a7d0e1589843830e5c32ec09f1224de9cdc37706f99dbc184389d53ae948",
-        "text_sha256": "2618f16df0b88cca9ffc78736ba019f2e2341c520f49516547a659c6907aa994",
         "text_scheme": 1
       }
     },
@@ -164649,6 +164578,368 @@
         "text_sha256": "040c26bed1ece920bda17454e2a4285134d2687435afcb9e477b0b8af91ba9cb",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "es-rd817-2023",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-22767",
+      "title": "Real Decreto 817/2023, de 8 de noviembre, que establece un entorno controlado de pruebas para el ensayo del cumplimiento de la propuesta de Reglamento de inteligencia artificial",
+      "title_en": "Royal Decree 817/2023 setting up a controlled testing environment for compliance with the proposed AI Regulation",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "published": "2023-11-09",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "legal_text": true,
+      "snapshot": {
+        "retrieved": "2026-12-21T23:40:33Z",
+        "sha256": "d8305beb04a66f65efae93da3ba11e4174c8e232a52a21fc23c50f58f59d4f0e",
+        "text_sha256": "88415aecd4f0801c5cfa2bba12c7c2551f78e8ade0e181a75a2822716e2e8337",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "El presente real decreto tiene por objeto establecer un entorno controlado de pruebas para ensayar el cumplimiento de ciertos requisitos por parte de algunos sistemas de inteligencia artificial",
+          "gloss": "The purpose of this royal decree is to set up a controlled testing environment for testing whether some artificial intelligence systems meet certain requirements",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-0a105746de245a62a9bd22f5307b2efb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "es-sandbox-results-2026",
+      "url": "https://digital.gob.es/content/dam/portal-mtdfp/avance-digital/telecomunicacion-e-infraestructuras-digitales/estadisticas-e-informes/sandbox-ia-informes/Informe-de-resultados-ESP.pdf",
+      "title": "Informe de resultados: primer piloto del Sandbox de IA español",
+      "title_en": "Results report: first pilot of the Spanish AI sandbox",
+      "publisher": "Ministerio para la Transformación Digital y de la Función Pública",
+      "type": "primary",
+      "published": "2026-09",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-21T23:40:31Z",
+        "sha256": "b7b7f36907f6779455769dad33d019f033ae251f462e4bb418268370743c9749",
+        "text_sha256": "42d71f1ac067ed7a14e0a9c88cb08ca4a22cd7f35f457090bfc1f4e29b2d1f05",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "La iniciativa, diseñada, ejecutada y liderada por la Dirección General de Inteligencia Artificial de la Secretaría de Estado de Digitalización e Inteligencia Artificial",
+          "gloss": "The initiative, designed, carried out and led by the Directorate-General for Artificial Intelligence of the State Secretariat for Digitalisation and Artificial Intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-0a105746de245a62a9bd22f5307b2efb"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "El proyecto dio comienzo oficialmente con la celebración de la sesión de lanzamiento el 29 de abril de 2025",
+          "gloss": "The project officially began with the launch session on 29 April 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-0a105746de245a62a9bd22f5307b2efb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "El 11 de junio de 2026 se celebró el acto de clausura",
+          "gloss": "The closing event was held on 11 June 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-0a105746de245a62a9bd22f5307b2efb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "es-sandbox-page-2026",
+      "url": "https://digital.gob.es/digitalizacion/areas-interes/sandbox-ia",
+      "title": "Sandbox de Inteligencia Artificial",
+      "title_en": "AI sandbox",
+      "publisher": "Ministerio para la Transformación Digital y de la Función Pública",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-21T23:40:32Z",
+        "sha256": "f189e26a7b9da7248e39c32874126919fc0899b3b82767c2356c674baef779b0",
+        "text_sha256": "a3604fe9745a5efcd1c3288ccba9837d503370321b976abb486d4643a443c88a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Tras varios meses de trabajo, el Sandbox de Inteligencia Artificial de España ha finalizado",
+          "gloss": "After several months of work, Spain's AI sandbox has ended",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-0a105746de245a62a9bd22f5307b2efb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "es-ted-aesia-sandbox-2026",
+      "url": "https://ted.europa.eu/en/notice/882253-2026/html",
+      "title": "Servicio de establecimiento y operación del espacio controlado de pruebas para la inteligencia artificial (882253-2026)",
+      "title_en": "Service to set up and operate the AI regulatory sandbox (notice 882253-2026)",
+      "publisher": "Tenders Electronic Daily",
+      "type": "primary",
+      "published": "2026-12-18",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-21T23:40:31Z",
+        "sha256": "38c51b2a9cbc42000b09f735de9c0ed57cfde9f1945bc48fbcdf0fb531f96deb",
+        "text_sha256": "8894c5e949ec4dac9b9f6db4bb3e0f3f84d99b8ab82bfcf9f4a09bd9c415051b",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Servicios de consultoría especializada y apoyo técnico-operativo para apoyar la capacidad de la AESIA en el desarrollo del espacio controlado de pruebas para la IA (artículo 57 Reglamento IA)",
+          "gloss": "Specialised consultancy and technical and operational support to support AESIA's capacity in developing the AI regulatory sandbox (Article 57 of the AI Regulation)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Servicio de establecimiento y operación del espacio controlado de pruebas para la inteligencia artificial",
+              "kind": "heading",
+              "gloss": "Service to set up and operate the controlled testing environment for artificial intelligence"
+            },
+            {
+              "text": "Prior information notice or a periodic indicative notice used to shorten time limits for receipt of tenders",
+              "kind": "definition",
+              "gloss": "Notice type: an advance notice of a planned tender"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-br-687-2026-beschluss",
+      "url": "https://www.bundesrat.de/SharedDocs/drucksachen/2026/0601-0700/687-26(B).pdf?__blob=publicationFile&v=1",
+      "title": "Beschluss des Bundesrates: Haushaltsgesetz 2027 (Drucksache 687/26 (Beschluss))",
+      "title_en": "Decision of the Bundesrat: 2027 budget law (printed paper 687/26 (decision))",
+      "publisher": "Bundesrat",
+      "type": "primary",
+      "published": "2026-12-18",
+      "accessed": "2026-12-22",
+      "language": "de",
+      "origin": "DE",
+      "snapshot": {
+        "retrieved": "2026-12-21T23:40:33Z",
+        "sha256": "8ce0120b25f22f8cd408866775bcabc55d5d9d440de97a16fa01743b3f29f1d5",
+        "text_sha256": "38335401d3b58c3a0af9ddf01c6de51305eff9c8a5690c4aca874226765e945a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Der Bundesrat hat in seiner 1071. Sitzung am 18. Dezember 2026 beschlossen, zu dem vom Deutschen Bundestag am 27. November 2026 verabschiedeten Gesetz einen Antrag gemäß Artikel 77 Absatz 2 des Grundgesetzes nicht zu stellen.",
+          "gloss": "At its 1071st session on 18 December 2026 the Bundesrat decided not to make a request under Article 77(2) of the Basic Law on the law passed by the German Bundestag on 27 November 2026.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "commitment"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "de-br-kompakt-1071-ergebnis",
+      "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/01a.html",
+      "title": "Bundeshaushalt 2027 passiert den Bundesrat",
+      "title_en": "2027 federal budget passes the Bundesrat",
+      "publisher": "Bundesrat",
+      "type": "primary",
+      "published": "2026-12-18",
+      "accessed": "2026-12-22",
+      "language": "de",
+      "origin": "DE",
+      "snapshot": {
+        "retrieved": "2026-12-21T23:40:34Z",
+        "sha256": "b4b8869db6bd9dccc7c5de32aa38eae9a65d5ecbccefe00b64456775b3598380",
+        "text_sha256": "7f83f41efce40315eb2ed2444bb8b230e2822847e4dc5bdd39951759684d6a38",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Der Bundesrat hat am 18. Dezember 2026 den Bundeshaushalt für das Jahr 2027, den der Deutsche Bundestag zuvor beschlossen hatte, gebilligt.",
+          "gloss": "On 18 December 2026 the Bundesrat approved the federal budget for 2027, which the German Bundestag had previously passed.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "commitment"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "de-bgbl-2026-394",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/394/VO.html",
+      "title": "Haushaltsgesetz 2027 (BGBl. 2026 I Nr. 394)",
+      "title_en": "2027 budget law (Federal Law Gazette 2026 I no. 394)",
+      "publisher": "Bundesgesetzblatt",
+      "type": "primary",
+      "published": "2026-12-21",
+      "accessed": "2026-12-22",
+      "language": "de",
+      "origin": "DE",
+      "snapshot": {
+        "retrieved": "2026-12-21T23:40:35Z",
+        "sha256": "b527e63e3a98cb3274bcb776c5f5d1733191637b0048eaae120ecabfc009db46",
+        "text_sha256": "b53e06a9137fd1cae6936ccca8da7c2edc5e3dc22174d89509e062ba78889c23",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "BGBl. 2026 I Nr. 394 vom 21.12.2026",
+          "gloss": "Federal Law Gazette 2026 I no. 394 of 21 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "commitment"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
     }
   ],
   "changelog": [
