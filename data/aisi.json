@@ -2951,6 +2951,10 @@
           {
             "date": "2026-12-01",
             "scope": "Re-check of the state record and its institute against the saved sources, with German and English searches. The research ministry's AI cyber security competition guideline is in force since 27 November 2026, so the ministry now works with the institute. No confirmation of international network membership was found; the institute page's current text could not be compared with the saved copy. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched the Bundesrat's site and the Federal Law Gazette for the 2027 federal budget only. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -2996,6 +3000,20 @@
             ],
             "fields": [
               "functions"
+            ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "de"
+            ],
+            "places": [
+              "the Bundesrat's site",
+              "the Federal Law Gazette",
+              "web search"
+            ],
+            "fields": [
+              "funding"
             ]
           }
         ]
@@ -3561,6 +3579,10 @@
           {
             "date": "2026-12-15",
             "scope": "Read the Congress's record of the government's AI governance bill 121/000096, the bill as tabled, the royal decree dissolving parliament and the Commission's list of single points of contact (the saved copy, last updated on 9 November 2026), and searched in Spanish for a new bill or a designation act. The Congress records the bill as lapsed from 6 October 2026, the day parliament was dissolved; no new bill and no act in force designating an authority under the AI Act was found. The bill named AESIA as a market surveillance authority and as single point of contact (Articles 5.2 and 6.1), and the data protection agency AEPD and the judicial council CGPJ as market surveillance authorities (Articles 5.3 and 5.4). With the bill lapsed, AESIA is recorded only as the single point of contact that the Commission's list names, its designation not yet identified, and the AEPD and the CGPJ are no longer listed. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for the body behind Spain's AI sandbox only: the pilot's decree, its results report, its end and AESIA's tender notice of 18 December 2026. The other functions were last searched on 16 December 2026. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3603,13 +3625,29 @@
               "en"
             ],
             "places": [
-              "the BOE",
-              "the Congress of Deputies' site",
+              "the Official State Gazette",
+              "the Congress's site",
               "the government's and AESIA's sites",
               "web search"
             ],
             "fields": [
               "functions"
+            ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "es"
+            ],
+            "places": [
+              "the Official State Gazette",
+              "the Congress's site",
+              "the government's and AESIA's sites",
+              "the EU's tender database",
+              "web search"
+            ],
+            "fields": [
+              "related_bodies"
             ]
           }
         ]
@@ -4130,11 +4168,27 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+        },
+        {
+          "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd (IGJ)",
+          "name_en": "Inspector General of the Health and Youth Care Inspectorate (IGJ)",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "nl-ai-act-consultation-bill-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_state": "proposed",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
         }
       ],
       "next_check": {
         "date": "2027-01-12",
-        "reason": "The Senate's committee for economic affairs was scheduled to discuss the procedure for the economy ministry's 2027 budget, to which the House added amendment 37020-XIII no. 82, on 15 December 2026; no decision was published by 16 December 2026. Check the outcome and record any Senate vote date. Also the cabinet's choice among the amendment's proposals and its letter on the follow-up exploration of an AI safety institute, expected in spring 2027."
+        "reason": "The Senate's committee for economic affairs was scheduled to discuss on 15 December 2026 the procedure for the economy ministry's 2027 budget, to which the House had added amendment 37020-XIII no. 82; no decision was published by 22 December 2026. Check the outcome and record any Senate vote date. Also the cabinet's choice among the amendment's proposals and its letter on the follow-up exploration of an AI safety institute, expected in spring 2027."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -4191,6 +4245,10 @@
           {
             "date": "2026-12-16",
             "scope": "Read article 2.2 of the consultation draft of the AI Act implementation law in the saved copy of 17 October 2026 and added the five market surveillance authorities it names that the record lacked, and the minister's market surveillance role. No new search. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Read the AP and RDI's advice of 10 December 2026 for the RDI's standing work and the changes to sector laws in the consultation draft of the AI Act implementation law; added the Inspector General of the Health and Youth Care Inspectorate. The draft also gives AI Act roles to the ministers under the Medical Devices Act and the Commodities Act, whom it does not name; left for review. Re-read the Senate's page for the economy ministry's 2027 budget: no vote is shown. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -4297,7 +4355,7 @@
               "en"
             ],
             "places": [
-              "the House of Representatives' documents",
+              "the House's documents",
               "the internet consultation site",
               "the data protection authority's site",
               "RDI's site",
@@ -4494,11 +4552,20 @@
                 "name_en": "Dutch Data Protection Authority (AP)",
                 "short": "AP",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-da7c8bdd6fa659969b8761299a187353",
+                "body_id": "related_bodies-88c94229d9d359b39401c860242deda6",
+                "name": "Rijksinspectie Digitale Infrastructuur (RDI)",
+                "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
+                "short": "RDI",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
               "nl-ap-rdi-ai-safety-advice-2026"
-            ]
+            ],
+            "note": "The AP and the RDI describe this work themselves, in their joint advice of 10 December 2026."
           },
           {
             "code": "evaluation_methods",
@@ -4510,11 +4577,20 @@
                 "name_en": "Dutch Data Protection Authority (AP)",
                 "short": "AP",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-60835a29be185ca7ac12a5b9013ad30b",
+                "body_id": "related_bodies-88c94229d9d359b39401c860242deda6",
+                "name": "Rijksinspectie Digitale Infrastructuur (RDI)",
+                "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
+                "short": "RDI",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
               "nl-ap-rdi-ai-safety-advice-2026"
-            ]
+            ],
+            "note": "The AP and the RDI describe this work themselves, in their joint advice of 10 December 2026."
           },
           {
             "code": "research",
@@ -4530,7 +4606,8 @@
             ],
             "source_ids": [
               "nl-ap-rdi-ai-safety-advice-2026"
-            ]
+            ],
+            "note": "The AP describes this work itself, in the joint advice of the AP and the RDI of 10 December 2026."
           },
           {
             "code": "standards_guidance",
@@ -4551,7 +4628,7 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for Chapter II of the AI Act.",
+            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for Chapter II of the AI Act, and its changes to sector laws would designate further authorities, such as the Inspector General of the Health and Youth Care Inspectorate for medical devices; the tracker does not list all of them.",
             "searched": "The draft AI Act Implementation Act (consultation 20 April to 1 June 2026) and the cabinet's letters on AI Act supervision; searches for a designating act.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026"
@@ -4626,11 +4703,20 @@
                 "name_en": "Dutch Data Protection Authority (AP)",
                 "short": "AP",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-a8af6346fcb25999a7ebe60b6cccec72",
+                "body_id": "related_bodies-88c94229d9d359b39401c860242deda6",
+                "name": "Rijksinspectie Digitale Infrastructuur (RDI)",
+                "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
+                "short": "RDI",
+                "basis": "activity"
               }
             ],
             "source_ids": [
               "nl-ap-rdi-ai-safety-advice-2026"
-            ]
+            ],
+            "note": "The AP and the RDI describe this work themselves, in their joint advice of 10 December 2026."
           },
           {
             "code": "incident_response",
@@ -6074,7 +6160,7 @@
             "places": [
               "NASK's site",
               "NASK's public information bulletin",
-              "the Ministry of Digital Affairs' sites",
+              "the Ministry of Digital Affairs' site",
               "the official journals",
               "OpenAI's pages",
               "papers by NASK staff"
@@ -6094,7 +6180,7 @@
             "places": [
               "papers by NASK staff",
               "NASK's research pages",
-              "the Ministry of Digital Affairs' sites",
+              "the Ministry of Digital Affairs' site",
               "the government's legislative work list"
             ],
             "fields": [
@@ -6109,9 +6195,9 @@
               "en"
             ],
             "places": [
-              "the Journal of Laws (ELI)",
-              "the Monitor Polski",
-              "the digital ministry's and the AI commission's pages",
+              "the official journals",
+              "the Ministry of Digital Affairs' site",
+              "the AI commission's pages",
               "NASK's site",
               "web search"
             ],
@@ -33640,7 +33726,7 @@
           "za-pq5301-reply-2026"
         ],
         "governance_note": "The official gazette withdraws the draft AI policy in full and the government account explains the decision. Withdrawn draft institutions are not treated as established.",
-        "why_none": "We found no South African law or government decision that gives a body the task of testing advanced AI models. What we did find: a National AI Policy draft (withdrawn by the Minister of Communications and Digital Technologies, June 2026) and a revised policy the Minister aims to submit to Cabinet by March 2027, informed by an expert review panel."
+        "why_none": "We found no South African law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft National AI Policy (the Minister of Communications and Digital Technologies announced its withdrawal on 26 April 2026 and withdrew it by a gazette notice of 12 June 2026) and a revised policy the Minister aims to submit to Cabinet by March 2027, informed by an expert review panel."
       },
       "source_ids": [
         "za-draft-policy-2026",
@@ -36991,6 +37077,16 @@
           "text": "It coordinated the International Scientific Report on the Safety of Advanced AI, chaired by Yoshua Bengio.",
           "source_ids": [
             "fix-output-international-safety-report-interim"
+          ]
+        },
+        {
+          "id": "claims-0cea10ad92d6576ab6dc00b40d4d4491",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "text": "It published the first versions of three technical best practices for frontier AI development.",
+          "source_ids": [
+            "gb-technical-best-practices-blog-2026"
           ]
         },
         {
@@ -46699,16 +46795,6 @@
           ]
         },
         {
-          "id": "claims-32fe24b7dd1d435f85afd58edca8df5f",
-          "kind": "function",
-          "code": "talent",
-          "basis": "mandate",
-          "text": "The DTC would deepen local capabilities by nurturing R&D talent in digital trust.",
-          "source_ids": [
-            "sg-imda"
-          ]
-        },
-        {
           "id": "claims-a5f82f3382f84427a909e9c9638644d3",
           "kind": "function",
           "code": "evaluation_methods",
@@ -48305,16 +48391,6 @@
           "text": "It is to drive research and development on indigenous tools, benchmarks and measurement systems to mitigate AI risks.",
           "source_ids": [
             "in-indiaai-partners-2025"
-          ]
-        },
-        {
-          "id": "claims-48510410ae62492887c2d7f97e44c9df",
-          "kind": "function",
-          "code": "standards_guidance",
-          "basis": "mandate",
-          "text": "The AI governance guidelines recommend resourcing it to develop draft standards and to give technical guidance to regulators and industry.",
-          "source_ids": [
-            "in-guidelines-2025"
           ]
         },
         {
@@ -55385,29 +55461,6 @@
               "kind": "heading"
             }
           ]
-        },
-        {
-          "text": "The DTC would drive research and innovation of the trust \ntechnologies, enabling businesses to experiment with these technologies and \nassimilate them into operations, as well as deepening local capabilit ies by nurturing \nR&D talents in digital trust",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "sg-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-32fe24b7dd1d435f85afd58edca8df5f"
-              },
-              "text"
-            ]
-          ],
-          "anchors": [
-            {
-              "text": "The Digital Trust Centre has been designated as \nSingapore’s AI Safety Institute (AISI).",
-              "kind": "definition"
-            }
-          ],
-          "accessed": "2026-10-17"
         }
       ],
       "origin": "SG",
@@ -62799,23 +62852,6 @@
             ]
           ],
           "accessed": "2026-12-09"
-        },
-        {
-          "text": "Provide adequate resources to the IndiaAI Safety Institute to conduct research, develop draft standards and their evaluation metrics and testing methods and benchmarks, collaborate with international bodies, national standard making bodies and provide technical guidance to regulators and industry.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-48510410ae62492887c2d7f97e44c9df"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-12-22"
         }
       ],
       "origin": "IN",
@@ -65118,6 +65154,14 @@
                 "id": "za-2026-withdrawal"
               },
               "by"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-10-17"
@@ -65175,6 +65219,14 @@
                 "id": "za-2026-withdrawal"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-14"
@@ -65228,6 +65280,14 @@
                 "id": "ZA"
               },
               "status_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-14"
@@ -99629,6 +99689,125 @@
             ]
           ],
           "accessed": "2026-12-19"
+        },
+        {
+          "text": "De inspecteur-generaal van de Inspectie gezondheidszorg en jeugd wordt aangewezen als markttoezichtautoriteit als bedoeld in artikel 10, tweede lid, van Verordening (EU) 2019/1020",
+          "gloss": "The Inspector General of the Health and Youth Care Inspectorate is designated as market surveillance authority as referred to in Article 10(2) of Regulation (EU) 2019/1020",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "De in het vijfde lid aangewezen aanmeldende autoriteit en de in het zesde en zevende lid aangewezen markttoezichtautoriteiten worden aangemerkt als nationale bevoegde autoriteiten als bedoeld in artikel 70, eerste lid, van Verordening (EU) 2024/1689.",
+          "gloss": "The notifying authority designated in paragraph 5 and the market surveillance authorities designated in paragraphs 6 and 7 are regarded as national competent authorities as referred to in Article 70(1) of Regulation (EU) 2024/1689.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "designation_state"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "De Wet medische hulpmiddelen wordt als volgt gewijzigd:",
+          "gloss": "The Medical Devices Act is amended as follows:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Onze Minister is de markttoezichtautoriteit bedoeld in artikel 10, tweede lid, van Verordening (EU) 2019/1020",
+          "gloss": "Our Minister is the market surveillance authority referred to in Article 10(2) of Regulation (EU) 2019/1020",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "NL",
@@ -157354,6 +157533,29 @@
           "accessed": "2026-12-12"
         },
         {
+          "text": "Today, the AI Security Institute (AISI) is publishing the first versions of three technical best practices for frontier AI development.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-0cea10ad92d6576ab6dc00b40d4d4491"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "anchors": [
+            {
+              "text": "To help developers meet this commitment, each technical best practice we are publishing today therefore asks them to:",
+              "kind": "definition"
+            }
+          ]
+        },
+        {
           "text": "We are developing them in consultation with frontier AI developers, government partners and independent experts, and are publishing them as documents for discussion, rather than final products.",
           "supports": [
             [
@@ -166724,6 +166926,247 @@
               "gloss": "The AISS unit covers a broad range of AI safety risks. Its work is directed at four related activities:"
             }
           ]
+        },
+        {
+          "text": "Naast het uitvoeren van technische evaluaties richt het AISSL zich op het signaleren, monitoren ,duiden van AI-veiligheidsrisico’s",
+          "gloss": "Besides carrying out technical evaluations, the AISSL works on identifying, monitoring and interpreting AI safety risks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-da7c8bdd6fa659969b8761299a187353"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Met de inrichting van het AI Safety & Security Lab (AISSL) heeft de RDI de afgelopen drie jaar ook haar technische expertise en testcapaciteit op het gebied van AI verder versterkt.",
+              "kind": "definition",
+              "gloss": "By setting up the AI Safety & Security Lab (AISSL), the RDI has over the past three years also further strengthened its technical expertise and testing capacity in AI."
+            }
+          ]
+        },
+        {
+          "text": "De RDI heeft, naast het AISSL en het IoT-lab, ook een afdeling Toelating & Standaardisatie (T&S), waar bij wordt gedragen aan het ontwikkelen van evaluatiemethoden, benchmarks, technische richtsnoeren en risicobeheersingsmaatregelen",
+          "gloss": "Besides the AISSL and the IoT lab, the RDI also has an Authorisation & Standardisation department (T&S), which contributes to developing evaluation methods, benchmarks, technical guidelines and risk management measures",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-60835a29be185ca7ac12a5b9013ad30b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Dit ten behoeve van de standaarden voor bovenstaande regelingen, maar ook met name onder de AI-verordening.",
+              "kind": "definition",
+              "gloss": "This is for the standards for the above rules, but also in particular under the AI Act."
+            }
+          ]
+        },
+        {
+          "text": "Voor een verdere inrichting van AI-veiligheid in Nederland adviseren AP en RDI op dit moment:",
+          "gloss": "For the further organisation of AI safety in the Netherlands, the AP and the RDI advise at this point:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-a8af6346fcb25999a7ebe60b6cccec72"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Met dit ambtsbericht verschaffen deze coördinerend toezichthouders relevante informatie aan de betrokken ministeries",
+          "gloss": "With this official advice, these coordinating supervisors provide relevant information to the ministries involved",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "10 december 2026",
+          "gloss": "10 December 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
