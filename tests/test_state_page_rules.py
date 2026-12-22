@@ -50,6 +50,17 @@ def test_the_lead_matches_the_cells_and_the_table():
     assert coverage_lead_faults(lead_page(RIGHT, MARKS), CELLS, VOCAB) == []
 
 
+def test_the_lead_names_functions_in_the_order_of_the_table():
+    from scripts.check_page import coverage_lead_faults
+    cells = copy.deepcopy(CELLS)
+    cells["function_coverage"]["cells"][2]["bodies"] = [{"basis": "activity"}]
+    vocab = {"a": {"label": "Alpha", "group": "one"}, "b": {"label": "Beta", "group": "two"}, "c": {"label": "Gamma", "group": "one"}}
+    lead = "In Italy, 1 of these 3 functions is assigned to national bodies, and 2 more have active national work ({})."
+    table = {"a": "mandate", "c": "activity", "b": "activity"}  # the table draws group one, then group two
+    assert coverage_lead_faults(lead_page(lead.format("Gamma; Beta"), table), cells, vocab) == []
+    assert coverage_lead_faults(lead_page(lead.format("Beta; Gamma"), table), cells, vocab)
+
+
 @pytest.mark.parametrize("lead,marks", [
     (RIGHT.replace("(Beta)", "(Gamma)"), MARKS),  # the wrong function named
     (RIGHT.replace("1 more has", "2 more have"), MARKS),  # the count beside the right name
