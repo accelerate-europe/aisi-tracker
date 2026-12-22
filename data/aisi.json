@@ -15019,7 +15019,22 @@
             "scope": "Corrected the first-output milestone from the dated full multilingual report. This is a partial check, not a full record recheck."
           }
         ],
-        "last_checked_basis": "historical_upper_bound"
+        "last_checked_basis": "historical_upper_bound",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "ko",
+              "en"
+            ],
+            "places": [
+              "KR"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "kr-site",
@@ -15032,7 +15047,35 @@
         "kr-ai-basic-act",
         "kr-ai-basic-act-decree",
         "kr-ai-act-support-desk",
-        "kr-msit-act-explainer-2026"
+        "kr-msit-act-explainer-2026",
+        "kr-foundation-model-briefing-2026",
+        "kr-kanana-safety-evaluation-2025",
+        "kr-ai-red-teaming-guide-2026",
+        "kr-etri-red-team-standard-2025",
+        "kr-iitp-ai-safety-call-2025",
+        "kr-nia-ai-policy-office",
+        "kr-nis-ai-security-centre",
+        "kr-kisa-ai-security-guide-2025",
+        "kr-pipc-ai-privacy-risk-model",
+        "kr-kmcc-genai-user-protection-2025",
+        "kr-kmcc-act-2025",
+        "kr-kisdi-ai-ethics-checklist",
+        "kr-nhrck-impact-tool-2024",
+        "kr-kats-ai-ethics-standard-2023",
+        "kr-tta-trustworthy-ai-guide",
+        "kr-kcc-genai-copyright-guide",
+        "kr-fsc-ai-guideline-2026",
+        "kr-mfds-genai-devices-2025",
+        "kr-kftc-virtual-people-2026",
+        "kr-nafi-ai-2050-2024",
+        "kr-nia-policy-centre-2026",
+        "kr-nars-ai-act-tasks-2025",
+        "kr-kisdi-impact-assessment-2025",
+        "kr-spri-ai-safety-policy-2025",
+        "kr-nafi-genai-policy-2024",
+        "kr-tta-ai-certification",
+        "kr-ktl-ai-certification-2026",
+        "kr-msit-ict-sandbox-2026"
       ],
       "region": {
         "id": "142",
@@ -15146,7 +15189,614 @@
             "kr-msit-act-explainer-2026"
           ]
         }
-      ]
+      ],
+      "related_bodies": [
+        {
+          "name": "과학기술정보통신부",
+          "name_en": "Ministry of Science and ICT",
+          "website": "https://www.msit.go.kr/eng/",
+          "role": "It can order AI businesses to stop or correct breaches of the AI Basic Act.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-kanana-safety-evaluation-2025",
+            "kr-ai-basic-act",
+            "kr-ai-red-teaming-guide-2026",
+            "kr-iitp-ai-safety-call-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-cbb109e1878e42dcba683b89ce11eb5d"
+        },
+        {
+          "name": "한국지능정보사회진흥원",
+          "name_en": "National Information Society Agency",
+          "website": "https://www.nia.or.kr/",
+          "role": "It finds policy topics on AI and supports the making of national AI policy.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-foundation-model-briefing-2026",
+            "kr-nia-ai-policy-office",
+            "kr-ai-act-support-desk",
+            "kr-ai-basic-act",
+            "kr-nia-policy-centre-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-082241eff36641839d654f30eb856d0f"
+        },
+        {
+          "name": "한국정보통신기술협회",
+          "name_en": "Telecommunications Technology Association",
+          "website": "https://www.tta.or.kr/",
+          "role": "It certifies the trustworthiness of AI against international standards.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-kanana-safety-evaluation-2025",
+            "kr-tta-ai-certification",
+            "kr-tta-trustworthy-ai-guide",
+            "kr-ai-act-support-desk"
+          ],
+          "kind": "other",
+          "id": "related_bodies-6e6af371f1d4400b94fec54d510cc41b"
+        },
+        {
+          "name": "한국인터넷진흥원",
+          "name_en": "Korea Internet & Security Agency",
+          "website": "https://www.kisa.or.kr/",
+          "role": "It publishes a security guide for those who develop AI or provide AI services.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-ai-red-teaming-guide-2026",
+            "kr-kisa-ai-security-guide-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-8c04bc7cdb294254ae044c3a1afde9a2"
+        },
+        {
+          "name": "한국전자통신연구원",
+          "name_en": "Electronics and Telecommunications Research Institute",
+          "website": "https://www.etri.re.kr/",
+          "role": "It edits an international standard on red teaming AI systems.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-etri-red-team-standard-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-9e2f28a4a8f8434ab5f81a01854aa4b1"
+        },
+        {
+          "name": "정보통신기획평가원",
+          "name_en": "Institute of Information & Communications Technology Planning & Evaluation",
+          "website": "https://www.iitp.kr/",
+          "role": "It manages a research programme on AI safety technology.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-iitp-ai-safety-call-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-41bd07d5ab0d4cc39880d43e277b204f"
+        },
+        {
+          "name": "국가정보원",
+          "name_en": "National Intelligence Service",
+          "website": "https://www.nis.go.kr/",
+          "role": "It collects and analyses information on threats to the security of AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-nis-ai-security-centre"
+          ],
+          "kind": "other",
+          "id": "related_bodies-492f78934bbb4b889ef0ddd534c73011"
+        },
+        {
+          "name": "개인정보보호위원회",
+          "name_en": "Personal Information Protection Commission",
+          "website": "https://www.pipc.go.kr/",
+          "role": "It publishes a model for managing privacy risks for developers and providers of AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-pipc-ai-privacy-risk-model"
+          ],
+          "kind": "other",
+          "id": "related_bodies-5fd52710dbdc433b95f272262fc8bb1e"
+        },
+        {
+          "name": "방송미디어통신위원회",
+          "name_en": "Korea Media Communications Commission",
+          "website": "https://www.kmcc.go.kr/",
+          "role": "Its guideline on protecting users applies to developers and providers of generative AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-kmcc-genai-user-protection-2025",
+            "kr-kmcc-act-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-29dd86ecd8ac4239930b5e6129a09b53"
+        },
+        {
+          "name": "정보통신정책연구원",
+          "name_en": "Korea Information Society Development Institute",
+          "website": "https://www.kisdi.re.kr/",
+          "role": "It publishes a self-checklist on AI ethics.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-kisdi-ai-ethics-checklist",
+            "kr-ai-act-support-desk",
+            "kr-kisdi-impact-assessment-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-1e4517ca94414ba88bb661f1c89a7b7a"
+        },
+        {
+          "name": "국가인권위원회",
+          "name_en": "National Human Rights Commission of Korea",
+          "website": "https://www.humanrights.go.kr/",
+          "role": "It publishes a tool for assessing the effects of AI on human rights.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-nhrck-impact-tool-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-2d8c28d2539047eba2259391475ad02e"
+        },
+        {
+          "name": "국가기술표준원",
+          "name_en": "Korean Agency for Technology and Standards",
+          "website": "https://www.kats.go.kr/",
+          "role": "It set a national standard for an AI ethics check form.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-kats-ai-ethics-standard-2023"
+          ],
+          "kind": "other",
+          "id": "related_bodies-9f9916a1404d4a55ba0e784deddb154f"
+        },
+        {
+          "name": "한국저작권위원회",
+          "name_en": "Korea Copyright Commission",
+          "website": "https://www.copyright.or.kr/",
+          "role": "It publishes a guide with a chapter for AI businesses.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-kcc-genai-copyright-guide"
+          ],
+          "kind": "other",
+          "id": "related_bodies-3847b31de37a4d778fef12d785f9bbba"
+        },
+        {
+          "name": "국회미래연구원",
+          "name_en": "National Assembly Futures Institute",
+          "website": "https://www.nafi.re.kr/",
+          "role": "It published an outlook on Korean society in 2050 in the age of AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-nafi-ai-2050-2024",
+            "kr-nafi-genai-policy-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-b0d835f6b4ee427282549a9b056ef9c4"
+        },
+        {
+          "name": "국회입법조사처",
+          "name_en": "National Assembly Research Service",
+          "website": "https://www.nars.go.kr/",
+          "role": "It set out tasks for legislation on AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-nars-ai-act-tasks-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-2b88232f95be4ab0955927420896c159"
+        },
+        {
+          "name": "소프트웨어정책연구소",
+          "name_en": "Software Policy & Research Institute",
+          "website": "https://www.spri.kr/",
+          "role": "It proposed a direction for Korea's AI safety policy.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-spri-ai-safety-policy-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-0e3ee4e6d44f457e92a761e9adc44371"
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-aa64fe0a5ddf464d96420bbcdf4f2507",
+                "body_id": "related_bodies-082241eff36641839d654f30eb856d0f",
+                "name": "한국지능정보사회진흥원",
+                "basis": "activity",
+                "name_en": "National Information Society Agency",
+                "short": "NIA"
+              },
+              {
+                "id": "bodies-a0a3465e975a432eae3a71eba6c95845",
+                "body_id": "related_bodies-cbb109e1878e42dcba683b89ce11eb5d",
+                "name": "과학기술정보통신부",
+                "basis": "activity",
+                "name_en": "Ministry of Science and ICT",
+                "short": "MSIT"
+              },
+              {
+                "id": "bodies-568d4289795c4f05bfa385cc5d70ad27",
+                "body_id": "related_bodies-6e6af371f1d4400b94fec54d510cc41b",
+                "name": "한국정보통신기술협회",
+                "basis": "activity",
+                "name_en": "Telecommunications Technology Association",
+                "short": "TTA"
+              }
+            ],
+            "source_ids": [
+              "kr-foundation-model-briefing-2026",
+              "kr-kanana-safety-evaluation-2025"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-2807f5f68ea64f399e5ee29921b1e7ca",
+                "body_id": "related_bodies-8c04bc7cdb294254ae044c3a1afde9a2",
+                "name": "한국인터넷진흥원",
+                "basis": "activity",
+                "name_en": "Korea Internet & Security Agency",
+                "short": "KISA"
+              },
+              {
+                "id": "bodies-fc8d6498905647dc97a2d477ca01d10c",
+                "body_id": "related_bodies-cbb109e1878e42dcba683b89ce11eb5d",
+                "name": "과학기술정보통신부",
+                "basis": "activity",
+                "name_en": "Ministry of Science and ICT",
+                "short": "MSIT"
+              },
+              {
+                "id": "bodies-83d97c94861d4537b561ee6152ed8abe",
+                "body_id": "related_bodies-6e6af371f1d4400b94fec54d510cc41b",
+                "name": "한국정보통신기술협회",
+                "basis": "activity",
+                "name_en": "Telecommunications Technology Association",
+                "short": "TTA"
+              },
+              {
+                "id": "bodies-f373713bfb0a485ea044a3f5eae90a50",
+                "body_id": "related_bodies-9e2f28a4a8f8434ab5f81a01854aa4b1",
+                "name": "한국전자통신연구원",
+                "basis": "activity",
+                "name_en": "Electronics and Telecommunications Research Institute",
+                "short": "ETRI"
+              }
+            ],
+            "source_ids": [
+              "kr-ai-red-teaming-guide-2026",
+              "kr-kanana-safety-evaluation-2025",
+              "kr-etri-red-team-standard-2025"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-7d5299d449134f39a9ff3b687be08da6",
+                "body_id": "related_bodies-cbb109e1878e42dcba683b89ce11eb5d",
+                "name": "과학기술정보통신부",
+                "basis": "activity",
+                "name_en": "Ministry of Science and ICT",
+                "short": "MSIT"
+              },
+              {
+                "id": "bodies-701db79e36b1476b81d9432feb50fc63",
+                "body_id": "related_bodies-41bd07d5ab0d4cc39880d43e277b204f",
+                "name": "정보통신기획평가원",
+                "basis": "activity",
+                "name_en": "Institute of Information & Communications Technology Planning & Evaluation",
+                "short": "IITP"
+              },
+              {
+                "id": "bodies-611dfa7917494f628febe0b6389d0b81",
+                "body_id": "related_bodies-082241eff36641839d654f30eb856d0f",
+                "name": "한국지능정보사회진흥원",
+                "basis": "mandate",
+                "name_en": "National Information Society Agency",
+                "short": "NIA"
+              },
+              {
+                "id": "bodies-d17971a692d24365a70ebb055115affa",
+                "body_id": "related_bodies-492f78934bbb4b889ef0ddd534c73011",
+                "name": "국가정보원",
+                "basis": "mandate",
+                "name_en": "National Intelligence Service",
+                "short": "NIS"
+              }
+            ],
+            "source_ids": [
+              "kr-iitp-ai-safety-call-2025",
+              "kr-nia-ai-policy-office",
+              "kr-nis-ai-security-centre"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-17aa625537b14222ae84bd39c85061c5",
+                "body_id": "related_bodies-cbb109e1878e42dcba683b89ce11eb5d",
+                "name": "과학기술정보통신부",
+                "basis": "mandate",
+                "name_en": "Ministry of Science and ICT",
+                "short": "MSIT"
+              },
+              {
+                "id": "bodies-ffaf08a74a444adabce6f980a2eb871e",
+                "body_id": "related_bodies-8c04bc7cdb294254ae044c3a1afde9a2",
+                "name": "한국인터넷진흥원",
+                "basis": "activity",
+                "name_en": "Korea Internet & Security Agency",
+                "short": "KISA"
+              },
+              {
+                "id": "bodies-47ec5bcec3bd415487243907facc50e2",
+                "body_id": "related_bodies-5fd52710dbdc433b95f272262fc8bb1e",
+                "name": "개인정보보호위원회",
+                "basis": "activity",
+                "name_en": "Personal Information Protection Commission",
+                "short": "PIPC"
+              },
+              {
+                "id": "bodies-e506647953144db38aa9099d4987356d",
+                "body_id": "related_bodies-29dd86ecd8ac4239930b5e6129a09b53",
+                "name": "방송미디어통신위원회",
+                "basis": "activity",
+                "name_en": "Korea Media Communications Commission"
+              },
+              {
+                "id": "bodies-0057a48ffb1c497497451fd3dc9ad0cb",
+                "body_id": "related_bodies-1e4517ca94414ba88bb661f1c89a7b7a",
+                "name": "정보통신정책연구원",
+                "basis": "activity",
+                "name_en": "Korea Information Society Development Institute",
+                "short": "KISDI"
+              },
+              {
+                "id": "bodies-2fd3149e334a4587ac2211792cc6ea98",
+                "body_id": "related_bodies-2d8c28d2539047eba2259391475ad02e",
+                "name": "국가인권위원회",
+                "basis": "activity",
+                "name_en": "National Human Rights Commission of Korea"
+              },
+              {
+                "id": "bodies-cb40848298d74655994eedbd4ac28c1a",
+                "body_id": "related_bodies-9f9916a1404d4a55ba0e784deddb154f",
+                "name": "국가기술표준원",
+                "basis": "activity",
+                "name_en": "Korean Agency for Technology and Standards",
+                "short": "KATS"
+              },
+              {
+                "id": "bodies-70769911110345bc9b6c4ed0869f7d5f",
+                "body_id": "related_bodies-6e6af371f1d4400b94fec54d510cc41b",
+                "name": "한국정보통신기술협회",
+                "basis": "activity",
+                "name_en": "Telecommunications Technology Association",
+                "short": "TTA"
+              },
+              {
+                "id": "bodies-147028ae3b694b3a917661f01871f117",
+                "body_id": "related_bodies-3847b31de37a4d778fef12d785f9bbba",
+                "name": "한국저작권위원회",
+                "basis": "activity",
+                "name_en": "Korea Copyright Commission"
+              }
+            ],
+            "note": "The Financial Services Commission and the Ministry of Food and Drug Safety are not listed because their guidelines cover AI in finance and in medical devices.",
+            "source_ids": [
+              "kr-ai-basic-act",
+              "kr-kisa-ai-security-guide-2025",
+              "kr-pipc-ai-privacy-risk-model",
+              "kr-kmcc-genai-user-protection-2025",
+              "kr-kmcc-act-2025",
+              "kr-kisdi-ai-ethics-checklist",
+              "kr-nhrck-impact-tool-2024",
+              "kr-kats-ai-ethics-standard-2023",
+              "kr-tta-trustworthy-ai-guide",
+              "kr-kcc-genai-copyright-guide",
+              "kr-fsc-ai-guideline-2026",
+              "kr-mfds-genai-devices-2025"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-31fb21de048b4b5f954f52e6fcc5f09a",
+                "body_id": "related_bodies-cbb109e1878e42dcba683b89ce11eb5d",
+                "name": "과학기술정보통신부",
+                "basis": "mandate",
+                "name_en": "Ministry of Science and ICT",
+                "short": "MSIT"
+              }
+            ],
+            "note": "The Ministry of Science and ICT has suspended investigations and fines under the act for at least a year, and the Korea Fair Trade Commission is not listed because it said only that it will monitor advertisements that use virtual people made with AI without a label.",
+            "source_ids": [
+              "kr-ai-basic-act",
+              "kr-msit-act-explainer-2026",
+              "kr-kftc-virtual-people-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-ef6f856aaa39425c809a822e8d92203e",
+                "body_id": "related_bodies-082241eff36641839d654f30eb856d0f",
+                "name": "한국지능정보사회진흥원",
+                "basis": "activity",
+                "name_en": "National Information Society Agency",
+                "short": "NIA"
+              },
+              {
+                "id": "bodies-5983a13af6ec45329ef4ec337848b180",
+                "body_id": "related_bodies-6e6af371f1d4400b94fec54d510cc41b",
+                "name": "한국정보통신기술협회",
+                "basis": "activity",
+                "name_en": "Telecommunications Technology Association",
+                "short": "TTA"
+              },
+              {
+                "id": "bodies-e706ea50a5d2409f88387a0a6fba7d29",
+                "body_id": "related_bodies-1e4517ca94414ba88bb661f1c89a7b7a",
+                "name": "정보통신정책연구원",
+                "basis": "activity",
+                "name_en": "Korea Information Society Development Institute",
+                "short": "KISDI"
+              }
+            ],
+            "note": "The expert committee on high-impact AI is not listed because the act leaves it to the science minister to set it up when needed.",
+            "source_ids": [
+              "kr-ai-act-support-desk",
+              "kr-ai-basic-act"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-cbdbc16b208748838d238cdc15d9afc5",
+                "body_id": "related_bodies-492f78934bbb4b889ef0ddd534c73011",
+                "name": "국가정보원",
+                "basis": "mandate",
+                "name_en": "National Intelligence Service",
+                "short": "NIS"
+              }
+            ],
+            "source_ids": [
+              "kr-nis-ai-security-centre"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [
+              {
+                "id": "bodies-490a28424bff454db4662774e5a98ab9",
+                "body_id": "related_bodies-082241eff36641839d654f30eb856d0f",
+                "name": "한국지능정보사회진흥원",
+                "basis": "mandate",
+                "name_en": "National Information Society Agency",
+                "short": "NIA"
+              },
+              {
+                "id": "bodies-963b0da2dc9c46a59045e65dcd1645cf",
+                "body_id": "related_bodies-b0d835f6b4ee427282549a9b056ef9c4",
+                "name": "국회미래연구원",
+                "basis": "activity",
+                "name_en": "National Assembly Futures Institute"
+              }
+            ],
+            "source_ids": [
+              "kr-ai-basic-act",
+              "kr-nia-policy-centre-2026",
+              "kr-nafi-ai-2050-2024"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-c1b3e11870074fa5941f2c5ec33ebab9",
+                "body_id": "related_bodies-082241eff36641839d654f30eb856d0f",
+                "name": "한국지능정보사회진흥원",
+                "basis": "mandate",
+                "name_en": "National Information Society Agency",
+                "short": "NIA"
+              },
+              {
+                "id": "bodies-8929efad2b9c4a778ae930d493166560",
+                "body_id": "related_bodies-2b88232f95be4ab0955927420896c159",
+                "name": "국회입법조사처",
+                "basis": "activity",
+                "name_en": "National Assembly Research Service"
+              },
+              {
+                "id": "bodies-a997b0bafbb54d28afc664eff23de4c6",
+                "body_id": "related_bodies-2d8c28d2539047eba2259391475ad02e",
+                "name": "국가인권위원회",
+                "basis": "activity",
+                "name_en": "National Human Rights Commission of Korea"
+              },
+              {
+                "id": "bodies-882939e48f604670b4f42141a78711a6",
+                "body_id": "related_bodies-1e4517ca94414ba88bb661f1c89a7b7a",
+                "name": "정보통신정책연구원",
+                "basis": "activity",
+                "name_en": "Korea Information Society Development Institute",
+                "short": "KISDI"
+              },
+              {
+                "id": "bodies-3acde1ab2a684ca8b33a96ec84f4d028",
+                "body_id": "related_bodies-0e3ee4e6d44f457e92a761e9adc44371",
+                "name": "소프트웨어정책연구소",
+                "basis": "activity",
+                "name_en": "Software Policy & Research Institute",
+                "short": "SPRi"
+              },
+              {
+                "id": "bodies-2acf0e2f04df422fa7f5c2fb1aa8ff70",
+                "body_id": "related_bodies-b0d835f6b4ee427282549a9b056ef9c4",
+                "name": "국회미래연구원",
+                "basis": "activity",
+                "name_en": "National Assembly Futures Institute"
+              }
+            ],
+            "note": "The National AI Strategy Committee is not listed because it decides on the main AI policies.",
+            "source_ids": [
+              "kr-nia-ai-policy-office",
+              "kr-nars-ai-act-tasks-2025",
+              "kr-nhrck-impact-tool-2024",
+              "kr-kisdi-impact-assessment-2025",
+              "kr-spri-ai-safety-policy-2025",
+              "kr-nafi-genai-policy-2024",
+              "kr-ai-basic-act"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The AI Basic Act, the science ministry's notice on safety duties and the intelligence service's page on its AI security centre; searches for a body that collects reports of AI incidents.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [
+              {
+                "id": "bodies-b7be28eb8b534ef9b28a23d6fddfbf97",
+                "body_id": "related_bodies-6e6af371f1d4400b94fec54d510cc41b",
+                "name": "한국정보통신기술협회",
+                "basis": "mandate",
+                "name_en": "Telecommunications Technology Association",
+                "short": "TTA"
+              }
+            ],
+            "note": "The Korea Testing Laboratory is not listed because its certification work is about AI in manufacturing.",
+            "source_ids": [
+              "kr-tta-ai-certification",
+              "kr-ktl-ai-certification-2026"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The Ministry of Science and ICT is not listed because its sandbox covers ICT services in general, among them the use of video for training AI.",
+            "searched": "The science ministry's and the privacy commission's pages on sandboxes; searches for a sandbox set up for AI.",
+            "source_ids": [
+              "kr-msit-ict-sandbox-2026"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "SG",
@@ -131822,6 +132472,138 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "AI business operators must do the following to ensure the safety of AI systems whose cumulative training compute is at or above the threshold set by decree."
+        },
+        {
+          "text": "과학기술정보통신부장관은 제1항 및 제2항에 따른 조사 결과 인공지능사업자가 이 법을 위반한 사실이 있다고 인정되면 인공지능사업자에게 해당 위반행위의 중지나 시정을 위하여 필요한 조치를 명할 수 있다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cbb109e1878e42dcba683b89ce11eb5d"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-31fb21de048b4b5f954f52e6fcc5f09a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "If an investigation finds that an AI business operator has broken this act, the Minister of Science and ICT may order it to stop or correct the breach."
+        },
+        {
+          "text": "과학기술정보통신부장관은 제1항 각 호에 따른 사항의 구체적인 이행 방식 및 제2항에 따른 결과 제출 등에 필요한 사항을 정하여 고시하여야 한다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-17aa625537b14222ae84bd39c85061c5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The Minister of Science and ICT must set and publish how the matters in paragraph 1 are to be carried out and what is needed to submit the results under paragraph 2.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "제32조(인공지능 안전성 확보 의무)",
+              "gloss": "Article 32 (Duty to ensure AI safety)"
+            }
+          ]
+        },
+        {
+          "text": "과학기술정보통신부장관은 제1항에 따른 요청이 있는 경우 고영향 인공지능 해당 여부를 확인하여야 하며, 필요한 경우 전문위원회를 설치하여 관련 자문을 받을 수 있다",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "On a request under paragraph 1, the Minister of Science and ICT must confirm whether the AI is high-impact AI and, where needed, may set up an expert committee and take its advice"
+        },
+        {
+          "text": "인공지능 및 인공지능기술 관련 정책 개발을 지원하기 위한 동향 분석，사회ㆍ문화 변화와 미래예측 및 법ㆍ제도의 조사ㆍ연구",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-490a28424bff454db4662774e5a98ab9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Trend analysis to support policy on AI and AI technology, forecasts of social and cultural change and of the future, and research on laws and institutions",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "제11조(인공지능정책센터)",
+              "gloss": "Article 11 (AI policy centre)"
+            }
+          ]
+        },
+        {
+          "text": "인공지능 발전과 신뢰 기반 조성 등을 위한 주요 정책 등에 관한 사항을 심의ㆍ의결하기 위하여 대통령 소속으로 국가인공지능전략위원회(이하 “위원회”라 한다)를 둔다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "A National AI Strategy Committee is set up under the President to deliberate and decide on the main policies for the development of AI and a foundation of trust."
         }
       ]
     },
@@ -174322,6 +175104,61 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "Response to the AI Basic Act taking effect on 22 January 2026"
+        },
+        {
+          "text": "인공지능기본법으로 인해 우리 회사 서비스가 어떤 영향을 받는지, 궁금증을 과기정통부와 전문 기관(NIA, TTA, KISDI, AISI)과 함께 풀어드립니다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-ef6f856aaa39425c809a822e8d92203e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-5983a13af6ec45329ef4ec337848b180"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-e706ea50a5d2409f88387a0a6fba7d29"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "How will the AI Basic Act affect our company's services? The desk answers such questions together with the science ministry and expert bodies (NIA, TTA, KISDI and the AISI)."
         }
       ],
       "snapshot": {
@@ -174356,6 +175193,18 @@
                 "id": "national_framework-cfb1994098cb4124be9ad3f5396b923c"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -174384,6 +175233,1620 @@
         "retrieved": "2026-12-22T03:17:56Z",
         "sha256": "577f8205331311c6c1319424430df7944f5748dabaeeb30e9ed6498076bc7781",
         "text_sha256": "ca8d7c1f87d09bbcfb8d55041fcea3706025c56535b5cfa2f5d95dc440783736",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-foundation-model-briefing-2026",
+      "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156740468",
+      "title": "독자 AI 파운데이션 모델 프로젝트 1차 단계 평가 결과",
+      "publisher": "과학기술정보통신부",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2026-01-15",
+      "title_en": "Results of the first-stage evaluation of the sovereign AI foundation model project",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "첫째, NIA의 벤치마크 평가에서는 수학, 지식, 장문이해, 안전·신뢰성에 대한 평가가 진행되었고, SK텔레콤과 LG AI연구원이 10점 만점 중 9.2점으로 최고 평가를 받았습니다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-aa64fe0a5ddf464d96420bbcdf4f2507"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "NIA's benchmark evaluation covered mathematics, knowledge, long-text understanding, and safety and reliability; SK Telecom and LG AI Research scored highest, with 9.2 of 10 points."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:47Z",
+        "sha256": "7e6076550fe40786203bb14ab1e0dde58405708e64019998ed0c22f462900071",
+        "text_sha256": "98b75dcaea85483f7c7193f5d9cb03a73046ef15370c3731007fc81b284ffd8e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-kanana-safety-evaluation-2025",
+      "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=275404",
+      "title": "인공지능 모델 안전성 첫 평가, AI 안전 생태계 확산의 첫걸음",
+      "publisher": "과학기술정보통신부",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2025-12-29",
+      "title_en": "First safety evaluation of an AI model",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "’25.12.29. 과학기술정보통신부는 인공지능안전연구소, 한국정보통신기술협회와 함께 카카오의 AI 모델인 Kanana를 대상으로 국내 첫 AI 안전성 평가를 실시하였다고 밝혔다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-a0a3465e975a432eae3a71eba6c95845"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-568d4289795c4f05bfa385cc5d70ad27"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "On 29 December 2025 the Ministry of Science and ICT said that, with the AI Safety Institute and the Telecommunications Technology Association, it had carried out Korea's first AI safety evaluation, on Kakao's AI model Kanana."
+        },
+        {
+          "text": "AssurAI 데이터셋 위험요소 (TTA·KAIST 구축)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-83d97c94861d4537b561ee6152ed8abe"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Risk factors in the AssurAI dataset (built by TTA and KAIST)",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "한국어를 기반으로 35개 위험 영역을 평가하도록 설계된 안전성 벤치마크 데이터셋 AssurAI",
+              "gloss": "AssurAI, a safety benchmark dataset designed to evaluate 35 risk areas in Korean"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:47Z",
+        "sha256": "fae796581268665ece6a4deadf72dcfa4be391cc8faac7ffd3891657883ae8c3",
+        "text_sha256": "6ac814c8581c5fa25abd4d32cc8bb5fa075da92efe69cf9f99f336b669b970bb",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-ai-red-teaming-guide-2026",
+      "url": "https://www.aikorea.go.kr/web/board/fileDownload/2052.do",
+      "title": "AI 보안 레드티밍 가이드",
+      "publisher": "한국인터넷진흥원",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2026-07",
+      "title_en": "AI Security Red Teaming Guide",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "이러한 현실적 요구에 따라 국내 기업 및 기관이 AI 레드팀을 설립하고 운영하는 데 있어 반드시 참고해야 하는 필수적인 지침을 제공하는 것을 목적으로 한다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-2807f5f68ea64f399e5ee29921b1e7ca"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-fc8d6498905647dc97a2d477ca01d10c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It aims to give the guidance that Korean companies and institutions need to set up and run an AI red team.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "과학기술정보통신부 정보보호네트워크정책관 정보보호기획과 한국인터넷진흥원 위협대응단 AI탐지대응팀",
+              "gloss": "Ministry of Science and ICT, Information Protection Planning Division; Korea Internet & Security Agency, AI Detection and Response Team"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:47Z",
+        "sha256": "23cd4941d739730de14f5f20063f1cdafe49803acb5bd0ea17c76d5f6d6195a7",
+        "text_sha256": "408efb934378c646a7046be9b94b6220056ba85b62fd6afc152a33a66e1c0f9f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-etri-red-team-standard-2025",
+      "url": "https://www.etri.re.kr/webzine/202510/sub04.html",
+      "title": "Zoom in R&D",
+      "publisher": "한국전자통신연구원",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2025-10",
+      "title_en": "ETRI webzine: Zoom in R&D",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "ETRI는 이 분야의 국제표준인 ISO/IEC 42119-7의 에디터 역할을 맡아, 의료·금융·국방 등 다양한 분야에 공통으로 적용할 수 있는 국제 공통 시험 절차와 방법을 만들고 있다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-f373713bfb0a485ea044a3f5eae90a50"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9e2f28a4a8f8434ab5f81a01854aa4b1"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "As editor of ISO/IEC 42119-7, the international standard in this field, ETRI is making common international test procedures and methods for use across fields such as medicine, finance and defence.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "AI 레드팀 테스팅",
+              "gloss": "AI red team testing"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:47Z",
+        "sha256": "228a91bd30fd9b90976cd31749c65cb9ab142129d1eb58259c20441762059ec0",
+        "text_sha256": "3512bd0df46b946eb00dd2f5a1d94dd5c5f29aacbbf41baa2760c0726785cf32",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-iitp-ai-safety-call-2025",
+      "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=008014&bsnsAncmSn=1&bsnsYyDetail=2025&chngRcveDeFro=2025%2F01%2F20&chngRcveDeTo=2025%2F02%2F10&sorgnBsnsCd=S049914",
+      "title": "(인공지능 부문) 2025년도 제1차 정보통신·방송 기술개발사업 및 표준개발지원사업 신규지원 대상과제 공고",
+      "publisher": "과학기술정보통신부",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2025-01-02",
+      "title_en": "Call for new projects in ICT research and standards, AI section, 2025",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "세부내역명공존가능한신뢰AI를위한AISafety기술개발",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7d5299d449134f39a9ff3b687be08da6"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-701db79e36b1476b81d9432feb50fc63"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-41bd07d5ab0d4cc39880d43e277b204f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Programme: AI safety technology development for coexistable trustworthy AI",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "소관부처과학기술정보통신부 전문기관정보통신기획평가원",
+              "gloss": "Ministry in charge: Ministry of Science and ICT; specialised agency: Institute of Information & Communications Technology Planning & Evaluation"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:47Z",
+        "sha256": "3616388e62fe74783ae2c0db80e5ae649afa709591b2c1cbfcfbb02b007b111a",
+        "text_sha256": "8abccfba32181c23bec6f3fde9386a03222546dc1cf115b3b1b5ab2e08802c9a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-nia-ai-policy-office",
+      "url": "https://nia.or.kr/site/nia_kor/ex/bbs/ListBusiness.do?businessMnCd=23000200",
+      "title": "주요사업 > 인공지능정책실",
+      "publisher": "한국지능정보사회진흥원",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "title_en": "AI Policy Office",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "인공지능정책실은 글로벌 AI 기술 환경변화에 따른 다양한 정책 아젠다를 발굴하고, 중장기적 관점의 미래 트렌드 분석을 통해 국가 인공지능 정책 수립을 지원합니다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-082241eff36641839d654f30eb856d0f"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-c1b3e11870074fa5941f2c5ec33ebab9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The AI Policy Office finds policy topics that follow from changes in AI technology worldwide and supports the making of national AI policy by analysing future trends in the medium and long term."
+        },
+        {
+          "text": "인공지능 활용 확산에 따른 사회적 영향 평가와, 발생할 수 있는 사회 문제 대응, 확산 저해요인 발굴 및 개선방안 제시, 윤리와 안정성 등 신뢰성 제고를 위한 연구를 비롯하여, 인공지능 국가전략 수립을 위한 협력체계를 운영합니다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-611dfa7917494f628febe0b6389d0b81"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It assesses the social impact of the spread of AI, responds to social problems that may arise, finds what holds back the spread of AI and proposes improvements, carries out research to raise reliability, such as on ethics and stability, and runs the cooperation for drawing up a national AI strategy.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "인공지능정책실은",
+              "gloss": "The AI Policy Office"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:47Z",
+        "sha256": "053d6a1d824ade98a32ccd04ddbbc5167bf35f635a34bfd3bd79364a1acf930c",
+        "text_sha256": "863d301448d2656d09be82f50bd1e64e13b966a36ba1605820f727e4ab742b9b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-nis-ai-security-centre",
+      "url": "https://www.nis.go.kr/ID/1_7_9.do",
+      "title": "국가인공지능안보센터 | 센터소개",
+      "publisher": "국가정보원",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "title_en": "National AI Security Center",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "AI 안보 위협 대응기술 연구개발",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-d17971a692d24365a70ebb055115affa"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Research and development of technology to respond to AI security threats",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "국가인공지능안보센터(National AI Security Center, NAISC)를 운영하고 있습니다",
+              "gloss": "It runs the National AI Security Center (NAISC)"
+            }
+          ]
+        },
+        {
+          "text": "AI안보 관련 위협정보 수집·분석 및 대응",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-492f78934bbb4b889ef0ddd534c73011"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-cbdbc16b208748838d238cdc15d9afc5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Collecting, analysing and responding to threat information on AI security",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "국가인공지능안보센터(National AI Security Center, NAISC)를 운영하고 있습니다",
+              "gloss": "It runs the National AI Security Center (NAISC)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:47Z",
+        "sha256": "29d7ad9ddcf684eaa50c1578bf177f8209024cb46bc83c5777ca53f173e31e99",
+        "text_sha256": "bb1e9c33883988fa7a421b40fee9f5fd7497e1eaa5f1f28d3bca1de603d5f801",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-kisa-ai-security-guide-2025",
+      "url": "https://www.kisa.or.kr/post/fileDownload?menuSeq=2060204&postSeq=19&attachSeq=1&lang_type=KO",
+      "title": "인공지능(AI) 보안 안내서",
+      "publisher": "한국인터넷진흥원",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2025-12",
+      "title_en": "AI security guide",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "본 안내서는 AI 서비스 및 제품을 개발하는 과정이나 서비스 제공과정에서 참고 자료로 활용할 수 있도록 편찬 되었습니다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8c04bc7cdb294254ae044c3a1afde9a2"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-ffaf08a74a444adabce6f980a2eb871e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This guide was compiled to be used as a reference in developing AI services and products and in providing services.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "한국인터넷 진흥원 《인공지능(AI) 보안 안내서》",
+              "gloss": "Korea Internet & Security Agency, AI security guide"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:46:27Z",
+        "sha256": "dee592088d3ff851509315ed0eb1718e4d4aaea6b2469a22997dc0fedf127e06",
+        "text_sha256": "1255b06217a44125ab4f0e4e5396e316ea1c31e8d8f0a1dbe4a8223e3de79556",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-pipc-ai-privacy-risk-model",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=11014",
+      "title": "[현재 안내서] 안전한 인공지능(AI) 데이터 활용을 위한 AI 프라이버시 리스크 관리 모델",
+      "publisher": "개인정보보호위원회",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2025-02-21",
+      "title_en": "AI privacy risk management model",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "본 모델은 AI 프라이버시 리스크 관리의 방향과 원칙을 제시하기 위해 마련되었으며, AI 모델 시스템 개발자 및 제공자 등은 개별 여건에 맞게 적용할 수 있습니다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-47ec5bcec3bd415487243907facc50e2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5fd52710dbdc433b95f272262fc8bb1e"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This model sets out the direction and principles of managing AI privacy risks, and developers and providers of AI models and systems can apply it to their own circumstances."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:51Z",
+        "sha256": "d4b159f55a9bccaf31a054e4089d4a00b0adc77200abf0a36ac92295b8595751",
+        "text_sha256": "7e01c70a19f580ff1156357463f0ab2211c5e4502bf72c2ba176fe9b4f08e234",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-kmcc-genai-user-protection-2025",
+      "url": "https://www.kmcc.go.kr/download.do?fileSeq=60676",
+      "title": "생성형 인공지능 서비스 이용자 보호 가이드라인",
+      "publisher": "방송통신위원회",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2025-02-28",
+      "title_en": "Guideline on protecting users of generative AI services",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "이 가이드라인은 생성형 인공지능 개발사 및 서비스 제공자 등에 적용된다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e506647953144db38aa9099d4987356d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-29dd86ecd8ac4239930b5e6129a09b53"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This guideline applies to developers of generative AI, service providers and others.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "발 행 처 방송통신위원회",
+              "gloss": "Publisher: Korea Communications Commission"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:50Z",
+        "sha256": "6ea98630994d48f04ba65732e4458e71274b5f76f7e2509e7a45f8298a4b38a9",
+        "text_sha256": "3481d2577867fe90167766c9dc13aec71dcd7dbc8445398f0dac2a91622c2213",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-kmcc-act-2025",
+      "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286823&efYd=20261210",
+      "title": "방송미디어통신위원회의 설치 및 운영에 관한 법률",
+      "publisher": "방송미디어통신위원회",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "title_en": "Act on the Establishment and Operation of the Korea Media Communications Commission",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "이 법 시행 당시 종전의 규정에 따라 방송통신위원회ㆍ과학기술정보통신부장관 등(이하 이 항에서 “방송통신위원회등”이라 한다)이 행한 행위나 방송통신위원회등에 대한 행위는 이 법에 따른 방송미디어통신위원회가 행하거나 방송미디어통신위원회에 대하여 행한 것으로 본다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e506647953144db38aa9099d4987356d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Acts that the Korea Communications Commission, the Minister of Science and ICT and others did under the earlier rules before this act took effect, and acts done towards them, count as acts done by or towards the Korea Media Communications Commission."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:41:43Z",
+        "sha256": "5922751c952f682257284220750f8ebdb9f87b4723b9c1f238f5c9df9830fbcf",
+        "text_sha256": "0b51dfe2ccac77c20dfa6212e3f915b5c587918e01faaa72cbcd87bb184f8f8b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-kisdi-ai-ethics-checklist",
+      "url": "https://ai.kisdi.re.kr/aieth/main/contents.do?menuNo=400008",
+      "title": "윤리기준 자율점검표 | AI 윤리실천",
+      "publisher": "정보통신정책연구원",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "title_en": "Self-checklist for the AI ethics standards",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "분야, 영역 등 구분 없이, 자율점검표를 활용하고자 하는 모든 주체들이 목적, 특징, 특성에 맞추어 문항을 선별하고 유연하게 가공할 수 있도록 범용성있는 문항 제공",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-0057a48ffb1c497497451fd3dc9ad0cb"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1e4517ca94414ba88bb661f1c89a7b7a"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It offers general checklist items that anyone who wants to use the self-checklist can select and adapt to their purpose, whatever the field.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "AI 윤리기준 준수 여부를 스스로 점검할 수 있는 자율점검표 개발",
+              "gloss": "Development of a self-checklist for compliance with the AI ethics standards"
+            },
+            {
+              "kind": "membership",
+              "text": "KOREA INFORMATION SOCIETY DEVELOPMENT INSTITUTE",
+              "gloss": "Korea Information Society Development Institute"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:51Z",
+        "sha256": "5b7a0fa0327d943969cf5038f31b51ae5519c93c1a33d89f909972af9700c62a",
+        "text_sha256": "5047e0097fc5fb2ab56bc399921581c6da69d9c977fc078979f5431809f8b7e2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-nhrck-impact-tool-2024",
+      "url": "https://www.humanrights.go.kr/base/board/read?boardManagementNo=24&boardNo=7610404&menuLevel=3&menuNo=91&page=1&searchCategory=&searchType=&searchWord=",
+      "title": "인공지능 개발과 활용에 있어서 인권 보호를 위해 인권영향평가 실시 필요",
+      "publisher": "국가인권위원회",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2024-07-08",
+      "title_en": "AI human rights impact assessment tool",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "이에 인권위는 인권적 관점에서 인공지능 시스템의 부정적 영향을 식별, 방지, 완화하고, 피해를 구제하기 위하여 개발 및 활용 주체가 적용할 수 있는 구체적인 기준으로서 「인공지능 인권영향평가 도구」를 마련하였다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2fd3149e334a4587ac2211792cc6ea98"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2d8c28d2539047eba2259391475ad02e"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The Commission prepared the AI human rights impact assessment tool as concrete criteria that developers and users can apply to identify, prevent and reduce the negative effects of AI systems and to remedy harm."
+        },
+        {
+          "text": "인권위는 ‘인공지능 인권 가이드라인 권고’(2022년), ‘인공지능 법률안에 대한 의견표명’(2023년) 등을 통해 정부와 국회에 ?「인공지능 인권영향평가」?의 도입을 촉구한 바가 있다",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-a997b0bafbb54d28afc664eff23de4c6"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Through its recommendation on human rights guidelines for AI (2022), its opinion on the AI bill (2023) and other steps, the Commission has urged the government and the National Assembly to introduce an AI human rights impact assessment."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:52Z",
+        "sha256": "5fc79bb6cda3db513cb5c4a3e6110022a4fb77fa0900d7005decd52655550b21",
+        "text_sha256": "cf8952cf18dc4761abb01b976d67bba7e42100e6957e9173a33f748bbd731cd5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-kats-ai-ethics-standard-2023",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/167366/view",
+      "title": "인공지능(AI) 윤리 국가표준(KS) 첫 제정",
+      "publisher": "국가기술표준원",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2023-06-14",
+      "title_en": "First national standard on AI ethics",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "‘AI 윤리 점검 서식’에 대한 KS를 제정하고, AI 제품·서비스 관련 기업 등을 대상으로 6월 14일 「AI 윤리 KS 제정 설명회」를 개최하였다",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb40848298d74655994eedbd4ac28c1a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9f9916a1404d4a55ba0e784deddb154f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "set a national standard (KS) for an AI ethics check form and on 14 June held a briefing on it for companies working on AI products and services",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "국가기술표준원",
+              "gloss": "Korean Agency for Technology and Standards"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:51Z",
+        "sha256": "89500e68f53e2010b1d0948a6998e8e7876bbbc49eb657ad6e1fbb968ff4dc2f",
+        "text_sha256": "6d3609dab48b682b6b104ae26763c0da8d8e3176e6a66af8a3c3e4ab8a807492",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-tta-trustworthy-ai-guide",
+      "url": "https://tta-trustworthy-ai.gitbook.io/general",
+      "title": "2024 신뢰할 수 있는 인공지능 개발 안내서 - 일반분야",
+      "publisher": "한국정보통신기술협회",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "title_en": "Guide to developing trustworthy AI: general part",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "본 안내서는 인공지능 서비스 및 제품을 개발하는 과정에서 참고 자료로 활용할 수 있도록 편찬되었",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-70769911110345bc9b6c4ed0869f7d5f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This guide was compiled to be used as a reference in developing AI services and products.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "과학기술정보통신부･한국정보통신기술 협회 《2024 신뢰할 수 있는 인공지능 개발 안내서-일반분야 》",
+              "gloss": "Ministry of Science and ICT and Telecommunications Technology Association, 2024 guide to developing trustworthy AI: general part"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:51Z",
+        "sha256": "aaa8ce7197b04392c57775fe4677f3e0c9954ce265ce89d5561475356b4c50c6",
+        "text_sha256": "9c72686e2b78be55d5954d5e4ef1a86d7202389386e284c86fba50877b06eb31",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-kcc-genai-copyright-guide",
+      "url": "https://www.copyright.or.kr/information-materials/publication/research-report/view.do?brdctsno=52591",
+      "title": "생성형 AI 저작권 안내서(국/영문)",
+      "publisher": "한국저작권위원회",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2024-01-16",
+      "title_en": "Generative AI copyright guide",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "제2장 AI 사업자에 대한 안내사항",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-147028ae3b694b3a917661f01871f117"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3847b31de37a4d778fef12d785f9bbba"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Chapter 2: Information for AI businesses",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "발행처: 한국저작권위원회",
+              "gloss": "Publisher: Korea Copyright Commission"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:54Z",
+        "sha256": "edf196dc30bcc16633b1bb42e12660a26dec2d6844c229fd8ff618cd1cf8778a",
+        "text_sha256": "b9199efd07d5bd2df0acc34477cef39070eca55838738d73e0d4d63fcac553b5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-fsc-ai-guideline-2026",
+      "url": "https://www.fsc.go.kr/comm/getFile?fileNo=6&fileTy=ATTACH&srvcId=BBSTY1&upperNo=87142",
+      "title": "금융분야 인공지능 가이드라인",
+      "publisher": "금융위원회",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2026-06-18",
+      "title_en": "AI guideline for the financial sector",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "금융분야 인공지능 가이드라인",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The guideline for AI in the financial sector"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:51Z",
+        "sha256": "c8879912a12d491356dbe482d0ff48eecee8fd47093cf0e7f284b14c2329c2f5",
+        "text_sha256": "05f116e4f99679cc4c215d668418b02288c37bf295c1f2208b944246fbb6d6de",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-mfds-genai-devices-2025",
+      "url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15628",
+      "title": "생성형 인공지능 의료기기 허가·심사 가이드라인",
+      "publisher": "식품의약품안전처",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2025-01-24",
+      "title_en": "Guideline on the approval and review of generative AI medical devices",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "생성형 인공지능 의료기기 허가·심사 가이드라인",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Guideline on the approval and review of generative AI medical devices"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:51Z",
+        "sha256": "4656213e2f080212fa9aad87bc1043cb28077f689a08d06155a4e271a9372587",
+        "text_sha256": "221636403e7d219fa98a76bf8c8aba5b01336a1cec8fa27df0c06175c283add4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-kftc-virtual-people-2026",
+      "url": "https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&key=12&nttSn=47547",
+      "title": "「추천·보증 등에 관한 표시·광고 심사지침」 개정·시행",
+      "publisher": "공정거래위원회",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2026-05-29",
+      "title_en": "Amended review guideline on endorsements in advertising",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "공정위는 AI 가상인물을 활용했음에도 심사지침대로 표시되지 않은 표시·광고를 시정하도록 독려하는 모니터링을 실시하여 개정된 심사지침의 원활한 안착을 유도할 예정이다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The Commission will monitor advertisements that use virtual people made with AI without the label that its guideline requires, and urge their correction."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:56Z",
+        "sha256": "6f8f72ed7073c10db826c9f1f0f396b58f02de45982ddad68a530cea62834f54",
+        "text_sha256": "5990c8c93831f8a07e24d4ef467e51746080bf4d79086288cb0f493af64ed4ab",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-nafi-ai-2050-2024",
+      "url": "https://www.nafi.re.kr/new/report.do?articleNo=7288&mode=view",
+      "title": "「국가미래전략 Insight」 AI 시대 대한민국 사회와 개인의 미래 <제94호>",
+      "publisher": "국회미래연구원",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2024-04-22",
+      "title_en": "Korean society and the individual in the age of AI: outlook for 2050",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "개인의 삶 관점에서 AI 시대 2050년 대한민국의 미래 사회 모습을 전망하면서 선호하는 미래로의 이행을 위한 전략과제를 탐구하고자 한 결과를 담았다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-963b0da2dc9c46a59045e65dcd1645cf"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b0d835f6b4ee427282549a9b056ef9c4"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It gives an outlook on Korean society in 2050 in the age of AI, from the view of individual lives, and explores the strategic tasks for moving to the preferred future."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:56Z",
+        "sha256": "90857dbfa56847ab6201c082cc31beb502f9592befcf19c0915292fd00ef1bb2",
+        "text_sha256": "f817b3bbe9249f9a652f67fc0b065e74e644c91b5b8e711af63ee2ec109fbde2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-nia-policy-centre-2026",
+      "url": "https://www.msit.go.kr/bbs/view.do?bbsSeqNo=96&mId=310&mPid=121&nttSeqNo=3186490&sCode=user",
+      "title": "인공지능정책센터 지정 공고",
+      "publisher": "과학기술정보통신부",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2026-04-29",
+      "title_en": "Notice designating the AI policy centre",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "다음과 같이 인공지능정책센터를 지정하였음을 공고합니다",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-490a28424bff454db4662774e5a98ab9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "We give notice that the AI policy centre has been designated as follows.",
+          "anchors": [
+            {
+              "kind": "membership",
+              "text": "한국지능정보사회진흥원",
+              "gloss": "National Information Society Agency"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:56Z",
+        "sha256": "3358354594a0e2f292240ede7782c04b1e93a58acc4affacc40277aa2c7c8cb3",
+        "text_sha256": "ab04f7474820bf2dca47b8a6ac5a16b06dd36025b132f27fbd3772edb76ecaea",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-nars-ai-act-tasks-2025",
+      "url": "https://www.nars.go.kr/report/view.do?brdSeq=46937&cmsCode=CM0043",
+      "title": "인공지능(AI) 기본법 시행 전 보완을 위한 입법 과제",
+      "publisher": "국회입법조사처",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2025-03-04",
+      "title_en": "Legislative tasks to supplement the AI Basic Act before it takes effect",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "주요 입법 과제는 AI 거버넌스의 정책 조정·집행 능력 강화, 고영향 AI의 개념·요건 구체화, AI 사업자 유형별 의무 차등화, GPU·인재·데이터센터 확충 및 제조업의 AI 도입 지원 등이다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-8929efad2b9c4a778ae930d493166560"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b88232f95be4ab0955927420896c159"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The main legislative tasks include a stronger capacity to coordinate and carry out policy in AI governance, a clearer definition and criteria of high-impact AI, duties that differ by type of AI business, more GPUs, talent and data centres, and support for using AI in manufacturing.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "국회입법조사처",
+              "gloss": "National Assembly Research Service"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:53Z",
+        "sha256": "1c359985bab17ed1ae95d925d38a682865857d443e5703b2aa767a681bfba0d3",
+        "text_sha256": "a1aa02a3c340276bbb170c5d962bc1fd0c906198e1af77c577369229d4406dd1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-kisdi-impact-assessment-2025",
+      "url": "https://library.kisdi.re.kr/library/10110/contents/3934580?articleId=1942256&checkinId=4033671",
+      "title": "AI 영향평가 프레임워크 개발 및 적용에 관한 연구",
+      "publisher": "정보통신정책연구원",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2025-04-30",
+      "title_en": "Study on an AI impact assessment framework",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "고영향 AI 사업자 책무와 영향평가 간 중복성 문제, 정부기관 조달 시 ‘우선적 고려’ 규정의 실효성 한계, 영향평가 수행을 지원할 전담기관의 필요성 등을 주요 쟁점으로 식별하고, 이에 대한 정책적 대응방안을 제안하였다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-882939e48f604670b4f42141a78711a6"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It identified the main issues, such as overlap between the duties for high-impact AI and the impact assessment, and proposed policy responses.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "정보통신정책연구원",
+              "gloss": "Korea Information Society Development Institute"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:59Z",
+        "sha256": "1fec57a247758e5c3df327b0cc885bfd8bfe439551a443c1ec1650515295d73d",
+        "text_sha256": "a4523b1bc0857caf968de7e5eececfc5b7ac4b5cbcd63d5f1fdd1ae5ff06c4aa",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-spri-ai-safety-policy-2025",
+      "url": "https://www.spri.kr/posts/view/23865?board_type=research&code=data_all&study_type=",
+      "title": "AI 안전의 부상과 정책 대응 방안 연구",
+      "publisher": "소프트웨어정책연구소",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2025-04-30",
+      "title_en": "The rise of AI safety and policy responses",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "새롭게 부상하는 AI 위험 요인에 대응하고 글로벌 AI 안전 협력을 강화할 수 있는 우리나라의 AI 안전 정책 방향 제시",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-3acde1ab2a684ca8b33a96ec84f4d028"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0e3ee4e6d44f457e92a761e9adc44371"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "To propose a direction for Korea's AI safety policy that can respond to new AI risk factors and strengthen global cooperation on AI safety",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "소프트웨어정책연구소",
+              "gloss": "Software Policy & Research Institute"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:55Z",
+        "sha256": "366f3818e9ed666e7c76133607dc4f4317a311405e8629240f20b0700cff4d25",
+        "text_sha256": "a2b10c6f9ebf9be76af12caa87515838dfc6320a276f63e3817f0181a44430cd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-nafi-genai-policy-2024",
+      "url": "https://nsp.nanet.go.kr/plan/subject/detail.do?nationalPlanControlNo=PLAN0000051745&newReportChk=list",
+      "title": "생성형 AI 혁명 시대 미래정책 연구",
+      "publisher": "국회미래연구원",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2024-12-30",
+      "title_en": "Future policy in the age of generative AI",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "EU의 AI 법, 미국의 AI 행정명령, 영국의 AI 규제백서 등 주요국의 정책 동향을 면밀하게 검토하여, 우리나라가 나아가야 할 정책 방향을 모색하였다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2acf0e2f04df422fa7f5c2fb1aa8ff70"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It closely examined the policies of major countries, such as the EU's AI Act, the US executive order and the UK white paper on AI regulation, and looked for the policy direction Korea should take.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "국회미래연구원",
+              "gloss": "National Assembly Futures Institute"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:59Z",
+        "sha256": "6e0ff0e34c2c903fb32740201d873e4249e8670fc6b4a750dde051bd4d0dd853",
+        "text_sha256": "b9c18bba1cd9953f55574624f453ebdd845d038a9830df341a988988e49d7a90",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-tta-ai-certification",
+      "url": "https://cs.tta.or.kr/tta/introduce/introCont.do?tnc_cls_no=T000101&tnc_lab=T000002&up_tnc_cls_no=T000014",
+      "title": "인공지능 신뢰성 인증 (CAT, Certification of AI Trustworthiness)",
+      "publisher": "한국정보통신기술협회",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "title_en": "Certification of AI Trustworthiness (CAT)",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "국내 기업의 인공지능 신뢰성 제고 및 경쟁력 강화를 위해, 국제표준 ISO/IEC 23894, ISO/IEC TR 24028, ISO/IEC 42001, ISO/IEC 38507 과의 표준 적합성을 검사하여 이에 적합한 경우 인증서 및 인증 마크를 부여합니다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6e6af371f1d4400b94fec54d510cc41b"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-b7be28eb8b534ef9b28a23d6fddfbf97"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "To raise the trustworthiness and strengthen the competitiveness of Korean companies' AI, it checks conformity with ISO/IEC 23894, ISO/IEC TR 24028, ISO/IEC 42001 and ISO/IEC 38507 and grants a certificate and a mark where they are met."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:57Z",
+        "sha256": "83cea6c998229d1eec6be52559515ff52662be4a7a5aaeb630d9e6a1d948fb4a",
+        "text_sha256": "19a622d4d8fce276a6bfaddef3e07f16bb02b21327191eb322b50a36b6b1a871",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-ktl-ai-certification-2026",
+      "url": "https://www.ktl.re.kr/webzine/57/mainTheme.jsp",
+      "title": "M.AX 시대, KTL이 이끄는 표준·시험·인증의 기준",
+      "publisher": "한국산업기술시험원",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2026",
+      "title_en": "Standards, testing and certification at KTL",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "KTL은 국제표준, 데이터 품질, 시험인증, 실증 인프라를 연결해 제조 AI의 신뢰를 설계한다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "KTL links international standards, data quality, testing and certification, and demonstration infrastructure to design trust in manufacturing AI."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:59Z",
+        "sha256": "684ef9b9c6fe6f517aaf4899100589f002bf8d6d01a0e14fd4684cfbdde0e516",
+        "text_sha256": "8df623ebe0fe43258b0fe532fb69ed69aa5873253d3af09364eca2c6b63e6f9d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-msit-ict-sandbox-2026",
+      "url": "https://www.msit.go.kr/ssm/file/fileDown.do?atchFileNo=55973&fileOrd=4",
+      "title": "인공지능 학습을 통해 지자체의 재난‧안전 역량을 높이고, 도시정비사업 등 주민총회에 온라인으로 참여한다.",
+      "publisher": "과학기술정보통신부",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2026-12-18",
+      "title_en": "Five demonstration exemptions in the ICT sandbox",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "12월 18일(금) 「제3차 ICT 규제샌드박스 신속처리 전문위원회」를 개최하여, 지자체의 폐쇄회로 텔레비전(CCTV) 원본 영상의 인공지능 학습 활용 허용 등 총 5건을 실증특례로 지정했다고 밝혔다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "On 18 December it held the third expert committee of the ICT regulatory sandbox and granted five demonstration exemptions, among them the use of local governments' original CCTV video for training AI."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:18:07Z",
+        "sha256": "61e260fcf4cc937c255a61a2bfb9cc927c1ddaecdda17f8399095cdf4019f52a",
+        "text_sha256": "b6b2a3eed9c2ed7a95b5b507352d22e49fd445607e2bc95d46a69e4561149caa",
         "text_scheme": 1
       }
     }
