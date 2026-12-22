@@ -165,8 +165,8 @@ def check_coverage_links(record: dict, path: str, binding: dict[str, list[tuple[
 
 # Held work that shows a function without being a claim: a credited output whose reviewed `functions` list the
 # function, an unreviewed credited output of these types, or a signed agreement with a counterparty other than a
-# developer. A function's since is withheld while such work predates its earliest entry, so the page never dates work
-# later than the record shows it. An unreviewed report is left out: its type does not say which function it shows
+# developer. A function's since is withheld while such work predates its earliest entry and has no entry itself, so the page
+# never dates a function by newer work alone; an entry is dated by its source, which may follow the act it reports. An unreviewed report is left out: its type does not say which function it shows
 # (research, monitoring, foresight or advice), so only a judgement or a quoted entry can. The gap report reads
 # outputs the same way (function_gaps.py).
 OUTPUT_FUNCTIONS = {
@@ -185,11 +185,33 @@ def earlier(day: str, other: str) -> bool:
     return day[:n] < other[:n]
 
 
-def held_work_dates(institute: dict) -> dict[str, list[str]]:
+def entered_agreements(institute: dict, sources_of) -> set[str]:
+    """IDs of the agreements a live cooperation entry, on either basis, reports: the entry's text source is also quoted for the agreement's
+    state. sources_of(collection, record ID, field) gives the IDs of the sources quoted for a field of the institute."""
+    entries = {sid for c in institute.get("claims", []) if c.get("kind") == "function" and c.get("code") == AGREEMENT_FUNCTION
+               and not c.get("expired") for sid in sources_of("claims", c["id"], "text")}
+    return {a["id"] for a in institute.get("agreements", []) if entries and entries & set(sources_of("agreements", a["id"], "state"))}
+
+
+def agreement_days(institute: dict, sources_of) -> dict[str, str]:
+    """The day of each cooperation entry that reports a dated agreement: the agreement's own, signed or announced, so that one act
+    has one date under Partners and under Functions; the source may be published later. Matched as in entered_agreements; an entry whose source
+    reports agreements of several days keeps its source's date."""
+    days = {}
+    for claim in institute.get("claims", []):
+        if claim.get("kind") == "function" and claim.get("code") == AGREEMENT_FUNCTION and (quoted := set(sources_of("claims", claim["id"], "text"))):
+            found = {a["date"] for a in institute.get("agreements", []) if a.get("date") and quoted & set(sources_of("agreements", a["id"], "state"))}
+            if len(found) == 1:
+                days[claim["id"]] = found.pop()
+    return days
+
+
+def held_work_dates(institute: dict, entered: frozenset[str] | set[str] = frozenset()) -> dict[str, list[str]]:
     """Dates of credited outputs and signed non-developer agreements, by the function they show.
 
     A reviewed output (one with `functions`, even empty) shows exactly its judged codes; an unreviewed one falls
-    back to its type.
+    back to its type. Agreements that a live entry reports (entered:
+    their IDs, from entered_agreements) are not held back.
     """
     held: dict[str, list[str]] = {}
     for output in institute.get("outputs", []):
@@ -199,15 +221,35 @@ def held_work_dates(institute: dict) -> dict[str, list[str]]:
             for code in codes:
                 held.setdefault(code, []).append(day)
     for agreement in institute.get("agreements", []):
-        if agreement.get("state") == "signed" and agreement.get("counterparty_type") != "developer" and agreement.get("date"):
+        if agreement.get("state") == "signed" and agreement.get("counterparty_type") != "developer" and agreement.get("date") \
+                and agreement.get("id") not in entered:
             held.setdefault(AGREEMENT_FUNCTION, []).append(agreement["date"])
     return held
 
 
-def function_rows(institute: dict, vocabularies: dict, text_sources: dict | None = None) -> list[dict] | None:
+def state_reported(agreement: dict, published: dict[str, str]) -> str | None:
+    """The earliest date of a source quoted for the agreement's state, by which that state was reached; an earlier source
+    on something else, such as an announcement, does not count. published: source ID to date."""
+    return min((published[sid] for sid in agreement.get("citations", {}).get("state", []) if published.get(sid)), default=None)
+
+
+def undated_faults(published: dict) -> list[str]:
+    """A page never says that work goes on, or that an agreement stands, without a date: an active function has a start
+    (function_rows' since; newest names its live entry, dated or not), and an agreement has its own date or a dated source for its state."""
+    dated = {source["id"]: source["published"] for source in published.get("sources", []) if source.get("published")}
+    return [f"{i['id']} functions: {row['code']} is active without a start date; add an entry for its oldest dated work"
+            for i in published.get("institutes", []) for row in i.get("functions") or []
+            if row["value"] in ("activity", "both") and row["newest"] and not row["since"]] + [
+            f"{i['id']} agreement {a['id']}: neither the agreement nor a source quoted for its state has a date"
+            for i in published.get("institutes", []) for a in i.get("agreements", [])
+            if not a.get("date") and not state_reported(a, dated)]
+
+
+def function_rows(institute: dict, vocabularies: dict, text_sources: dict | None = None, entered: frozenset[str] | set[str] = frozenset()) -> list[dict] | None:
     """One row per current code: the bases of the institute's function claims, else not_found or not_coded.
 
-    text_sources maps claim IDs to the sources bound to their text leaves. None when the
+    text_sources maps claim IDs to the sources bound to their text leaves, whose published date dates the entry (the caller puts
+    agreement_days' day there where it applies); entered: entered_agreements. None when the
     dataset defines no function vocabulary. Equal dates retain the authored claim order.
     """
     if not vocabularies.get("function"):
@@ -215,7 +257,7 @@ def function_rows(institute: dict, vocabularies: dict, text_sources: dict | None
     coded = set(institute.get("check", {}).get("functions", {}).get("codes", []))
     claims = [c for c in institute.get("claims", []) if c.get("kind") == "function"]
     dates = {c["id"]: (text_sources or {}).get(c["id"], {}).get("published") for c in claims}
-    held = held_work_dates(institute)
+    held = held_work_dates(institute, entered)
     rows = []
     for code in current_codes(vocabularies):
         matching = [c for c in claims if c.get("code") == code]

@@ -71,6 +71,7 @@ def dist(tmp_path):
     (root / "data/tiny.csv").write_text("id,version\nexample,2\n")
     (root / "llms.txt").write_text(f"# Tracker\n> Published by Example; version 1.2.3, data as of 16 November 2026.\n## Cite as\n{CITATION}\n[Page]({preview.LIVE_URL})\n[Data]({preview.LIVE_URL}data/aisi.json)\n[API]({preview.LIVE_URL}api/v1/index.json)\n")
     (root / "feed.xml").write_text(f'''<feed xmlns="http://www.w3.org/2005/Atom"><id>tag:aisi.accelerate-europe.org,2026:feed</id><title>Tracker</title><link href="{preview.LIVE_URL}feed.xml"/><entry><id>tag:aisi.accelerate-europe.org,2026:release/1.2.3</id><link href="{preview.LIVE_URL}#changes"/></entry></feed>''')
+    (root / "publications.xml").write_text(f'''<feed xmlns="http://www.w3.org/2005/Atom"><id>tag:aisi.accelerate-europe.org,2026:publications</id><title>Publications</title><link href="{preview.LIVE_URL}publications.xml"/><entry><id>tag:aisi.accelerate-europe.org,2026:publication/a/b</id></entry></feed>''')
     (root / "sitemap.xml").write_text(preview.LIVE_URL)
     (root / "robots.txt").write_text("Allow: /\nSitemap: " + preview.LIVE_URL + "sitemap.xml")
     return root
@@ -168,13 +169,14 @@ def test_banner_template_and_all_pages(dist, tmp_path):
     assert 'href="/' not in (out / "404.html").read_text()
 
 
-def test_absolute_urls_and_feed_ids_point_to_frozen_files(dist, tmp_path):
+@pytest.mark.parametrize("name", ["feed.xml", "publications.xml"])
+def test_absolute_urls_and_feed_ids_point_to_frozen_files(dist, tmp_path, name):
     out = tmp_path / "marked"
     transform(dist, out)
     prefix = preview.PREVIEW_URL + f"b/{SHA[:10]}/"
     text = (out / "llms.txt").read_text()
     links = re.findall(r"\((https://[^)]+)\)", text)
-    feed = ET.parse(out / "feed.xml")
+    feed = ET.parse(out / name)
     ns = "{http://www.w3.org/2005/Atom}"
     links += [n.attrib["href"] for n in feed.iter(ns + "link")]
     links += [n.text for n in feed.iter(ns + "id")]

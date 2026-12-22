@@ -55,7 +55,6 @@ def built_state(tmp_path):
       <meta name="twitter:description" content="{description}">
       {agent_files.share_tags(title, name, "Tracker map")}
       {"" if listed else '<meta name="robots" content="noindex">'}
-      <link rel="canonical" href="{address}">
       <link rel="icon" href="{relative("favicon.svg")}">
       <link rel="alternate" type="application/json" href="{api}">
       <link rel="stylesheet" href="{relative("assets/style.css")}?v=123#style">
@@ -361,8 +360,8 @@ def test_a_section_link_reads_as_its_heading(built_state):
 
 
 @pytest.mark.parametrize("extra, fault", [('<details><summary>Quote</summary></details>', None), ('<details><summary>Quotation</summary></details>', "fold label 'Quotation'"),
-                                          ('<details><summary>2 more sources on record</summary></details>', None),
-                                          ('<details><summary>1 more source on record</summary></details>', "hides one record"),
+                                          ('<details><summary>2 more sources</summary></details>', None),
+                                          ('<details><summary>1 more source</summary></details>', "hides one record"),
                                           ('<details><summary>Earlier and other funding records (1)</summary></details>', "hides one record"),
                                           ('<time datetime="2026-08-31">31 Aug 2026</time>', None), ('<time datetime="2026-08-31">Aug 2026</time>', "date 'Aug 2026'"),
                                           ('<time datetime="2026-08">Aug 2026</time>', None), ('<time datetime="2026">31 Aug 2026</time>', "date '31 Aug 2026'")])

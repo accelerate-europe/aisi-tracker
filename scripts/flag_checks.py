@@ -152,7 +152,7 @@ def required_flag_pointers(d: dict) -> set[str]:
         for k, _ in enumerate(access.get("developer_agreements", [])):
             required.update(
                 f"{base}/developer_agreements/{k}/{key}"
-                for key in ("agreement_id", "epoch_model")
+                for key in ("agreement_id", "epoch_model", "provides")
             )
         if access.get("legal_power"):
             required.update(

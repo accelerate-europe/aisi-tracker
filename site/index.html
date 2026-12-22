@@ -30,7 +30,7 @@
  * Headings: each group-row item starts with exactly one h2 above its content at every width. It is never sticky and scrolls away with its item; h3s name content within the item. GROUP_ITEMS is the one wording list for row labels and heading text, including longer forms. Static HTML retains accessible names before scripting; the gate compares every row link and heading with that list, and the palette uses it directly (check_page check_item_headings, check_section_bar). Map keeps its visually hidden h2 and has no group row. The row marks the item at the reading top; at the page end, where a short last item cannot reach it, the last item whose heading is on screen (owner, 2 Dec 2026).
  * View switch: alternative presentations of the same content use two visible, dot-separated text buttons in muted meta type, with an ink marker on the current item, no bold or current text underline, and hover/focus feedback; the switch sits on its own line above the content, aligned to its visible right edge at every width; a named group holds exactly one aria-pressed button, activation keeps focus on that button even when a click does not move focus, and activating the current item leaves the view unchanged.
  * Functions views (owner, 18 Nov 2026, "grouped default, grid one click away"): at every width the section opens on the grouped view, one row per institute with a strip of marks per group; a row expands to list every function found with its status and latest live activity entry, under its group heading; opening the function hides that preview. Every function not found, from all groups, follows in one closing group: the heading "Not found" with the not-found mark, a small grey dot, and an (i) carrying the legend's caveat, then one wrapped, muted run of names in column order; a group with nothing found has no heading, and an institute with nothing coded shows the one line "Functions not yet coded." (owner, 4 Dec 2026; check_page check_functions_phone). The definition is not repeated per institute; it stays on hover in the grid and in How this is coded. The caption-sized view switch above the table reads "By group · All 18 functions", with the count from the vocabulary and the current view marked; the view is the section's state, not the width's, and a link to a target inside the hidden view brings that view. On wider screens the grouped view fills the content column as the grid does: the first column takes its longest name, so no name wraps where the column has room, and the groups share the rest (hub, 18 Nov 2026). As in the grid, a group line runs where each group starts, through the head and every row, and stops at the block bands: each block heading (the status word: Established, Planned and so on, one block per status) is one full-width band between rules, its text left-aligned with no backing, and neither group lines nor a lit column's tint cross it; each label and strip sits left-aligned just after it with the same padding, so a label wraps inside its own column, and the padding reserves a fixed least gap between labels. An expanded row's ground interrupts the lines; the selection bar and the focus ring paint above them. On phones the head, in its px caption size, prints "&" for "and", keeps the first part together and breaks after it, so the labels take two lines alike down to 320; at 360 px and below the head is 1px smaller and the gap and marks a little tighter, as the country names leave no slack (owner, 18 Nov 2026). Without the page script the grid shows and the switch is hidden, as the rows cannot open.
- * Separator dots: no line on the page starts with a separator dot, none ends with one except a value's qualifier line (below), and none between two items on one line is ever hidden. Dot-separated items use separated(), or its saved markup; a trailing qualifier (source caveat, archived copy, source mark, Quote label, function status) follows a sepGap(). The dot is drawn by CSS before each later item, in the room its gap makes, and the line's block clips its start edge just beyond a focus ring, so a dot that lands at a line start is never seen; no script measures lines. The dot is silent to screen readers, except between body names (Partners, Members and the member lists in Institutional set-up), where it is read as a semicolon so two names never run together. A value's qualifier line (.qualifiers) draws each dot after the earlier item instead, so where it wraps the line ends with its dot: qualifiers are short phrases, and without it two of them across a wrap read as one ("adopted / our estimate"). Navigation links follow Navigation below. A function's status reads in its name's line inside the button, so it wraps to the name's start and the selection spans both.
+ * Separator dots: no line on the page starts with a separator dot, none ends with one except a value's qualifier line and a sentence's list of functions (below), and none between two items on one line is ever hidden. Dot-separated items use separated(), or its saved markup; a trailing qualifier (source caveat, archived copy, source mark, Quote label, function status) follows a sepGap(). The dot is drawn by CSS before each later item, in the room its gap makes, and the line's block clips its start edge just beyond a focus ring, so a dot that lands at a line start is never seen; no script measures lines. The dot is silent to screen readers, except between body names (Partners, Members and the member lists in Institutional set-up), where it is read as a semicolon so two names never run together. A value's qualifier line (.qualifiers) draws each dot after the earlier item instead, so where it wraps the line ends with its dot: qualifiers are short phrases, and without it two of them across a wrap read as one ("adopted / our estimate"). A sentence that lists functions (.fn-gaps) does the same. Navigation links follow Navigation below. A function's status reads in its name's line inside the button, so it wraps to the name's start and the selection spans both.
  * Column-head labels: in every table's head, no two labels on one line sit closer than 6 px and none overlaps, at phone and desktop widths, at 110% text and in both themes; the grid's leaning function heads stay apart.
  * Functions table: institute rows in one block per status, headed by the status word (owner, 19 Dec 2026), function columns in vocabulary groups, equal widths and rotated short heads. The page prints each group's label from one constant per group (Testing and science, Rules and standards, Informing government, Ecosystem and adoption; owner, 18 Nov 2026), so a word can be changed in one place; the data keeps the recorded group names (Rules, Ecosystem). Active and both use a dot, assigned a ring; not found is blank in the full table, a search result rather than absence, and where a mark stands for it (the grouped strips and their legend) a small grey dot about 0.6 of the dot, so the three read apart in grayscale and print (owner, 9 Dec 2026). The jurisdiction column stays visible during sideways scrolling. Hover and focus tint the row and its column within each block, stopping at the block bands, with a slanted band behind its head. Columns are evenly spaced with no gutter between groups; a slightly stronger vertical line marks where a group starts, quieter than the selection bar in both themes, and within each block row lines and the row and column tint run through unbroken, stopping at the block bands; a group label longer than its own tracks takes a second line (owner, 18 Nov 2026). Each group has a leaning boundary and an underline at its label, meeting the upright body rules at the head rule; the shared head height follows the head type, leaving at least --sp-1 above every head tip. No upright rule crosses the head zone, and labels paint above the hover flag and boundaries. Quotes and sources open on demand below the selected institute. A cell's popover (owner, 16 Dec 2026, item 21) shows on hover and keyboard focus, one at a time, drawn when it opens: the institute and function, the mark and word with the date, and the first entry the state page lists with its source number, or for a blank cell "Not found" and the function's definition; a pointer passes through it, Escape and leaving close it, and a click or Enter opens the full entry below the row, which ends with "Open on the state page" while the state pages are listed (a link in the popover could not be reached, as the pointer passes through it). On touch a tap opens the full entry directly, and a blank cell's tap shows its popover. Blank cells are no tab stops (about 150 of them would bury the marked cells in the tab order); a screen reader hears "not found" in each, and the column head's tip gives the definition. A grid with arrow-key movement would let the keyboard reach them too: after launch. A state page's EU comparison uses the same popover on the Office's status word (dotted, a term's cue), saved in a template beside the word, since a state page runs without the data; it names the entry's source by title, as the Office's sources are numbered on its own page.
  * Selection: every open function cell, grouped Functions or Funding row, function within a card, and selected search or palette row has a start-edge bar at least --rule-strong wide in --focus, the page ink, at least 3:1 against its adjacent ground. No selected state draws a full outline. A selected option takes --highlight-fill; an open row shares its panel's lighter ground, --selection-detail-ground, also under the pointer, and meets it without a gap or dividing outline (owner, 21 Dec 2026). Keyboard focus keeps a separate visible ring, which a pointer click never draws; a function's ring includes its status, and search/palette focus stays in the input.
@@ -103,7 +103,7 @@
  * Off-screen sections: a switch of theme repaints only what is near the viewport. The sections that hold most of the page (Funding and staff, Europe, The world), and within them each card row, skip style and paint while off-screen, at the size they last rendered, so scrolling, anchors and the restored scroll position land as without it. Funding rows remain in the shared subgrid without layout or paint containment; their section still skips off-screen (check_page check_funding_layout_states).
  * Page shell: the main page, Method, API index, 404 and preview root pages each carry AE's wordmark in the head and footer, linked to https://accelerate-europe.org/ and using the markup in scripts/wordmark.py. Method puts its wordmark row above the section bar. The API index loads Inter from the site's assets; recovery and preview root pages use the system fallback in --head so their wordmarks work without relative font paths. Preview notices keep their own band.
  * Theme parity: control fill, control border, selection and hairlines keep a similar contrast step from the ground in light and dark; floating surfaces (paper) are exempt.
- * Highlight: the current item in a list or menu (the selected or hovered search suggestion, palette option or download menu item; a hovered or keyboard-focused Funding row, grouped Functions row, function button, table row or download) takes the neutral --highlight-fill (paper mixed with ink), as do the theme toggle on hover or focus and an open region panel (owner, 10 Dec 2026, sweep finding 1; a Functions row's list item carries it, as its button lies under its cells; check_page check_highlight_tint), at least 1.17:1 from the paper in both themes and within 0.1 of the other theme's step, with every text on it at least 4.5:1; boxed buttons (.btn, other than the theme toggle) and pressed states keep --selected-fill (check_page check_highlight_fill).
+ * Highlight: the current item in a list or menu (the selected or hovered search suggestion, palette option or download menu item; a hovered or keyboard-focused Funding row, grouped Functions row, function button, table row or download) takes the neutral --highlight-fill (paper mixed with ink), as does the theme toggle on hover or focus; an open region panel takes the lighter --selection-detail-ground, as every opened row and its panel does (Selection) (owner, 10 Dec 2026, sweep finding 1; a Functions row's list item carries it, as its button lies under its cells; check_page check_highlight_tint), at least 1.17:1 from the paper in both themes and within 0.1 of the other theme's step, with every text on it at least 4.5:1; boxed buttons (.btn, other than the theme toggle) and pressed states keep --selected-fill (check_page check_highlight_fill).
  * Controls: boxed only when standalone (toolbar, filters, menus): they share height, radius, border and focus; neutral fill, quiet neutral selection. Controls inside content (table headers, list extensions, disclosures) take the context's type and colour, with hover/focus feedback.
  * Table header: label-role text aligned with the cell padding, one strong rule under the header; every sortable head shows its arrow at all widths (no hover-only cue), smaller than the label and in the quieter --link-line tone, with the active column's ↑ or ↓ in full ink; underline on hover/focus; still buttons.
  * Floating surfaces: tooltips and menus share paper fill and small radius; menus keep the hairline border (--line, #E0D9D0 in light) and pop shadow, while tooltips follow Tooltip cues. Offset from their trigger by the smallest gap; a tooltip stays while the pointer crosses to it or rests on it and scrolls within the window's height (check_page check_access_fixes); a value mark's tooltip opens below the whole value, never over its later lines.
@@ -115,14 +115,14 @@
  * Filters: the table's Status select defaults to Has or considers one (every status except none identified); the count line reads "N of M states", or "N of M states and territories" while a territory is tracked; All includes every tracked state and territory.
  * Hero: the wordmark row, section bar and title block share one full-width --surface band, with content in the page measure; the sticky section bar keeps that colour. The band ends after the title block, and the first section sits on --ground. Method shares the head and footer bands. Title and quiet update date with the linked version ("Updated 4 Nov 2026 · v1.0.2"); the Atom feed of developments, publications and releases (feed.xml) is a head alternate link and linked from Developments, Publications, the footer and Data; no lede line; the first screen follows: Headline (only the counts bold, with their "of" and "more": "11 of 193", "5 more", as the owner's mock), Region chips beside the search, then Map and Region list (legend names only, their short definitions on hover, focus or tap); one map view, no population view.
  * Developments: the first item in News; its heading follows Headings. Entries at every width have a small, muted, normal-weight, single-line "date · states" label, then the sentence at body size and colour on the same left edge. A work's quoted title, here and in a map record's Latest, links to its document (published.work_link: a PDF, arXiv or DOI copy first, else its first document source) and that source carries no number (Citation links; owner, 6 Dec 2026). Ten entries, three open; earlier entries behind the control at the list's end, followed by the foot row: the feed symbol with "Feed", then the download icon at the right end (Downloads; check_page check_news_layout).
- * Publications: the item after Developments in News; its heading follows Headings. Credited outputs, ordered by credit date newest first, then institute display name, title, institute ID and lineage lexically ascending. Five entries stay open; a counted fold holds the earlier outputs within 30 days before the newest credit date when there are two or more of them (one shows with the five; Folds). Partial dates enter that fold only when their whole range fits before the earliest possible newest date; the first five are kept regardless of age. Each entry shares the Developments dateline, date then institute display name, with the title below linking to its first source; an output that credits the institute as a named contributor names that source's publisher instead, then ", with " and the institute's short form (owner, 3 Dec 2026: never the crediting institute as byline), unless the institute published it itself; the feed entry's title uses the same name; a title in another language shows the English title its own document records, the one the Developments line uses, alone, in summary text (Naming); long names wrap on phones. The heading's (i) defines the list in at most two sentences (Tooltip cues); no dotted heading word and no introduction. The list ends with its fold control and foot row (Downloads).
+ * Publications: the item after Developments in News; its heading follows Headings. Credited outputs, ordered by credit date newest first, then institute display name, title, institute ID and lineage lexically ascending. Five entries stay open; a counted fold holds the earlier outputs within 30 days before the newest credit date when there are two or more of them (one shows with the five; Folds). Partial dates enter that fold only when their whole range fits before the earliest possible newest date; the first five are kept regardless of age. Each entry shares the Developments dateline, date then institute display name, with the title below linking to the work itself (its own document of that title, else its first own document, else its first source); an output that credits the institute as a named contributor names its first source's publisher instead, then ", with " and the institute's short form (owner, 3 Dec 2026: never the crediting institute as byline), unless the institute published it itself; the feed entry's title uses the same name; a title in another language shows the English title its own document records, the one the Developments line uses, alone, in summary text (Naming); long names wrap on phones. The heading's (i) defines the list in at most two sentences (Tooltip cues); no dotted heading word and no introduction. The list ends with its fold control and foot row (Downloads), whose left end links to every publication on a page of its own (publications.html; owner, 22 Dec 2026): each work once with all its institutes, by month, newest first, the original title under its English one, the whole list open in the saved page; the filters (institute, kind, title search) need the script and keep their state in the address, so an institute's page links to its own part. Its feed lists the same works (scripts/publications_page.py, display.publication_works).
  * Download placement: a download control ends at its container's right content edge, within 1px: the section foot, card foot (full and mini), Data file row, menu or palette row. Full cards and mini cards link to the state's API file, labelled "JSON, for scripts and research". Data, menu and palette downloads are full-width text rows; their text and Data's leading symbol stay in reading order inside that row. The compact map record has no download; its Full record link reaches the card (check_page check_state_download_buttons).
  * Focus: one style, the neutral --highlight-fill tint: keyboard focus on a text control other than the wordmark (link, text button, disclosure, tooltip term or value; table headers keep their label underline and ring) shows the tint behind it and a 2px underline in --focus, the page ink (the tint alone is under 3:1 on the ground; the underline is at least 3:1 in both themes); the wordmark uses only an ink outline; a region tab shows the tint alone, as its underline means selected (owner, 5 Nov 2026), and so do the current section or group link and a download row, which keep their own marker (sweep finding 16); boxed controls (buttons, fields) keep their own edge; a heading or other non-control target that a section bar, group row, anchor or palette jump focuses (the Definition paragraph too) shows no ring, only the tint, fading after about 1.5s where motion is allowed; forced colours keep a system outline (check_page shared_links).
  * Arrival: a card reached by a link (the record beside the map, table row or shared link) takes the --highlight-fill tint, as a jumped-to heading does, and no outline; every jump (section bar, group rows, palette, in-page link) lands through one function, which focuses the card or heading and so gives it the tint (check_page shared_links); the tint lasts while it is the target, also after the page script takes over, and the card takes keyboard focus; arrival opens only the fold that holds the target (Folds, part 4); motion only adds a brief stronger neutral tint settling into the tint (owner, 5 Nov 2026). A jumped-to heading's tint hugs its text, whatever sits beside it (an (i) stays outside), the map record's name included; a paragraph keeps its block (10 Dec 2026, on the owner's note of an inconsistency; check_page check_arrival_tint_width).
  * Disclosures: a control that extends a list with more of the same items sits after the list and keeps its place there ("Show earlier (N)", the same in both states as its mark changes from + to −); a control that reveals different content (sources, records, method) sits after what it explains, at the end of its block: a card's counted Sources control or a section's foot row. Grouped Functions and Funding use the whole row as the control for records immediately beneath it; Funding retains its native records fold without the page script (owner, 19 Nov 2026).
  * Fold forms (owner, 4 Dec 2026, "Two forms", "make both folding and unfolding visually consistent"): a fold inside a block is an inline fold, its label in muted meta with the fold mark right after it (Quote, N sources, Show earlier (N), The N partners, How this is coded or chosen); a fold whose summary is a whole row is an accordion row, its heading, any count in muted ink and the fold mark at the far right (Version history, the Method fold (owner, 4 Dec 2026), the region panels, mini cards, and the grouped Functions and Funding rows, whose fold mark has its own narrow track). At 360px and narrower the phone Functions rows have no fold mark, as their columns leave no room; the row stays a button with aria-expanded and keeps its open-row highlight (owner, 4 Dec 2026). Counts read "N noun" in muted ink, never in parentheses, except a fold of records, whose label ends in its count in parentheses ("Show earlier publications (60)"; owner, 16 Dec 2026, item 60), and the related-bodies lists after their first three ("Other AI Act bodies (13)", "Other bodies (4)"; owner, 16 Dec 2026, item 60); "N of M" only where a filter or a part shows a subset of a whole. Every fold has one look (owner, 14 Dec 2026): + while closed and − while open, drawn in one square box that is neither moved nor turned, so the mark keeps its place, and no mark animates its change (owner, 10 Dec 2026, sweep finding 11). A select keeps its small arrow: it is no fold. The world table's Show all resets a filter and stays a link in link style (check_page check_fold_forms).
  * Toggle rows (owner, 16 Dec 2026, item 43): a record's toggles ("Source statement", "Note on this record") sit side by side on one row, each keeping its target; what they open stacks under the row in toggle order, and on a narrow screen the second wraps with the stacked spacing. A list of folds (the chart's records) is no record and keeps one per line.
- * Folds (owner, 18 Nov 2026, "one rule, all four"): (1) a source list of more than three sits behind a counted fold, "N sources", and lists only the sources cited in the part it belongs to (a funding row's records number their own sources); three or fewer may stay open. (2) A fold's label names what is inside and carries a count whenever it hides a list ("Funding and staff records", "The 13 partners", "The 4 members", "About" and the name for a single body, "Version history" with its muted "14 versions"). A fold of time-ordered records reads "Show earlier X (n)", the count last ("Show earlier steps (3)", "Show earlier entries (5)", "Show earlier publications (60)", "Show earlier (7)" in News); it hides at least two records (owner, 16 Dec 2026, item 60). (3) A list of like items shows three, then a counted control or "and N more" when two or more would be hidden (the AI Act authorities with role sentences of their own, Other bodies, the Members and Partners lines); How we checked shows its first three paragraphs and folds the later searches behind "N earlier searches"; nothing is cut without a count. Publications uses its own five-entry limit (Publications). One rule for every counted fold of like records (owner, 17 Dec 2026), among them Publications, Developments, How we checked, a state page's earlier and other funding or staff records and its sources on record: a fold appears only when it hides two records or more; with one, that one shows. A row's evidence fold, which holds one function's own entries, is not a list fold. (4) Every fold starts closed; a link opens the fold that holds its target, and the folds around it, and no other; a fold the reader opened stays open while they are on the page. (5) A fold adds content beyond its line: at least three new content words, a new number, a figure, a link with a new content word or destination, or a button or other control with a new content word. A control that only repeats the line's words adds nothing, whatever it opens; put those links on the line itself. Compare a summary or block-level button with its own text; an inline control shares its line's surrounding text, excluding other blocks (check_page check_fold_value); reading a sweep also judges whether that addition is useful (docs/release.md#reading-a-sweep).
+ * Folds (owner, 18 Nov 2026, "one rule, all four"): (1) a source list of more than three sits behind a counted fold, "N sources", and lists only the sources cited in the part it belongs to (a funding row's records number their own sources); three or fewer may stay open. (2) A fold's label names what is inside and carries a count whenever it hides a list ("Funding and staff records", "The 13 partners", "The 4 members", "About" and the name for a single body, "Version history" with its muted "14 versions"). A fold of time-ordered records reads "Show earlier X (n)", the count last ("Show earlier steps (3)", "Show earlier entries (5)", "Show earlier publications (60)", "Show earlier (7)" in News); it hides at least two records (owner, 16 Dec 2026, item 60). (3) A list of like items shows three, then a counted control or "and N more" when two or more would be hidden (the AI Act authorities with role sentences of their own, Other bodies, the Members and Partners lines); nothing is cut without a count. Publications uses its own five-entry limit (Publications). One rule for every counted fold of like records (owner, 17 Dec 2026), among them Publications, Developments, a state page's earlier and other funding or staff records and its sources on record: a fold appears only when it hides two records or more; with one, that one shows. A row's evidence fold, which holds one function's own entries, is not a list fold. (4) Every fold starts closed; a link opens the fold that holds its target, and the folds around it, and no other; a fold the reader opened stays open while they are on the page. (5) A fold adds content beyond its line: at least three new content words, a new number, a figure, a link with a new content word or destination, or a button or other control with a new content word. A control that only repeats the line's words adds nothing, whatever it opens; put those links on the line itself. Compare a summary or block-level button with its own text; an inline control shares its line's surrounding text, excluding other blocks (check_page check_fold_value); reading a sweep also judges whether that addition is useful (docs/release.md#reading-a-sweep).
  * Command palette: Cmd+K on a Mac, Ctrl+K elsewhere, and "/" outside a text field open one modal dialog over the page, without moving it (a floating surface, wider than a menu, fading in only): the page's search field, then rows grouped under small muted labels, States and territories (status mark and region, as the map search), Sections (the Anchors), Regions (as the tabs) and Actions (the two theme states other than the current one, each its own row, the full JSON and states CSV downloads, copy the citation); a row's search words name only where it goes, so a typed "light" never offers a row that leads elsewhere; an empty field lists Sections and Regions first; the matcher ignores case and accents and ranks a name's start, a word's start, an institute's name, short form or former name (marked formerly), then text inside, one ranking shared by both searches; unmodified arrows, Home, End and Enter (never during input-method composition) work it without the mouse, the hovered or current row takes --highlight-fill, focus stays in the field and Esc returns it to where it was; a quiet ⌘K (or Ctrl K) hint at the map search's right end, none on touch screens and phones; a state's page has the same dialog and keys and no visible opener, its rows the commands that apply there (one command list says which page each belongs to): On this page (the page's sections), Actions (this record's JSON, Suggest a correction, the theme rows, copy the citation, the link back, Full method, Follow news), Main page (the Anchors, as links to the tracker's page) and States and territories (every other state, each to its own page), the last two from one small file fetched when the palette first opens; filters, the map's regions, the table and the full downloads stay on the tracker's page; without scripting nothing shows.
  */
 /* Fonts: Inter and Source Sans 3, vendored under assets/fonts (SIL OFL 1.1, assets/LICENSES.txt) in the subsets and weights Google Fonts serves, so the page loads nothing from another origin. */
@@ -280,8 +280,8 @@ a:where(:not(.wordmark)):focus-visible { text-decoration-color: currentColor; }
 .quiet-links :is(a, .g) { text-decoration-line: none; }
 .quiet-links :is(a:not(:has(> abbr.g:only-child)), .g):focus-visible, .quiet-links a:focus-visible > abbr.g:only-child { text-decoration-line: underline; } /* a link that is one term shows only the term's dotted line */
 @media (hover: hover) { .quiet-links :is(a:not(:has(> abbr.g:only-child)), .g):hover, .quiet-links a:hover > abbr.g:only-child { text-decoration-line: underline; } } /* a link that is one glossary term keeps only the term's dotted line, not two lines */
-:is(.correction, .popover a):focus-visible { color: var(--ink); text-decoration-line: underline; }
-@media (hover: hover) { :is(.correction, .popover a):hover { color: var(--ink); text-decoration-line: underline; } }
+:is(.correction, .source-more, .popover a):focus-visible { color: var(--ink); text-decoration-line: underline; }
+@media (hover: hover) { :is(.correction, .source-more, .popover a):hover { color: var(--ink); text-decoration-line: underline; } }
 a, abbr.g { position: relative; } /* the anchor of the hit area below */
 a::before, .cite-group::before, abbr.g::before { content: ""; position: absolute; inset-inline: 0; top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
 /* Inline source links use their text boxes, so tight meta lines cannot steal clicks; the correction link has its own line (.source-after, one hit tall), so it keeps the full hit box. */
@@ -295,10 +295,11 @@ li:has(> .reread-tail), .inline-links:has(> .reread-tail) { position: relative; 
 .sep-gap { word-spacing: calc(2 * var(--sep-reach) - .25em); } /* the room is the space itself: it hangs at a line end and collapses at a line start, so it never pushes an item in */
 .sep-gap + :is(.meta-item, .trailing-qualifier)::before, .sep-gap + .quote-inline > summary > .trailing-qualifier::before { content: "·" / ""; display: inline-block; width: var(--sep-box); margin-inline: calc(-.5 * var(--sep-box)); text-align: center; position: relative; inset-inline-start: calc(-1 * var(--sep-reach)); color: var(--muted); }
 :is(.partners, .member-names, .group-note) > .sep-gap + .meta-item::before { content: "·" / ";"; } /* a list of body names: the dot is spoken as a pause, so two names never read as one */
-.qualifiers > .sep-gap + .meta-item::before { content: none; } /* a qualifier line: the dot follows the earlier item instead, so a wrap ends the line with it */
-.qualifiers:has(> .sep-gap) { padding-inline-end: calc(var(--sep-reach) + .5 * var(--sep-box)); } /* room for a dot that ends a wrapped line, inside the box so it never scrolls a panel sideways */
-.qualifiers > .meta-item:has(+ .sep-gap) { position: relative; }
-.qualifiers > .meta-item:has(+ .sep-gap)::after { content: "·" / ""; position: absolute; inset-inline-start: 100%; bottom: 0; width: var(--sep-box); margin-inline-start: calc(var(--sep-reach) - .5 * var(--sep-box)); text-align: center; color: var(--muted); }
+:is(.qualifiers, .fn-gaps) > .sep-gap + .meta-item::before { content: none; } /* a qualifier line, or a sentence's list of functions: the dot follows the earlier item instead, so a wrap ends the line with it */
+:is(.qualifiers, .fn-gaps):has(> .sep-gap) { padding-inline-end: calc(var(--sep-reach) + .5 * var(--sep-box)); } /* room for a dot that ends a wrapped line, inside the box so it never scrolls a panel sideways */
+:is(.qualifiers, .fn-gaps) > .meta-item:has(+ .sep-gap) { position: relative; }
+:is(.qualifiers, .fn-gaps) > .meta-item:has(+ .sep-gap)::after { content: "·" / ""; position: absolute; inset-inline-start: 100%; bottom: 0; width: var(--sep-box); margin-inline-start: calc(var(--sep-reach) - .5 * var(--sep-box)); text-align: center; color: var(--muted); }
+.fn-gaps > .meta-item:has(+ .sep-gap)::after { content: "·" / ";"; } /* the dot is spoken as a pause, so two names never read as one */
 :not(summary, .inline-links, .partners):has(> .meta-item, > .trailing-qualifier, > .quote-inline), :has(> :is(.inline-links, .partners) > :is(.meta-item, .trailing-qualifier)) { clip-path: inset(-100vh -100vw -100vh calc(-1 * var(--ring-reach))); } /* an inline parent would clip to its first line, so its block clips */
 .status-phrase { white-space: nowrap; }
 a.archive { color: var(--muted); text-decoration-color: currentColor; }
@@ -628,7 +629,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .regions { display: flex; flex-direction: column; }
 .region-divider { border: 0; border-top: var(--rule) solid var(--line); margin: var(--sp-2) 0; }
 .region { padding: 0 var(--sp-3) var(--sp-2); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
-.region.open { --underline-colour: currentColor; background: var(--highlight-fill); box-shadow: inset var(--rule-strong) 0 var(--ink); }
+.region.open { --underline-colour: currentColor; background: var(--selection-detail-ground); box-shadow: inset var(--rule-strong) 0 var(--ink); }
 .region-head { font: var(--type-label); display: flex; align-items: first baseline; gap: var(--sp-2); width: 100%; min-height: var(--control); padding: var(--sp-2) 0; background: none; border: 0; color: var(--ink); cursor: pointer; text-align: left; }
 .region-head .rname { flex: 1; }
 .region-head:focus-visible .rname { text-decoration-line: underline; text-underline-offset: var(--underline-offset); }
@@ -637,7 +638,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .region-head .rcount { font: var(--type-meta); color: var(--muted); display: inline-flex; align-items: first baseline; gap: var(--sp-1); font-variant-numeric: tabular-nums; }
 .region-head .chev { flex: none; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; print-color-adjust: exact; align-self: center; margin-inline: var(--sp-1); } /* the fold mark: + when closed */
 .region.open .region-head .chev, .region-world .region-head[aria-pressed="true"] .chev { background: var(--fold-minus); }
-.region-world:has(.region-head[aria-pressed="true"]) { --underline-colour: currentColor; background: var(--highlight-fill); box-shadow: inset var(--rule-strong) 0 var(--ink); }
+.region-world:has(.region-head[aria-pressed="true"]) { --underline-colour: currentColor; background: var(--selection-detail-ground); box-shadow: inset var(--rule-strong) 0 var(--ink); }
 .region-brief { font: var(--type-meta); color: var(--ink); margin: calc(-1 * var(--sp-1)) 0 0; }
 .region-brief .linkbtn { color: var(--ink); }
 .region-brief .linkbtn:focus-visible { color: var(--ink); }
@@ -740,6 +741,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .quote-original, .quote-anchor > .anchor-copy { display: block; margin-top: var(--sp-1); } /* the translated quote's original, muted, below it (Naming) */
 .srcs ol { padding-left: 0; list-style-position: inside; } /* markers stay inside the panel; wrapped source text shares its left edge */
 .two > .prose-panel > ul { padding-left: 0; list-style-position: inside; } /* narrative items start on the shared text axis, including their markers */
+.source-more { display: block; font: var(--type-meta); color: var(--muted); width: fit-content; min-height: var(--hit); margin-top: var(--sp-1); } /* the gap keeps its text, taller than its line, off the correction link's hit area */
 .correction { color: var(--muted); display: inline-block; width: fit-content; min-height: var(--hit); }
 .cards.minis { --columns: 1; gap: 0; }
 .card.mini { gap: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
@@ -1209,6 +1211,7 @@ summary.dl-text { list-style: none; } summary.dl-text::-webkit-details-marker { 
 @media (hover: hover) { .section-dl:hover { color: var(--ink); } }
 .feed-link { display: inline-flex; align-items: center; gap: var(--sp-2); font: var(--type-meta); min-height: var(--hit); }
 .section-foot .popover { top: auto; bottom: calc(100% + var(--sp-1)); }
+.all-publications { display: inline-flex; align-items: center; font: var(--type-meta); min-height: var(--hit); }
 .feed-link.ico::before, .foot-feed.ico::before { color: var(--muted); }
 .foot-feed { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--hit); margin-block: calc((1lh - var(--hit)) / 2); } /* the hit height without a taller line */
 
@@ -1475,7 +1478,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     <h2 id="publications">Publications</h2><div class="section-body">
     <ol class="development-list quiet-links" id="publication-list"></ol>
     <button type="button" class="list-more" id="publications-more" aria-controls="publication-list" aria-expanded="false" data-tip="Earlier publications from the 30 days before the newest listed credit date" hidden></button>
-    <div class="section-foot news-links"><span class="section-foot-actions"><a class="standalone feed-link ico i-feed" id="publications-feed" href="feed.xml" data-tip="Atom feed of developments, publications and releases, for a feed reader">Feed</a><a class="standalone section-dl dl-text" id="publications-download" href="data/outputs.csv" download="outputs.csv" data-tip="Publications as CSV, the full output catalogue"><span class="vh">Download publications (CSV)</span><span class="dl-format" aria-hidden="true">CSV</span></a></span></div>
+    <div class="section-foot news-links"><a class="standalone all-publications" id="publications-all" href="publications.html">All publications</a><span class="section-foot-actions"><a class="standalone feed-link ico i-feed" id="publications-feed" href="feed.xml" data-tip="Atom feed of developments, publications and releases, for a feed reader">Feed</a><a class="standalone section-dl dl-text" id="publications-download" href="data/outputs.csv" download="outputs.csv" data-tip="Publications as CSV, the full output catalogue"><span class="vh">Download publications (CSV)</span><span class="dl-format" aria-hidden="true">CSV</span></a></span></div>
   </div></section>
 
   </div>
@@ -1587,13 +1590,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     notDesignated: "Not designated.", // a closest body's activity line opens with the designation state
     activeIn: "Active in", more: function (n) { return "and " + n + " more"; }
   };
-  var HOW_WORDS = { title: "How we checked", earlier: function (n) { return n + (n === 1 ? " earlier search" : " earlier searches"); } };
+  var HOW_WORDS = { title: "How we checked" };
   // Check lines (principle): one label for a check date wherever it shows, and the date with its relation in words.
   var CHECK_WORDS = { full: "Last full check", broad: "Multi-state search" };
   function checkLabel(j) { return j.check.method === "broad_search" ? CHECK_WORDS.broad : CHECK_WORDS.full; }
   function checkDated(j) { return dated(j.check.last_checked, j.check.method === "broad_search" || j.check.last_checked_basis !== "recorded_full_check" ? "by" : ""); }
   function checkLine(node, j) { node.appendChild(document.createTextNode(checkLabel(j) + ": ")); node.appendChild(checkDated(j)); return node; }
-  var HOW_SHOWN = 3; // Generated notes order: full check, next check when shown, searches newest first (authored order for ties); only earlier searches fold. The gate holds this limit.
   // Status definitions, short: the map legend shows each once, the full text is in Method.
   var SHORT = { established: "Created or designated by government.", planned: "Adopted by government, not yet created.", proposed: "Formally proposed, approval pending.", exploring: "Being studied or drafted, or recommended by an advisory commission.", none_identified: "No decision, plan, proposal or study found." };
   var ORDER = ["established","planned","proposed","exploring","none_identified"];
@@ -2226,12 +2228,18 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var det = el("details", "srcs"), summary = el("summary", "source-footer-line");
       summary.appendChild(count); det.appendChild(summary); det.appendChild(sourceList(order, S, true));
       if (tail) det.appendChild(tail);
+      if (j.more_sources && PAGES_LISTED) det.appendChild(moreSourcesLink(j)); // on its own line, as two full hit boxes in one wrapped line would stretch it
       foot.appendChild(det);
     } else {
       var line = el("div", "source-footer-line"); line.appendChild(count); foot.appendChild(line);
       if (tail) foot.appendChild(tail);
     }
     return foot;
+  }
+  // The state's page lists the sources of what only it draws; the card says how many they are.
+  function moreSourcesLink(j) {
+    var a = el("a", "source-more", j.more_sources + (j.more_sources === 1 ? " more source" : " more sources") + " on the " + j.name + " page");
+    a.href = j.page_path + "#sources"; return a;
   }
   // The repository's correction issue form (.github/ISSUE_TEMPLATE/correction.yml); card links prefill its title and State or institute field.
   function correctionUrl(m) { return m.repository + "/issues/new?template=correction.yml"; }
@@ -2541,6 +2549,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Originals by layer (Naming, owner, 4 Dec 2026): summary text is English only, with no hover; the detail layer
   // (source lists, the quote fold, the citation popover) shows the English, then the original muted, in its language.
   function originalNote(text, lang) { var o = el("span", "original small", text); if (lang) o.lang = lang; return o; }
+  // A source's original title beside its English one; a bilingual title gives only the part the English does not repeat.
+  function originalTitle(src) { return originalNote(src.title.replace(" / " + src.title_en, ""), src.language); }
   // Institute name, linked to its official website when it has one.
   function instName(inst) {
     var label = DISPLAY_NAME[inst.id], original = inst.name_local !== label ? inst.name_local : null;
@@ -2783,7 +2793,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     return index;
   }
-  var CLAIM_INDEX = {}, SOURCE_INDEX = {}, LEAD_INS = {};
+  var CLAIM_INDEX = {}, SOURCE_INDEX = {}, LEAD_INS = {}, ENTRY_DAYS = {};
   // A function entry's quote names its source beneath it (owner, 17 Dec 2026, answers 70 to 73): the title in English and the
   // publisher; the date only for a quote from another source than the entry's own, whose date the entry's line already gives.
   function quoteSourceLine(s, dated) {
@@ -2811,7 +2821,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           // After a translated quote's muted original (a block), the copy's title takes its own line, so no line of the anchor spans that block.
           var holder = a.gloss ? line.appendChild(el("span", "anchor-copy")) : line;
           holder.appendChild(document.createTextNode(holder === line ? " (" : "(")); holder.appendChild(title);
-          if (named.title_en) { holder.appendChild(document.createTextNode(" ")); holder.appendChild(originalNote(named.title, named.language)); }
+          if (named.title_en) { holder.appendChild(document.createTextNode(" ")); holder.appendChild(originalTitle(named)); }
           holder.appendChild(document.createTextNode(")"));
         }
         block.appendChild(line);
@@ -2950,7 +2960,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var id = line.id, src = line.src, full = line.full, shown = line.shown, publisher = line.publisher, li = el("li"); li.dataset.sourceId = id;
       var a = el("a", "standalone source-title", shown); a.href = sourceHref(src); li.appendChild(a);
       if (shown !== full) { a.setAttribute("aria-label", full); a.dataset.tip = full; } // a cut title keeps its full form as name and hover
-      if (src.title_en) { li.appendChild(document.createTextNode(" ")); li.appendChild(originalNote(src.title, src.language)); } // a source list is the detail layer: English, then the original muted (Naming)
+      if (src.title_en) { li.appendChild(document.createTextNode(" ")); li.appendChild(originalTitle(src)); } // a source list is the detail layer: English, then the original muted (Naming)
       else if (src.language && src.language !== "en") a.lang = src.language; // the page is lang="en"
       if (publisher) li.appendChild(document.createTextNode(", " + publisher));
       if (src.published) { li.appendChild(document.createTextNode(", ")); li.appendChild(dated(src.published)); }
@@ -3347,7 +3357,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // None-identified entries (principle: None-identified entries): the closest body; the AI Act authorities in one group, by role (authorityRoles); other bodies.
   var ROLE_ORDER = ["single_point_of_contact", "market_surveillance", "notifying"];
   var AI_ACT_GROUP = "AI Act authorities";
-  var STAGE_LINE = { planned: "Planned.", proposed: "Proposed.", under_study: "Under study." }; // an existing body has no stage line, and no body a reason (owner, 15 Nov 2026)
+  var STAGE_LINE = { planned: "It is planned and not yet set up.", proposed: "It is proposed and not yet set up.", under_study: "It is under study and not yet set up." }; // an existing body has no stage line, and no body a reason (owner, 15 Nov 2026)
   // Folds, part 3 (owner, 18 Nov 2026): a list of like items shows three, then folds the rest behind a counted control when two or more
   // would be hidden; a fold for one item would hide no more than its own line. Nothing is cut without a count.
   var LIST_SHOWN = 3;
@@ -3375,7 +3385,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function authorityStatus(b, bases) {
     var step = b.designation_step;
     return b.designation_state === "designated" ? ("designated by " + (bases[b.designation_basis] || "an act")).replace(/ /g, "\u00a0")
-      : b.designation_state === "proposed" ? "proposed" + (step ? ", " + step.text + " on " + nonbreakingDates(fmtDate(step.date)) : "") : "designation not yet identified";
+      : b.designation_state === "proposed" ? "proposed" + (step ? ", " + step.text + " on " + nonbreakingDates(fmtDate(step.date)) : "") : "designation not found";
   }
   // The AI Act authorities by role (owner, 21 Dec 2026), the one form for cards and state pages: a line per role names its bodies. How they
   // are designated stands once after the role where it is the same for all, else after the bodies it holds for; their sources likewise.
@@ -3462,7 +3472,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var rest = others.filter(function (b) { return b.kind !== "ai_act_authority"; });
     if (rest.length) {
       var restParts = shownAndHidden(rest.map(function (b) { return item(b.name_en || b.name, null, [b.role], b.display.source_links, b.id); }));
-      groups.push(bodyGroup("Other bodies", restParts[0], restParts[1], "Other bodies (" + restParts[1].length + ")"));
+      var differs = groups.some(function (g) { return !STATE_PAGES || !/\bclosest\b/.test(g.className); }); // a state page moves the closest body to its own section
+      var other = groups.push(bodyGroup("Other bodies", restParts[0], restParts[1], "Other bodies (" + restParts[1].length + ")")) - 1;
+      // "Other" needs something to differ from: alone, the group takes the section's name on a card and no label under a state page's heading.
+      if (!differs) { var lone = groups[other].firstElementChild; if (STATE_PAGES) lone.remove(); else lone.textContent = "Related bodies"; }
     }
     return groups;
   }
@@ -3473,14 +3486,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var generated = (j.notes || "").split(/\n\s*\n/).map(function (text) { return text.trim(); }).filter(Boolean);
       if (!generated.length) return null;
       var block = el("div", "how"); block.appendChild(el("p", "gl", HOW_WORDS.title));
-      var open = foldOpen(generated.length, HOW_SHOWN);
-      generated.slice(0, open).forEach(function (text, n) { block.appendChild(el("p", "running-text", prose(text))); });
-      if (generated.length > open) {
-        var earlier = el("details", "more quiet how-earlier");
-        earlier.appendChild(el("summary", null, HOW_WORDS.earlier(generated.length - open)));
-        generated.slice(open).forEach(function (text) { earlier.appendChild(el("p", "running-text", prose(text))); });
-        block.appendChild(earlier);
-      }
+      generated.forEach(function (text) { block.appendChild(el("p", "running-text", prose(text))); });
       return block;
     }
     var langs = null, paragraphs = [];
@@ -3569,7 +3575,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         // A named head's note (the UK's two directors) is a quiet line under the name, with its own source; a not published head's note is the search log, never shown (owner, 1 Dec 2026).
         if (headValue && hn && hn.state === "stated" && hn.notes) { var headNote = el("span", "small qualifiers head-note value-aside", hn.notes), noteIds = fieldCitations(hn, ["notes"]); if (noteIds.length) headNote.appendChild(cite(noteIds)); headValue.appendChild(headNote); }
       };
-      steps.Board = function () { if (STATE_PAGES && inst.board) row("Board", el("span", null, prose(inst.board.name + ": " + inst.board.text)), fieldCitations(inst.board, ["name", "text"])); };
+      steps.Board = function () { if (STATE_PAGES && inst.board) row("Board", el("span", null, prose((inst.board.text.indexOf(inst.board.name) >= 0 ? "" : inst.board.name + ": ") + inst.board.text)), /* a text that names the board needs no label */ fieldCitations(inst.board, ["name", "text"])); };
       steps["Reports to"] = function () { if (rr && rr.reports_to) row("Reports to", STATE_PAGES && inst.reports_to.website ? bodyLink(rr.reports_to.text, inst.reports_to.website) : rowValue(rr.reports_to), rr.reports_to.state === "stated" ? rr.reports_to.cited : []); };
       steps.Partners = function () { if (rr && (!STATE_PAGES || j.status !== "established" || rr.partners.state !== "stated")) bodiesRow("Partners", rr.partners); };
       steps.Mandate = function () {
@@ -3746,13 +3752,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // A date once (owner, 16 Dec 2026, item 36; every view since 18 Dec): a function with one entry gives that entry's date in its status
   // line, as the source dates it ("Assigned 2 Nov 2026"), and the entry none; with several, the line gives the start and each entry its own.
+  // An entry is dated by its source, or by the day of the agreement it reports (display.entry_dates).
+  function entryDay(id) { return ENTRY_DAYS[id] || CLAIM_INDEX[id].excerpts[0].source.published || ""; }
   function evOnlyDate(row) {
     if (row.claim_ids.length !== 1 || !fnCoded(row.value)) return "";
-    var only = CLAIM_INDEX[row.claim_ids[0]], c = only.claim;
-    return c.basis === "mandate" || c.basis === "activity" && !c.expired ? only.excerpts[0].source.published || "" : ""; // a heading that names its part
+    var c = CLAIM_INDEX[row.claim_ids[0]].claim;
+    return c.basis === "mandate" || c.basis === "activity" && !c.expired ? entryDay(row.claim_ids[0]) : ""; // a heading that names its part
   }
   function fnEntry(id, cite, preview, undated) {
-    var entry = CLAIM_INDEX[id], bound = entry.excerpts[0], day = !undated && bound.source.published; // A function claim has exactly one text binding.
+    var entry = CLAIM_INDEX[id], bound = entry.excerpts[0], day = !undated && entryDay(id); // A function claim has exactly one text binding.
     // A source's other quotations must not change this entry's re-read notice.
     var source = Object.assign({}, bound.source, { excerpts: [bound.excerpt] });
     // An entry's date as its source gives it, on every view (owner, 15 Dec 2026, state pages; round 6, one date form).
@@ -3761,7 +3769,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The main grid's cell card (evCard): its parts from the data, in the same renderer as a state page's rows.
   function fnTipCard(country, i, fn, row, cite, access) {
     var found = fnCoded(row.value), lead = found && row.lead;
-    var status = evStatus(row), day = lead && CLAIM_INDEX[lead].excerpts[0].source.published;
+    var status = evStatus(row), day = lead && entryDay(lead);
     var entry = lead ? fnEntry(lead, cite, true, !day || row.claim_ids.length === 1 || !evShortDate(status, fmtDate(day))) : null;
     return evCard({ country: country, body: i.short_name || i.name_en || i.name, fn: fn.label, status: status, entry: entry, definition: found ? null : fn.definition,
       access: fn.code === "model_testing" || row.code === "model_testing" ? access() : null, count: found ? row.claim_ids.length : null });
@@ -3769,11 +3777,17 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var FN_GROUP_FOOT = "Click for the evidence and its sources";
   var FN_ON_PAGE = "Open on the state page"; // item 21 (owner, 16 Dec 2026)
   var FN_EARLIER = "Show earlier entries"; // the folds' one form (item 60)
-  // Testing and access, one home for the section and a state's page (principle: Record): the four groups from the published
-  // model access value, each group's heading, and an institute's counterpart and testing words.
-  var ACCESS_GROUPS = [["privileged", ["recent_access", "earlier_access"]], ["law", ["by_law"]], ["agreed", ["access_agreed"]], ["none", ["none_found"]]];
-  var ACCESS_LINE = { privileged: ["The institute has had privileged access to models from ", "."], law: ["The institute can require access by law (", ")."], agreed: ["The institute agreed access with ", "."] }; // the same as a sentence (owner, 21 Dec 2026)
-  var ACCESS_TITLE = { privileged: "Privileged access on record", law: "Can require access by law", agreed: "Access agreed", none: "No privileged access found" };
+  // Testing and access, one home for the section and a state's page (principle: Record): the groups from the published model access
+  // value and what the agreements provide, each group's heading, and an institute's counterpart and testing words. An agreement gives
+  // access only where its record says so (provides); one on evaluation alone is its own group, never told as access.
+  var ACCESS_GROUPS = ["privileged", "law", "agreed", "evaluation", "none"];
+  function agreedOn(i, what) { return i.model_access.developer_agreements.filter(function (a) { return a.provides === what; }); }
+  function accessGroup(i) {
+    var value = i.model_access.value;
+    return value === "access_agreed" ? (agreedOn(i, "access").length ? "agreed" : "evaluation") : { recent_access: "privileged", earlier_access: "privileged", by_law: "law", none_found: "none" }[value];
+  }
+  var ACCESS_LINE = { privileged: ["The institute has had privileged access to models from ", "."], law: ["The institute can require access by law (", ")."], agreed: ["The institute agreed access with ", "."], evaluation: ["We found no privileged model access. Joint evaluations were announced alongside the agreement with ", "; the agreement does not mention access to models."] }; // the same as a sentence (owner, 21 Dec 2026); evaluation: true where we have read the agreement itself, as in its one case (Australia); known from an announcement alone, it must say "the announcement"
+  var ACCESS_TITLE = { privileged: "Privileged access on record", law: "Can require access by law", agreed: "Access agreed", evaluation: "Evaluations announced", none: "No privileged access found" };
   function accessWords(m, cite) {
     var TV = m.vocabularies.testing_capacity;
     var ACT_SHORT = { "Regulation (EU) 2024/1689": "AI Act" }; // presentation short form; the downloads keep the act's full name
@@ -3811,7 +3825,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var law = (ACT_SHORT[lp.act] || lp.act) + " " + lp.provision.replace(/^Article /, "Art. "), help = LAW_HELP[lp.act + " " + lp.provision], lawBox = el("span");
         lawBox.appendChild(help ? term(law, help, "provision val") : document.createTextNode(law)); lawBox.appendChild(cite(fieldCitations(lp, ["provision", "conditions"]))); f.appendChild(lawBox);
       } else if (a.value === "access_agreed") {
-        f.appendChild(joined(a.developer_agreements.map(function (da) {
+        f.appendChild(joined(agreedOn(i, accessGroup(i) === "agreed" ? "access" : "evaluation").map(function (da) {
           var ag = i.agreements.filter(function (x) { return x.id === da.agreement_id; })[0];
           var mou = /memorandum of understanding/i.test(ag.scope), box = el("span");
           box.appendChild(document.createTextNode(ag.counterparty)); if (mou || inSentence) box.appendChild(document.createTextNode(inSentence ? " (" : " ")); if (mou) box.appendChild(term("MOU", MOU));
@@ -3977,7 +3991,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var m = d.dataset;
     useRates(m.exchange_rates); STATUS_DEFS = m.status_definitions || {}; PAGES_LISTED = !!d.state_pages_listed; usePublisherTerms(m.glossary, d.sources.map(function (s) { return s.publisher; }), d.jurisdictions.reduce(function (names, j) { names[j.id] = j.name; return names; }, {}));
     var S = {}, SOURCE_BY_URL = {}; d.sources.forEach(function (s) { S[s.id] = s; SOURCE_BY_URL[s.url] = s; });
-    SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d); LEAD_INS = d.dataset.display.lead_ins;
+    SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d); LEAD_INS = d.dataset.display.lead_ins; ENTRY_DAYS = d.dataset.display.entry_dates;
     var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
     var J = {}; d.jurisdictions.forEach(function (j) { J[j.id] = j; });
     nameInstitutes(d.dataset.display.institute_names); nameAisiPlaces(d.jurisdictions); nameWholes(d, d.dataset.glossary);
@@ -3995,7 +4009,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Each section has one name: its heading, which its link in the section row repeats (owner, 15 Dec 2026, "links match headings"); where the heading is a sentence (noInstitute), this is its short form.
   var STATE_SECTIONS = { why: "No institute", does: "Functions", setup: "Timeline", steps: "Timeline", funding: "Resources", outputs: "Publications", framework: "EU framework", national: "National framework", partners: "Partners", news: "News", bodies: "Related bodies", coverage: "Who covers AISI functions", sources: "Sources" };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
-  var STATE_WORDS = { unsearched: "Not searched", functionsMethod: "The functions we track and how we searched", otherFunctions: "Other functions: who covers them", noInstitute: "{state} does not currently have an AI security institute", sourcesCited: "Sources cited", sourcesOnRecord: "Sources on record", earlierSteps: "Show earlier steps", earlierOutputs: "Show earlier publications", otherFunding: "Earlier and other funding records", otherStaff: "Earlier and other staff records", counts: "What we count as an AI security institute", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access_none: "We found no privileged model access.", note: "Note on this record", unnamed: "No body named", read: "Checked: ", searched: "Searched ", member: " is a member of the ", memberSince: " has been a member of the ", seeOutputs: "see Publications", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", notMember: " is not a member of the ",
+  var STATE_WORDS = { unsearched: "Not searched", allOutputs: "Filter and search these publications", functionsMethod: "The functions we track and how we searched", otherFunctions: "Other functions: who covers them", noInstitute: "{state} does not currently have an AI security institute", sourcesCited: "Sources cited", sourcesOnRecord: "Sources on record", earlierSteps: "Show earlier steps", earlierOutputs: "Show earlier publications", otherFunding: "Earlier and other funding records", otherStaff: "Earlier and other staff records", counts: "What we count as an AI security institute", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access_none: "We found no privileged model access.", note: "Note on this record", unnamed: "No body named", read: "Checked: ", member: " is a member of the ", memberSince: " has been a member of the ", seeOutputs: "see Publications", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", notMember: " is not a member of the ",
     none: "We found no law or government decision in {state} that gives a body the task of testing advanced AI models.", done: "What we did find:" };
   // A state's name after "in": a plural or descriptive name takes "the" ("in the Philippines"), and one that carries its article keeps it in lower case.
   function inState(name) { return /^The /.test(name) ? "the " + name.slice(4) : /(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b/.test(name) ? "the " + name : name; }
@@ -4020,7 +4034,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   function roleFound(value) { return value === "not_coded" ? null : value !== "not_found"; }
   // An institute's Functions lists what a text assigns to it or reports it doing, and nothing else (owner, 21 Dec 2026): a group
-  // without such a function is not drawn. What it has no entry for is the country's coverage, in EU framework (otherFunctions).
+  // without such a function is not drawn. What it has no entry for is the country's coverage, in EU framework or National framework (otherFunctions).
   function stateFunctions(i, m, cite, j) {
     var vocab = m.vocabularies.function || {}, cols = fnColumns(vocab), rows = fnRows(i, cols.codes), own = cols.columns.filter(function (code) { return fnCoded(rows[code].value); });
     if (!own.length) return null;
@@ -4029,13 +4043,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var foot = el("p", "small running-text"), method = el("a", null, STATE_WORDS.functionsMethod); method.href = "method.html#function-coverage"; foot.appendChild(method); box.appendChild(foot);
     return box;
   }
-  // The functions a member state's institute has no entry for, by who covers them: other national bodies, where they were searched,
-  // and the EU AI Office (owner, 21 Dec 2026). A row has no column for the institute, as the table is the country's coverage.
+  // The functions a state's institute has no entry for, by who covers them: other national bodies, where they were searched, and, for
+  // an EU member (eu), the EU AI Office (owner, 21 Dec 2026). A row has no column for the institute, as the table is the country's coverage.
+  // A function no column was searched for has no row: it would tell a reader only about our work.
   function otherFunctions(i, m, cite, eu, j) {
     var vocab = m.vocabularies.function || {}, cols = fnColumns(vocab), rows = fnRows(i, cols.codes), open = cols.columns.filter(function (code) { return !fnCoded(rows[code].value); }), cells = coverageCells(j);
-    if (!open.length) return [];
-    var box = fnTable((cells ? [coverageColumn(cells, cite, FN_TABLE.other)] : []).concat(officeColumn(fnRows(eu.office, cols.codes), eu.record)), vocab, [{ codes: open }], [], j.name);
-    if (cells) box.appendChild(searchedLine(j));
+    var columns = (cells ? [coverageColumn(cells, cite, FN_TABLE.other)] : []).concat(eu ? officeColumn(fnRows(eu.office, cols.codes), eu.record) : []);
+    open = open.filter(function (code) { return columns.some(function (c) { return c.value(code) !== "not_coded"; }); }); if (!open.length) return [];
+    var box = fnTable(columns, vocab, [{ codes: open }], [], j.name);
+    if (cells) box.appendChild(blankScope());
     return [el("h3", null, STATE_WORDS.otherFunctions), box];
   }
   // One evidence renderer (owner, 17 Dec 2026, answers 70 to 73): every view of a function's evidence draws its status line and
@@ -4081,13 +4097,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // order holds. The three newest show, the earlier ones behind a counted fold. Each entry's date is its key.
   // One entry as a line, its date the key; a preview (the grouped view's closed row) has no Quote control.
   function evEntryLine(row, id, cite, preview) {
-    var day = !evOnlyDate(row) && CLAIM_INDEX[id].excerpts[0].source.published, item = fnEntry(id, cite, preview, true), date = day ? fmtDate(day) : "";
+    var day = !evOnlyDate(row) && entryDay(id), item = fnEntry(id, cite, preview, true), date = day ? fmtDate(day) : "";
     if (preview) date = evShortDate(evStatus(row), date);
     if (!preview) { item.classList.add("fn-claim"); item.dataset.claim = id; }
     return evLine(date, item, "ev-entry" + (id === row.lead ? " ev-lead" : "") + (preview ? " fn-preview" : "")); /* the lead is the one a hover shows */
   }
   function evEntries(row, cite) {
-    var day = function (id) { return (CLAIM_INDEX[id].excerpts[0].source.published || "").padEnd(10); }, out = [], earlier = null;
+    var day = function (id) { return entryDay(id).padEnd(10); }, out = [], earlier = null;
     var ids = row.claim_ids.slice().sort(function (a, b) { return day(a) < day(b) ? 1 : day(a) > day(b) ? -1 : 0; }), open = foldOpen(ids.length, 3);
     ids.forEach(function (id, n) {
       var line = evEntryLine(row, id, cite, false);
@@ -4099,10 +4115,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return out;
   }
   // The functions fold table (owner, 16, 17 and 21 Dec 2026): one renderer for an institute's own functions (stateFunctions), who covers
-  // the others in an EU member (otherFunctions) and who covers them all where there is no institute (stateCoverage); the caller gives
+  // the others in its state (otherFunctions) and who covers them all where there is no institute (stateCoverage); the caller gives
   // the columns and the rows. Each row is a function with a mark and a word per column. A row with evidence is a native disclosure whose
   // fold holds it full width; a row with none is a plain row. A summary holds text only: nothing interactive sits in it.
-  var FN_TABLE = { other: "Other national bodies", key: "Columns, left to right: ", office: "The EU AI Office's entries for this function" };
+  var FN_TABLE = { other: "Other national bodies", office: "The EU AI Office's entries for this function" };
   function fnGroups(codes, vocab) { /* the codes by group, in the columns' order; a group with none of them is left out */
     var out = []; codes.forEach(function (code) { var head = fnGroupName(vocab[code].group), last = out[out.length - 1]; if (last && last.head === head) last.codes.push(code); else out.push({ head: head, codes: [code] }); }); return out;
   }
@@ -4110,13 +4126,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var box = el("div", "state-functions"); if (state) box.dataset.state = state; /* the hover card's first line */
     var multi = columns.length > 1;
     lead.forEach(function (n) { box.appendChild(n); });
-    if (multi) { /* phones show marks without words or heads: the key names the columns and the marks */
-      var key = el("p", "small fn-col-key", FN_TABLE.key + columns.map(function (c) { return c.name; }).join(", ") + ". ");
-      var uncoded = columns.filter(function (c) { return groups.some(function (group) { return group.codes.some(function (code) { return c.value(code) === "not_coded"; }); }); }).map(function (c) { return c.uncoded || EU_ROLE.not_coded; });
-      uncoded = uncoded.filter(function (word, n) { return uncoded.indexOf(word) === n; });
-      ["activity", "mandate", "not_found"].concat(uncoded).forEach(function (v) { var k = el("span", "fn-key-item"), dash = !EU_ROLE[v]; /* the uncoded words, not codes */ k.appendChild(dash ? el("span", "fn-uncoded", "\u2013") : fnMark(v, true)); k.appendChild(document.createTextNode(EU_ROLE[v] || v)); key.appendChild(k); });
-      box.appendChild(key);
-    }
     groups.forEach(function (group) {
       var table = el("div", "fn-fold-table" + (multi ? " fn-multi" : "")), head = el("div", "fn-fold-head"); table.style.setProperty("--fn-cols", columns.length);
       head.appendChild(el("span"));
@@ -4129,7 +4138,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (open) { line.appendChild(el("span", "fn-fold-name", vocab[code].label)); line.setAttribute("aria-description", vocab[code].definition); } else line.appendChild(term(vocab[code].label, vocab[code].definition, "fn-fold-name"));
         columns.forEach(function (c) {
           var v = c.value(code), cell = el("span", "fn-fold-cell"); cell.dataset.col = c.key; cell.appendChild(el("span", "vh", c.name + ": "));
-          cell.appendChild(v === "not_coded" ? el("span", "fn-uncoded", "\u2013") : fnMark(v, true)); /* uncoded: a dash, shown where the word is not (phones) */
+          cell.appendChild(v === "not_coded" ? el("span", "fn-uncoded", "\u2013") : fnMark(v, true)); 
           if (v === "not_coded") cell.lastChild.setAttribute("aria-hidden", "true");
           cell.appendChild(el("span", "fn-fold-word", v === "not_found" && c.none || v === "not_coded" && c.uncoded || EU_ROLE[v])); line.appendChild(cell);
         });
@@ -4170,13 +4179,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return { key: "office", name: EU_ROLE.head, head: EU_ROLE.head, link: eu.page_path + "#does", value: function (code) { return roles[code].value; }, status: function (code) { return evWordLine(roles[code].value); },
       fold: function (code) { if (!fnCoded(roles[code].value)) return []; var p = el("p", "running-text fn-office-line"), a = el("a", null, FN_TABLE.office); a.href = eu.page_path + "#fn-" + code; p.appendChild(a); return [{ node: p, cls: "ev-lead" }]; } };
   }
-  function searchedLine(j) { var day = el("p", "small running-text", STATE_WORDS.searched); day.appendChild(dated(j.check.last_searched)); day.appendChild(document.createTextNode(".")); return day; }
+  // What an empty cell means, under each table of national bodies: the tracker's own legend for a blank, for a body instead of an institute.
+  function blankScope() { return el("p", "small running-text blank-scope", STATE_WORDS.unnamed + " or " + ACTIVITY_WORDS.notFound.toLowerCase() + ": not found in public texts, which may not cover all of a body's work."); }
   // Who covers each function in a state without an institute (function_coverage): the functions by group, each with the bodies a
   // text gives the task and what the text says of it, or that none is named and what was read. Facts only: no line says what a state misses.
   // The count line above the functions block, from the national column only (owner and hub, 16 Dec 2026): one home for its wording.
-  var BODY_BASIS = { mandate: ACTIVITY_WORDS.assigned.toLowerCase(), activity: ACTIVITY_WORDS.active.toLowerCase(), both: ACTIVITY_WORDS.assigned.toLowerCase() + ", " + ACTIVITY_WORDS.active.toLowerCase() };
-  // One rule for the lead (owner, 17 Dec 2026): functions assigned, then those with only active national work, by name, then those
-  // with no body named; the three counts add up to the total, and a part with nothing in it is left out.
+  var BODY_BASIS = { mandate: ACTIVITY_WORDS.assigned.toLowerCase(), activity: ACTIVITY_WORDS.active.toLowerCase(), both: ACTIVITY_WORDS.active.toLowerCase() + ", " + ACTIVITY_WORDS.assigned.toLowerCase() };
+  // One rule for the table, the body's mark and the lead: a function with reported national work reads Active and counts as active,
+  // whether or not a text assigns it too (its row, once open, says both). Functions only assigned,
+  // then the active ones by name, then those with no body named (owner, 17 Dec 2026): the three counts add up to the total, and a part
+  // with nothing in it is left out.
   // officeToo: how many of the covered ones the EU AI Office covers too, as the lines below name its role only in the rest.
   function coverageCount(state, assigned, active, total, officeToo) {
     var none = total - assigned - active.length, where = "In " + inState(state) + ", ";
@@ -4186,7 +4198,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var work = (active.length === 1 ? "has" : "have") + " active national work (" + fnList(active) + ")", text = assigned
       ? where + assigned + " of these " + total + " functions " + (assigned === 1 ? "is" : "are") + " assigned to national bodies" + (active.length ? ", and " + active.length + " more " + work : "")
       : where + active.length + " of these " + total + " functions " + work;
-    return text + "." + too + (none ? " For the other " + none + ", no national body is named." : "");
+    return text + "." + too + (none ? " For the other " + (none === 1 ? "one" : none) + ", no national body is named." : "");
   }
   // An EU member's functions block sets the EU AI Office's role beside each national cell (owner, 16 Dec 2026): read from the
   // Office's own function rows, the ones its page draws, so the two pages cannot differ; its sources stay on its page, which the head links.
@@ -4212,9 +4224,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var m = R.m, cells = coverageCells(j), vocab = m.vocabularies.function || {}; if (!cells) return [];
     var cols = fnColumns(vocab), drawn = cols.columns.filter(function (code) { return cells[code]; });
     var eu = R.J.EU, office = j.eu_member && eu && eu.institute_id && R.I[eu.institute_id], roles = office && fnRows(office, cols.codes);
-    // The count counts the cells a text assigns (a body on mandate or both); a cell with only reported work is not assigned (owner, 16 Dec 2026, item 50).
-    var assigned = drawn.filter(function (code) { return cells[code].bodies.some(function (b) { return b.basis !== "activity"; }); }).length;
-    var active = drawn.filter(function (code) { return coverageValue(cells[code]) === "activity"; }).map(function (code) { return vocab[code].label; });
+    function valued(value) { return drawn.filter(function (code) { return coverageValue(cells[code]) === value; }); }
+    var assigned = valued("mandate").length;
+    var active = drawn.filter(function (code) { return ["activity", "both"].indexOf(coverageValue(cells[code])) >= 0; }).map(function (code) { return vocab[code].label; });
     var lead = [el("p", "running-text coverage-count", coverageCount(j.name, assigned, active, drawn.length, roles ? drawn.filter(function (c) { return cells[c].bodies.length && roleFound(roles[c].value); }).length : 0))];
     if (roles) gapSentences(drawn.filter(function (c) { return !cells[c].bodies.length; }), function (c) { return roleFound(roles[c].value); }).forEach(function (line) { lead.push(gapLine(line, vocab)); });
     var columns = [coverageColumn(cells, cite, "In " + inState(j.name))]; if (roles) columns.push(officeColumn(roles, eu));
@@ -4222,7 +4234,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // One legend line under the block (owner, 16 Dec 2026, item 50), its words the owner's, with the full definitions in the Method.
     var legend = el("p", "small running-text coverage-legend", "The " + drawn.length + " functions a national body could hold for an AI security institute (AISI). " + ACTIVITY_WORDS.active + ": a public text reports the work. " + ACTIVITY_WORDS.assigned + ": " + ACTIVITY_WORDS.assignedBy + ". Full definitions in the "), method = el("a", null, "Method");
     method.href = "method.html#function-coverage"; legend.appendChild(method); legend.appendChild(document.createTextNode(".")); box.appendChild(legend);
-    box.appendChild(searchedLine(j));
+    box.appendChild(blankScope());
     return [box];
   }
   // The set-up steps (display.setup_steps: oldest first, each with its line and sources), each under its date and what it was (owner, 15 Dec 2026).
@@ -4301,14 +4313,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (!item.lines.length || !item.lines[0].with) line.appendChild(partnerName(item, cite));
       item.lines.forEach(function (row) {
         if (row.with && row.with !== counterpart) line.appendChild(el("p", "partner-name", counterpart = row.with));
-        var p = el("p", "running-text"); p.appendChild(qualified(prose(row.text), [row.mark || null])); citeTarget(p).appendChild(cite(row.cited)); line.appendChild(p);
+        var p = el("p", "running-text"); p.appendChild(qualified(prose(row.text), [row.mark ? row.mark.charAt(0).toUpperCase() + row.mark.slice(1) : null])); /* after a sentence the mark opens as one: "Planned", "Signed 1 Jul 2026" */ citeTarget(p).appendChild(cite(row.cited)); line.appendChild(p);
       });
       lines.appendChild(line);
     });
     return [el("h3", null, PARTNER_GROUPS[key]), chips, lines];
   }
-  function statePartners(j, inst, m, cite, agreed) {
-    function agreedLine(line) { return { text: line.text, with: line.with, mark: line.state.charAt(0).toUpperCase() + line.state.slice(1) + (line.date ? " " + fmtDate(line.date) : ""), cited: line.cited }; } // "Signed 1 Jul 2026"
+  function statePartners(j, inst, m, cite, agreed, J) {
+    function agreedLine(line) { return { text: line.text, with: line.with, mark: line.state + (line.date ? " " + fmtDate(line.date) : " by " + fmtDate(line.latest)), cited: line.cited }; } // "Signed 1 Jul 2026"; "Signed by 29 Jun 2026" where only its source is dated
     var nodes = [], stateName = inState(j.name).replace(/^the /, "The "), rows = inst.display.rows, own = j.status === "established" && rows && rows.partners; // a planned institute's announced partners stand in the head
     var network = (m.vocabularies.membership_body[NETWORK] || "").split(" (")[0], membership = (j.memberships || []).filter(function (x) { return x.body === NETWORK; })[0];
     if (own) {
@@ -4336,8 +4348,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (!agreed[key].length) delete agreed[key];
       });
       if (entries.length) nodes = nodes.concat(partnerGroup("domestic", entries, cite));
-      else if (own.state !== "not_applicable") nodes.push(el("h3", null, PARTNER_GROUPS.domestic), el("p", null, own.tail || MISSING));
-      if (entries.length && own.tail) nodes.push(el("p", "small running-text", own.tail));
+      else if (own.state !== "not_applicable") nodes.push(el("h3", null, PARTNER_GROUPS.domestic), el("p", null, own.tail ? own.tail + "." : MISSING));
+      if (entries.length && own.tail) nodes.push(el("p", "small running-text", own.tail + "."));
     }
     function group(key) {
       if (agreed[key]) nodes = nodes.concat(partnerGroup(key, agreed[key].map(function (partner) {
@@ -4349,10 +4361,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }
     group("countries");
     // The members are countries and the EU (vocabulary membership_body), so the sentence names the state, never its institute; the member
-    // list is complete, so absence is a finding.
-    if (membership || j.status === "established") {
+    // list is complete, so absence is a finding: it cites the sources that name every member, and stands only where there is one.
+    var memberIds = Object.keys(J).reduce(function (all, id) { return all.concat((J[id].memberships || []).filter(function (x) { return x.body === NETWORK; }).map(function (x) { return fieldCitations(x, ["body"]); })); }, []);
+    var listed = memberIds.length ? memberIds.reduce(function (kept, ids) { return kept.filter(function (id) { return ids.indexOf(id) >= 0; }); }) : [];
+    if (membership || j.status === "established" && listed.length) {
       var member = el("p", "running-text", stateName + STATE_WORDS[!membership ? "notMember" : membership.since ? "memberSince" : "member"] + network + (membership && membership.since ? " since " + membership.since.slice(0, 4) : "") + ".");
-      if (membership) member.appendChild(cite(fieldCitations(membership, ["body", "since"])));
+      member.appendChild(cite(membership ? fieldCitations(membership, ["body", "since"]) : listed));
       nodes.push(el("h3", null, PARTNER_GROUPS.networks), member);
     }
     group("developers"); group("others");
@@ -4362,11 +4376,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // One institute's testing and model access, in the words of the Testing and access section: its group's heading, then its counterpart.
   // Model access reads as a line under Model testing, in the functions' one vocabulary (owner, 16 Dec 2026, item 4).
   function accessLine(i, m, cite) {
-    var group = ACCESS_GROUPS.filter(function (g) { return g[1].indexOf(i.model_access.value) >= 0; })[0][0], line = el("p", "fn-access running-text");
+    var group = accessGroup(i), line = el("p", "fn-access running-text");
     if (group === "none") { line.textContent = STATE_WORDS.access_none; line.appendChild(info(PRIVILEGED_HELP)); return line; } /* the term's definition, as on the tracker's Testing and access heading */
     line.appendChild(document.createTextNode(ACCESS_LINE[group][0])); var said = accessWords(m, cite).counterpart(i, true), marks = said.querySelectorAll(".cites"), end = document.createTextNode(ACCESS_LINE[group][1]); line.appendChild(said);
     if (marks.length) marks[marks.length - 1].before(end); else line.appendChild(end); /* the sentence ends before its last citation; a hover has none */
-    if (group === "privileged") line.appendChild(info(PRIVILEGED_HELP));
+    if (group === "privileged" || group === "evaluation") line.appendChild(info(PRIVILEGED_HELP));
     return line;
   }
   // The page's own parts of an institute's record, each drawn at its turn in stateRowOrder with the record's one citation numbering.
@@ -4382,7 +4396,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // Every state's page lists its developments (owner, 14 Dec 2026): a state without an institute record has that part alone.
     var refer = {}; Object.keys(lists.output_sources || {}).forEach(function (id) { refer[id] = outputAnchor({ lineage: lists.output_sources[id] }); }); // the Publications entries News refers back to
     var developments = function (cite) { return part("developments", [list(lists.developments.map(function (group) { return dateOnly(developmentItem(group, cite, null, "li", false, refer)); }))]); };
-    var framework = function (cite) { return j.eu_member ? part("framework", stateFramework(j, inst, R, cite, lists.ai_office || [])) : part("national", [stateNational(lists.framework || [], cite)]); }, steps = function (cite) { return part("steps", [stateSteps(lists.steps || [], j.status === "established" ? null : lists.next, cite)]); };
+    var framework = function (cite) { return j.eu_member ? part("framework", stateFramework(j, inst, R, cite, lists.ai_office || [])) : part("national", [stateNational(lists.framework || [], cite)].concat(inst ? otherFunctions(inst, m, cite, null, j) : [])); }, steps = function (cite) { return part("steps", [stateSteps(lists.steps || [], j.status === "established" ? null : lists.next, cite)]); };
     if (!inst) return { "@developments": developments, "@steps": steps, "@framework": framework, "@coverage": function (cite) { return part("coverage", stateCoverage(j, R, cite)); } };
     return {
       "@does": function (cite) { return part("does", [stateFunctions(inst, m, cite, j)]); },
@@ -4411,7 +4425,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       "@developments": developments,
       "@steps": steps,
       "@framework": framework,
-      "@partners": function (cite) { return part("partners", statePartners(j, inst, m, cite, lists.partners || {})); },
+      "@partners": function (cite) { return part("partners", statePartners(j, inst, m, cite, lists.partners || {}, R.J)); },
       "@publications": function (cite) {
         var own = m.display.institute_names[inst.id].display; // a contribution keeps its publisher's name beside the date
         var rule = inst.publication_rule && el("p", "running-text publication-rule", prose(inst.publication_rule.text));
@@ -4434,11 +4448,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         // News links into the fold open it (openHashFolds). Publications is a list of titles: quiet links, as Sources (item 28).
         var cut = foldOpen(rows.length, OUTPUTS_OPEN), fold = cut < rows.length && el("details", "more quiet outputs-earlier");
         if (fold) { fold.appendChild(el("summary", null, STATE_WORDS.earlierOutputs + " (" + (rows.length - cut) + ")")); fold.appendChild(list(rows.slice(cut), true)); }
-        return part("publications", [rule, shared, list(rows.slice(0, cut), true), fold || null]);
+        // The one list of every institute's publications (publications.html), filtered to this one by its address.
+        var all = rows.length && el("p", "small"), link = el("a", null, STATE_WORDS.allOutputs); link.href = "publications.html#institute=" + inst.id; if (all) all.appendChild(link);
+        return part("publications", [rule, shared, list(rows.slice(0, cut), true), fold || null, all || null]);
       }
     };
   }
-  function statePage(j, card, m) {
+  function statePage(j, card, m, lists) {
     function box(cls) { var node = el("div", cls); node.dataset.j = j.id; return node; }
     function rowOf(label) { return card.querySelector(':scope > .row[data-row="' + label + '"]'); }
     function partOf(name) { return card.querySelector(':scope > .state-part[data-part="' + name + '"]'); }
@@ -4464,10 +4480,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!how) how = el("div", "how");
     var title = how.querySelector(":scope > p.gl"); if (title) title.remove();
     var opening = how.querySelector("p.running-text");
-    var last = checkLine(el("p", "running-text"), j); last.appendChild(document.createTextNode("."));
+    var last = checkLine(el("p", "running-text"), j), bare = last.textContent + ".";
+    last.appendChild(document.createTextNode((lists.search_languages ? ", searching in " + lists.search_languages : "") + ".")); // the languages searched, as a generated note gives them (Method, None identified entries)
     if (!opening || opening.textContent.indexOf(checked) !== 0) how.insertBefore(last, opening);
     // Whether the block says more than the bare check line, in further paragraphs or in the same one.
-    var noted = how.textContent.replace(/\s+/g, " ").trim() !== last.textContent.replace(/\s+/g, " ").trim();
+    var noted = how.textContent.replace(/\s+/g, " ").trim() !== bare.replace(/\s+/g, " ").trim();
     how.id = "how";
     var absent = [];
     STATE_KEY.forEach(function (label) {
@@ -4517,7 +4534,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         // The finding may already name the body ("Closest body: ..."): then its label is not said twice, and an item with nothing but the name is gone.
         [].forEach.call(closest.querySelectorAll(":scope > ul > li"), function (li) { if (!li.childNodes.length) li.remove(); });
         var names = closest.querySelector(":scope > ul"); if (names && !names.children.length) names.remove();
-        if (finding.length && /^Closest body:/.test(finding[0].textContent)) closest.querySelector(":scope > p.gl").remove();
+        // On a page of its own the finding opens as a sentence, as every other finding does.
+        if (finding.length && /^Closest body: /.test(finding[0].textContent)) {
+          closest.querySelector(":scope > p.gl").remove();
+          var opening = document.createTreeWalker(finding[0], NodeFilter.SHOW_TEXT).nextNode(); opening.data = opening.data.replace(/^Closest body: /, "The closest body is ");
+        }
         why.appendChild(closest);
       }
       var counts = el("div", "body-group state-counts"), definition = el("p", "running-text", m.definition_short + " "), decide = el("a", null, STATE_WORDS.decide);
@@ -4546,7 +4567,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       srcs.appendChild(el("h3", null, cited ? STATE_WORDS.sourcesCited : STATE_WORDS.sourcesOnRecord)); srcs.appendChild(list);
       if (cited && more.length && !foldOpen(more.length, 0)) {
         var fold = el("details", "srcs"), others = el("ol", list.className); others.start = cited + 1;
-        fold.appendChild(el("summary", "source-footer-line", more.length + (more.length === 1 ? " more source" : " more sources") + " on record"));
+        fold.appendChild(el("summary", "source-footer-line", more.length + (more.length === 1 ? " more source" : " more sources")));
         others.append.apply(others, more); fold.appendChild(others); srcs.appendChild(fold);
       }
     }
@@ -4596,7 +4617,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var top = card.querySelector(":scope > .top"); if (top) top.remove();
       card.removeAttribute("aria-labelledby"); // the page's h1 names the record
       savedLinks(card); // the saved form, as on the tracker's own saved page
-      return statePage(j, card, R.m);
+      return statePage(j, card, R.m, lists || {});
     };
     // The state pages' palette file (scripts/state_pages.py): every state as the palette lists it, and the tracker page's sections.
     window.paletteData = function () {
@@ -5702,10 +5723,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         touch_hint: "Tap a function name for its definition.", // owner, 16 Dec 2026: the grid's terms show no underline at rest
         use_phone: "Select a country to see its functions, then a function for its quote and source.",
         rows: "Rows: by the year the institute's current status began, oldest first.",
-        summary: "Most common: {functions}.", summary_first: "{function} ({count} of {total} institutes)", summary_next: "{function} ({count})", summary_tied: "{functions} ({count} of {total} institutes each)",
+        summary: "Most common: {functions}.", summary_first: "{function} ({count} of the {total} institutes listed)", summary_next: "{function} ({count})", summary_tied: "{functions} (each {count} of the {total} institutes listed)",
         how_title: "How this is coded",
         how: "We read each institute's founding, legal and plan texts and its own published work, and recorded a function only where a quote meets that function's test. {active}: a public text reports the institute doing it. {assigned}: {assignedBy}. Every function last searched for: {date}; entries found in later reading are added as they are read. Each institute's values are in functions.csv and claims.csv under {data}.",
-        since: "'Since' after active is the date of the oldest published text in which we found this work. We leave the date out when we know of older work that we have not added yet.",
+        since: "'Since' after active is the date of the oldest published text in which we found this work.",
         data: "Data", caption: "Functions by institute", institute: "Institute", scroll_hint: "Scroll sideways for more columns →",
         not_found: FN_NAMES.not_found, blank_legend: "Blank: not found in public texts, which may not cover all of an institute's work", not_coded: FN_NAMES.not_coded,
         provisional: "The list of functions is provisional.",
@@ -6050,7 +6071,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       window.addEventListener("resize", updateFits, { passive: true });
       document.fonts.ready.then(updateFits); requestAnimationFrame(updateFits);
     })();
-    // Testing and access: four groups from the published model access value (dataset.vocabularies.model_access; derived in flag_checks.py, read here, never recomputed).
+    // Testing and access: the groups (accessGroup) from the published model access value (dataset.vocabularies.model_access; derived in flag_checks.py, read here, never recomputed).
     // Both access values go in the first group; earlier access says the year of its latest event, so old access never reads as current.
     (function () {
       // One order for circles and list: testing (in house, in house and other bodies, other bodies, planned, not published), then status, then name.
@@ -6058,19 +6079,19 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var order = [], cite = citations(S, order, {}), words = accessWords(m, cite), counterpart = words.counterpart, testing = words.testing, GROUPS = ACCESS_GROUPS;
       var box = $("access"), left = el("div", "groups-short"), right = el("div", "groups-long");
       GROUPS.forEach(function (g) {
-        var items = d.institutes.filter(function (i) { return g[1].indexOf(i.model_access.value) >= 0; }).map(function (i) { return [J[i.jurisdiction_id], i]; })
+        var items = d.institutes.filter(function (i) { return accessGroup(i) === g; }).map(function (i) { return [J[i.jurisdiction_id], i]; })
           .sort(function (a, b) { return testRank(a[1]) - testRank(b[1]) || ORDER.indexOf(a[0].status) - ORDER.indexOf(b[0].status) || a[0].name.localeCompare(b[0].name) || a[0].id.localeCompare(b[0].id); });
         if (!items.length) return;
-        var grp = el("div", "group-block"), h = el("h3"); grp.dataset.group = g[0];
-        h.textContent = ACCESS_TITLE[g[0]];
-        grp.appendChild(h); if (g[0] === "privileged") infoAfterHeading(h, info(PRIVILEGED_HELP, "privileged-scope")); /* a heading's definition is its (i) (Tooltip cues) */ grp.appendChild(markRow(items.map(function (x) { return x[0]; })));
+        var grp = el("div", "group-block"), h = el("h3"); grp.dataset.group = g;
+        h.textContent = ACCESS_TITLE[g];
+        grp.appendChild(h); if (g === "privileged") infoAfterHeading(h, info(PRIVILEGED_HELP, "privileged-scope")); /* a heading's definition is its (i) (Tooltip cues) */ grp.appendChild(markRow(items.map(function (x) { return x[0]; })));
         var ul = el("ul", "group-list quiet-links"); ul.setAttribute("role", "list");
         items.forEach(function (x) {
           var li = el("li"), a = el("a", "standalone", x[0].name); a.href = anchor(x[0].id); li.dataset.state = x[0].id;
-          var note = el("span", "group-note running-text"); note.appendChild(g[0] === "none" ? testing(x[1]) : counterpart(x[1]));
+          var note = el("span", "group-note running-text"); note.appendChild(g === "none" ? testing(x[1]) : counterpart(x[1]));
           li.appendChild(a); li.appendChild(note); ul.appendChild(li);
         });
-        grp.appendChild(ul); (g[0] === "none" ? right : left).appendChild(grp);
+        grp.appendChild(ul); (g === "none" ? right : left).appendChild(grp);
       });
       box.appendChild(left); box.appendChild(right);
       infoAfterHeading($("testing"), info(ACCESS_SCOPE, "test-scope"));
@@ -6603,14 +6624,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       $("rules").appendChild(li);
     });
     var ind = eu.filter(function (j) { return j.check.method === "individual"; }).length;
-    var prim = d.sources.filter(function (s) { return s.type === "primary"; }).length;
     var inNet = function (j) { return (j.memberships || []).some(function (x) { return x.body === "intl-network"; }); };
     var members = d.jurisdictions.filter(inNet);
     var outside = d.jurisdictions.filter(function (j) { return j.status === "established" && !inNet(j); });
     var noInst = members.filter(function (j) { return j.status !== "established"; });
     var broadAll = d.jurisdictions.filter(function (j) { return !j.europe_scope && j.check.method === "broad_search"; }).length;
     [(ind === eu.length ? "All " + eu.length + " European states were checked one by one." : ind + " of the " + eu.length + " European states were checked one by one.") + (broadAll ? " Outside these 32, " + broadAll + " states were covered only by searches across many states, so 'None identified' is weaker evidence for them." : ""),
-     d.sources.length.toLocaleString("en-GB") + " sources, " + prim.toLocaleString("en-GB") + " of them primary (government, institute or official documents).",
+     d.source_counts.all.toLocaleString("en-GB") + " sources, " + d.source_counts.primary.toLocaleString("en-GB") + " of them primary (government, institute or official documents).",
      "International network (International Network for Advanced AI Measurement, Evaluation and Science): " + members.length + " members: " + andJoin(members.map(function (j) { return j.id === "EU" ? "the EU" : displayName(j); })) + "." + (outside.length || noInst.length ? " Membership and having an institute are not the same thing:" + (outside.length ? " " + andJoin(outside.map(displayName)) + " " + (outside.length > 1 ? "have institutes" : "has an institute") + " but " + (outside.length > 1 ? "are not members" : "is not a member") + (noInst.length ? ";" : ".") : "") + (noInst.length ? " " + andJoin(noInst.map(displayName)) + " " + (noInst.length > 1 ? "are members" : "is a member") + " without an established institute." : "") : ""),
     ].forEach(function (t) { $("limits").appendChild(el("li", "running-text", t)); });
     var generic = el("li", "running-text", GENERIC_LEAD); generic.appendChild(sourceLinks(m.display.generic_sources, S)); generic.appendChild(document.createTextNode(GENERIC_TAIL));

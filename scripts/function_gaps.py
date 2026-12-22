@@ -8,11 +8,11 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .claim_checks import OUTPUT_FUNCTIONS, earlier, held_work_dates
+    from .claim_checks import OUTPUT_FUNCTIONS, agreement_days, earlier, entered_agreements, held_work_dates
     from .published import publish
     from .references import support_pointer
 else:
-    from claim_checks import OUTPUT_FUNCTIONS, earlier, held_work_dates
+    from claim_checks import OUTPUT_FUNCTIONS, agreement_days, earlier, entered_agreements, held_work_dates
     from published import publish
     from references import support_pointer
 
@@ -87,6 +87,10 @@ def function_gaps(published_or_authored_data: dict) -> dict:
                 "agreements": [{"id": a["id"], "date": a.get("date", "undated"), "counterparty": a["counterparty"]} for a in signed],
             })
 
+        def sources_of(collection, record_id, field, owner=institute["id"]):
+            return bindings.get(support_pointer(data, ["institutes", {"id": owner}, collection, {"id": record_id}, field]), set())
+
+        days_of = agreement_days(institute, sources_of)
         entry_dates: dict[str, list[str]] = {}
         for claim in live:
             pointer = support_pointer(data, ["institutes", {"id": institute["id"]}, "claims", {"id": claim["id"]}, "text"])
@@ -94,8 +98,8 @@ def function_gaps(published_or_authored_data: dict) -> dict:
             if len(sources) != 1:
                 continue  # Missing or ambiguous text bindings are handled by validation.
             source_id = next(iter(sources))
-            if published[source_id]:
-                entry_dates.setdefault(claim["code"], []).append(published[source_id])
+            if day := days_of.get(claim["id"], published[source_id]):
+                entry_dates.setdefault(claim["code"], []).append(day)
             # A source such as a briefing note may back several outputs: flag only when every output it backs
             # has been judged and none shows the entry's function.
             citing = [output for output in outputs if source_id in output["source_ids"]]
@@ -108,7 +112,7 @@ def function_gaps(published_or_authored_data: dict) -> dict:
                     "source_id": source_id, "outputs": disagreeing,
                 })
         # The same comparison withholds `since` (claim_checks.function_rows): the cell then shows no start date.
-        for code, days in sorted(held_work_dates(institute).items()):
+        for code, days in sorted(held_work_dates(institute, entered_agreements(institute, sources_of)).items()):
             if code not in live_codes:
                 continue
             entry = min(entry_dates.get(code, []), key=lambda day: day.ljust(10), default=None)

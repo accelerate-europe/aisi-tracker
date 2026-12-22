@@ -35,15 +35,17 @@ if __package__:
     from .published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from .shared_claims import check_shared_claims, shared_claim_coverage  # type: ignore[import-not-found]
     from .method_copy import METHOD_TITLE, full_method_page, page_heading
+    from .publications_page import publications_page
     from .row_checks import with_aside
     from .wordmark import fill_wordmarks
     from .method_checks import check_method_rules, UNQUOTED_REPORT, primary_source_warnings, unquoted_claims, unquoted_report, unquoted_warnings, search_log_notes, reader_text_warnings, reader_text_report  # type: ignore[import-not-found]
     from .reader_text import READER_TEXT_REPORT  # type: ignore[import-not-found]
     from .source_origins import source_origin_report, write_source_origin_report
+    from .claim_checks import undated_faults
     from .function_gaps import function_gaps, report_lines as function_gap_lines
     from . import rereads
     from .versioning import dated_data, effective_date, parse_version, require_release
-    from .agent_files import LICENSES, build_stamp, doi_url, api_files, api_landing_html, api_root, citation_cff, zenodo_json, head_links, share_tags, image_alt_text, json_ld_script, llms_txt, robots_txt, sitemap_xml, feed_xml, FEED_PATH, orientation_html, definition_markdown, public_url_errors
+    from .agent_files import LICENSES, build_stamp, doi_url, api_files, api_landing_html, api_root, citation_cff, zenodo_json, head_links, share_tags, image_alt_text, json_ld_script, llms_txt, robots_txt, sitemap_xml, feed_xml, FEED_PATH, orientation_html, definition_markdown, public_url_errors, PUBLICATIONS_FEED_PATH, PUBLICATIONS_PATH, publications_feed_xml
     from .release_checks import check_metadata, check_readme_licence, check_readme_doi, check_markdown, generated_block, generated_citation, generated_counts, check_launch_wording, write_citation, check_instrument_status_dates, instrument_status_warnings, dates_after_as_of, check_changelog_entry, write_release_citation
 else:  # Direct script execution.
     from display import PAGE_DATA_DROPPED as PAGE_DATA_DROPPED, check_news_lines, check_news_required, check_output_titles, news_kind, news_selection, page_data as page_data, status_word_errors
@@ -52,15 +54,17 @@ else:  # Direct script execution.
     from published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from shared_claims import check_shared_claims, shared_claim_coverage
     from method_copy import METHOD_TITLE, full_method_page, page_heading
+    from publications_page import publications_page
     from row_checks import with_aside  # type: ignore[no-redef]
     from wordmark import fill_wordmarks
     from method_checks import check_method_rules, UNQUOTED_REPORT, primary_source_warnings, unquoted_claims, unquoted_report, unquoted_warnings, search_log_notes, reader_text_warnings, reader_text_report
     from reader_text import READER_TEXT_REPORT  # type: ignore[import-not-found, no-redef]
     from source_origins import source_origin_report, write_source_origin_report
+    from claim_checks import undated_faults
     from function_gaps import function_gaps, report_lines as function_gap_lines
     import rereads  # type: ignore[no-redef]
     from versioning import dated_data, effective_date, parse_version, require_release
-    from agent_files import LICENSES, build_stamp, doi_url, api_files, api_landing_html, api_root, citation_cff, zenodo_json, head_links, share_tags, image_alt_text, json_ld_script, llms_txt, robots_txt, sitemap_xml, feed_xml, FEED_PATH, orientation_html, definition_markdown, public_url_errors
+    from agent_files import LICENSES, build_stamp, doi_url, api_files, api_landing_html, api_root, citation_cff, zenodo_json, head_links, share_tags, image_alt_text, json_ld_script, llms_txt, robots_txt, sitemap_xml, feed_xml, FEED_PATH, orientation_html, definition_markdown, public_url_errors, PUBLICATIONS_FEED_PATH, PUBLICATIONS_PATH, publications_feed_xml
     from release_checks import check_metadata, check_readme_licence, check_readme_doi, check_markdown, generated_block, generated_citation, generated_counts, check_launch_wording, write_citation, check_instrument_status_dates, instrument_status_warnings, dates_after_as_of, check_changelog_entry, write_release_citation
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1228,6 +1232,7 @@ def main() -> None:
         try:
             published = export_dataset(d, strict=fact_pipeline.AUTHORING_STRICT, as_of=as_of, rereads=raw_rereads)
             errors += [f"published {'/'.join(map(str, e.absolute_path))}: {e.message}" for e in Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER).iter_errors(published)]
+            errors += undated_faults(published)
         except (ValueError, KeyError, IndexError, TypeError, ArithmeticError) as exc:
             errors.append(f"materialisation: {exc}")
     if errors:
@@ -1388,6 +1393,8 @@ def main() -> None:
         page_source = SITE.read_text(encoding="utf-8")
         method_share = share_tags(METHOD_TITLE, "method.html", image_alt_text(d, page_heading(page_source) or METHOD_TITLE))
         (build / "method.html").write_text(full_method_page(m, page_source, method_share), encoding="utf-8")
+        (build / PUBLICATIONS_PATH).write_text(publications_page(d, page_source), encoding="utf-8")
+        (build / PUBLICATIONS_FEED_PATH).write_text(publications_feed_xml(d), encoding="utf-8")
         (build / "llms.txt").write_text(llms_txt(d), encoding="utf-8")
         (build / FEED_PATH).write_text(feed_xml(d), encoding="utf-8")
         prerender(build, args.state_pages)

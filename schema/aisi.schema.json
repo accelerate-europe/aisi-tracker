@@ -637,7 +637,8 @@
             "rule_labels",
             "authority_roles",
             "designation_bases",
-            "lead_ins"
+            "lead_ins",
+            "entry_dates"
           ],
           "additionalProperties": false,
           "properties": {
@@ -652,7 +653,7 @@
               }
             },
             "publications": {
-              "description": "Generated Publications rows, selected and ordered by scripts/display.py recent_publications; the page's Publications principle defines presentation. Name is the institute's display name; for a named contribution it is the first source's publisher, then \", with \" and the institute's short form, unless that publisher is the institute itself. Title retains the output's recorded form, and title_en is its English title from the output's own document source (the title the Developments line uses), null when that source has none; URL comes from its first source, and language from the first cited source whose own title the recorded title is (null when none is).",
+              "description": "Generated Publications rows, selected and ordered by scripts/display.py recent_publications; the page's Publications principle defines presentation. Name is the institute's display name; for a named contribution it is the first source's publisher, then \", with \" and the institute's short form, unless that publisher is the institute itself. Title retains the output's recorded form, and title_en is its English title from the output's own document source (the title the Developments line uses), null when that source has none; URL is that of the output's own document of that title, else of its first own document, else of its first source, and language from the first cited source whose own title the recorded title is (null when none is).",
               "type": "array",
               "items": {
                 "type": "object",
@@ -843,6 +844,13 @@
               "additionalProperties": {
                 "type": "string",
                 "minLength": 1
+              }
+            },
+            "entry_dates": {
+              "type": "object",
+              "description": "Generated: per function claim ID, the day of the agreement the entry reports, where that is not the day its source was published. Every other entry is dated by its source (scripts/claim_checks.py agreement_days).",
+              "additionalProperties": {
+                "$ref": "#/$defs/date"
               }
             },
             "lead_ins": {
@@ -3301,7 +3309,7 @@
         },
         "last_searched": {
           "$ref": "#/$defs/date",
-          "description": "Generated, on jurisdictions only: the day of the state's latest search, the later of last_checked and the dates in passes. Where it equals last_checked, last_checked_basis applies to it too. The day the monitor last found a quotation is that excerpt's own (sources[].excerpts[].reread)."
+          "description": "Generated, on jurisdictions only: the later of last_checked and the latest date in passes. Single searches logged in searches are not counted, so one of them may be later. Where it equals last_checked, last_checked_basis applies to it too. The day the monitor last found a quotation is that excerpt's own (sources[].excerpts[].reread)."
         },
         "method": {
           "enum": [
@@ -4584,6 +4592,7 @@
       "required": [
         "id",
         "agreement_id",
+        "provides",
         "epoch_model",
         "epoch_source_id",
         "source_ids"
@@ -4593,6 +4602,13 @@
           "type": "string",
           "minLength": 1,
           "description": "Permanent record identity within this collection."
+        },
+        "provides": {
+          "enum": [
+            "access",
+            "evaluation"
+          ],
+          "description": "What the agreement's text, or the announcement of it, provides for, bound to an excerpt that states it. access: access to the developer's models. evaluation: evaluations of the developer's models, before or after release, with access not named; it does not mean that the institute has none. Only access is reported as agreed access on the page."
         },
         "agreement_id": {
           "type": "string",
@@ -5331,7 +5347,7 @@
         "since": {
           "type": ["string", "null"],
           "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
-          "description": "Generated for activity or both: the earliest published date of the source bound to a live activity claim's text, at its recorded precision. The page reads it as \"active since\". Null when no live activity is dated, or when the institute holds older credited work of the same kind (an output whose reviewed functions list this function, an unreviewed output of a type mapped to it, or a signed agreement with a non-developer for international_cooperation; scripts/claim_checks.py held_work_dates) that has no entry yet."
+          "description": "Generated for activity or both: the earliest date of a live activity claim, at its recorded precision: the published date of the source bound to its text, or the day of the agreement it reports (dataset.display.entry_dates). The page reads it as \"active since\". Null when no live activity is dated, or when the institute holds older credited work of the same kind (an output whose reviewed functions list this function, an unreviewed output of a type mapped to it, or a signed agreement with a non-developer for international_cooperation that no live entry's source reports; scripts/claim_checks.py held_work_dates) that has no entry yet; validation then asks for the entry."
         },
         "newest": {
           "type": ["string", "null"],
@@ -5343,7 +5359,7 @@
             "null"
           ],
           "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
-          "description": "Generated for mandate or both: the earliest published date of the source bound to an assigning (mandate) claim's text, at its recorded precision. The page reads it as \"assigned\". Null when no assigning claim is dated."
+          "description": "Generated for mandate or both: the earliest date of an assigning (mandate) claim, at its recorded precision: the published date of the source bound to its text, or the day of the agreement it reports (dataset.display.entry_dates). The page reads it as \"assigned\". Null when no assigning claim is dated."
         },
         "lead": {
           "type": [

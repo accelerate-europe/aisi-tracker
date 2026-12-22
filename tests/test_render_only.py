@@ -634,11 +634,14 @@ def test_card_source_orders_follow_the_page_without_a_card():
     from scripts.check_page import card_source_orders
 
     data = {
-        "sources": [{"id": "a"}, {"id": "b"}, {"id": "c"}],
-        "jurisdictions": [{"id": "XX", "institute_id": "xx-i", "display": {"source_links": ["b", "c"]}}],
+        "dataset": {"version": "1.2.3"},
+        "sources": [{"id": "a"}, {"id": "b"}, {"id": "c"}, {"id": "body"}],
+        "jurisdictions": [{"id": "XX", "kind": "state", "europe_scope": False, "status": "none_identified", "institute_id": "xx-i",
+                           "related_bodies": [{"id": "b", "source_ids": ["body"]}], "display": {"source_links": ["b", "body", "c"]}}],
         "institutes": [{"id": "xx-i", "display": {"source_links": ["a", "b"]}}],
     }
-    # No card: the jurisdiction's links, then the institute's, first occurrence kept (the page's recordSources).
+    # No card: the jurisdiction's links, then the institute's, first occurrence kept (the page's recordSources); a source only a
+    # related body cites is not in the main page's data, so it takes no number.
     assert card_source_orders(BeautifulSoup("", "html.parser"), data) == {"XX": ["b", "c", "a"]}
     # A card's source list wins; an empty one does not count.
     card = '<article class="card" data-j="XX"><div class="srcs"><ol><li data-source-id="c"></li><li data-source-id="a"></li></ol></div></article>'
@@ -1392,7 +1395,7 @@ def test_coverage_count_line_reads_every_case():
     count = source[source.index("  function coverageCount(") : source.index("  // An EU member's functions block")]
     cases = [["Netherlands", 3, ["Regulatory sandbox"], 12], ["Italy", 7, [], 12], ["Italy", 8, ["Research", "Foresight"], 12],
              ["Italy", 10, ["Research", "Foresight"], 12], ["Italy", 12, [], 12], ["Italy", 0, ["Research"], 12], ["Italy", 0, [], 12],
-             ["Italy", 1, [], 12], ["Italy", 7, [], 12, 4], ["Italy", 1, [], 12, 1], ["Italy", 12, [], 12, 12]]
+             ["Italy", 1, [], 12], ["Italy", 7, [], 12, 4], ["Italy", 1, [], 12, 1], ["Italy", 12, [], 12, 12], ["Italy", 11, [], 12]]
     script = "\n".join(helpers) + "\n" + count + "\nconsole.log(JSON.stringify(" + json.dumps(cases) + ".map(c => coverageCount(...c))));"
     lines = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
     assert lines == [
@@ -1407,4 +1410,5 @@ def test_coverage_count_line_reads_every_case():
         "In Italy, 7 of these 12 functions are assigned to national bodies. The EU AI Office also has a role in 4 of these 7. For the other 5, no national body is named.",
         "In Italy, 1 of these 12 functions is assigned to national bodies. The EU AI Office also has a role in it. For the other 11, no national body is named.",
         "All 12 of these functions are assigned to national bodies. The EU AI Office also has a role in all 12.",
+        "In Italy, 11 of these 12 functions are assigned to national bodies. For the other one, no national body is named.",
     ]

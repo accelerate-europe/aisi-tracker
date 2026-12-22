@@ -53,7 +53,7 @@ def functions():
     html = '''<nav class="secnav"><a href="#functions" data-sections="functions testing set-up funding">Compare</a></nav>
     <div class="group"><nav class="group-nav" aria-label="Compare sections"><span class="group-links"><a href="#functions">Functions</a></span></nav>
     <section aria-labelledby="functions"><h2 id="functions">Functions</h2><div id="functions-table">
-    <p class="fn-summary">Most common: <span class="fn-name">testing</span><span class="fn-count"> (2 of 2 institutes)</span>, <span class="fn-name">advice</span><span class="fn-count"> (1)</span> and <span class="fn-name">research</span><span class="fn-count"> (1)</span>.</p>
+    <p class="fn-summary">Most common: <span class="fn-name">testing</span><span class="fn-count"> (2 of the 2 institutes listed)</span>, <span class="fn-name">advice</span><span class="fn-count"> (1)</span> and <span class="fn-name">research</span><span class="fn-count"> (1)</span>.</p>
     <span id="hint" class="vh">Scrolls sideways</span>
     <div class="fn-scroll" role="region" tabindex="0" aria-labelledby="functions" aria-describedby="hint">
     <table class="fn-table"><caption class="vh">Functions by institute</caption><colgroup></colgroup><colgroup span="2"></colgroup><colgroup span="3"></colgroup><colgroup></colgroup><thead><tr>
@@ -252,12 +252,12 @@ def test_function_quote_oracle_uses_original_indices_and_requires_one_binding(fu
 
 
 @pytest.mark.parametrize(("values", "expected"), [
-    ([15, 13, 12, 11], "Most common: a (15 of 15 institutes), b (13) and c (12)."),
-    ([15, 13, 12, 12], "Most common: a (15 of 15 institutes) and b (13)."),
-    ([15, 12, 12, 12], "Most common: a (15 of 15 institutes)."),
-    ([12, 12, 12, 12], "Most common: a, b, c and d (12 of 15 institutes each)."),
-    ([12, 12, 12, 0], "Most common: a (12 of 15 institutes), b (12) and c (12)."),
-    ([0, 1, 1, 2], "Most common: d (2 of 15 institutes), b (1) and c (1)."),
+    ([15, 13, 12, 11], "Most common: a (15 of the 15 institutes listed), b (13) and c (12)."),
+    ([15, 13, 12, 12], "Most common: a (15 of the 15 institutes listed) and b (13)."),
+    ([15, 12, 12, 12], "Most common: a (15 of the 15 institutes listed)."),
+    ([12, 12, 12, 12], "Most common: a, b, c and d (each 12 of the 15 institutes listed)."),
+    ([12, 12, 12, 0], "Most common: a (12 of the 15 institutes listed), b (12) and c (12)."),
+    ([0, 1, 1, 2], "Most common: d (2 of the 15 institutes listed), b (1) and c (1)."),
     ([0, 0, 0, 0], ""),
 ])
 def test_function_summary_keeps_vocabulary_order_and_whole_ties(values, expected):
@@ -275,8 +275,8 @@ def test_functions_structure_keeps_a_group_coded_nowhere(functions):
     assert mandate in html
     html = (html.replace(mandate, '<td data-code="advice" data-value="not_coded" class="fn-group-start"><span class="vh">not yet coded</span></td>')
             .replace('<td data-code="advice">1</td>', '<td data-code="advice">0</td>')
-            .replace('<span class="fn-count"> (2 of 2 institutes)</span>, <span class="fn-name">advice</span><span class="fn-count"> (1)</span> and',
-                     '<span class="fn-count"> (2 of 2 institutes)</span> and'))
+            .replace('<span class="fn-count"> (2 of the 2 institutes listed)</span>, <span class="fn-name">advice</span><span class="fn-count"> (1)</span> and',
+                     '<span class="fn-count"> (2 of the 2 institutes listed)</span> and'))
     assert check_page.functions_structure(html, data) == []
 
 
@@ -433,7 +433,7 @@ const document={createTextNode:t=>el('#text','',t),createDocumentFragment:()=>el
 const sepGap=()=>el('span','sep-gap',' '), STATE_WORDS={read:'Checked: '}, EU_ROLE={both:'Active',activity:'Active',mandate:'Assigned',not_found:'Not found',not_coded:'Not yet coded'};
 const fnCoded=value=>['mandate','activity','both'].includes(value), fnMark=value=>el('span','fn-mark fn-pip fn-'+value);
 const fnEntry=(id,cite,preview,undated)=>el('div','entry','['+id+']'), FOLD_MIN=2, foldOpen=(total,open)=>total-open>=FOLD_MIN?open:total;
-const CLAIM_INDEX={a:{claim:{basis:'activity'},excerpts:[{source:{published:'2024-11-20'}}]},m:{claim:{basis:'mandate'},excerpts:[{source:{}}]},
+const ENTRY_DAYS={},CLAIM_INDEX={a:{claim:{basis:'activity'},excerpts:[{source:{published:'2024-11-20'}}]},m:{claim:{basis:'mandate'},excerpts:[{source:{}}]},
   m2:{claim:{basis:'mandate'},excerpts:[{source:{published:'2022-06-15'}}]},m3:{claim:{basis:'mandate'},excerpts:[{source:{published:'2024-03'}}]},
   expired:{claim:{basis:'activity',expired:true},excerpts:[{source:{published:'2020'}}]}};
 DATES
@@ -539,7 +539,7 @@ const archiveCopy=(node,s)=>{if(s.archive_url){node.appendChild(sepGap());node.a
 const S={other:{id:'other',publisher:'Other Publisher',title:'Other source',url:'https://example.org/other',published:'1999'},
   bound:{id:'bound',publisher:'Bound Publisher',title:'Original title',title_en:'Source title',url:'https://example.org/bound',archive_url:'https://example.org/archive'},
   later:{id:'later',publisher:'Later Publisher',title:'Later assignment',url:'https://example.org/later',published:'2025'}};
-const CLAIM_INDEX={a:{claim:{id:'a',basis:'activity',text:'It ran tests.',source_ids:['other','bound','later'],citations:{text:['other','bound','other']}},excerpts:[{source:S.bound,excerpt:{text:'Quote',failed:true}}]},
+const ENTRY_DAYS={},CLAIM_INDEX={a:{claim:{id:'a',basis:'activity',text:'It ran tests.',source_ids:['other','bound','later'],citations:{text:['other','bound','other']}},excerpts:[{source:S.bound,excerpt:{text:'Quote',failed:true}}]},
   m:{claim:{id:'m',basis:'mandate',text:'It shall test.',source_ids:['other','bound'],citations:{text:['other','bound']}},excerpts:[{source:S.bound,excerpt:{text:'Task',failed:true}}]},
   m2:{claim:{id:'m2',basis:'mandate'},excerpts:[{source:S.later,excerpt:{text:'Later task'}}]}};
 HELPERS

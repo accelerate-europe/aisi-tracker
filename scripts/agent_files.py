@@ -320,6 +320,8 @@ def llms_txt(published: dict) -> str:
         ("One AISI", f"{api}/institutes/{{id}}.json", gb_aisi and f"{gb_aisi}.json", "the ID is in the jurisdictions list. Holds the AISI and the sources it cites."),
         ("API index", f"{api}/index.json", None, "file locations, URL patterns, AISI IDs, status definitions and this text, as JSON"),
         ("Page", "./", None, "the tracker page"),
+        ("Publications", PUBLICATIONS_PATH, None, "every publication credited to an AISI, each work once, newest first"),
+        ("Publications feed", PUBLICATIONS_FEED_PATH, None, "the same list as an Atom feed"),
     ]
     items = []
     for name, path, example, text in links:
@@ -338,13 +340,14 @@ def llms_txt(published: dict) -> str:
 
 
 def share_tags(title: str, path: str, image_alt: str) -> str:
-    """The Open Graph and Twitter tags every page shares (the pages add their own descriptions): title, site name,
+    """The canonical address and the Open Graph and Twitter tags every page shares (the pages add their own descriptions): title, site name,
     address and the preview image, for the page at PUBLIC_URL + path."""
     def e(text: str) -> str:
         return html.escape(text, quote=True)
 
     url, image = e(PUBLIC_URL + path), e(PUBLIC_URL + SOCIAL_IMAGE)
-    return (f'<meta property="og:title" content="{e(title)}">\n'
+    return (f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:title" content="{e(title)}">\n'
             '<meta property="og:type" content="website">\n'
             f'<meta property="og:site_name" content="{e(SITE_NAME)}">\n'
             f'<meta property="og:url" content="{url}">\n'
@@ -368,9 +371,7 @@ def head_links(published: dict, page_title: str, image_title: str | None = None)
     """The index page's head insertions: canonical address, share tags (titled page_title; the preview image shows
     image_title, the page's heading) and the alternate links."""
     api = api_root(published)
-    url = html.escape(PUBLIC_URL, quote=True)
-    return (f'<link rel="canonical" href="{url}">\n'
-            + share_tags(page_title, "", image_alt_text(published, image_title or page_title)) + "\n"
+    return (share_tags(page_title, "", image_alt_text(published, image_title or page_title)) + "\n"
             f'<link rel="alternate" type="application/json" href="{api}/index.json" title="Per-record API">\n'
             '<link rel="alternate" type="application/json" href="data/datapackage.json" title="Data package">\n'
             f'<link rel="alternate" type="application/atom+xml" href="{FEED_PATH}" title="Developments, publications and releases (Atom feed)">')
@@ -438,11 +439,14 @@ def sitemap_xml(published: dict, paths: list[str]) -> str:
 
 
 FEED_PATH = "feed.xml"
+PUBLICATIONS_PATH = "publications.html"
+PUBLICATIONS_FEED_PATH = "publications.xml"
 
 
 # Atom ids are permanent (RFC 4287 4.2.6): a tag URI minted once, independent of PUBLIC_URL, so a move of the site
 # or an edit of the text never makes a feed reader show a release twice.
 FEED_ID = "tag:aisi.accelerate-europe.org,2026:feed"
+PUBLICATIONS_FEED_ID = "tag:aisi.accelerate-europe.org,2026:publications"
 
 
 def feed_entry_id(version: str) -> str:
@@ -471,6 +475,16 @@ def feed_publication_id(publication: dict) -> str:
     )
 
 
+def publication_entry(row: dict) -> dict:
+    """A publication's feed entry, in one form for both feeds. Its id is the same in both; name and link are the row's own."""
+    esc = lambda text: html.escape(text, quote=True)  # noqa: E731
+    title = row["title_en"] or row["title"]  # the English title as the page shows it; the original follows in the content
+    original = f'<p>Original title: {esc(row["title"])}</p>' if row["title_en"] else ""
+    content = f'<p>{esc(title)}</p>{original}<p><a href="{esc(row["url"])}">{esc(title)}</a></p>'
+    return {"kind": "publication", "id": feed_publication_id(row), "title": f"{row['name']}: {title}",
+            "updated": feed_day(row["date"]), "link": row["url"], "summary": title, "content": content, "key": []}
+
+
 def feed_entries(published: dict) -> list[dict]:
     """One entry per development group, credited output and release, newest first.
 
@@ -497,21 +511,15 @@ def feed_entries(published: dict) -> list[dict]:
         entries.append({"kind": "news", "id": feed_news_id(g), "title": f"{g['name']}: {text}", "updated": feed_day(g["date"]),
                         "link": PUBLIC_URL + "#c-" + g["jurisdiction"].lower(), "summary": text, "content": content, "key": []})
     for row in recent_publications(published):  # the page's Publications selection, as developments follow the page's entries
-        title = row["title_en"] or row["title"]  # the English title as the page shows it; the original follows in the content
-        original = f'<p>Original title: {esc(row["title"])}</p>' if row["title_en"] else ""
-        content = f'<p>{esc(title)}</p>{original}<p><a href="{esc(row["url"])}">{esc(title)}</a></p>'
-        entries.append({"kind": "publication", "id": feed_publication_id(row), "title": f"{row['name']}: {title}",
-                        "updated": feed_day(row["date"]), "link": row["url"], "summary": title, "content": content, "key": []})
+        entries.append(publication_entry(row))
     rank = {"news": 2, "publication": 1, "release": 0}
     entries.sort(key=lambda e: (e["updated"], rank[e["kind"]], e["key"], e["id"]), reverse=True)
     return entries
 
 
-def feed_xml(published: dict) -> str:
-    """One Atom feed for developments, publications and releases, with permanent entry ids."""
-    dataset = published["dataset"]
+def atom_feed(dataset: dict, entries: list[dict], *, feed_id: str, title: str, subtitle: str, path: str, page: str) -> str:
+    """An Atom feed of entries (feed_entries' shape) at path, for the page at page."""
     esc = lambda text: html.escape(text, quote=True)  # noqa: E731
-    entries = feed_entries(published)
     body = "".join(
         "<entry>\n"
         f"<id>{esc(e['id'])}</id>\n"
@@ -522,15 +530,35 @@ def feed_xml(published: dict) -> str:
         + f'<content type="html">{esc(e["content"])}</content>\n'
         "</entry>\n" for e in entries)
     return ('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
-            f"<id>{FEED_ID}</id>\n"
-            f"<title>{esc(dataset['title'])}: news</title>\n"
-            "<subtitle>Developments, publications and releases</subtitle>\n"
-            f"<updated>{max(e['updated'] for e in entries)}</updated>\n"
+            f"<id>{feed_id}</id>\n"
+            f"<title>{esc(title)}</title>\n"
+            f"<subtitle>{esc(subtitle)}</subtitle>\n"
+            f"<updated>{max(e['updated'] for e in entries) if entries else feed_day(dataset['as_of'])}</updated>\n"
             f"<author><name>{esc(dataset['publisher'])}</name></author>\n"
-            f'<link rel="self" type="application/atom+xml" href="{esc(PUBLIC_URL + FEED_PATH)}"/>\n'
-            f'<link rel="alternate" type="text/html" href="{esc(PUBLIC_URL)}"/>\n'
+            f'<link rel="self" type="application/atom+xml" href="{esc(PUBLIC_URL + path)}"/>\n'
+            f'<link rel="alternate" type="text/html" href="{esc(PUBLIC_URL + page)}"/>\n'
             f"<rights>{esc(dataset['license'])}</rights>\n"
             + body + "</feed>\n")
+
+
+def feed_xml(published: dict) -> str:
+    """One Atom feed for developments, publications and releases, with permanent entry ids."""
+    dataset = published["dataset"]
+    return atom_feed(dataset, feed_entries(published), feed_id=FEED_ID, title=f"{dataset['title']}: news", subtitle="Developments, publications and releases",
+                     path=FEED_PATH, page="")
+
+
+def publications_feed_xml(published: dict) -> str:
+    """The Publications page's own feed: every work once, under its lead credit's id (display.publication_works), which is its id in
+    feed.xml too. It holds the whole list, so a work found late is in it, though dated by its publication, not by when it was found."""
+    if __package__:
+        from .display import publication_works
+    else:
+        from display import publication_works
+
+    dataset = published["dataset"]
+    return atom_feed(dataset, [publication_entry(work) for work in publication_works(published)], feed_id=PUBLICATIONS_FEED_ID, title=f"{dataset['title']}: publications",
+                     subtitle="Publications credited to AI security institutes, each work once", path=PUBLICATIONS_FEED_PATH, page=PUBLICATIONS_PATH)
 
 
 CFF_HEADER = "# Generated from data/aisi.json by scripts/build.py --update-readme; do not edit.\n"

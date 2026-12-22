@@ -54,10 +54,11 @@ def test_the_lead_names_functions_in_the_order_of_the_table():
     from scripts.check_page import coverage_lead_faults
     cells = copy.deepcopy(CELLS)
     cells["function_coverage"]["cells"][2]["bodies"] = [{"basis": "activity"}]
+    vocab = {"a": {"label": "Alpha", "group": "one"}, "b": {"label": "Beta", "group": "two"}, "c": {"label": "Gamma", "group": "one"}}
     lead = "In Italy, 1 of these 3 functions is assigned to national bodies, and 2 more have active national work ({})."
-    table = {"a": "mandate", "c": "activity", "b": "activity"}  # drawn in another order than the cells
-    assert coverage_lead_faults(lead_page(lead.format("Gamma; Beta"), table), cells, VOCAB) == []
-    assert coverage_lead_faults(lead_page(lead.format("Beta; Gamma"), table), cells, VOCAB)
+    table = {"a": "mandate", "c": "activity", "b": "activity"}  # the table draws group one, then group two
+    assert coverage_lead_faults(lead_page(lead.format("Gamma; Beta"), table), cells, vocab) == []
+    assert coverage_lead_faults(lead_page(lead.format("Beta; Gamma"), table), cells, vocab)
 
 
 @pytest.mark.parametrize("lead,marks", [
@@ -171,7 +172,7 @@ def test_abbreviations_neither_hide_nor_make_a_repeat():
 
 
 def evidence_quotes(*claims):
-    return {cid: {"claim": {"basis": basis, **({"expired": True} if expired else {})}, "source": {"published": day}} for cid, basis, day, expired in claims}
+    return {cid: {"claim": {"basis": basis, **({"expired": True} if expired else {})}, "day": day} for cid, basis, day, expired in claims}
 
 
 def test_the_status_line_is_worked_from_the_claims():
@@ -223,7 +224,7 @@ def test_a_function_quote_names_its_source():
     assert quote_source_text({"title": "Titel", "title_en": "Title", "publisher": "Pub"}) == "Title Pub"
     assert quote_source_text({"title": "Pub", "publisher": "Pub"}) == "Pub"  # a publisher that is its own title stands once
     assert quote_source_text({"title": "T"}) == "T"
-    quotes = {"work": {"claim": {"basis": "activity"}, "source": {"id": "s", "title": "T", "publisher": "P", "published": "2024"}}}
+    quotes = {"work": {"claim": {"basis": "activity"}, "source": {"id": "s", "title": "T", "publisher": "P"}, "day": "2024"}}
 
     def page(line):
         return BeautifulSoup('<div class="state-functions"><div class="claim fn-claim" data-claim="work"><details class="quote"><div class="quote-body">'

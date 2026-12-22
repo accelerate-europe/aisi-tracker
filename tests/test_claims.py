@@ -201,7 +201,9 @@ def test_page_data_keeps_claims_and_functions(claimed):
     assert published["institutes"][0]["functions"] and published["jurisdictions"][0]["claims"]
     for collection in ("institutes", "jurisdictions"):
         for record, original in zip(page[collection], published[collection]):
-            assert record.get("claims") == original.get("claims")
+            # A claim on a related body goes with the bodies, which only a None identified state's card names.
+            drawn = [c for c in original.get("claims", []) if not (collection == "jurisdictions" and c["kind"] == "function" and "body_id" in c)]
+            assert record.get("claims") == drawn
             assert record.get("functions") == original.get("functions")
     assert page["jurisdictions"][0]["check"] == {"last_checked": "2026-10-17", "last_searched": "2026-10-17", "method": "individual"}
 
@@ -313,6 +315,7 @@ def quote_ai_act(d, collection="jurisdictions", own="High-risk AI systems under 
 def test_page_data_names_the_source_of_the_claims_own_quote(claimed):
     """The page draws that quote first and dates the entry by it; the download has it as the first of source_ids."""
     published = build.export_dataset(quote_ai_act(claimed))
+    published["jurisdictions"][0]["status"] = "none_identified"  # whose card draws the claims on its bodies
     page = json.loads(build.page_data(published))
     assert page["jurisdictions"][0]["claims"][0]["own_source"] == "gb-source"
     assert "own_source" not in published["jurisdictions"][0]["claims"][0]
@@ -435,9 +438,9 @@ HELD_VOCABULARY = {code: {**VOCABULARY["research"], "label": code} for code in
                    ("model_testing", "evaluation_methods", "standards_guidance", "international_cooperation", "research", "risk_monitoring")}
 
 
-def held_row(code: str, held: dict, entry_day: str = "2025-06") -> dict:
+def held_row(code: str, held: dict, entry_day: str = "2025-06", entered=frozenset()) -> dict:
     institute = {"claims": [{"id": "entry", "kind": "function", "code": code, "basis": "activity"}], **held}
-    rows = claim_checks.function_rows(institute, {"function": HELD_VOCABULARY}, {"entry": {"published": entry_day}})
+    rows = claim_checks.function_rows(institute, {"function": HELD_VOCABULARY}, {"entry": {"published": entry_day}}, entered)
     return next(r for r in rows if r["code"] == code)
 
 
@@ -457,11 +460,30 @@ def test_older_credited_output_withholds_since(kind, code):
     assert held_row(code, newer)["since"] == "2025-06"
 
 
+def test_an_entry_on_an_agreement_takes_the_agreements_day():
+    """One act, one date (hub, 22 Dec 2026): not the day its source was published; two agreements in one text give no single day."""
+    institute = {"claims": [{"id": "entry", "kind": "function", "code": "international_cooperation", "basis": "mandate"}],
+                 "agreements": [{"id": "mou", "date": "2024-04-05"}, {"id": "other", "date": "2024-05-01"}]}
+    quoted = {("claims", "entry", "text"): {"s"}, ("agreements", "mou", "state"): {"s"}, ("agreements", "other", "scope"): {"s"}}
+    assert claim_checks.agreement_days(institute, lambda *field: quoted.get(field, set())) == {"entry": "2024-04-05"}
+    quoted["agreements", "other", "state"] = {"s"}
+    assert claim_checks.agreement_days(institute, lambda *field: quoted.get(field, set())) == {}
+
+
 def test_older_signed_agreement_withholds_cooperation_since():
     def agreement(state="signed", party="government", day="2024-04-01"):
         return {"agreements": [{"state": state, "counterparty_type": party, "date": day}]}
     assert held_row("international_cooperation", agreement())["since"] is None
     assert held_row("international_cooperation", agreement(party="institute"))["since"] is None
+    # An agreement that the entry's own source reports is not older work without an entry.
+    reported = {"agreements": [{"state": "signed", "counterparty_type": "government", "date": "2024-04-01", "id": "mou"}]}
+    institute = {"claims": [{"id": "entry", "kind": "function", "code": "international_cooperation", "basis": "activity"}], **reported}
+    quoted = {("claims", "entry", "text"): {"s"}, ("agreements", "mou", "state"): {"s"}}
+    entered = claim_checks.entered_agreements(institute, lambda *field: quoted.get(field, set()))
+    assert held_row("international_cooperation", reported, entered=entered)["since"] == "2025-06"
+    quoted = {("claims", "entry", "text"): {"s"}, ("agreements", "mou", "counterparty"): {"s"}}  # the source reports no signing
+    assert claim_checks.entered_agreements(institute, lambda *field: quoted.get(field, set())) == set()
+    assert held_row("international_cooperation", reported)["since"] is None
     assert held_row("international_cooperation", agreement(state="announced"))["since"] == "2025-06"
     assert held_row("international_cooperation", agreement(state="pledged"))["since"] == "2025-06"
     assert held_row("international_cooperation", agreement(day="2025"))["since"] == "2025-06"  # same year, coarser: not older
