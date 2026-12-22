@@ -6508,12 +6508,37 @@
         ],
         "governance_note": "The Federal Office of Justice describes the Swiss AI regulatory approach and preparation of a consultation draft. Absence of AI-specific legislation is context, not an explicit denial of an institute.",
         "why_none": "We found no Swiss law or government decision that gives a body the task of testing advanced AI models. What we did find: a Federal Council mandate (February 2025) for the Federal Department of Justice and Police to draft new AI rules for consultation, which will allow Switzerland to ratify the Council of Europe AI Convention.",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en",
+              "de",
+              "fr"
+            ],
+            "places": [
+              "CH"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "ch-bk",
         "negative-second-ch-2026",
-        "ch-federal-council-ai-2026-10"
+        "ch-federal-council-ai-2026-10",
+        "ch-cyd-annual-report-2025",
+        "ch-cyd-superintelligence-report-2025",
+        "ch-cyd-ai-security",
+        "ch-bacs-ai-vulnerability-assessment-2026",
+        "ch-bakom-ai-code-guide-2026",
+        "ch-bakom-ai-regulation-status-2026",
+        "ch-edoeb-ai-data-protection",
+        "ch-bacs-ai-at-work-2026",
+        "ch-commissions-ai-release-2025"
       ],
       "region": {
         "id": "150",
@@ -6531,6 +6556,490 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "related_bodies": [
+        {
+          "name": "Cyber-Defence Campus",
+          "website": "https://www.ar.admin.ch/en/en-cyber-defence-campus",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ch-cyd-annual-report-2025",
+            "ch-cyd-ai-security",
+            "ch-cyd-superintelligence-report-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-4d46336e03e8495fb7031c09cab7fc2d"
+        },
+        {
+          "name": "Bundesamt für Kommunikation",
+          "name_en": "Federal Office of Communications",
+          "website": "https://www.bakom.admin.ch/de",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ch-bakom-ai-code-guide-2026",
+            "ch-bakom-ai-regulation-status-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-d913d127efb44c7ea601b8964d8bd5d3"
+        },
+        {
+          "name": "Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter",
+          "name_en": "Federal Data Protection and Information Commissioner",
+          "website": "https://www.edoeb.admin.ch/de",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ch-edoeb-ai-data-protection"
+          ],
+          "kind": "other",
+          "id": "related_bodies-5456def990b44452845becb3251899dc"
+        },
+        {
+          "name": "Bundesamt für Cybersicherheit",
+          "name_en": "National Cyber Security Centre",
+          "website": "https://www.bacs.admin.ch/de",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ch-bacs-ai-at-work-2026",
+            "ch-bacs-ai-vulnerability-assessment-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-b526f52583f149198700f754df91613b"
+        },
+        {
+          "name": "Eidgenössische Kommission für Frauenfragen",
+          "name_en": "Federal Commission for Women's Issues",
+          "website": "https://www.ekf.admin.ch/de",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ch-commissions-ai-release-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-50e802d42d7045e7816e74d0fbe8ed40"
+        },
+        {
+          "name": "Eidgenössische Kommission gegen Rassismus",
+          "name_en": "Federal Commission against Racism",
+          "website": "https://www.ekr.admin.ch/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ch-commissions-ai-release-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-685b939280a44ecf8a462eaaa825fad5"
+        }
+      ],
+      "claims": [
+        {
+          "id": "claims-e0e0d6c004fe4a778823a58b29454001",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "body_id": "related_bodies-4d46336e03e8495fb7031c09cab7fc2d",
+          "text": "It studied safety interventions on the diffusion language model LLaDA.",
+          "source_ids": [
+            "ch-cyd-annual-report-2025"
+          ]
+        },
+        {
+          "id": "claims-16c9529011ef4fe5a0e3cea72635e9b7",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "body_id": "related_bodies-4d46336e03e8495fb7031c09cab7fc2d",
+          "text": "It developed a workflow for evaluating how far AI models decay when their data changes.",
+          "source_ids": [
+            "ch-cyd-annual-report-2025"
+          ]
+        },
+        {
+          "id": "claims-85cb5d4033df41ea92202f82efc319f5",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "body_id": "related_bodies-4d46336e03e8495fb7031c09cab7fc2d",
+          "text": "It investigates the security, robustness and trustworthiness of AI systems.",
+          "source_ids": [
+            "ch-cyd-ai-security"
+          ]
+        },
+        {
+          "id": "claims-8ce4714f945f48b39668576c9b31391f",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "body_id": "related_bodies-50e802d42d7045e7816e74d0fbe8ed40",
+          "text": "It co-commissioned a legal opinion on discrimination by algorithmic systems.",
+          "source_ids": [
+            "ch-commissions-ai-release-2025"
+          ]
+        },
+        {
+          "id": "claims-489c09b10ad244c28c85b3034ca1dbdd",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "body_id": "related_bodies-685b939280a44ecf8a462eaaa825fad5",
+          "text": "It co-commissioned a legal opinion on discrimination by algorithmic systems.",
+          "source_ids": [
+            "ch-commissions-ai-release-2025"
+          ]
+        },
+        {
+          "id": "claims-0dd5b49993d14f029d790794b4d999c3",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "body_id": "related_bodies-d913d127efb44c7ea601b8964d8bd5d3",
+          "text": "Its guide supports associations and companies that want to adopt a voluntary AI code.",
+          "source_ids": [
+            "ch-bakom-ai-code-guide-2026"
+          ]
+        },
+        {
+          "id": "claims-b34e0b821d09448ea98cd21da636deae",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "body_id": "related_bodies-5456def990b44452845becb3251899dc",
+          "text": "Its guidance says what manufacturers, providers and users of AI systems must disclose.",
+          "source_ids": [
+            "ch-edoeb-ai-data-protection"
+          ]
+        },
+        {
+          "id": "claims-1a4919b62340422381275fb951b6a127",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "body_id": "related_bodies-b526f52583f149198700f754df91613b",
+          "text": "Its guidance, written with the data protection commissioner, tells organisations to set clear internal rules on AI tools and to train their staff.",
+          "source_ids": [
+            "ch-bacs-ai-at-work-2026"
+          ]
+        },
+        {
+          "id": "claims-43e0df538d8648c4a5f6b73ff93dab49",
+          "kind": "function",
+          "code": "regulatory_support",
+          "basis": "mandate",
+          "body_id": "related_bodies-d913d127efb44c7ea601b8964d8bd5d3",
+          "text": "It coordinates the non-binding measures to implement the Council of Europe's AI convention.",
+          "source_ids": [
+            "ch-bakom-ai-regulation-status-2026"
+          ]
+        },
+        {
+          "id": "claims-b6109ecd993f4580ad1ae120213f9432",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "mandate",
+          "body_id": "related_bodies-4d46336e03e8495fb7031c09cab7fc2d",
+          "text": "It says it actively monitors evolving threats related to AI.",
+          "source_ids": [
+            "ch-cyd-annual-report-2025"
+          ]
+        },
+        {
+          "id": "claims-e5af5ff38654432eb10d9d42ce9401e7",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "mandate",
+          "body_id": "related_bodies-b526f52583f149198700f754df91613b",
+          "text": "It follows developments in AI and cyber security and examines what they mean for handling vulnerabilities.",
+          "source_ids": [
+            "ch-bacs-ai-vulnerability-assessment-2026"
+          ]
+        },
+        {
+          "id": "claims-9f69d2d2e89446a8910d8a3061e339e2",
+          "kind": "function",
+          "code": "foresight",
+          "basis": "activity",
+          "body_id": "related_bodies-4d46336e03e8495fb7031c09cab7fc2d",
+          "text": "Its report on superintelligence sets out a roadmap of how AI could evolve in three phases.",
+          "source_ids": [
+            "ch-cyd-superintelligence-report-2025"
+          ]
+        },
+        {
+          "id": "claims-c177d19bb9a043339f121afd6781cb05",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "activity",
+          "body_id": "related_bodies-50e802d42d7045e7816e74d0fbe8ed40",
+          "text": "It called on the Federal Council and parliament to commit to AI free of discrimination.",
+          "source_ids": [
+            "ch-commissions-ai-release-2025"
+          ]
+        },
+        {
+          "id": "claims-60584d7593eb4b4caa45c9f8c6f459c3",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "activity",
+          "body_id": "related_bodies-685b939280a44ecf8a462eaaa825fad5",
+          "text": "It called on the Federal Council and parliament to commit to AI free of discrimination.",
+          "source_ids": [
+            "ch-commissions-ai-release-2025"
+          ]
+        },
+        {
+          "id": "claims-49bccc43c5744e0690afa5a6eab46c29",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "mandate",
+          "body_id": "related_bodies-b526f52583f149198700f754df91613b",
+          "text": "It draws up proposals on AI and cyber security for authorities, policymakers and business.",
+          "source_ids": [
+            "ch-bacs-ai-vulnerability-assessment-2026"
+          ]
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-eb8e9a992a384aab94b0eed930d4e6af",
+                "body_id": "related_bodies-4d46336e03e8495fb7031c09cab7fc2d",
+                "name": "Cyber-Defence Campus",
+                "basis": "activity",
+                "short": "CYD Campus",
+                "claim_id": "claims-e0e0d6c004fe4a778823a58b29454001"
+              }
+            ],
+            "source_ids": [
+              "ch-cyd-annual-report-2025"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-d8c447f1f0ce4b1aafaaa77d982d793f",
+                "body_id": "related_bodies-4d46336e03e8495fb7031c09cab7fc2d",
+                "name": "Cyber-Defence Campus",
+                "basis": "activity",
+                "short": "CYD Campus",
+                "claim_id": "claims-16c9529011ef4fe5a0e3cea72635e9b7"
+              }
+            ],
+            "source_ids": [
+              "ch-cyd-annual-report-2025"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-90dc2e31bb884f439658e355d01cbe5a",
+                "body_id": "related_bodies-4d46336e03e8495fb7031c09cab7fc2d",
+                "name": "Cyber-Defence Campus",
+                "basis": "mandate",
+                "short": "CYD Campus",
+                "claim_id": "claims-85cb5d4033df41ea92202f82efc319f5"
+              },
+              {
+                "id": "bodies-081b8c1010a54cc08581e28d702580fe",
+                "body_id": "related_bodies-50e802d42d7045e7816e74d0fbe8ed40",
+                "name": "Eidgenössische Kommission für Frauenfragen",
+                "basis": "activity",
+                "name_en": "Federal Commission for Women's Issues",
+                "short": "FCWI",
+                "claim_id": "claims-8ce4714f945f48b39668576c9b31391f"
+              },
+              {
+                "id": "bodies-9154f82fe3c3417a868a80c6b8b57cbe",
+                "body_id": "related_bodies-685b939280a44ecf8a462eaaa825fad5",
+                "name": "Eidgenössische Kommission gegen Rassismus",
+                "basis": "activity",
+                "name_en": "Federal Commission against Racism",
+                "short": "FCR",
+                "claim_id": "claims-489c09b10ad244c28c85b3034ca1dbdd"
+              }
+            ],
+            "source_ids": [
+              "ch-cyd-ai-security",
+              "ch-commissions-ai-release-2025"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-23a818fa3d0d4af499aa95c0ca10188a",
+                "body_id": "related_bodies-d913d127efb44c7ea601b8964d8bd5d3",
+                "name": "Bundesamt für Kommunikation",
+                "basis": "activity",
+                "name_en": "Federal Office of Communications",
+                "short": "OFCOM",
+                "claim_id": "claims-0dd5b49993d14f029d790794b4d999c3"
+              },
+              {
+                "id": "bodies-c53ed8c313b846e3b26a3f40be6e6e69",
+                "body_id": "related_bodies-5456def990b44452845becb3251899dc",
+                "name": "Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter",
+                "basis": "activity",
+                "name_en": "Federal Data Protection and Information Commissioner",
+                "short": "FDPIC",
+                "claim_id": "claims-b34e0b821d09448ea98cd21da636deae"
+              },
+              {
+                "id": "bodies-e5ef73116d4d4419a219832a3ee34bee",
+                "body_id": "related_bodies-b526f52583f149198700f754df91613b",
+                "name": "Bundesamt für Cybersicherheit",
+                "basis": "activity",
+                "name_en": "National Cyber Security Centre",
+                "short": "NCSC",
+                "claim_id": "claims-1a4919b62340422381275fb951b6a127"
+              }
+            ],
+            "source_ids": [
+              "ch-bakom-ai-code-guide-2026",
+              "ch-edoeb-ai-data-protection",
+              "ch-bacs-ai-at-work-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "The data protection commissioner's activity report for 2025/2026 and notices, the competition commission's annual report and the Federal Council's decision of 28 October 2026; searches for a body that enforces rules on AI.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-b4da385464214431bf6659a1c7f6216c",
+                "body_id": "related_bodies-d913d127efb44c7ea601b8964d8bd5d3",
+                "name": "Bundesamt für Kommunikation",
+                "basis": "mandate",
+                "name_en": "Federal Office of Communications",
+                "short": "OFCOM",
+                "claim_id": "claims-43e0df538d8648c4a5f6b73ff93dab49"
+              }
+            ],
+            "source_ids": [
+              "ch-bakom-ai-regulation-status-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-7ba13cc28a6c4cb88a265fe54eba759e",
+                "body_id": "related_bodies-4d46336e03e8495fb7031c09cab7fc2d",
+                "name": "Cyber-Defence Campus",
+                "basis": "mandate",
+                "short": "CYD Campus",
+                "claim_id": "claims-b6109ecd993f4580ad1ae120213f9432"
+              },
+              {
+                "id": "bodies-e13c6fa21f544c1182e0f765dd12e7f9",
+                "body_id": "related_bodies-b526f52583f149198700f754df91613b",
+                "name": "Bundesamt für Cybersicherheit",
+                "basis": "mandate",
+                "name_en": "National Cyber Security Centre",
+                "short": "NCSC",
+                "claim_id": "claims-e5af5ff38654432eb10d9d42ce9401e7"
+              }
+            ],
+            "source_ids": [
+              "ch-cyd-annual-report-2025",
+              "ch-bacs-ai-vulnerability-assessment-2026"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [
+              {
+                "id": "bodies-d5d90b7738834595a69926b4284a6856",
+                "body_id": "related_bodies-4d46336e03e8495fb7031c09cab7fc2d",
+                "name": "Cyber-Defence Campus",
+                "basis": "activity",
+                "short": "CYD Campus",
+                "claim_id": "claims-9f69d2d2e89446a8910d8a3061e339e2"
+              }
+            ],
+            "source_ids": [
+              "ch-cyd-superintelligence-report-2025"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-42e6f620fc3b4becb5dc476eb03003a3",
+                "body_id": "related_bodies-50e802d42d7045e7816e74d0fbe8ed40",
+                "name": "Eidgenössische Kommission für Frauenfragen",
+                "basis": "activity",
+                "name_en": "Federal Commission for Women's Issues",
+                "short": "FCWI",
+                "claim_id": "claims-c177d19bb9a043339f121afd6781cb05"
+              },
+              {
+                "id": "bodies-8d281f6010914e359f2ca0d717ed8a4c",
+                "body_id": "related_bodies-685b939280a44ecf8a462eaaa825fad5",
+                "name": "Eidgenössische Kommission gegen Rassismus",
+                "basis": "activity",
+                "name_en": "Federal Commission against Racism",
+                "short": "FCR",
+                "claim_id": "claims-60584d7593eb4b4caa45c9f8c6f459c3"
+              },
+              {
+                "id": "bodies-58e9cc1dc3f640dcbcc7fda8225f898a",
+                "body_id": "related_bodies-b526f52583f149198700f754df91613b",
+                "name": "Bundesamt für Cybersicherheit",
+                "basis": "mandate",
+                "name_en": "National Cyber Security Centre",
+                "short": "NCSC",
+                "claim_id": "claims-49bccc43c5744e0690afa5a6eab46c29"
+              }
+            ],
+            "source_ids": [
+              "ch-commissions-ai-release-2025",
+              "ch-bacs-ai-vulnerability-assessment-2026"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The cyber security centre's report of 16 December 2026 and its reporting page; searches for a body that collects AI incidents.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The accreditation service's page on cyber security and data protection and a metrology institute paper on testing AI; searches for certification of AI systems.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "searched": "A parliamentary request of 2026 on sandboxes with the Federal Council's opinion and an overview of February 2025; searches for a federal regulatory sandbox for AI.",
+            "source_ids": []
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-d21ab2dbf26546579ef91863ec98809e",
+          "date": "2026-10-28",
+          "text": "The Federal Council took note of the state of work on implementing the Council of Europe's AI convention.",
+          "source_ids": [
+            "ch-bakom-ai-regulation-status-2026"
+          ]
+        },
+        {
+          "id": "national_framework-ffae4d0887ca4d428b7a70a5f1618b14",
+          "date": "2025-02-12",
+          "text": "The Federal Council decided to ratify the Council of Europe's AI convention.",
+          "source_ids": [
+            "ch-bakom-ai-regulation-status-2026"
+          ]
+        }
       ]
     },
     {
@@ -179469,6 +179978,546 @@
         "retrieved": "2026-12-22T04:28:57Z",
         "sha256": "d7fd673245fa8b5e6641914994c530d92bafa12a26eb8ae35da4c27183d8399f",
         "text_sha256": "684f6e6598f23e533d7210b8de60037ee5bff4d438f3390d0317ad53713bd404",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ch-cyd-annual-report-2025",
+      "url": "https://cyber-defence-campus.github.io/projects/publications/pdf/annual-report-2025.pdf",
+      "title": "Cyber-Defence Campus 2025 Annual Report",
+      "publisher": "Cyber-Defence Campus",
+      "type": "primary",
+      "language": "en",
+      "origin": "CH",
+      "published": "2026",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "We studied activation-based safety interventions for the diffusion language model LLaDA along two paths",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-e0e0d6c004fe4a778823a58b29454001"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The second phase of the project resulted in a workflow for evaluating susceptibility to model decay under data drift that can be applied to various use cases.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-16c9529011ef4fe5a0e3cea72635e9b7"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "AI security has become a major research priority, and we actively monitor evolving AI-related threats while developing dedicated testing and evaluation capabilities.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-b6109ecd993f4580ad1ae120213f9432"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "continuous monitoring of rapidly evolving fields, particularly artificial intelligence and quantum technologies, ensures close tracking of technological developments and emerging trends"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:57Z",
+        "sha256": "141525440541e523013883b228011bec02dbe02c669c5d822bc46c0123711c27",
+        "text_sha256": "a9a07a9ee4a73b9cfb33bb4915609ac500c92f2ccc9efc07a90378b85d22167e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ch-cyd-superintelligence-report-2025",
+      "url": "https://www.cydcampus.admin.ch/dam/de/sd-web/i5s7sxvDek7D/ar_W_T_Superintelligence_public_.pdf",
+      "title": "Superintelligence: An Initial Assessment and Trend Analysis",
+      "publisher": "Cyber-Defence Campus",
+      "type": "primary",
+      "language": "en",
+      "origin": "CH",
+      "published": "2025-08-19",
+      "archive_url": "https://web.archive.org/web/20251027115556if_/https://www.cydcampus.admin.ch/dam/de/sd-web/i5s7sxvDek7D/ar_W_T_Superintelligence_public_.pdf",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The roadmap at Figure 8 describes how AI will evolve in three phases. First, current AI is characterized by very powerful but often energy-consuming models. Then, by 2030, there will be a probable transition to AGI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-9f69d2d2e89446a8910d8a3061e339e2"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:47:00Z",
+        "sha256": "5624dba965b08c226f1aca2325ae85921ec49e1c293f3542a29b431b6bbb6334",
+        "text_sha256": "4851774378b94149574aad192dbbe75d801a11c75e78c7cb6f6367b137a49571",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ch-cyd-ai-security",
+      "url": "https://www.ar.admin.ch/en/working-with-the-cyber-defence-campus",
+      "title": "Working with the Cyber-Defence Campus",
+      "publisher": "Cyber-Defence Campus",
+      "type": "primary",
+      "language": "en",
+      "origin": "CH",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The CYD Campus therefore investigates the security, robustness and trustworthiness of AI systems and analyses potential risks for critical applications.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-85cb5d4033df41ea92202f82efc319f5"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:29:06Z",
+        "sha256": "8d568f6175bb7df2a691493dc10001813a99f1b401e1a70e54cc3f0473c5072a",
+        "text_sha256": "3fcc8b4d324fb6befbdf044617c7d1689196ce8066fdab7a753ea2c01e2465d6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ch-bacs-ai-vulnerability-assessment-2026",
+      "url": "https://www.bacs.admin.ch/dam/de/sd-web/0dua938cKTje/bacs-einschaetzung-einsatz-von-ki-bei-schwachstellenmanagement-de.pdf",
+      "title": "Einschätzung BACS zu «Mythos» und anderen KI-Systemen beim Schwachstellenmanagement",
+      "publisher": "Bundesamt für Cybersicherheit",
+      "type": "primary",
+      "language": "de",
+      "origin": "CH",
+      "published": "2026-05",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Das BACS verfolgt die Entwicklungen in den Bereichen künstliche Intelligenz und Cybersicherheit und prüft, ob es systemische Anpassungen in der Detektion und Behebung von Schwachstellen braucht.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-e5af5ff38654432eb10d9d42ce9401e7"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The NCSC follows developments in artificial intelligence and cyber security and examines whether systemic changes are needed in how vulnerabilities are found and fixed."
+        },
+        {
+          "text": "Aus diesen Informationen erarbeitet das BACS Handlungsvorschläge zu Handen von Behörden, Politik und Wirtschaft.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-49bccc43c5744e0690afa5a6eab46c29"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "From this information the NCSC draws up proposals for action for authorities, policymakers and business.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Das BACS verfolgt die Entwicklungen in den Bereichen künstliche Intelligenz und Cybersicherheit",
+              "gloss": "The NCSC follows developments in artificial intelligence and cyber security"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T05:10:11Z",
+        "sha256": "d1bc6c960dfc5a494243528a1278cacf771dcbf8523f8b32795072afa2589ca4",
+        "text_sha256": "4ade2d85c86c382a5367352d81ba676793e137142a93274a560fb970c490ba93",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ch-bakom-ai-code-guide-2026",
+      "url": "https://www.bakom.admin.ch/dam/de/sd-web/PmtwViJrHW7Q/Beilage%2002%20Handreichung%20f%C3%BCr%20einen%20KI-Kodex%20DE%20zu%20BRA%20UVEK.pdf",
+      "title": "Handreichung für einen KI-Kodex",
+      "publisher": "Bundesamt für Kommunikation",
+      "type": "primary",
+      "language": "de",
+      "origin": "CH",
+      "published": "2026-10",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Die vorliegende «Handreichung für einen KI-Kodex» unterstützt alle, die eine Selbstverpflichtung zum Thema KI angehen oder weiterentwickeln wollen.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-0dd5b49993d14f029d790794b4d999c3"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This guide to an AI code supports everyone who wants to start or develop further a voluntary commitment on AI.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Sie richtet sich insbesondere an Verbände und Unternehmen, die Leitplanken für den Umgang mit KI schaffen wollen",
+              "gloss": "It is addressed above all to associations and companies that want to create guardrails for dealing with AI"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:56Z",
+        "sha256": "569f73df4a8a30af1e8b2d2cfdb4411f472ffad46940dd9711db375d88a0d456",
+        "text_sha256": "53195f0dc84327c4fa089b2701ad5d458a22831c9c9b001a0ff5172289662c6f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ch-bakom-ai-regulation-status-2026",
+      "url": "https://www.bakom.admin.ch/de/newnsb/s2TQiUUjrA5D",
+      "title": "Bundesrat nimmt Zwischenstand der KI-Regulierung zur Kenntnis",
+      "publisher": "Bundesrat",
+      "type": "primary",
+      "language": "de",
+      "origin": "CH",
+      "published": "2026-10-28",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Das Bundesamt für Kommunikation (BAKOM) koordiniert die rechtlich nicht bindenden Massnahmen zu deren Umsetzung.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-43e0df538d8648c4a5f6b73ff93dab49"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The Federal Office of Communications (OFCOM) coordinates the legally non-binding measures to implement it.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Am 12. Februar 2025 beschloss der Bundesrat die Ratifizierung der KI-Konvention.",
+              "gloss": "On 12 February 2025 the Federal Council decided to ratify the AI convention."
+            }
+          ]
+        },
+        {
+          "text": "An seiner Sitzung vom 28. Oktober 2026 hat der Bundesrat den Stand der Arbeiten und erste Ergebnisse zur Kenntnis genommen.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d21ab2dbf26546579ef91863ec98809e"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "At its meeting of 28 October 2026 the Federal Council took note of the state of the work and first results.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Der Bund treibt die Umsetzung der Konvention des Europarats zu künstlicher Intelligenz (KI) voran.",
+              "gloss": "The Confederation is moving ahead with implementing the Council of Europe convention on artificial intelligence (AI)."
+            }
+          ]
+        },
+        {
+          "text": "Bern, 28.10.2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d21ab2dbf26546579ef91863ec98809e"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Bern, 28 October 2026"
+        },
+        {
+          "text": "Am 12. Februar 2025 beschloss der Bundesrat die Ratifizierung der KI-Konvention.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ffae4d0887ca4d428b7a70a5f1618b14"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ffae4d0887ca4d428b7a70a5f1618b14"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "On 12 February 2025 the Federal Council decided to ratify the AI convention."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:29:06Z",
+        "sha256": "d4dd59ac711e5ba26a3f7c959f3f72877929856879d7cec9dfc743d21a6e988a",
+        "text_sha256": "15c322f3ed018940f417f949413a7e04759ac514c3356571ac97c27a4109dedf",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ch-edoeb-ai-data-protection",
+      "url": "https://www.edoeb.admin.ch/de/ki-und-datenschutz",
+      "title": "KI und Datenschutz",
+      "publisher": "Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter",
+      "type": "primary",
+      "language": "de",
+      "origin": "CH",
+      "published": "2025-09-24",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Angesichts des durch das DSG definierten Rechtsrahmens müssen Hersteller, Anbieter und Verwender von KI-Systemen den Zweck, die Funktionsweise und die Datenquellen der auf KI beruhenden Datenbearbeitungen transparent ausweisen.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-b34e0b821d09448ea98cd21da636deae"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Given the legal framework set by the Data Protection Act, manufacturers, providers and users of AI systems must disclose transparently the purpose, functioning and data sources of data processing based on AI."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:58Z",
+        "sha256": "e5f3c252073c9aba338b1c0f51113a31628e8b837d7a536bec85cc9c9002a3bd",
+        "text_sha256": "3006bc3ae21343cd90e3c137a222a3d6326bd1702422db5875caf9d751d6353e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ch-bacs-ai-at-work-2026",
+      "url": "https://www.bacs.admin.ch/en/csm26-s3-en",
+      "title": "AI in our everyday working lives: Making the most of the opportunities, protecting our data",
+      "publisher": "Bundesamt für Cybersicherheit",
+      "type": "primary",
+      "language": "en",
+      "origin": "CH",
+      "published": "2026-10-16",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Organisations must establish clear internal guidelines and policies (which tools are permitted, what data must not be entered), provide training for staff",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-1a4919b62340422381275fb951b6a127"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "In collaboration with the Federal Data Protection and Information Commissioner (FDPIC), the NCSC has therefore addressed key issues surrounding the use of AI in everyday working life"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:58Z",
+        "sha256": "f9db22cf94e1a431ac165133833bc2501fb8409b275a314c140d5b4376e56ba2",
+        "text_sha256": "ef26a776f6eeefc340417e3b563564675433edd984980cbf807a160e504f6d48",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ch-commissions-ai-release-2025",
+      "url": "https://www.admin.ch/de/newnsb/5TQAtrQm-ZSJAINrnNrOA",
+      "title": "Diskriminierende Algorithmen: Eidgenössische Kommissionen fordern an Konferenz gerechte und transparente KI",
+      "publisher": "Eidgenössische Kommission für Frauenfragen und Eidgenössische Kommission gegen Rassismus",
+      "type": "primary",
+      "language": "de",
+      "origin": "CH",
+      "published": "2025-11-18",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Dabei präsentieren die Kommissionen ein von ihnen in Auftrag gegebenes Rechtsgutachten",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-8ce4714f945f48b39668576c9b31391f"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-489c09b10ad244c28c85b3034ca1dbdd"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The commissions present a legal opinion that they commissioned",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Diskriminierung im Kontext von Künstlicher Intelligenz",
+              "gloss": "discrimination in the context of artificial intelligence"
+            }
+          ]
+        },
+        {
+          "text": "Die Kommissionen fordern den Bundesrat und das Parlament dazu auf, sich zu einer diskriminierungsfreien KI zu bekennen.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-c177d19bb9a043339f121afd6781cb05"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-60584d7593eb4b4caa45c9f8c6f459c3"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The commissions call on the Federal Council and parliament to commit to AI free of discrimination.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Die Eidgenössische Kommission für Frauenfragen EKF und die Eidgenössische Kommission gegen Rassismus EKR",
+              "gloss": "The Federal Commission for Women's Issues (FCWI) and the Federal Commission against Racism (FCR)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T04:28:59Z",
+        "sha256": "84805506b10e9f0c1f1be0521892eaa09138683d483363371ca6365afa902385",
+        "text_sha256": "04d48e8e50222f2eb3b57930352cf8c259f9bbe54dec5f4fe71d152d5402c4bb",
         "text_scheme": 1
       }
     }
