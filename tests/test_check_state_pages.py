@@ -462,3 +462,10 @@ def test_the_functions_table_names_its_columns_in_every_row(built_state, change,
                                                              change(FUNCTIONS) + '</section>\n      <section class="state-section" id="sources">', 1), encoding="utf-8")
     errors = [e for e in check_page.check_state_pages(dist, data) if "Functions" in e]
     assert (not errors) if problem is None else any(problem in e for e in errors), errors
+
+
+def test_a_record_check_with_nothing_to_test_is_a_fault(built_state):
+    """The data has sources, but no page shows a source list: the checks on them must not pass."""
+    dist, data, _ = built_state
+    errors = check_page.check_state_pages(dist, data | {"sources": [{"id": "a", "url": "https://example.org/", "title": "A"}]})
+    assert "state pages: no source entry was tested on any page" in errors

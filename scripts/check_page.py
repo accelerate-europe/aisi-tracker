@@ -357,6 +357,16 @@ def internal_vocabulary(soup) -> list[str]:
     return [text[max(0, m.start() - 40) : m.end() + 20] for m in INTERNAL_VOCABULARY.finditer(text)]
 
 
+def page_text_faults(soup) -> list[str]:
+    """Text no page may show: a value the script failed to fill in, and words of our internal process."""
+    errors = []
+    if bad := sorted(set(re.findall(r"\b(?:undefined|NaN)\b", soup.get_text(" ", strip=True)))):
+        errors.append(f"invalid rendered text: {', '.join(bad)}")
+    if internal := internal_vocabulary(soup):
+        errors.append(f"internal process text shown to readers: {internal[:5]}")
+    return errors
+
+
 def check_footer_licence(soup) -> list[str]:
     """Check visible footer copy independently of the dataset and generator."""
     footer = soup.select_one("footer #foot")
@@ -422,13 +432,7 @@ def check_dom(html: str, data: dict, dist: Path, base_url: str) -> list[str]:
     for node in soup.select("script, style, template"):
         node.decompose()
     errors = check_footer_licence(soup) + check_search_wording(soup) + link_style_faults(soup)
-    bad = sorted(
-        set(re.findall(r"\b(?:undefined|NaN)\b", soup.get_text(" ", strip=True)))
-    )
-    if bad:
-        errors.append(f"invalid rendered text: {', '.join(bad)}")
-    if internal := internal_vocabulary(soup):
-        errors.append(f"internal process text shown to readers: {internal[:5]}")
+    errors += page_text_faults(soup)
 
     jurisdictions = data["jurisdictions"]
     positive = {j["id"]: j for j in jurisdictions if j["status"] != "none_identified"}
@@ -2007,10 +2011,15 @@ def card_source_marker_errors(soup) -> list[str]:
     return errors
 
 
-def check_citation_ends(soup) -> list[str]:
-    """Every citation group ends its value; partner names carry their own citations in the fold."""
+def check_citation_ends(soup, name_lists: str = "", tested: Counter | None = None) -> list[str]:
+    """Every citation group ends its value; partner names carry their own citations in the fold, and so do the names in the
+    sentences that name_lists selects. tested counts the groups whose end was read."""
     errors: list[str] = []
+    tested = Counter() if tested is None else tested
+    listed = {id(group) for box in (soup.select(name_lists) if name_lists else []) for group in box.select(".cites")}
     for group in soup.select(".cites"):
+        if id(group) in listed:
+            continue
         host = group.find_parent(
             lambda n: (
                 n.name in ("td", "p")  # a funding record's parts are separate paragraphs
@@ -2028,8 +2037,9 @@ def check_citation_ends(soup) -> list[str]:
                 (index for index, node in enumerate(text) if id(node) in citation_text),
                 default=-1,
             )
-            if last >= 0 and any(node.strip() for node in text[last + 1 :]):
-                errors.append("citation group is not at the end of its value")
+            tested["citation end"] += last >= 0
+            if last >= 0 and (after := "".join(text[last + 1 :]).strip()):
+                errors.append(f"citation group is not at the end of its value: {after[:40]!r} follows")
     return errors
 
 
@@ -2041,6 +2051,30 @@ def zero_match_errors(check: str, selector: str, count: int, expected: bool = Tr
 def full_card_expected(jurisdiction: dict) -> bool:
     """The page gives supranational and positive-status records a full card."""
     return jurisdiction.get("kind") == "supranational" or jurisdiction["status"] != "none_identified"
+
+
+def source_entry_faults(li, data: dict, sources: dict, publishers: list, states: dict) -> list[str]:
+    """One entry of a source list, on any page: its link, title, original title, language and publisher, from the data."""
+    sid = str(li["data-source-id"])
+    link = li.select_one("a[href]")
+    if sid not in sources or not link or link["href"] != source_href(sources[sid]):
+        return [f"source list {sid}: URL does not match data"]
+    errors, src = [], sources[sid]
+    shown = "".join(t for t in link.find_all(string=True) if not t.find_parent(class_="vh"))
+    if (title := src.get("title_en") or src.get("title")) and shown != title:
+        errors.append(f"source list {sid}: title {shown!r}, expected {title!r}")
+    if src.get("title_en") and not original_follows(link, src["title"].replace(f" / {src['title_en']}", ""), src.get("language")):
+        errors.append(f"source list {sid}: the English title must be followed by the original, muted, in its language")
+    language = None if src.get("title_en") or src.get("language") == "en" else src.get("language") or None  # the page is lang="en"
+    if link.get("lang") != language:
+        errors.append(f"source list {sid}: title language {link.get('lang')!r}, expected {language!r}")
+    # Publishers as short forms (owner, 4 Dec 2026): a glossary term stands in for the full name, which Terms gives.
+    short = publisher_term(src.get("publisher"), data.get("dataset", {}).get("glossary") or {}, publishers, src.get("origin"), states)
+    byline = " ".join("".join(t for t in li.find_all(string=True) if not t.find_parent(class_=("vh", "cites", "original", "source-title"))).split())
+    if short and not publisher_in_title(src, short) and (
+            f", {short}" not in byline or (src["publisher"] != short and src["publisher"] in byline)):
+        errors.append(f"source list {sid}: publisher {src['publisher']!r} must show its short form {short!r}")
+    return errors
 
 
 def check_source_alignment(html: str, data: dict) -> list[str]:
@@ -2121,26 +2155,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
 
     # Records without a card: documented display order, source-catalogue order (card_source_orders).
     for li in required("li[data-source-id]", cited_cards):
-        sid = str(li["data-source-id"])
-        link = li.select_one("a[href]")
-        if sid not in sources or not link or link["href"] != source_href(sources[sid]):
-            errors.append(f"source list {sid}: URL does not match data")
-            continue
-        src = sources[sid]
-        shown = "".join(t for t in link.find_all(string=True) if not t.find_parent(class_="vh"))
-        if (title := src.get("title_en") or src.get("title")) and shown != title:
-            errors.append(f"source list {sid}: title {shown!r}, expected {title!r}")
-        if src.get("title_en") and not original_follows(link, src["title"].replace(f" / {src['title_en']}", ""), src.get("language")):
-            errors.append(f"source list {sid}: the English title must be followed by the original, muted, in its language")
-        language = None if src.get("title_en") or src.get("language") == "en" else src.get("language") or None  # the page is lang="en"
-        if link.get("lang") != language:
-            errors.append(f"source list {sid}: title language {link.get('lang')!r}, expected {language!r}")
-        # Publishers as short forms (owner, 4 Dec 2026): a glossary term stands in for the full name, which Terms gives.
-        short = publisher_term(src.get("publisher"), data.get("dataset", {}).get("glossary") or {}, publishers, src.get("origin"), states)
-        byline = " ".join("".join(t for t in li.find_all(string=True) if not t.find_parent(class_=("vh", "cites", "original", "source-title"))).split())
-        if short and not publisher_in_title(src, short) and (
-                f", {short}" not in byline or (src["publisher"] != short and src["publisher"] in byline)):
-            errors.append(f"source list {sid}: publisher {src['publisher']!r} must show its short form {short!r}")
+        errors += source_entry_faults(li, data, sources, publishers, states)
     # Source catalogues may contain background sources only. Dated status and mini-card findings,
     # however, render their field citations in the page (including the default positive-only table).
     cited_fields = any(
@@ -3305,16 +3320,16 @@ def check_status_qualifiers(soup, data: dict) -> list[str]:
 def check_first_use_numbering(soup) -> list[str]:
     """Principle Citations, card-local Sources order (sweep finding 3): in every card, full or mini, the numerals first
     appear as 1, 2, 3 and so on, cited sources leading the list and the remaining ones after them."""
-    errors = []
-    for card in soup.select("article.card, details.card"):
-        seen: list[int] = []
-        for a in card.select(".cn"):
-            text = a.get_text(strip=True)
-            if text.isdigit() and int(text) not in seen:
-                seen.append(int(text))
-        if seen != list(range(1, len(seen) + 1)):
-            errors.append(f"card {card.get('id')}: sources first cited in the order {seen[:8]}, not by first use")
-    return errors
+    return [f"card {card.get('id')}: {fault}" for card in soup.select("article.card, details.card") if (fault := first_use_fault(card))]
+
+
+def first_use_fault(root) -> str | None:
+    """Whether the numerals under root first appear as 1, 2, 3 and so on; the fault names the first one out of place."""
+    seen = list(dict.fromkeys(int(text) for a in root.select(".cn") if (text := a.get_text(strip=True)).isdigit()))
+    for place, number in enumerate(seen, 1):
+        if number != place:
+            return f"sources first cited out of order: {number} comes where {place} is due"
+    return None
 
 
 def check_foot_downloads(soup) -> list[str]:
@@ -10695,6 +10710,32 @@ def source_href(source: dict) -> str:
     return source["archive_url"] if source.get("archive_url") and worst and worst["state"] == "source_gone" else source["url"]
 
 
+def archive_copy_faults(parent, link, src: dict, want: bool) -> list[str]:
+    """The archived copy after one source link: present exactly when wanted, to the copy's address, and at the end of its line."""
+    def visible(node) -> str:
+        return "".join(t for t in node.find_all(string=True) if not t.find_parent(class_="vh"))
+
+    after = [n for n in link.find_next_siblings() if n.find_parent() is parent]
+    copies = [n for n in after if "archive-copy" in (n.get("class") or [])]
+    if not want:
+        return ["shows an archived copy link it should not"] if copies else []
+    if len(copies) != 1:
+        return ["lacks its archived copy link"]
+    errors = []
+    copied, a = copies[0], copies[0].select_one("a.archive")
+    gap = copied.find_previous_sibling()
+    if a is None or a.get("href") != src["archive_url"] or not visible(a).strip():
+        errors.append("archived copy link differs from data")
+    elif visible(copied) != visible(a) or gap is None or "sep-gap" not in gap.get("class", []):
+        errors.append("archived copy is not one \" \u00b7 \" phrase after its line")
+    tail = [n for n in after if "reread-tail" in (n.get("class") or [])]
+    preceding = [n for n in copied.find_previous_siblings() if 'sep-gap' not in (n.get('class') or [])]
+    if (tail and (not preceding or preceding[0] is not tail[0])) or any(
+            n.find_parent() is parent for n in copied.find_next_siblings() if not {'reread', 'sep-gap'}.intersection(n.get("class") or [])):
+        errors.append("archived copy does not end its source line")
+    return errors
+
+
 def check_archive_links(html, data: dict) -> list[str]:
     """Archived copies (principle): " · archived copy" ends the line of every source with a copy in a source list, and
     elsewhere only after the caveat of a source that could not be read; a claim's own sources and Method's
@@ -10709,35 +10750,11 @@ def check_archive_links(html, data: dict) -> list[str]:
     sources = {s["id"]: s for s in data["sources"]}
     errors, expected = [], 0
 
-    def visible(node) -> str:
-        return "".join(t for t in node.find_all(string=True) if not t.find_parent(class_="vh"))
-
     def ends(parent, link, sid: str, where: str, record: bool) -> None:
         nonlocal expected
-        src = sources[sid]
-        archive = src.get("archive_url") or ""
-        want = bool(archive) and (record or reread_failed(src))
-        after = [n for n in link.find_next_siblings() if n.find_parent() is parent]
-        copies = [n for n in after if "archive-copy" in (n.get("class") or [])]
-        if not want:
-            if copies:
-                errors.append(f"{where}: source {sid} shows an archived copy link it should not")
-            return
-        expected += 1
-        if len(copies) != 1:
-            errors.append(f"{where}: source {sid} lacks its archived copy link")
-            return
-        copy, a = copies[0], copies[0].select_one("a.archive")
-        gap = copy.find_previous_sibling()
-        if a is None or a.get("href") != archive or not visible(a).strip():
-            errors.append(f"{where}: source {sid} archived copy link differs from data")
-        elif visible(copy) != visible(a) or gap is None or "sep-gap" not in gap.get("class", []):
-            errors.append(f"{where}: source {sid} archived copy is not one \" \u00b7 \" phrase after its line")
-        tail = [n for n in after if "reread-tail" in (n.get("class") or [])]
-        preceding = [n for n in copy.find_previous_siblings() if 'sep-gap' not in (n.get('class') or [])]
-        if (tail and (not preceding or preceding[0] is not tail[0])) or any(
-                n.find_parent() is parent for n in copy.find_next_siblings() if not {'reread', 'sep-gap'}.intersection(n.get("class") or [])):
-            errors.append(f"{where}: source {sid} archived copy does not end its source line")
+        want = bool(sources[sid].get("archive_url")) and (record or reread_failed(sources[sid]))
+        expected += want
+        errors.extend(f"{where}: source {sid} {fault}" for fault in archive_copy_faults(parent, link, sources[sid], want))
 
     items = soup.select("li[data-source-id]")
     if not items:
@@ -10807,6 +10824,17 @@ def expected_reread_line(source: dict) -> str | None:
     return f"Source could not be read since {since}; last read {found}."
 
 
+def reread_line_faults(li, source: dict) -> list[str]:
+    """The re-read line of one source list item, against the state of the source's quotations."""
+    lines, expected = li.select(".reread"), expected_reread_line(source)
+    text = [" ".join(line.get_text().split()) for line in lines]
+    if li.select(".reread-tail") or text != ([expected] if expected else []):
+        return [f"re-read line {text or 'missing'}, expected {expected or 'none'}"]
+    if lines and (lines[0].parent is not li or any(not isinstance(after, str) or after.strip() for after in lines[0].next_siblings)):
+        return ["the re-read line is not the item's last part"]
+    return []
+
+
 def check_reread_lines(html, data: dict) -> list[str]:
     """Each source list item says once, on a line of its own that ends it, when its source was last read or that it could not
     be; none says verified."""
@@ -10817,13 +10845,7 @@ def check_reread_lines(html, data: dict) -> list[str]:
         sid = str(li["data-source-id"])
         if sid not in sources:
             continue
-        lines, expected = li.select(".reread"), expected_reread_line(sources[sid])
-        text = [" ".join(line.get_text().split()) for line in lines]
-        if li.select(".reread-tail") or text != ([expected] if expected else []):
-            errors.append(f"source {sid}: re-read line {text or 'missing'}, expected {expected or 'none'}")
-        elif lines and (lines[0].parent is not li or any(
-                not isinstance(after, str) or after.strip() for after in lines[0].next_siblings)):
-            errors.append(f"source {sid}: the re-read line is not the item's last part")
+        errors += [f"source {sid}: {fault}" for fault in reread_line_faults(li, sources[sid])]
     if any("verified" in line.get_text().lower() for line in soup.select(".reread, .reread-tail")):
         errors.append("a re-read line says verified")
     return errors
@@ -17125,6 +17147,56 @@ def body_link_faults(soup, institute: dict | None) -> list[str]:
     return [f"{body['name']} is not linked to its site {body['website']}" for body in (*members, parent) if body.get("website") and body["website"] not in linked]
 
 
+# What the state pages' record checks have to test at least once over all pages. A check that finds nothing to test is a
+# fault: a changed class name would otherwise turn it green for good.
+STATE_RECORD_CASES = ("source entry", "folded sources", "citation", "citation end", "archived copy", "source without an archived copy", "re-read line")
+
+
+def state_source_faults(soup, record: dict, institute: dict | None, data: dict, tested: Counter) -> list[str]:
+    """A state page's own source list and every number that points into it, from the data: the number is the source's place in
+    the list, first uses run 1, 2, 3 down the page, and the list gives each source once with its title, copy and re-read line."""
+    errors = []
+    sources = {source["id"]: source for source in data["sources"]}
+    publishers = [source.get("publisher") for source in data["sources"]]
+    states = {j["id"]: j["name"] for j in data["jurisdictions"]}
+    entries = soup.select(".state-sources li[data-source-id]")
+    order = [str(li["data-source-id"]) for li in entries]
+    if repeated := sorted(sid for sid, n in Counter(order).items() if n > 1):
+        errors.append(f"the source list repeats {repeated[:3]}")
+    own = {*entry_sources(record), *entry_sources(institute)}
+    generic = {sid for j in data["jurisdictions"] for field in GENERIC_FIELDS for sid in (j.get(field) or {}).get("source_ids", [])}
+    if stray := sorted(generic.intersection(order) - own):
+        errors.append(f"the source list repeats the generic sources {stray[:3]}")
+    for li, sid in zip(entries, order):
+        tested["source entry"] += 1
+        errors += source_entry_faults(li, data, sources, publishers, states)
+        if sid not in sources or not (link := li.select_one("a[href]")):
+            continue
+        want = bool(sources[sid].get("archive_url"))
+        tested["archived copy" if want else "source without an archived copy"] += 1
+        errors += [f"source {sid} {fault}" for fault in archive_copy_faults(li, link, sources[sid], want)]
+        tested["re-read line"] += bool(expected_reread_line(sources[sid]))
+        errors += [f"source {sid}: {fault}" for fault in reread_line_faults(li, sources[sid])]
+    for fold in soup.select(".state-sources > details.srcs"):
+        tested["folded sources"] += 1
+        said, inside = " ".join(fold.summary.get_text().split()), len(fold.select("li[data-source-id]"))
+        if (number := re.match(r"\d+", said)) is None or int(number[0]) != inside:
+            errors.append(f"the source fold says {said!r} and holds {inside}")
+    for marker in soup.select("a.cn"):
+        tested["citation"] += 1
+        numeral, sid = marker.get_text(strip=True), str(marker.get("data-source-id") or "")
+        if sid not in order or numeral != str(order.index(sid) + 1):
+            errors.append(f"citation {numeral!r} is not the place of {sid or 'its source'} in the page's source list")
+        elif sid in sources and marker.get("href") != source_href(sources[sid]):  # an unknown source is its entry's fault, above
+            errors.append(f"citation {numeral} does not link to {sid}")
+        if marker.select_one(".archive, .archive-copy") or "archive" in marker.get("class", []):
+            errors.append(f"citation {numeral} carries an archived copy link")
+    if fault := first_use_fault(soup):
+        errors.append(fault)
+    # In the roles of AI Act authorities and in the sentence on model access, each name in a list carries its own numbers.
+    return errors + check_citation_ends(soup, ".authority-roles, .fn-access", tested)
+
+
 def check_state_pages(dist: Path, data: dict) -> list[str]:
     """Every published jurisdiction has a complete, linked static page, within its byte budget."""
     dist = dist.resolve()
@@ -17169,6 +17241,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         ElementTree.parse(dist / "sitemap.xml")  # which pages it names: state_page_listing_errors
     except (OSError, ElementTree.ParseError):
         errors.append("sitemap.xml: missing or invalid sitemap")
+    tested: Counter = Counter()
     for name, record in expected.items():
         path = dist / name
         if not path.is_file():
@@ -17186,6 +17259,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         # The Functions table (owner, 16 and 17 Dec 2026, item 37): the institute's column head names it with its derived status; every row has one cell per head, each naming its column for screen readers, and a
         # row's line holds nothing interactive.
         institute = next((i for i in data.get("institutes", []) if i["id"] == record.get("institute_id")), None)
+        for fault in page_text_faults(soup) + state_source_faults(soup, record, institute, data, tested):
+            problem(fault)
         office = next((i for i in data.get("institutes", []) if i["jurisdiction_id"] == "EU"), None)
         if institute:
             short = institute.get("short_name") or institute["name"]
@@ -17432,7 +17507,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if gzip_size(path) > STATE_PAGE_GZIP_BUDGET:
             problem(f"{gzip_size(path)} bytes gzip, over its budget of {STATE_PAGE_GZIP_BUDGET}")
         errors.extend(page_errors[:5])
-    return errors
+    return errors + [f"state pages: no {case} was tested on any page" for case in STATE_RECORD_CASES if data["sources"] and not tested[case]]
 
 
 def check_launch_assets(dist: Path) -> list[str]:
