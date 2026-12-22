@@ -718,6 +718,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .card .foot { font: var(--type-meta); color: var(--muted); }
 .source-footer-line { font: var(--type-meta); color: var(--muted); display: block; min-height: var(--hit); width: fit-content; max-width: 100%; }
 .source-count { display: inline-flex; align-items: first baseline; gap: var(--sp-2); white-space: nowrap; }
+.source-more { margin: var(--sp-3) 0 0; }
 .source-after { font: var(--type-meta); color: var(--muted); min-height: var(--hit); margin: var(--sp-3) 0 0; }
 .meta-item { display: inline-block; baseline-source: first; max-width: 100%; white-space: normal; } /* one item of a dot-separated line: an atomic box, so lines break only between items; it wraps inside only when it alone is wider than its container, aligned by its first line */
 .meta-tail { white-space: nowrap; }
@@ -2226,6 +2227,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (order.length) {
       var det = el("details", "srcs"), summary = el("summary", "source-footer-line");
       summary.appendChild(count); det.appendChild(summary); det.appendChild(sourceList(order, S, true));
+      if (j.more_sources && PAGES_LISTED) { var rest = el("a", "standalone", j.more_sources + (j.more_sources === 1 ? " more source" : " more sources") + " on the " + j.name + " page"); rest.href = j.page_path + "#sources"; det.appendChild(el("p", "source-more running-text")).appendChild(rest); } // the state's page lists what only it draws
       if (tail) det.appendChild(tail);
       foot.appendChild(det);
     } else {
@@ -6615,14 +6617,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       $("rules").appendChild(li);
     });
     var ind = eu.filter(function (j) { return j.check.method === "individual"; }).length;
-    var prim = d.sources.filter(function (s) { return s.type === "primary"; }).length;
     var inNet = function (j) { return (j.memberships || []).some(function (x) { return x.body === "intl-network"; }); };
     var members = d.jurisdictions.filter(inNet);
     var outside = d.jurisdictions.filter(function (j) { return j.status === "established" && !inNet(j); });
     var noInst = members.filter(function (j) { return j.status !== "established"; });
     var broadAll = d.jurisdictions.filter(function (j) { return !j.europe_scope && j.check.method === "broad_search"; }).length;
     [(ind === eu.length ? "All " + eu.length + " European states were checked one by one." : ind + " of the " + eu.length + " European states were checked one by one.") + (broadAll ? " Outside these 32, " + broadAll + " states were covered only by searches across many states, so 'None identified' is weaker evidence for them." : ""),
-     d.sources.length.toLocaleString("en-GB") + " sources, " + prim.toLocaleString("en-GB") + " of them primary (government, institute or official documents).",
+     d.source_counts.all.toLocaleString("en-GB") + " sources, " + d.source_counts.primary.toLocaleString("en-GB") + " of them primary (government, institute or official documents).",
      "International network (International Network for Advanced AI Measurement, Evaluation and Science): " + members.length + " members: " + andJoin(members.map(function (j) { return j.id === "EU" ? "the EU" : displayName(j); })) + "." + (outside.length || noInst.length ? " Membership and having an institute are not the same thing:" + (outside.length ? " " + andJoin(outside.map(displayName)) + " " + (outside.length > 1 ? "have institutes" : "has an institute") + " but " + (outside.length > 1 ? "are not members" : "is not a member") + (noInst.length ? ";" : ".") : "") + (noInst.length ? " " + andJoin(noInst.map(displayName)) + " " + (noInst.length > 1 ? "are members" : "is a member") + " without an established institute." : "") : ""),
     ].forEach(function (t) { $("limits").appendChild(el("li", "running-text", t)); });
     var generic = el("li", "running-text", GENERIC_LEAD); generic.appendChild(sourceLinks(m.display.generic_sources, S)); generic.appendChild(document.createTextNode(GENERIC_TAIL));

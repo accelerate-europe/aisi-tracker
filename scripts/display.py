@@ -1896,21 +1896,24 @@ def derive_display(published_data):
 # the top-level keys left out, and "changelog" what each entry of dataset.display.changelog and latest_change loses.
 # "state_only" lists the record fields only the static state pages draw (the build's state render, renderStates, reads
 # them; the main page never does), by record kind, with "timeline" for a jurisdiction's timeline events and
-# "without_card" for a jurisdiction the main page has no card for (has_card), whose bodies and notes only its own page
-# draws: the main page's data leaves them out, with the excerpt bindings that point into them, so its first load does not
-# carry them. "bodies" lists what every body named in a record loses, wherever the record names it (BODY_FIELDS).
+# "without_card" for a jurisdiction the main page has no card for (has_card), whose notes only its own page draws, and
+# "without_bodies" for one whose card names no related bodies (draws_bodies), whose claims on what those bodies do go too.
+# "bodies" lists what every body named in a record loses, wherever the record names it (BODY_FIELDS). One rule: the main
+# page's data holds only what the main page draws, so the excerpt bindings into a field left out go with it, and so does a
+# source that then supports nothing the page shows. The state's own page has them all, and the card counts them (more_sources).
 PAGE_DATA_DROPPED = {"check": ("last_checked", "last_searched", "last_checked_basis", "method", "functions", "why_none", "governance_source_ids"), "sources": ("snapshot", "access_note"), "records": (),
                      "top": ("changelog",), "changelog": ("changes",),
                      "state_only": {"jurisdictions": ("function_coverage", "national_framework", "next_step"),
                                     "institutes": ("ai_act_role", "ai_office_links", "board", "eu_position", "publication_rule"),
-                                    "timeline": ("by",), "without_card": ("related_bodies", "notes"), "bodies": ("website",)}}
+                                    "timeline": ("by",), "without_card": ("notes",), "without_bodies": ("related_bodies",), "bodies": ("website",)}}
 BODY_FIELDS = ("related_bodies", "national_partners", "reports_to")
 
 
-def state_only_selector(selector: list | str, without_card: frozenset = frozenset()) -> bool:
+def state_only_selector(selector: list | str, without_card: frozenset = frozenset(), without_bodies: frozenset = frozenset()) -> bool:
     """Whether an excerpt's supports selector points into a field only the state pages draw (PAGE_DATA_DROPPED["state_only"]).
     The selector is authored (a list) or published (a JSON pointer, which is what page_data receives); without_card holds the
-    positions, as the pointers write them, of the jurisdictions the main page has no card for."""
+    positions, as the pointers write them, of the jurisdictions the main page has no card for, without_bodies those whose card
+    names no related bodies."""
     if isinstance(selector, str):
         selector = [part.replace("~1", "/").replace("~0", "~") for part in selector.split("/")[1:]]
     fields = PAGE_DATA_DROPPED["state_only"]
@@ -1918,7 +1921,8 @@ def state_only_selector(selector: list | str, without_card: frozenset = frozense
         return False
     if selector[2] in fields[selector[0]]:
         return True
-    if selector[0] == "jurisdictions" and selector[1] in without_card and selector[2] in fields["without_card"]:
+    if selector[0] == "jurisdictions" and (selector[1] in without_card and selector[2] in fields["without_card"]
+                                            or selector[1] in without_bodies and selector[2] in fields["without_bodies"]):
         return True
     if selector[2] in BODY_FIELDS and selector[-1] in fields["bodies"]:
         return True
@@ -1928,6 +1932,25 @@ def state_only_selector(selector: list | str, without_card: frozenset = frozense
 def has_card(j: dict) -> bool:
     """Whether the long page has a card for this jurisdiction."""
     return j["kind"] == "supranational" or j["europe_scope"] or j["status"] != "none_identified"
+
+
+def draws_bodies(j: dict) -> bool:
+    """Whether the jurisdiction's card names its related bodies: a None identified state's does (negativeCard in site/index.html)."""
+    return has_card(j) and j["status"] == "none_identified"
+
+
+def body_claim(claim: dict) -> bool:
+    """A claim on what a related body does, which is drawn with the body and nowhere else."""
+    return claim.get("kind") == "function" and "body_id" in claim
+
+
+def left_out_sources(record: dict, kept: dict) -> set[str]:
+    """The sources of a record that only the parts its main-page form leaves out cite: neither a kept part's nor an entry of
+    the record's own list that no part cites."""
+    whole = ("source_ids", "citations", "display")
+    cited = lambda r, fields: {sid for f in fields if f in r for sid in [*record_sources({f: r[f]}, ()), *r.get("citations", {}).get(f, [])]}  # noqa: E731
+    fields = [f for f in record if f not in whole]
+    return cited(record, fields) - cited(kept, [f for f in kept if f not in whole])
 
 
 def page_data(published: dict, build_mark: str | None = None, *, state_render: bool = False) -> str:
@@ -1940,7 +1963,8 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
     entry's changes there and in latest_change, as Version history shows the version, date and summary only),
     minified. Functions, closest-body activity, claims and excerpt anchors stay for
     the cards and their quotes on open. Each jurisdiction gains two page-only keys: card (whether the long page
-    has its card) and page_path (its relative page address); its claims with several sources gain own_source; and the file gains state_pages_listed. The build mark
+    has its card) and page_path (its relative page address); its claims with several sources gain own_source; a record whose card lists fewer sources than its own page gains more_sources, their number;
+    and the file gains state_pages_listed and source_counts, the dataset's own totals, as sources holds only what the page cites. The build mark
     (content_mark of the file without it) is its last key. aisi.json stays the public download; the page fetches
     this file by a URL carrying the same mark."""
     page = {k: v for k, v in published.items() if k not in PAGE_DATA_DROPPED["top"]}
@@ -1972,6 +1996,8 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
         dropped = set(state_only.get(kind, ()))
         if state_only and kind == "jurisdictions" and not has_card(record):
             dropped |= set(state_only["without_card"])
+        if state_only and kind == "jurisdictions" and not draws_bodies(record):
+            dropped |= set(state_only["without_bodies"])
         kept = {k: v for k, v in record.items() if k not in PAGE_DATA_DROPPED["records"] and k not in dropped}
         if state_only:
             kept |= {k: body(kept[k]) for k in BODY_FIELDS if k in kept}
@@ -1979,10 +2005,17 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
             kept["timeline"] = [event(e) for e in record["timeline"]]
         if kind == "jurisdictions" and "claims" in record:
             # the source of a claim's own quote, which the page puts before the AI Act's (claim_checks.check_clause_quotes)
-            kept["claims"] = [c | {"own_source": c["source_ids"][0]} if len(c["source_ids"]) > 1 else c for c in record["claims"]]
+            kept["claims"] = [c | {"own_source": c["source_ids"][0]} if len(c["source_ids"]) > 1 else c for c in record["claims"]
+                              if not state_only or draws_bodies(record) or not body_claim(c)]
         if "check" in record:
             # governance_source_ids only beside why_none, the reason the page cites to them
             kept["check"] = {k: record["check"][k] for k in keep if k in record["check"] and (k != "governance_source_ids" or "why_none" in record["check"])}
+        if state_only and (gone := left_out_sources(record, kept)):
+            stay = lambda ids: [sid for sid in ids if sid not in gone]  # noqa: E731
+            kept |= {"source_ids": stay(kept["source_ids"])} if "source_ids" in kept else {}
+            kept |= {"citations": {f: stay(ids) for f, ids in kept["citations"].items() if f not in dropped}} if "citations" in kept else {}
+            if "source_links" in kept.get("display", {}):
+                kept["display"] = kept["display"] | {"source_links": stay(kept["display"]["source_links"])}
         return kept
 
     if "institutes" in published:
@@ -2004,15 +2037,49 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
     page["jurisdictions"] = [shown(j, "jurisdictions") | {"card": has_card(j), "page_path": state_page(j["id"])} | status_step(j) | advised_by(j)
                              for j in published["jurisdictions"]]
     without_card = frozenset(str(n) for n, j in enumerate(published["jurisdictions"]) if not has_card(j))
+    if state_only:
+        links = lambda file: {r["id"]: r.get("display", {}).get("source_links", []) for r in [*file.get("jurisdictions", []), *file.get("institutes", [])]}  # noqa: E731
+        whole, shorter = links(published), links(page)
+        for j in page["jurisdictions"]:
+            ids = [j["id"], *([j["institute_id"]] if j.get("institute_id") in whole else [])]
+            if more := len({sid for i in ids for sid in whole[i]} - {sid for i in ids for sid in shorter[i]}):
+                j["more_sources"] = more
+    page["source_counts"] = {"all": len(published["sources"]), "primary": sum(s.get("type") == "primary" for s in published["sources"])}
+    without_bodies = frozenset(str(n) for n, j in enumerate(published["jurisdictions"]) if not draws_bodies(j))
+    claim_at = {}  # a kept claim's place in the page's list, by its published pointer; None for one left out
+    for n, j in enumerate(published["jurisdictions"]) if state_only else ():
+        kept_ids = iter(range(len(j.get("claims", []))))
+        for k, claim in enumerate(j.get("claims", [])):
+            claim_at[str(n), str(k)] = None if str(n) in without_bodies and body_claim(claim) else str(next(kept_ids))
+
+    def binding(pointer: str) -> str | None:
+        """An excerpt's pointer as the page's records stand, or None into a part left out."""
+        if state_only_selector(pointer, without_card, without_bodies):
+            return None
+        parts = pointer.split("/")
+        if parts[1] == "jurisdictions" and len(parts) > 4 and parts[3] == "claims":
+            if (place := claim_at[parts[2], parts[4]]) is None:
+                return None
+            parts[4] = place
+        return "/".join(parts)
+
     page["state_pages_listed"] = state_pages_listed()  # whether the page links to the state pages; their own palette needs page_path either way
     def source(s: dict) -> dict:
         kept = {k: v for k, v in s.items() if k not in PAGE_DATA_DROPPED["sources"]}
         if state_only and "excerpts" in s:
-            excerpts = [e | {"supports": [x for x in e["supports"] if not state_only_selector(x, without_card)]} for e in s["excerpts"]]
+            excerpts = [e | {"supports": [x for x in map(binding, e["supports"]) if x is not None]} for e in s["excerpts"]]
             kept["excerpts"] = [e for e in excerpts if e["supports"]]
         return kept
 
-    page["sources"] = [source(s) for s in published["sources"]]
+    def strings(value):
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, (dict, list)):
+            for item in value.values() if isinstance(value, dict) else value:
+                yield from strings(item)
+
+    cited = set(strings({k: v for k, v in page.items() if k != "sources"})) if state_only else ()
+    page["sources"] = [kept for s in published["sources"] if (kept := source(s)).get("excerpts") or not state_only or s["id"] in cited]
     lead_ins = page.get("dataset", {}).get("display", {}).get("lead_ins")
     if state_only and lead_ins is not None:
         # keyed by a quote's position in its source, which the drop above shifts

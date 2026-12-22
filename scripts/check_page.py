@@ -1963,7 +1963,10 @@ def card_source_orders(soup, data) -> dict:
         for card in soup.select(".card[data-j]")
         if card.select(".srcs li")
     }
-    institutes = {i.get("id"): i for i in data.get("institutes", [])}
+    # The page numbers the sources its own data carries; only exported records have the generated list that data shortens.
+    exported = any("source_links" in (j.get("display") or {}) for j in data.get("jurisdictions", []))
+    drawn = served_page_data(data) if exported else data
+    institutes = {i.get("id"): i for i in drawn.get("institutes", [])}
 
     def links(record):
         # The page's recordSources(record): the record's own catalogue links, in catalogue order.
@@ -1974,7 +1977,7 @@ def card_source_orders(soup, data) -> dict:
             return list(shown)
         return sorted({sid for sid in entry_sources(record) if sid in catalogue}, key=catalogue.__getitem__)
 
-    for jurisdiction in data.get("jurisdictions", []):
+    for jurisdiction in drawn.get("jurisdictions", []):
         if jurisdiction["id"] not in orders:
             # As the page: the jurisdiction's links, then its institute's, first occurrence kept.
             cited = links(jurisdiction) + links(institutes.get(jurisdiction.get("institute_id")))
@@ -16305,7 +16308,7 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     dataset version and the file's hash; and the page script reads none of the fields the build leaves out
     (display.PAGE_DATA_DROPPED, the one list of them)."""
     import hashlib
-    from display import BODY_FIELDS, PAGE_DATA_DROPPED, page_data
+    from display import BODY_FIELDS, PAGE_DATA_DROPPED, draws_bodies, page_data
 
     errors = []
     path = dist / "data/page.json"
@@ -16336,6 +16339,23 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     package = (dist / "data/datapackage.json").read_text(encoding="utf-8")
     if len(meta) == 1 and meta[0].get("data-package") != f"data/datapackage.json?v={data['dataset']['version']}-{hashlib.sha256(package.encode('utf-8')).hexdigest()[:10]}":
         errors.append(f"index.html: the data package URL {meta[0].get('data-package')!r} is not versioned by its content")
+    # A card lists fewer sources than the record has only where the state's own page lists the rest, and it says how many.
+    if page.get("source_counts") != (totals := {"all": len(data["sources"]), "primary": sum(s.get("type") == "primary" for s in data["sources"])}):
+        errors.append(f"data/page.json: source_counts is {page.get('source_counts')}, expected {totals}")
+    links = {name: {r["id"]: set(r["display"]["source_links"]) for r in [*file["jurisdictions"], *file["institutes"]]} for name, file in (("full", data), ("page", page))}
+    for j in page["jurisdictions"]:
+        full, shown = (links[name][j["id"]] | links[name].get(j.get("institute_id"), set()) for name in ("full", "page"))
+        left = full - shown
+        if j.get("more_sources", 0) != len(left):
+            errors.append(f"data/page.json: {j['id']} says {j.get('more_sources', 0)} more sources, expected {len(left)}")
+        path = dist / j["page_path"]
+        listed = {li["data-source-id"] for li in BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser").select("#sources li[data-source-id]")} if left and path.is_file() else set()
+        if missing := sorted(left - listed):
+            errors.append(f"{j['page_path']}: does not list {', '.join(missing)}, which the main page's data leaves to it")
+        link = soup.select_one(f'.card[data-j="{j["id"]}"] .source-more a')
+        want = f"{len(left)} more source{'' if len(left) == 1 else 's'} on the {j['name']} page" if left and j["card"] and page["state_pages_listed"] else None
+        if (link.get_text() if link else None) != want or link and link.get("href") != j["page_path"] + "#sources":
+            errors.append(f"index.html: {j['id']}'s card must end its sources with {want!r}")
     # The fields only the state pages draw: out of the main page's data, in every record's full download (the API record file).
     from agent_files import api_root
 
@@ -16346,7 +16366,8 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
             linked = [f"{f} {b}" for f in BODY_FIELDS for b in only["bodies"] if f'"{b}":' in json.dumps(shown.get(record["id"], {}).get(f))]
             if linked:
                 errors.append(f"data/page.json: {kind} {record['id']} carries {', '.join(linked)}, which only the state pages draw")
-            names = (*only[kind], *(only["without_card"] if kind == "jurisdictions" and not has_card(record) else ()))
+            names = (*only[kind], *(only["without_card"] if kind == "jurisdictions" and not has_card(record) else ()),
+                     *(only["without_bodies"] if kind == "jurisdictions" and not draws_bodies(record) else ()))
             fields = [f for f in names if f in record] + [f"timeline {e['id']} {f}" for e in record.get("timeline", []) for f in only["timeline"] if f in e]
             if not fields:
                 continue

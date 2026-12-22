@@ -201,7 +201,9 @@ def test_page_data_keeps_claims_and_functions(claimed):
     assert published["institutes"][0]["functions"] and published["jurisdictions"][0]["claims"]
     for collection in ("institutes", "jurisdictions"):
         for record, original in zip(page[collection], published[collection]):
-            assert record.get("claims") == original.get("claims")
+            # A claim on a related body goes with the bodies, which only a None identified state's card names.
+            drawn = [c for c in original.get("claims", []) if not (collection == "jurisdictions" and c["kind"] == "function" and "body_id" in c)]
+            assert record.get("claims") == drawn
             assert record.get("functions") == original.get("functions")
     assert page["jurisdictions"][0]["check"] == {"last_checked": "2026-10-17", "last_searched": "2026-10-17", "method": "individual"}
 
@@ -313,6 +315,7 @@ def quote_ai_act(d, collection="jurisdictions", own="High-risk AI systems under 
 def test_page_data_names_the_source_of_the_claims_own_quote(claimed):
     """The page draws that quote first and dates the entry by it; the download has it as the first of source_ids."""
     published = build.export_dataset(quote_ai_act(claimed))
+    published["jurisdictions"][0]["status"] = "none_identified"  # whose card draws the claims on its bodies
     page = json.loads(build.page_data(published))
     assert page["jurisdictions"][0]["claims"][0]["own_source"] == "gb-source"
     assert "own_source" not in published["jurisdictions"][0]["claims"][0]
