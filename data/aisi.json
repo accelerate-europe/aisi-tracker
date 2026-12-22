@@ -38267,7 +38267,7 @@
           "amount": 68473000,
           "currency": "EUR",
           "period": "2027 federal budget",
-          "description": "EUR 68.5m for the digital ministry's budget title \"Sovereign data infrastructure, data availability and artificial intelligence\" (2401 686 12) in the 2027 federal budget, passed by the Bundestag on 27 November 2026, approved by the Bundesrat on 18 December and promulgated on 21 December 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
+          "description": "EUR 68.5m for the digital ministry's budget title \"Sovereign data infrastructure, data availability and artificial intelligence\" (2401 686 12) in the 2027 federal budget, passed by the Bundestag on 27 November 2026, not challenged by the Bundesrat on 18 December and promulgated on 21 December 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
           "source_ids": [
             "de-bt-9061-2026",
             "de-br-687-2026",
@@ -165040,6 +165040,17 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "commitment"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
             ]
           ],
           "accessed": "2026-12-22"
@@ -165078,17 +165089,6 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "commitment"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "description"
             ]
           ],
           "accessed": "2026-12-22"
