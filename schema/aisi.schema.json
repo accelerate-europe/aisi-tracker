@@ -1164,7 +1164,7 @@
                     "none_yet"
                   ]
                 },
-                "setup_kind": {"$ref": "#/$defs/setup_kind", "description": "The kind of body institutes elsewhere were set up in, where this body is one; an excerpt supports it. In an EU member state an AI Act authority is an AI supervisor by its kind, so it is not authored there. Provisional (dataset.provisional)."},
+                "setup_kind": {"$ref": "#/$defs/setup_kind", "description": "The kind of body institutes elsewhere were set up in, where this body is one; an excerpt supports it. In an EU member state the first of the AI Act authorities is taken as the AI supervisor, so ai_supervisor is authored there only where other bodies are the better answer, such as an agency beside a minister. Provisional (dataset.provisional)."},
                 "designation_note": {
                   "description": "On an AI Act authority. What it covers, as a short phrase without a full stop (\"high-risk AI in insurance\"), drawn after its name; the role and how it was given stand in authority_roles, designation_basis and designation_step. Or, where the designation itself is unclear or not final, one or more full sentences on that.",
                   "type": "string",
