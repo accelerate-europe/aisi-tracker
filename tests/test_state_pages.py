@@ -199,17 +199,15 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     api = "../api/v2/jurisdictions/GB.json"
     assert soup.select_one('link[rel="alternate"][type="application/json"]')["href"] == api
     assert soup.select_one('a[download]')["href"] == api
-    # A state without a card goes back to its row in the table of all states, and the link says so.
-    back = "../index.html#c-gb" if with_institute else "../index.html#w-gb"
-    back_text = record["name"] + (" on the main page" if with_institute else " in the table of all states")
-    assert soup.select_one(".navtitle")["href"] == back
-    assert soup.find("a", string=back_text)["href"] == back
+    # Back to the top of the tracker's page, and to its first comparison, from the bar and the foot (owner, 22 Dec 2026).
+    assert soup.select_one(".navtitle")["href"] == soup.find("a", string="Main page")["href"] == "../index.html"
+    assert [a["href"] for a in soup.find_all("a", string="Compare the institutes")] == ["../index.html#functions"] * 2
     assert soup.find("a", string="Full method")["href"] == "../method.html"
     links = soup.select("main #cite-section > .state-actions > a")
     listed = ["All states"] if agent_files.state_pages_listed() else []  # listed, the foot links to the pages' index
-    assert [a.get_text() for a in links] == ["Download this record (JSON)", "Suggest a correction", back_text, *listed, "Full method"]
+    assert [a.get_text() for a in links] == ["Download this record (JSON)", "Suggest a correction", "Main page", "Compare the institutes", *listed, "Full method"]
     if listed:
-        assert links[3]["href"] == "index.html"
+        assert links[4]["href"] == "index.html"
     assert links[1]["href"] == rendered["correctionHref"]
     heading, *sections = soup.select("h1, h2, h3, h4, h5, h6")
     assert heading.get_text() == f'{record["name"]}: {status}' and next(heading.stripped_strings) == record["name"]
@@ -298,7 +296,7 @@ def test_inherited_fragments_keep_their_saved_new_tab_form(published_state, page
     ("state", False, "none_identified", "w-gb"),
     ("state", False, "established", "c-gb"),
 ])
-def test_back_link_and_page_data_share_card_rule(published_state, page_parts, kind, europe, status, anchor):
+def test_page_data_follows_the_card_rule(published_state, page_parts, kind, europe, status, anchor):
     record, = published_state["jurisdictions"]
     record.update(kind=kind, europe_scope=europe, status=status)
     published_state["sources"] = []
@@ -308,8 +306,7 @@ def test_back_link_and_page_data_share_card_rule(published_state, page_parts, ki
     assert shown["page_path"] == agent_files.state_page("GB")
     assert "card" not in record and "page_path" not in record
     soup = BeautifulSoup(state_pages.render_state_page(published_state, "GB", render_record(record), SITE_SOURCE, "style.css", **page_parts), "html.parser")
-    assert soup.select_one(".navtitle")["href"] == "../index.html#" + anchor
-    assert soup.find("a", string=record["name"] + (" on the main page" if shown["card"] else " in the table of all states"))["href"] == "../index.html#" + anchor
+    assert soup.select_one(".navtitle")["href"] == "../index.html"
 
 
 def test_state_style_fonts_and_print():
@@ -456,7 +453,7 @@ def test_address_rule_controls_paths_depth_style_and_preview(monkeypatch, tmp_pa
             test_write_state_pages_sizes_and_shared_style(tmp_path, published_state, page_parts)
             assert "url(../../assets/fonts/example.woff2)" in state_pages.state_style(SITE_SOURCE)
             page = BeautifulSoup((tmp_path / agent_files.state_page("GB")).read_text(), "html.parser")
-            assert page.select_one(".navtitle")["href"] == "../../index.html#c-gb"
+            assert page.select_one(".navtitle")["href"] == "../../index.html"
             assert page.footer.find("a", string="Full method")["href"] == "../../method.html"
         finally:
             patch.undo()

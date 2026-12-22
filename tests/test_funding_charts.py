@@ -20,9 +20,9 @@ def run_node(script):
     assert result.returncode == 0, result.stderr
 
 
-def test_funding_names_are_plain_card_links_with_reasons_outside_the_link():
+def test_funding_names_are_plain_page_links_with_reasons_outside_the_link():
     source = PAGE.read_text()
-    helper = source[source.index("  function anchor("):source.index("\n", source.index("  function anchor("))] + "\n"
+    helper = source[source.index("  function stateHref("):source.index("\n", source.index("  function stateHref("))] + "\n"
     helper += source[source.index("    function fundNamesLine("):source.index("    function otherFundWords(")]
     run_node("""
 const assert=require('node:assert/strict');
@@ -30,7 +30,7 @@ function el(tag,className,text){return {tag,className,text:text||'',dataset:{},c
   appendChild(n){this.children.push(n);return n;},
   get textContent(){return this.text+this.children.map(n=>n.textContent).join('');}};}
 const document={createTextNode:text=>el('#text',null,text)};
-const J={CA:{id:'CA',name:'Canada'},FR:{id:'FR',name:'France'},JP:{id:'JP',name:'Japan'}};
+const PAGES_LISTED=true, J=Object.fromEntries([['CA','Canada'],['FR','France'],['JP','Japan']].map(([id,name])=>[id,{id,name,page_path:'state/'+id.toLowerCase()+'.html'}]));
 const entries=Object.keys(J).map(id=>({institute:{id:id.toLowerCase(),jurisdiction_id:id}}));
 """ + helper + """
 const missing=fundNamesLine('missing',entries.slice(0,2));
@@ -43,7 +43,7 @@ for(const line of [missing,other]) {
   for(const name of names) {
     assert.equal(name.tag,'span'); assert.equal(name.className,'fund-name');
     const [link,...reason]=name.children;
-    assert.equal(link.tag,'a'); assert.equal(link.href,anchor(name.dataset.j));
+    assert.equal(link.tag,'a'); assert.equal(link.href,J[name.dataset.j].page_path);
     assert.equal(link.textContent,J[name.dataset.j].name);
     assert.equal(name.dataset.institute,name.dataset.j.toLowerCase());
     assert(reason.every(n=>n.tag==='#text'));
@@ -96,8 +96,8 @@ assert.deepEqual(measure(),[{key:names.className,kind:'budget',fontSize:14,lineH
 def test_funding_coverage_reads_bars_and_plain_names_but_rejects_lost_or_repeated_ids():
     html = '<div id="fund-rows">' + ''.join(
         f'<div class="fund-list" data-kind="{kind}"><button class="fund-row" data-institute="gb"></button>'
-        '<div class="fund-missing-line inline-links">Not published: <span class="fund-name" data-institute="ca"><a href="#c-ca">Canada</a></span></div>'
-        '<div class="fund-other"><div class="fund-other-line inline-links">Not compared: <span class="fund-name" data-institute="jp"><a href="#c-jp">Japan</a> (no yearly figure)</span></div></div>'
+        '<div class="fund-missing-line inline-links">Not published: <span class="fund-name" data-institute="ca"><a href="state/ca.html">Canada</a></span></div>'
+        '<div class="fund-other"><div class="fund-other-line inline-links">Not compared: <span class="fund-name" data-institute="jp"><a href="state/jp.html">Japan</a> (no yearly figure)</span></div></div>'
         '<details class="fund-detail" data-institute="gb"><summary>Records</summary></details>'
         '<span class="fund-name" data-institute="hidden" hidden></span></div>'
         for kind in ("budget", "staff")) + '</div>'

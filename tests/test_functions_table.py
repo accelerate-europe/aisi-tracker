@@ -66,14 +66,14 @@ def functions():
     <th scope="col" data-code="incidents"><abbr class="g" tabindex="0" aria-description="Incidents: Responds.">Incidents</abbr></th><td class="fn-pad" aria-hidden="true"></td>
     </tr></thead>
     <tbody><tr class="fn-group"><th scope="rowgroup">Established</th><td class="fn-column fn-group-first" data-code="testing" aria-hidden="true"></td><td class="fn-column" data-code="research" aria-hidden="true"></td><td class="fn-column fn-group-start" data-code="advice" aria-hidden="true"></td><td class="fn-column" data-code="foresight" aria-hidden="true"></td><td class="fn-column" data-code="incidents" aria-hidden="true"></td><td class="fn-pad" aria-hidden="true"></td></tr>
-    <tr data-institute="z"><th scope="row"><abbr class="g" tabindex="0" aria-description="Zulu Institute">Zulu</abbr></th>
+    <tr data-institute="z"><th scope="row"><a class="g" tabindex="0" aria-description="Zulu Institute" href="{Z}">Zulu</a></th>
     <td data-code="testing" data-value="activity"><button type="button" class="fn-cell" aria-label="Zulu, Testing: Active" aria-expanded="false" aria-controls="detail-z"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
     <td data-code="research" data-value="not_found"><span class="vh">not found</span></td>
     <td data-code="advice" data-value="mandate" class="fn-group-start"><button type="button" class="fn-cell" aria-label="Zulu, Advice: Assigned" aria-expanded="false" aria-controls="detail-z"><span class="fn-mark fn-mandate" aria-hidden="true"></span></button></td>
     <td data-code="foresight" data-value="not_found"><span class="vh">not found</span></td>
     <td data-code="incidents" data-value="not_found"><span class="vh">not found</span></td><td class="fn-pad" aria-hidden="true"></td></tr>
     </tbody><tbody><tr class="fn-group"><th scope="rowgroup">Proposed</th><td class="fn-column fn-group-first" data-code="testing" aria-hidden="true"></td><td class="fn-column" data-code="research" aria-hidden="true"></td><td class="fn-column fn-group-start" data-code="advice" aria-hidden="true"></td><td class="fn-column" data-code="foresight" aria-hidden="true"></td><td class="fn-column" data-code="incidents" aria-hidden="true"></td><td class="fn-pad" aria-hidden="true"></td></tr>
-    <tr data-institute="a"><th scope="row"><abbr class="g" tabindex="0" aria-description="Alpha Institute">Alpha</abbr></th>
+    <tr data-institute="a"><th scope="row"><a class="g" tabindex="0" aria-description="Alpha Institute" href="{A}">Alpha</a></th>
     <td data-code="testing" data-value="both"><button type="button" class="fn-cell" aria-label="Alpha, Testing: Active" aria-expanded="false" aria-controls="detail-a"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
     <td data-code="research" data-value="activity"><button type="button" class="fn-cell" aria-label="Alpha, Research: Active" aria-expanded="false" aria-controls="detail-a"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
     <td data-code="advice" data-value="not_coded" class="fn-group-start"><span class="vh">not yet coded</span></td>
@@ -83,11 +83,10 @@ def functions():
     <ul class="fn-legend fn-desktop-only" role="list"><li data-value="activity">Active</li><li data-value="mandate">Assigned</li><li data-value="not_found">Blank: not found in public texts, which may not cover all of an institute's work</li><li data-value="not_coded">not yet coded</li></ul>
     <div class="section-foot"><details class="more quiet prose-panel fn-how"><summary>How this is coded</summary>
     <p class="small fn-use fn-desktop-only">Select a mark to see the quote and source.</p>
-    <p class="small fn-use fn-phone-only">Select a country to see its functions, then a function for its quote and source.</p>
+    <p class="small fn-use fn-phone-only">Select a country's row to see its functions, then a function for its quote and source.</p>
     <p class="small">We record quoted public texts.</p>
-    <p class="small fn-order">Rows: by the year the institute's current status began, oldest first.</p>
-    <p class="small fn-provisional">The list of functions is provisional.</p></details><span class="section-foot-actions"><a class="standalone section-dl dl-text" href="data/functions.csv" download="functions.csv"><span class="vh">Download functions (CSV)</span><span class="dl-format" aria-hidden="true">CSV</span></a></span></div>
-    </div></section></div>'''
+    <p class="small fn-provisional">Functions may still be added, merged or renamed.</p></details><span class="section-foot-actions"><a class="standalone section-dl dl-text" href="data/functions.csv" download="functions.csv"><span class="vh">Download functions (CSV)</span><span class="dl-format" aria-hidden="true">CSV</span></a></span></div>
+    </div></section></div>'''.replace('{Z}', check_page.state_href("ZZ")).replace('{A}', check_page.state_href("AA"))
     return data, html
 
 
@@ -194,7 +193,8 @@ def test_function_rows_order_by_year_then_name_then_id(functions):
     ('aria-description="Zulu Institute"', 'aria-description="Zulu Institute (planned)"', "status word in row tip"),
     ('<th scope="rowgroup">', '<th scope="rowgroup" colspan="5">', "group scope/span"),
     ('<td class="fn-column" data-code="research" aria-hidden="true"></td>', '', "block band columns/order"),
-    ('>Zulu</abbr>', '>Zulu (2 of 5)</abbr>', "row name/institute tip"),
+    ('>Zulu</a>', '>Zulu (2 of 5)</a>', "row name/institute tip"),
+    (f'href="{check_page.state_href("ZZ")}">Zulu', 'href="#c-zz">Zulu', "row name does not lead to its state page"),
     ('Proposed</th>', 'Pending</th>', "status blocks"),
     ('Proposed</th>', 'Planned</th>', "status blocks"),
     ('<table class="fn-table">', '<h3>Proposed</h3><table class="fn-table">', "labels contain a status word"),
@@ -207,7 +207,8 @@ def test_function_rows_order_by_year_then_name_then_id(functions):
     ('<div id="functions-table">', '<div id="functions-table"><p class="fn-blank">Old caveat.</p>', "obsolete lede or blank"),
     ("Blank: not found in public texts, which may not cover all of an institute's work", 'Blank: no public text found', "legend differs"),
     ("Blank: not found in public texts, which may not cover all of an institute's work", 'Blank: it may still be done', "legend differs"),
-    ('The list of functions is provisional.', '', "provisional line"),
+    ('Functions may still be added, merged or renamed.', '', "provisional line"),
+    ('We record quoted public texts.', 'We record quoted public texts. Functions may still be added, merged or renamed.', "caveat on the list repeated"),
     ('<tbody>', '<tbody><tr class="fn-detail-row"><td>We tested model X.</td></tr>', "quote was pre-rendered"),
 ])
 def test_functions_structure_rejects_mutations(functions, old, new, finding):
@@ -358,13 +359,13 @@ def functions_phone(functions):
     html = '''<section aria-labelledby="functions"><h2 id="functions">Functions</h2><div id="functions-table">
     <div class="fn-phone"><div class="fn-phone-head"><span></span><span><span class="fn-group-label fn-label-full">Science</span><span class="fn-group-label fn-label-short">Science</span></span><span><span class="fn-group-label fn-label-full">Policy</span><span class="fn-group-label fn-label-short">Policy</span></span></div>
     <div class="fn-phone-block"><h3>Established</h3><ul role="list"><li data-institute="z"><div class="row-head">
-    <button type="button" class="fn-phone-row" aria-label="Zulu, Zulu Institute: show functions" aria-expanded="false" aria-controls="fn-phone-detail-z"></button><span class="fn-phone-country" aria-hidden="true">Zulu</span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-mandate fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span></div>
+    <button type="button" class="fn-phone-row" aria-label="Zulu, Zulu Institute: show functions" aria-expanded="false" aria-controls="fn-phone-detail-z"></button><span class="fn-phone-country"><a class="row-name" href="{Z}">Zulu</a></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-mandate fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span></div>
     </li></ul></div>
     <div class="fn-phone-block"><h3>Proposed</h3><ul role="list"><li data-institute="a"><div class="row-head">
-    <button type="button" class="fn-phone-row" aria-label="Alpha, Alpha Institute: show functions" aria-expanded="false" aria-controls="fn-phone-detail-a"></button><span class="fn-phone-country" aria-hidden="true">Alpha</span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-not_coded fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span></div>
+    <button type="button" class="fn-phone-row" aria-label="Alpha, Alpha Institute: show functions" aria-expanded="false" aria-controls="fn-phone-detail-a"></button><span class="fn-phone-country"><a class="row-name" href="{A}">Alpha</a></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-not_coded fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span></div>
     </li></ul></div></div>
     <ul class="fn-legend fn-phone-only" role="list"><li data-value="activity"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span>Active</li><li data-value="mandate"><span class="fn-mark fn-mandate fn-pip" aria-hidden="true"></span>Assigned</li><li data-value="not_found"><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span>Not found in public texts, which may not cover all of an institute's work</li><li data-value="not_coded"><span class="fn-mark fn-not_coded fn-pip" aria-hidden="true"></span>not yet coded</li></ul>
-    </div></section>'''
+    </div></section>'''.replace('{Z}', check_page.state_href("ZZ")).replace('{A}', check_page.state_href("AA"))
     return data, html
 
 
@@ -589,8 +590,8 @@ assert.equal(normal.children[1].className,'quote');
     ('data-institute="z"', 'data-institute="a"', "rows/order"),
     ('Zulu, Zulu Institute: show functions', 'Zulu: 2 functions with a public text', "row control/name"),
     ('Zulu, Zulu Institute: show functions', 'Zulu, Zulu Institute: proposed', "status words"),
-    ('>Zulu</span>', '>Wrong country</span>', "country label"),
-    ('>Zulu</span>', '>Zulu (2)</span>', "counts or status words"),
+    ('>Zulu</a>', '>Wrong country</a>', "country label"),
+    ('>Zulu</a>', '>Zulu (2)</a>', "counts or status words"),
     ('class="fn-mark fn-not_found fn-pip"', 'class="fn-mark fn-activity fn-pip"', "pip mark differs"),
     ('class="fn-mark fn-activity fn-pip"', 'class="fn-mark fn-both fn-pip"', "pip mark differs"),
     ('class="fn-mark fn-activity fn-pip"', 'class="fn-mark fn-activity fn-mandate fn-pip"', "pip mark differs"),
