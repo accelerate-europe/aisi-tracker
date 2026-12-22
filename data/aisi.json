@@ -652,7 +652,10 @@
       "vocabularies.function",
       "vocabularies.topic",
       "vocabularies.development",
-      "institutes[].funding[].announced_in"
+      "institutes[].funding[].announced_in",
+      "institutes[].agreements[].date_basis",
+      "institutes[].outputs[].co_authors",
+      "jurisdictions[].timeline[].date_basis"
     ],
     "network_milestones": [
       {
@@ -11614,6 +11617,7 @@
           "designation_basis": "decree",
           "counts_as_aisi": false,
           "designation_state": "designated",
+          "designation_note": "The Flemish Regulator for the Media is a market surveillance authority only for Article 50(4) of the AI Act, and only for broadcasting. A Flemish decree of 16 October 2026 gives it this role.",
           "authority_roles": [
             "market_surveillance"
           ],
@@ -15830,6 +15834,7 @@
         {
           "id": "us-2026-10-03-named",
           "date": "2026-09-30",
+          "date_basis": "latest",
           "event": "named",
           "instrument": "unknown",
           "description": "The institute, until then the Center for AI Standards and Innovation (CAISI), is renamed the Center for Advancing Innovation and Standards for Super Intelligence (CAISSI). NIST's super intelligence page uses the new name in the earliest archived capture found, dated 30 September 2026. The page says NIST is updating its communications under the Executive Order of 29 September 2026. NIST's release of 16 October 2026 also uses the name. No published act gives the date of the change.",
@@ -15864,7 +15869,7 @@
         {
           "id": "national_framework-e88d284b42ee5d7898da239c218f8af4",
           "date": "2026-06-02",
-          "text": "Section 3 of Executive Order 14409 orders a classified benchmarking process for the advanced cyber capabilities of AI models, for which the Director of the National Security Agency sets the threshold in consultation with other officials. It also orders the design of a voluntary framework with AI developers, and does not authorise mandatory government licensing of new AI models.",
+          "text": "Section 3 of Executive Order 14409 orders a classified benchmarking process for the advanced cyber capabilities of AI models, and has the Director of the National Security Agency, in consultation with other officials, set the threshold at which a model counts as a \"covered frontier model\". It also orders the design of a voluntary framework with AI developers, and does not authorise mandatory government licensing of new AI models.",
           "source_ids": [
             "us-eo-14409"
           ]
@@ -44023,6 +44028,9 @@
           ],
           "lineage": "pre-deployment-evaluation-of-anthropic-s-upgraded-claude-3-5-sonnet",
           "attribution": "named_contributor",
+          "co_authors": [
+            "US AI Safety Institute"
+          ],
           "attribution_note": "The report or original release explicitly credits the UK institute as an organisation, not only individual staff.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -44099,6 +44107,9 @@
           ],
           "lineage": "joint-pre-deployment-test-openai-o1",
           "attribution": "named_contributor",
+          "co_authors": [
+            "US AI Safety Institute"
+          ],
           "attribution_note": "The report or original release explicitly credits the UK institute as an organisation, not only individual staff.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -44154,6 +44165,9 @@
           ],
           "lineage": "network-multilingual-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The February summary and June full report are one lineage, dated from the summary. The full report names this institute as a contributor; Singapore AISI dates its full-report page 26 June 2025. Credit begins with that dated version, rather than the later Japanese publication notice.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report. Use the recorded credit date, not an earlier version without established institute credit.",
@@ -44397,10 +44411,14 @@
           "source_ids": [
             "catalogue-agentic-report",
             "gb-joint-testing",
-            "fix-output-network-agentic-arxiv"
+            "fix-output-network-agentic-arxiv",
+            "eu-joint-testing-2025"
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The report or original release explicitly credits the UK institute as an organisation, not only individual staff.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -46695,6 +46713,9 @@
           ],
           "lineage": "network-multilingual-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The February summary and June full report are one lineage, dated from the summary. The full report names this institute as a contributor; Singapore AISI dates its full-report page 26 June 2025. Credit begins with that dated version, rather than the later Japanese publication notice.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report. Use the recorded credit date, not an earlier version without established institute credit.",
@@ -46721,6 +46742,9 @@
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The original report names the institute as a contributing organisation or, for the EU AI Office, as a participant running cybersecurity evaluations. Documented in the international network report.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -49014,7 +49038,7 @@
             "what": "national security authority",
             "relation": "planned",
             "cyber_agency": true,
-            "how": "Is named in the UK-Norway statement as the body through which KI Norge and the UK institute are to cooperate on cybersecurity.",
+            "how": "Is named in the UK-Norway statement as a channel for possible cooperation on cybersecurity between KI Norge and the UK institute.",
             "source_ids": [
               "gb-no-ai-statement-2026",
               "no-nsm-risiko-2025"
@@ -49512,6 +49536,9 @@
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The original report names the institute as a contributing organisation or, for the EU AI Office, as a participant running cybersecurity evaluations.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -50583,7 +50610,8 @@
         {
           "state": "signed",
           "date": "2024-08-29",
-          "scope": "MOU signed in August 2024, providing model access before and after release and collaborative research on capabilities, safety risks and mitigations. In May 2026 NIST said its previously announced partnerships had been renegotiated, without naming the counterparties in that statement. The announcements do not give the current terms or say whether the original ones still apply.",
+          "date_basis": "announced",
+          "scope": "MOU announced in August 2024, providing model access before and after release and collaborative research on capabilities, safety risks and mitigations. In May 2026 NIST said its previously announced partnerships had been renegotiated, without naming the counterparties in that statement. The announcements do not give the current terms or say whether the original ones still apply.",
           "source_ids": [
             "us-nist-mou-2024",
             "us-nist-agreements-2026",
@@ -50598,7 +50626,8 @@
         {
           "state": "signed",
           "date": "2024-08-29",
-          "scope": "MOU signed in August 2024, providing model access before and after release and collaborative research on capabilities, safety risks and mitigations. In May 2026 NIST said its previously announced partnerships had been renegotiated, without naming the counterparties in that statement. The announcements do not give the current terms or say whether the original ones still apply.",
+          "date_basis": "announced",
+          "scope": "MOU announced in August 2024, providing model access before and after release and collaborative research on capabilities, safety risks and mitigations. In May 2026 NIST said its previously announced partnerships had been renegotiated, without naming the counterparties in that statement. The announcements do not give the current terms or say whether the original ones still apply.",
           "source_ids": [
             "us-nist-mou-2024",
             "us-nist-agreements-2026",
@@ -50613,6 +50642,7 @@
         {
           "state": "signed",
           "date": "2026-05-05",
+          "date_basis": "announced",
           "scope": "Pre-deployment evaluation and post-deployment research on frontier models, including national security testing.",
           "source_ids": [
             "us-nist-agreements-2026",
@@ -50627,6 +50657,7 @@
         {
           "state": "signed",
           "date": "2026-05-05",
+          "date_basis": "announced",
           "scope": "Pre-deployment evaluation and post-deployment research on frontier models, including national security testing.",
           "source_ids": [
             "us-nist-agreements-2026",
@@ -50641,6 +50672,7 @@
         {
           "state": "signed",
           "date": "2026-05-05",
+          "date_basis": "announced",
           "scope": "Pre-deployment evaluation and post-deployment research on frontier models, including national security testing.",
           "source_ids": [
             "us-nist-agreements-2026",
@@ -50774,6 +50806,9 @@
           ],
           "lineage": "pre-deployment-evaluation-of-anthropic-s-upgraded-claude-3-5-sonnet",
           "attribution": "named_contributor",
+          "co_authors": [
+            "UK AI Safety Institute"
+          ],
           "attribution_note": "The report or official publication announcement names CAISI or U.S. AISI as the organisation conducting and releasing the work.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -50826,6 +50861,9 @@
           ],
           "lineage": "joint-pre-deployment-test-openai-o1",
           "attribution": "named_contributor",
+          "co_authors": [
+            "UK AI Safety Institute"
+          ],
           "attribution_note": "The report or official publication announcement names CAISI or U.S. AISI as the organisation conducting and releasing the work.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -52462,7 +52500,10 @@
           ],
           "lineage": "network-multilingual-2025",
           "attribution": "named_contributor",
-          "attribution_note": "The full report explicitly credits Canada AISI. Credit begins with its retrieved 26 June 2025 publication listing. The earlier February summary does not name Canada AISI; Canada's retrospective briefing mentions multilingual participation and February testing results without naming this report, so it does not establish earlier credit for this lineage.",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
+          "attribution_note": "The full report explicitly credits Canada AISI. Credit begins with its retrieved 26 June 2025 publication listing. The earlier February summary does not name Canada AISI; a Canadian government briefing note says that CAISI jointly published model testing results in February 2025, but does not name this report, so it does not establish earlier credit for this lineage.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report. Use the recorded credit date, not an earlier version without established institute credit.",
           "credit": {
@@ -52509,10 +52550,14 @@
           "source_ids": [
             "catalogue-agentic-report",
             "gb-joint-testing",
-            "fix-output-network-agentic-arxiv"
+            "fix-output-network-agentic-arxiv",
+            "eu-joint-testing-2025"
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The original report names the institute as a contributing organisation or, for the EU AI Office, as a participant running cybersecurity evaluations. Documented in the international network report.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -53417,7 +53462,7 @@
         {
           "date": "2024-09-18",
           "type": "guidance",
-          "title": "AIセーフティに関する評価観点ガイド",
+          "title": "AIセーフティに関する評価観点ガイド（第1.20版）",
           "source_ids": [
             "depth-jp-evaluation-guide",
             "catalogue-jp-2-1",
@@ -53428,7 +53473,7 @@
           ],
           "lineage": "evaluation-perspectives",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53446,7 +53491,7 @@
         {
           "date": "2024-09-25",
           "type": "guidance",
-          "title": "Guide to Red Teaming Methodology on AI Safety",
+          "title": "Guide to Red Teaming Methodology on AI Safety, version 1.10",
           "source_ids": [
             "depth-jp-redteam-guide",
             "catalogue-jp-16-6",
@@ -53456,7 +53501,7 @@
           ],
           "lineage": "red-teaming-methodology",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53497,7 +53542,7 @@
         {
           "date": "2025-02-07",
           "type": "guidance",
-          "title": "Data Quality Management Guidebook",
+          "title": "Data Quality Management Guidebook (Version 1.03)",
           "source_ids": [
             "catalogue-jp-dq-103",
             "catalogue-jp-index",
@@ -53508,7 +53553,7 @@
           ],
           "lineage": "data-quality-guide",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53566,6 +53611,9 @@
           ],
           "lineage": "network-multilingual-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The February summary and June full report are one lineage, dated from the summary. The full report names this institute as a contributor; Singapore AISI dates its full-report page 26 June 2025. Credit begins with that dated version, rather than the later Japanese publication notice.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report. Use the recorded credit date, not an earlier version without established institute credit.",
@@ -53584,7 +53632,7 @@
         {
           "date": "2025-03",
           "type": "guidance",
-          "title": "Known Attacks and Their Impacts on AI Systems",
+          "title": "Known Attacks and Their Impacts on AI Systems, second edition",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-5-2",
@@ -53593,7 +53641,7 @@
           ],
           "lineage": "known-attacks-impacts",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53693,10 +53741,14 @@
             "r3-jp-multilingual-full-report-notice",
             "catalogue-agentic-report",
             "gb-joint-testing",
-            "fix-output-network-agentic-arxiv"
+            "fix-output-network-agentic-arxiv",
+            "eu-joint-testing-2025"
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The original report names the institute as a contributing organisation or, for the EU AI Office, as a participant running cybersecurity evaluations.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -53765,7 +53817,7 @@
         {
           "date": "2026-02-05",
           "type": "guidance",
-          "title": "Chief AI Officer Guidebook",
+          "title": "Chief AI Officer Guidebook, version 1.00",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-10-2",
@@ -53773,7 +53825,7 @@
           ],
           "lineage": "chief-ai-officer-guide",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53790,7 +53842,7 @@
         {
           "date": "2026-02-05",
           "type": "guidance",
-          "title": "Practical Manual for Establishing a Chief AI Officer and Implementing AI Governance",
+          "title": "Practical Manual for Establishing a Chief AI Officer and Implementing AI Governance, version 1.00",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-10-3",
@@ -53798,7 +53850,7 @@
           ],
           "lineage": "chief-ai-officer-manual",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53815,7 +53867,7 @@
         {
           "date": "2026-04-02",
           "type": "guidance",
-          "title": "Guide to Evaluation Perspectives on AI Safety in the Healthcare Sector",
+          "title": "Guide to Evaluation Perspectives on AI Safety in the Healthcare Sector, version 1.0",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-9-6",
@@ -53824,7 +53876,7 @@
           ],
           "lineage": "healthcare-evaluation-guide",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage. The item-bound original institute listing dates publication 2 April 2026; the separately cited English document source is dated 3 April 2026.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage. The item-bound original institute listing dates publication 2 April 2026; the separately cited English document source is dated 3 April 2026.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53966,7 +54018,7 @@
         {
           "date": "2026-05-14",
           "type": "tool",
-          "title": "データ品質マネジメントチェックリスト",
+          "title": "データ品質マネジメントチェックリスト (Version 1.00)",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-3-6",
@@ -53974,7 +54026,7 @@
           ],
           "lineage": "data-quality-checklist",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. The title leaves out the version number; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. The title identifies the latest version; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Management checklist for data governance, not a model evaluation tool or benchmark.",
           "credit": {
@@ -54993,7 +55045,7 @@
         },
         {
           "state": "announced",
-          "scope": "Memorandum of understanding on cooperation in AI safety, under which joint research and development projects are also possible; reported by NASK on 7 January 2026, signing date not stated.",
+          "scope": "Memorandum of understanding on cooperation in AI safety. NASK says the cooperation will include joint research, seminars, training for engineers and technology transfer. Reported by NASK on 7 January 2026, signing date not stated.",
           "source_ids": [
             "pl-nask-korea-aisi-2026"
           ],
@@ -55023,6 +55075,9 @@
           ],
           "lineage": "network-multilingual-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The February summary and June full report are one lineage, dated from the summary. The full report names this institute as a contributor; Singapore AISI dates its full-report page 26 June 2025. Credit begins with that dated version, rather than the later Japanese publication notice.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report. Use the recorded credit date, not an earlier version without established institute credit.",
@@ -55049,6 +55104,9 @@
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The original report names the institute as a contributing organisation or, for the EU AI Office, as a participant running cybersecurity evaluations. Documented in the international network report.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -55153,6 +55211,9 @@
           ],
           "lineage": "rok-fortress",
           "attribution": "named_contributor",
+          "co_authors": [
+            "Scale AI"
+          ],
           "attribution_note": "The institute's Korean news board post of 18 September 2026 says Scale AI and the institute developed the benchmark jointly. The catalogue date follows arXiv's recorded first-submission date as a bibliographic version date. The arXiv record alone does not credit the institute, so the credit date is the institute's post.",
           "qualifies_as": "published_work",
           "qualification_note": "A benchmark with published results that the institute credits as its joint work, an evaluation artefact rather than policy or guidance.",
@@ -55176,6 +55237,9 @@
           ],
           "lineage": "frontier-ai-risk-update-2026-h1",
           "attribution": "named_contributor",
+          "co_authors": [
+            "AI Risk Explorer (AIRE)"
+          ],
           "attribution_note": "The institute's Korean news board says it took part in drafting the update with AI Risk Explorer (AIRE) and prepared the Korean edition.",
           "qualifies_as": "none",
           "qualification_note": "A review of published model evaluations, benchmarks, incidents and research; it reports no evaluation or test result of the institute's own.",
@@ -55922,6 +55986,9 @@
           ],
           "lineage": "network-multilingual-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "One exercise lineage covers the February summary and the later full report. Its global date is Singapore's item-bound summary listing of 10 February 2025. Singapore AISI published that summary on its own website, so institutional credit begins on the same day.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report. Use the recorded credit date, not an earlier version without established institute credit.",
@@ -55946,10 +56013,14 @@
             "r3-sg-agentic-release",
             "catalogue-agentic-report",
             "gb-joint-testing",
-            "fix-output-network-agentic-arxiv"
+            "fix-output-network-agentic-arxiv",
+            "eu-joint-testing-2025"
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The original report names Singapore AI Safety Institute as a contributing organisation. Singapore AISI's own listing calls it “Advancing Methodologies for Agentic Evaluations Across Domains”; the linked report's title is retained here.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -56623,6 +56694,9 @@
           ],
           "lineage": "naaimes-automated-evaluation-best-practice-2026",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network for Advanced AI Measurement, Evaluation and Science"
+          ],
           "attribution_note": "The department's publication page of 24 July 2026 says Australia contributed to the network's guidance through the Australian AI Safety Institute.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
@@ -58052,6 +58126,9 @@
           ],
           "lineage": "network-multilingual-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The February summary and June full report are one lineage, dated from the summary. The full report names this institute as a contributor; Singapore AISI dates its full-report page 26 June 2025. Credit begins with that dated version, rather than the later Japanese publication notice. The full report credits 'Kenya AISI' and does not say which Kenyan body made the contribution; it may mean Kenya's delegation to the network, and no source read links it to the planned institute.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report. Use the recorded credit date, not an earlier version without established institute credit.",
@@ -58078,6 +58155,9 @@
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
+          "co_authors": [
+            "International Network of AI Safety Institutes"
+          ],
           "attribution_note": "The original report names the institute as a contributing organisation or, for the EU AI Office, as a participant running cybersecurity evaluations. Documented in the international network report. For Kenya, the report credits Kenya and 'Kenya AISI' and does not say which Kenyan body made the contribution; it may mean Kenya's delegation to the network, and no source read links it to the planned institute.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
@@ -60440,7 +60520,7 @@
       "title": "Plan IA360, measure 4: Instituto de Seguridad de la Inteligencia Artificial en la AESIA",
       "publisher": "La Moncloa",
       "type": "primary",
-      "published": "2026-09-20",
+      "published": "2026-09-21",
       "accessed": "2026-10-17",
       "language": "es",
       "excerpts": [
@@ -97834,7 +97914,7 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "Today, NIST's Center for Advancing Innovation and Standards for Super Intelligence (NIST CAISSI), the National Security Agency's Super Intelligence Security Center (NSA SISC), and the Cybersecurity and Infrastructure Security Agency (CISA) published ten key practices",
+          "text": "Today, NIST’s Center for Advancing Innovation and Standards for Super Intelligence (NIST CAISSI), the National Security Agency’s Super Intelligence Security Center (NSA SISC), and the Cybersecurity and Infrastructure Security Agency (CISA) published ten key practices",
           "accessed": "2026-10-18",
           "url": "https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training",
           "supports": [
@@ -100014,7 +100094,7 @@
       "accessed": "2026-10-17",
       "language": "en",
       "published": "2025-03",
-      "origin": "GB",
+      "origin": "US",
       "snapshot": {
         "retrieved": "2026-10-17T14:24:22Z",
         "sha256": "7ed0ac3c176668724307f8d32bbf0f6baa2c9d0ec46ff9891b60e5fed75cc70f",
@@ -157145,24 +157225,6 @@
           "accessed": "2026-12-22"
         },
         {
-          "text": "na mocy Memorandum będzie też możliwa realizacja wspólnych projektów badawczo-rozwojowych",
-          "gloss": "under the memorandum it will also be possible to carry out joint research and development projects",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "kr-aisi"
-              },
-              "agreements",
-              {
-                "id": "agreements-f555b595091254f98a5ed278baec4ae5"
-              },
-              "scope"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
           "text": "Memorandum uznaje znaczenie prowadzenia badań nad bezpieczeństwem AI w naszych lokalnych językach i kontekstach, odzwierciedlając praktyczne doświadczenie, jakie obie instytucje wnoszą.",
           "gloss": "The memorandum recognises the importance of conducting research on AI safety in our local languages and contexts, reflecting the practical experience that both institutions bring.",
           "supports": [
@@ -157179,6 +157241,42 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "The collaboration with the Korea AI Safety Institute, operating within the structures of the Electronics and Telecommunications Research Institute (ETRI), will include joint research, seminars, training programs for engineers, and technology transfer.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-f555b595091254f98a5ed278baec4ae5"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "language": "en"
+        },
+        {
+          "text": "With the signing of this Memorandum of Understanding, I hope that substantive and practical cooperation between the Korea AI Safety Institute and Poland’s NASK will truly begin.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-f555b595091254f98a5ed278baec4ae5"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "language": "en"
         }
       ]
     },
@@ -159234,6 +159332,36 @@
             ]
           ],
           "accessed": "2026-11-13"
+        },
+        {
+          "text": "The ministers committed to explore collaboration in the following potential areas",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-no-nsm"
+              },
+              "how"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-no-nsm"
+              },
+              "relation"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -160562,7 +160690,14 @@
               "text"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "I supplerende tildelingsbrev 27. juni fikk Digdir i oppdrag å etablere KI Norge",
+              "kind": "definition",
+              "gloss": "In a supplementary allocation letter of 27 June, Digdir was given the task of establishing KI Norge"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -163785,7 +163920,7 @@
             {
               "text": "kerajaan menegaskan bahawa peruntukan kepada AI Malaysia Berhad bukanlah peruntukan yang khusus untuk negeri.",
               "kind": "definition",
-              "gloss": "the government stresses that the allocation to AI Malaysia Berhad is not one meant for the states."
+              "gloss": "the government stresses that the allocation to AI Malaysia Berhad is not an allocation specifically for the states."
             }
           ]
         }
@@ -164794,7 +164929,25 @@
       "origin": "JP",
       "output_role": "document",
       "output_lineage": "data-quality-guide",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "(Version 1.03)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "data-quality-guide"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
       "snapshot": {
         "retrieved": "2026-11-30T21:56:19Z",
         "sha256": "21d5978262055af0a1615678316b589bc8bcc6a58e9a91bc6888f87e515418f1",
@@ -175668,10 +175821,39 @@
                 "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-15",
           "gloss": "The Flemish Regulator for the Media is a market surveillance authority as referred to in Article 70 of the AI Regulation, for supervising Article 50(4) of that Regulation as regards broadcasting activities."
+        },
+        {
+          "text": "16 OKTOBER 2026. - Decreet tot wijziging van het decreet van 27 maart 2009",
+          "gloss": "16 October 2026. - Decree amending the decree of 27 March 2009",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -189035,8 +189217,8 @@
           ]
         },
         {
-          "text": "Risiko fra Nasjonal sikkerhetsmyndighet (NSM) er én av tre offentlige trussel- og risikovurderinger",
-          "gloss": "\"Risiko\" from the Norwegian National Security Authority (NSM) is one of three public threat and risk assessments",
+          "text": "Nasjonal sikkerhetsmyndighet (NSM) er Norges direktorat for forebyggende sikkerhet.",
+          "gloss": "The Norwegian National Security Authority (NSM) is Norway's directorate for preventive security.",
           "supports": [
             [
               "institutes",
@@ -198108,6 +198290,18 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
               },
               "note"
             ]
