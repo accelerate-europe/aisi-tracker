@@ -13817,7 +13817,22 @@
             "scope": "Rechecked institutional output credit against the original publication and dated listing. This is a partial check, not a full record recheck."
           }
         ],
-        "last_checked_basis": "historical_upper_bound"
+        "last_checked_basis": "historical_upper_bound",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en",
+              "fr"
+            ],
+            "places": [
+              "CA"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "ca-launch",
@@ -13825,7 +13840,27 @@
         "ca-qp-caisi-2025",
         "network-multilingual-2025",
         "fix-output-network-multilingual-arxiv",
-        "jp-joint-2025"
+        "jp-joint-2025",
+        "ca-pm-national-ai-council-2026",
+        "ca-ai-advisory-council-terms",
+        "ca-safe-secure-ai-group-terms",
+        "ca-opc-ethi-ai-2026",
+        "ca-chrc-senate-ai-2026",
+        "ca-horizons-ai-scenarios-2026",
+        "ca-ised-voluntary-code",
+        "ca-opc-genai-principles-2023",
+        "ca-cccs-agentic-ai-2026",
+        "ca-asc-62-ai-standard",
+        "ca-nserc-cse-safe-ai-2024",
+        "ca-opc-ai-safety-grant-2026",
+        "ca-cse-annual-report-2026",
+        "ca-nrc-autonomous-adversary-2026",
+        "ca-scc-ai-management-accreditation",
+        "r5-ca-ai-for-all",
+        "ca-osfi-e23",
+        "ca-health-ml-devices-2026",
+        "ca-ised-ai-transparency-2026",
+        "ca-ised-ethi-briefing-2026"
       ],
       "region": {
         "id": "019",
@@ -13906,6 +13941,346 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "related_bodies": [
+        {
+          "name": "Prime Minister's National Council on Artificial Intelligence",
+          "website": "https://www.pm.gc.ca/en",
+          "role": "It gives the government expert advice on Canada's AI transformation.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ca-pm-national-ai-council-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-f208d509155241c5bcec2d682bec935c"
+        },
+        {
+          "name": "Advisory Council on Artificial Intelligence",
+          "website": "https://ised-isde.canada.ca/site/ised/en/advisory-councils-artificial-intelligence",
+          "role": "It advises the industry minister and the government on key AI issues.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ca-ai-advisory-council-terms"
+          ],
+          "kind": "other",
+          "id": "related_bodies-9c5f782f763b4a36804e7dd3024bb96c"
+        },
+        {
+          "name": "Safe and Secure Artificial Intelligence Advisory Group",
+          "website": "https://www.ised-isde.canada.ca/site/ised/en/safe-and-secure-ai-advisory-group",
+          "role": "It advises the industry minister and the institute.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ca-safe-secure-ai-group-terms"
+          ],
+          "kind": "other",
+          "id": "related_bodies-d62ff53460a946d68d7918e80ba2ebc2"
+        },
+        {
+          "name": "Office of the Privacy Commissioner of Canada",
+          "website": "https://www.priv.gc.ca/en/",
+          "role": "Its document helps organisations that develop, provide or use generative AI apply key Canadian privacy principles.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ca-opc-ai-safety-grant-2026",
+            "ca-opc-genai-principles-2023",
+            "ca-opc-ethi-ai-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-c28b41383d314cb0820e832904e0a6a6"
+        },
+        {
+          "name": "Canadian Human Rights Commission",
+          "website": "https://www.chrc-ccdp.gc.ca/",
+          "role": "It called for a legal and regulatory framework for AI governance before a Senate committee.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ca-chrc-senate-ai-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-25d6850a003a4da6bdd3b9be635b2194"
+        },
+        {
+          "name": "Innovation, Science and Economic Development Canada",
+          "website": "https://ised-isde.canada.ca/site/ised/en",
+          "role": "It publishes a voluntary code for developers and managers of advanced generative AI systems.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ca-ised-voluntary-code"
+          ],
+          "kind": "other",
+          "id": "related_bodies-8f7fe448257745369883a5c4bff27c60"
+        },
+        {
+          "name": "Canadian Centre for Cyber Security",
+          "website": "https://www.cyber.gc.ca/en",
+          "role": "It gives guidance to organisations that design, develop, deploy and operate agentic AI systems.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ca-cccs-agentic-ai-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-a0f8a37b12444684ae862c68eb20b294"
+        },
+        {
+          "name": "Accessibility Standards Canada",
+          "website": "https://accessible.canada.ca/",
+          "role": "Its standard sets requirements for AI that is accessible to people with disabilities.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ca-asc-62-ai-standard"
+          ],
+          "kind": "other",
+          "id": "related_bodies-820a406e70634e6c83992ab4f5299632"
+        },
+        {
+          "name": "Communications Security Establishment Canada",
+          "website": "https://www.cse-cst.gc.ca/en",
+          "role": "It tracks how AI capabilities evolve, including those of frontier models.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ca-nserc-cse-safe-ai-2024",
+            "ca-cse-annual-report-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-6ea6a88349d747c4b80eb1f6ff27bb9a"
+        },
+        {
+          "name": "Natural Sciences and Engineering Research Council of Canada",
+          "website": "https://nserc-crsng.canada.ca/en",
+          "role": "It funds a research community on robust, secure and safe AI together with CSE.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ca-nserc-cse-safe-ai-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-5dbe06e33fa04b249d308b8c7f92b0d4"
+        },
+        {
+          "name": "Policy Horizons Canada",
+          "website": "https://horizons.service.canada.ca/en/",
+          "role": "It published four scenarios about the future of AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ca-horizons-ai-scenarios-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-71fa4fc7142a45e3add8c4b990a6e477"
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "note": "The National Research Council of Canada is not listed because it tested large language models on behalf of the institute.",
+            "searched": "The research council's and the cyber security centre's pages on AI; searches for tests of AI models by other federal bodies.",
+            "source_ids": [
+              "ca-nrc-autonomous-adversary-2026"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The research council's AI safety page and the annual report of the communications security agency; searches for test methods from other federal bodies.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-b0ce8a20f1b54a77bd2abbed5a3928b1",
+                "body_id": "related_bodies-6ea6a88349d747c4b80eb1f6ff27bb9a",
+                "name": "Communications Security Establishment Canada",
+                "basis": "activity",
+                "short": "CSE"
+              },
+              {
+                "id": "bodies-291e32503f5348a6bafba0623706faf7",
+                "body_id": "related_bodies-5dbe06e33fa04b249d308b8c7f92b0d4",
+                "name": "Natural Sciences and Engineering Research Council of Canada",
+                "basis": "activity",
+                "short": "NSERC"
+              },
+              {
+                "id": "bodies-a01702e9388a4065a01172aeebd896ad",
+                "body_id": "related_bodies-c28b41383d314cb0820e832904e0a6a6",
+                "name": "Office of the Privacy Commissioner of Canada",
+                "basis": "activity",
+                "short": "OPC"
+              }
+            ],
+            "source_ids": [
+              "ca-nserc-cse-safe-ai-2024",
+              "ca-opc-ai-safety-grant-2026"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-3693f84e5ac246e08fec3e75a7e6a24e",
+                "body_id": "related_bodies-8f7fe448257745369883a5c4bff27c60",
+                "name": "Innovation, Science and Economic Development Canada",
+                "basis": "activity",
+                "short": "ISED"
+              },
+              {
+                "id": "bodies-95c5529d69a0430d84895a0c143557b7",
+                "body_id": "related_bodies-c28b41383d314cb0820e832904e0a6a6",
+                "name": "Office of the Privacy Commissioner of Canada",
+                "basis": "activity",
+                "short": "OPC"
+              },
+              {
+                "id": "bodies-18788fb8e4af48dda0b065aa7af2f1c3",
+                "body_id": "related_bodies-a0f8a37b12444684ae862c68eb20b294",
+                "name": "Canadian Centre for Cyber Security",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-aab8025035cb42c3a042f500febf7bba",
+                "body_id": "related_bodies-820a406e70634e6c83992ab4f5299632",
+                "name": "Accessibility Standards Canada",
+                "basis": "activity"
+              }
+            ],
+            "note": "The Office of the Superintendent of Financial Institutions and Health Canada are not listed because their guidance covers AI in their own fields.",
+            "source_ids": [
+              "ca-ised-voluntary-code",
+              "ca-opc-genai-principles-2023",
+              "ca-cccs-agentic-ai-2026",
+              "ca-asc-62-ai-standard",
+              "ca-osfi-e23",
+              "ca-health-ml-devices-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "The bills on online safety and privacy, the elections act and the pages of the privacy, competition and communications regulators; searches for powers under rules on AI.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [],
+            "searched": "The terms of the Canadian Digital Regulators Forum and the national AI strategy; searches for support to regulators on AI.",
+            "source_ids": []
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-285afa3e11fe435980afe6884d03047c",
+                "body_id": "related_bodies-6ea6a88349d747c4b80eb1f6ff27bb9a",
+                "name": "Communications Security Establishment Canada",
+                "basis": "mandate",
+                "short": "CSE"
+              }
+            ],
+            "source_ids": [
+              "ca-cse-annual-report-2026"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [
+              {
+                "id": "bodies-6a2ef1e835284bc9b4fc4a9cbd2fbbd9",
+                "body_id": "related_bodies-71fa4fc7142a45e3add8c4b990a6e477",
+                "name": "Policy Horizons Canada",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "ca-horizons-ai-scenarios-2026"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-8bcbea574bee4e419912283f57b2fad0",
+                "body_id": "related_bodies-f208d509155241c5bcec2d682bec935c",
+                "name": "Prime Minister's National Council on Artificial Intelligence",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-a66e7186d7054bb6b9da6f5d8bd43288",
+                "body_id": "related_bodies-9c5f782f763b4a36804e7dd3024bb96c",
+                "name": "Advisory Council on Artificial Intelligence",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-6d98d88bcb3c4a9a8971e11bec8e05a8",
+                "body_id": "related_bodies-d62ff53460a946d68d7918e80ba2ebc2",
+                "name": "Safe and Secure Artificial Intelligence Advisory Group",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-614ea69c77004f74844478459a576b85",
+                "body_id": "related_bodies-c28b41383d314cb0820e832904e0a6a6",
+                "name": "Office of the Privacy Commissioner of Canada",
+                "basis": "activity",
+                "short": "OPC"
+              },
+              {
+                "id": "bodies-6b5bb45716814639b9bef47aa66660da",
+                "body_id": "related_bodies-25d6850a003a4da6bdd3b9be635b2194",
+                "name": "Canadian Human Rights Commission",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "ca-pm-national-ai-council-2026",
+              "ca-ai-advisory-council-terms",
+              "ca-safe-secure-ai-group-terms",
+              "ca-opc-ethi-ai-2026",
+              "ca-chrc-senate-ai-2026"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The industry ministry's 2026 paper on AI transparency and the cyber security centre's pages; searches for a body that collects reports of AI incidents.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "note": "The Standards Council of Canada is not listed because it accredits the bodies that certify AI management systems, and a certification programme for AI products is still planned.",
+            "searched": "The national AI strategy and the standards council's pages; searches for certification of AI systems.",
+            "source_ids": [
+              "ca-scc-ai-management-accreditation",
+              "r5-ca-ai-for-all"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "searched": "The Red Tape Reduction Act and the national AI strategy; searches for regulatory sandboxes for AI.",
+            "source_ids": []
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-3f1f050de1824a8ea7f1216f02e55c78",
+          "date": "2026-06-04",
+          "text": "The government launched a new national AI strategy, AI for All.",
+          "source_ids": [
+            "ca-ised-ai-transparency-2026"
+          ]
+        },
+        {
+          "id": "national_framework-2c5787bb64154b9484b6db9a12aba9c7",
+          "date": "2026-02-05",
+          "text": "Canada has no federal law on AI across sectors, but existing laws on privacy, copyright and crime apply to some uses of AI, says a government briefing.",
+          "source_ids": [
+            "ca-ised-ethi-briefing-2026"
+          ]
+        }
       ]
     },
     {
@@ -115572,6 +115947,24 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "Canada will create a Canada Trusted AI Certification program to help Canadians identify trustworthy AI products in the marketplace.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -171107,6 +171500,969 @@
         "retrieved": "2026-12-22T00:18:17Z",
         "sha256": "ec20dd3a078db9b2326f2c4f8966f5ddd673c9179a61f6190ae6aa799a74e5cf",
         "text_sha256": "5a7e872be6a8aee1167154d7648837bcf4533a15503f6cb0df52b5968b03c300",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-pm-national-ai-council-2026",
+      "url": "https://www.pm.gc.ca/en/news/news-releases/2026/10/02/prime-minister-carney-launches-new-national-council-artificial",
+      "title": "Launch of the Prime Minister's National Council on Artificial Intelligence",
+      "publisher": "Prime Minister of Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026-10-02",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Prime Minister’s National Council on Artificial Intelligence will provide independent, practical, and timely expert advice on Canada’s AI transformation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-8bcbea574bee4e419912283f57b2fad0"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f208d509155241c5bcec2d682bec935c"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:48Z",
+        "sha256": "065d3a856031edbc904de0c856c30be04625e8da6a37bc01bfaea780dbffad2e",
+        "text_sha256": "343b101732810961e5f47f0130e6f98389e17a69141dd200eeb0283bd2f1a0df",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-ai-advisory-council-terms",
+      "url": "https://ised-isde.canada.ca/site/ised/en/advisory-council-artificial-intelligence/terms-reference-advisory-council-artificial-intelligence",
+      "title": "Terms of Reference of the Advisory Council on Artificial Intelligence",
+      "publisher": "Innovation, Science and Economic Development Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The mandate of the Advisory Council is to advise the Minister of Innovation, Science and Industry and the Government of Canada on key issues in AI, including:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-a66e7186d7054bb6b9da6f5d8bd43288"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9c5f782f763b4a36804e7dd3024bb96c"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:47Z",
+        "sha256": "681be833e1705be036b638caf3fbd9373bb185fb641b3caaaa6b59cf1fe613b3",
+        "text_sha256": "110b8ef4a04e63fa56f640963d3166a2295991db15745ebd5396c617f21bad9a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-safe-secure-ai-group-terms",
+      "url": "https://www.ised-isde.canada.ca/site/ised/en/safe-and-secure-ai-advisory-group",
+      "title": "Safe and Secure AI Advisory Group",
+      "publisher": "Innovation, Science and Economic Development Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The mandate of the Advisory Group is to advise the Minister of Innovation, Science and Industry and the Canadian AI Safety Institute (CAISI) on key issues in the field, including:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6d98d88bcb3c4a9a8971e11bec8e05a8"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d62ff53460a946d68d7918e80ba2ebc2"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:48Z",
+        "sha256": "8c8e60dd6ca0e14dd7767772447414a86bec572b769fce20ce4b6a1eac6c379d",
+        "text_sha256": "44aad82c7a7745247825d924eaff95ab7cc7a10722d4060066c7741a1236e902",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-opc-ethi-ai-2026",
+      "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/advice-to-parliament/2026/parl_260202/",
+      "title": "Statement by the Privacy Commissioner of Canada to the Standing Committee on Access to Information, Privacy and Ethics on its study of artificial intelligence",
+      "publisher": "Office of the Privacy Commissioner of Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026-02-02",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "With respect to AI, my recommended amendments to Canada’s federal privacy laws include recognizing privacy as a fundamental right, as well as establishing requirements to implement privacy by design and to conduct privacy impact assessments for high-impact data processing.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-614ea69c77004f74844478459a576b85"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:48Z",
+        "sha256": "c3487a5d3c800cbc3b2e9a6f42fc44a2699b0532b8aa9a5268e29abd986753ac",
+        "text_sha256": "23f07a0a0a24534edecd3026cc2509e83f1504d4a848e78158a2383f9fcedd73",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-chrc-senate-ai-2026",
+      "url": "https://www.chrc-ccdp.gc.ca/resources/newsroom/remarks-chief-commissioner-standing-senate-committee-social-affairs-science-and",
+      "title": "Remarks for the Chief Commissioner to the Standing Senate Committee on Social Affairs, Science and Technology",
+      "publisher": "Canadian Human Rights Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026-11-25",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "That is why the Commission has repeatedly called for a comprehensive legal and regulatory framework for AI governance.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b5bb45716814639b9bef47aa66660da"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-25d6850a003a4da6bdd3b9be635b2194"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:47Z",
+        "sha256": "83f38abcb3ae068a7d7102150d863900cecb2e7498402bce4c0a88cd70005b00",
+        "text_sha256": "87cd6b5fc2bc3103776f3bec85ec1232ea8468e7a055e52037d53e356bfac68c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-horizons-ai-scenarios-2026",
+      "url": "https://horizons.service.canada.ca/en/2026/02/10/scenarios-ai-enabled-world/",
+      "title": "Foresight on AI: Scenarios for an AI-enabled World",
+      "publisher": "Policy Horizons Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026-02-10",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Complementing numerous reflections on AI futures across the Government of Canada, it proposes 4 scenarios about the future of AI:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6a2ef1e835284bc9b4fc4a9cbd2fbbd9"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-71fa4fc7142a45e3add8c4b990a6e477"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:48Z",
+        "sha256": "e79953704877ab51509bce702447fbb03acc26f18f4871f5b307ff1fb20d559e",
+        "text_sha256": "3941ef8c8d7832ebcacfb7d9fee7b8f966cabbbaf12aecc5298f0a5a97629dbc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-ised-voluntary-code",
+      "url": "https://ised-isde.canada.ca/site/ised/en/voluntary-code-conduct-responsible-development-and-management-advanced-generative-ai-systems",
+      "title": "Voluntary Code of Conduct on the Responsible Development and Management of Advanced Generative AI Systems",
+      "publisher": "Innovation, Science and Economic Development Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2023-09",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "In undertaking this voluntary commitment, developers and managers of advanced generative systems commit to working to achieve the following outcomes:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-3693f84e5ac246e08fec3e75a7e6a24e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8f7fe448257745369883a5c4bff27c60"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:48Z",
+        "sha256": "0f202975a10aeddd1ce01863ce1f0742d468c268931d21ca3c7665a0f2b04461",
+        "text_sha256": "1f8aa60a7fe640354999f33c9ea6a4fcee067a9d60b539940539f52f9487a1c8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-opc-genai-principles-2023",
+      "url": "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai",
+      "title": "Principles for responsible, trustworthy and privacy-protective generative AI technologies",
+      "publisher": "Office of the Privacy Commissioner of Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2023-12-07",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This document is intended to help organizations developing, providing or using generative AI apply key Canadian privacy principles.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c28b41383d314cb0820e832904e0a6a6"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:47Z",
+        "sha256": "1f1368d7e6c4d90a9f83a7a179342e6f19b1157f5ae5e164a5cc00da422034d8",
+        "text_sha256": "7cc98cd1ca2ee84d3e3069ab0a9fc322241d92f8a0feb2460f0bfba0819a9e7d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-cccs-agentic-ai-2026",
+      "url": "https://www.cyber.gc.ca/en/guidance/careful-adoption-agentic-ai",
+      "title": "Careful adoption of agentic AI",
+      "publisher": "Canadian Centre for Cyber Security",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "It provides practical guidance to help organizations design, develop, deploy and operate agentic AI systems and to make informed risk assessments and mitigations.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-18788fb8e4af48dda0b065aa7af2f1c3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a0f8a37b12444684ae862c68eb20b294"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:48Z",
+        "sha256": "610180a7e79142c119c35f4bcf869cca67e18c3437ddaf37c113ab5c20e33081",
+        "text_sha256": "1206da0ae6faf7ceb89ebffa32e8ddc3a55e9c531c68b600563c96eda3cd5397",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-asc-62-ai-standard",
+      "url": "https://accessible.canada.ca/creating-accessibility-standards/asc-62-accessible-equitable-artificial-intelligence-systems",
+      "title": "CAN-ASC-6.2:2025- Accessible and Equitable Artificial Intelligence Systems",
+      "publisher": "Accessibility Standards Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2025-12",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Where organizations engage in creating AI systems, the AI systems shall be accessible to people with disabilities, including meeting the relevant clauses of CAN-ASC-EN 301 549:2024.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-aab8025035cb42c3a042f500febf7bba"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-820a406e70634e6c83992ab4f5299632"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:49Z",
+        "sha256": "03035b3ea8b3a40882c48d6d0ef7a8f495a97bac7e2795caeb685c43fd06cf04",
+        "text_sha256": "b34fa930a27d4c52a9bb5afc5d9074480afe4d4833f150d5db13548d8dd1dfe7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nserc-cse-safe-ai-2024",
+      "url": "https://nserc-crsng.canada.ca/en/news/new-nserc-cse-funded-partnership-support-robust-secure-and-safe-artificial-intelligence",
+      "title": "New NSERC-CSE funded partnership to support robust, secure, and safe artificial intelligence research project",
+      "publisher": "Natural Sciences and Engineering Research Council of Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2024-07-15",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "are pleased to announce the funding of a new Research Community to conduct unclassified research on cutting-edge technologies in areas of strategic importance to CSE and the Government of Canada, focusing on robust, secure, and safe artificial intelligence (AI).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-b0ce8a20f1b54a77bd2abbed5a3928b1"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-291e32503f5348a6bafba0623706faf7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5dbe06e33fa04b249d308b8c7f92b0d4"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The Natural Sciences and Engineering Research Council of Canada (NSERC) and the Communications Security Establishment Canada (CSE)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:49Z",
+        "sha256": "cca953553c6f41dc1bb138b3ee5967eec784938b703791c93e741b9a1cf9db65",
+        "text_sha256": "5e27106e17677bedec0c8d19086af34882ef59ad202e67ceb6b084f5629155b3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-opc-ai-safety-grant-2026",
+      "url": "https://search.open.canada.ca/grants/record/opc-cpvp%2CCP-000103%2Ccurrent",
+      "title": "Grants and Contributions: A Harm Reduction Approach to AI Safety in Canada: The Case of AI-Driven Privacy Harms",
+      "publisher": "Office of the Privacy Commissioner of Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "A Harm Reduction Approach to AI Safety in Canada: The Case of AI-Driven Privacy Harms",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a01702e9388a4065a01172aeebd896ad"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The Office of the Privacy Commissioner of Canada’s (OPC) Contributions Program funds independent privacy research and related knowledge translation initiatives."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:50Z",
+        "sha256": "b076c727781978cbe548af5728e8784374f5746e0389c913b0aea511661b5693",
+        "text_sha256": "60c11fd2d5a0a1d05c2796776b33ff0ba9024332aec52b57afdd717c64c95e2a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-cse-annual-report-2026",
+      "url": "https://www.cse-cst.gc.ca/en/accountability/transparency/reports/communications-security-establishment-canada-annual-report-2025-2026",
+      "title": "Communications Security Establishment Canada Annual Report 2025-2026",
+      "publisher": "Communications Security Establishment Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026-06-29",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "As AI capabilities evolve rapidly, including increasingly capable frontier models, CSE continues to track these developments closely and adapt at pace.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6ea6a88349d747c4b80eb1f6ff27bb9a"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-285afa3e11fe435980afe6884d03047c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:50Z",
+        "sha256": "cf894f8dae8a6f14852308515fca78238884eb4fbd9d0caf1e14c93685932507",
+        "text_sha256": "0d604fc678fa984320f0270f311e7027833edcfd5932632b2d5e4e21ecf900e8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-autonomous-adversary-2026",
+      "url": "https://arxiv.org/html/2605.06486",
+      "title": "Autonomous Adversary: Red-Teaming in the age of LLM",
+      "publisher": "National Research Council of Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026-05",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This project was conducted by the National Research Council of Canada, on behalf of the Canadian AI Safety Institute (CAISI).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "We conduct a systematic evaluation of five leading large language models",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:49Z",
+        "sha256": "e65d0597ef5085782bbc048ff28a5530b932da8f16048d13abbaae8c2eacb0f7",
+        "text_sha256": "a6af43b25db2cc5abd365412ddeafa6b8c93b3785eac627f3f333d42dc2ebe28",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-scc-ai-management-accreditation",
+      "url": "https://scc-ccn.ca/accreditation-scheme/management-systems/artificial-intelligence-management-systems",
+      "title": "Artificial Intelligence Management Systems",
+      "publisher": "Standards Council of Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "archive_url": "https://web.archive.org/web/20250411062725/https://scc-ccn.ca/accreditation-scheme/management-systems/artificial-intelligence-management-systems",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "We are the only accreditation body in Canada offering Artificial Intelligence Management Systems accreditation, based on ISO/IEC 42001, the world’s first AI management system standard.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:47:00Z",
+        "sha256": "6cac8c725544e2549cfdf0e9ce5f86df6235581b0f63bce25f925d7cd51ade7e",
+        "text_sha256": "ad8825ba1a529920edc261f624f3fa468b65c958aa553c76d3a5d2f9935d96c9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-osfi-e23",
+      "url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027",
+      "title": "Guideline E-23 – Model Risk Management (2027)",
+      "publisher": "Office of the Superintendent of Financial Institutions",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2025-09-11",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This guideline applies to all federally regulated financial institutions, including foreign bank branches and foreign insurance company branches,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "particularly in a world where newer use cases, including those powered by AI, play a greater role in day-to-day operations",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:49Z",
+        "sha256": "3f602decdeddf5958c2f979c03b2d49f51cd5064c89d1d576c27e2280c8d5cbb",
+        "text_sha256": "5b50d6be384299fcddd3300ea8d767c43ccd261223da83c7d551c08443ddd161",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-health-ml-devices-2026",
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/pre-market-guidance-machine-learning-enabled-medical-devices.html",
+      "title": "Pre-market guidance for machine learning-enabled medical devices",
+      "publisher": "Health Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026-04-01",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This document provides guidance to manufacturers who are submitting a new or amendment application for Class II, III and IV MLMD under the Regulations.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:45:17Z",
+        "sha256": "d6a0e02ea5b518c88c5ae58ad362b67b2e0f90a69596e397b249114ba46860bc",
+        "text_sha256": "69c579402d427609b74aee05d2cdfcde8e4795c81cc04c029e575b0e43dac470",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-ised-ai-transparency-2026",
+      "url": "https://ised-isde.canada.ca/site/ised/en/have-your-say-advancing-ai-transparency-canada/enhancing-trust-artificial-intelligence-through-increased-transparency",
+      "title": "Enhancing trust in artificial intelligence through increased transparency",
+      "publisher": "Innovation, Science and Economic Development Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026-07",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "On June 4, 2026, the Government launched Canada's new AI strategy, AI for All",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-3f1f050de1824a8ea7f1216f02e55c78"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-3f1f050de1824a8ea7f1216f02e55c78"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:51Z",
+        "sha256": "a64fa703013e90db8037ad72b7ace7a7d3f87b6f8b571b6d5ceabdf26fdfa46c",
+        "text_sha256": "98c80a9d98adbbed19053688862dde3785146d569d65d6f2d28c822c63f848eb",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-ised-ethi-briefing-2026",
+      "url": "https://www.ised-isde.canada.ca/site/ised/en/parliamentary-committee-briefing-materials/appearance-standing-committee-access-information-privacy-and-ethics-ethi-minister-artificial",
+      "title": "Appearance before the Standing Committee on Access to Information, Privacy and Ethics: briefing materials",
+      "publisher": "Innovation, Science and Economic Development Canada",
+      "type": "primary",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026-02-05",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "While Canada does not have federal horizontal AI legislation, a number of Canadian laws already apply to certain aspects of the development, operation, and use of AI, including the Personal Information and Protection of Electronic Documents Act (PIPEDA), the Copyright Act, and the Criminal Code",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-2c5787bb64154b9484b6db9a12aba9c7"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "February 5, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-2c5787bb64154b9484b6db9a12aba9c7"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T02:44:50Z",
+        "sha256": "e4638e9810ee2550feccb4028d1bb844a022457c596e56270be73814e01f4ae9",
+        "text_sha256": "3eec5ad079313c6ecc80a1481440ac82bc7ebb89b0b1f8891bd8c5cfe32ae15a",
         "text_scheme": 1
       }
     }
