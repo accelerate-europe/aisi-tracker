@@ -17184,6 +17184,25 @@
           "source_ids": [
             "us-eo-14365"
           ]
+        },
+        {
+          "id": "national_framework-42e1f3c1e5d65bd680f476745b25a180",
+          "date": "2026-12-10",
+          "text": "No federal law has set up broad regulatory powers specific to AI or prohibited AI, the Congressional Research Service reported in December 2026. A June 2026 executive order calls for voluntary early government access to certain frontier AI models, up to 30 days before others, and authorises no mandatory licensing.",
+          "source_ids": [
+            "us-crs-if13372",
+            "us-eo-14409"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-076bdc0b38c255338f29e464aec8e8fc",
+          "date": "2025-06-03",
+          "text": "In June 2025 the government tasked the national AI institute to make voluntary agreements with AI developers and evaluate AI capabilities that may threaten national security.",
+          "source_ids": [
+            "us-commerce-2025"
+          ],
+          "opening": true
         }
       ],
       "related_bodies": [
@@ -17519,7 +17538,15 @@
                 "note": "Its 2021 framework sets out key practices for federal agencies and other bodies that consider, select or implement AI systems."
               }
             ],
-            "note": "The Food and Drug Administration is not listed because its guidance is on AI in medical devices, nor is the Office of Management and Budget, because its risk management practices are for federal agencies' own uses of AI.",
+            "sector_bodies": [
+              {
+                "id": "bodies-b894badb656d5e409688718b21c72426",
+                "name": "Food and Drug Administration",
+                "basis": "activity",
+                "note": "Its December 2024 guidance recommends what makers of medical devices with AI software should submit about planned changes to that software."
+              }
+            ],
+            "note": "The Office of Management and Budget is not listed because its risk management practices are for federal agencies' own uses of AI.",
             "source_ids": [
               "us-15usc278h-1",
               "us-nist-ai-rmf",
@@ -18037,7 +18064,20 @@
                 "note": "Its voluntary standard of December 2025 says that AI systems created by organisations must be accessible to people with disabilities."
               }
             ],
-            "note": "The Office of the Superintendent of Financial Institutions and Health Canada are not listed because their guidance covers AI in their own fields.",
+            "sector_bodies": [
+              {
+                "id": "bodies-25b66f7c81705a18a52c0998c8159354",
+                "name": "Office of the Superintendent of Financial Institutions",
+                "basis": "activity",
+                "note": "Its guideline, effective from May 2027, sets out how federally regulated financial institutions are expected to manage risks from their models, including AI."
+              },
+              {
+                "id": "bodies-0d05300018315253a273c2f5341d2bc0",
+                "name": "Health Canada",
+                "basis": "activity",
+                "note": "It publishes guidance for manufacturers that apply for a licence for medical devices using machine learning."
+              }
+            ],
             "source_ids": [
               "ca-ised-voluntary-code",
               "ca-opc-genai-principles-2023",
@@ -18051,8 +18091,19 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
+            "pending_law": {
+              "note": "Bill C-34, introduced in June 2026, would create it to enforce a Digital Safety Act that includes duties for operators of AI chatbots.",
+              "named_bodies": [
+                {
+                  "name": "Digital Safety Commission of Canada",
+                  "name_en": "Digital Safety Commission of Canada"
+                }
+              ]
+            },
             "searched": "The bills on online safety and privacy, the elections act and the pages of the privacy, competition and communications regulators; searches for powers under rules on AI.",
-            "source_ids": []
+            "source_ids": [
+              "ca-bill-c34-2026"
+            ]
           },
           {
             "code": "regulatory_support",
@@ -18179,6 +18230,25 @@
           "source_ids": [
             "ca-ised-ethi-briefing-2026"
           ]
+        },
+        {
+          "id": "national_framework-7e5a575d2e195696a7b1f922f3bd5798",
+          "date": "2026-02-05",
+          "text": "Canada has no general federal law on AI, a February 2026 government briefing says, but privacy, copyright and criminal law apply to aspects of it. Laws for single sectors, such as those on medical devices and motor vehicles, can also cover risks from AI.",
+          "source_ids": [
+            "ca-ised-ethi-briefing-2026",
+            "ca-ised-ai-transparency-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-754359c2d7435a00b247c6232be9bfcb",
+          "date": "2026-02-05",
+          "text": "The Canadian AI Safety Institute, housed in the industry ministry, funds and carries out research on AI safety.",
+          "source_ids": [
+            "ca-ised-ethi-briefing-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -22092,7 +22162,8 @@
             "tw-dset-about"
           ],
           "kind": "other",
-          "id": "related_bodies-edcf4d540a6a46df9fee7dfa2dbe5661"
+          "id": "related_bodies-edcf4d540a6a46df9fee7dfa2dbe5661",
+          "setup_kind": "research_institute"
         },
         {
           "name": "Ministry of Digital Affairs",
@@ -22140,7 +22211,8 @@
             "tw-sinica-genai-risk-group"
           ],
           "kind": "other",
-          "id": "related_bodies-3b1b93c43ab84dee976c1e1f7eb1fea4"
+          "id": "related_bodies-3b1b93c43ab84dee976c1e1f7eb1fea4",
+          "setup_kind": "research_institute"
         },
         {
           "name": "Administration for Cyber Security",
@@ -22478,7 +22550,14 @@
                 "note": "In August 2026 it fined Meta NT$5 million for not disclosing deepfakes or AI-generated images of people in advertisements."
               }
             ],
-            "note": "The election commissions are not listed because their fines for deepfakes left online cover elections only.",
+            "sector_bodies": [
+              {
+                "id": "bodies-3ce4c90a45ea5bd3a4e26a4b23cff9a8",
+                "name": "Central Election Commission and local election commissions",
+                "basis": "mandate",
+                "note": "These commissions must fine broadcasters and online platforms that do not take down or restrict deepfakes of election candidates as the election law requires."
+              }
+            ],
             "source_ids": [
               "tw-moj-fraud-act-2026",
               "tw-adi-ad-platform-fines-2026",
@@ -22600,11 +22679,11 @@
           {
             "code": "certification",
             "bodies": [],
+            "note": "The AI Product and System Evaluation Center is not listed because it gives the products it has evaluated a report, not a certificate.",
+            "searched": "The AI evaluation centre's procedure and results and the digital ministry's report to parliament; searches for national certification of AI.",
             "source_ids": [
               "tw-aiec-evaluation-procedure-2025"
-            ],
-            "searched": "The AI evaluation centre's procedure and results and the digital ministry's report to parliament; searches for national certification of AI.",
-            "note": "The AI Product and System Evaluation Center is not listed because it gives the products it has evaluated a report, not a certificate."
+            ]
           },
           {
             "code": "sandbox",
@@ -22630,6 +22709,25 @@
           "source_ids": [
             "tw-moj-ai-basic-act-2026"
           ]
+        },
+        {
+          "id": "national_framework-a0a2d6897cc653bfab0a8aabc3958093",
+          "date": "2026-01-14",
+          "text": "Taiwan has had an AI Basic Act since 14 January 2026, with the National Science and Technology Council as the central authority.",
+          "source_ids": [
+            "tw-moj-ai-basic-act-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-aa4a784887d65f83b72576d998e2e595",
+          "date": "2026-07-07",
+          "text": "Under the act, sector authorities must write risk-based rules where needed, following the framework the Ministry of Digital Affairs issued in July 2026.",
+          "source_ids": [
+            "tw-moj-ai-basic-act-2026",
+            "tw-moda-report-legislature-2026-10"
+          ],
+          "opening": true
         }
       ]
     },
@@ -22704,7 +22802,8 @@
             "my-mimos-deepfake-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-013990e14be941f29c3cbf7a925446d1"
+          "id": "related_bodies-013990e14be941f29c3cbf7a925446d1",
+          "setup_kind": "research_institute"
         },
         {
           "name": "Khazanah Research Institute",
@@ -22715,7 +22814,8 @@
             "my-kri-ai-governance-2025"
           ],
           "kind": "other",
-          "id": "related_bodies-54ecdbf1a22943b6ad6e990b53d88a79"
+          "id": "related_bodies-54ecdbf1a22943b6ad6e990b53d88a79",
+          "setup_kind": "research_institute"
         }
       ],
       "next_check": {
@@ -22893,19 +22993,35 @@
                 "note": "Its April 2026 guideline on automated decisions advises organisations not to rely on AI alone when deciding about people."
               }
             ],
+            "sector_bodies": [
+              {
+                "id": "bodies-5e5178c382b25cecb76e16733bc25deb",
+                "name": "Securities Commission Malaysia",
+                "basis": "activity",
+                "note": "Its technology risk guidelines, revised in 2024, ask capital market firms that adopt AI to follow principles such as accountability, transparency and fairness."
+              }
+            ],
+            "note": "AI Malaysia Berhad is not listed because its announced task of developing governance frameworks, codes of ethics and standards does not say whom they are for.",
             "source_ids": [
               "my-digital-2026-07",
               "my-jsm-ai-standards",
               "my-nacsa-aiscf-2026",
               "my-mosti-aige-2024",
-              "my-jpdp-admp-guideline-2026"
-            ],
-            "note": "AI Malaysia Berhad is not listed because its announced task of developing governance frameworks, codes of ethics and standards does not say whom they are for."
+              "my-jpdp-admp-guideline-2026",
+              "my-sc-technology-risk-guidelines"
+            ]
           },
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "The Malaysian Communications and Multimedia Commission is not listed because the code that it issues and supervises, which has platforms label generated or manipulated content that looks real, covers only licensed online communication and content services.",
+            "sector_bodies": [
+              {
+                "id": "bodies-c809006ed1f056c9ab1b28a6d0441edf",
+                "name": "Malaysian Communications and Multimedia Commission",
+                "basis": "mandate",
+                "note": "Under its code, in effect since June 2026, licensed online platforms must label deepfakes and similar content; failure may lead to fines or penalties."
+              }
+            ],
             "searched": "The Online Safety Act's risk mitigation code, the communications regulator's statement on Grok and the parliamentary record of October 2026; searches for a body that enforces rules on AI across fields.",
             "source_ids": [
               "my-mcmc-risk-code-faq-2026",
@@ -22915,11 +23031,11 @@
           {
             "code": "regulatory_support",
             "bodies": [],
+            "note": "MIMOS is not listed: it says that it builds the tools to implement and enforce AI rules, but the AI law it means is still to come.",
+            "searched": "The sites of AI Malaysia, MIMOS and the regulators; searches for support to regulators on AI.",
             "source_ids": [
               "my-mimos-deepfake-2026"
-            ],
-            "searched": "The sites of AI Malaysia, MIMOS and the regulators; searches for support to regulators on AI.",
-            "note": "MIMOS is not listed: it says that it builds the tools to implement and enforce AI rules, but the AI law it means is still to come."
+            ]
           },
           {
             "code": "risk_monitoring",
@@ -22952,11 +23068,11 @@
           {
             "code": "incident_response",
             "bodies": [],
+            "note": "The government told parliament in November 2026 that the AI Safety Institute is to build a national AI incident registry.",
             "searched": "CyberSecurity Malaysia's incident service and the parliamentary record of November 2026; searches for a body other than the institute that collects AI incidents.",
             "source_ids": [
               "my-hansard-dr-2026-11-24"
-            ],
-            "note": "The government told parliament in November 2026 that the AI Safety Institute is to build a national AI incident registry."
+            ]
           },
           {
             "code": "certification",
@@ -22970,11 +23086,11 @@
           {
             "code": "sandbox",
             "bodies": [],
+            "note": "The government told parliament in November 2026 that the AI Safety Institute is to create an AI sandbox.",
             "searched": "The national technology sandbox, MyDIGITAL's request for a study and the central bank's sandbox; searches for a regulatory sandbox for AI run by a body other than the institute.",
             "source_ids": [
               "my-hansard-dr-2026-11-24"
-            ],
-            "note": "The government told parliament in November 2026 that the AI Safety Institute is to create an AI sandbox."
+            ]
           }
         ]
       },
@@ -22994,6 +23110,25 @@
           "source_ids": [
             "my-mcmc-risk-code-2026"
           ]
+        },
+        {
+          "id": "national_framework-dba230cf95e456d5aae469a0858af876",
+          "date": "2026-10-29",
+          "text": "A bill on AI governance is expected in parliament in early 2027. Until then, the government is using existing laws against fraud, deepfakes and false information.",
+          "source_ids": [
+            "my-hansard-2026-10-29",
+            "my-bernama-ai-bill-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-a761dd6313475d4db944adeddad7cd6d",
+          "date": "2026-07-28",
+          "text": "AI Malaysia, a national body under the Ministry of Digital, also serves as the national AI safety institute.",
+          "source_ids": [
+            "my-digital-2026-07"
+          ],
+          "opening": true
         }
       ]
     },
@@ -29387,7 +29522,8 @@
             "br-decree-12880-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-39b2ee9acb774accbf698ed2342cf910"
+          "id": "related_bodies-39b2ee9acb774accbf698ed2342cf910",
+          "setup_kind": "ai_supervisor"
         },
         {
           "name": "Laboratório Nacional de Computação Científica",
@@ -29582,8 +29718,25 @@
                 "note": "Its Artificial Intelligence Centre is tasked with developing standards and technical references for AI solutions that are safe and trustworthy."
               }
             ],
+            "pending_law": {
+              "note": "Under the AI bill in its December 2026 text, the first would publish guides and tools, the second general guidance on assessing conformity.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-39b2ee9acb774accbf698ed2342cf910",
+                  "name": "Agência Nacional de Proteção de Dados",
+                  "name_en": "National Data Protection Agency",
+                  "short": "ANPD"
+                },
+                {
+                  "name": "Conselho Brasileiro para Inteligência Artificial",
+                  "name_en": "Brazilian Council for Artificial Intelligence",
+                  "short": "CBIA"
+                }
+              ]
+            },
             "source_ids": [
-              "br-inmetro-ai-centre-2026"
+              "br-inmetro-ai-centre-2026",
+              "br-pl2338-floor-report-2026"
             ]
           },
           {
@@ -29620,8 +29773,19 @@
                 "note": "It sent the data protection and consumer authorities its September 2026 analysis of the risks AI companions pose to children and adolescents."
               }
             ],
+            "pending_law": {
+              "note": "Under the AI bill in its December 2026 text, it would set the rules by which sector regulators coordinate their AI powers.",
+              "named_bodies": [
+                {
+                  "name": "Conselho Brasileiro para Inteligência Artificial",
+                  "name_en": "Brazilian Council for Artificial Intelligence",
+                  "short": "CBIA"
+                }
+              ]
+            },
             "source_ids": [
-              "br-sedigi-companions-2026"
+              "br-sedigi-companions-2026",
+              "br-pl2338-floor-report-2026"
             ]
           },
           {
@@ -29678,25 +29842,67 @@
                 "note": "It assessed four AI bills in 2024 and found nine risks to innovation by companies and the public sector, in findings meant for parliament."
               }
             ],
+            "pending_law": {
+              "note": "Under the AI bill in its December 2026 text, the first would suggest legal improvements to Congress and the second would advise the first.",
+              "named_bodies": [
+                {
+                  "name": "Conselho Brasileiro para Inteligência Artificial",
+                  "name_en": "Brazilian Council for Artificial Intelligence",
+                  "short": "CBIA"
+                },
+                {
+                  "name": "Conselho Consultivo",
+                  "name_en": "Advisory Council of the national AI system",
+                  "short": "Conselho Consultivo"
+                }
+              ]
+            },
             "source_ids": [
               "br-cct-resolution-4-2024",
               "br-cgi-ai-note-2026",
               "br-tcu-ai-regulation-risks-2024",
               "br-pbia",
-              "br-cgi-ai-bill-note-2025"
+              "br-cgi-ai-bill-note-2025",
+              "br-pl2338-floor-report-2026"
             ]
           },
           {
             "code": "incident_response",
             "bodies": [],
+            "pending_law": {
+              "note": "Under the AI bill in its December 2026 text, it would receive reports of serious AI incidents, including from operators of general-purpose AI.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-39b2ee9acb774accbf698ed2342cf910",
+                  "name": "Agência Nacional de Proteção de Dados",
+                  "name_en": "National Data Protection Agency",
+                  "short": "ANPD"
+                }
+              ]
+            },
             "searched": "The pages of the government's cyber incident centre CTIR Gov and of CERT.br, the AI observatory OBIA and the data agency's workshop on AI incidents; searches for a body that collects AI incidents.",
-            "source_ids": []
+            "source_ids": [
+              "br-pl2338-floor-report-2026"
+            ]
           },
           {
             "code": "certification",
             "bodies": [],
+            "pending_law": {
+              "note": "Under the AI bill in its December 2026 text, it would carry out or order audits of high-risk AI in its own field, which includes general-purpose AI, to check that it complies with the law.",
+              "named_bodies": [
+                {
+                  "body_id": "related_bodies-39b2ee9acb774accbf698ed2342cf910",
+                  "name": "Agência Nacional de Proteção de Dados",
+                  "name_en": "National Data Protection Agency",
+                  "short": "ANPD"
+                }
+              ]
+            },
             "searched": "The metrology institute Inmetro's pages on accreditation and on its AI centre, and the telecoms agency's pages; searches for certification of AI systems.",
-            "source_ids": []
+            "source_ids": [
+              "br-pl2338-floor-report-2026"
+            ]
           },
           {
             "code": "sandbox",
@@ -29750,6 +29956,25 @@
           "source_ids": [
             "br-citdigital-resolution-2-2025"
           ]
+        },
+        {
+          "id": "national_framework-4ffdccb50fbf5819bb593718686e7b45",
+          "date": "2026-12-21",
+          "text": "Brazil has not passed its general AI bill: in December 2026 the Chamber of Deputies put off its vote until February 2027.",
+          "source_ids": [
+            "br-camara-vote-postponed-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-ae05ede57b265eb0b2a0cc87c400727a",
+          "date": "2026-05-20",
+          "text": "Decrees of 2026 already set duties for chatbots that children are likely to use and ban online services from using AI to create intimate content of other people. The National Data Protection Agency supervises both.",
+          "source_ids": [
+            "br-decree-12880-2026",
+            "br-decree-12976-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -34460,6 +34685,25 @@
             "ae-ai-charter-launch-2024",
             "ae-ai-charter-2024"
           ]
+        },
+        {
+          "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f",
+          "date": "2026-12-08",
+          "text": "The UAE has no single, comprehensive law on AI (November 2026). A decree-law announced in December 2026 regulates federal bodies' use of AI beyond generating content, analysis or suggestions, but not private companies' own use.",
+          "source_ids": [
+            "ae-chambers-ai-authority-2026",
+            "ae-wam-federal-ai-use-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2",
+          "date": "2026-06-14",
+          "text": "An Artificial Intelligence and Data Authority, announced in June 2026, is to take over the functions of the federal AI Office and report directly to the Cabinet.",
+          "source_ids": [
+            "ae-dmo-ai-data-authority-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -40761,18 +41005,50 @@
                 "note": "Its August 2026 advisory tells organisations running AI platforms not to treat downloaded models as harmless and to verify where they come from."
               }
             ],
+            "sector_bodies": [
+              {
+                "id": "bodies-b0f3275eb5f759159f557b402673298f",
+                "name": "Media Council of Kenya",
+                "basis": "activity",
+                "note": "Its guide for media companies and journalists says media companies are to tell users promptly when content is delivered with the help of AI."
+              }
+            ],
+            "pending_law": {
+              "note": "Under the AI bill before the Senate, it would develop guidelines, codes of practice and standards on AI safety and risk classification.",
+              "named_bodies": [
+                {
+                  "name": "Office of the Artificial Intelligence Commissioner",
+                  "short": "AI Commissioner"
+                }
+              ]
+            },
             "source_ids": [
               "ke-odpc-ai-guidance-2026",
               "ke-kebs-ks-3007-2025",
               "ke-nc4-generative-ai",
-              "ke-nc4-ai-supply-chain-2026"
+              "ke-nc4-ai-supply-chain-2026",
+              "ke-mck-ai-media-guide",
+              "ke-ai-bill-digest-2026",
+              "ke-ai-bill-2026"
             ]
           },
           {
             "code": "regulatory_enforcement",
             "bodies": [],
+            "pending_law": {
+              "note": "Under the AI bill before the Senate, it would enforce the new rules with inspections, orders and fines.",
+              "named_bodies": [
+                {
+                  "name": "Office of the Artificial Intelligence Commissioner",
+                  "short": "AI Commissioner"
+                }
+              ]
+            },
             "searched": "The Data Protection Act, the AI bill before the Senate and the Competition Authority's texts; searches for a body that enforces rules on AI.",
-            "source_ids": []
+            "source_ids": [
+              "ke-ai-bill-digest-2026",
+              "ke-ai-bill-2026"
+            ]
           },
           {
             "code": "regulatory_support",
@@ -40783,14 +41059,37 @@
           {
             "code": "risk_monitoring",
             "bodies": [],
+            "pending_law": {
+              "note": "Under the AI bill before the Senate, it would monitor trends in AI and recommend updates to the rules as risks change.",
+              "named_bodies": [
+                {
+                  "name": "Office of the Artificial Intelligence Commissioner",
+                  "short": "AI Commissioner"
+                }
+              ]
+            },
             "searched": "The Communications Authority's quarterly cyber security reports and the order on the National Cybersecurity Agency; searches for a body that tracks AI risks over time.",
-            "source_ids": []
+            "source_ids": [
+              "ke-ai-bill-digest-2026",
+              "ke-ai-bill-2026"
+            ]
           },
           {
             "code": "foresight",
             "bodies": [],
+            "pending_law": {
+              "note": "Under the AI bill before the Senate, it would carry out foresight studies on the environmental impact of AI and on job losses.",
+              "named_bodies": [
+                {
+                  "name": "Office of the Artificial Intelligence Commissioner",
+                  "short": "AI Commissioner"
+                }
+              ]
+            },
             "searched": "The innovation agency's outlook reports and the act that sets its tasks; searches for scenarios about the future of AI.",
-            "source_ids": []
+            "source_ids": [
+              "ke-ai-bill-2026"
+            ]
           },
           {
             "code": "policy_advice",
@@ -40804,8 +41103,19 @@
                 "note": "Its May 2025 policy brief says Kenya must speed up AI laws to close legal gaps, and recommends sandboxes for safe experiments."
               }
             ],
+            "pending_law": {
+              "note": "Under the AI bill before the Senate, it would advise the national and county governments on bringing AI into policy for the tasks devolved to the counties.",
+              "named_bodies": [
+                {
+                  "name": "Office of the Artificial Intelligence Commissioner",
+                  "short": "AI Commissioner"
+                }
+              ]
+            },
             "source_ids": [
-              "ke-nacosti-ai-advisory-2025"
+              "ke-nacosti-ai-advisory-2025",
+              "ke-ai-bill-digest-2026",
+              "ke-ai-bill-2026"
             ]
           },
           {
@@ -40827,14 +41137,47 @@
           {
             "code": "certification",
             "bodies": [],
+            "pending_law": {
+              "note": "Under the AI bill before the Senate, it would audit whether AI systems conform to the rules.",
+              "named_bodies": [
+                {
+                  "name": "Office of the Artificial Intelligence Commissioner",
+                  "short": "AI Commissioner"
+                }
+              ]
+            },
             "searched": "The pages of the Bureau of Standards' certification body and the national accreditation service, and the AI bill before the Senate; searches for certification of AI systems.",
-            "source_ids": []
+            "source_ids": [
+              "ke-ai-bill-digest-2026",
+              "ke-ai-bill-2026"
+            ]
           },
           {
             "code": "sandbox",
             "bodies": [],
+            "sector_bodies": [
+              {
+                "id": "bodies-bbca0c15093f592c874bd416b73900da",
+                "name": "Communications Authority of Kenya",
+                "basis": "activity",
+                "note": "Its regulatory sandbox is open to AI-driven services for telecommunications, among other products."
+              }
+            ],
+            "pending_law": {
+              "note": "Under the AI bill before the Senate, it would set up and manage sandboxes for testing AI safely.",
+              "named_bodies": [
+                {
+                  "name": "Office of the Artificial Intelligence Commissioner",
+                  "short": "AI Commissioner"
+                }
+              ]
+            },
             "searched": "The Communications Authority's sandbox for telecommunications, the AI strategy and the AI bill before the Senate; searches for a regulatory sandbox for AI.",
-            "source_ids": []
+            "source_ids": [
+              "ke-ca-regulatory-sandbox",
+              "ke-ai-bill-digest-2026",
+              "ke-ai-bill-2026"
+            ]
           }
         ]
       },
@@ -40854,6 +41197,25 @@
           "source_ids": [
             "ke-launch-2025"
           ]
+        },
+        {
+          "id": "national_framework-82a93499724e5640a4fcfdf4eedfffc0",
+          "date": "2026-04-02",
+          "text": "Kenya has a general AI bill before parliament: it had its first reading in the Senate in April 2026. The Data Protection Act already applies in full to personal data processed by AI systems.",
+          "source_ids": [
+            "ke-ai-bill-digest-2026",
+            "ke-odpc-ai-guidance-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-a0f99034b06f55b2996e7fd048817db6",
+          "date": "2026-07",
+          "text": "A draft policy of July 2026 proposes a Kenya AI Safety Institute for research and testing.",
+          "source_ids": [
+            "ke-draft-policy-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -44112,7 +44474,8 @@
             "za-pq-nw3200-csir-2025"
           ],
           "kind": "other",
-          "id": "related_bodies-fcd2fbf8928848a4b1868376bffc81e6"
+          "id": "related_bodies-fcd2fbf8928848a4b1868376bffc81e6",
+          "setup_kind": "research_institute"
         },
         {
           "name": "National Research Foundation",
@@ -44178,8 +44541,17 @@
                 "note": "It issued a national standard in 2026 that guides organisations developing, deploying or using AI on managing the risks."
               }
             ],
+            "sector_bodies": [
+              {
+                "id": "bodies-c9b1ae91d1d359a582daff7eb83f6c52",
+                "name": "South African Health Products Regulatory Authority",
+                "basis": "activity",
+                "note": "Its September 2025 guidance sets principles that developers and manufacturers of medical devices with AI are expected to follow."
+              }
+            ],
             "source_ids": [
-              "za-sabs-standards-notice-4068-2026"
+              "za-sabs-standards-notice-4068-2026",
+              "za-sahpra-ai-devices-2025"
             ]
           },
           {
@@ -44221,17 +44593,17 @@
                 "id": "bodies-057e12fe9c7f4360bf28eccad724bff8",
                 "body_id": "related_bodies-c48b4bcbe06b4dd384fcecdcdac76114",
                 "name": "Academy of Science of South Africa",
-                "basis": "both",
+                "basis": "mandate",
                 "short": "ASSAf",
                 "note": "It set up an AI Forum, centred on higher education and research, that seeks to give policy advice on AI."
               }
             ],
+            "note": "The Expert Review Panel on the National AI Policy is not listed because its review of the policy is a single task that is still under way.",
             "source_ids": [
               "za-pq5301-reply-2026",
               "za-naci-performance-plan-2026",
               "za-assaf-ai-forum"
-            ],
-            "note": "The Expert Review Panel on the National AI Policy is not listed because its review of the policy is a single task that is still under way."
+            ]
           },
           {
             "code": "incident_response",
@@ -44285,6 +44657,25 @@
           "source_ids": [
             "za-withdrawal-2026"
           ]
+        },
+        {
+          "id": "national_framework-6905cfa402bc5f7f99ea380630154536",
+          "date": "2026-06-12",
+          "text": "South Africa withdrew its draft national AI policy in June 2026. The government aims to submit a revised policy to Cabinet by March 2027.",
+          "source_ids": [
+            "za-withdrawal-2026",
+            "za-pq5301-reply-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-2942286dcfe953188249aca1c629db19",
+          "date": "2026-11-20",
+          "text": "The President announced in November 2026 a national AI action plan to be developed within 90 days.",
+          "source_ids": [
+            "za-president-ai-plan-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -65076,6 +65467,17 @@
                 "id": "national_framework-3ae7e493a9555a4ea74ef097fa1da73f"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-076bdc0b38c255338f29e464aec8e8fc"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17",
@@ -65140,6 +65542,28 @@
               "national_framework",
               {
                 "id": "national_framework-3ae7e493a9555a4ea74ef097fa1da73f"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-076bdc0b38c255338f29e464aec8e8fc"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-076bdc0b38c255338f29e464aec8e8fc"
               },
               "date"
             ]
@@ -70970,6 +71394,17 @@
                 "id": "national_framework-4c1e80254a38467dbff63ade8235bb3d"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0a2d6897cc653bfab0a8aabc3958093"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -70986,6 +71421,28 @@
               "national_framework",
               {
                 "id": "national_framework-4c1e80254a38467dbff63ade8235bb3d"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0a2d6897cc653bfab0a8aabc3958093"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0a2d6897cc653bfab0a8aabc3958093"
               },
               "date"
             ]
@@ -71012,6 +71469,53 @@
                 "id": "bodies-b7e4ec0dcee046a99cf575c7f336dea0"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0a2d6897cc653bfab0a8aabc3958093"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "數位發展部應參考國際標準或規範，推動與國際介接之人工智慧風險分類框架",
+          "gloss": "The Ministry of Digital Affairs shall, with reference to international standards or norms, promote an AI risk classification framework that connects with international ones",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-aa4a784887d65f83b72576d998e2e595"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "各目的事業主管機關應視人工智慧應用風險管理之需要，循前項風險分類框架，訂定以風險為基礎之管理規範",
+          "gloss": "The competent authorities for each sector shall, as the management of the risks of AI applications requires, follow the risk classification framework in the preceding paragraph and draw up risk-based management rules",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-aa4a784887d65f83b72576d998e2e595"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -71124,6 +71628,17 @@
               "timeline",
               {
                 "id": "my-2026-07-28-designated"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a761dd6313475d4db944adeddad7cd6d"
               },
               "date"
             ]
@@ -71257,6 +71772,17 @@
                 "id": "related_bodies-82a98300434f584c997273949537a132"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a761dd6313475d4db944adeddad7cd6d"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-19"
@@ -71377,6 +71903,23 @@
               "kind": "heading"
             }
           ]
+        },
+        {
+          "text": "As a national AI entity under the Ministry of Digital",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a761dd6313475d4db944adeddad7cd6d"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "MY",
@@ -76213,6 +76756,17 @@
                 "id": "ke-ai-safety-institute"
               },
               "mandate"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0f99034b06f55b2996e7fd048817db6"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -76452,6 +77006,23 @@
             ]
           ],
           "accessed": "2026-12-21"
+        },
+        {
+          "text": "JULY 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a0f99034b06f55b2996e7fd048817db6"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "KE",
@@ -77305,9 +77876,37 @@
                 "id": "national_framework-ff2be39d290b4919ad1b4b3b0691912c"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-6905cfa402bc5f7f99ea380630154536"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-12-14"
+        },
+        {
+          "text": "is withdrawn in its entirety effective from the date of publication.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-6905cfa402bc5f7f99ea380630154536"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "ZA",
@@ -154769,6 +155368,57 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Authority will bring together under one mandate the functions previously held by three separate entities: The Office of Artificial Intelligence, Digital Economy and Remote Work Applications",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "reporting directly to the Cabinet",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Sunday, June 14, 2026 3:00 PM",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -170461,6 +171111,17 @@
               "national_framework",
               {
                 "id": "national_framework-89673a5bdab848d79be7abf479c4fc16"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-6905cfa402bc5f7f99ea380630154536"
               },
               "text"
             ]
@@ -193757,6 +194418,17 @@
                 "id": "bodies-4605f086d28b40e9bcbf9ed81e467707"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-42e1f3c1e5d65bd680f476745b25a180"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-21"
@@ -193791,6 +194463,17 @@
                 "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-42e1f3c1e5d65bd680f476745b25a180"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-21"
@@ -193806,6 +194489,17 @@
               "national_framework",
               {
                 "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-42e1f3c1e5d65bd680f476745b25a180"
               },
               "text"
             ]
@@ -194031,6 +194725,40 @@
                 "id": "bodies-4605f086d28b40e9bcbf9ed81e467707"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "provide the Federal Government with access to covered frontier models",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-42e1f3c1e5d65bd680f476745b25a180"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "for a period of up to 30 days before they plan to release such models to other trusted partners",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-42e1f3c1e5d65bd680f476745b25a180"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -199337,6 +200065,10 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-b894badb656d5e409688718b21c72426"
+              },
               "note"
             ]
           ],
@@ -199365,6 +200097,72 @@
               "text": "a marketing submission for a device that includes one or more AI-enabled device software functions (AI-DSFs)"
             }
           ]
+        },
+        {
+          "text": "This guidance recommends that a PCCP describe the planned AI-DSF modifications",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-b894badb656d5e409688718b21c72426"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The announcement of the guidance is published in the Federal Register on December 4, 2024.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-b894badb656d5e409688718b21c72426"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Food and Drug Administration",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-b894badb656d5e409688718b21c72426"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199401,13 +200199,7 @@
               "note"
             ]
           ],
-          "accessed": "2026-12-22",
-          "anchors": [
-            {
-              "kind": "heading",
-              "text": "Implementing Minimum Risk Management Practices for High-Impact AI"
-            }
-          ]
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -200095,6 +200887,17 @@
                 "id": "national_framework-dfb411e3ad734baca4b79ed17de1747d"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-42e1f3c1e5d65bd680f476745b25a180"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -200110,6 +200913,28 @@
               "national_framework",
               {
                 "id": "national_framework-dfb411e3ad734baca4b79ed17de1747d"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-42e1f3c1e5d65bd680f476745b25a180"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-42e1f3c1e5d65bd680f476745b25a180"
               },
               "date"
             ]
@@ -204978,13 +205803,17 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-25b66f7c81705a18a52c0998c8159354"
+              },
               "note"
             ]
           ],
           "accessed": "2026-12-22"
         },
         {
-          "text": "particularly in a world where newer use cases, including those powered by AI, play a greater role in day-to-day operations",
+          "text": "This principles-based guideline sets out our expectations for effective enterprise-wide model risk management (MRM) using a risk-based approach.",
           "supports": [
             [
               "jurisdictions",
@@ -204996,7 +205825,77 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-25b66f7c81705a18a52c0998c8159354"
+              },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "An application of theoretical, empirical, judgmental assumptions or statistical techniques, including AI/ML methods",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-25b66f7c81705a18a52c0998c8159354"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Effective date May 1, 2027",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-25b66f7c81705a18a52c0998c8159354"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Guideline E-23 – Model Risk Management (2027) - Office of the Superintendent of Financial Institutions",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-25b66f7c81705a18a52c0998c8159354"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -205033,7 +205932,55 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-0d05300018315253a273c2f5341d2bc0"
+              },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "use ML, in part or in whole, to achieve their intended medical purpose are known as machine learning-enabled medical devices (MLMD)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-0d05300018315253a273c2f5341d2bc0"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Health Canada has adopted the MLMD terms and definitions used by the International Medical Device Regulators Forum (IMDRF).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-0d05300018315253a273c2f5341d2bc0"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -205084,6 +206031,23 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Sectoral laws, such as the Food and Drugs Act for medical devices and the Motor Vehicle Safety Act for automotives, can also address deployment risks raised by the integration of AI tools in specific contexts",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-7e5a575d2e195696a7b1f922f3bd5798"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -205117,6 +206081,17 @@
                 "id": "national_framework-2c5787bb64154b9484b6db9a12aba9c7"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-7e5a575d2e195696a7b1f922f3bd5798"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -205134,6 +206109,73 @@
                 "id": "national_framework-2c5787bb64154b9484b6db9a12aba9c7"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-7e5a575d2e195696a7b1f922f3bd5798"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-7e5a575d2e195696a7b1f922f3bd5798"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-754359c2d7435a00b247c6232be9bfcb"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "the Canadian AI Safety Institute (CAISI) which funds and undertakes research to advance the science of AI safety",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-754359c2d7435a00b247c6232be9bfcb"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "CAISI is housed at Innovation, Science and Economic Development (ISED)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-754359c2d7435a00b247c6232be9bfcb"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -216967,6 +218009,24 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "以善盡本院學術研究之任務與社會責任",
+          "gloss": "to fulfil this academy's task of academic research and its social responsibility",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3b1b93c43ab84dee976c1e1f7eb1fea4"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -217244,25 +218304,6 @@
       "accessed": "2026-12-22",
       "excerpts": [
         {
-          "text": "擬參選人、候選人、被罷免人或罷免案提議人之領銜人知有於廣播電視、網際網路刊播其本人之深度偽造聲音、影像",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "TW"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "gloss": "a prospective candidate, a candidate, a person facing recall or the lead proposer of a recall who learns that deepfake audio or video of themselves has been broadcast or published online"
-        },
-        {
           "text": "違反第五十一條之三第四項規定，未停止刊播、限制瀏覽、移除或下架者，處新臺幣二十萬元以上一千萬元以下罰鍰，並令限期改善；屆期未改善者，得按次處罰。",
           "supports": [
             [
@@ -217274,6 +218315,10 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-3ce4c90a45ea5bd3a4e26a4b23cff9a8"
               },
               "note"
             ]
@@ -217287,6 +218332,75 @@
               "gloss": "The fines set in this act and in Article 14, paragraph 1 of the Organized Crime Prevention Act are imposed by the election commissions."
             }
           ]
+        },
+        {
+          "text": "本法及組織犯罪防制條例第十四條第一項所定罰鍰，由選舉委員會處罰之。",
+          "gloss": "The fines set in this act and in Article 14, paragraph 1 of the Organised Crime Prevention Act are imposed by the election commissions.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-3ce4c90a45ea5bd3a4e26a4b23cff9a8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "應檢具鑑識資料，以書面請求廣播電視事業、網際網路平臺提供者或網際網路應用服務提供者依第四項規定處理所刊播之聲音、影像",
+          "gloss": "[candidates] must submit the forensic material and ask broadcasters, internet platform providers or internet application service providers in writing to deal with the published audio or video under paragraph 4",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-3ce4c90a45ea5bd3a4e26a4b23cff9a8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "由中央選舉委員會主管，並指揮、監督直轄市、縣（市）選舉委員會辦理之",
+          "gloss": "are run by the Central Election Commission, which directs and supervises the city and county election commissions",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-3ce4c90a45ea5bd3a4e26a4b23cff9a8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -217437,6 +218551,24 @@
               "gloss": "The Research Institute for Democracy, Society and Emerging Technology (DSET) is a national think tank set up by the government of Taiwan in 2023"
             }
           ]
+        },
+        {
+          "text": "是由台灣政府於 2023 年成立的國家智庫，專注於地緣政治與科技領域的政策研究",
+          "gloss": "is a national think tank set up by the government of Taiwan in 2023, focused on policy research in geopolitics and technology",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-edcf4d540a6a46df9fee7dfa2dbe5661"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -233847,22 +234979,6 @@
               {
                 "id": "BR"
               },
-              "function_coverage",
-              "cells",
-              {
-                "code": "risk_monitoring"
-              },
-              "bodies",
-              {
-                "id": "bodies-d408b792cd6145678a44bbe2d059afea"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "BR"
-              },
               "related_bodies",
               {
                 "id": "related_bodies-ca020d48ee284bbbb32d05ecb6fe14b3"
@@ -233921,10 +235037,33 @@
               {
                 "id": "bodies-d408b792cd6145678a44bbe2d059afea"
               },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-d408b792cd6145678a44bbe2d059afea"
+              },
               "note"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "é o relatório público preparado pela Agência Brasileira de Inteligência (ABIN)",
+              "gloss": "is the public report prepared by the Brazilian Intelligence Agency (ABIN)"
+            }
+          ]
         },
         {
           "text": "Brazilian intelligence will monitor the progress of the AI Kill Switch Act and of possible restrictions on open-weight models in the United States, new incidents involving autonomous agents",
@@ -234309,6 +235448,28 @@
                 "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-39b2ee9acb774accbf698ed2342cf910"
+              },
+              "setup_kind"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ae05ede57b265eb0b2a0cc87c400727a"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -234350,6 +235511,17 @@
                 "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ae05ede57b265eb0b2a0cc87c400727a"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -234469,6 +235641,28 @@
                 "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-39b2ee9acb774accbf698ed2342cf910"
+              },
+              "setup_kind"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ae05ede57b265eb0b2a0cc87c400727a"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -234510,6 +235704,17 @@
                 "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ae05ede57b265eb0b2a0cc87c400727a"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -234526,6 +235731,17 @@
               "national_framework",
               {
                 "id": "national_framework-7b2e4cefe72a44619844c64be0b8e278"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ae05ede57b265eb0b2a0cc87c400727a"
               },
               "date"
             ]
@@ -234623,6 +235839,17 @@
                 "id": "national_framework-e95ff8b436a547908edf675f0d5c8700"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-4ffdccb50fbf5819bb593718686e7b45"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -234639,6 +235866,17 @@
               "national_framework",
               {
                 "id": "national_framework-e95ff8b436a547908edf675f0d5c8700"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-4ffdccb50fbf5819bb593718686e7b45"
               },
               "date"
             ]
@@ -235054,7 +236292,7 @@
           ]
         },
         {
-          "text": "sustained engagement on AI-related issues relevant to South Africa’s higher education and research system",
+          "text": "ASSAf established the AI Forum to provide a structured and inclusive platform for sustained engagement on AI-related issues relevant to South Africa’s higher education and research system",
           "supports": [
             [
               "jurisdictions",
@@ -235284,6 +236522,17 @@
                 "id": "bodies-1456487de6a4474b8fb4e0f9b77e183f"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd2fbf8928848a4b1868376bffc81e6"
+              },
+              "setup_kind"
             ]
           ],
           "accessed": "2026-12-22"
@@ -235461,6 +236710,34 @@
                 "id": "national_framework-e433f620e60548e99c86a991a40ff512"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-2942286dcfe953188249aca1c629db19"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "I have therefore decided that we must develop a concrete national AI action plan within the next 90 days.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-2942286dcfe953188249aca1c629db19"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -236106,6 +237383,17 @@
                 "id": "national_framework-8e3fca56d2b045be9dfe5a22b79df6b6"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -236133,6 +237421,68 @@
                 "id": "national_framework-8e3fca56d2b045be9dfe5a22b79df6b6"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "DUBAI, 8th December, 2026 (WAM) -- The UAE Government has issued a Federal Decree-Law regarding the use of artificial intelligence (AI) systems by federal entities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Decree-Law applies to the use of AI systems by federal entities, their committees, and entities and persons entrusted with tasks relating to government functions and operations.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Decree-Law excludes use limited to generating content, analysing information or making suggestions where the system cannot independently determine a course of action or carry out procedures using other tools or systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -236283,6 +237633,23 @@
                 "id": "bodies-bcecd1b1aaf34cf798e24db766f04f2d"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "the Data Protection Act applies with full force to the collection, use, and automated processing of personal data by AI systems",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-82a93499724e5640a4fcfdf4eedfffc0"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -237174,6 +238541,23 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "MIMOS, the national applied R&D centre under the Ministry of Science, Technology and Innovation (MOSTI)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-013990e14be941f29c3cbf7a925446d1"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -237268,6 +238652,23 @@
                 "id": "bodies-f97c3a627230491cb8a5cee2b5020b8f"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Khazanah Research Institute undertakes research on the nation’s pressing issues, weaving evidence and insight into policy recommendations aimed at improving the well-being of Malaysians.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-54ecdbf1a22943b6ad6e990b53d88a79"
+              },
+              "setup_kind"
             ]
           ],
           "accessed": "2026-12-22"
@@ -237376,6 +238777,17 @@
                 "id": "national_framework-1d68e354c8e94bdabf53e79f88d4d7b0"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-dba230cf95e456d5aae469a0858af876"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -237399,6 +238811,17 @@
               "national_framework",
               {
                 "id": "national_framework-1d68e354c8e94bdabf53e79f88d4d7b0"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-dba230cf95e456d5aae469a0858af876"
               },
               "date"
             ]
@@ -237439,6 +238862,10 @@
               {
                 "code": "regulatory_enforcement"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-c809006ed1f056c9ab1b28a6d0441edf"
+              },
               "note"
             ]
           ],
@@ -237451,7 +238878,7 @@
           ]
         },
         {
-          "text": "The RMC applies to applications service providers and content applications service providers, which utilise Internet access service to enable communication between users or to provide content, licensed under the Communications and Multimedia Act 1998 (“Licensed Service Providers”)",
+          "text": "Failure to comply with the requirements of the RMC, as part of a Licensed Service Provider’s duties under Part III of ONSA, may result in enforcement action, including fine upon conviction and/or financial penalty of up to RM10 million.",
           "supports": [
             [
               "jurisdictions",
@@ -237462,6 +238889,32 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-c809006ed1f056c9ab1b28a6d0441edf"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "may result in enforcement action, including fine upon conviction and/or financial penalty of up to RM10 million",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-c809006ed1f056c9ab1b28a6d0441edf"
               },
               "note"
             ]
@@ -237488,30 +238941,6 @@
       "archive_url": "https://web.archive.org/web/20260523075731if_/https://www.mcmc.gov.my/skmmgovmy/media/General/pdf2/ONSA-Risk-Mitigation-Code_1.pdf",
       "accessed": "2026-12-22",
       "excerpts": [
-        {
-          "text": "the Licensed Service Providers prove to the satisfaction of the Commission that the alternative measures will better mitigate the risk of users being exposed to harmful content.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "MY"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "anchors": [
-            {
-              "kind": "definition",
-              "text": "This Code is issued by the Commission under section 80 of the ONSA 2025"
-            }
-          ]
-        },
         {
           "text": "Ensure that generated or manipulated images, audio or video that closely resemble real persons, objects, places, entities or events and are likely to falsely appear authentic or truthful to a person, are clearly distinguishable through prominent labels or markings",
           "supports": [
@@ -237548,6 +238977,66 @@
                 "id": "national_framework-4686df46c9e34aa38ec08e56ca5e990b"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-c809006ed1f056c9ab1b28a6d0441edf"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "this Risk Mitigation Code issued by the Commission under section 80 of the ONSA 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-c809006ed1f056c9ab1b28a6d0441edf"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "“Commission” means the Malaysian Communications and Multimedia Commission",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-c809006ed1f056c9ab1b28a6d0441edf"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -244324,6 +245813,17 @@
                 "id": "bodies-a50b0afde7be4881ae5ecf57881004ac"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-aa4a784887d65f83b72576d998e2e595"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -244347,6 +245847,24 @@
                 "id": "bodies-a50b0afde7be4881ae5ecf57881004ac"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "本部已於 115 年 7 月 7 日函頒公告",
+          "gloss": "The ministry issued and announced on 7 July 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-aa4a784887d65f83b72576d998e2e595"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-12-22"
@@ -247870,6 +249388,1294 @@
               "national_framework",
               {
                 "id": "national_framework-3574da144ec55bc4b9eebb4c8b797735"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ca-bill-c34-2026",
+      "url": "https://www.parl.ca/documentviewer/en/45-1/bill/C-34/first-reading",
+      "title": "Bill C-34 (45-1), First Reading: Safe Social Media Act",
+      "publisher": "Parliament of Canada",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026-06-10",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:25Z",
+        "sha256": "662face8d144f5a0881d67d1ce8f606486195a5022e0ad8de5475aaa30a484c4",
+        "text_sha256": "21e7cf0c47aa11f9b33e73b672826f554c0dc7fb92058c693292e98037837a7c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Part 2 enacts the Digital Safety Commission of Canada Act, which establishes the Digital Safety Commission of Canada, which has powers, duties and functions under the Digital Safety Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "ensuring the administration and enforcement of this Act;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "a duty to act responsibly in respect of the regulated chatbot services that they operate",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "chatbot service means an artificial intelligence system that (a) communicates over the Internet",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "FIRST READING, June 10, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "br-pl2338-floor-report-2026",
+      "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218504&filename=Tramitacao-435-PL-2338-2023",
+      "title": "Parecer de Plenário pela Comissão Especial: Projeto de Lei nº 2.338, de 2023 (PRLP n.2)",
+      "title_en": "Floor report for the Special Committee: Bill No. 2,338 of 2023 (second preliminary report)",
+      "publisher": "Câmara dos Deputados",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-12-16",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:40Z",
+        "sha256": "14162b30e7b3b409053b94abea3cdbeb1012d80e5af2913689d56a6d1f9ef53f",
+        "text_sha256": "87bfd6920d2ed447c8580458892b949c5880d0c35c6f7608538e67cb28c46b15",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "disponibilizar guias, softwares e outras ferramentas para permitir o adequado cumprimento desta Lei;",
+          "gloss": "make available guides, software and other tools to enable proper compliance with this Law;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "expedir orientações normativas gerais sobre avaliação da conformidade com o objetivo de incentivar e assegurar as melhores práticas de governança de modelos e sistemas de IA;",
+          "gloss": "issue general normative guidance on conformity assessment with the aim of encouraging and ensuring best practices in the governance of AI models and systems;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Apresentação: 16/12/2026 19:12:15.130",
+          "gloss": "Presented: 16 December 2026, 19:12",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Compete à ANPD, como Secretaria-Executiva do CBIA",
+          "gloss": "It is for ANPD, as executive secretariat of CBIA,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "receber notificações das unidades setoriais sobre a realização de sandboxes regulatórios e de ocorrência de incidentes graves relacionados a IA.",
+          "gloss": "receive notifications from the sectoral units about regulatory sandboxes and about serious incidents related to AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Art. 37. A ANPD atuará como unidade setorial sobre o desenvolvimento, a distribuição e o uso de: I – modelos de IAPG;",
+          "gloss": "Article 37. ANPD shall act as the sectoral unit for the development, distribution and use of: I – general-purpose AI models;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "receber comunicações de incidentes graves dos operadores de IA",
+          "gloss": "receive reports of serious incidents from operators of AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "realizar ou determinar avaliações ou auditorias de modelos ou sistemas de IA de alto risco quando necessárias para a aferição de conformidade com esta Lei",
+          "gloss": "carry out or order assessments or audits of high-risk AI models or systems when needed to check conformity with this Law",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "definir regras e procedimentos específicos de coordenação de competências entre as unidades setoriais;",
+          "gloss": "define specific rules and procedures for coordinating powers between the sectoral units;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "o Conselho Brasileiro para Inteligência Artificial (CBIA) seja o órgão máximo de formulação, coordenação e supervisão da política nacional de IA",
+          "gloss": "the Brazilian Council for Artificial Intelligence (CBIA) be the highest body for formulating, coordinating and supervising national AI policy",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "encaminhar ao Congresso Nacional sugestões de aprimoramentos legislativos sobre IA;",
+          "gloss": "send the National Congress suggestions for legislative improvements on AI;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "fornecer subsídios para a elaboração das políticas de IA;",
+          "gloss": "provide input for drawing up AI policies;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "aconselhar, técnica e cientificamente, as atividades do CBIA.",
+          "gloss": "advise, technically and scientifically, on the activities of the CBIA.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Compete ao Conselho Consultivo: I – fornecer subsídios para a elaboração das políticas de IA;",
+          "gloss": "The Advisory Council is responsible for: I – providing input for drawing up AI policies;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ke-ca-regulatory-sandbox",
+      "url": "https://www.ca.go.ke/regulatory-sandbox",
+      "title": "Regulatory Sandbox",
+      "publisher": "Communications Authority of Kenya",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "KE",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:44Z",
+        "sha256": "efe18b30f20cd25577f13b4b3afb6c8ee408c715bea37eb1645a162d6eb31e41",
+        "text_sha256": "0ebb916e2bd992629e95757f5a3b5b94e69667a088b3f25abf119a1f41cfd535",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "AI-driven Services: Platforms or tools that leverage artificial intelligence for the ict telecommunications sector..",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-bbca0c15093f592c874bd416b73900da"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Regulatory Sandbox | Communications Authority of Kenya",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-bbca0c15093f592c874bd416b73900da"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ke-mck-ai-media-guide",
+      "url": "https://mediacouncil.or.ke/sites/default/files/downloads/MEDIA%20GUIDE%20ON%20THE%20USE%20OF%20ARTIFICIAL%20INTELLIGENCE%20IN%20KENYA.pdf",
+      "title": "Media Guide on the Use of Artificial Intelligence in Kenya",
+      "publisher": "Media Council of Kenya",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "KE",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:46Z",
+        "sha256": "14c32eb57f67a07a5230cb42bb871bf67d9fb691dcb9389ab8e110e651124fa6",
+        "text_sha256": "f777b9905d2c050b41e5e30214ff9041bb25f892dbbda70889e759937ca76c36",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "This is a guide for the media industry in their use of AI in execution of their roles and functions.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-b0f3275eb5f759159f557b402673298f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The guide applies to media enterprises, journalists and media practitioners as provided under the Media Council Act No. 46 of 2013.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-b0f3275eb5f759159f557b402673298f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Media enterprises will promptly and adequately inform users when a product, service or content is delivered directly or with assistance of AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-b0f3275eb5f759159f557b402673298f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Media Council of Kenya remains committed to supporting the responsible use of AI in media",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-b0f3275eb5f759159f557b402673298f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ke-ai-bill-digest-2026",
+      "url": "https://www.parliament.go.ke/sites/default/files/2026-04/Bill%20Digest%20-%20The%20Artificial%20Intelligence%20Bill%2C%20No.4%20of%202026.pdf",
+      "title": "Bill Digest: The Artificial Intelligence Bill, 2026",
+      "publisher": "Parliament of Kenya",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "KE",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:15:13Z",
+        "sha256": "1b8fefcff02ef67ef784e387a824ceec2289d2f22c210c4625a06ad651f1f1cf",
+        "text_sha256": "8edb6376e668701bc44e14aae1b6b50e0564f701421f8f51c71921fcd14ced85",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "developing policies, guidelines, codes of practice and standards on artificial intelligence governance, ethics, safety, risk classification and responsible deployment",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "inspect premises, systems, and records",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "issue enforcement notices or impose fines",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "research and monitoring trends",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "advising the national and county governments on policy integration of artificial intelligence in devolved functions",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "performing conformity audits and post-market surveillance of artificial intelligence systems",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "establishing and managing regulatory sandboxes to facilitate safe innovation, testing and piloting of artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Bill was Read a First Time in the Senate on 2nd April, 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-82a93499724e5640a4fcfdf4eedfffc0"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Date of First Reading: 2nd April, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-82a93499724e5640a4fcfdf4eedfffc0"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ke-ai-bill-2026",
+      "url": "https://www.parliament.go.ke/sites/default/files/2026-04/The%20Artificial%20Intelligence%20Bill%2C%202026%20%28Senate%20Bills%20No.4%20of%202026%29.pdf",
+      "title": "The Artificial Intelligence Bill, 2026 (Senate Bills No. 4 of 2026)",
+      "publisher": "Parliament of Kenya",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "KE",
+      "published": "2026-02-19",
+      "access_note": "The file is a scan without a text layer; the quotations were checked by eye against the page images of clauses 10 and 11 on 22 December 2026.",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:15:10Z",
+        "sha256": "783d5c7e07c3b300fa516c48701039c8d0467c88330dcecd77458b3c467df146"
+      },
+      "excerpts": [
+        {
+          "text": "Office of the Artificial Intelligence Commissioner",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "recommend regulatory updates addressing evolving risks and opportunities;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "including foresight studies on environmental impacts and job displacement",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "my-sc-technology-risk-guidelines",
+      "url": "https://www.sc.com.my/api/documentms/download.ashx?id=2f253636-07dd-4355-b89e-010b2ef581c1",
+      "title": "Guidelines on Technology Risk Management",
+      "publisher": "Securities Commission Malaysia",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "MY",
+      "published": "2024-08-19",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:15:20Z",
+        "sha256": "79f4f3ebd84d414a541a61c644dc7b0f10f8deb0b7ff80e4f05c42c72cbc4c9b",
+        "text_sha256": "46755789b35b1e2c37d6d50cb79949566fe9835e36c2bc9ddf12ba8743fa0df3",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "A capital market entity that is adopting artificial intelligence (AI) and machine learning (ML)1 should be guided by the following principles:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-5e5178c382b25cecb76e16733bc25deb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "(iii) Fairness and Non-Discrimination",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-5e5178c382b25cecb76e16733bc25deb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Revised: 19 August 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-5e5178c382b25cecb76e16733bc25deb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "are issued by the Securities Commission (SC)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-5e5178c382b25cecb76e16733bc25deb"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "za-sahpra-ai-devices-2025",
+      "url": "https://www.sahpra.org.za/wp-content/uploads/2025/09/MD08-20252026_-SAHPRA-Communication-to-Industry-AI-Medical-devices_Acknowledgements.pdf",
+      "title": "Communication to Stakeholders MD08-2025/2026: Regulatory Requirements of Artificial Intelligence and Machine Learning (AI/ML) Enabled Medical Devices",
+      "publisher": "South African Health Products Regulatory Authority",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "ZA",
+      "published": "2025-09-26",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:15:21Z",
+        "sha256": "8658808f2a393d692ac55e44ac5509abb381f0f6ea6b7e632723fe62dbf02953",
+        "text_sha256": "22ed2a84fb61fb0921feceb832538744be451bcb3bfe2e6f50094e1877bc69de",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "SAHPRA expects developers and manufacturers to adhere to key guiding principles to ensure the responsible development and use of these products.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-c9b1ae91d1d359a582daff7eb83f6c52"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "This communication outlines SAHPRA’s position and regulatory requirements of AI/ML-enabled medical devices.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-c9b1ae91d1d359a582daff7eb83f6c52"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Issue No.: MD08-2025/2026 26 September 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-c9b1ae91d1d359a582daff7eb83f6c52"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The South African Health Products Regulatory Authority (SAHPRA) recognises the transformative potential of AI/ML enabled Medical Devices",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-c9b1ae91d1d359a582daff7eb83f6c52"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ae-chambers-ai-authority-2026",
+      "url": "https://chambers.com/articles/the-uae-artificial-intelligence-and-data-authority-what-it-means-for-ai-and-data",
+      "title": "The UAE Artificial Intelligence and Data Authority: What It Means for AI, and Data",
+      "publisher": "Chambers and Partners",
+      "type": "secondary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "AE",
+      "published": "2026-11-10",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:15:24Z",
+        "sha256": "6053aad412cd0896444b4ada0960d35909259c34a59c72b76e18dfc9255310cb",
+        "text_sha256": "8bb7cac1efd9024742b6eb5f6edc1963069cfe11ddf253e94d2353e74d1bd641",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "The UAE does not currently have a single comprehensive horizontal AI law comparable to the EU AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "10 November 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "my-bernama-ai-bill-2026",
+      "url": "https://www.bernama.com/en/news.php?id=2627235",
+      "title": "Artificial Intelligence Governance Bill To Be Tabled In Parliament Early Next Year - Gobind Singh",
+      "publisher": "Bernama",
+      "type": "secondary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "MY",
+      "published": "2026-10-29",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:15:20Z",
+        "sha256": "87b86c6b12e8b318196deb9be602eb7bf5e8791610d42d349b4552fb4700f7e9",
+        "text_sha256": "24a84a3155d8f7e4d8e6517035c74443cebfa09b50336da0f9f656b93a33a00d",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "While the proposed Bill is being finalised, Gobind said the government would continue to address threats involving fraud, deepfakes, content manipulation and false information through existing laws.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-dba230cf95e456d5aae469a0858af876"
               },
               "text"
             ]
