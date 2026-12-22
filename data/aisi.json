@@ -3678,10 +3678,7 @@
         "es-ccn-stic-863-2026",
         "es-ccn-stic-2011-2026",
         "es-bsc-esbbq-2026",
-        "es-tcu-bsc-2025",
-        "es-ces-opinion-ai-bill-2026",
-        "es-aepd-report-ai-bill-2026",
-        "es-cgpj-report-ai-bill-2026"
+        "es-tcu-bsc-2025"
       ],
       "region": {
         "id": "150",
@@ -3903,38 +3900,11 @@
                 "name": "Dirección General de Inteligencia Artificial",
                 "name_en": "Directorate-General for Artificial Intelligence",
                 "basis": "mandate"
-              },
-              {
-                "id": "bodies-708d6c0fbb6750cfad53641316db388a",
-                "name": "Consejo Económico y Social",
-                "name_en": "Economic and Social Council",
-                "short": "CES",
-                "website": "https://www.ces.es/",
-                "basis": "activity"
-              },
-              {
-                "id": "bodies-d93641ca602e576aba80691ace8afd45",
-                "name": "Agencia Española de Protección de Datos",
-                "name_en": "Spanish Data Protection Agency",
-                "short": "AEPD",
-                "website": "https://www.aepd.es/",
-                "basis": "activity"
-              },
-              {
-                "id": "bodies-cf84301601b251e492734ffe7f1b78c3",
-                "name": "Consejo General del Poder Judicial",
-                "name_en": "General Council of the Judiciary",
-                "short": "CGPJ",
-                "website": "https://www.poderjudicial.es/cgpj/",
-                "basis": "activity"
               }
             ],
             "source_ids": [
               "es-orden-tdf-619-2024",
-              "es-rd210-2024-ministry-structure",
-              "es-ces-opinion-ai-bill-2026",
-              "es-aepd-report-ai-bill-2026",
-              "es-cgpj-report-ai-bill-2026"
+              "es-rd210-2024-ministry-structure"
             ]
           },
           {
@@ -168892,156 +168862,6 @@
       },
       "title_en": "Resolution of 7 October 2025 of the joint committee for relations with the Court of Auditors on the audit report on the consortium BSC-CNS, 2015 to 2022, with the report (BOE-A-2025-25552)",
       "excerpts": []
-    },
-    {
-      "id": "es-ces-opinion-ai-bill-2026",
-      "url": "https://www.ces.es/plenos/-/asset_publisher/erq5JFLXkSuZ/content/ACT_20260325_PLENO_ORDINARIO",
-      "title": "Sesión Ordinaria de 25 de marzo de 2026",
-      "title_en": "Ordinary session of 25 March 2026",
-      "publisher": "Consejo Económico y Social",
-      "type": "primary",
-      "published": "2026-03-25",
-      "accessed": "2026-12-22",
-      "language": "es",
-      "origin": "ES",
-      "snapshot": {
-        "retrieved": "2026-12-22T02:37:37Z",
-        "sha256": "a99c70f4570deea381b8eca9d2fea8298b9689540d5b2caa6c69ddcc2bb69050",
-        "text_sha256": "a057b7c103eceb1ac3fa27d4683caaffc3cff4924a8e34f4e4971de3f4c9e820",
-        "text_scheme": 1
-      },
-      "excerpts": [
-        {
-          "text": "Dictamen sobre el Anteproyecto de Ley para el buen uso y la gobernanza de la Inteligencia Artificial, elaborado por la Comisión de Trabajo de Economía y Fiscalidad, y que fue solicitado el pasado 3 de marzo por el Ministerio para la Transformación Digital y de la Función Pública.",
-          "gloss": "Opinion on the draft law for the good use and governance of artificial intelligence, drawn up by the Economy and Taxation working committee and requested on 3 March by the Ministry for Digital Transformation and the Civil Service.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-708d6c0fbb6750cfad53641316db388a"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "anchors": [
-            {
-              "text": "El Pleno del Consejo Económico y Social ha aprobado el",
-              "kind": "definition",
-              "gloss": "The plenary of the Economic and Social Council has approved the"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "es-aepd-report-ai-bill-2026",
-      "url": "https://www.aepd.es/documento/2026-0005.pdf",
-      "title": "Informe 0005/2026",
-      "title_en": "Report 0005/2026 on the draft AI governance law",
-      "publisher": "Agencia Española de Protección de Datos",
-      "type": "primary",
-      "published": "2026",
-      "accessed": "2026-12-22",
-      "language": "es",
-      "origin": "ES",
-      "snapshot": {
-        "retrieved": "2026-12-22T02:37:38Z",
-        "sha256": "afe54d7c1c7d4ff7a255c819274de97d7e58b5024c946e619d2fc46c460b7df7",
-        "text_sha256": "fa25c88c41843899a19cd6507daeabe8e804567f367f4c4b80e4849b6d7411a7",
-        "text_scheme": 1
-      },
-      "excerpts": [
-        {
-          "text": "se sugiere introducir expresamente a los organismos notificados, ya sea a través de un nuevo artículo 4 bis, o en el propio artículo 4",
-          "gloss": "it is suggested that notified bodies be expressly introduced, either through a new Article 4 bis or in Article 4 itself",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-d93641ca602e576aba80691ace8afd45"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "anchors": [
-            {
-              "text": "debería indicarse en la Exposición de Motivos de la norma que la misma ha sido sometida al previo informe de la Agencia Española de Protección de Datos",
-              "kind": "definition",
-              "gloss": "the explanatory memorandum of the law should state that it has been submitted for prior report to the Spanish Data Protection Agency"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "es-cgpj-report-ai-bill-2026",
-      "url": "https://www.poderjudicial.es/stfls/CGPJ/COMISI%C3%93N%20DE%20ESTUDIOS%20E%20INFORMES/INFORMES%20DE%20LEY/FICHERO/20260325%20Informe%20APL%20para%20el%20buen%20uso%20y%20la%20gobernanza%20de%20la%20IA.pdf",
-      "title": "Informe sobre el Anteproyecto de Ley para el buen uso y la gobernanza de la inteligencia artificial",
-      "title_en": "Report on the draft law for the good use and governance of AI",
-      "publisher": "Consejo General del Poder Judicial",
-      "type": "primary",
-      "published": "2026-03-25",
-      "accessed": "2026-12-22",
-      "language": "es",
-      "origin": "ES",
-      "snapshot": {
-        "retrieved": "2026-12-22T02:37:47Z",
-        "sha256": "1475a8724117c497c578ce1da1fb9cf0d369ceb348cd41732093418fc911fcb8",
-        "text_sha256": "0156ec5279eed30cf74694a53e04185075d8ad97bc86a41a92b57d3b0510e4be",
-        "text_scheme": 1
-      },
-      "excerpts": [
-        {
-          "text": "Se sugiere valorar la incorporación de un cuarto ámbito en el artículo 1 del anteproyecto, referido a la gobernanza de los espacios controlados de pruebas para la IA",
-          "gloss": "It is suggested to consider adding a fourth area to Article 1 of the draft law, on the governance of regulatory sandboxes for AI",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-cf84301601b251e492734ffe7f1b78c3"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "anchors": [
-            {
-              "text": "se solicita informe sobre el Anteproyecto de Ley para el buen uso y la gobernanza de la Inteligencia Artificial",
-              "kind": "definition",
-              "gloss": "a report is requested on the draft law for the good use and governance of artificial intelligence"
-            }
-          ]
-        }
-      ]
     }
   ],
   "changelog": [
