@@ -4001,9 +4001,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     else { card.appendChild(el("p", "running-text", prose(rest))); citeTarget(card.lastElementChild).appendChild(cite(unique(fieldCitations(j, ["finding"]).concat(namedBodySources(j))))); }
     // The state's own page: the first thing under the finding, so it shows as soon as the card is open (owner, 13 Dec 2026); the head is the fold's control and carries no link.
     if (!STATE_PAGES && PAGES_LISTED) { var page = pageLink(j, "standalone"); card.appendChild(el("p", "card-page")).appendChild(page); }
+    function draw(name) { var drawn = parts && parts[name] && parts[name](cite); if (drawn) card.appendChild(drawn); }
+    draw("@framework"); // a state outside the EU: its dated lines, before the bodies as on the page (an EU member's authorities are its related bodies)
     nonIdentifiedBodies(j, cite, m).forEach(function (group) { card.appendChild(group); });
     // A state's page follows its related bodies with who covers each function, then its news: drawn, and numbered, in that order.
-    ["@coverage", "@developments"].forEach(function (name) { var drawn = parts && parts[name] && parts[name](cite); if (drawn) card.appendChild(drawn); });
+    ["@coverage", "@developments"].forEach(draw);
     var how = howWeChecked(j, cite); if (how) card.appendChild(how);
     appendUncited(order, recordSources(j), S);
     var foot = sourceFooter(j, m, order, S, how); foot.appendChild(stateDownload(j, m)); card.appendChild(foot); // a mini card's download sits in its fold, never in the summary row
