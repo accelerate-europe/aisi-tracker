@@ -2354,6 +2354,7 @@
         "gb-ukri-braid-2024",
         "gb-opss-delivery-2026",
         "gb-si-2026-425",
+        "gb-cma-ai-agents-2026",
         "gb-fca-ai-good-practice-2026",
         "gb-ncsc-secure-ai-guidelines",
         "gb-mhra-ambient-voice-2026",
@@ -2560,6 +2561,7 @@
           "website": "https://www.gov.uk/government/organisations/competition-and-markets-authority",
           "counts_as_aisi": false,
           "source_ids": [
+            "gb-cma-ai-agents-2026",
             "gb-cma-publisher-requirement-2026"
           ],
           "kind": "other",
@@ -2756,6 +2758,17 @@
           "text": "Its toolkit on hidden AI risks is for teams that implement AI tools or are involved in AI governance.",
           "source_ids": [
             "gb-co-hidden-ai-risks-toolkit"
+          ]
+        },
+        {
+          "id": "claims-2567f6119cca40d2b67c2fcaca8bd263",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "body_id": "related_bodies-c123a0db7fdc4d44af6af03bb68c6523",
+          "text": "Its guidance sets out how businesses can use agentic AI to engage with customers while complying with the law.",
+          "source_ids": [
+            "gb-cma-ai-agents-2026"
           ]
         },
         {
@@ -2976,6 +2989,14 @@
                 "name": "Cabinet Office",
                 "basis": "activity",
                 "claim_id": "claims-3c6175cf90924ba2a479186e95143e8a"
+              },
+              {
+                "id": "bodies-58fe159256a443e5b030cbe79224e6c2",
+                "body_id": "related_bodies-c123a0db7fdc4d44af6af03bb68c6523",
+                "name": "Competition and Markets Authority",
+                "basis": "activity",
+                "short": "CMA",
+                "claim_id": "claims-2567f6119cca40d2b67c2fcaca8bd263"
               }
             ],
             "note": "The Financial Conduct Authority, the Medicines and Healthcare products Regulatory Agency and Ofgem are among the sector regulators that also publish guidance on AI in their fields.",
@@ -2983,6 +3004,7 @@
               "gb-si-2026-425",
               "gb-ncsc-secure-ai-guidelines",
               "gb-co-hidden-ai-risks-toolkit",
+              "gb-cma-ai-agents-2026",
               "gb-fca-ai-good-practice-2026",
               "gb-mhra-ambient-voice-2026",
               "gb-ofgem-ethical-ai-2026"
@@ -13206,6 +13228,7 @@
         "us-cdao-te-frameworks",
         "us-nspm-11",
         "us-gsa-ai-strategy",
+        "us-copyright-ai-part-1",
         "us-fda-ai-device-list",
         "us-cisa-ai-playbook",
         "us-fsoc-annual-report-2026",
@@ -13455,6 +13478,17 @@
           ],
           "kind": "other",
           "id": "related_bodies-25b1f66827b24debbfcaa2ab4270076f"
+        },
+        {
+          "name": "U.S. Copyright Office",
+          "website": "https://www.copyright.gov/",
+          "role": "It recommended what a law on digital replicas, AI-generated ones included, should cover.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-copyright-ai-part-1"
+          ],
+          "kind": "other",
+          "id": "related_bodies-ad23263ab86441ceb37b389b9340e068"
         },
         {
           "name": "Federal Trade Commission",
@@ -13735,6 +13769,12 @@
                 "name": "U.S.-China Economic and Security Review Commission",
                 "basis": "activity",
                 "short": "USCC"
+              },
+              {
+                "id": "bodies-35dae5c8319846a385df51a2bdecd0ba",
+                "body_id": "related_bodies-ad23263ab86441ceb37b389b9340e068",
+                "name": "U.S. Copyright Office",
+                "basis": "activity"
               }
             ],
             "note": "The National Artificial Intelligence Advisory Committee, set up by law to advise the President, was unable to meet in fiscal year 2026 because it had too few members.",
@@ -13743,6 +13783,7 @@
               "us-gao-27-108458",
               "us-crs-if13372",
               "us-uscc-recommendations-2026",
+              "us-copyright-ai-part-1",
               "us-naiac-fy2026",
               "us-15usc9414"
             ]
@@ -13966,6 +14007,7 @@
         "jp-bunka-ai-checklist-2024",
         "jp-mic-ai-security-guideline-2026",
         "jp-ai-business-guidelines-2026",
+        "jp-ip-principle-code",
         "jp-mext-genai-schools",
         "jp-aist-genai-quality-pdf",
         "jp-mic-ai-network-conference",
@@ -14183,6 +14225,43 @@
           "id": "related_bodies-d37a76355f544cd1982d73f0c0a64d1e"
         },
         {
+          "name": "内閣府知的財産戦略推進事務局",
+          "name_en": "Cabinet Office, Secretariat of Intellectual Property Strategy",
+          "website": "https://www.kantei.go.jp/jp/singi/titeki2/",
+          "role": "Its code sets principles on transparency and intellectual property for generative AI businesses.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-ip-principle-code",
+            "jp-cao-ai-guideline-list"
+          ],
+          "kind": "other",
+          "id": "related_bodies-f206027bba5a48cab83924245511c4d0"
+        },
+        {
+          "name": "個人情報保護委員会",
+          "name_en": "Personal Information Protection Commission",
+          "website": "https://www.ppc.go.jp/",
+          "role": "It issued guidance on entering personal data in the prompts of generative AI services.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-ppc-ai-faq"
+          ],
+          "kind": "other",
+          "id": "related_bodies-ea37d636fcc244b68c9ebcf80576ba2a"
+        },
+        {
+          "name": "文化庁",
+          "name_en": "Agency for Cultural Affairs",
+          "website": "https://www.bunka.go.jp/",
+          "role": "Its checklist sets out ways to lower copyright risks when developing, providing or using AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-bunka-ai-checklist-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-7a957db2e0e9439b835f988d2c4ce0ef"
+        },
+        {
           "name": "ＡＩネットワーク社会推進会議",
           "name_en": "Conference toward AI Network Society",
           "website": "https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/index.html",
@@ -14386,9 +14465,31 @@
                 "basis": "activity",
                 "name_en": "National Institute of Advanced Industrial Science and Technology",
                 "short": "AIST"
+              },
+              {
+                "id": "bodies-82b6ef2cf3274bdfb870e8f3a86ba677",
+                "body_id": "related_bodies-ea37d636fcc244b68c9ebcf80576ba2a",
+                "name": "個人情報保護委員会",
+                "basis": "activity",
+                "name_en": "Personal Information Protection Commission",
+                "short": "PPC"
+              },
+              {
+                "id": "bodies-d079ab500e504df6bd4c34147eae0bc5",
+                "body_id": "related_bodies-7a957db2e0e9439b835f988d2c4ce0ef",
+                "name": "文化庁",
+                "basis": "activity",
+                "name_en": "Agency for Cultural Affairs"
+              },
+              {
+                "id": "bodies-36b5ef9963f946d8b4f7bb644009f936",
+                "body_id": "related_bodies-f206027bba5a48cab83924245511c4d0",
+                "name": "内閣府知的財産戦略推進事務局",
+                "basis": "activity",
+                "name_en": "Cabinet Office, Secretariat of Intellectual Property Strategy"
               }
             ],
-            "note": "The Personal Information Protection Commission, the education ministry and the Agency for Cultural Affairs are among the bodies that also publish guidance on AI in their fields.",
+            "note": "The education ministry publishes a guideline on using generative AI in schools.",
             "source_ids": [
               "jp-mic-ai-security-guideline-2026",
               "jp-ai-business-guidelines-2026",
@@ -14397,8 +14498,9 @@
               "jp-cao-ai-guideline-list",
               "jp-aist-genai-quality-pdf",
               "jp-ppc-ai-faq",
-              "jp-mext-genai-schools",
-              "jp-bunka-ai-checklist-2024"
+              "jp-bunka-ai-checklist-2024",
+              "jp-ip-principle-code",
+              "jp-mext-genai-schools"
             ]
           },
           {
@@ -167117,6 +167219,42 @@
       }
     },
     {
+      "id": "gb-cma-ai-agents-2026",
+      "url": "https://www.gov.uk/government/publications/complying-with-consumer-law-when-using-ai-agents",
+      "title": "Using AI agents: complying with consumer law",
+      "publisher": "Competition and Markets Authority",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "published": "2026-03-09",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This guidance sets out how your business can use agentic AI to engage with your customers, while staying on the right side of the law and doing right by them",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "claims",
+              {
+                "id": "claims-2567f6119cca40d2b67c2fcaca8bd263"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:49Z",
+        "sha256": "e539eeb9ce058ced20cef8f1e19f9e097626664792d07b9ea46f20f761608087",
+        "text_sha256": "e243020a9acd243ee0446ebff1b6c0cdb064b53189b55549c05f24cbd508d8e2",
+        "text_scheme": 1
+      }
+    },
+    {
       "id": "gb-fca-ai-good-practice-2026",
       "url": "https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services",
       "title": "AI in financial services",
@@ -169247,6 +169385,80 @@
       }
     },
     {
+      "id": "us-copyright-ai-part-1",
+      "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-1-Digital-Replicas-Report.pdf",
+      "title": "Copyright and Artificial Intelligence, Part 1: Digital Replicas",
+      "publisher": "U.S. Copyright Office",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2024-07",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The statute should target those digital replicas, whether generated by AI or otherwise, that are so realistic that they are difficult to distinguish from authentic depictions.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-35dae5c8319846a385df51a2bdecd0ba"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad23263ab86441ceb37b389b9340e068"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "We recommend that Congress establish a federal right that protects all individuals during their lifetimes from the knowing distribution of unauthorized digital replicas.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-35dae5c8319846a385df51a2bdecd0ba"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:29:41Z",
+        "sha256": "1bf58bd89d35d654664b1276287a19e89c6148758e3d31079b36092f89ea80d5",
+        "text_sha256": "f368bc9f57de90f950bd6395168e79a4bb05e647e5683a1a6759aa22c71e3d61",
+        "text_scheme": 1
+      }
+    },
+    {
       "id": "us-fda-ai-device-list",
       "url": "https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/list-super-intelligence-enabled-medical-devices",
       "title": "List of Super Intelligence-Enabled Medical Devices",
@@ -169910,6 +170122,29 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "Digital Agency: guideline on procuring and using generative AI in government"
+        },
+        {
+          "text": "内閣府知的財産戦略推進事務局｜生成ＡＩの適切な利活用等に向けた知的財産の保護及び透明性に関するプリンシプル・コード",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-36b5ef9963f946d8b4f7bb644009f936"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Cabinet Office, Secretariat of Intellectual Property Strategy: principle code on intellectual property and transparency for generative AI"
         }
       ],
       "snapshot": {
@@ -170004,7 +170239,22 @@
               {
                 "code": "standards_guidance"
               },
-              "note"
+              "bodies",
+              {
+                "id": "bodies-82b6ef2cf3274bdfb870e8f3a86ba677"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ea37d636fcc244b68c9ebcf80576ba2a"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-22",
@@ -170043,7 +170293,22 @@
               {
                 "code": "standards_guidance"
               },
-              "note"
+              "bodies",
+              {
+                "id": "bodies-d079ab500e504df6bd4c34147eae0bc5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a957db2e0e9439b835f988d2c4ce0ef"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-22",
@@ -170183,6 +170448,59 @@
         "retrieved": "2026-12-22T00:46:28Z",
         "sha256": "c8cd10e1249ad7eb214a5f1dbd78052a05dfb9610c50ca6f0e029add887a30fc",
         "text_sha256": "daf7f8c6dd1cb09e241256fc1dcf7a5c72a30a2e0388848763d4353600ca5115",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ip-principle-code",
+      "url": "https://www.cas.go.jp/jp/seisakukaigi/titeki2/ai_kentoukai/kaisai/pdf/ai_principle_code.pdf",
+      "title": "生成ＡＩの適切な利活用等に向けた知的財産の保護及び透明性に関するプリンシプル・コード",
+      "publisher": "内閣府知的財産戦略推進事務局",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Principle code on intellectual property and transparency for generative AI",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "生成ＡＩ事業者が行うべき透明性の確保及び知的財産権保護のための措置の原則を定め",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-36b5ef9963f946d8b4f7bb644009f936"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f206027bba5a48cab83924245511c4d0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It sets principles for the transparency and intellectual property measures that generative AI businesses should take."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:46:28Z",
+        "sha256": "bf657ebb2fb8e0a64935f3478b07087e3c977a69fed75601aaee42d07a11dd27",
+        "text_sha256": "28c8377ac3840f92bf834b69bf66dc08fd20faa36773faa2eb4c5ac41eb6cd45",
         "text_scheme": 1
       }
     },
