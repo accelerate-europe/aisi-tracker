@@ -25626,7 +25626,26 @@
           "br-r6-executive-bill"
         ],
         "governance_note": "Portuguese and English PBIA texts confirm a broad risk-research and audit-support centre, while the scope covering advanced models remains unresolved. Government bill 6237/2025 would assign regulatory and advisory roles, including compliance audits. Neither text establishes a qualifying national model-evaluation designation. The independent AISO report is not treated as a government-appointed inquiry.",
-        "why_none": "We found no Brazilian law or government decision that gives a body the task of testing advanced AI models. What we did find: a Brazilian AI Plan, which foresees R$ 23 billion of investment to 2028 and a national centre for research on AI risks, security and transparency, and a national AI regulation system (proposed by the executive, 2025)."
+        "why_none": "We found no Brazilian law or government decision that gives a body the task of testing advanced AI models. What we did find: a Brazilian AI Plan, which foresees R$ 23 billion of investment to 2028 and a national centre for research on AI risks, security and transparency, and a national AI regulation system (proposed by the executive, 2025).",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "pt",
+              "en"
+            ],
+            "places": [
+              "the federal government's portal",
+              "the Presidency's law database",
+              "the Chamber of Deputies' site",
+              "the Court of Accounts' site",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "br-pbia",
@@ -25641,7 +25660,24 @@
         "br-r6-executive-bill-record",
         "br-r6-anpd-sandbox",
         "br-camara-pl5960-2026",
-        "br-anpd-sandbox-concluded-2026"
+        "br-anpd-sandbox-concluded-2026",
+        "br-anpd-sandbox-methodology-2026",
+        "br-anpd-sandbox-final-report-2026",
+        "br-anpd-grok-note-2026",
+        "br-anpd-radar-deepfakes-2026",
+        "br-lncc-lisp-2026",
+        "br-inmetro-ai-centre-2026",
+        "br-sedigi-companions-2026",
+        "br-abin-challenges-2027",
+        "br-cct-resolution-4-2024",
+        "br-cgi-ai-note-2026",
+        "br-tcu-ai-regulation-risks-2024",
+        "br-decree-12880-2026",
+        "br-decree-12976-2026",
+        "br-citdigital-resolution-2-2025",
+        "br-camara-vote-postponed-2026",
+        "br-decree-13135-2026",
+        "br-anpd-monitoring-2026"
       ],
       "related_bodies": [
         {
@@ -25680,6 +25716,108 @@
             "br-anpd-sandbox-concluded-2026"
           ],
           "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
+        },
+        {
+          "name": "Agência Nacional de Proteção de Dados",
+          "name_en": "National Data Protection Agency",
+          "website": "https://www.gov.br/anpd/pt-br",
+          "role": "It ran a pilot regulatory sandbox on AI and data protection.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "br-anpd-sandbox-final-report-2026",
+            "br-anpd-grok-note-2026",
+            "br-anpd-sandbox-methodology-2026",
+            "br-anpd-radar-deepfakes-2026",
+            "br-decree-12976-2026",
+            "br-anpd-monitoring-2026",
+            "br-decree-12880-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-39b2ee9acb774accbf698ed2342cf910"
+        },
+        {
+          "name": "Laboratório Nacional de Computação Científica",
+          "name_en": "National Laboratory for Scientific Computing",
+          "website": "https://www.gov.br/lncc/pt-br",
+          "role": "One of its laboratories researches security and privacy in AI applications.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "br-lncc-lisp-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-c25155651e35482eae1d65b1e4360b7e"
+        },
+        {
+          "name": "Instituto Nacional de Metrologia, Qualidade e Tecnologia",
+          "name_en": "National Institute of Metrology, Quality and Technology",
+          "website": "https://www.gov.br/inmetro/pt-br",
+          "role": "Its AI centre is to develop standards and technical references for safe and trustworthy AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "br-inmetro-ai-centre-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-8718b18ec4d94e369506f9858b568040"
+        },
+        {
+          "name": "Secretaria Nacional de Direitos Digitais",
+          "name_en": "National Secretariat for Digital Rights",
+          "website": "https://www.gov.br/mj/pt-br/assuntos/sua-protecao/sedigi",
+          "role": "It sent regulators its analysis of the risks of AI companions.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "br-sedigi-companions-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-50557f08edde4a3291645cce682acfef"
+        },
+        {
+          "name": "Agência Brasileira de Inteligência",
+          "name_en": "Brazilian Intelligence Agency",
+          "website": "https://www.gov.br/abin/pt-br",
+          "role": "It identifies and monitors what drives AI, above all its geopolitical and economic side.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "br-abin-challenges-2027"
+          ],
+          "kind": "other",
+          "id": "related_bodies-ca020d48ee284bbbb32d05ecb6fe14b3"
+        },
+        {
+          "name": "Conselho Nacional de Ciência e Tecnologia",
+          "name_en": "National Council for Science and Technology",
+          "website": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/cct/sobre/o-conselho",
+          "role": "It approved the proposal for the national AI plan, to be sent to the President.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "br-cct-resolution-4-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-fcf9b8743e7a49a0ae030c945a1884e7"
+        },
+        {
+          "name": "Comitê Gestor da Internet no Brasil",
+          "name_en": "Brazilian Internet Steering Committee",
+          "website": "https://cgi.br/",
+          "role": "It makes recommendations and strategic guidelines on AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "br-cgi-ai-note-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-c887c062eaed476d85c6bfc7c27d31ea"
+        },
+        {
+          "name": "Tribunal de Contas da União",
+          "name_en": "Federal Court of Accounts",
+          "website": "https://portal.tcu.gov.br/",
+          "role": "It published an assessment, meant for parliament, of the risks of regulating AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "br-tcu-ai-regulation-risks-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-72a2065b31634da7a2fa9e6100065381"
         }
       ],
       "notes": "The government said in August 2026 that it will set up the National Centre for Algorithmic Transparency and Trustworthy AI at the Federal University of Minas Gerais, to carry out audits, assess risks and develop ways of evaluating AI models, Mobile Time reported. The government's bill PL 6237/2025 would let ANPD and the authorities for each sector audit high-risk AI applications and designate general-purpose AI models on the market as materially relevant. A deputy's separate bill, PL 5960/2025, would create Insoed, a network of public and private laboratories to test, certify and set technical standards for AI.",
@@ -25711,6 +25849,239 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-7db7631ef83d4d8e9330c906080d9995",
+                "body_id": "related_bodies-39b2ee9acb774accbf698ed2342cf910",
+                "name": "Agência Nacional de Proteção de Dados",
+                "basis": "activity",
+                "name_en": "National Data Protection Agency",
+                "short": "ANPD"
+              }
+            ],
+            "source_ids": [
+              "br-anpd-sandbox-final-report-2026",
+              "br-anpd-grok-note-2026"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-dd6bec299a0545248bf0b69c158f3ae9",
+                "body_id": "related_bodies-39b2ee9acb774accbf698ed2342cf910",
+                "name": "Agência Nacional de Proteção de Dados",
+                "basis": "activity",
+                "name_en": "National Data Protection Agency",
+                "short": "ANPD"
+              }
+            ],
+            "source_ids": [
+              "br-anpd-sandbox-methodology-2026"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-e2accacb578a4ecf9b7cfa89674804e7",
+                "body_id": "related_bodies-39b2ee9acb774accbf698ed2342cf910",
+                "name": "Agência Nacional de Proteção de Dados",
+                "basis": "activity",
+                "name_en": "National Data Protection Agency",
+                "short": "ANPD"
+              },
+              {
+                "id": "bodies-be992fdd7a6849e0be1fc9233b99fcf1",
+                "body_id": "related_bodies-c25155651e35482eae1d65b1e4360b7e",
+                "name": "Laboratório Nacional de Computação Científica",
+                "basis": "mandate",
+                "name_en": "National Laboratory for Scientific Computing",
+                "short": "LNCC"
+              }
+            ],
+            "source_ids": [
+              "br-anpd-radar-deepfakes-2026",
+              "br-lncc-lisp-2026"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-73dd713f8f6940f69ac75df3093a65c9",
+                "body_id": "related_bodies-8718b18ec4d94e369506f9858b568040",
+                "name": "Instituto Nacional de Metrologia, Qualidade e Tecnologia",
+                "basis": "mandate",
+                "name_en": "National Institute of Metrology, Quality and Technology",
+                "short": "Inmetro"
+              }
+            ],
+            "source_ids": [
+              "br-inmetro-ai-centre-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5",
+                "body_id": "related_bodies-39b2ee9acb774accbf698ed2342cf910",
+                "name": "Agência Nacional de Proteção de Dados",
+                "basis": "both",
+                "name_en": "National Data Protection Agency",
+                "short": "ANPD"
+              }
+            ],
+            "note": "The National Consumer Secretariat is not listed because the customer service decree it enforces mentions AI only as one kind of automated procedure.",
+            "source_ids": [
+              "br-decree-12976-2026",
+              "br-anpd-monitoring-2026",
+              "br-decree-12880-2026",
+              "br-decree-13135-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-62dcf2957dbb47f4b3f7b6bd2592c392",
+                "body_id": "related_bodies-50557f08edde4a3291645cce682acfef",
+                "name": "Secretaria Nacional de Direitos Digitais",
+                "basis": "activity",
+                "name_en": "National Secretariat for Digital Rights",
+                "short": "Sedigi"
+              }
+            ],
+            "source_ids": [
+              "br-sedigi-companions-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-d408b792cd6145678a44bbe2d059afea",
+                "body_id": "related_bodies-ca020d48ee284bbbb32d05ecb6fe14b3",
+                "name": "Agência Brasileira de Inteligência",
+                "basis": "mandate",
+                "name_en": "Brazilian Intelligence Agency",
+                "short": "ABIN"
+              }
+            ],
+            "source_ids": [
+              "br-abin-challenges-2027"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The intelligence agency's report for 2027-2028, the scenario studies of the management and planning ministries and the work of the research centre CGEE; searches for scenarios about the future of AI.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-aae2a97d25b7413c94d4bf76914576a6",
+                "body_id": "related_bodies-fcf9b8743e7a49a0ae030c945a1884e7",
+                "name": "Conselho Nacional de Ciência e Tecnologia",
+                "basis": "activity",
+                "name_en": "National Council for Science and Technology",
+                "short": "CCT"
+              },
+              {
+                "id": "bodies-17b116641e0c4824be9b3d50617ad0aa",
+                "body_id": "related_bodies-c887c062eaed476d85c6bfc7c27d31ea",
+                "name": "Comitê Gestor da Internet no Brasil",
+                "basis": "activity",
+                "name_en": "Brazilian Internet Steering Committee",
+                "short": "CGI.br"
+              },
+              {
+                "id": "bodies-6086752262574c93bd991980cf07051a",
+                "body_id": "related_bodies-72a2065b31634da7a2fa9e6100065381",
+                "name": "Tribunal de Contas da União",
+                "basis": "activity",
+                "name_en": "Federal Court of Accounts",
+                "short": "TCU"
+              }
+            ],
+            "source_ids": [
+              "br-cct-resolution-4-2024",
+              "br-cgi-ai-note-2026",
+              "br-tcu-ai-regulation-risks-2024"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The pages of the government's cyber incident centre CTIR Gov and of CERT.br, the AI observatory OBIA and the data agency's workshop on AI incidents; searches for a body that collects AI incidents.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The metrology institute Inmetro's pages on accreditation and on its AI centre, and the telecoms agency's pages; searches for certification of AI systems.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-b30583d2e4de4503b3364ba2f786b3a0",
+                "body_id": "related_bodies-39b2ee9acb774accbf698ed2342cf910",
+                "name": "Agência Nacional de Proteção de Dados",
+                "basis": "activity",
+                "name_en": "National Data Protection Agency",
+                "short": "ANPD"
+              }
+            ],
+            "source_ids": [
+              "br-anpd-sandbox-final-report-2026"
+            ]
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-e95ff8b436a547908edf675f0d5c8700",
+          "date": "2026-12-21",
+          "text": "The Chamber of Deputies put off its vote on the general AI bill, PL 2338/2023, until February 2027.",
+          "source_ids": [
+            "br-camara-vote-postponed-2026"
+          ]
+        },
+        {
+          "id": "national_framework-7b2e4cefe72a44619844c64be0b8e278",
+          "date": "2026-05-20",
+          "text": "A decree banned providers of internet applications from using AI to generate or alter intimate content of other people.",
+          "source_ids": [
+            "br-decree-12976-2026"
+          ]
+        },
+        {
+          "id": "national_framework-44130a5f91394b039ab8fac6dc6de37e",
+          "date": "2026-03-18",
+          "text": "A decree set duties for suppliers of language models and chatbots that children are likely to use.",
+          "source_ids": [
+            "br-decree-12880-2026"
+          ]
+        },
+        {
+          "id": "national_framework-be25b46703c24329bdc66af274dbc73b",
+          "date": "2025-05-08",
+          "text": "A government committee set up a working group to manage the Brazilian Artificial Intelligence Plan.",
+          "source_ids": [
+            "br-citdigital-resolution-2-2025"
+          ]
+        }
       ]
     },
     {
@@ -188572,6 +188943,1010 @@
         "retrieved": "2026-12-22T04:28:45Z",
         "sha256": "daea9442fd925f00946fc9670394937c73852aad9f69d2b835791c35a6e9680e",
         "text_sha256": "860dab43c0c0ce73fb00435e2da0091b7aa7e8af0a07e23833e2b5b2c13786da",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-anpd-sandbox-methodology-2026",
+      "url": "https://www.gov.br/anpd/pt-br/assuntos/projetos-acoes-iniciativas/sandbox/metodologia-sandbox.pdf/@@display-file/file",
+      "title": "Metodologia de Testagem - Projeto-Piloto de Sandbox Regulatório em Inteligência Artificial e Proteção de Dados",
+      "publisher": "Agência Nacional de Proteção de Dados",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-08-19",
+      "title_en": "Testing methodology: pilot project for a regulatory sandbox on artificial intelligence and data protection",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "O objetivo deste documento é apresentar a metodologia desenvolvida pela equipe do Centro de Inteligência Artificial e Aprendizado de Máquina da Universidade de São Paulo (CIAAM/USP) e validada pela Comissão de Sandbox da ANPD",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-dd6bec299a0545248bf0b69c158f3ae9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The aim of this document is to present the methodology developed by the team of the Centre for Artificial Intelligence and Machine Learning of the University of São Paulo (CIAAM/USP) and validated by ANPD's sandbox commission"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:28Z",
+        "sha256": "37415890545a06046b90d15503aeaedaa43a59bdf024704452a0690ca251c040",
+        "text_sha256": "bd01397c6134b76649cb11a7b312668b1970f8dcc25f8cef9de2046cf7e5188e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-anpd-sandbox-final-report-2026",
+      "url": "https://www.gov.br/anpd/pt-br/assuntos/projetos-acoes-iniciativas/sandbox/relatorios-de-monitoramento/sandbox-relatorio-final-v1-0-1.pdf/@@display-file/file",
+      "title": "Relatório Final - Projeto Piloto de Sandbox Regulatório de Inteligência Artificial e Proteção de Dados",
+      "publisher": "Agência Nacional de Proteção de Dados",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026",
+      "title_en": "Final report: pilot project for a regulatory sandbox on artificial intelligence and data protection",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Envio das mensagens originais e perturbadas para o sistema GuardionAI, cinco vezes cada uma e em ordem aleatória, para realização da pseudonimização. No total, 1.225 instâncias de testes foram submetidas ao sistema.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-7db7631ef83d4d8e9330c906080d9995"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The original and altered messages were sent to the GuardionAI system, five times each and in random order, to be pseudonymised. In total, 1,225 test instances were submitted to the system."
+        },
+        {
+          "text": "O presente relatório consolida os resultados e aprendizados do Projeto Piloto de Sandbox Regulatório de Inteligência Artificial e Proteção de Dados da Agência Nacional de Proteção de Dados (ANPD)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-39b2ee9acb774accbf698ed2342cf910"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-b30583d2e4de4503b3364ba2f786b3a0"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This report brings together the results and lessons of the pilot regulatory sandbox on artificial intelligence and data protection of the National Data Protection Agency (ANPD)"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:28Z",
+        "sha256": "09f58bc0d9ee132d6b23366d5d7ad739d931f718e3531c764f50d4cfc6acc26e",
+        "text_sha256": "f3fc341b760b0a4caf9a169f08701a0e8f316081fd5b9c9303bf2c7e4b5ce48d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-anpd-grok-note-2026",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/documentos-tecnicos-orientativos/nota-tecnica-no-1-2026-fis-cgf-anpd.pdf/@@display-file/file",
+      "title": "Nota Técnica nº 1/2026/FIS/CGF/ANPD",
+      "publisher": "Agência Nacional de Proteção de Dados",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-01-20",
+      "title_en": "Technical Note No. 1/2026/FIS/CGF/ANPD",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "realizou testes próprios nas versões gratuitas dos assistentes de IA localizados em dois endereços eletrônicos distintos",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-7db7631ef83d4d8e9330c906080d9995"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "carried out its own tests on the free versions of the AI assistants found at two different web addresses",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "A Coordenação de Fiscalização (FIS) da Coordenação-Geral de Fiscalização",
+              "gloss": "The Inspection Coordination (FIS) of the General Coordination for Inspection"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:28Z",
+        "sha256": "a658b2f473df2d8a294aa78950542742fe06906fa267e156935885a2f76f6540",
+        "text_sha256": "2d75c2f6247d97885a5a305cfdd40c873239882a15bcaca054316bca94d8a42c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-anpd-radar-deepfakes-2026",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/documentos-tecnicos-orientativos/rt_deepfakes_anpd.pdf/@@display-file/file",
+      "title": "Radar Tecnológico nº 6 - Deepfakes",
+      "publisher": "Agência Nacional de Proteção de Dados",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-07",
+      "title_en": "Technology Radar No. 6: Deepfakes",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Este Radar Tecnológico tem por objetivo, portanto, apresentar e fundamentar os principais conceitos relacionados aos deepfakes, bem como identificar potenciais riscos impostos por essas ferramentas à privacidade, à proteção de dados e à criação de ambientes digitais seguros.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-e2accacb578a4ecf9b7cfa89674804e7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The aim of this Technology Radar is therefore to present and explain the main concepts related to deepfakes, and to identify potential risks that these tools pose to privacy, to data protection and to the creation of safe digital environments."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:30Z",
+        "sha256": "fed64a7b787922913ef1bf9fd5f9a32c028f0ffb0eb394eb7af4bc90ff3c786b",
+        "text_sha256": "ee88b6a660ac0c9f17f80f53e986b0bd61bda5b466219c3aa531f4333c137859",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-lncc-lisp-2026",
+      "url": "https://www.gov.br/lncc/pt-br/acesso-a-informacao/linhas-de-pesquisa/grupos-de-pesquisa/criptografia/laboratorio-de-ia-com-seguranca-e-privacidade-lisp",
+      "title": "Laboratório de IA com Segurança e Privacidade - LISP",
+      "publisher": "Laboratório Nacional de Computação Científica",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-08-12",
+      "title_en": "Laboratory for AI with Security and Privacy (LISP)",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "O LISP atua na pesquisa e no desenvolvimento de métodos e tecnologias para segurança e privacidade em sistemas computacionais e aplicações de inteligência artificial.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-be992fdd7a6849e0be1fc9233b99fcf1"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c25155651e35482eae1d65b1e4360b7e"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "LISP works on research into, and development of, methods and technologies for security and privacy in computing systems and applications of artificial intelligence."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:30Z",
+        "sha256": "9f251b318a22f9c28a7b7a7faa8a1eb71e228a1035a90d4bcc7b697c56b42270",
+        "text_sha256": "a470ea7da9ea8ed2edaf08f9df18cf70ae06fe1a94ed23b084560598b0910837",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-inmetro-ai-centre-2026",
+      "url": "https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/2026/inmetro-participa-do-ai-impact-summit-na-india-e-reforca-atuacao-na-governanca-de-ia-no-brasil",
+      "title": "Inmetro participa do AI Impact Summit na Índia e reforça atuação na governança de IA no Brasil",
+      "publisher": "Instituto Nacional de Metrologia, Qualidade e Tecnologia",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-02-26",
+      "title_en": "Inmetro takes part in the AI Impact Summit in India and strengthens its work on AI governance in Brazil",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Entre as atribuições do CIAI está o desenvolvimento de padrões e referenciais técnicos que contribuam para soluções de IA seguras, confiáveis e alinhadas às melhores práticas internacionais.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-73dd713f8f6940f69ac75df3093a65c9"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8718b18ec4d94e369506f9858b568040"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "CIAI's tasks include developing standards and technical references that contribute to AI solutions that are safe, trustworthy and in line with international best practice.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "por meio do coordenador do Centro de Inteligência Artificial (CIAI)",
+              "gloss": "through the coordinator of the Artificial Intelligence Centre (CIAI)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:29Z",
+        "sha256": "e6e30d911d896ed109e3595de4a5ea81a8b7565b0669bbda8deee41ba555065c",
+        "text_sha256": "ed81f1daad69a8ba1cb98970e4166a6d282d59f283ddd3d2ae86d1900573182e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-sedigi-companions-2026",
+      "url": "https://www.gov.br/mj/pt-br/assuntos/noticias/sedigi-identifica-riscos-de-201ccompanheiros-de-ia-para-criancas-e-adolescentes",
+      "title": "Sedigi identifica riscos de \"companheiros de IA\" para crianças e adolescentes",
+      "publisher": "Ministério da Justiça e Segurança Pública",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-09-22",
+      "title_en": "Sedigi identifies risks of \"AI companions\" for children and adolescents",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Encaminhamos a nota técnica à Agência Nacional de Proteção de Dados (ANPD) e à Secretaria Nacional do Consumidor (Senacon) porque entendemos que os riscos dos AI Companions para crianças e adolescentes precisam ser avaliados por ambos, dentro das competências regulatórias e fiscalizatórias",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-62dcf2957dbb47f4b3f7b6bd2592c392"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-50557f08edde4a3291645cce682acfef"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "We sent the technical note to the National Data Protection Agency (ANPD) and the National Consumer Secretariat (Senacon) because we believe that the risks of AI companions for children and adolescents need to be assessed by both, within their regulatory and inspection powers"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:29Z",
+        "sha256": "bf3c4473716f9042eaa7126e40037c16f8343e3b7d79a114b17f139ecb667fe1",
+        "text_sha256": "b4b38c483a8a2f8337010f97bf95bdbfaf719749867700c2d128f1a8bc96254a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-abin-challenges-2027",
+      "url": "https://www.gov.br/abin/pt-br/centrais-de-conteudo/publicacoes/desafios-de-inteligencia/abin-desafios-de-inteligencia-2027-2028.pdf/@@display-file/file",
+      "title": "Desafios de Inteligência: edição 2027-2028",
+      "publisher": "Agência Brasileira de Inteligência",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-12",
+      "title_en": "Intelligence Challenges: 2027-2028 edition",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "se concentra em identificar e monitorar mecanismos causais e fatores condicionantes do fenômeno da IA, em especial em sua dimensão geopolítica e geoeconômica",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-d408b792cd6145678a44bbe2d059afea"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ca020d48ee284bbbb32d05ecb6fe14b3"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "focuses on identifying and monitoring causal mechanisms and conditioning factors of the phenomenon of AI, especially in its geopolitical and geoeconomic dimension",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "é o relatório público preparado pela Agência Brasileira de Inteligência (ABIN)",
+              "gloss": "is the public report prepared by the Brazilian Intelligence Agency (ABIN)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:29Z",
+        "sha256": "f7dd56add5c45a0695550c31ddd11082d29215655b5ed8dd14090a4d3157f03c",
+        "text_sha256": "a96fc46a4e715b0fcb82177c8a28d83759c3c6b8082c9159e2ef882d42e75ee4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-cct-resolution-4-2024",
+      "url": "https://antigo.mctic.gov.br/mctic/opencms/legislacao/outros_atos/resolucoes/Resolucao_CCT_n_4_de_08112024.html",
+      "title": "Resolução CCT nº 4, de 08.11.2024",
+      "publisher": "Ministério da Ciência, Tecnologia e Inovação",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2024-11-08",
+      "archive_url": "https://web.archive.org/web/20261030121001/https://antigo.mctic.gov.br/mctic/opencms/legislacao/outros_atos/resolucoes/Resolucao_CCT_n_4_de_08112024.html",
+      "title_en": "CCT Resolution No. 4 of 8 November 2024",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Fica aprovada a Proposta do Plano Brasileiro de Inteligência Artificial (PBIA), a ser encaminhado ao Presidente da República",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-aae2a97d25b7413c94d4bf76914576a6"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcf9b8743e7a49a0ae030c945a1884e7"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The proposal for the Brazilian Artificial Intelligence Plan (PBIA) is approved, to be sent to the President of the Republic",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "O CONSELHO NACIONAL DE CIÊNCIA E TECNOLOGIA - CCT",
+              "gloss": "The National Council for Science and Technology (CCT)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:40:28Z",
+        "sha256": "8a4df26ebf32cb49e768f563b4e54e43770794b3ce290f2a7f3727104dbe2547",
+        "text_sha256": "b3d3586ac279509717e06047027ddd1c0eddf53397e2f76e4ee960d6fc6b988d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-cgi-ai-note-2026",
+      "url": "https://cgi.br/esclarecimento/nota-publica-sobre-o-atual-debate-em-torno-da-regulacao-da-inteligencia-artificial-no-congresso-nacional/",
+      "title": "NOTA PÚBLICA sobre o atual debate em torno da regulação da Inteligência Artificial no Congresso Nacional",
+      "publisher": "Comitê Gestor da Internet no Brasil",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-01-28",
+      "title_en": "Public note on the current debate about the regulation of artificial intelligence in the National Congress",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Que o CGI.br tem se manifestado e se envolvido no debate sobre Inteligência Artificial de maneira qualificada, produzindo recomendações e diretrizes estratégicas para o tema",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-17b116641e0c4824be9b3d50617ad0aa"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c887c062eaed476d85c6bfc7c27d31ea"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "That CGI.br has spoken and taken part in the debate on artificial intelligence in a qualified way, producing recommendations and strategic guidelines on the subject"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:34Z",
+        "sha256": "dda18d413e74a1d87932b47a2802f399b4db64e990fde889d8ba4282e32dbec6",
+        "text_sha256": "af9e0e3bcc31c9ee7f64ebc1d7b7f3e484e15f6711d1bb8da793d4729e94b084",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-tcu-ai-regulation-risks-2024",
+      "url": "https://portal.tcu.gov.br/imprensa/noticias/tcu-avalia-riscos-da-regulacao-da-inteligencia-artificial-no-brasil",
+      "title": "TCU avalia riscos da regulação da inteligência artificial no Brasil",
+      "publisher": "Tribunal de Contas da União",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2024-04-03",
+      "title_en": "TCU assesses risks of artificial intelligence regulation in Brazil",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "As considerações serão apresentadas ao Parlamento e constituem contribuição para a melhoria das propostas de regulação que estão sendo analisadas nas comissões que tratam do tema na Câmara dos Deputados e no Senado Federal.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6086752262574c93bd991980cf07051a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-72a2065b31634da7a2fa9e6100065381"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The considerations will be presented to Parliament and are a contribution to improving the proposals for regulation being examined in the committees that deal with the subject in the Chamber of Deputies and the Federal Senate."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:34Z",
+        "sha256": "b948e8de6c1eb4ec4860a3ac30afcb7fd310e13516a8e72a2e99fe8e44c2c720",
+        "text_sha256": "75de3b5d69f5cc7de3b72c290bda30e7386f0b3a095071b365daaa44f9a02f53",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-decree-12880-2026",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm",
+      "title": "Decreto nº 12.880, de 18 de março de 2026",
+      "publisher": "Presidência da República",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-03-18",
+      "archive_url": "https://web.archive.org/web/20261127061852/https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm",
+      "title_en": "Decree No. 12,880 of 18 March 2026",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Parágrafo único. A ANPD regulamentará e fiscalizará o disposto neste artigo.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Sole paragraph. ANPD shall regulate and supervise the provisions of this article.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "incluídos modelos de linguagem, agentes conversacionais e interfaces similares, deverão",
+              "gloss": "including language models, conversational agents and similar interfaces, must"
+            }
+          ]
+        },
+        {
+          "text": "Os fornecedores de produtos ou serviços de tecnologia da informação direcionados a crianças e adolescentes ou de acesso provável por eles capazes de geração de conteúdo e interação com usuários a partir de instruções em linguagem natural, incluídos modelos de linguagem",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-44130a5f91394b039ab8fac6dc6de37e"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Suppliers of information technology products or services aimed at children and adolescents, or likely to be accessed by them, that can generate content and interact with users on the basis of instructions in natural language, including language models",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "agentes conversacionais e interfaces similares, deverão, na consecução do melhor interesse da criança e do adolescente",
+              "gloss": "conversational agents and similar interfaces, must, in pursuit of the best interests of the child and adolescent"
+            }
+          ]
+        },
+        {
+          "text": "DECRETO Nº 12.880, DE 18 DE MARÇO DE 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-44130a5f91394b039ab8fac6dc6de37e"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Decree No. 12,880 of 18 March 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:38:39Z",
+        "sha256": "ecfeb0e0dc78ce49887bcc2b240f947c63bbb24ed8cbdd54607a25e97ef1955f",
+        "text_sha256": "2b2293e7a542f380b49b888e32a44733ca35945a802bf7ffd18db35cfd7d01f1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-decree-12976-2026",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12976.htm",
+      "title": "Decreto nº 12.976, de 20 de maio de 2026",
+      "publisher": "Presidência da República",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-05-21",
+      "archive_url": "https://web.archive.org/web/20261217044922/https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12976.htm",
+      "title_en": "Decree No. 12,976 of 20 May 2026",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "A regulação, a fiscalização e a apuração de infrações de que trata este Decreto competem à Agência Nacional de Proteção de Dados – ANPD, nos termos do disposto no art. 19-A do Decreto nº 8.771, de 11 de maio de 2016.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Regulating, supervising and investigating infringements covered by this decree is the task of the National Data Protection Agency (ANPD), under Article 19-A of Decree No. 8,771 of 11 May 2016.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "são vedadas a geração e a modificação de conteúdo íntimo de terceiro mediante uso de inteligência artificial",
+              "gloss": "it is forbidden to generate or alter intimate content of a third party by using artificial intelligence"
+            }
+          ]
+        },
+        {
+          "text": "Aos provedores de aplicações de internet são vedadas a geração e a modificação de conteúdo íntimo de terceiro mediante uso de inteligência artificial ou de qualquer outro recurso tecnológico que altere imagem ou som da vítima.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-7b2e4cefe72a44619844c64be0b8e278"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Providers of internet applications are forbidden to generate or alter intimate content of a third party by using artificial intelligence or any other technology that changes the victim's image or sound."
+        },
+        {
+          "text": "DECRETO Nº 12.976, DE 20 DE MAIO DE 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-7b2e4cefe72a44619844c64be0b8e278"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Decree No. 12,976 of 20 May 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:38:39Z",
+        "sha256": "f3706f11766c68918b1a93173a07d70b847c243bb6e0058f13918493abe47d28",
+        "text_sha256": "6bcdd008d01dadbe4f5dd9cc2587bac60a390fe83ff4c35f4423efec0cca8801",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-citdigital-resolution-2-2025",
+      "url": "https://www.in.gov.br/en/web/dou/-/resolucao-citdigital-n-2-de-8-de-maio-de-2025-628599624",
+      "title": "Resolução CITDigital nº 2, de 8 de maio de 2025",
+      "publisher": "Diário Oficial da União",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2025-05-12",
+      "archive_url": "https://web.archive.org/web/20251206224946/https://www.in.gov.br/en/web/dou/-/resolucao-citdigital-n-2-de-8-de-maio-de-2025-628599624",
+      "title_en": "CITDigital Resolution No. 2 of 8 May 2025",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Fica instituído Grupo de Trabalho com a finalidade de operacionalizar a gestão do Plano Brasileiro de Inteligência Artificial - PBIA.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-be25b46703c24329bdc66af274dbc73b"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "A working group is set up to carry out the management of the Brazilian Artificial Intelligence Plan (PBIA)."
+        },
+        {
+          "text": "RESOLUÇÃO CITDIGITAL Nº 2, DE 8 DE MAIO DE 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-be25b46703c24329bdc66af274dbc73b"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "CITDigital Resolution No. 2 of 8 May 2025"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:38:39Z",
+        "sha256": "665267cb9703d092acae77640366329240af56393f69becf6fb835d07bb6c70a",
+        "text_sha256": "7c1675987a7009de106939ea64d16f97c216d421e858787cb2fa131a9d4fd2cb",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-camara-vote-postponed-2026",
+      "url": "https://www.camara.leg.br/radio/radioagencia/1331995-camara-adia-para-fevereiro-votacao-de-projeto-que-cria-marco-legal-da-inteligencia-artificial",
+      "title": "Câmara adia para fevereiro votação de projeto que cria marco legal da Inteligência Artificial",
+      "publisher": "Câmara dos Deputados",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-12-21",
+      "title_en": "Chamber puts off to February the vote on the bill creating a legal framework for artificial intelligence",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "ficou para fevereiro a votação, no Plenário da Câmara, do projeto (PL 2338/23) que cria um marco legal para o desenvolvimento e o uso da inteligência artificial no Brasil.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e95ff8b436a547908edf675f0d5c8700"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "the vote in the plenary of the Chamber on the bill (PL 2338/23) that creates a legal framework for the development and use of artificial intelligence in Brazil was left for February."
+        },
+        {
+          "text": "21/12/2026 21:08",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e95ff8b436a547908edf675f0d5c8700"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "21 December 2026, 21:08"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:32Z",
+        "sha256": "9d74350605fc9d759f0b5cc71cbd3f046adf0acb7c0a98550a721acb3aef2d6f",
+        "text_sha256": "7a820d64c29e8f62e7fbadcad4e8c3159539f866205f63ea22edd63a6cdab2ef",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-decree-13135-2026",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13135.htm",
+      "title": "Decreto nº 13.135, de 9 de outubro de 2026",
+      "publisher": "Presidência da República",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-10-09",
+      "archive_url": "https://web.archive.org/web/20261202033914/https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13135.htm",
+      "title_en": "Decree No. 13,135 of 9 October 2026",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "O fornecedor poderá adotar procedimentos automatizados, inclusive sistemas de inteligência artificial, para a triagem, a distribuição interna e a resolução das demandas, desde que assegurada ao consumidor a opção de atendimento em tempo real por pessoa humana",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The supplier may adopt automated procedures, including artificial intelligence systems, to sort, route internally and resolve requests, provided that the consumer is assured the option of service by a human in real time",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Caberá à Secretaria Nacional do Consumidor, no exercício de seu poder de polícia, fiscalizar e sancionar fornecedores que não cumpram o disposto neste Decreto",
+              "gloss": "It falls to the National Consumer Secretariat, in the exercise of its police power, to inspect and sanction suppliers that do not comply with this decree"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:35:54Z",
+        "sha256": "d1fbce3205e3e7bf852321013c906b301b9a9c33da8306c135d13b46866750dd",
+        "text_sha256": "18c2bcde3dd5f43a73b6b14516edfe3b554d0a6518155f60ff9317b726eca3de",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-anpd-monitoring-2026",
+      "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-avalia-como-plataformas-digitais-atuam-para-prevenir-conteudos-criminosos-e-proteger-criancas-e-mulheres-na-internet",
+      "title": "ANPD avalia como plataformas digitais atuam para prevenir conteúdos criminosos e proteger crianças e mulheres na internet",
+      "publisher": "Agência Nacional de Proteção de Dados",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-08-21",
+      "title_en": "ANPD assesses how digital platforms act to prevent criminal content and protect children and women on the internet",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "o foco será nas proteções contra a geração, edição, manipulação ou modificação de conteúdo íntimo envolvendo terceiros, inclusive com o uso de IA.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "the focus will be on safeguards against generating, editing, manipulating or altering intimate content involving third parties, including with the use of AI.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "ações de monitoramento das principais plataformas digitais, lojas de aplicativos e ferramentas de Inteligência Artificial generativas",
+              "gloss": "monitoring of the main digital platforms, app stores and generative artificial intelligence tools"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:26:33Z",
+        "sha256": "a647e59b456b186ec95f3dfc7cb5f3aa7d963d62a2695660901e8b1344b634f5",
+        "text_sha256": "b1f9f7371517bafc567525952a18dc65fc6f00cf3395f7fc3c5a2c5bdf9accdc",
         "text_scheme": 1
       }
     }
