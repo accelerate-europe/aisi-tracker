@@ -6740,6 +6740,10 @@
           {
             "date": "2026-12-03",
             "scope": "Follow-up search in Polish and English. The author affiliations of five safety papers by NASK staff that test named AI models name NASK, not the AI Safety Research Centre or one of its departments. A NASK news item of 21 April 2026 credits one of them, on multilingual refusal alignment, to the Natural Language Processing Department without naming the centre. The digital affairs ministry's draft AI policy to 2030 (updated version of 17 November 2025, draft resolution of 15 April 2026, no Council of Ministers adoption found in this check) plans to develop the centre and sets it a target of ten research initiatives by 2030, including methods for verifying model safety, but gives it no model testing role. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -6851,6 +6855,22 @@
             "fields": [
               "functions"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "pl",
+              "en"
+            ],
+            "places": [
+              "the official journals",
+              "the ministries' and agencies' sites",
+              "the national research institutes' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -6866,7 +6886,16 @@
         "pl-nask-openai-2026",
         "pl-openai-nask-2026",
         "pl-nask-cert-openai-2026",
-        "pl-kribsi-first-meeting-2026"
+        "pl-kribsi-first-meeting-2026",
+        "pl-pie-ai-priorities-2025",
+        "pl-grai-decision-2026",
+        "pl-gum-ai-laboratory",
+        "pl-nask-red-team-2026",
+        "pl-ideas-home",
+        "pl-pie-home",
+        "pl-il-ai-act-guide-2026",
+        "pl-cyber-plenipotentiary-ai-2026",
+        "pl-ideas-ellis-research"
       ],
       "region": {
         "id": "150",
@@ -6951,13 +6980,23 @@
         }
       ],
       "function_coverage": {
-        "date": "2026-12-15",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
-            "bodies": [],
-            "searched": "The Act on AI Systems of 3 July 2026 in full; the State Digitalisation Strategy (Council of Ministers resolution 130/2026); NASK's statute and news; searches for national AI model testing.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-4e7de3b8dd79596f82b700da99cb7afd",
+                "name": "NASK – Państwowy Instytut Badawczy",
+                "name_en": "NASK National Research Institute",
+                "short": "NASK",
+                "website": "https://www.nask.pl/",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "pl-nask-red-team-2026"
+            ]
           },
           {
             "code": "evaluation_methods",
@@ -6968,10 +7007,19 @@
                 "name": "NASK AI Safety Research Centre",
                 "basis": "mandate",
                 "claim_id": "claims-1bf9b314ae6a4e4d8bf782ce4dfa908c"
+              },
+              {
+                "id": "bodies-20028a36e1dc524aa5e84d8e69a968fe",
+                "name": "Główny Urząd Miar",
+                "name_en": "Central Office of Measures",
+                "short": "GUM",
+                "website": "https://www.gum.gov.pl/",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
-              "pl-r8-research-teams"
+              "pl-r8-research-teams",
+              "pl-gum-ai-laboratory"
             ]
           },
           {
@@ -6982,10 +7030,29 @@
                 "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
                 "name": "NASK AI Safety Research Centre",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-acf3c50531415347ad47a1d92ed178df",
+                "name": "Główny Urząd Miar",
+                "name_en": "Central Office of Measures",
+                "short": "GUM",
+                "website": "https://www.gum.gov.pl/",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-775e9bde5dbf55a8a4e38d5de3db43fa",
+                "name": "Instytut Badawczy IDEAS",
+                "name_en": "IDEAS Research Institute",
+                "short": "IDEAS",
+                "website": "https://ideas.edu.pl/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "pl-r8-research-teams"
+              "pl-r8-research-teams",
+              "pl-gum-ai-laboratory",
+              "pl-ideas-ellis-research",
+              "pl-ideas-home"
             ]
           },
           {
@@ -6998,10 +7065,33 @@
                 "id": "bodies-8f8ed150b3354869a571e300bdd7db0b",
                 "basis": "mandate",
                 "note": "The minister carries out the AI Act's article 95 tasks by issuing recommendations of best practice in using AI systems."
+              },
+              {
+                "id": "bodies-62ef3b468cbd5292999c796c54337d67",
+                "body_id": "related_bodies-9abdac50986a5525bca90d58733feba6",
+                "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
+                "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
+                "short": "KRiBSI",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-3d972bea52cb5a47ba385551a7bef782",
+                "name": "Pełnomocnik Rządu do spraw Cyberbezpieczeństwa",
+                "name_en": "Government Plenipotentiary for Cybersecurity",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-d4ac63b7d59a5f7cb5a7cbb2307480df",
+                "name": "Instytut Łączności – Państwowy Instytut Badawczy",
+                "name_en": "National Institute of Telecommunications – National Research Institute",
+                "website": "https://www.gov.pl/web/instytut-lacznosci",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "pl-ai-act1003-2026"
+              "pl-ai-act1003-2026",
+              "pl-cyber-plenipotentiary-ai-2026",
+              "pl-il-ai-act-guide-2026"
             ]
           },
           {
@@ -7041,6 +7131,13 @@
                 "id": "bodies-f2fccce9b84c4941a0c81ccf84198e86",
                 "name": "Społeczna Rada do spraw Sztucznej Inteligencji",
                 "name_en": "Social Council for Artificial Intelligence",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-35400c2cb95b5e6684c1775696b7e4b8",
+                "name": "Prezes Urzędu Ochrony Danych Osobowych",
+                "name_en": "President of the Personal Data Protection Office",
+                "website": "https://uodo.gov.pl/",
                 "basis": "mandate"
               }
             ],
@@ -7089,10 +7186,28 @@
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
                 "short": "KRiBSI",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-359b7e22aa405c14882395755e34b466",
+                "name": "Grupa robocza do spraw sztucznej inteligencji „GRAI”",
+                "name_en": "Working group on artificial intelligence \"GRAI\"",
+                "short": "GRAI",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-111dd0197ffa574cba62ec6619aeb460",
+                "name": "Polski Instytut Ekonomiczny",
+                "name_en": "Polish Economic Institute",
+                "short": "PIE",
+                "website": "https://pie.net.pl/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "pl-ai-act1003-2026"
+              "pl-ai-act1003-2026",
+              "pl-grai-decision-2026",
+              "pl-pie-ai-priorities-2025",
+              "pl-pie-home"
             ]
           },
           {
@@ -7116,7 +7231,7 @@
           {
             "code": "certification",
             "bodies": [],
-            "searched": "The Act on AI Systems, chapter 6 on notified bodies; NASK's statute; the defence ministry's AI strategy to 2039; searches for national AI certification.",
+            "searched": "The Act on AI Systems, chapter 6 on notified bodies; NASK's statute; the defence ministry's AI strategy to 2039; the standards committee's and the accreditation centre's pages; searches for national AI certification.",
             "source_ids": []
           },
           {
@@ -101729,6 +101844,66 @@
               "name"
             ]
           ]
+        },
+        {
+          "text": "Komisja wydaje z urzędu lub na wniosek wyjaśnienia mające istotne znaczenie dla stosowania rozporządzenia 2024/1689 i ustawy w sprawach objętych zakresem działania Komisji, dążąc do zapewnienia jednolitego stosowania tych przepisów.",
+          "gloss": "The Commission [KRiBSI] issues, on its own initiative or on request, explanations that matter for applying Regulation 2024/1689 and this act in matters within its remit, with the aim of ensuring that these provisions are applied uniformly.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-62ef3b468cbd5292999c796c54337d67"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Z wnioskiem do Komisji o wydanie opinii indywidualnej może zwrócić się podmiot: 1) obowiązany do stosowania rozporządzenia 2024/1689 i ustawy",
+              "kind": "definition",
+              "gloss": "An application to the Commission for an individual opinion may be made by an entity that is: 1) obliged to apply Regulation 2024/1689 and this act"
+            }
+          ]
+        },
+        {
+          "text": "Prezes Urzędu Ochrony Danych Osobowych przedstawia Komisji lub podmiotom uczestniczącym w piaskownicy regulacyjnej opinie dotyczące oczekiwań regulacyjnych w odniesieniu do przetwarzania danych osobowych w piaskownicy regulacyjnej",
+          "gloss": "The President of the Personal Data Protection Office gives the Commission [KRiBSI], or those taking part in the regulatory sandbox, opinions on regulatory expectations for the processing of personal data in the sandbox",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-35400c2cb95b5e6684c1775696b7e4b8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji, zwana dalej „Komisją”, jest organem nadzoru rynku",
+              "kind": "definition",
+              "gloss": "The Commission for the Development and Security of Artificial Intelligence, hereafter \"the Commission\", is the market surveillance authority"
+            }
+          ]
         }
       ],
       "origin": "PL",
@@ -171765,6 +171940,434 @@
           "accessed": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "pl-nask-red-team-2026",
+      "url": "https://www.nask.pl/aktualnosci/bezpieczenstwo-ai-pod-lupa-sejmowa-podkomisja-w-nask",
+      "title": "Bezpieczeństwo AI pod lupą. Sejmowa podkomisja w NASK",
+      "title_en": "AI security under the magnifying glass: a Sejm subcommittee at NASK",
+      "publisher": "NASK",
+      "type": "primary",
+      "published": "2026-02-11",
+      "language": "pl",
+      "origin": "PL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:54Z",
+        "sha256": "f9e1e22685d212f184df102022a29483f49871b3e796f0e3cd8b1bc2f491424b",
+        "text_sha256": "302d7b6a2ed7ffc9661e76047c71b12c08cc53345c4ee49a8ca2843ea2ad434c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Właśnie dlatego w NASK prowadzone są regularne testy typu red teaming, analogiczne do testów penetracyjnych znanych z cyberbezpieczeństwa.",
+          "gloss": "This is why NASK carries out regular red-teaming tests, similar to the penetration tests known from cyber security.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-4e7de3b8dd79596f82b700da99cb7afd"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Ich celem jest sprawdzanie, jak modele reagują na różne scenariusze ataku i gdzie pojawiają się ich słabe punkty.",
+              "kind": "definition",
+              "gloss": "Their aim is to check how models react to different attack scenarios and where their weak points appear."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl-gum-ai-laboratory",
+      "url": "https://www.gum.gov.pl/pl/dziedziny/technologie-cyfrowe/laboratorium-sztucznej-intelig/4846,Laboratorium-Sztucznej-Inteligencji.html",
+      "title": "Laboratorium Sztucznej Inteligencji",
+      "title_en": "Artificial Intelligence Laboratory",
+      "publisher": "Główny Urząd Miar",
+      "type": "primary",
+      "language": "pl",
+      "origin": "PL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:54Z",
+        "sha256": "2d99ee89b2d524610e3ec9011d1eeeb87eee54161eecfefa041c21aeebf21ebb",
+        "text_sha256": "15f5771073288e2853042a413607de8b230340d4c00a77d2b1956902c852483e",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "opracowywaniem benchmarków do ewaluacji technologii AI;",
+          "gloss": "developing benchmarks for evaluating AI technologies;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-20028a36e1dc524aa5e84d8e69a968fe"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Nasze zadania",
+              "kind": "heading",
+              "gloss": "Our tasks"
+            }
+          ]
+        },
+        {
+          "text": "prowadzenie badań nad sztuczną inteligencją godną zaufania (Trustworthy AI), w tym nad dokładnością, interpretowalnością, bezpieczeństwem i interakcją z człowiekiem systemów AI;",
+          "gloss": "carrying out research on trustworthy AI, including the accuracy, interpretability, safety and human interaction of AI systems;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-acf3c50531415347ad47a1d92ed178df"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Nasze zadania",
+              "kind": "heading",
+              "gloss": "Our tasks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl-ideas-ellis-research",
+      "url": "https://ellis.ideas.edu.pl/research/",
+      "title": "Research",
+      "publisher": "ELLIS Unit Warsaw, IDEAS Research Institute",
+      "type": "primary",
+      "language": "en",
+      "origin": "PL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:54Z",
+        "sha256": "c5870a53950efff471bb2da84c0a698020a4451896e1daa17366074b22e37749",
+        "text_sha256": "4a74d21f6d448c0bdf0960c1a44d99075d105396d4b19a1d530150d5af3e68cd",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Researchers affiliated with ELLIS Unit Warsaw participate in the project within the activities carried out at IDEAS Research Institute, contributing to the European research agenda on trustworthy and secure artificial intelligence.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-775e9bde5dbf55a8a4e38d5de3db43fa"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "is implementing the ELSA – European Lighthouse on Secure and Safe AI project",
+              "kind": "definition"
+            },
+            {
+              "text": "Instytut Badawczy IDEAS (IB IDEAS) to państwowa jednostka badawczo-naukowa działająca na podstawie ustawy o instytutach badawczych oraz rozporządzenia Rady Ministrów.",
+              "kind": "definition",
+              "gloss": "The IDEAS Research Institute (IB IDEAS) is a state research and scientific body operating under the act on research institutes and a regulation of the Council of Ministers.",
+              "source_id": "pl-ideas-home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl-ideas-home",
+      "url": "https://ideas.edu.pl/",
+      "title": "Instytut Badawczy IDEAS",
+      "title_en": "IDEAS Research Institute",
+      "publisher": "Instytut Badawczy IDEAS",
+      "type": "primary",
+      "language": "pl",
+      "origin": "PL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:54Z",
+        "sha256": "64c28e63efd3211e84db6b916cf3fd5877def55be485ab79339c15bdce52b039",
+        "text_sha256": "4293e1529750a311f26e35ef5944d2c8646bcead52d2b5e11ac72b264933e3a9",
+        "text_scheme": 1
+      },
+      "excerpts": []
+    },
+    {
+      "id": "pl-cyber-plenipotentiary-ai-2026",
+      "url": "https://www.gov.pl/attachment/ed133e35-96df-4b75-b159-dc5beed55b4d",
+      "title": "Rekomendacja Pełnomocnika Rządu do Spraw Cyberbezpieczeństwa nr 2026/67a/15 dotycząca zagrożeń związanych z wykorzystywaniem sztucznej inteligencji",
+      "title_en": "Recommendation No. 2026/67a/15 of the Government Plenipotentiary for Cybersecurity on threats linked to the use of artificial intelligence",
+      "publisher": "Ministerstwo Cyfryzacji",
+      "type": "primary",
+      "published": "2026-12-16",
+      "language": "pl",
+      "origin": "PL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:54Z",
+        "sha256": "798089d0ff19fbe66105c7071309604869fb5e36bbeb5eebc7e88fa775dc1600",
+        "text_sha256": "d0c6fb086fc36b356786d72de3f38adff47ec8c9d01e683d69c064f7aee3906a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Rekomenduje się prowadzenie aktualnego rejestru systemów, modeli, aplikacji i usług AI, także wbudowanych w inne systemy.",
+          "gloss": "It is recommended to keep an up-to-date register of AI systems, models, applications and services, including those built into other systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-3d972bea52cb5a47ba385551a7bef782"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Rekomendacja Pełnomocnika Rządu do Spraw Cyberbezpieczeństwa nr 2026/67a/15 dotycząca zagrożeń związanych z wykorzystywaniem sztucznej inteligencji",
+              "kind": "heading",
+              "gloss": "Recommendation No. 2026/67a/15 of the Government Plenipotentiary for Cybersecurity on threats linked to the use of artificial intelligence"
+            },
+            {
+              "text": "Jej celem jest podniesienie poziomu bezpieczeństwa systemów informacyjnych podmiotów krajowego systemu cyberbezpieczeństwa (KSC)",
+              "kind": "definition",
+              "gloss": "Its aim is to raise the level of security of the information systems of the entities in the national cyber security system (KSC)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl-il-ai-act-guide-2026",
+      "url": "https://www.gov.pl/web/instytut-lacznosci/ai-act-juz-obowiazuje-jak-korzystac-z-ai-w-swietle-nowych-przepisow",
+      "title": "AI Act już obowiązuje. Jak korzystać z AI w świetle nowych przepisów?",
+      "title_en": "The AI Act already applies. How to use AI under the new rules",
+      "publisher": "Instytut Łączności",
+      "type": "primary",
+      "published": "2026-08-07",
+      "language": "pl",
+      "origin": "PL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:55Z",
+        "sha256": "192622327289b1a05fdcefde558f247be00462c179633850d3180eccc55beef1",
+        "text_sha256": "3a2eb0b380d0ac904a34c3087de6bee001fb0588454b24a0fe481f666b17e35c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Pierwszym krokiem powinno być więc stworzenie listy wykorzystywanych narzędzi genSI oraz określenie, do jakich zadań są one używane.",
+          "gloss": "The first step should therefore be to draw up a list of the generative AI tools in use and to determine which tasks they are used for.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4ac63b7d59a5f7cb5a7cbb2307480df"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Dla wielu organizacji największym zaskoczeniem może być skala wykorzystania sztucznej inteligencji przez pracowników.",
+              "kind": "definition",
+              "gloss": "For many organisations the biggest surprise may be how widely their staff use artificial intelligence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl-grai-decision-2026",
+      "url": "https://www.gov.pl/attachment/06f4c3b1-9858-474f-b5e0-2822d7fd8e39",
+      "title": "Decyzja nr 1/2026 Kierownika Zespołu zadaniowego do spraw technologii przełomowych w sprawie utworzenia Grupy roboczej do spraw sztucznej inteligencji „GRAI”",
+      "title_en": "Decision No. 1/2026 of the Head of the Task Team on Breakthrough Technologies setting up the working group on artificial intelligence \"GRAI\"",
+      "publisher": "Ministerstwo Cyfryzacji",
+      "type": "primary",
+      "published": "2026-09-10",
+      "language": "pl",
+      "origin": "PL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:56Z",
+        "sha256": "8ef7ef4d2998bb6ac211bb41261446f191e169062ad1151000d214a195d2e998",
+        "text_sha256": "dd7cbe010a40fb6eb8b27cace871bf690a5d85d19d3c3f0f874648d8466f5478",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "opracowywanie materiałów i rekomendacji w zakresie zagadnień związanych z rozwojem i wdrażaniem sztucznej inteligencji w Polsce;",
+          "gloss": "preparing materials and recommendations on matters linked to developing and deploying artificial intelligence in Poland;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-359b7e22aa405c14882395755e34b466"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "w sprawie utworzenia Grupy roboczej do spraw sztucznej inteligencji „GRAI”",
+              "kind": "heading",
+              "gloss": "on setting up the working group on artificial intelligence \"GRAI\""
+            },
+            {
+              "text": "wspieranie Zespołu zadaniowego do spraw technologii przełomowych wiedzą i doświadczeniem w zakresie rozwoju i wdrożeń sztucznej inteligencji;",
+              "kind": "definition",
+              "gloss": "supporting the Task Team on Breakthrough Technologies with knowledge and experience in developing and deploying artificial intelligence;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl-pie-ai-priorities-2025",
+      "url": "https://pie.net.pl/wp-content/uploads/2025/06/PIE_Policy-Paper_W-poszukiwaniu-priorytetow-rozwoju-AI-w-Polsce.pdf",
+      "title": "W poszukiwaniu priorytetów rozwoju AI w Polsce",
+      "title_en": "In search of priorities for AI development in Poland",
+      "publisher": "Polski Instytut Ekonomiczny",
+      "type": "primary",
+      "published": "2025-06",
+      "language": "pl",
+      "origin": "PL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:55Z",
+        "sha256": "89c2fe4ebf07c0b9583ff12780605d4058a7bcaf8344fa7b6a34787c17d583c9",
+        "text_sha256": "6af9b97c547b4e6420fe7bc052ec70623089f9085599a10948079df731f55d9f",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Niniejsza publikacja zawiera rekomendacje dla aktualizacji Polityki dla rozwoju AI w Polsce, nad którą trwają obecnie prace w polskim rządzie.",
+          "gloss": "This publication contains recommendations for updating the Policy for the Development of AI in Poland, on which work is currently under way in the Polish government.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-111dd0197ffa574cba62ec6619aeb460"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Zadania realizowane przez Polski Instytut Ekonomiczny dofinansowano ze środków budżetu państwa zgodnie z art. 17 pkt 1 ustawy z dnia 20 lipca 2018 r. o Polskim Instytucie Ekonomicznym",
+              "kind": "definition",
+              "gloss": "The tasks of the Polish Economic Institute are co-funded from the state budget under article 17(1) of the act of 20 July 2018 on the Polish Economic Institute",
+              "source_id": "pl-pie-home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl-pie-home",
+      "url": "https://pie.net.pl/",
+      "title": "Polski Instytut Ekonomiczny",
+      "title_en": "Polish Economic Institute",
+      "publisher": "Polski Instytut Ekonomiczny",
+      "type": "primary",
+      "language": "pl",
+      "origin": "PL",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:56Z",
+        "sha256": "ad3ca28346a358e0af4e1570736e17363efea110cadc7e56eda985f17e8c8399",
+        "text_sha256": "883a1423969a009bdb7ff5343559191b7c77fd30ecfb4465843877727019641c",
+        "text_scheme": 1
+      },
+      "excerpts": []
     }
   ],
   "changelog": [
