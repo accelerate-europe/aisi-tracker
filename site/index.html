@@ -4287,11 +4287,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       (known.length ? known : [null]).forEach(function (l) { var v = el("span"); if (l) { v.append(fields[l].value(cite)); citeTarget(v).appendChild(cite(fields[l].ids)); } else v.textContent = MISSING; box.appendChild(named(i, [v])); }); return box; }); });
     // The state's own bodies of the kind, by name: the table above says what each does, with its sources; a body that is not in it has its
     // sources here. A network would link bodies of that table, so its cell leads there.
+    // A proposal is a pending law only where the record has one that names the body.
+    function lawFor(b) { return b.designation_step || j.function_coverage.cells.some(function (cell) { return cell.pending_law && cell.pending_law.named_bodies.some(function (x) { return x.body_id === b.id; }); }); }
     row("In " + inState(j.name), function (k) {
       if (k.kind === "network") { var up = el("a", null, "The bodies in the table above"), only = el("p"); up.href = "#who-table"; only.appendChild(up); return [only]; }
       return k.own.map(function (b) {
         var line = el("p"), told = j.function_coverage.cells.some(function (cell) { return cell.bodies.some(function (e) { return e.body_id === b.id; }); });
-        line.appendChild(bodyLink(b.name_en || b.name, b.website)); if (b.designation_state === "proposed") line.appendChild(document.createTextNode(" (" + WHO.pending.toLowerCase() + ")")); if (!told) line.appendChild(cite(b.display.source_links)); return line;
+        line.appendChild(bodyLink(b.name_en || b.name, b.website)); if (b.designation_state === "proposed") line.appendChild(document.createTextNode(" (" + (lawFor(b) ? WHO.pending.toLowerCase() : "proposed") + ")")); if (!told) line.appendChild(cite(b.display.source_links)); return line;
       });
     });
     table.appendChild(body); return [el("p", "running-text", lead), table];
