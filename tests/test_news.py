@@ -614,10 +614,18 @@ def test_latest_gate_rejects_old_layout_and_mismatched_items(mutation):
     assert check_page.latest_news_errors(latest, news, group, entry)
 
 
+def records_open(monkeypatch):
+    """The browser steps of check_latest_news, held still: every state has its dot in the first region, and a click on it opens its record."""
+    monkeypatch.setattr(check_page, "hydrated", lambda page, url: None)
+    monkeypatch.setattr(check_page, "map_ready", lambda page: None)
+    monkeypatch.setattr(check_page, "open_record", lambda page, jid: None)
+    monkeypatch.setattr(check_page, "region_map_pool", lambda data, region: data["jurisdictions"] if region == check_page.LIST_REGIONS[0] else [])
+
+
 def test_latest_gate_cannot_pass_without_a_comparison(monkeypatch):
     from types import SimpleNamespace
 
-    monkeypatch.setattr(check_page, "hydrated", lambda page, url: None)
+    records_open(monkeypatch)
     page = SimpleNamespace(locator=lambda selector: SimpleNamespace(inner_html=lambda: ""), close=lambda: None)
     browser = SimpleNamespace(new_page=lambda **kwargs: page)
     assert check_page.check_latest_news(browser, "https://example.org", sample()) == ["Latest/Developments: no state with a Latest row was compared"]
@@ -638,9 +646,9 @@ def test_latest_gate_distinguishes_partial_dates_without_timeline_events(monkeyp
     selectors = {
         "#development-list": SimpleNamespace(inner_html=lambda: news_html(data)),
         "#record": SimpleNamespace(get_attribute=lambda name: "GB", inner_html=lambda: record),
-        "#map-search": SimpleNamespace(fill=lambda name: None, press=lambda key: None),
+        "#headline": SimpleNamespace(get_attribute=lambda name: check_page.LIST_REGIONS[0]),
     }
-    monkeypatch.setattr(check_page, "hydrated", lambda page, url: None)
+    records_open(monkeypatch)
     page = SimpleNamespace(locator=lambda selector: selectors[selector], close=lambda: None)
     browser = SimpleNamespace(new_page=lambda **kwargs: page)
     assert check_page.check_latest_news(browser, "https://example.org", data) == []
@@ -663,9 +671,9 @@ def test_latest_gate_expects_no_row_for_the_status_act_and_one_otherwise(monkeyp
     selectors = {
         "#development-list": SimpleNamespace(inner_html=lambda: news_html(data)),
         "#record": SimpleNamespace(get_attribute=lambda name: "GB", inner_html=lambda: shown["record"]),
-        "#map-search": SimpleNamespace(fill=lambda name: None, press=lambda key: None),
+        "#headline": SimpleNamespace(get_attribute=lambda name: check_page.LIST_REGIONS[0]),
     }
-    monkeypatch.setattr(check_page, "hydrated", lambda page, url: None)
+    records_open(monkeypatch)
     page = SimpleNamespace(locator=lambda selector: selectors[selector], close=lambda: None)
     browser = SimpleNamespace(new_page=lambda **kwargs: page)
     assert check_page.check_latest_news(browser, "https://example.org", data) == ["Latest/Developments GB: Latest repeats the act the status line gives"]
@@ -703,9 +711,9 @@ def test_latest_output_group_renders_and_is_checked_without_a_developments_row(m
     selectors = {
         "#development-list": SimpleNamespace(inner_html=lambda: ""),
         "#record": SimpleNamespace(get_attribute=lambda name: "GB", inner_html=lambda: record),
-        "#map-search": SimpleNamespace(fill=lambda name: None, press=lambda key: None),
+        "#headline": SimpleNamespace(get_attribute=lambda name: check_page.LIST_REGIONS[0]),
     }
-    monkeypatch.setattr(check_page, "hydrated", lambda page, url: None)
+    records_open(monkeypatch)
     page = SimpleNamespace(locator=lambda selector: selectors[selector], close=lambda: None)
     browser = SimpleNamespace(new_page=lambda **kwargs: page)
     assert check_page.check_latest_news(browser, "https://example.org", data) == []

@@ -3151,7 +3151,7 @@ def check_funding_focus(soup, data: dict) -> list[str]:
         classes = [k.get("class") or [] for k in kids[-3:]]
         ordered = len(classes) == 3 and "srcs" in classes[0] and "correction" in classes[1] and "fund-all-records" in classes[2]
         other_chart = "staff" if chart == "budget" else "budget"
-        links = [(a.get("href"), a.get_text(strip=True)) for a in kids[-1].select("a")] if kids else []
+        links = [(a.get("href"), " ".join(a.get_text().split())) for a in kids[-1].select("a")] if kids else []
         wanted = [(f"#fund-{other_chart}-detail-{institute['id']}", FOLD_LABELS[other_chart]), *([(state_page(jid), jurisdictions[jid]["name"] + " page")] if state_pages_listed() else [])]
         if not ordered or links != wanted:
             errors.append(f"{jid}: {chart} records fold must end with its sources, the correction link and the links {wanted}, got {links}")
@@ -5442,7 +5442,7 @@ def check_design_roles(page) -> list[str]:
       document.querySelectorAll('a, .cite-group').forEach(n => {
         if (!visible(n) || n.matches(':hover, :focus-visible')) return;
         const s = getComputedStyle(n);
-        const plain = n.matches('.cn, .cite-group, .wordmark, .tile, .secnav a, .group-nav a, .popover a, .dlist a, .state-dl, .section-dl, a:has(> abbr.g:only-child), .quiet-links a');
+        const plain = n.matches('.cn, .cite-group, .wordmark, .tile, .secnav a, .group-nav a, .popover a, .dlist a, .state-dl, .section-dl, a:has(> abbr.g:only-child), .quiet-links a, .fn-table th[scope="row"] a');
         if (s.textDecorationLine !== (plain ? 'none' : 'underline')) errors.push(`wrong resting link decoration: ${n.className} ${n.textContent.slice(0,40)}`);
       });
       // Rhythm (owner, 9 Dec 2026): a section foot follows its section's content at the row gap, so it belongs to the section above.
