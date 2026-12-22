@@ -4368,7 +4368,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return [el("h3", null, PARTNER_GROUPS[key]), chips, lines];
   }
   function statePartners(j, inst, m, cite, agreed, J) {
-    function agreedLine(line) { return { text: line.text, with: line.with, mark: (line.date_basis || line.state) + (line.date ? " " + fmtDate(line.date) : " by " + fmtDate(line.latest)), cited: line.cited }; } // "Signed 1 Jul 2026"; "Signed by 29 Jun 2026" where only its source is dated; "Announced 5 May 2026" where the date is the announcement's (date_basis)
+    function agreedLine(line) { return { text: line.text, with: line.with, mark: line.state + (line.date && !line.date_basis ? " " : " by ") + fmtDate(line.date || line.latest), cited: line.cited }; } // "Signed 1 Jul 2026"; "Signed by 29 Jun 2026" where only its source is dated, or the date is the announcement's (date_basis)
     var nodes = [], stateName = inState(j.name).replace(/^the /, "The "), rows = inst.display.rows, own = j.status === "established" && rows && rows.partners; // a planned institute's announced partners stand in the head
     var network = (m.vocabularies.membership_body[NETWORK] || "").split(" (")[0], membership = (j.memberships || []).filter(function (x) { return x.body === NETWORK; })[0];
     if (own) {

@@ -17271,8 +17271,8 @@ def function_place_faults(soup, record: dict, institute: dict | None, office: di
 
 
 def agreement_date_faults(soup, institute: dict | None) -> list[str]:
-    """Partners and networks: each dated agreement's own line, under its counterparty's name, gives its date after what that date is, the
-    announcement's (date_basis) or its state's, so no agreement takes another's word."""
+    """Partners and networks: each dated agreement's own line, under its counterparty's name, gives its state and the day, or "by" the
+    day where that is the announcement's (date_basis), so no agreement takes another's words."""
     def words(node):
         plain = copy.copy(node)
         for part in plain.select(".cites"):
@@ -17289,7 +17289,7 @@ def agreement_date_faults(soup, institute: dict | None) -> list[str]:
         if not agreement.get("date"):
             continue
         text = " ".join(page_currency(agreement.get("scope") or agreement.get("news") or "").replace("\u201c", '"').replace("\u201d", '"').split())
-        want = f"{(agreement.get('date_basis') or agreement['state']).capitalize()} {expected_date(agreement['date'])}"
+        want = f"{agreement['state'].capitalize()} {'by ' if agreement.get('date_basis') else ''}{expected_date(agreement['date'])}"
         party = agreement["counterparty"]  # a domestic partner's name goes on with its short form and what it is
         if text and not any(any(name == party or name.startswith((party + " (", party + ", ")) for name in names) and said == text and mark.startswith(want) for names, said, mark in lines):
             faults.append(f"the agreement with {agreement['counterparty']} does not say {want!r} on its line")
@@ -18042,7 +18042,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         steps = listed.get(record["id"], {}).get("steps", [])
         if shown and (None in shown or shown[: len(steps)] != ["st-" + s["status"] for s in steps] or any(m != "dot" for m in shown[len(steps):])):  # the dated next step, not yet taken, keeps a dot  # a page without the step list gives its acts in News
             problem(f"timeline marks {shown} differ from the status in effect after each step")
-        # A date that is not the day of the act says so (date_basis): By on a step, Announced on an agreement.
+        # A date that is not the day of the act says so (date_basis): "By 30 Sep 2026" on a step, "Signed by 5 May 2026" on an agreement.
         events = {e["id"]: e for e in record.get("timeline", [])}
         dates = [li.select_one(".development-date").get_text() for li in soup.select("main .setup-steps > li")][: len(steps)]
         if shown and dates != (wanted_dates := [dated_words(events[s["id"]]) for s in steps]):

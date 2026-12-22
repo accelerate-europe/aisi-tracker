@@ -126,7 +126,7 @@ def test_each_agreement_says_what_its_own_date_is():
 
     def faults(first, second, extra=""):
         return agreement_date_faults(BeautifulSoup(f'<main><section id="partners">{line.format("A", first)}{line.format("B", second)}{extra}</section></main>', "html.parser"), institute)
-    assert faults("Announced", "Signed") == []
-    assert len(faults("Signed", "Announced")) == 2  # one text, one date: only the two words are swapped
-    assert len(faults("Signed", "Signed", "<p>Announced 5 May 2026</p>")) == 1  # said elsewhere
-    assert len(faults("Signed", "Announced", "<button>A</button><button>B</button>")) == 2  # a button that controls no line names none
+    assert faults("Signed by", "Signed") == []
+    assert len(faults("Signed", "Signed by")) == 2  # one text, one date: only the two words are swapped
+    assert len(faults("Signed", "Signed", "<p>Signed by 5 May 2026</p>")) == 1  # said elsewhere
+    assert len(faults("Signed", "Signed by", "<button>A</button><button>B</button>")) == 2  # a button that controls no line names none

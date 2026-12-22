@@ -750,7 +750,7 @@ def event_rows(d: dict) -> list[dict]:
                     date, kind, description = record.get("since"), "appointment", f"{record['name']}: {record['role']}"
                 elif collection == "agreements":
                     date, kind = record.get("date"), "agreement"
-                    description = f"{record.get('date_basis', record['state']).capitalize()}: {record['counterparty']}" + (f". {record['scope']}" if record.get("scope") else "")
+                    description = f"{record['state'].capitalize()}{' by this date' if record.get('date_basis') else ''}: {record['counterparty']}" + (f". {record['scope']}" if record.get("scope") else "")
                 else:
                     date, kind, description = record.get("decision_date"), "funding_decision", record["description"]
                 add(record, date, kind, description, collection, f"/institutes/{n}/{collection}/{k}", i["jurisdiction_id"], i["id"])

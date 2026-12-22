@@ -2142,7 +2142,7 @@
                 },
                 "date_basis": {
                   "const": "announced",
-                  "description": "Given on a signed agreement whose sources do not say on which day it was signed: date is then the day it was announced, and the state's page reads Announced and the date. Provisional (dataset.provisional)."
+                  "description": "Given on a signed agreement whose sources do not say on which day it was signed: date is then the day it was announced, and the state's page reads Signed by and the date. Provisional (dataset.provisional)."
                 },
                 "scope": {
                   "type": "string"
