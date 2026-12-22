@@ -1151,7 +1151,7 @@ def publication_rows(data):
                     else display)
             rows.append({"institute_id": institute["id"], "lineage": output["lineage"],
                          "name": name, "date": output["credit"]["date"],
-                         # The title names a later version than this date does; a credit of another day is no day of publication.
+                         # The date is that of an earlier version than the document the entry links to; a credit of another day is no day of publication.
                          **({"first_published": True} if output.get("date_basis") and output["credit"]["date"] == output["date"] else {}),
                          "title": output["title"], "title_en": english[0] if len(english) == 1 else None,
                          "url": work_source(output, sources)["url"], "language": titled[0].get("language") if titled else None})

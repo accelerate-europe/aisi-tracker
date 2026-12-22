@@ -284,6 +284,7 @@
   "id",
   "institute_id",
   "date",
+  "date_basis",
   "credited_from",
   "credit_institute_id",
   "credit_date",

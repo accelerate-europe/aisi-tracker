@@ -116,6 +116,9 @@ STATE_STYLE = """
 .state-page .state-answer { max-width: var(--content-width); margin: var(--sp-4) 0 0; border-bottom: 0; }
 .state-page :is(.state-why, .state-bodies) { border-bottom: 0; } /* the next section's rule closes it */
 .state-page .state-why > .body-group { margin-top: var(--sp-5); }
+.state-page .authority-roles { gap: var(--sp-4); } .state-page .authority-note + .authority-roles { margin-top: var(--sp-4); } .state-page .authority-head { margin: 0 0 var(--sp-1); } .state-page .authority-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); } .state-page p.designation-note { margin: 0; color: var(--muted); }
+.state-page .setup-steps .development-row { display: block; }
+.state-page .setup-steps > li[id] { scroll-margin-top: calc(var(--reading-top) + var(--sp-2)); }
 .state-page .closest-reason, .state-page .authority-note { margin: var(--sp-2) 0 0; }
 .state-page .state-part { max-width: var(--content-width); }
 .state-page .state-part > * + * { margin-top: var(--sp-5); }

@@ -3,7 +3,7 @@
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import agreement_date_faults, designation_note_faults, evidence_fold_faults, framework_order_faults, function_note_faults, key_gap_faults, shared_credit_faults
+from scripts.check_page import agreement_date_faults, designation_note_faults, evidence_fold_faults, framework_order_faults, function_note_faults, key_gap_faults, shared_credit_faults, state_authority_faults
 
 def finding_page(finding, entry, section="steps"):
     shape = {"steps": '<ol class="setup-steps"><li><div class="step-body"><p class="running-text">{}</p></div></li></ol>',
@@ -92,7 +92,7 @@ WHO_PAGE = f"""<main><div id="fn-enforcement"></div><section id="coverage"><p cl
 <table class="who-table"><thead><tr><th>Function</th><th>FRA</th><th>Other national bodies</th><th>EU AI Office</th><th>AISIs with this role</th></tr></thead><tbody>
 <tr data-code="research"><th>Research</th><td data-col="institute" data-label="FRA"></td><td data-col="other" data-label="Other national bodies">
 <p class="who-name" data-body="b1"><span class="fn-mark fn-activity"></span><a href="https://cn.example/">National Centre (CN)</a> <span class="who-tag">FRA member</span> <span>Active</span></p>
-<div class="who-said">It leads the programme.{who_cite("s1")}<details class="quote" data-quote-claim="c1"></details></div>
+<div class="who-said">It leads the programme.{who_cite("s1")}</div>
 <p class="who-cell">It has two sites.{who_cite("s2")}</p><div class="who-sector"><p class="who-label">Sector regulators</p>
 <p class="who-name" data-body="b2"><span class="fn-mark fn-mandate"></span>Bank <span>Assigned</span></p><div class="who-said">It guides banks.{who_cite("s6")}</div></div><details class="who-checked"><summary>What we checked</summary><p>Two sites.</p></details></td>
 <td data-col="office" data-label="EU AI Office"><span class="who-word">Not found</span></td><td data-col="peer" data-label="AISIs with this role"></td></tr>
@@ -110,7 +110,7 @@ WHO_PAGE = f"""<main><div id="fn-enforcement"></div><section id="coverage"><p cl
     ("https://cn.example/", "https://example.org/", "does not lead to its own site"),
     ("It leads the programme.", "It leads.", "has the sentence"),
     (who_cite("s1"), "", "National Centre cites []"),
-    ('data-quote-claim="c1"', 'data-quote-claim="c2"', "without the quotation"),
+    ("It leads the programme.", 'It leads the programme.<details class="quote"></details>', "a cell has a quotation"),
     ("It has two sites.", "It has three.", "the cell's note has the sentence"),
     ("who-cell", "other", "the cell's own note does not follow"),
     ("Pending law</span>", "Assigned</span>", "the pending law is not told"),
@@ -302,10 +302,9 @@ def test_one_credit_for_a_whole_list_reads_once(names, credits, shared, fault):
 
 
 def framework_page(labels, shown=0):
-    named = " ".join(f'<span class="authority" data-authority="b{k}">Authority {k}</span>' for k in range(shown))
     label = "Notifying authorities" if shown > 1 else "Notifying authority"
-    acts = f'<ul class="authority-roles"><li data-role="notifying"><span class="authority-role">{label}</span> (proposed): {named}</li></ul>'
-    rows = "".join(f'<div class="row" data-row="{label}">{acts if label == "AI Act authorities" else "x"}</div>' for label in labels)
+    acts = "<h3>AI Act authorities</h3>" + authority_list(("notifying", f"{label} (proposed)", [(f"b{k}", f"Authority {k}") for k in range(shown)]))
+    rows = "".join(acts if label == "AI Act authorities" else f'<div class="row" data-row="{label}">x</div>' for label in labels)
     return BeautifulSoup(f'<main><section id="framework">{rows}</section></main>', "html.parser")
 
 
@@ -315,16 +314,26 @@ OFFICE, ROLE, LINK, ACTS = "Work with the EU AI Office", "Role under the AI Act"
 @pytest.mark.parametrize(("page", "bodies", "institute", "fault"), [
     (([OFFICE, ROLE, LINK, ACTS], 6), 6, {"ai_act_role": {"text": "x"}, "eu_position": {"text": "x"}}, None),
     ((["EU status"],), 0, None, None),
-    (([ACTS, ROLE], 1), 1, {"ai_act_role": {"text": "x"}}, "EU framework's rows read"),
-    ((["EU status", ACTS], 1), 1, None, "EU framework's rows read"),
-    (([ACTS], 2), 3, None, "names 2 bodies, not the 3 on record"),
-    ((["EU status"],), 1, None, "have 0 role lists"),
+    (([ACTS, ROLE], 1), 1, {"ai_act_role": {"text": "x"}}, "before the institute's own relations"),
+    (([ACTS], 2), 3, None, "it has 2 bodies, the record 3"),
+    ((["EU status", ACTS], 1), 1, None, "EU status is a row beside others"),
+    ((["EU status"],), 1, None, "have the roles []"),
     (([ACTS], 1), 1, {"ai_act_role": {"text": "x"}}, "does not follow the record's ai_act_role"),
 ])
 def test_the_eu_framework_opens_with_the_institute(page, bodies, institute, fault):
     record = {"related_bodies": [{"id": f"b{k}", "kind": "ai_act_authority", "name": f"Authority {k}", "authority_roles": ["notifying"], "designation_state": "proposed"} for k in range(bodies)]}
     faults = framework_order_faults(framework_page(*page), record, institute)
     assert faults == [] if fault is None else len(faults) == 1 and fault in faults[0]
+
+
+def test_a_page_without_the_authorities_heading_is_seen():
+    record = {"status": "established", "eu_member": True, "related_bodies": [{**body, "kind": "ai_act_authority"} for body in AUTHORITIES]}
+    page = lambda heading: BeautifulSoup(f'<main><section id="coverage"><div class="state-part">{heading}{AUTHORITY_PAGE}</div></section></main>', "html.parser")  # noqa: E731
+    assert framework_order_faults(page("<h3>AI Act authorities</h3>"), record, None) == []
+    assert framework_order_faults(page(""), record, None) == ["the AI Act authorities on record have no heading on the page"]
+    closest = {**record, "status": "none_identified", "closest_body": {"body_id": "z"}, "related_bodies": [*record["related_bodies"], {"id": "z", "name": "Z", "kind": "ai_act_authority", "authority_roles": ["notifying"]}]}
+    assert framework_order_faults(page("<h3>AI Act authorities</h3>"), closest, None) == []  # the closest body has its own place
+    assert len(framework_order_faults(page(""), closest, None)) == 1
 
 
 ROW = '<main><section id="does"><details><summary>More evidence (2)</summary>{}</details></section></main>'
@@ -379,26 +388,64 @@ def named(body, source, text="A decree names it."):
     return f'<p class="designation-note" data-authority-note="{body}">{text}<span class="cites"><a class="cn" data-source-id="{source}">1</a></span></p>'
 
 
-def role_lines(first="", second="", elsewhere="", above=""):
-    """x and y hold the first role, x and z the second."""
-    held = lambda *bodies: "".join(f'<span class="authority" data-authority="{body}">{body}</span>' for body in bodies)  # noqa: E731
-    return f'<ul class="authority-roles"><li>{above}{held("x", "y")}{first}</li><li>{held("x", "z")}{second}</li></ul><section id="news">{elsewhere}</section>'
+def role_lines(x="", y="", x2="", z="", elsewhere=""):
+    """x and y hold the first role, x and z the second; each body's line holds what is given for it."""
+    line = lambda body, after: f'<li><span class="authority" data-authority="{body}">{body}</span>{after}</li>'  # noqa: E731
+    return f'<ul class="authority-roles"><li data-role="single_point_of_contact"><ul>{line("x", x)}{line("y", y)}</ul></li><li data-role="market_surveillance"><ul>{line("x", x2)}{line("z", z)}</ul></li></ul><section id="news">{elsewhere}</section>'
 
 
 @pytest.mark.parametrize(("page", "right"), [
-    (role_lines(named("x", "s") + named("y", "t")), True),  # one wording, two sources
-    (role_lines(named("x", "t") + named("y", "s")), False), (role_lines(named("x", "s")), False), (role_lines(named("x", "s") + named("y", "t", "It names it.")), False),
-    (role_lines(named("x", "s") + named("y", "t"), elsewhere=named("y", "t")), False),  # a copy elsewhere
-    (role_lines(named("x", "s") + named("y", "t"), named("z", "s")), False),  # a note the record does not have
-    (role_lines(named("y", "t"), named("x", "s")), False),  # under the second line that names its body
-    (role_lines(named("x", "s"), named("y", "t")), False),  # under a line that does not name it
+    (role_lines(named("x", "s"), named("y", "t")), True),  # one wording, two sources
+    (role_lines(named("x", "t"), named("y", "s")), False), (role_lines(named("x", "s")), False), (role_lines(named("x", "s"), named("y", "t", "It names it.")), False),
+    (role_lines(named("x", "s"), named("y", "t"), elsewhere=named("y", "t")), False),  # a copy elsewhere
+    (role_lines(named("x", "s"), named("y", "t"), elsewhere=named("y", "t").replace("<p ", "<span ").replace("</p>", "</span>")), False),  # whatever its element
+    (role_lines(named("x", "s"), named("y", "t"), z=named("z", "s")), False),  # a note the record does not have
+    (role_lines(y=named("y", "t"), x2=named("x", "s")), False),  # under its body's name in the second role
+    (role_lines(named("y", "t"), named("x", "s")), False),  # under another body's name
     (role_lines(named("x", "s"), elsewhere=named("y", "t")), False),  # in another section
-    (role_lines(named("y", "t"), above=named("x", "s")), False),  # in the right line, above its names
 ])
 def test_every_designation_note_stands_once_under_its_first_role_line(page, right):
     bodies = [{"id": body, "kind": "ai_act_authority", "designation_note": "A decree names it.", "citations": {"designation_note": [source]}} for body, source in (("x", "s"), ("y", "t"))]
     record = {"id": "FR", "status": "established", "related_bodies": [*bodies, {"id": "z", "kind": "ai_act_authority"}]}
     assert (designation_note_faults(BeautifulSoup(f"<main>{page}</main>", "html.parser"), record) == []) == right
+
+
+def cited(*ids):
+    return '<span class="cites">' + "".join(f'<a class="cn" data-source-id="{s}">1</a>' for s in ids) + "</span>"
+
+
+def authority_list(*roles):
+    """Roles as (code, heading with its marks, [(body, text with its marks)])."""
+    lines = lambda held: "".join(f'<li><span class="authority" data-authority="{body}">{text}</span></li>' for body, text in held)  # noqa: E731
+    return '<ul class="authority-roles">' + "".join(f'<li data-role="{role}"><p class="authority-head">{head}</p><ul class="authority-list">{lines(held)}</ul></li>' for role, head, held in roles) + "</ul>"
+
+
+AUTHORITIES = [
+    {"id": "a", "name": "Agency (AG)", "authority_roles": ["single_point_of_contact", "market_surveillance"], "designation_state": "designated", "designation_basis": "law", "source_ids": ["s1", "s2"], "designation_note": "most bans", "citations": {"designation_note": ["s2"]}},
+    {"id": "b", "name": "Bank", "authority_roles": ["market_surveillance"], "designation_state": "designated", "designation_basis": "decree", "source_ids": ["s1"]},
+    {"id": "c", "name": "Council", "authority_roles": ["market_surveillance"], "designation_state": "designated", "designation_basis": "decree", "source_ids": ["s1"], "designation_note": "AI in insurance", "citations": {"designation_note": ["s1"]}},
+]
+AUTHORITY_PAGE = authority_list(("single_point_of_contact", "Single point of contact (designated by law)" + cited("s1", "s2"), [("a", "Agency (AG)")]),
+                                ("market_surveillance", "Market-surveillance authorities (designated by decree)" + cited("s1"),
+                                 [("a", "Agency (AG) (designated by law): most bans" + cited("s2")), ("b", "Bank"), ("c", "Council: AI in insurance" + cited("s1"))]))
+
+
+@pytest.mark.parametrize(("old", "new"), [
+    ("", ""),
+    ("authorities (designated by decree)", "authorities (designated by law)"),  # not the commonest
+    ("Agency (AG) (designated by law): most", "Agency (AG): most"), ("Bank<", "Bank (designated by decree)<"),
+    (">Agency (AG)<", ">AG<"), (">Agency (AG)<", ">Agency (AG): most bans<"),  # in full; what it covers once
+    ("Council: AI in insurance", "Council"), ("most bans" + cited("s2"), "most bans" + cited("s1")), ("most bans" + cited("s2"), "most bans"),
+    ("decree)" + cited("s1"), "decree)"),  # the shared source is the heading's
+    ("Bank</span></li><li>", "Bank</span>"),  # two on one line
+    ("</ul></li></ul>", '</ul><span class="authority" data-authority="b">Bank</span></li></ul>'),  # one beside the lines
+    ("Bank</span></li>", "Bank</span> (proposed)</li>"), ("</p><ul", "</p>Not all named.<ul"),  # words beside the names
+    ('<li><span class="authority" data-authority="b">Bank</span></li>', ""),
+])
+def test_a_state_pages_authorities_are_the_records_line_by_line(old, new):
+    assert old in AUTHORITY_PAGE
+    faults = state_authority_faults(BeautifulSoup(f"<div>{AUTHORITY_PAGE.replace(old, new, 1)}</div>", "html.parser"), AUTHORITIES)
+    assert (faults == []) == (old == new), faults
 
 
 def test_each_agreement_says_what_its_own_date_is():

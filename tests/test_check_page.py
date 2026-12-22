@@ -1041,6 +1041,7 @@ def test_a_role_with_two_designations_gives_each_after_its_bodies():
     assert any("does not say it is designated by decree" in e for e in faults("ACN,", "Bank,", "Insurer", status="designated by law"))
     assert any("does not say" in e for e in faults("ACN,", "Bank,", "Insurer"))
     assert any("again after 'Bank (designated by decree),'" in e for e in faults("ACN,", "Bank (designated by decree),", "Insurer", status="designated by law"))
+    assert faults("ACN,", "Bank,", "Insurer", status='designated by <span class="nobr-run">law</span>') == faults("ACN,", "Bank,", "Insurer", status="designated by law")  # words kept together
     bodies[0]["source_ids"] = []  # the bodies' sources differ, so the line's last mark no longer serves them all
     assert any("'Bank' lacks citation marks" in e for e in faults("ACN (designated by law);", "Bank,", "Insurer (designated by decree)"))
     assert any("shows 'ACNX,'" in e for e in faults("ACNX,", "Bank,", "Insurer (designated by decree)"))

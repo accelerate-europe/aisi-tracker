@@ -7513,7 +7513,7 @@ def check_evidence_views(browser, base_url: str, data: dict) -> list[str]:
             if shown != path:
                 state.goto(urljoin(base_url, path), wait_until="load")
                 shown = path
-            row = evidence_views(state, f"#fn-{code}", [".work-head .ev-status", ".work-body > .fn-claim:first-child .claim-text"])
+            row = evidence_views(state, f"#fn-{code}", [".work-head .ev-status", ".work-body > .ev-line:first-child .claim-text"])
             date = expected_short_date(function, quotes)
             marked = next((c["id"] for c in institute.get("claims", []) if c.get("lead") and c["id"] in function["claim_ids"]), None)
             # The grid tells the assigning text or the newest work, the state's page its marked example, else the newest work (owner, 22 Dec 2026).
@@ -10341,7 +10341,8 @@ def authority_role_faults(scope, bodies: list[dict]) -> list[str]:
         plain = copy.copy(line)
         for cites in plain.select(".cites"):
             cites.decompose()
-        head = re.fullmatch(r" \((.+)\): ", plain.select_one(".authority-role").next_sibling or "")
+        between = itertools.takewhile(lambda node: not isinstance(node, Tag) or "authority" not in node.get("class", []), plain.select_one(".authority-role").next_siblings)
+        head = re.fullmatch(r" \((.+)\): ", "".join(node.get_text() for node in between))  # a date in it is wrapped
         texts, said, status = [" ".join(body.get_text().split()) for body in plain.select(".authority")], {}, head and head[1]
         for body, text in reversed(list(zip(named, texts, strict=True))):  # a status after a body holds for the bodies before it up to the one before
             own = re.search(r" \((designated by [^()]+|proposed[^()]*|designation not found)\)[;,]?$", text)
@@ -10363,6 +10364,64 @@ def authority_role_faults(scope, bodies: list[dict]) -> list[str]:
             if missing := set(b.get("display", {}).get("source_links", b.get("source_ids", []))) - marked:
                 faults.append(f"{label}: {b.get('name_en') or b['name']!r} lacks citation marks for {sorted(missing)}")
     return faults
+
+
+def state_authority_faults(scope, bodies: list[dict]) -> list[str]:
+    """A state page's AI Act authorities (owner, 22 Dec 2026), the whole list as the record gives it: a heading per role with the commonest
+    designation and the sources all its bodies share; under it one line per body with its full name, a designation only where it is another,
+    what it covers in one role (cover_role), and its further sources."""
+    def designation(b):
+        if b.get("designation_state") == "designated":
+            return "designated by " + (b.get("designation_basis") or "an act").replace("_", " ")
+        step = b.get("designation_step")
+        return ("proposed" + (f", {step['text']} on {expected_date(step['date'])}" if step else "")) if b.get("designation_state") == "proposed" else "designation not found"
+    marks = lambda node: {a.get("data-source-id") for a in node.select("a.cn")} if node is not None else None  # noqa: E731
+    want = []
+    for role, labels in AUTHORITY_ROLES.items():
+        held = sorted((b for b in bodies if (role in (b.get("authority_roles") or []) if role else not b.get("authority_roles"))), key=authority_key)
+        if not held:
+            continue
+        links = {b["id"]: set(b.get("display", {}).get("source_links", b.get("source_ids", []))) for b in held}
+        shared, most = set.intersection(*links.values()), Counter(designation(b) for b in held).most_common(1)[0][0]
+        lines = []
+        for b in held:
+            covers = b.get("designation_note") if cover_role(b) == role and not is_sentence(b.get("designation_note", ".")) else None
+            text = (b.get("name_en") or b["name"]) + (f" ({designation(b)})" if designation(b) != most else "") + (f": {page_currency(covers)}" if covers else "")
+            lines.append((b["id"], " ".join(text.split()), links[b["id"]] - shared | set(citation_fields(b, ["designation_note"]) if covers else [])))
+        want.append((role, f"{labels[len(held) > 1]} ({most})", shared, lines))
+    shown = []
+    for part in scope.select(".authority-roles > li") if scope is not None else []:
+        head = part.select_one(":scope > .authority-head")
+        lines = [(one[0].get("data-authority"), plain_text(one[0]), marks(one[0])) if len(one := line.select(".authority")) == 1 else ("not one body on the line", line.get_text(), set())
+                 for line in part.select(":scope > .authority-list > li")]
+        shown.append((part.get("data-role"), plain_text(head) if head else "", marks(head), lines))
+    if len(shown) != len(want):
+        return [f"AI Act authorities have the roles {[role for role, *_ in shown]}, the record {[role for role, *_ in want]}"]
+    named, on_lines = (len(scope.select(chosen)) if scope is not None else 0 for chosen in (".authority", ".authority-roles > li > .authority-list > li .authority"))
+    faults = [f"{named - on_lines} AI Act authorities are named outside the lines of their role"] if named != on_lines else []
+    squeezed = lambda text: "".join(text.split())  # noqa: E731
+    for part, (*got, got_lines), (*due, due_lines) in zip(scope.select(".authority-roles > li") if scope is not None else [], shown, want, strict=True):
+        whole = BeautifulSoup(str(part), "html.parser")
+        for extra in whole.select(".cites, .designation-note"):
+            if "cites" in extra.get("class", []) or extra.find_parent(class_="authority") is None:  # designation_note_faults reads the notes outside a line
+                extra.extract()
+        if got == due and got_lines == due_lines and squeezed(plain_text(whole)) != squeezed(due[1] + "".join(text for _, text, _ in due_lines)):
+            faults.append(f"{due[1]}: the role as a whole reads {plain_text(whole)!r}")
+        if got != due:
+            faults.append(f"an AI Act role reads {got}, the record gives {due}")
+        if got_lines != due_lines:
+            faults.append(f"{due[1]}: " + (next((f"a line reads {g}, the record gives {d}" for g, d in zip(got_lines, due_lines) if g != d), None) or f"it has {len(got_lines)} bodies, the record {len(due_lines)}"))
+    return faults
+
+
+def is_sentence(note: str) -> bool:
+    """A designation_note in full sentences is about the designation itself; a phrase says what the body covers."""
+    return note[-1:] in (".", "!", "?")
+
+
+def cover_role(body: dict) -> str:
+    """The role in which a line says what the body covers: market surveillance, else notifying, else its first."""
+    return next((role for role in ("market_surveillance", "notifying", *AUTHORITY_ROLES) if role in (body.get("authority_roles") or [])), "")
 
 
 STATUS_NOTE_WORDS = 30  # owner, 14 Dec 2026: one line under the status
@@ -17066,7 +17125,7 @@ def finding_section_repeats(soup) -> list[str]:
         return []
     said = sentences(finding)
     faults = [f"Finding repeats {sorted(said & sentences(entry))[0]!r} from {entry.find_parent('section')['id']}"
-              for entry in soup.select("main .setup-steps .step-body > .running-text, main #news .development-text, main #outputs .publication-title")
+              for entry in soup.select("main .setup-steps .step-body > .running-text:not(.development-text), main :is(#news, .setup-steps) .development-text, main #outputs .publication-title")
               if said & sentences(entry)]
     return faults[:3]
 
@@ -17143,23 +17202,30 @@ def evidence_fold_faults(soup) -> list[str]:
 
 def framework_order_faults(soup, record: dict, institute: dict | None) -> list[str]:
     """State pages (owner, 18 Dec 2026): EU framework gives the institute's relations first, then every recorded AI Act authority by
-    role (authority_role_faults); EU status is a row only where nothing else is there. On a page with the table of who does what they
+    role (state_authority_faults); EU status is a row only where nothing else is there. On a page with the table of who does what they
     stand under it (owner, 22 Dec 2026)."""
-    heading = next((h for h in soup.select("main #coverage h3") if h.get_text(strip=True) == "EU framework"), None)
-    section = soup.select_one("main #framework") or (heading and heading.parent)
+    said = lambda h: " ".join(h.get_text().split())  # noqa: E731
+    headings = [h for h in soup.select("main #coverage h3, main #framework h3") if said(h) in ("EU framework", "AI Act authorities")]
+    section = soup.select_one("main #framework") or (headings and headings[0].parent)
+    closest = (record.get("closest_body") or {}).get("body_id") if record.get("status") == "none_identified" else None  # it has its own place, not a role line
+    bodies = [body for body in record.get("related_bodies") or [] if body.get("kind") == "ai_act_authority" and body.get("id") != closest]
     if not section:
-        return []
+        return ["the AI Act authorities on record have no heading on the page"] if bodies and record.get("eu_member") and (record.get("status") != "none_identified" or soup.select_one("main #coverage")) else []  # without the table they stand in Related bodies (state_body_faults)
     rows = {row["data-row"]: row for row in section.select(".row[data-row]")}
-    authorities = rows.get("AI Act authorities")
-    bodies = [body for body in record.get("related_bodies") or [] if body.get("kind") == "ai_act_authority"]
+    named = next((h for h in headings if said(h) == "AI Act authorities"), None)
+    authorities = named and named.parent  # the list under the one heading every member state's page has
+    if "EU status" in rows and (len(rows) > 1 or named):
+        return ["EU status is a row beside others"]
     if list(rows) == ["EU status"]:
-        return authority_role_faults(authorities, bodies) if bodies else []
+        return state_authority_faults(authorities, bodies) if bodies else []
+    if named and any(row in rows.values() for row in named.find_all_next(class_="row")):
+        return ["the AI Act authorities stand before the institute's own relations"]
     faults = [] if list(rows) == [label for label in FRAMEWORK_ORDER if label in rows] else [f"EU framework's rows read {list(rows)}, not in the order {FRAMEWORK_ORDER}"]
     for label, field in (("Role under the AI Act", "ai_act_role"), ("Link to AI Act authorities", "eu_position")):
         if (label in rows) != bool((institute or {}).get(field)):
             faults.append(f"EU framework's row {label!r} does not follow the record's {field}")
     if bodies or authorities is not None:
-        faults += authority_role_faults(authorities, bodies)
+        faults += state_authority_faults(authorities, bodies)
     return faults
 
 
@@ -17229,12 +17295,14 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
     if len(soup.select("main #coverage .who-box button.who-toggle")) != 1:
         faults.append("the table has no one button for its peer column")
     legend = " ".join(words(n) for n in soup.select("main #coverage > .who-legend, main #coverage .state-part > .who-legend"))
-    if any(word not in legend for word in ("Active", "Assigned", "Not found", *(["Pending law"] if any("pending_law" in c for c in cells.values()) else []))):
+    if any(word not in legend for word in ("Active", "Assigned", "Not found", *(["Pending law"] if any("pending_law" in c for c in cells.values()) else []), *(["\u2013: another body"] if table.select("td.who-institute > .who-none:not(.who-status)") else []))):
         faults.append(f"the legend reads {legend!r}")
     groups = list(dict.fromkeys(v.get("group") for v in vocab.values()))
     want_rows = sorted(cells, key=lambda code: (groups.index(vocab[code].get("group")), list(vocab).index(code)))
     if [row["data-code"] for row in rows] != want_rows:
         faults.append(f"the table's rows are {[row['data-code'] for row in rows]}, the cells {want_rows}")
+    if table.select("details.quote"):
+        faults.append("a cell has a quotation: its source number leads to the source (owner, 22 Dec 2026)")
     for row in rows:
         if (cell := cells.get(code := row["data-code"])) is None:
             continue
@@ -17271,8 +17339,6 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
                     sentence(f"{code}: {name}", told, want, citation_fields(body, ["note"]) if body.get("note") else citation_fields(claim, ["text"]))
                 elif sources(node) != sorted(citation_fields(body, ["name"])) or not sources(node):
                     faults.append(f"{code}: {name} cites {sources(node)}, the record {sorted(citation_fields(body, ['name']))}")
-                if claim and [q.get("data-quote-claim") for q in (told.select("details.quote") if told is not None else [])] != [claim["id"]]:
-                    faults.append(f"{code}: {name} stands without the quotation of {claim['id']}")
         for col, holder, kept in (("institute", institute, own.get(code) not in EV_WORDS), ("office", office, bool(roles))):
             told = [words(p) for p in parts[col].select(".fn-own-note, .fn-office-note")] if col in parts else []
             if told != (want := [" ".join(page_currency(n["text"]).split()) for n in (holder or {}).get("function_notes", []) if col in parts and kept and n["code"] == code]):
@@ -17383,19 +17449,16 @@ def agreement_date_faults(soup, institute: dict | None) -> list[str]:
 
 
 def designation_note_faults(soup, record: dict) -> list[str]:
-    """State pages: the notes on AI Act authorities' designations that stand on the page are the record's, each once, with its text and its sources,
-    in the first role line that names its body and after all its names."""
+    """State pages: a designation_note in sentences stands once, with its text and its sources, under its body's name in the first role that
+    has it. One that says what the body covers is part of the body's line (state_authority_faults)."""
     closest = (record.get("closest_body") or {}).get("body_id") if record["status"] == "none_identified" else None  # it has its own place, not a role line
     want = sorted((body["id"], " ".join(page_currency(body["designation_note"]).split()), sorted(citation_fields(body, ["designation_note"]))) for body in record.get("related_bodies", [])
-                  if body["kind"] == "ai_act_authority" and body.get("designation_note") and body["id"] != closest)
-    shown = sorted((note.get("data-authority-note", ""), plain_text(note), sorted({a.get("data-source-id") for a in note.select("a.cn")})) for note in soup.select(".designation-note"))
-    first = {body: soup.select_one(f'.authority-roles > li:has(.authority[data-authority="{body}"])') for body, _, _ in want}
-    astray = []
-    for note in soup.select(".designation-note[data-authority-note]"):
-        line, later = note.find_parent("li"), note.find_next(class_="authority")
-        if line is None or line is not first.get(note["data-authority-note"]) or later and later.find_parent("li") is line:
-            astray.append(note["data-authority-note"])
-    return ([] if shown == want else [f"designation notes on the page {shown}, in the record {want}"]) + [f"the designation note of {body} is not under the first role line that names it" for body in astray]
+                  if body["kind"] == "ai_act_authority" and is_sentence(body.get("designation_note", "")) and body["id"] != closest)
+    notes = [note for note in soup.select(".designation-note") if note.find_parent(class_="authority") is None]  # those in a line are compared with it
+    shown = sorted((note.get("data-authority-note", ""), plain_text(note), sorted({a.get("data-source-id") for a in note.select("a.cn")})) for note in notes)
+    astray = [note["data-authority-note"] for note in notes if note.find_previous_sibling(class_="authority") is None
+              or note.find_previous_sibling(class_="authority") is not soup.select_one(f'.authority-roles .authority[data-authority="{note["data-authority-note"]}"]')]
+    return ([] if shown == want else [f"designation notes on the page {shown}, in the record {want}"]) + [f"the designation note of {body} is not under its name in the first role that has it" for body in astray]
 
 
 def function_note_faults(soup, record: dict, institute: dict | None, office: dict | None, vocab: dict) -> list[str]:
@@ -17725,6 +17788,13 @@ STATE_NAME_CASES = ("text on the head", "text on does", "text on funding")
 CLOSEST_STAGES = {"planned": "planned", "proposed": "proposed", "under_study": "under study"}
 
 
+def told_in_table(record: dict, claim: dict) -> bool:
+    """The table of who does what gives this claim, or another sentence on the same body and function."""
+    return claim["id"] in {b.get("claim_id") for b in table_entries(record)} or any(
+        b.get("body_id") == claim.get("body_id") and (b.get("note") or b.get("claim_id"))
+        for cell in record.get("function_coverage", {}).get("cells", []) if cell["code"] == claim["code"] for b in (*cell["bodies"], *cell.get("sector_bodies", [])))
+
+
 def table_entries(record: dict) -> list[dict]:
     """The bodies the table of who does what names, one entry for each row that names them."""
     return [b for cell in record.get("function_coverage", {}).get("cells", []) for b in (*cell["bodies"], *cell.get("sector_bodies", []))]
@@ -17741,7 +17811,7 @@ def body_groups_expected(record: dict) -> tuple[list[tuple[str, list[dict]]], di
     # The table of who does what has said a body's name and the sentence of its row; only what it does not say stands here (owner, 22 Dec 2026).
     entries = table_entries(record)
     in_table, with_sentence = {b.get("body_id") for b in entries}, {b.get("body_id") for b in entries if b.get("claim_id") or b.get("note")}
-    told = {c.get("body_id") for c in record.get("claims", []) if c["kind"] == "function" and c is not lead and c["id"] not in {b.get("claim_id") for b in entries}}
+    told = {c.get("body_id") for c in record.get("claims", []) if c["kind"] == "function" and c is not lead and not told_in_table(record, c)}
     authorities = sorted((b for b in others if b["kind"] == "ai_act_authority"), key=authority_key)
     rest = [b for b in others if b["kind"] != "ai_act_authority" and (b["id"] not in in_table or b["id"] in told or not migrated and b.get("role") and b["id"] not in with_sentence)]
     groups = [("closest", [closest])] if closest else []
@@ -17776,8 +17846,7 @@ def state_body_faults(soup, record: dict, data: dict, tested: Counter) -> list[s
     shown.sort(key=lambda pair: order.index(pair[0]))
     if closest and (shown[0][1].find_parent("section").get("id") != ("bodies" if reason else "why")):
         errors.append("the closest body does not stand in No institute, or with the related bodies beside a written reason")
-    tabled = {b.get("claim_id") for b in table_entries(record)}
-    expected_claims = [c for c in claims if c is lead or c["kind"] == "function" and c["id"] not in tabled and c.get("body_id") in {b.get("body_id", b.get("id")) for _, group in wanted for b in group}]
+    expected_claims = [c for c in claims if c is lead or c["kind"] == "function" and not told_in_table(record, c) and c.get("body_id") in {b.get("body_id", b.get("id")) for _, group in wanted for b in group}]
     developments = [c for c in claims if c["kind"] == "development" and not c.get("expired")]
     if reason:  # it has said what the development does: only the quotation stands under it
         if (quoted := [n.get("data-quote-claim") for n in soup.select("main #why .reason-quote > details.quote")]) != [c["id"] for c in developments]:
@@ -17801,7 +17870,7 @@ def state_body_faults(soup, record: dict, data: dict, tested: Counter) -> list[s
             errors.append(f"the {key} group's label is missing or one too many")
         items = [li for li in group.select("li") if not li.find_parent(class_="authority-roles")]
         if key == "authorities":
-            errors += authority_role_faults(group, [b for b in record["related_bodies"] if b["kind"] == "ai_act_authority" and b["id"] != (closest or {}).get("body_id")])
+            errors += state_authority_faults(group, [b for b in record["related_bodies"] if b["kind"] == "ai_act_authority" and b["id"] != (closest or {}).get("body_id")])
         if key == "closest":
             tested["closest body in the finding" if said else "closest body"] += 1
             errors += closest_body_faults(soup, group, closest, said, data["dataset"], tested)
@@ -17866,8 +17935,7 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
     stage_line = [f"It is {stage} and not yet set up."] if stage else []
     tested["stage"] += bool(stage)
     if migrated:
-        tabled = {b.get("claim_id") for b in table_entries(record)}
-        own = [c for c in record["claims"] if c["kind"] == "function" and c.get("body_id") == body_id and c is not lead and c["id"] not in tabled]
+        own = [c for c in record["claims"] if c["kind"] == "function" and c.get("body_id") == body_id and c is not lead and not told_in_table(record, c)]
         roles = [straight(" ".join(page_currency(c["text"]).split())) for c in own]
         due = stage_line + roles if body.get("active_in") else roles + stage_line
         if [n["data-claim-id"] for n in li.select(".claim")] != [c["id"] for c in own]:
@@ -18088,7 +18156,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
                       + evidence_status_faults(soup, institute, function_quotes(data) if institute else {})):
             problem(fault)
         # A News line that refers back to Publications leads to that entry (owner, 16 Dec 2026, item 28: "Keep, refer back").
-        for link in soup.select("main #news a[href^='#output-']"):
+        for link in soup.select("main :is(#news, .setup-steps) a[href^='#output-']"):
             target = soup.find(id=link["href"][1:])
             if target is None or not target.find_parent(id="outputs"):
                 problem(f"News refers to {link['href']}, which is no Publications entry on the page")
@@ -18103,13 +18171,17 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             wrappers = li.select(":scope > .step-mark")
             icons = wrappers[0].select(":scope > i.sw, :scope > i.step-dot") if len(wrappers) == 1 else []
             return next((c for c in icons[0].get("class", []) if c.startswith("st-")), "dot") if len(icons) == 1 and len(wrappers[0].find_all(True, recursive=False)) == 1 else None
-        shown = [step_mark(li) for li in soup.select("main .setup-steps > li")]
+        lines = soup.select("main .setup-steps > li")
+        acts = [li for li in lines if not li.select_one(".development-row")]  # the rest are news lines in their place by date, which set no status
+        if any(step_mark(li) != "dot" for li in lines if li not in acts):
+            problem("a news line in the Timeline has a status mark")
+        shown = [step_mark(li) for li in acts]
         steps = listed.get(record["id"], {}).get("steps", [])
         if shown and (None in shown or shown[: len(steps)] != ["st-" + s["status"] for s in steps] or any(m != "dot" for m in shown[len(steps):])):  # the dated next step, not yet taken, keeps a dot  # a page without the step list gives its acts in News
             problem(f"timeline marks {shown} differ from the status in effect after each step")
         # A date that is not the day of the act says so (date_basis): "By 30 Sep 2026" on a step, "Signed by 5 May 2026" on an agreement.
         events = {e["id"]: e for e in record.get("timeline", [])}
-        dates = [li.select_one(".development-date").get_text() for li in soup.select("main .setup-steps > li")][: len(steps)]
+        dates = [li.select_one(".development-date").get_text() for li in acts][: len(steps)]
         if shown and dates != (wanted_dates := [dated_words(events[s["id"]]) for s in steps]):
             problem(f"timeline dates {dates} differ from the events' {wanted_dates}")
         for fault in agreement_date_faults(soup, institute):
@@ -18117,8 +18189,16 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         # Owner, 14 Dec 2026: every state's page lists its developments, with or without an institute record; agreements
         # stand under Partners and networks instead (owner, 15 Dec 2026).
         developments = [" ".join(group["events"]) for group in listed.get(record["id"], {}).get("developments", [])]
-        if [row.get("data-events", "") for row in soup.select("main #news .development-row")] != developments:
-            problem(f"the News section must list the state's {len(developments)} developments, newest first")
+        # A page with a Timeline has them there, each in its place by date, and no News section (owner, 22 Dec 2026).
+        if [row.get("data-events", "") for row in soup.select("main #news .development-row" if not lines else "main .setup-steps .development-row")] != (developments[::-1] if lines else developments):
+            problem(f"the page must list the state's {len(developments)} developments, in the Timeline by date or else in News, newest first")
+        if lines and developments:
+            groups = [(group["date"], " ".join(group["events"])) for group in listed[record["id"]]["developments"]]
+            due = [key for _, key in sorted([(s["date"], s["id"]) for s in steps] + groups[::-1], key=lambda pair: pair[0])]
+            if [(li.select_one(".development-row") or {}).get("data-events") or li.get("data-event") for li in lines][: len(due)] != due:
+                problem("the Timeline's news lines do not stand in their place by date")
+            if soup.select("main section#news") or [li.get("id") for li in lines if li not in acts][:1] != ["news"] or len(soup.select("#news")) != 1:
+                problem("the address of News does not lead to its first line in the Timeline")
         for row in finding_rows(soup):
             if fault := finding_repeat_fault(row, record):
                 problem(fault)

@@ -233,11 +233,11 @@ def test_shape_fails(lead, name):
     assert schema_errors(d)
 
 
-def test_institute_claims_have_no_development_or_lead(dataset):
+def test_an_institute_has_no_development_and_may_mark_the_example_of_a_function(dataset):
     d = copy.deepcopy(dataset)
     d["institutes"][0]["claims"] = [{"id": DEVELOPMENT, "kind": "development", "code": "testing_duty", "date": "2026-03-05",
                                      "act": "the government adopted it", "text": "plans tests", "source_ids": ["gb-source"]}]
     assert schema_errors(d)
     d["institutes"][0]["claims"] = [{"id": LEAD, "kind": "function", "code": "research", "basis": "activity", "lead": True,
                                      "text": "It says it does \"research\".", "source_ids": ["gb-source"]}]
-    assert schema_errors(d)
+    assert not schema_errors(d)

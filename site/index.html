@@ -2891,7 +2891,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // On a state's page a claim the table of functions gives stands there alone (coverageClaims), and a body it names is not listed again.
   function coverageEntries(j) { return !STATE_PAGES || !j.function_coverage ? [] : j.function_coverage.cells.reduce(function (all, cell) { return all.concat(cell.bodies, cell.sector_bodies || []); }, []); }
-  function bodyClaims(j, id) { var told = coverageEntries(j).map(function (b) { return b.claim_id; }); return (j.claims || []).filter(function (c) { return c.kind === "function" && c.body_id === id && c !== shownLead(j) && told.indexOf(c.id) < 0; }); }
+  function bodyClaims(j, id) { // on a state's page only what the table of who does what does not tell of the body: neither its claims there nor another one on the same function
+    var told = coverageEntries(j).map(function (b) { return b.claim_id; }), at = !STATE_PAGES || !j.function_coverage ? [] : j.function_coverage.cells.filter(function (cell) { return cell.bodies.concat(cell.sector_bodies || []).some(function (b) { return b.body_id === id && (b.note || b.claim_id); }); }).map(function (cell) { return cell.code; });
+    return (j.claims || []).filter(function (c) { return c.kind === "function" && c.body_id === id && c !== shownLead(j) && told.indexOf(c.id) < 0 && at.indexOf(c.code) < 0; });
+  }
   // summaries.pattern_2 includes the stage whenever a migrated summary names the closest body.
   function closestBodyInSummary(j) { return !reasonForSummary(j) && !!(j.closest_body && "claims" in j && (j.summary || "").indexOf(j.closest_body.name) >= 0); }
   // Without a closest body or a development, the finding leads with the state's first AI Act authority and gives its roles and
@@ -3424,6 +3427,26 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var shown = GLOSSARY[label] ? document.createTextNode(label) : term(label, name); /* a glossary term is marked at its first use on the page (Tooltip cues) */ if (!STATE_PAGES || !b.website) return shown;
     var a = el("a", "standalone"); a.appendChild(shown); a.href = b.website; a.rel = "noopener"; return a;
   }
+  // A state's page (owner, 22 Dec 2026): the role as a small heading, then one body per line under its full name. The heading gives the
+  // commonest designation and the sources all its bodies share; a line gives a designation of its own and further sources. A designation_note
+  // without a full stop says what the body covers and follows its name, once: in market surveillance where it has that role, else as a
+  // notifying authority, else in its first role. A note in sentences is about the designation itself and stands under the body's first line.
+  function isSentence(text) { return /[.!?]$/.test(text); }
+  function coverRole(b) { var roles = b.authority_roles || []; return ["market_surveillance", "notifying"].concat(ROLE_ORDER).filter(function (r) { return roles.indexOf(r) >= 0; })[0] || ""; }
+  function authorityLines(li, title, role, held, runs, cite) {
+    var head = el("p", "authority-head"), list = el("ul", "authority-list"), all = held[0].display.source_links.filter(function (id) { return held.every(function (b) { return b.display.source_links.indexOf(id) >= 0; }); });
+    var most = runs.reduce(function (a, b) { return b.bodies.length > a.bodies.length ? b : a; });
+    head.appendChild(title); head.appendChild(document.createTextNode(" (" + most.status + ")")); if (all.length) head.appendChild(cite(all)); list.setAttribute("role", "list"); li.appendChild(head); li.appendChild(list);
+    held.forEach(function (b) {
+      var line = el("li"), body = el("span", "authority"), run = runs.find(function (r) { return r.bodies.indexOf(b) >= 0; }), ids = b.display.source_links.filter(function (id) { return all.indexOf(id) < 0; });
+      body.dataset.authority = b.id; body.appendChild(bodyLink(b.name_en || b.name, b.website)); if (run !== most) body.appendChild(document.createTextNode(" (" + run.status + ")"));
+      if (b.designation_note && !isSentence(b.designation_note) && role === coverRole(b)) {
+        var own = fieldCitations(b, ["designation_note"]), covers = el("span", "designation-note", prose(b.designation_note)); covers.dataset.authorityNote = b.id;
+        covers.appendChild(cite(own.concat(ids.filter(function (id) { return own.indexOf(id) < 0; })))); body.appendChild(document.createTextNode(": ")); body.appendChild(covers);
+      } else if (ids.length) body.appendChild(cite(ids));
+      line.appendChild(body); list.appendChild(line);
+    });
+  }
   function authorityRoles(acts, cite, display) {
     var list = el("ul", "authority-roles"), noted = []; list.setAttribute("role", "list");
     ROLE_ORDER.concat("").forEach(function (role) {
@@ -3432,9 +3455,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       held.forEach(function (b) { var status = authorityStatus(b, display.designation_bases), run = runs.find(function (x) { return x.status === status; }); if (run) run.bodies.push(b); else runs.push({ status: status, bodies: [b] }); });
       var comma = held.some(function (b) { return authorityLabel(b).indexOf(",") >= 0; }) ? ";" : ","; /* a name with a comma of its own needs the stronger mark */
       var ids = function (b) { return b.display.source_links; }, shared = held.every(function (b) { return ids(b).join() === ids(held[0]).join(); }), left = held.length;
-      li.dataset.role = role; li.appendChild(el("span", "authority-role", label.charAt(0).toUpperCase() + label.slice(1)));
-      li.appendChild(document.createTextNode((runs.length === 1 ? " (" + runs[0].status + ")" : "") + ": "));
-      runs.forEach(function (run) {
+      var title = el("span", "authority-role", label.charAt(0).toUpperCase() + label.slice(1)); li.dataset.role = role;
+      if (STATE_PAGES) authorityLines(li, title, role, held, runs, cite);
+      else li.appendChild(title), li.appendChild(document.createTextNode((runs.length === 1 ? " (" + runs[0].status + ")" : "") + ": "));
+      if (!STATE_PAGES) runs.forEach(function (run) {
         run.bodies.forEach(function (b, n) {
           var body = el("span", "authority"), end = n === run.bodies.length - 1; body.dataset.authority = b.id; body.appendChild(authorityName(b)); left -= 1;
           body.appendChild(document.createTextNode((end && runs.length > 1 ? " (" + run.status + ")" : "") + (!left ? "" : end ? ";" : comma)));
@@ -3442,10 +3466,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           li.appendChild(body); if (left) li.appendChild(document.createTextNode(" "));
         });
       });
-      // On a state's page, what the record says of a designation stands under the first line that names the body.
       if (STATE_PAGES) held.forEach(function (b) {
-        if (!b.designation_note || noted.indexOf(b.id) >= 0) return;
-        var note = el("p", "small running-text designation-note", prose(b.designation_note)); note.dataset.authorityNote = b.id; note.appendChild(cite(fieldCitations(b, ["designation_note"]))); li.appendChild(note); noted.push(b.id);
+        if (!b.designation_note || !isSentence(b.designation_note) || noted.indexOf(b.id) >= 0) return;
+        var note = el("p", "small running-text designation-note", prose(b.designation_note)); note.dataset.authorityNote = b.id; note.appendChild(cite(fieldCitations(b, ["designation_note"]))); li.querySelector('[data-authority="' + b.id + '"]').parentNode.appendChild(note); noted.push(b.id);
       });
       list.appendChild(li);
     });
@@ -3699,7 +3722,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     return fragment;
   }
-  function updateDateline(day, name, latest, first) { /* latest: the act was on or before the day; first: the title names a later version (date_basis) */
+  function updateDateline(day, name, latest, first) { /* latest: the act was on or before the day; first: the linked document is a later version (date_basis) */
     var label = el("div", "development-label");
     var date = el(day.length > 4 ? "time" : "span", "development-date", fmtDate(day)), clock = date; if (date.tagName === "TIME") date.setAttribute("datetime", day);
     if (first) { date.className = ""; clock = el("span", "development-date"); clock.appendChild(el("span", "date-basis", "First published ")); clock.appendChild(date); }
@@ -4101,8 +4124,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!preview) { item.classList.add("fn-claim"); item.dataset.claim = id; }
     return evLine(date, item, "ev-entry" + (id === row.lead ? " ev-lead" : "") + (preview ? " fn-preview" : "")); /* the lead is the one a hover shows */
   }
-  // The entry an institute's function opens with on its state's page: the sentence and its quotation, with no date, as the status line stands beside it.
-  function evFirst(id, cite) { var item = fnEntry(id, cite, false, true); item.classList.add("fn-claim"); item.dataset.claim = id; return item; }
   function evEntries(row, cite) {
     var day = function (id) { return entryDay(id).padEnd(10); }, out = [], earlier = null;
     var ids = row.claim_ids.slice().sort(function (a, b) { return day(a) < day(b) ? 1 : day(a) > day(b) ? -1 : 0; }), open = foldOpen(ids.length, 3);
@@ -4150,8 +4171,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       last.node.insertBefore(line, last.said);
       if (told && !last.said) {
         last.said = el("div", "who-said running-text fn-entry"); var sentence = last.said.appendChild(el("span", "claim-text", prose(told))); sentence.appendChild(cite(ids));
-        if (claim) { last.said.dataset.claimId = claim.id; } // its quotation stands under either sentence: it has no other home on the page
-        last.node.appendChild(last.said); if (claim) quoteOnSourceLine(quoteDisclosure(claim), last.said);
+        last.node.appendChild(last.said); // no quotation in the table (owner, 22 Dec 2026): the source number leads to the source
       }
     });
     return box;
@@ -4202,6 +4222,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var cols = fnColumns(vocab), drawn = cols.columns.filter(function (code) { return cells[code]; }), eu = R.J.EU, office = j.eu_member && eu && eu.institute_id && R.I[eu.institute_id];
     var roles = office && fnRows(office, cols.codes), own = inst && fnRows(inst, cols.codes), peers = whoPeers(R, cols.codes, examples), name = inst && (inst.short_name || inst.name_en || inst.name);
     var heads = (inst ? [{ key: "institute", label: name }] : []).concat([{ key: "other", label: inst ? "Other national bodies" : "In " + inState(j.name) }], office ? [{ key: "office", label: EU_ROLE.head, link: eu.page_path }] : [], [{ key: "peer", label: WHO.peer }]);
+    function elsewhere(code) { return !fnCoded(own[code].value) && (cells[code].bodies.length || roles && fnCoded(roles[code].value)); } // the institute has nothing, another column does
     var out = [], named = (inst ? [name, "other national bodies"] : ["national bodies"]).concat(office ? ["the EU AI Office"] : []), sub = andJoin(named);
     out.push(el("p", "who-sub", sub.charAt(0).toUpperCase() + sub.slice(1)));
     var opening = (j.eu_member ? eu : j).national_framework || []; opening = opening.filter(function (line) { return line.opening; });
@@ -4210,6 +4231,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     [["activity", "a public text reports the work"], ["mandate", ACTIVITY_WORDS.assignedBy]].forEach(function (k) { var one = el("span"); one.appendChild(whoWord(k[0])); one.appendChild(document.createTextNode(": " + k[1] + ".")); legend.appendChild(one); legend.appendChild(document.createTextNode(" ")); });
     var none = el("span"); none.appendChild(whoWord("not_found")); none.appendChild(document.createTextNode(": not found in public texts, which may not cover all of a body's work.")); legend.appendChild(none);
     if (drawn.some(function (code) { return cells[code].pending_law; })) { var wait = el("span"); wait.appendChild(whoWord("pending")); wait.appendChild(document.createTextNode(": a law not yet passed would give it the role.")); legend.appendChild(document.createTextNode(" ")); legend.appendChild(wait); }
+    if (own && drawn.some(function (code) { return elsewhere(code); })) { var dash = el("span"); dash.appendChild(el("span", "who-none", "\u2013")); dash.appendChild(document.createTextNode(": " + WHO.elsewhere.charAt(0).toLowerCase() + WHO.elsewhere.slice(1) + ".")); legend.appendChild(document.createTextNode(" ")); legend.appendChild(dash); }
     var method = el("a", null, STATE_WORDS.functionsMethod); method.href = "method.html#function-coverage"; legend.appendChild(document.createTextNode(" ")); legend.appendChild(method); out.push(legend);
     var box = el("div", "who-box"), tool = el("p", "who-tool"), button = el("button", "btn who-toggle", WHO.show); button.type = "button"; button.dataset.hide = WHO.hide; button.dataset.show = WHO.show; tool.appendChild(button); box.appendChild(tool);
     var table = el("table", "who-table who-n" + (heads.length - 1)), head = el("tr"), thead = el("thead", "quiet-links"); table.setAttribute("role", "table"); thead.setAttribute("role", "rowgroup"); head.setAttribute("role", "row");
@@ -4219,7 +4241,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var body = el("tbody"), lane = el("tr", "who-lane"); body.setAttribute("role", "rowgroup"); lane.setAttribute("role", "row"); lane.appendChild(th(group.head, "rowgroup")); heads.forEach(function (h) { var blank = el("td", "who-" + h.key); blank.setAttribute("role", "cell"); lane.appendChild(blank); }); body.appendChild(lane);
       group.codes.forEach(function (code) {
         var row = el("tr"), label = th("", "row"), mine = own && fnCoded(own[code].value); row.setAttribute("role", "row"); row.dataset.code = code; if (!mine) row.id = "fn-" + code; label.appendChild(term(vocab[code].label, vocab[code].definition)); row.appendChild(label);
-        var parts = { institute: function () { return whoInstitute(inst, own[code], cells[code].bodies.length || roles && fnCoded(roles[code].value), cite); }, other: function () { return whoNational(j, inst, cells[code], cite); }, office: function () { return whoOffice(office, roles[code], cite); }, peer: function () { return peers.cell(code); } };
+        var parts = { institute: function () { return whoInstitute(inst, own[code], elsewhere(code), cite); }, other: function () { return whoNational(j, inst, cells[code], cite); }, office: function () { return whoOffice(office, roles[code], cite); }, peer: function () { return peers.cell(code); } };
         heads.forEach(function (h) { var cell = el("td", "who-" + h.key); cell.setAttribute("role", "cell"); cell.dataset.col = h.key; cell.dataset.label = h.label; cell.append.apply(cell, Array.from(parts[h.key]().childNodes)); row.appendChild(cell); }); body.appendChild(row);
       });
       table.appendChild(body);
@@ -4270,8 +4292,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       group.codes.forEach(function (code) {
         var row = rows[code], lead = shownClaim(row), line = el("div", "work-row"), head = el("div", "work-head"), body = el("div", "work-body"); line.id = "fn-" + code; line.dataset.code = code;
         var label = el("p", "work-name"); label.appendChild(term(vocab[code].label, vocab[code].definition)); head.appendChild(label); head.appendChild(evStatus(row)); line.appendChild(head);
-        body.appendChild(evFirst(lead, cite));
-        if (code === "model_testing") body.appendChild(accessLine(i, m, cite));
+        body.appendChild(evEntryLine(row, lead, cite, false));
         (i.function_notes || []).filter(function (n) { return n.code === code; }).forEach(function (n) { var p = el("p", "running-text fn-own-note", prose(n.text)); p.appendChild(cite(fieldCitations(n, ["text"]))); body.appendChild(p); });
         var rest = Object.assign({}, row, { claim_ids: row.claim_ids.filter(function (id) { return id !== lead; }) });
         if (rest.claim_ids.length) {
@@ -4279,6 +4300,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           var day = function (id) { return entryDay(id).padEnd(10); };
           rest.claim_ids.sort(function (a, b) { return day(a) < day(b) ? 1 : day(a) > day(b) ? -1 : 0; }).forEach(function (id) { fold.appendChild(evEntryLine(row, id, cite, false)); }); if (fold !== body) body.appendChild(fold);
         }
+        if (code === "model_testing") body.appendChild(accessLine(i, m, cite));
         line.appendChild(body); box.appendChild(line);
       });
     });
@@ -4294,7 +4316,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var NAMED_LABEL = { renamed: "Renamed", predecessor: "Predecessor announced", first_name: "Named" };
   // Above STEPS_OPEN steps the Timeline opens on the latest ones; the earlier ones fold above them (owner, 16 Dec 2026, item 41).
   var STEPS_OPEN = 8, OUTPUTS_OPEN = 5;
-  function stateSteps(steps, next, cite) {
+  // news: lines on other dated acts ({date, row}, newest first), each after the last step of its date or earlier; the first keeps the address of the section it came from.
+  function stateSteps(steps, next, cite, news) {
+    steps = steps.slice(); (news || []).slice().reverse().forEach(function (line) { var at = steps.length; while (at && steps[at - 1].date > line.date) at -= 1; steps.splice(at, 0, line); });
+    if (news && news.length) steps.filter(function (e) { return e.row; })[0].anchor = "news";
     if (next) steps = steps.concat([next]); // the next step a government source dates, last (owner, 15 Dec 2026); it has no event code
     if (!steps.length) return null;
     var cut = steps.length - foldOpen(steps.length, STEPS_OPEN), latest = stepList(steps.slice(cut), cite);
@@ -4309,7 +4334,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       // Each step carries the main page legend's mark of the status in effect after it (display.setup_steps; owner, 16 Dec 2026,
       // items 10 and 24); the next step a source dates has not happened, so it alone keeps a small neutral dot.
       var li = el("li"), mark = el("span", "step-mark"), body = el("div", "step-body"), text = el("p", "running-text"); li.dataset.event = e.id;
-      mark.appendChild(e.status ? statusSwatch(e.status) : el("i", "step-dot")); li.appendChild(mark); li.appendChild(body);
+      if (e.row) { body = e.row(); body.classList.add("step-body"); if (e.anchor) li.id = e.anchor; } // a line of news sets no status: a dot too
+      mark.appendChild(e.status ? statusSwatch(e.status) : el("i", "step-dot")); li.appendChild(mark); li.appendChild(body); if (e.row) { delete li.dataset.event; ol.appendChild(li); return; }
       text.textContent = prose(e.text); // the line names who acted (display.actor_once)
       text.appendChild(cite(e.cited)); body.appendChild(updateDateline(e.date, e.named ? NAMED_LABEL[e.named] : e.event ? STEP_LABEL[e.event] : STATE_WORDS.next, e.latest)); body.appendChild(text);
       ol.appendChild(li);
@@ -4320,7 +4346,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // A None identified page gives the authorities under Related bodies instead.
   function stateFramework(j, inst, R, cite, links) {
     if (!j.eu_member || j.status === "none_identified") return [];
-    var m = R.m, eu = R.J.EU, office = inst && eu && eu.institute_id && R.I[eu.institute_id], box = el("div", "card state-rows"), named = el("div", "card state-rows"), acts = (j.related_bodies || []).filter(function (b) { return b.kind === "ai_act_authority"; });
+    var m = R.m, eu = R.J.EU, office = inst && eu && eu.institute_id && R.I[eu.institute_id], box = el("div", "card state-rows"), named = [], acts = (j.related_bodies || []).filter(function (b) { return b.kind === "ai_act_authority"; });
     // The institute's own relations first, the most direct first, each only where a source gives it; then the state's authorities, right
     // under the line that says how the institute relates to them (owner, 18 Dec 2026).
     function said(line) { var p = el("span", null, prose(line.text)); p.appendChild(cite(fieldCitations(line, ["text"]))); return p; }
@@ -4328,11 +4354,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (inst && inst.ai_act_role) stateRow(box, STATE_WORDS.actRole, said(inst.ai_act_role));
     if (inst && inst.eu_position) stateRow(box, STATE_WORDS.sits, said(inst.eu_position));
     if (acts.length) {
-      stateRow(named, AI_ACT_GROUP, authorityRoles(acts, cite, m.display)); /* the list is the row's value itself, so a phone sets the label above it */
+      named.push(el("h3", null, AI_ACT_GROUP), authorityRoles(acts, cite, m.display)); // one heading on every member state's page
     }
-    var others = [];
-    if (!box.children.length && !others.length && !named.children.length) stateRow(box, "EU status", el("span", null, "EU member")); /* said only where nothing else shows it */
-    return [box.children.length ? box : null].concat(others, named.children.length ? named : null);
+    if (!box.children.length && !named.length) stateRow(box, "EU status", el("span", null, "EU member")); /* said only where nothing else shows it */
+    return [box.children.length ? box : null].concat(named);
   }
   function datedList(lines, cite) {
     var ol = el("ol", "framework-lines"); ol.setAttribute("role", "list");
@@ -4445,8 +4470,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function list(rows, quiet) { if (!rows.length) return null; var ol = el("ol", "development-list" + (quiet ? " quiet-links" : "")); rows.forEach(function (row) { ol.appendChild(row); }); return ol; }
     // Every state's page lists its developments (owner, 14 Dec 2026): a state without an institute record has that part alone.
     var refer = {}; Object.keys(lists.output_sources || {}).forEach(function (id) { var lineage = lists.output_sources[id]; refer[id] = shownOutput(lists, lineage) ? "#" + outputAnchor({ lineage: lineage }) : "publications.html#p-" + lineage; }); // the Publications entry News refers back to, here or in the whole list
-    var developments = function (cite) { return part("developments", [list(lists.developments.map(function (group) { return dateOnly(developmentItem(group, cite, null, "li", false, refer)); }))]); };
-    var framework = function (cite) { return j.eu_member ? part("framework", stateFramework(j, inst, R, cite, lists.ai_office || [])) : part("national", [stateNational((lists.framework || []).filter(function (line) { return !line.opening || !j.function_coverage; }), cite)]); }, steps = function (cite) { return part("steps", [stateSteps(lists.steps || [], j.status === "established" ? null : lists.next, cite)]); };
+    // One section for what happened (owner, 22 Dec 2026): a page with a Timeline has its other news there too, and no News section.
+    var next = j.status === "established" ? null : lists.next, timed = j.status !== "none_identified" && !!((lists.steps || []).length || next); // a state without an institute draws no Timeline
+    var developments = function (cite) { return timed ? null : part("developments", [list(lists.developments.map(function (group) { return dateOnly(developmentItem(group, cite, null, "li", false, refer)); }))]); };
+    var framework = function (cite) { return j.eu_member ? part("framework", stateFramework(j, inst, R, cite, lists.ai_office || [])) : part("national", [stateNational((lists.framework || []).filter(function (line) { return !line.opening || !j.function_coverage; }), cite)]); }, steps = function (cite) { return part("steps", [stateSteps(lists.steps || [], next, cite, timed ? lists.developments.map(function (group) { return { date: group.date, row: function () { return dateOnly(developmentItem(group, cite, null, "div", false, refer)); } }; }) : [])]); };
     var setups = function (cite) { return part("setups", whoSetups(j, R, cite)); }, coverage = function (cite) { return part("coverage", whoDoesWhat(j, inst, R, cite, lists.examples || {})); };
     if (!inst) return { "@developments": developments, "@steps": steps, "@framework": framework, "@coverage": coverage, "@setups": setups };
     return {
@@ -4609,7 +4636,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       label.after(el("p", "small running-text authority-note", STATE_WORDS.authorities));
       if (table) { var frame = label.parentNode; label.remove(); table.appendChild(el("h3", null, AI_ACT_GROUP)); table.appendChild(frame); }
     });
-    if (table) ["framework", "national"].forEach(function (name) { var node = partOf(name); if (!node) return; table.appendChild(el("h3", null, STATE_SECTIONS[name])); while (node.firstChild) table.appendChild(node.firstChild); node.remove(); });
+    if (table) ["framework", "national"].forEach(function (name) { var node = partOf(name); if (!node) return; if (node.firstChild.tagName !== "H3") table.appendChild(el("h3", null, STATE_SECTIONS[name])); while (node.firstChild) table.appendChild(node.firstChild); node.remove(); });
     var work = partOf("does"); if (work) { work.dataset.j = j.id; section("does", work, "What " + withArticle(inst.short_name || inst.name_en || inst.name) + " does"); }
     place("coverage"); place("framework"); place("national"); place("setups"); place("outputs", "publications"); place("funding"); place("partners");
     section("bodies", bodies); place("news", "developments"); if (j.status === "established") steps();

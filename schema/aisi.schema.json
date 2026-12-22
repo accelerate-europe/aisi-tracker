@@ -698,7 +698,7 @@
                   "lineage": {"type": "string"},
                   "name": {"type": "string"},
                   "date": {"$ref": "#/$defs/date_or_partial"},
-                  "first_published": {"const": true, "description": "The output's date_basis is first_published: the title names a later version than date does."},
+                  "first_published": {"const": true, "description": "The output's date_basis is first_published: the date is that of an earlier version than the document the entry links to."},
                   "title": {"type": "string"},
                   "title_en": {"type": ["string", "null"]},
                   "url": {"type": "string", "format": "uri"},
@@ -1166,6 +1166,7 @@
                 },
                 "setup_kind": {"$ref": "#/$defs/setup_kind", "description": "The kind of body institutes elsewhere were set up in, where this body is one; an excerpt supports it. In an EU member state an AI Act authority is an AI supervisor by its kind, so it is not authored there. Provisional (dataset.provisional)."},
                 "designation_note": {
+                  "description": "On an AI Act authority. What it covers, as a short phrase without a full stop (\"high-risk AI in insurance\"), drawn after its name; the role and how it was given stand in authority_roles, designation_basis and designation_step. Or, where the designation itself is unclear or not final, one or more full sentences on that.",
                   "type": "string",
                   "minLength": 1
                 },
@@ -2352,7 +2353,7 @@
                 },
                 "date_basis": {
                   "const": "first_published",
-                  "description": "Given where the title names a later version than date does: date is then the day the first version was published, and the pages read First published and the date. Provisional (dataset.provisional)."
+                  "description": "Given where date is that of an earlier version than the document the entry links to: date is then the day the first version was published, and the pages read First published and the date. Provisional (dataset.provisional)."
                 },
                 "co_authors": {
                   "type": "array",
