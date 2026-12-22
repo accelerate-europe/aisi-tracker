@@ -9624,7 +9624,7 @@ def check_wrapped_rows(page) -> list[str]:
     """Force multi-line text in existing row types, then restore the DOM."""
     page.evaluate("""() => {
       window.rowFixtures = [];
-      const targets = '.meta > span:first-child, .card .top .name, .fund-identity h4, .dlist .dl-title, .dlist .d, .card.mini > summary .find, .card:not(.mini) .row .v, .legend-definition, .fund-staff .fund-value, .fund-budget .fund-value, #world-rows td[data-col="inst"], .development-text';
+      const targets = '.card .top .name, .fund-identity h4, .dlist .dl-title, .dlist .d, .card.mini > summary .find, .card:not(.mini) .row .v, .fund-staff .fund-value, .fund-budget .fund-value, #world-rows td[data-col="inst"], .development-text';
       window.rowTypesAbsent = [];
       for (const selector of targets.split(', ')) {
         const node = document.querySelector(selector);

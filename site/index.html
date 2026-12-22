@@ -272,7 +272,7 @@ button, input, select, textarea { font: var(--type-label); }
 .running-text { max-width: var(--text-width); }
 p, ul { margin: 0; }
 ul { padding-left: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-2); }
-p, li, .legend-definition, .group-note { text-wrap: pretty; }
+p, li, .group-note { text-wrap: pretty; }
 a { color: var(--link); text-decoration: underline; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); text-decoration-color: var(--underline-colour); }
 a:where(:not(.wordmark)):focus-visible { text-decoration-color: currentColor; }
 @media (hover: hover) { a:where(:not(.wordmark)):hover { text-decoration-color: currentColor; } }
@@ -553,6 +553,7 @@ input[type="checkbox"]:checked::after { content: ""; position: absolute; left: v
 :is(.head-line, .eu-head) { white-space: nowrap; text-wrap: balance; } /* a heading and its (i): no break between the last word and the (i), the heading still wraps between its own words */
 :is(.head-line, .eu-head) > :is(h2, h3, h4) { display: inline; white-space: normal; }
 .info-glue { white-space: nowrap; }
+table.world .info-glue { margin-top: var(--sp-4); } /* the (i)'s whole hit square lies clear of the name's link above it */
 .legend-entry { display: flex; align-items: first baseline; gap: var(--sp-2); }
 .legend-copy { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
 .legend-name { color: var(--ink); }
