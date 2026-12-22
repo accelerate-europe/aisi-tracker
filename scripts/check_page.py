@@ -4515,7 +4515,11 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
             own = [sources[sid] for sid in output["source_ids"] if sid in sources and sources[sid].get("output_role") == "document"
                    and sources[sid].get("output_lineage") == output["lineage"] and sources[sid].get("title") == output["title"]]
             english = {source["title_en"] for source in own if source.get("title_en")}
-            # A named contribution is bylined to whoever published the linked document, with the institute's short form;
+            # The title opens the work itself: its own document of that title, else its first own document, else its first source.
+            documents = [sources[sid] for sid in output["source_ids"] if sid in sources and sources[sid].get("output_role") == "document"
+                         and sources[sid].get("output_lineage") == output["lineage"]]
+            linked = (own or documents or [first])[0]
+            # A named contribution is bylined to its first source's publisher, with the institute's short form;
             # a document the institute published itself keeps the institute's own name (owner, 3 Dec 2026).
             itself = {n.casefold() for n in (institute["name"], re.sub(r" \((planned|proposed)\)$", "", institute["name"]),
                                              names[institute["id"]], institute.get("short_name"), institute.get("name_local")) if n}
@@ -4525,7 +4529,7 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
             by_date[output["credit"]["date"]].append({
                 "institute_id": institute["id"], "lineage": output["lineage"], "name": byline, "order_name": names[institute["id"]],
                 "date": output["credit"]["date"], "title": output["title"], "title_en": english.pop() if len(english) == 1 else None,
-                "url": source_href(first), "language": next((sources[sid].get("language") for sid in output["source_ids"]
+                "url": source_href(linked), "language": next((sources[sid].get("language") for sid in output["source_ids"]
                                                        if sid in sources and sources[sid].get("title") == output["title"]), None),
             })
     rows = [row for day in sorted(by_date, reverse=True)
@@ -4740,7 +4744,7 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
         wanted = (want["institute_id"], want["lineage"], want["date"], expected_date(want["date"]), want["name"], want["title_en"] or want["title"], want["url"],
                   None if want["title_en"] else want["language"], None, False)
         if actual != wanted or text.get_text() != link.get_text() or label.get_text() != stamp.get_text() + " " + name.get_text():
-            errors.append(f"Publications row {n}: identity, dateline, title, first source or language differs")
+            errors.append(f"Publications row {n}: identity, dateline, title, link or language differs")
         if row.has_attr("hidden") != (n >= open_rows and not expanded) or ("earlier" in row.get("class", [])) != (n >= open_rows):
             errors.append(f"Publications row {n}: only the first five may be open before expanding (six when one more would fold)")
     control = section.select_one("#publications-more")

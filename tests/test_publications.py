@@ -74,7 +74,7 @@ def test_title_english_and_language_follow_naming():
     data["sources"].append({"id": "own", "url": "https://example.org/own", "language": "de", "title": "Bericht", "title_en": "Report",
                             "output_role": "document", "output_lineage": work["lineage"]})
     row = next(r for r in display.recent_publications(data) if r["lineage"] == work["lineage"])
-    assert (row["title"], row["title_en"], row["language"], row["url"]) == ("Bericht", "Report", "de", data["sources"][0]["url"])
+    assert (row["title"], row["title_en"], row["language"], row["url"]) == ("Bericht", "Report", "de", "https://example.org/own")  # its own document, not the source cited first
     assert published.output_titles_en(work, {s["id"]: s for s in data["sources"]}) == ["Report"]
     assert check_page.expected_publications(data) == display.recent_publications(data)
     assert display.check_output_titles(data) == []

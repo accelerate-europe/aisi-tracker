@@ -1106,11 +1106,20 @@ def institute_names(data):
     }
 
 
+def work_source(output, sources):
+    """The source a credited work's title links to, wherever the work is listed (the page, the state pages, publications.html
+    and both feeds): its own document whose title the entry shows, else its first own document, else its first source, which
+    may be an index or a notice. `sources` is by id."""
+    cited = [sources[sid] for sid in output["source_ids"]]
+    own = [s for s in cited if s.get("output_role") == "document" and s.get("output_lineage") == output["lineage"]]
+    return ([s for s in own if s.get("title") == output["title"]] or own or cited)[0]
+
+
 def publication_rows(data):
-    """All credited outputs; the first source is the title's destination, the first source whose own title it is gives
+    """All credited outputs; work_source gives the title's destination, the first source whose own title it is gives
     its language, and the output's own document its English title (published.output_titles_en, as in the Developments line).
 
-    Name: the institute's display name; for a named contribution, the linked document's publisher, then ", with " and
+    Name: the institute's display name; for a named contribution, its first source's publisher (the linked copy may be a repository's), then ", with " and
     the institute's short form, unless that publisher is the institute itself (owner, 3 Dec 2026).
 
     Order: unpadded credit date descending, then institute display name, title, institute ID and lineage
@@ -1138,7 +1147,7 @@ def publication_rows(data):
             rows.append({"institute_id": institute["id"], "lineage": output["lineage"],
                          "name": name, "date": output["credit"]["date"],
                          "title": output["title"], "title_en": english[0] if len(english) == 1 else None,
-                         "url": source["url"], "language": titled[0].get("language") if titled else None})
+                         "url": work_source(output, sources)["url"], "language": titled[0].get("language") if titled else None})
     rows.sort(key=lambda row: (names[row["institute_id"]]["display"], row["title"], row["institute_id"], row["lineage"]))
     rows.sort(key=lambda row: row["date"], reverse=True)
     return rows
@@ -1155,9 +1164,7 @@ def publication_works(data):
 
     One credit leads: the earliest, then a credit as the work's author or publisher before one as a named contributor, then
     the institute's id, which no renaming moves. It gives the work its date, title, link, kind and feed id; the other credits
-    add their institute only. The link opens the document whose title the entry shows, else the work's own first document,
-    else the first source (publication_rows links the first source, which may be an index or a notice); `language` is that of
-    the linked source, `title_language` that of the title where a source records it. A work named for its publisher (publication_rows) keeps it: "OpenAI, with UK AISI (United Kingdom)".
+    add their institute only. The link is work_source's; `language` is that of the linked source, `title_language` that of the title where a source records it. A work named for its publisher (publication_rows) keeps it: "OpenAI, with UK AISI (United Kingdom)".
     """
     institutes = {i["id"]: i for i in data.get("institutes", [])}
     states = {j["id"]: j for j in data.get("jurisdictions", [])}
@@ -1178,9 +1185,7 @@ def publication_works(data):
         names = ", ".join(c["name"] for c in credited)
         publisher, contribution, _ = lead["name"].rpartition(", with ")
         output = outputs[lead["institute_id"], lineage]
-        cited = [sources[sid] for sid in output["source_ids"]]
-        own = [s for s in cited if s.get("output_role") == "document" and s.get("output_lineage") == lineage]
-        linked = ([s for s in own if s.get("title") == output["title"]] or own or cited)[0]
+        linked = work_source(output, sources)
         works.append({**lead, "url": offline.get(linked["url"], linked["url"]), "language": linked.get("language"), "title_language": lead["language"],
                       "type": output["type"], "institutes": credited,
                       "name": f"{publisher}, with {names}" if contribution else names})
