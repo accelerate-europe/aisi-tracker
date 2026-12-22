@@ -2969,7 +2969,7 @@ def expected_headline(data: dict, region: str) -> str:
 
 
 def expected_region_rows(data: dict, region: str) -> list[str]:
-    """The open region's institutes, by status then name; the EU AI Office under Europe."""
+    """The open region's institutes, by status then name; the EU last under Europe."""
     rows = sorted((j for j in region_pool(data, region) if j["status"] != "none_identified"), key=lambda j: (STATUS_ORDER.index(j["status"]), j["name"], j["id"]))
     return [j["id"] for j in rows] + ([j["id"] for j in data["jurisdictions"] if j["kind"] == "supranational"] if region == "Europe" else [])
 
@@ -9148,7 +9148,12 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     eu = next(j for j in data["jurisdictions"] if j["kind"] == "supranational")
     eu_row = page.locator(f'#regions .region-rows .pick[data-pick="{eu["id"]}"]')
     if not eu_row.count():
-        return errors + ["first screen: the EU AI Office is not listed under Europe"]
+        return errors + ["first screen: the EU is not listed under Europe"]
+    # Named as every other row is: the name, then its institute's short form.
+    said = page.evaluate("p => [p.querySelector('.pname').textContent, p.closest('li').querySelector('.small')?.textContent.trim()]", eu_row.element_handle())
+    office = next(i for i in data["institutes"] if i["id"] == eu["institute_id"])
+    if said != [eu["name"], office["short_name"]]:
+        errors.append(f"first screen: the EU's row reads {said}, expected its name and its institute's short form")
     eu_row.hover()
     members = [j["id"] for j in data["jurisdictions"] if j.get("eu_member")]
     # One outline: as wide as the union, with fewer rings than the member countries drawn separately (inner borders dropped).
