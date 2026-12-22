@@ -3579,6 +3579,73 @@
           }
         },
         {
+          "name": "Agence nationale de sécurité du médicament et des produits de santé (ANSM)",
+          "name_en": "National Agency for the Safety of Medicines and Health Products (ANSM)",
+          "website": "https://ansm.sante.fr/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "fr-dge-ai-governance-plan-2025",
+            "eu-ai-act-authorities-2026",
+            "fr-senate-ddadue-bill-2026",
+            "fr-ansm-medical-devices"
+          ],
+          "authority_roles": [
+            "market_surveillance",
+            "notifying"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779",
+          "designation_note": "high-risk AI in medical devices and in-vitro diagnostics, and the bodies that assess it",
+          "designation_step": {
+            "text": "bill adopted by the Senate",
+            "date": "2026-02-18"
+          }
+        },
+        {
+          "name": "Agence nationale des fréquences (ANFR)",
+          "name_en": "National Frequency Agency (ANFR)",
+          "website": "https://www.anfr.fr/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "fr-dge-ai-governance-plan-2025",
+            "eu-ai-act-authorities-2026",
+            "fr-senate-ddadue-bill-2026"
+          ],
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-174e9fedd58b5141bc386ae6184b7ac0",
+          "designation_note": "high-risk AI in radio equipment",
+          "designation_step": {
+            "text": "bill adopted by the Senate",
+            "date": "2026-02-18"
+          }
+        },
+        {
+          "name": "Ministre chargé des transports",
+          "name_en": "Minister responsible for transport",
+          "website": "https://www.ecologie.gouv.fr/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eu-ai-act-authorities-2026",
+            "fr-senate-ddadue-bill-2026"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-93e10608781c52f29e09e3c702d3f13c",
+          "designation_note": "fines for breaches of the AI Act involving AI in cableways",
+          "designation_step": {
+            "text": "bill adopted by the Senate",
+            "date": "2026-02-18"
+          }
+        },
+        {
           "name": "Conseil d'État",
           "name_en": "Council of State",
           "website": "https://www.conseil-etat.fr/",
@@ -3869,19 +3936,34 @@
                   "short": "CNIL"
                 },
                 {
-                  "name": "Autorité de régulation de la communication audiovisuelle et numérique",
-                  "name_en": "Regulatory Authority for Audiovisual and Digital Communication",
-                  "short": "Arcom"
-                },
-                {
                   "name": "Direction générale de la concurrence, de la consommation et de la répression des fraudes",
                   "name_en": "Directorate-General for Competition, Consumer Affairs and Fraud Control",
                   "short": "DGCCRF"
                 },
                 {
+                  "name": "Autorité de régulation de la communication audiovisuelle et numérique",
+                  "name_en": "Regulatory Authority for Audiovisual and Digital Communication",
+                  "short": "Arcom"
+                },
+                {
                   "name": "Autorité de contrôle prudentiel et de résolution",
                   "name_en": "Prudential Supervision and Resolution Authority",
                   "short": "ACPR"
+                },
+                {
+                  "name": "Agence nationale de sécurité du médicament et des produits de santé",
+                  "name_en": "National Agency for the Safety of Medicines and Health Products",
+                  "short": "ANSM"
+                },
+                {
+                  "name": "Agence nationale des fréquences",
+                  "name_en": "National Frequency Agency",
+                  "short": "ANFR"
+                },
+                {
+                  "body_id": "related_bodies-93e10608781c52f29e09e3c702d3f13c",
+                  "name": "Ministre chargé des transports",
+                  "name_en": "Minister responsible for transport"
                 },
                 {
                   "name": "Direction générale des entreprises",
@@ -3902,20 +3984,6 @@
                   "body_id": "related_bodies-a7c2e5c4b9ee5515b38ca398b1caaa31",
                   "name": "Cour des comptes",
                   "name_en": "Court of Audit"
-                },
-                {
-                  "name": "Agence nationale des fréquences",
-                  "name_en": "National Frequency Agency",
-                  "short": "ANFR"
-                },
-                {
-                  "name": "Agence nationale de sécurité du médicament et des produits de santé",
-                  "name_en": "National Agency for the Safety of Medicines and Health Products",
-                  "short": "ANSM"
-                },
-                {
-                  "name": "Ministre chargé des transports",
-                  "name_en": "Minister responsible for transport"
                 }
               ]
             },
@@ -7035,6 +7103,11 @@
                   "short": "AP"
                 },
                 {
+                  "body_id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
+                  "name": "Minister van Economische Zaken en Klimaat",
+                  "name_en": "Minister of Economic Affairs and Climate Policy"
+                },
+                {
                   "name": "Autoriteit Financiële Markten",
                   "name_en": "Netherlands Authority for the Financial Markets",
                   "short": "AFM"
@@ -7044,34 +7117,9 @@
                   "short": "DNB"
                 },
                 {
-                  "body_id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
-                  "name": "Minister van Economische Zaken en Klimaat",
-                  "name_en": "Minister of Economic Affairs and Climate Policy"
-                },
-                {
                   "body_id": "related_bodies-26e3961ed09359058e50c370b047722a",
                   "name": "Minister van Infrastructuur en Waterstaat",
                   "name_en": "Minister of Infrastructure and Water Management"
-                },
-                {
-                  "body_id": "related_bodies-7a969e2da108523d9a58b53d5b23df02",
-                  "name": "Procureur-generaal bij de Hoge Raad",
-                  "name_en": "Procurator General at the Supreme Court"
-                },
-                {
-                  "body_id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d",
-                  "name": "Voorzitter van de Afdeling bestuursrechtspraak van de Raad van State",
-                  "name_en": "President of the Administrative Jurisdiction Division of the Council of State"
-                },
-                {
-                  "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd",
-                  "name_en": "Inspector General of the Health and Youth Care Inspectorate",
-                  "short": "IGJ"
-                },
-                {
-                  "body_id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf",
-                  "name": "Minister van Volksgezondheid, Welzijn en Sport",
-                  "name_en": "Minister of Health, Welfare and Sport"
                 },
                 {
                   "name": "Nederlandse Voedsel- en Warenautoriteit",
@@ -7082,6 +7130,26 @@
                   "name": "Nederlandse Arbeidsinspectie",
                   "name_en": "Netherlands Labour Authority",
                   "short": "NLA"
+                },
+                {
+                  "body_id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf",
+                  "name": "Minister van Volksgezondheid, Welzijn en Sport",
+                  "name_en": "Minister of Health, Welfare and Sport"
+                },
+                {
+                  "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd",
+                  "name_en": "Inspector General of the Health and Youth Care Inspectorate",
+                  "short": "IGJ"
+                },
+                {
+                  "body_id": "related_bodies-7a969e2da108523d9a58b53d5b23df02",
+                  "name": "Procureur-generaal bij de Hoge Raad",
+                  "name_en": "Procurator General at the Supreme Court"
+                },
+                {
+                  "body_id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d",
+                  "name": "Voorzitter van de Afdeling bestuursrechtspraak van de Raad van State",
+                  "name_en": "President of the Administrative Jurisdiction Division of the Council of State"
                 }
               ]
             },
@@ -7303,6 +7371,11 @@
                   "short": "AP"
                 },
                 {
+                  "body_id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
+                  "name": "Minister van Economische Zaken en Klimaat",
+                  "name_en": "Minister of Economic Affairs and Climate Policy"
+                },
+                {
                   "name": "Autoriteit Financiële Markten",
                   "name_en": "Netherlands Authority for the Financial Markets",
                   "short": "AFM"
@@ -7312,29 +7385,9 @@
                   "short": "DNB"
                 },
                 {
-                  "body_id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
-                  "name": "Minister van Economische Zaken en Klimaat",
-                  "name_en": "Minister of Economic Affairs and Climate Policy"
-                },
-                {
                   "body_id": "related_bodies-26e3961ed09359058e50c370b047722a",
                   "name": "Minister van Infrastructuur en Waterstaat",
                   "name_en": "Minister of Infrastructure and Water Management"
-                },
-                {
-                  "body_id": "related_bodies-7a969e2da108523d9a58b53d5b23df02",
-                  "name": "Procureur-generaal bij de Hoge Raad",
-                  "name_en": "Procurator General at the Supreme Court"
-                },
-                {
-                  "body_id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d",
-                  "name": "Voorzitter van de Afdeling bestuursrechtspraak van de Raad van State",
-                  "name_en": "President of the Administrative Jurisdiction Division of the Council of State"
-                },
-                {
-                  "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd",
-                  "name_en": "Inspector General of the Health and Youth Care Inspectorate",
-                  "short": "IGJ"
                 },
                 {
                   "name": "Nederlandse Voedsel- en Warenautoriteit",
@@ -7345,6 +7398,21 @@
                   "name": "Nederlandse Arbeidsinspectie",
                   "name_en": "Netherlands Labour Authority",
                   "short": "NLA"
+                },
+                {
+                  "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd",
+                  "name_en": "Inspector General of the Health and Youth Care Inspectorate",
+                  "short": "IGJ"
+                },
+                {
+                  "body_id": "related_bodies-7a969e2da108523d9a58b53d5b23df02",
+                  "name": "Procureur-generaal bij de Hoge Raad",
+                  "name_en": "Procurator General at the Supreme Court"
+                },
+                {
+                  "body_id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d",
+                  "name": "Voorzitter van de Afdeling bestuursrechtspraak van de Raad van State",
+                  "name_en": "President of the Administrative Jurisdiction Division of the Council of State"
                 }
               ]
             },
@@ -7390,6 +7458,11 @@
               "note": "A draft law published for consultation in April 2026 would have the market surveillance authorities for AI, including these bodies, jointly set up an AI regulatory sandbox.",
               "named_bodies": [
                 {
+                  "body_id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
+                  "name": "Minister van Economische Zaken en Klimaat",
+                  "name_en": "Minister of Economic Affairs and Climate Policy"
+                },
+                {
                   "name": "Autoriteit Financiële Markten",
                   "name_en": "Netherlands Authority for the Financial Markets",
                   "short": "AFM"
@@ -7399,14 +7472,14 @@
                   "short": "DNB"
                 },
                 {
-                  "body_id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
-                  "name": "Minister van Economische Zaken en Klimaat",
-                  "name_en": "Minister of Economic Affairs and Climate Policy"
-                },
-                {
                   "body_id": "related_bodies-26e3961ed09359058e50c370b047722a",
                   "name": "Minister van Infrastructuur en Waterstaat",
                   "name_en": "Minister of Infrastructure and Water Management"
+                },
+                {
+                  "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd",
+                  "name_en": "Inspector General of the Health and Youth Care Inspectorate",
+                  "short": "IGJ"
                 },
                 {
                   "body_id": "related_bodies-7a969e2da108523d9a58b53d5b23df02",
@@ -7417,11 +7490,6 @@
                   "body_id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d",
                   "name": "Voorzitter van de Afdeling bestuursrechtspraak van de Raad van State",
                   "name_en": "President of the Administrative Jurisdiction Division of the Council of State"
-                },
-                {
-                  "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd",
-                  "name_en": "Inspector General of the Health and Youth Care Inspectorate",
-                  "short": "IGJ"
                 }
               ]
             },
@@ -11474,6 +11542,23 @@
                   "short": "DSB"
                 },
                 {
+                  "body_id": "related_bodies-cde72319a17a5f35915be588f04eeac4",
+                  "name": "Finanzmarktaufsichtsbehörde",
+                  "name_en": "Financial Market Authority",
+                  "short": "FMA"
+                },
+                {
+                  "body_id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c",
+                  "name": "Kommunikationsbehörde Austria",
+                  "name_en": "Austrian Communications Authority",
+                  "short": "KommAustria"
+                },
+                {
+                  "body_id": "related_bodies-a809ce82f56058e8b43a68ff6d970263",
+                  "name": "Bundesamt für Eich- und Vermessungswesen",
+                  "name_en": "Federal Office of Metrology and Surveying"
+                },
+                {
                   "body_id": "related_bodies-f93b3750bf8e590b991506398dcc831b",
                   "name": "Bundesamt für Sicherheit im Gesundheitswesen",
                   "name_en": "Federal Office for Safety in Health Care",
@@ -11489,23 +11574,6 @@
                   "body_id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb",
                   "name": "Oberste Seilbahnbehörde",
                   "name_en": "Supreme Cableway Authority"
-                },
-                {
-                  "body_id": "related_bodies-a809ce82f56058e8b43a68ff6d970263",
-                  "name": "Bundesamt für Eich- und Vermessungswesen",
-                  "name_en": "Federal Office of Metrology and Surveying"
-                },
-                {
-                  "body_id": "related_bodies-cde72319a17a5f35915be588f04eeac4",
-                  "name": "Finanzmarktaufsichtsbehörde",
-                  "name_en": "Financial Market Authority",
-                  "short": "FMA"
-                },
-                {
-                  "body_id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c",
-                  "name": "Kommunikationsbehörde Austria",
-                  "name_en": "Austrian Communications Authority",
-                  "short": "KommAustria"
                 },
                 {
                   "body_id": "related_bodies-66de58ae59be569ba454ff0387baea6b",
@@ -11674,6 +11742,17 @@
                   "short": "DSB"
                 },
                 {
+                  "body_id": "related_bodies-cde72319a17a5f35915be588f04eeac4",
+                  "name": "Finanzmarktaufsichtsbehörde",
+                  "name_en": "Financial Market Authority",
+                  "short": "FMA"
+                },
+                {
+                  "body_id": "related_bodies-a809ce82f56058e8b43a68ff6d970263",
+                  "name": "Bundesamt für Eich- und Vermessungswesen",
+                  "name_en": "Federal Office of Metrology and Surveying"
+                },
+                {
                   "body_id": "related_bodies-f93b3750bf8e590b991506398dcc831b",
                   "name": "Bundesamt für Sicherheit im Gesundheitswesen",
                   "name_en": "Federal Office for Safety in Health Care",
@@ -11689,17 +11768,6 @@
                   "body_id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb",
                   "name": "Oberste Seilbahnbehörde",
                   "name_en": "Supreme Cableway Authority"
-                },
-                {
-                  "body_id": "related_bodies-a809ce82f56058e8b43a68ff6d970263",
-                  "name": "Bundesamt für Eich- und Vermessungswesen",
-                  "name_en": "Federal Office of Metrology and Surveying"
-                },
-                {
-                  "body_id": "related_bodies-cde72319a17a5f35915be588f04eeac4",
-                  "name": "Finanzmarktaufsichtsbehörde",
-                  "name_en": "Financial Market Authority",
-                  "short": "FMA"
                 }
               ]
             },
@@ -12409,6 +12477,12 @@
                   "short": "Traficom"
                 },
                 {
+                  "body_id": "related_bodies-9ec8b098ed3656c5826ed643db278854",
+                  "name": "Tietosuojavaltuutettu",
+                  "name_en": "Data Protection Ombudsman",
+                  "short": "Tietosuojavaltuutettu"
+                },
+                {
                   "body_id": "related_bodies-eb6cf2c4cb3d5d8cbb4f6fd8030df070",
                   "name": "Turvallisuus- ja kemikaalivirasto (Tukes)",
                   "name_en": "Safety and Chemicals Agency (Tukes)",
@@ -12421,6 +12495,12 @@
                   "short": "Lupa- ja valvontavirasto"
                 },
                 {
+                  "body_id": "related_bodies-26df67295a9b5ae5ba47949989b2d0ef",
+                  "name": "Finanssivalvonta",
+                  "name_en": "Financial Supervisory Authority",
+                  "short": "Finanssivalvonta"
+                },
+                {
                   "body_id": "related_bodies-b932134d2cda50d9af2101d00a1b6aff",
                   "name": "Lääkealan turvallisuus- ja kehittämiskeskus (Fimea)",
                   "name_en": "Finnish Medicines Agency (Fimea)",
@@ -12431,18 +12511,6 @@
                   "name": "Energiavirasto",
                   "name_en": "Energy Authority",
                   "short": "Energiavirasto"
-                },
-                {
-                  "body_id": "related_bodies-9ec8b098ed3656c5826ed643db278854",
-                  "name": "Tietosuojavaltuutettu",
-                  "name_en": "Data Protection Ombudsman",
-                  "short": "Tietosuojavaltuutettu"
-                },
-                {
-                  "body_id": "related_bodies-26df67295a9b5ae5ba47949989b2d0ef",
-                  "name": "Finanssivalvonta",
-                  "name_en": "Financial Supervisory Authority",
-                  "short": "Finanssivalvonta"
                 }
               ]
             },
@@ -13597,16 +13665,16 @@
                   "short": "ČTÚ"
                 },
                 {
-                  "body_id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb",
-                  "name": "Česká národní banka",
-                  "name_en": "Czech National Bank",
-                  "short": "ČNB"
-                },
-                {
                   "body_id": "related_bodies-f069cd2f21c55525b352ecfed383c469",
                   "name": "Úřad pro ochranu osobních údajů",
                   "name_en": "Office for Personal Data Protection",
                   "short": "ÚOOÚ"
+                },
+                {
+                  "body_id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb",
+                  "name": "Česká národní banka",
+                  "name_en": "Czech National Bank",
+                  "short": "ČNB"
                 }
               ]
             },
@@ -13737,16 +13805,16 @@
                   "short": "ČTÚ"
                 },
                 {
-                  "body_id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb",
-                  "name": "Česká národní banka",
-                  "name_en": "Czech National Bank",
-                  "short": "ČNB"
-                },
-                {
                   "body_id": "related_bodies-f069cd2f21c55525b352ecfed383c469",
                   "name": "Úřad pro ochranu osobních údajů",
                   "name_en": "Office for Personal Data Protection",
                   "short": "ÚOOÚ"
+                },
+                {
+                  "body_id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb",
+                  "name": "Česká národní banka",
+                  "name_en": "Czech National Bank",
+                  "short": "ČNB"
                 }
               ]
             },
@@ -49322,7 +49390,7 @@
       "agreements": [
         {
           "counterparty_type": "government",
-          "counterparty": "Government of Germany, for its AI safety institute (planned at signing)",
+          "counterparty": "Government of Germany, for its AI Safety and Security Institute (planned at signing)",
           "state": "announced",
           "date": "2026-07-17",
           "scope": "Governments agree future collaboration between INESIA and its German counterpart, sharing best practices and building capability through exchanges of knowledge and expertise.",
@@ -110019,6 +110087,39 @@
                 "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
               },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-174e9fedd58b5141bc386ae6184b7ac0"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-93e10608781c52f29e09e3c702d3f13c"
+              },
+              "designation_state"
             ]
           ],
           "accessed": "2026-11-10"
@@ -110421,6 +110522,39 @@
                 "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-174e9fedd58b5141bc386ae6184b7ac0"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-93e10608781c52f29e09e3c702d3f13c"
+              },
+              "designation_state"
             ]
           ],
           "accessed": "2026-11-14"
@@ -120996,6 +121130,122 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Illustration du schéma de gouvernance des autorités de surveillance de marché compétentes en France pour l’application du règlement sur l’intelligence artificielle",
+          "gloss": "Diagram of the governance of the market surveillance authorities responsible in France for applying the AI Act",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-174e9fedd58b5141bc386ae6184b7ac0"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "authority_roles"
+            ]
+          ]
+        },
+        {
+          "text": "Équipements radioélectriques : ANFR, DGCCRF",
+          "gloss": "Radio equipment: ANFR, DGCCRF",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-174e9fedd58b5141bc386ae6184b7ac0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-174e9fedd58b5141bc386ae6184b7ac0"
+              },
+              "authority_roles"
+            ]
+          ]
+        },
+        {
+          "text": "Dispositifs médicaux : ANSM, DGCCRF",
+          "gloss": "Medical devices: ANSM, DGCCRF",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "authority_roles"
+            ]
+          ]
+        },
+        {
+          "text": "Dispositifs médicaux de diagnostic in vitro : ANSM, DGCCRF",
+          "gloss": "In-vitro diagnostic medical devices: ANSM, DGCCRF",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "authority_roles"
+            ]
+          ]
         }
       ],
       "origin": "FR",
@@ -246236,6 +246486,78 @@
               },
               "designation_step",
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-174e9fedd58b5141bc386ae6184b7ac0"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-174e9fedd58b5141bc386ae6184b7ac0"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-93e10608781c52f29e09e3c702d3f13c"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-93e10608781c52f29e09e3c702d3f13c"
+              },
+              "designation_step",
+              "date"
             ]
           ],
           "accessed": "2026-12-22"
@@ -246708,6 +247030,17 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-174e9fedd58b5141bc386ae6184b7ac0"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -246728,6 +247061,17 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -246748,6 +247092,17 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-93e10608781c52f29e09e3c702d3f13c"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -246805,6 +247160,53 @@
               "related_bodies",
               {
                 "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0"
+              },
+              "designation_note"
+            ]
+          ]
+        },
+        {
+          "text": "Elle est également l’autorité responsable des organismes notifiés en application de l’article 28 du règlement (UE) 2024/1689",
+          "gloss": "It is also the authority responsible for notified bodies under Article 28 of Regulation (EU) 2024/1689",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "authority_roles"
+            ]
+          ]
+        },
+        {
+          "text": "Les systèmes d’intelligence artificielle destinés à être utilisés pour les installations à câbles transportant des personnes, ainsi que les opérateurs de ces systèmes, sont conformes au règlement (UE) 2024/1689",
+          "gloss": "Artificial intelligence systems meant to be used for cableway installations carrying persons, and the operators of those systems, comply with Regulation (EU) 2024/1689",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-93e10608781c52f29e09e3c702d3f13c"
               },
               "designation_note"
             ]
@@ -251543,6 +251945,54 @@
         "text_scheme": 1
       },
       "title_en": "Internal rules of the National Laboratory for Scientific Computing"
+    },
+    {
+      "id": "fr-ansm-medical-devices",
+      "url": "https://ansm.sante.fr/page/mise-sur-le-marche-des-dispositifs-medicaux-et-des-dispositifs-medicaux-de-diagnostic-in-vitro",
+      "title": "Mise sur le marché des dispositifs médicaux et des dispositifs médicaux de diagnostic in vitro",
+      "title_en": "Placing medical devices and in-vitro diagnostic medical devices on the market",
+      "publisher": "Agence nationale de sécurité du médicament et des produits de santé (ANSM)",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "fr",
+      "origin": "FR",
+      "excerpts": [
+        {
+          "text": "L’ANSM est en France en charge de la surveillance du marché, de la désignation et de la surveillance des organismes notifiés français.",
+          "gloss": "In France, ANSM is in charge of market surveillance and of designating and supervising the French notified bodies.",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2f3eb1ce8f635a95a01e29dcf243c779"
+              },
+              "authority_roles"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T23:41:15Z",
+        "sha256": "1c1356e5dfa7399e3159efd79c5505952b0dfcfa02913acfba0cf765435d0c21",
+        "text_sha256": "40e225e5094f82b124b3a42d7a88de05719b67dbd9dc14cd069be7d805ff73df",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
