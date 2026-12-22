@@ -11758,6 +11758,51 @@ def check_status_filter(page, data: dict) -> list[str]:
     page.locator("#world-status").select_option("pos")
     if not (page.locator("#world-status").get_attribute("aria-label") or "").strip():
         errors.append("status select lacks its accessible name")
+    return errors + check_search_finds_every_state(page, states, noun)
+
+
+def check_search_finds_every_state(page, states: list[dict], noun: str) -> list[str]:
+    """A search in the table looks at every state, whatever the Status select says (hub, 22 Dec 2026): the select stands off
+    at All while the field holds text and has the reader's choice again when it is cleared, after typing and after a link."""
+    errors = []
+    field, select = page.locator("#world-filter"), page.locator("#world-status")
+    ids = {j["id"] for j in states if j["status"] == "none_identified"}
+    named = {j["id"]: j["name"] for j in states}
+    wanted = [i for i in ("IE", "UA") if i in ids] or sorted(ids)[:2]
+
+    def state(where: str, status: str, off: bool) -> None:
+        got = [select.input_value(), select.is_disabled()]
+        if got != [status, off]:
+            errors.append(f"table search, {where}: the Status select stands at {got}, expected {[status, off]}")
+
+    for chosen in ("pos", "established"):
+        select.select_option(chosen)
+        for jid in wanted:
+            field.fill(named[jid])
+            if jid not in page.locator("#world-rows > tr").evaluate_all("rows => rows.map(r => r.dataset.j)"):
+                errors.append(f"table search: {named[jid]!r} is not found while the Status is {chosen!r}")
+            state(named[jid], "", True)
+        field.fill("zzzz")
+        if page.locator("#world-rows > tr").count() or page.locator("#world-eu > tr").is_visible() or f"0 of {len(states)} {noun}" not in page.locator("#world-count").inner_text():
+            errors.append("table search: a name without a match does not leave an empty table that says 0")
+        state("no match", "", True)
+        field.fill("")
+        state("cleared", chosen, False)
+        if (shown := page.locator("#world-rows > tr").count()) != sum(j["status"] == "established" if chosen == "established" else j["status"] != "none_identified" for j in states):
+            errors.append(f"table search: clearing it shows {shown} rows for the Status {chosen!r}")
+    select.select_option("pos")
+    address, scrolled = page.evaluate("[location.hash, scrollY]")
+    page.evaluate("id => { location.hash = 'w-' + id.toLowerCase(); }", wanted[0])
+    try:
+        page.wait_for_function("id => document.activeElement?.id === 'w-' + id.toLowerCase()", arg=wanted[0], timeout=2000)
+    except Exception as exc:
+        if playwright_timeout(exc) is None:
+            raise
+        errors.append(f"table: #w-{wanted[0].lower()} does not reach its row")
+    state("after a link to a row", "", True)
+    field.fill("")
+    state("cleared after a link", "pos", False)
+    page.evaluate("([hash, y]) => { history.replaceState(null, '', hash || location.pathname); scrollTo(0, y); }", [address, scrolled])
     return errors
 
 

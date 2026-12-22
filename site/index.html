@@ -113,7 +113,7 @@
  * Wide screens: at 1100px and wider, with default settings, nothing needs sideways scroll; phones may scroll the table and the status row sideways.
  * Worldwide table: the EU has a row like a state's, marked EU level: always first, outside the sort and every count, and shown when the filters match it (Europe as its region; owner, 22 Dec 2026). at 1100px and wider its default columns fit (Budget wraps); its head follows Sticky reading heads, including while scrolling sideways on phones.
  * Phone: Region and Columns keep their visible labels; icon-only controls follow Symbols at every width; the theme toggle sits in the header, not in the section bar.
- * Filters: the table's Status select defaults to Has or considers one (every status except none identified); the count line reads "N of M states", or "N of M states and territories" while a territory is tracked; All includes every tracked state and territory.
+ * Filters: the table's Status select defaults to Has or considers one (every status except none identified); the count line reads "N of M states", or "N of M states and territories" while a territory is tracked; All includes every tracked state and territory. A search looks at every state, whatever the Status: while the field holds text the select stands off at All, and the reader's choice returns when the field is cleared; a link to a row (State names; #w-) searches for its state in the same way (hub, 22 Dec 2026; check_page check_status_filter). The Region select stays in force.
  * Hero: the wordmark row, section bar and title block share one full-width --surface band, with content in the page measure; the sticky section bar keeps that colour. The band ends after the title block, and the first section sits on --ground. Method shares the head and footer bands. Title and quiet update date with the linked version ("Updated 4 Nov 2026 · v1.0.2"); the Atom feed of developments, publications and releases (feed.xml) is a head alternate link and linked from Developments, Publications, the footer and Data; no lede line; the first screen follows: Headline (only the counts bold, with their "of" and "more": "11 of 193", "5 more", as the owner's mock), Region chips beside the search, then Map and Region list (legend names only, their short definitions on hover, focus or tap); one map view, no population view.
  * Developments: the first item in News; its heading follows Headings. Entries at every width have a small, muted, normal-weight, single-line "date · states" label, then the sentence at body size and colour on the same left edge. A work's quoted title, here and in a map record's Latest, links to its document (published.work_link: a PDF, arXiv or DOI copy first, else its first document source) and that source carries no number (Citation links; owner, 6 Dec 2026). Ten entries, three open; earlier entries behind the control at the list's end, followed by the foot row: the feed symbol with "Feed", then the download icon at the right end (Downloads; check_page check_news_layout).
  * Publications: the item after Developments in News; its heading follows Headings. Credited outputs, ordered by credit date newest first, then institute display name, title, institute ID and lineage lexically ascending. Five entries stay open; a counted fold holds the earlier outputs within 30 days before the newest credit date when there are two or more of them (one shows with the five; Folds). Partial dates enter that fold only when their whole range fits before the earliest possible newest date; the first five are kept regardless of age. Each entry shares the Developments dateline, date then institute display name, with the title below linking to the work itself (its own document of that title, else its first own document, else its first source); an output that credits the institute as a named contributor names its first source's publisher instead, then ", with " and the institute's short form (owner, 3 Dec 2026: never the crediting institute as byline), unless the institute published it itself; the feed entry's title uses the same name; a title in another language shows the English title its own document records, the one the Developments line uses, alone, in summary text (Naming); long names wrap on phones. The heading stands alone: no (i), no dotted word and no introduction, as the list shows what it holds (22 Dec 2026). The list ends with its fold control and foot row (Downloads), whose left end links to every publication on a page of its own (publications.html; owner, 22 Dec 2026): each work once with all its institutes, by month, newest first, the original title under its English one, its topics last in the small line, the whole list open in the saved page; two rows of toggle buttons filter it, topics and institutes, several at once ("or" within a row, "and" between the rows), each with the number of works it would leave beside the other row's choice, one that would leave none off but in its place; a phone scrolls each row sideways; there is no title search, since the browser's own search and the command palette find a title (owner, 22 Dec 2026). The filters need the script and keep their state in the address, so an institute's page links to its own part, and every work has an address of its own, which shows it whatever the filters. Its feed lists the same works (scripts/publications_page.py, display.publication_works).
@@ -6261,7 +6261,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (unionRow) $("world-eu").replaceChildren(unionRow.tr);
     var ws = $("world-status"), wr = $("world-region");
     // Status select; "pos" (every status except none identified) is the default, "" shows all.
-    var sv = "pos";
+    var sv = "pos"; // the Status the reader chose; a search leaves it out of force and keeps it
     var statusOptions = [["pos", "Has or considers one"]].concat(ORDER.filter(function (s) { return all.some(has(s)); }).map(function (s) { return [s, LABEL[s]]; })).concat([["", "All"]]).map(function (x) {
       var o = el("option", null, x[1]); o.value = x[0]; ws.appendChild(o); return o;
     });
@@ -6281,7 +6281,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var FIRST_SORT = { status: -1, eur: -1, staff: -1 };
     // A state without a card: its row in the table, found by name with every status shown.
     function showInTable(j) {
-      $("world-filter").value = j.name; sv = ""; wr.value = ""; draw();
+      $("world-filter").value = j.name; wr.value = ""; draw();
       var row = document.getElementById("w-" + j.id.toLowerCase()); if (!row) return;
       row.scrollIntoView({ block: "center" });
       // Arrival: the row itself takes focus and the tint, as a card does; its first link may be an institute's own site, and a
@@ -6298,13 +6298,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       wr.parentNode.classList.toggle("is-filtered", !!rv);
       wr.setAttribute("aria-label", "Region: " + (rv ? wr.options[wr.selectedIndex].textContent : "All regions"));
       function placed(r) { return (!q || r.q.indexOf(q) >= 0) && (!rv || (r === unionRow ? rv === "c:Europe" : rv.slice(0, 2) === "c:" ? r.cont === rv.slice(2) : r.region === rv.slice(2))); }
-      function chosen(r) { return !sv || (sv === "pos" ? r.j.status !== "none_identified" : r.j.status === sv); }
+      var st = q ? "" : sv; // a search looks at every state, whatever its status (principle: Filters)
+      function chosen(r) { return !st || (st === "pos" ? r.j.status !== "none_identified" : r.j.status === st); }
       var base = W.filter(placed);
       statusOptions.forEach(function (o) {
         var v = o.value, n = v === "" ? base.length : v === "pos" ? base.filter(function (r) { return r.j.status !== "none_identified"; }).length : base.filter(function (r) { return r.j.status === v; }).length;
         o.textContent = (v === "" ? "All" : v === "pos" ? "Has or considers one" : LABEL[v]) + " (" + n + ")";
       });
-      ws.value = sv; ws.parentNode.classList.toggle("is-filtered", sv !== "pos");
+      ws.value = st; ws.disabled = !!q; ws.setAttribute("aria-label", q ? "Status, off during a search" : "Status"); ws.parentNode.classList.toggle("is-filtered", !q && sv !== "pos");
       shown = base.filter(chosen);
       if (unionRow) unionRow.tr.hidden = !(placed(unionRow) && chosen(unionRow));
       shown.sort(function (a, b) { return sorted(a.s[sortK], b.s[sortK], sortDir) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id); });
