@@ -15028,7 +15028,11 @@
         "kr-zdnet",
         "network-multilingual-2025",
         "fix-output-network-multilingual-arxiv",
-        "r5-sg-multilingual-full-report-page"
+        "r5-sg-multilingual-full-report-page",
+        "kr-ai-basic-act",
+        "kr-ai-basic-act-decree",
+        "kr-ai-act-support-desk",
+        "kr-msit-act-explainer-2026"
       ],
       "region": {
         "id": "142",
@@ -15122,6 +15126,26 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "national_framework": [
+        {
+          "id": "national_framework-8b505425d2d94560a464f1d6e14d3255",
+          "date": "2026-01-22",
+          "text": "The AI Basic Act took effect; it requires operators to ensure the safety of AI systems that meet the criteria set by decree, which include a threshold of training compute.",
+          "source_ids": [
+            "kr-ai-basic-act",
+            "kr-ai-basic-act-decree",
+            "kr-ai-act-support-desk"
+          ]
+        },
+        {
+          "id": "national_framework-cfb1994098cb4124be9ad3f5396b923c",
+          "date": "2026-01-28",
+          "text": "The science ministry said that investigations and fines under the act are suspended for a grace period of at least a year.",
+          "source_ids": [
+            "kr-msit-act-explainer-2026"
+          ]
+        }
       ]
     },
     {
@@ -131779,7 +131803,27 @@
         "sha256": "3f7b939448a49d49760cd5c75f6cd4808fde84c5ed0b8e22071087879f9093db",
         "text_sha256": "3498c58061681e89d3df16cf5f5e7b633be2ecddcf41e8a3127156dce09bf11b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "인공지능사업자는 학습에 사용된 누적 연산량이 대통령령으로 정하는 기준 이상인 인공지능시스템의 안전성을 확보하기 위하여 다음 각 호의 사항을 이행하여야 한다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-8b505425d2d94560a464f1d6e14d3255"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "AI business operators must do the following to ensure the safety of AI systems whose cumulative training compute is at or above the threshold set by decree."
+        }
+      ]
     },
     {
       "id": "kr-ai-basic-act-decree",
@@ -131824,6 +131868,24 @@
             }
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "다음 각 호의 기준을 모두 충족하는 인공지능시스템을 말한다. 1. 학습에 사용된 누적 연산량이 10의 26승 부동소수점연산 이상일 것",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-8b505425d2d94560a464f1d6e14d3255"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It means an AI system that meets all of the following criteria: 1. its cumulative training compute is at least 10 to the power of 26 floating-point operations"
         }
       ]
     },
@@ -174229,6 +174291,99 @@
         "retrieved": "2026-12-22T03:11:33Z",
         "sha256": "3c1e7d5bd49ed0b75fdc1121ab38014875172b6169aa6f476f79edc6fea80fd2",
         "text_sha256": "58a3ca50039c516be7133b4284fa2e4647a64184920c9760c5d4389605f1c3dd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-ai-act-support-desk",
+      "url": "https://www.swai.or.kr/AI_act_helpdesk/main.jsp",
+      "title": "인공지능기본법 지원데스크",
+      "publisher": "한국인공지능소프트웨어산업협회",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "title_en": "AI Basic Act support desk",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "2026년 1월 22일 인공지능기본법 시행 대응",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-8b505425d2d94560a464f1d6e14d3255"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Response to the AI Basic Act taking effect on 22 January 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:53Z",
+        "sha256": "2124eb7630cfcd4231fea1b158a37de0d951baaf2cd83b920f065082b90f9c56",
+        "text_sha256": "bbf26fc38db666831f5a2821d99ae3d7aeee381108b81f7fa118cc46842186a9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-msit-act-explainer-2026",
+      "url": "https://www.msit.go.kr/ssm/file/fileDown.do?atchFileNo=52312&fileOrd=3",
+      "title": "인공지능 기본법 시행 관련 추가 설명",
+      "publisher": "과학기술정보통신부",
+      "type": "primary",
+      "language": "ko",
+      "origin": "KR",
+      "published": "2026-01-28",
+      "title_en": "Further explanation of the AI Basic Act taking effect",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "정부는 최소 1년 이상의 계도기간을 운영합니다. 계도기간에는 사실조사 및 과태료 부과가 유예됩니다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-cfb1994098cb4124be9ad3f5396b923c"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The government will run a grace period of at least one year. During it, fact-finding investigations and fines are suspended."
+        },
+        {
+          "text": "2026. 1. 28",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-cfb1994098cb4124be9ad3f5396b923c"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "28 January 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:17:56Z",
+        "sha256": "577f8205331311c6c1319424430df7944f5748dabaeeb30e9ed6498076bc7781",
+        "text_sha256": "ca8d7c1f87d09bbcfb8d55041fcea3706025c56535b5cfa2f5d95dc440783736",
         "text_scheme": 1
       }
     }
