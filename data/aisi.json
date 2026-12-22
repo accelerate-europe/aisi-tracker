@@ -9985,6 +9985,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and Czech, with the industry ministry's press release listing (newest 5 November). Left for review: the cabinet's approval on 9 November of the AI Act implementation bill, which proposes roles for the telecoms regulator ČTÚ, the central bank and the data protection authority and allocates sandboxes, and the creation of a Government AI Council, both from a separate ministry release of 9 November. The bill is not yet enacted, and no qualifying AI safety institute was identified. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -10034,6 +10038,22 @@
             "fields": [
               "functions"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "cs",
+              "en"
+            ],
+            "places": [
+              "the government's site",
+              "the ministries' and agencies' sites",
+              "the state register of research projects",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -10046,7 +10066,11 @@
         "cz-mpo-ai-act-gestor-2025",
         "cz-ctu-digimajak-ai",
         "cz-uv-ai-public-admin-guide-2026",
-        "cz-nukib-frontier-models-2026"
+        "cz-nukib-frontier-models-2026",
+        "cz-mv-voice-deepfakes",
+        "cz-rvis-working-bodies-2026",
+        "cz-nukib-threats-q3-2026",
+        "cz-ai-commissioner-2025"
       ],
       "region": {
         "id": "150",
@@ -10103,7 +10127,7 @@
         }
       ],
       "function_coverage": {
-        "date": "2026-12-15",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
@@ -10119,9 +10143,18 @@
           },
           {
             "code": "research",
-            "bodies": [],
-            "searched": "The National AI Strategy; searches for national AI risk research.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-7e83e10efc515fab9f0df32b472c861d",
+                "name": "Ministerstvo vnitra",
+                "name_en": "Ministry of the Interior",
+                "website": "https://mv.gov.cz/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "cz-mv-voice-deepfakes"
+            ]
           },
           {
             "code": "standards_guidance",
@@ -10150,7 +10183,7 @@
             "code": "regulatory_enforcement",
             "bodies": [],
             "note": "Under an implementing bill the government has approved, the Czech Telecommunication Office would be the main supervisory authority and single point of contact for the AI Act.",
-            "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for designated market surveillance authorities.",
+            "searched": "The 2025 AI Act implementation plan and the 2026 bill; the Czech Telecommunication Office's announcements; searches for designated market surveillance authorities.",
             "source_ids": [
               "cz-mpo-ai-council-bill-2026"
             ]
@@ -10165,19 +10198,36 @@
                 "short": "MPO",
                 "website": "https://mpo.gov.cz/",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-6361e77c35915816aeb11ac07b2f83c3",
+                "name": "Vládní zmocněnec pro umělou inteligenci",
+                "name_en": "Government Commissioner for Artificial Intelligence",
+                "basis": "mandate"
               }
             ],
             "note": "Under the government's 2025 AI Act implementation plan, ÚNMZ is to be the notifying authority.",
             "source_ids": [
               "cz-mpo-ai-act-gestor-2025",
-              "cz-cas-ai-implementation-plan-2025"
+              "cz-cas-ai-implementation-plan-2025",
+              "cz-ai-commissioner-2025"
             ]
           },
           {
             "code": "risk_monitoring",
-            "bodies": [],
-            "searched": "NÚKIB's reports; the National AI Strategy; searches for national AI risk or capability monitoring.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-d9a40caf23d158a09c527aa14dfc6384",
+                "name": "Národní úřad pro kybernetickou a informační bezpečnost",
+                "name_en": "National Cyber and Information Security Agency",
+                "short": "NÚKIB",
+                "website": "https://nukib.gov.cz/cs/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "cz-nukib-threats-q3-2026"
+            ]
           },
           {
             "code": "foresight",
@@ -10203,10 +10253,17 @@
                 "name": "Rada vlády pro umělou inteligenci",
                 "name_en": "Government Council for Artificial Intelligence",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-006eae8a459e53cfba9f948b2cab84d2",
+                "name": "Výbor pro umělou inteligenci",
+                "name_en": "Committee for Artificial Intelligence",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
-              "cz-mpo-ai-council-bill-2026"
+              "cz-mpo-ai-council-bill-2026",
+              "cz-rvis-working-bodies-2026"
             ]
           },
           {
@@ -10225,7 +10282,7 @@
             "code": "sandbox",
             "bodies": [],
             "note": "The government's 2025 AI Act implementation plan makes the Czech Standards Agency responsible for a regulatory sandbox, whose conditions an implementing bill the government has approved would set.",
-            "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for a national AI regulatory sandbox.",
+            "searched": "The 2025 AI Act implementation plan and the 2026 bill; the Czech Standards Agency's announcements; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "cz-cas-ai-implementation-plan-2025",
               "cz-mpo-ai-council-bill-2026"
@@ -174403,6 +174460,198 @@
               "text": "Les membres saluent la consultation lancée par le SPF Économie",
               "kind": "definition",
               "gloss": "[The opinion answers a government consultation:] The members welcome the consultation launched by the Federal Public Service Economy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cz-rvis-working-bodies-2026",
+      "url": "https://vlada.gov.cz/cz/ppov/rvis/pracovni_organy/pracovni-organy-rvis-221564/",
+      "title": "Pracovní orgány RVIS",
+      "title_en": "Working bodies of the Government Council for the Information Society",
+      "publisher": "Úřad vlády České republiky",
+      "type": "primary",
+      "published": "2026-04-15",
+      "language": "cs",
+      "origin": "CZ",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:25Z",
+        "sha256": "081e24c6abafbf4d76f16ecaa876b9b2b2856a810fbe200c1da12233c7ff6c73",
+        "text_sha256": "5e9a2f53816f486dbb21654c2e8e337bb606c4e66be541b4c48caa018e11ac07",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "poskytuje odborná stanoviska k národním i evropským legislativním a nelegislativním dokumentům týkajícím se AI.",
+          "gloss": "provides expert opinions on national and European legislative and non-legislative documents concerning AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-006eae8a459e53cfba9f948b2cab84d2"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Výbor pro umělou inteligenci koordinuje realizaci Národní strategie umělé inteligence 2030",
+              "kind": "definition",
+              "gloss": "The Committee for Artificial Intelligence coordinates the implementation of the National AI Strategy 2030"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cz-ai-commissioner-2025",
+      "url": "https://vlada.gov.cz/cz/ppov/zmocnenci_vlady/vladni-zmocnenec-pro-umelou-inteligenci-220080/",
+      "title": "Vládní zmocněnec pro umělou inteligenci",
+      "title_en": "Government Commissioner for Artificial Intelligence",
+      "publisher": "Úřad vlády České republiky",
+      "type": "primary",
+      "published": "2025-06-05",
+      "language": "cs",
+      "origin": "CZ",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:26Z",
+        "sha256": "030e1cae80c5cd96b36aab940b9304eaff7833b823b6715880abe3e94bb99131",
+        "text_sha256": "61c08904e6c09b03e2a5dd9cde7e96c9c8ff654f5172db8521b68b55e24d5f08",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Koordinuje zřízení a rozvoj národních dozorových a podpůrných orgánů pro oblast umělé inteligence, včetně spolupráce s evropskými strukturami.",
+          "gloss": "Coordinates the setting up and development of national supervisory and support bodies for artificial intelligence, including cooperation with European structures.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-6361e77c35915816aeb11ac07b2f83c3"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "cz-mv-voice-deepfakes",
+      "url": "https://starfos.tacr.cz/en/projekty/VB02000060",
+      "title": "Nástroje boje proti hlasovým DeepFakes",
+      "title_en": "Tools to combat voice deepfakes",
+      "publisher": "Starfos",
+      "type": "primary",
+      "language": "cs",
+      "origin": "CZ",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:27Z",
+        "sha256": "da327b80ca4974650b1967708c34b80141a6d172936aae7487590376f700939d",
+        "text_sha256": "a1e36a77fe73219d9593ee993f9ac4ccff8914709859e4444095c757fa32b3cf",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "vytvoření nástrojů umožňující boj proti škodlivému použití hlasových deepfakes",
+          "gloss": "creation of tools for combating the harmful use of voice deepfakes",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7e83e10efc515fab9f0df32b472c861d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Public support Provider Ministry of Interior",
+              "kind": "definition",
+              "gloss": "Public support, provider: Ministry of Interior"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cz-nukib-threats-q3-2026",
+      "url": "https://nukib.gov.cz/download/publikace/vyzkum/Ctvrtletni-prehled-hrozeb-pohledem-NUKIB-Q3-2026.pdf",
+      "title": "Čtvrtletní přehled hrozeb pohledem NÚKIB: Q3 2026",
+      "title_en": "Quarterly threat overview by NÚKIB: Q3 2026",
+      "publisher": "Národní úřad pro kybernetickou a informační bezpečnost",
+      "type": "primary",
+      "published": "2026-11-13",
+      "language": "cs",
+      "origin": "CZ",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:28Z",
+        "sha256": "f8e6330d9b66e601b2516ff62a782d4ea54041672cf2941b42ff15ecf35361cc",
+        "text_sha256": "4fc26530a1f262bc7c55f10b62e52e797232e380b50c81890a73197e1aa300d0",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "je součástí publikace nově také souhrn vývoje v oblasti umělé inteligence s dopadem na kybernetickou bezpečnost.",
+          "gloss": "the publication now also includes a summary of developments in artificial intelligence that affect cyber security.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-d9a40caf23d158a09c527aa14dfc6384"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Čtvrtletní přehled hrozeb",
+              "kind": "definition",
+              "gloss": "Quarterly overview of threats"
             }
           ]
         }
