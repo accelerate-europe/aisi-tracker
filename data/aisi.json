@@ -39833,7 +39833,25 @@
           "za-pq5301-reply-2026"
         ],
         "governance_note": "The official gazette withdraws the draft AI policy in full and the government account explains the decision. Withdrawn draft institutions are not treated as established.",
-        "why_none": "We found no South African law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft National AI Policy (the Minister of Communications and Digital Technologies announced its withdrawal on 26 April 2026 and withdrew it by a gazette notice of 12 June 2026) and a revised policy the Minister aims to submit to Cabinet by March 2027, informed by an expert review panel."
+        "why_none": "We found no South African law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft National AI Policy (the Minister of Communications and Digital Technologies announced its withdrawal on 26 April 2026 and withdrew it by a gazette notice of 12 June 2026) and a revised policy the Minister aims to submit to Cabinet by March 2027, informed by an expert review panel.",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "the government's portal and gazettes",
+              "Parliament's site",
+              "the public research bodies' sites",
+              "the regulators' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "za-draft-policy-2026",
@@ -39843,7 +39861,13 @@
         "za-timeslive-2026",
         "za-dsti-finland-dialogue-2026",
         "za-pq5301-reply-2026",
-        "za-techcentral-ai-policy-2026"
+        "za-techcentral-ai-policy-2026",
+        "za-naci-performance-plan-2026",
+        "za-assaf-ai-forum",
+        "za-sabs-standards-notice-4068-2026",
+        "za-pq-nw3200-csir-2025",
+        "za-nrf-thematic-research-2025",
+        "za-president-ai-plan-2026"
       ],
       "notes": "Officials had until 30 November 2026 to submit the revised policy to the minister, TechCentral reported in October 2026. The communications department said in November 2026 that it was preparing plans for carrying out the policy at the same time, so that work can begin once it is approved.",
       "region": {
@@ -39906,6 +39930,234 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "related_bodies": [
+        {
+          "name": "Expert Review Panel on the National AI Policy",
+          "role": "It is reviewing the withdrawn draft of the national AI policy to support a new one.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "za-pq5301-reply-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-65131546c36742eca4d2f01336642dde"
+        },
+        {
+          "name": "National Advisory Council on Innovation",
+          "website": "https://www.naci.org.za/",
+          "role": "It led a national process, with technical support from the CSIR, to develop recommendations for a national AI strategy.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "za-naci-performance-plan-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-a86110b5d2aa4d1d87fb67f1f3f9863f"
+        },
+        {
+          "name": "Academy of Science of South Africa",
+          "website": "https://www.assaf.org.za/",
+          "role": "Its AI Forum is to give policy advice on AI based on evidence.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "za-assaf-ai-forum"
+          ],
+          "kind": "other",
+          "id": "related_bodies-c48b4bcbe06b4dd384fcecdcdac76114"
+        },
+        {
+          "name": "South African Bureau of Standards",
+          "website": "https://www.sabs.co.za/",
+          "role": "It issued national standards on AI, one of them on managing its risks.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "za-sabs-standards-notice-4068-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-5300f4efeace4c89bf865a4b89c052a3"
+        },
+        {
+          "name": "Council for Scientific and Industrial Research",
+          "website": "https://www.csir.co.za/",
+          "role": "Its research covers bias in AI, among other fields of AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "za-pq-nw3200-csir-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-fcd2fbf8928848a4b1868376bffc81e6"
+        },
+        {
+          "name": "National Research Foundation",
+          "website": "https://www.nrf.ac.za/",
+          "role": "One theme of its research funding is accountability for algorithms and the ethical use of AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "za-nrf-thematic-research-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-5bfc08ce2ab6487b9057e498d9d8ab85"
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The research council CSIR's pages on AI, its repository and its agreements with the minister; searches for a body that tests AI models.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The research council CSIR's pages and repository and the national AI maturity framework; searches for published test methods and benchmarks.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-1456487de6a4474b8fb4e0f9b77e183f",
+                "body_id": "related_bodies-fcd2fbf8928848a4b1868376bffc81e6",
+                "name": "Council for Scientific and Industrial Research",
+                "basis": "activity",
+                "short": "CSIR"
+              },
+              {
+                "id": "bodies-e55575c8545147d189139238ffd02b7d",
+                "body_id": "related_bodies-5bfc08ce2ab6487b9057e498d9d8ab85",
+                "name": "National Research Foundation",
+                "basis": "activity",
+                "short": "NRF"
+              }
+            ],
+            "source_ids": [
+              "za-pq-nw3200-csir-2025",
+              "za-nrf-thematic-research-2025"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-26dc9ecac10a4ff8b88392350c986633",
+                "body_id": "related_bodies-5300f4efeace4c89bf865a4b89c052a3",
+                "name": "South African Bureau of Standards",
+                "basis": "activity",
+                "short": "SABS"
+              }
+            ],
+            "source_ids": [
+              "za-sabs-standards-notice-4068-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "The data protection act's section on automated decisions, the Competition Commission's inquiry into digital media and the electoral rules on AI-made content; searches for a body that enforces rules on AI.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [],
+            "searched": "The withdrawn draft of the AI policy, replies to parliament and the Presidency's statements of November 2026; searches for a body that supports AI regulators.",
+            "source_ids": []
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The national maturity assessment of AI, the financial regulators' report on AI and the Human Rights Commission's annual report; searches for a body that tracks AI risks over time.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The foresight reports of the innovation council NACI and the reports of the National Planning Commission; searches for scenarios about the future of AI.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-e648154e7a254a5ea3d7456b01b086a1",
+                "body_id": "related_bodies-65131546c36742eca4d2f01336642dde",
+                "name": "Expert Review Panel on the National AI Policy",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-eb50fa6279ea406fbd1326613f01ecfd",
+                "body_id": "related_bodies-a86110b5d2aa4d1d87fb67f1f3f9863f",
+                "name": "National Advisory Council on Innovation",
+                "basis": "activity",
+                "short": "NACI"
+              },
+              {
+                "id": "bodies-057e12fe9c7f4360bf28eccad724bff8",
+                "body_id": "related_bodies-c48b4bcbe06b4dd384fcecdcdac76114",
+                "name": "Academy of Science of South Africa",
+                "basis": "mandate",
+                "short": "ASSAf"
+              }
+            ],
+            "source_ids": [
+              "za-pq5301-reply-2026",
+              "za-naci-performance-plan-2026",
+              "za-assaf-ai-forum"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The national cyber incident team's pages and replies to parliament on deepfakes; searches for a body that collects AI incidents.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The standards bureau's certification pages and the national accreditation system's plan and annual report; searches for certification of AI systems.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "searched": "The withdrawn draft of the AI policy, the financial regulators' sandbox and the communications regulator's news; searches for a regulatory sandbox for AI.",
+            "source_ids": []
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-e433f620e60548e99c86a991a40ff512",
+          "date": "2026-11-20",
+          "text": "The President announced a national AI action plan within 90 days and a team led by the Presidency to drive the work.",
+          "source_ids": [
+            "za-president-ai-plan-2026"
+          ]
+        },
+        {
+          "id": "national_framework-89673a5bdab848d79be7abf479c4fc16",
+          "date": "2026-10-14",
+          "text": "A reply by the communications minister, dated 14 October, says that a revised national AI policy should go to Cabinet by March 2027.",
+          "source_ids": [
+            "za-pq5301-reply-2026"
+          ]
+        },
+        {
+          "id": "national_framework-d3e56bc0df1447468a05f17999774fad",
+          "date": "2026-07-31",
+          "text": "The Government Gazette recorded new national standards on AI, one of them on AI management systems.",
+          "source_ids": [
+            "za-sabs-standards-notice-4068-2026"
+          ]
+        },
+        {
+          "id": "national_framework-ff2be39d290b4919ad1b4b3b0691912c",
+          "date": "2026-06-12",
+          "text": "The minister withdrew the whole draft of the national AI policy.",
+          "source_ids": [
+            "za-withdrawal-2026"
+          ]
+        }
       ]
     },
     {
@@ -71536,6 +71788,17 @@
                 "id": "za-2026-withdrawal"
               },
               "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ff2be39d290b4919ad1b4b3b0691912c"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-14"
@@ -71562,6 +71825,17 @@
               },
               "check",
               "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ff2be39d290b4919ad1b4b3b0691912c"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-12-14"
@@ -154361,6 +154635,17 @@
               },
               "check",
               "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-89673a5bdab848d79be7abf479c4fc16"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-11-11"
@@ -154375,9 +154660,53 @@
               },
               "check",
               "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-e648154e7a254a5ea3d7456b01b086a1"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-65131546c36742eca4d2f01336642dde"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-14"
+        },
+        {
+          "text": "DATE: 14/10/2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-89673a5bdab848d79be7abf479c4fc16"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -189947,6 +190276,397 @@
         "retrieved": "2026-12-22T07:26:33Z",
         "sha256": "a647e59b456b186ec95f3dfc7cb5f3aa7d963d62a2695660901e8b1344b634f5",
         "text_sha256": "b1f9f7371517bafc567525952a18dc65fc6f00cf3395f7fc3c5a2c5bdf9accdc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "za-naci-performance-plan-2026",
+      "url": "https://www.naci.org.za/wp-content/uploads/2026/03/NACi-App-2026-_2027-2.pdf",
+      "title": "NACI Annual Performance Plan 2026/27",
+      "publisher": "National Advisory Council on Innovation",
+      "type": "primary",
+      "language": "en",
+      "origin": "ZA",
+      "published": "2026",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "During the 2024/25 period, NACI, with the approval of the minister of STI, led a national process to develop recommendations to inform the development of a comprehensive South African national strategy on AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-eb50fa6279ea406fbd1326613f01ecfd"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a86110b5d2aa4d1d87fb67f1f3f9863f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "NACI partnered with the CSIR Emerging Digital Technologies for Fourth Industrial Revolution Research Centre for technical support"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:48:20Z",
+        "sha256": "b994a1a25e3fdbdc9e497f6ae7cca38238d4feb38962a2c8989d174bd9b3e3b7",
+        "text_sha256": "6ae0e6c86ff422ca830d4fe0dcebfef406012f049428e239e4cb07abe83be841",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "za-assaf-ai-forum",
+      "url": "https://www.assaf.org.za/ai/",
+      "title": "Artificial Intelligence (AI) – ASSAf",
+      "publisher": "Academy of Science of South Africa",
+      "type": "primary",
+      "language": "en",
+      "origin": "ZA",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Provide evidence-based and science-informed policy advice on AI-related matters;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-057e12fe9c7f4360bf28eccad724bff8"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c48b4bcbe06b4dd384fcecdcdac76114"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The AI Forum operates within ASSAf’s mandate, in terms of the ASSAf Act (Act 67 of 2001), to provide science-based policy advice on matters of public interest."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:48:20Z",
+        "sha256": "3e92d3eb00d7b5432e4fb552e8b4dd8f689b181a495c7ab03e7368774e6172a2",
+        "text_sha256": "420af8b00c2f3433dfc8ab96cc751e5d3279908e543ca7472b576ca8da20079b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "za-sabs-standards-notice-4068-2026",
+      "url": "https://www.gov.za/sites/default/files/gcis_document/202608/55097gon4068.pdf",
+      "title": "Standards Act, 2008: Standards matters (Notice 4068 of 2026)",
+      "publisher": "Government of South Africa",
+      "type": "primary",
+      "language": "en",
+      "origin": "ZA",
+      "published": "2026-07-31",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Provides guidance on how organizations that develop, produce, deploy or use products, systems and services that utilize artificial intelligence (AI) can manage risk specifically related to AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-26dc9ecac10a4ff8b88392350c986633"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5300f4efeace4c89bf865a4b89c052a3"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The following standards have been issued in terms of section 24(1)(a) of the Standards Act."
+            },
+            {
+              "kind": "heading",
+              "text": "the Board of the South African Bureau of Standards has acted in regard to standards in the manner set out in the Schedules to this notice."
+            }
+          ]
+        },
+        {
+          "text": "Specifies requirements for establishing, implementing, maintaining, and continually improving an Artificial Intelligence Management System (AIMS) within organizations.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d3e56bc0df1447468a05f17999774fad"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The following standards have been issued in terms of section 24(1)(a) of the Standards Act."
+            },
+            {
+              "kind": "heading",
+              "text": "the Board of the South African Bureau of Standards has acted in regard to standards in the manner set out in the Schedules to this notice."
+            }
+          ]
+        },
+        {
+          "text": "STAATSKOERANT, 31 Julie 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d3e56bc0df1447468a05f17999774fad"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Government Gazette, 31 July 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:48:21Z",
+        "sha256": "696e3f2b01c7848df03579902a143294f8fea9e446c3396e502a37b6c9a6ae55",
+        "text_sha256": "07bff12d836eede3546c739b00fc6ce65c81bc4101081c00fdeb57cf8e50bb4e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "za-pq-nw3200-csir-2025",
+      "url": "https://pmg.org.za/committee-question/30839/",
+      "title": "Question NW3200 to the Minister of Science, Technology and Innovation",
+      "publisher": "Parliamentary Monitoring Group",
+      "type": "primary",
+      "language": "en",
+      "origin": "ZA",
+      "published": "2025-06-25",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The research work directly conducted through the CSIR is focused on areas such as Generative and Probabilistic Models/Machine/Deep Learning; Computer Vision; AI Bias; Natural Language Processing; and AI in Robotics.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-1456487de6a4474b8fb4e0f9b77e183f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd2fbf8928848a4b1868376bffc81e6"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:48:20Z",
+        "sha256": "3f0a78ff544fc3fb0bf8025a45dd45ebbf7802e54a8585560edc6ff11809c174",
+        "text_sha256": "8c7c9c7d4dd1c8113eacbcc5493992123d748ea294192ce412509f374d5f06f0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "za-nrf-thematic-research-2025",
+      "url": "https://www.nrf.ac.za/wp-content/uploads/2025/11/Thematic-Research-Grants-Framework-Document_VFinal-17-Nov-2025-ZD-approved.pdf",
+      "title": "Thematic Research: Health/ICT/Energy Programme, Framework Document",
+      "publisher": "National Research Foundation",
+      "type": "primary",
+      "language": "en",
+      "origin": "ZA",
+      "published": "2025-11",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "It explores the creation of mechanisms for algorithm accountability, ethical AI deployment",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-e55575c8545147d189139238ffd02b7d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5bfc08ce2ab6487b9057e498d9d8ab85"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The Thematic Research Programmes will prioritise funding for research"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:48:20Z",
+        "sha256": "5f81de8ca8c128fa3e6d7ebb2aa3e4aad93a722c4080b42a66e4232f83ef512d",
+        "text_sha256": "dc6f01571f2ae9388de51c7628b107346620798c51857db21cd206a93a7bad9c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "za-president-ai-plan-2026",
+      "url": "https://www.gov.za/news/speeches/president-cyril-ramaphosa-conclusion-working-visit-silicon-valley-san-jose-20-nov",
+      "title": "President Cyril Ramaphosa: Conclusion of the Working Visit to Silicon Valley San Jose",
+      "publisher": "The Presidency",
+      "type": "primary",
+      "language": "en",
+      "origin": "ZA",
+      "published": "2026-11-20",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "To drive this work, we will establish a small, agile team led by the Presidency",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e433f620e60548e99c86a991a40ff512"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "I have therefore decided that we must develop a concrete national AI action plan within the next 90 days."
+            }
+          ]
+        },
+        {
+          "text": "20 Nov 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e433f620e60548e99c86a991a40ff512"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:48:20Z",
+        "sha256": "0ea16305211820a14bf8f662dc9714d5b6981b5edbb3bc373da4ccac1817e303",
+        "text_sha256": "18d0b333db4de865acbd4c0bfbc91046a3c2951bbe7675ff73bebf2d586b35cd",
         "text_scheme": 1
       }
     }
