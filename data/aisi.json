@@ -2503,6 +2503,10 @@
           {
             "date": "2026-10-17",
             "scope": "Corrected the first-output milestone from the dated full multilingual report. This is a partial check, not a full record recheck."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -2518,6 +2522,23 @@
               "Légifrance",
               "the ministries' and agencies' sites",
               "the Senate's site",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "fr",
+              "en"
+            ],
+            "places": [
+              "Légifrance",
+              "the Senate's site",
+              "the ministries' and agencies' sites",
+              "the national research bodies' sites",
               "web search"
             ],
             "fields": [
@@ -2540,7 +2561,20 @@
         "fr-peren-roadmap-2026",
         "fr-cnil-ai-model-gdpr-status",
         "fr-anssi-genai-security-guide",
-        "fr-sgdsn-aisi"
+        "fr-sgdsn-aisi",
+        "fr-inria-artishau-2024",
+        "fr-lne-data-ai-page",
+        "fr-lne-ai-evaluation-service",
+        "fr-csnp-opinion-ai-adoption-2026",
+        "fr-viginum-research",
+        "fr-cgdd-frugal-ai-2024",
+        "fr-cese-ai-agenda-2025",
+        "fr-ccnen-organisation",
+        "fr-cnil-paname-2026",
+        "fr-cnrs-pepr-ia",
+        "fr-cnil-ai-recommendations-2025",
+        "fr-cea-caisar",
+        "fr-peren-activity-report-2025"
       ],
       "region": {
         "id": "150",
@@ -2754,7 +2788,7 @@
       ],
       "claims": [],
       "function_coverage": {
-        "date": "2026-12-16",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
@@ -2766,20 +2800,65 @@
                 "short": "LNE",
                 "website": "https://www.lne.fr/",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-10052f8b45ae58b6b9c3bdd6894e6a7a",
+                "name": "Pôle d'expertise de la régulation numérique",
+                "name_en": "Digital Regulation Expertise Centre",
+                "short": "PEReN",
+                "website": "https://www.peren.gouv.fr/",
+                "basis": "activity"
               }
             ],
-            "searched": "The SGDSN's page on INESIA's member bodies, as it read until 14 December 2026; PEReN's 2026 roadmap; the decrees on AMIAD and the AI council; the government's AI Act governance scheme and the DDADUE bill; searches for national AI model testing.",
             "source_ids": [
-              "fr-lne-inesia-news-2025-02"
+              "fr-lne-inesia-news-2025-02",
+              "fr-peren-activity-report-2025"
             ]
           },
           {
             "code": "evaluation_methods",
-            "bodies": [],
+            "bodies": [
+              {
+                "id": "bodies-b74a37fac0c85958b1095b077c86033c",
+                "body_id": "related_bodies-f610ed0737415b45919de7073ff161f1",
+                "name": "Commission nationale de l'informatique et des libertés (CNIL)",
+                "name_en": "National Commission for Information Technology and Civil Liberties (CNIL)",
+                "short": "CNIL",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-bee58b1da9ea5bf7bb2bfd48889b221b",
+                "name": "Laboratoire national de métrologie et d'essais",
+                "name_en": "National Metrology and Testing Laboratory",
+                "short": "LNE",
+                "website": "https://www.lne.fr/",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-9e0b59672acc563b8693de0a98993506",
+                "name": "Commissariat à l'énergie atomique et aux énergies alternatives",
+                "name_en": "French Alternative Energies and Atomic Energy Commission",
+                "short": "CEA",
+                "website": "https://www.cea.fr/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-8335adbceec35714bd1a553389260dcd",
+                "name": "Service de vigilance et protection contre les ingérences numériques étrangères",
+                "name_en": "Vigilance and Protection Service against Foreign Digital Interference",
+                "short": "VIGINUM",
+                "website": "https://www.sgdsn.gouv.fr/viginum",
+                "basis": "mandate"
+              }
+            ],
             "note": "PEReN's 2026 roadmap says it will develop shared methods, metrics and tools to measure the fairness, explainability and transparency of the systems it evaluates.",
-            "searched": "PEReN's 2026 roadmap; the SGDSN's page on INESIA's members, as it read until 14 December 2026; the decrees on AMIAD and the AI council; searches for national AI test methods and benchmarks outside the institute.",
             "source_ids": [
-              "fr-peren-roadmap-2026"
+              "fr-peren-roadmap-2026",
+              "fr-cnil-paname-2026",
+              "fr-cnil-ai-recommendations-2025",
+              "fr-lne-data-ai-page",
+              "fr-cea-caisar",
+              "fr-viginum-research"
             ]
           },
           {
@@ -2792,10 +2871,36 @@
                 "short": "PEReN",
                 "website": "https://www.peren.gouv.fr/",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-43bb8e0d99165c00acaed4bb49395cf0",
+                "name": "Institut national de recherche en sciences et technologies du numérique",
+                "name_en": "National Institute for Research in Digital Science and Technology",
+                "short": "Inria",
+                "website": "https://www.inria.fr/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-7b5633b371ae562084f3537d3c1dae4f",
+                "name": "Commissariat à l'énergie atomique et aux énergies alternatives",
+                "name_en": "French Alternative Energies and Atomic Energy Commission",
+                "short": "CEA",
+                "website": "https://www.cea.fr/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-4134956e151f51e59807b742518882fb",
+                "name": "Centre national de la recherche scientifique",
+                "name_en": "National Centre for Scientific Research",
+                "short": "CNRS",
+                "website": "https://www.cnrs.fr/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "fr-peren-roadmap-2026"
+              "fr-peren-roadmap-2026",
+              "fr-inria-artishau-2024",
+              "fr-cnrs-pepr-ia"
             ]
           },
           {
@@ -2816,18 +2921,26 @@
                 "short": "ANSSI",
                 "website": "https://cyber.gouv.fr/en/",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-c9f1a734d8935acb8a10dcd1e1a683d8",
+                "name": "Commissariat général au développement durable",
+                "name_en": "General Commission for Sustainable Development",
+                "short": "CGDD",
+                "basis": "activity"
               }
             ],
             "source_ids": [
               "fr-cnil-ai-model-gdpr-status",
-              "fr-anssi-genai-security-guide"
+              "fr-anssi-genai-security-guide",
+              "fr-cgdd-frugal-ai-2024"
             ]
           },
           {
             "code": "regulatory_enforcement",
             "bodies": [],
             "note": "The DGE says the government's scheme for the AI Act's authorities will be put into effect only if Parliament accepts it in a bill.",
-            "searched": "The government's AI Act governance scheme and the DDADUE bill as adopted by the Senate; searches for designated market surveillance authorities.",
+            "searched": "The government's AI Act governance scheme; bill no. 192 (2026-2027), articles 1 to 15, and the earlier DDADUE bill; Law 2023-451 on influencers, article 5; the CNIL's 2026 work programme; searches for designated market surveillance authorities.",
             "source_ids": [
               "fr-dge-ai-governance-plan-2025"
             ]
@@ -2861,14 +2974,24 @@
           {
             "code": "risk_monitoring",
             "bodies": [],
-            "searched": "PEReN's 2026 roadmap; the decrees on the AI council and AMIAD; searches for national AI risk monitoring outside the institute.",
+            "searched": "PEReN's 2026 roadmap; the decrees on the AI council and AMIAD; the AI council's two notes on agentic AI; CERT-FR's threat reports of 2026 on AI; searches for national AI risk monitoring outside the institute.",
             "source_ids": []
           },
           {
             "code": "foresight",
-            "bodies": [],
-            "searched": "The decree on the AI council; searches for national AI forecasts and scenarios.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-e09bb89001505b51aab64fd06cfe3373",
+                "name": "Commission supérieure du numérique et des postes",
+                "name_en": "High Commission for Digital and Postal Affairs",
+                "short": "CSNP",
+                "website": "https://csnp.fr/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "fr-csnp-opinion-ai-adoption-2026"
+            ]
           },
           {
             "code": "policy_advice",
@@ -2880,29 +3003,58 @@
                 "short": "CIAN",
                 "website": "https://www.conseil-ia-numerique.fr/",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-871108921d58540c9ad0d2e64d900bda",
+                "name": "Comité consultatif national d'éthique du numérique",
+                "name_en": "National Consultative Committee on Digital Ethics",
+                "short": "CCNEN",
+                "website": "https://www.ccnen.fr/",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-6b9881556c125b31a3ec1bae09bd12bf",
+                "name": "Conseil économique, social et environnemental",
+                "name_en": "Economic, Social and Environmental Council",
+                "short": "CESE",
+                "website": "https://www.lecese.fr/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "fr-cian-missions"
+              "fr-cian-missions",
+              "fr-ccnen-organisation",
+              "fr-cese-ai-agenda-2025"
             ]
           },
           {
             "code": "incident_response",
             "bodies": [],
-            "searched": "The government's AI Act governance scheme and the DDADUE bill; searches for national AI incident reporting.",
+            "searched": "The government's AI Act governance scheme and the DDADUE bill; CERT-FR's page on its missions; searches for national AI incident reporting.",
             "source_ids": []
           },
           {
             "code": "certification",
-            "bodies": [],
-            "source_ids": [],
-            "searched": "The decree on AMIAD; LNE's voluntary process certification; the DDADUE bill; searches for national AI certification and notified bodies."
+            "bodies": [
+              {
+                "id": "bodies-03d05b36e514590ea89480041c6a7b98",
+                "name": "Laboratoire national de métrologie et d'essais",
+                "name_en": "National Metrology and Testing Laboratory",
+                "short": "LNE",
+                "website": "https://www.lne.fr/",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "fr-lne-ai-evaluation-service"
+            ],
+            "note": "LNE's certificates under its own framework and ISO 42001 cover organisations' AI processes."
           },
           {
             "code": "sandbox",
             "bodies": [],
             "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
-            "searched": "The government's AI Act governance scheme; the CNIL's 2023 to 2024 support programme; searches for a national AI regulatory sandbox.",
+            "searched": "The government's AI Act governance scheme; bill no. 192 (2026-2027), article 14; the CNIL's 2023 to 2024 support programme and its 2026 work programme; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "r5-eu-ai-act-article74"
             ]
@@ -168863,6 +169015,667 @@
       },
       "title_en": "Resolution of 7 October 2025 of the joint committee for relations with the Court of Auditors on the audit report on the consortium BSC-CNS, 2015 to 2022, with the report (BOE-A-2025-25552)",
       "excerpts": []
+    },
+    {
+      "id": "fr-peren-activity-report-2025",
+      "url": "https://www.peren.gouv.fr/static/rapports/Rapport_Activite_2025_PEReN.pdf",
+      "title": "Rapport d'activité 2025 du PEReN",
+      "title_en": "PEReN's activity report 2025",
+      "publisher": "Pôle d'expertise de la régulation numérique",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:09Z",
+        "sha256": "a19d107d4207a4c1da11bb890ccc5ea888c5e4a5d7e832c87ca229d68ac2db98",
+        "text_sha256": "37c14afef33c41c65a1c1cedfa5704f657d3b5959da31a3898c8e04192a3779a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Pour cette étude, 3 modèles d’IA générative (Mistral, Gemini, Perplexity) – sélectionnés pour leur accès direct à l’information en ligne via API – ont été soumis à un protocole scientifique reproductible",
+          "gloss": "For this study, three generative AI models (Mistral, Gemini, Perplexity), chosen for their direct access to online information through an API, were put through a reproducible scientific protocol",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-10052f8b45ae58b6b9c3bdd6894e6a7a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "le PEReN a mené une étude empirique sur plusieurs services d’IA générative",
+              "kind": "definition",
+              "gloss": "PEReN carried out an empirical study of several generative AI services"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-cnil-paname-2026",
+      "url": "https://www.cnil.fr/fr/paname",
+      "title": "La CNIL, Inria, le PEReN et l’ANSSI publient PANAME, la librairie en source ouverte pour évaluer la confidentialité des modèles d’IA",
+      "title_en": "The CNIL, Inria, PEReN and ANSSI publish PANAME, the open-source library for assessing the confidentiality of AI models",
+      "publisher": "CNIL",
+      "type": "primary",
+      "published": "2026-12-08",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:10Z",
+        "sha256": "e7654ce9e7f3e6c14d23ffe0298a2a873642de09033603494760bb6af9c183b7",
+        "text_sha256": "9f457649e17ef126124344b0d14facb369609f1ebccf446b68ea8f0b901f632e",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "la CNIL, Inria, le PEReN et l’ANSSI annoncent la publication de la première version de PANAME, un outil standardisé d’audit des risques de mémorisation de données personnelles pour les chercheurs, industriels et régulateurs.",
+          "gloss": "the CNIL, Inria, PEReN and ANSSI announce the publication of the first version of PANAME, a standardised tool for auditing the risk of personal data being memorised, for researchers, industry and regulators.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-b74a37fac0c85958b1095b077c86033c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Elle a ainsi lancé le projet partenarial PANAME",
+              "kind": "definition",
+              "gloss": "It has thus launched the partnership project PANAME",
+              "source_id": "fr-cnil-ai-recommendations-2025"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-cnil-ai-recommendations-2025",
+      "url": "https://www.cnil.fr/fr/ia-finalisation-recommandations-developpement-des-systemes-ia",
+      "title": "IA : la CNIL finalise ses recommandations sur le développement des systèmes d’IA et annonce ses futurs travaux",
+      "title_en": "AI: the CNIL completes its recommendations on developing AI systems and announces its future work",
+      "publisher": "CNIL",
+      "type": "primary",
+      "published": "2025-07-22",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:10Z",
+        "sha256": "a3c4078a5fc5eccf4a3a63e0e7b5e99075a96a79e3ceab8f912ca0a71101f828",
+        "text_sha256": "6f23e92bad27ba226f718ffc5047203fc98221d1be3740a2f7b9ab82350b36d4",
+        "text_scheme": 1
+      },
+      "excerpts": []
+    },
+    {
+      "id": "fr-lne-data-ai-page",
+      "url": "https://www.lne.fr/fr/assistance-technique/traitement-donnees",
+      "title": "Traitement des données et IA",
+      "title_en": "Data processing and AI",
+      "publisher": "Laboratoire national de métrologie et d'essais",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:09Z",
+        "sha256": "6fdbecf977ffd2822c8e07c6a84bc93d15602c9f209039dad2b349ab8a790a85",
+        "text_sha256": "eb11d5d0f55260828b714bd5deb53fdbed8a92bbe7a9a09c745b9eb276359587",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Grâce à ses nombreux projets de R&D sur le sujet, il développe des outils, méthodes et référentiels dont le transfert est assuré notamment via une participation aux commissions de normalisation nationale, européenne et internationale en IA.",
+          "gloss": "Through its many R&D projects on the subject, it develops tools, methods and reference frameworks, which it passes on notably by taking part in national, European and international standards committees on AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-bee58b1da9ea5bf7bb2bfd48889b221b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "le LNE construit depuis plus de 10 ans une expertise unique en évaluation des systèmes d’Intelligence Artificielle",
+              "kind": "definition",
+              "gloss": "the LNE has for more than 10 years been building unique expertise in evaluating AI systems"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-lne-ai-evaluation-service",
+      "url": "https://www.lne.fr/fr/essais/evaluation-systemes-intelligence-artificielle",
+      "title": "Démontrer la fiabilité de vos systèmes d’intelligence artificielle",
+      "title_en": "Demonstrate the reliability of your AI systems",
+      "publisher": "Laboratoire national de métrologie et d'essais",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:10Z",
+        "sha256": "0c243ed10b4c3cbfc79279258024396309aea875e61651879a8fa3cd7cc7f542",
+        "text_sha256": "239269c46ee6fcfa68d12a404ee8e0ffb43031d7363bcc50b4688bed6cdcac74",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Vérifier que les exigences en matière de cybersécurité des différentes réglementations applicables sont respectées, au-delà de l’IA Act.",
+          "gloss": "Check that the cyber security requirements of the various applicable regulations are met, beyond the AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-03d05b36e514590ea89480041c6a7b98"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "le LNE propose de procéder à un audit de sécurité de votre système d’IA",
+              "kind": "definition",
+              "gloss": "the LNE offers to carry out a security audit of your AI system"
+            }
+          ]
+        },
+        {
+          "text": "Certification délivrée selon les référentiels de qualité en vigueur (Référentiel LNE pour la certification des processus IA et ISO 42001).",
+          "gloss": "Certification issued under the quality frameworks in force (the LNE framework for certifying AI processes, and ISO 42001).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "fr-cea-caisar",
+      "url": "https://www.caisar-platform.com/",
+      "title": "CAISAR",
+      "publisher": "CEA List",
+      "type": "primary",
+      "language": "en",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:49:24Z",
+        "sha256": "356c784fa9b7aac14ae133871154ce5fe6379190e6db08f3782070ec5560a6d5",
+        "text_sha256": "d3dcd6a9ee911ba8b26c7c5041307f6ee0ef479ee0fdb1fa35d7636d09315278",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "CAISAR is an open-source platform under active development that focuses on another paramount aspect of trustworthiness: the Characterization of AI systems' Robustness and Safety.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-9e0b59672acc563b8693de0a98993506"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "A Platform for Characterizing Artificial Intelligence Safety and Robustness developped at CEA List",
+              "kind": "heading"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-viginum-research",
+      "url": "https://www.sgdsn.gouv.fr/viginum/comprendre-viginum/recherche-developpement",
+      "title": "Recherche & développement",
+      "title_en": "Research and development",
+      "publisher": "SGDSN",
+      "type": "primary",
+      "published": "2026-12-08",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:09Z",
+        "sha256": "6a251e86c48e905a8bf121785472e5a2677e77d26c12934f4d2b4b17350e4cd6",
+        "text_sha256": "240aacec3109bd50ba874e063405185ff3e1082e83391367fe910832c9086f2e",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "En 2026, son Centre d’Excellence pour l’intelligence artificielle (IA) est venu soutenir la nouvelle mission de recherche et développement du service en travaillant sur des outils d’évaluation des risques de manipulation de l’information propres à l’IA.",
+          "gloss": "In 2026 its centre of excellence for artificial intelligence (AI) came to support the service's new research and development mission by working on tools for evaluating the risks of information manipulation specific to AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-8335adbceec35714bd1a553389260dcd"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Dès sa création en 2021, VIGINUM a investi le champ de l’innovation technologique",
+              "kind": "definition",
+              "gloss": "Since its creation in 2021, VIGINUM has been active in technological innovation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-inria-artishau-2024",
+      "url": "https://project.inria.fr/emergences/securiser-lintelligence-artificielle/",
+      "title": "Sécuriser l’Intelligence Artificielle",
+      "title_en": "Securing artificial intelligence",
+      "publisher": "Inria",
+      "type": "primary",
+      "published": "2024-12-17",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:10Z",
+        "sha256": "e5006a4c3178efab4fa48ea28438a7926853269faf5915f15d68d3438a1083f5",
+        "text_sha256": "dbc68f5dc472cb4922ade12aace32437a5536e9818ec770f751d96ed01cd1550",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Les scientifiques travaillent dans trois directions : mesurer les vulnérabilités intrinsèques des réseaux de neurones, auditer les algorithmes fonctionnant en boîte noire et débusquer les deepfakes produits à l’aide des IA génératives.",
+          "gloss": "The scientists work in three directions: measuring the intrinsic vulnerabilities of neural networks, auditing algorithms that work as black boxes and detecting deepfakes made with generative AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-43bb8e0d99165c00acaed4bb49395cf0"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "ARTISHAU, nouvelle équipe-projet au Centre Inria de l’Université de Rennes",
+              "kind": "definition",
+              "gloss": "ARTISHAU, a new project team at the Inria centre of the University of Rennes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-cnrs-pepr-ia",
+      "url": "https://www.cnrs.fr/fr/nos-recherches/france-2030/pepr/intelligence-artificielle-ia",
+      "title": "PEPR Intelligence artificielle (IA)",
+      "title_en": "Priority research programme on artificial intelligence (AI)",
+      "publisher": "CNRS",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:10Z",
+        "sha256": "260752335df2d81a87a5a365814080709661c01feb56f5968b2cebe8b76529d9",
+        "text_sha256": "f00dd128695ab5daef9ff9eb4a79c3821fbc149f7288ae377cb01c1235648e0a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Le programme IA s’attache à lever les verrous scientifiques liés à la frugalité énergétique et en données, à la sécurité des apprentissages distribués et à la transparence des algorithmes.",
+          "gloss": "The AI programme sets out to remove the scientific obstacles linked to frugality in energy and data, the security of distributed learning and the transparency of algorithms.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7b5633b371ae562084f3537d3c1dae4f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-4134956e151f51e59807b742518882fb"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Pilotes du programme : CEA, CNRS, Inria",
+              "kind": "definition",
+              "gloss": "Programme leads: CEA, CNRS, Inria"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-cgdd-frugal-ai-2024",
+      "url": "https://www.ecologie.gouv.fr/presse/publication-du-referentiel-general-lia-frugale-sattaquer-limpact-environnemental-lia",
+      "title": "Publication du référentiel général pour l'IA frugale : s'attaquer à l'impact environnemental de l'IA et défendre la diffusion de l'IA frugale",
+      "title_en": "Publication of the general reference framework for frugal AI: tackling AI's environmental impact and promoting frugal AI",
+      "publisher": "Ministère de la Transition écologique",
+      "type": "primary",
+      "published": "2024-06-28",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:10Z",
+        "sha256": "f5ce880618df30051d093710014512573fbab7aaffc866b261f9fba52420ff58",
+        "text_sha256": "3cb8b753f999f195c94ce46ce961c6c68be14073bcb4e5bbbb55a8e76cee412d",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Le référentiel contient une méthodologie pour évaluer l'impact environnemental de l'IA sur plusieurs catégories d'impact et recense toutes les bonnes pratiques qui peuvent être mises en œuvre par les organisations pour réduire l'impact.",
+          "gloss": "The framework contains a method for assessing AI's environmental impact across several impact categories and lists all the good practices that organisations can apply to reduce the impact.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c9f1a734d8935acb8a10dcd1e1a683d8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "un groupe de travail a été lancé en janvier 2024, piloté par l’Ecolab du Commissariat Général au Développement Durable, en partenariat avec l’AFNOR",
+              "kind": "definition",
+              "gloss": "a working group was launched in January 2024, led by the Ecolab of the General Commission for Sustainable Development, in partnership with AFNOR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-csnp-opinion-ai-adoption-2026",
+      "url": "https://csnp.fr/wp-content/uploads/2026/03/Avis-n%C2%B02026-04-du-26-mars-2026-sur-ladoption-de-lintelligence-artificielle-par-les-entreprises.pdf",
+      "title": "Avis n° 2026-04 du 26 mars 2026 sur l’adoption de l’intelligence artificielle par les entreprises françaises",
+      "title_en": "Opinion No. 2026-04 of 26 March 2026 on the adoption of artificial intelligence by French companies",
+      "publisher": "Commission supérieure du numérique et des postes",
+      "type": "primary",
+      "published": "2026-03-26",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:10Z",
+        "sha256": "f6eb4909380c8df974233962d665490703328a028adb68450f3987ef23cc70b1",
+        "text_sha256": "bfd1e5daa46d190d9b0c1630b6484fac0ddf5e5d9791bf0cfcdff2b535374c0d",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "En fonction de la réponse apportée à ces trois tensions, trois trajectoires se dessinent pour l'économie française à l'horizon 2031.",
+          "gloss": "Depending on the answer to these three tensions, three paths emerge for the French economy by 2031.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-e09bb89001505b51aab64fd06cfe3373"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "L’intégration de l’IA générative et agentique en France à l’horizon 2031 : la matrice des risques et les trajectoires prospectives",
+              "kind": "heading",
+              "gloss": "Integrating generative and agentic AI in France by 2031: the risk matrix and the possible paths"
+            },
+            {
+              "text": "les membres de la Commission Supérieure du Numérique et des Postes (CSNP)",
+              "kind": "definition",
+              "gloss": "the members of the High Commission for Digital and Postal Affairs (CSNP)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-ccnen-organisation",
+      "url": "https://www.ccnen.fr/fr/organisation-ccnen",
+      "title": "Le comité: Organisation",
+      "title_en": "The committee: organisation",
+      "publisher": "Comité consultatif national d'éthique du numérique",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:10Z",
+        "sha256": "446ba83d02b9d5335f947cfdaedfcce663d1b43ac4d52ac0644c13390e06451c",
+        "text_sha256": "cf2d0035eb6f62fe6ed268e20aa025817e15f5006b58a64458a6ac90a3a9396a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Cette institution consultative a pour mission de contribuer à la réflexion sur les enjeux d’éthique soulevés par les avancées des sciences, des technologies, des usages et des innovations dans le domaine du numérique, comme par exemple en Intelligence Artificielle.",
+          "gloss": "This advisory body has the task of contributing to thinking on the ethical issues raised by advances in science, technology, uses and innovation in the digital field, for example in artificial intelligence.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-871108921d58540c9ad0d2e64d900bda"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Il peut s’autosaisir ou être saisi par diverses autorités et institutions (tel que le Président de la République, les membres du gouvernement, etc.)",
+              "kind": "definition",
+              "gloss": "It can take up a matter itself or be asked by various authorities and institutions (such as the President of the Republic, members of the government, etc.)"
+            },
+            {
+              "text": "Comité consultatif national d’éthique du numérique (CCNEN)",
+              "kind": "heading",
+              "gloss": "National Consultative Committee on Digital Ethics (CCNEN)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-cese-ai-agenda-2025",
+      "url": "https://www.lecese.fr/actualites/lintelligence-artificielle-lagenda-du-cese",
+      "title": "L'intelligence artificielle à l'agenda du CESE",
+      "title_en": "Artificial intelligence on the CESE's agenda",
+      "publisher": "Conseil économique, social et environnemental",
+      "type": "primary",
+      "published": "2025-02-01",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:41:11Z",
+        "sha256": "6d23b12ed4beb40ed8c70eeaa706f207c7ee35e64a8efe455d90c6191155c694",
+        "text_sha256": "c1ced6b4c24e4860ab54ffdfcde32eabac86a1835dbda397a724c508de36fdf1",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Le CESE a rendu au Gouvernement et au Parlement, en moins d’un an, deux avis et une étude sur la révolution en cours.",
+          "gloss": "In less than a year, the CESE has given the government and parliament two opinions and a study on the revolution under way.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b9881556c125b31a3ec1bae09bd12bf"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "L'intelligence artificielle à l'agenda du CESE",
+              "kind": "heading",
+              "gloss": "Artificial intelligence on the CESE's agenda"
+            },
+            {
+              "text": "L'avis \"Pour une IA au service de l'intérêt général\" constitue la contribution de la société civile au Sommet.",
+              "kind": "definition",
+              "gloss": "The opinion \"For AI in the service of the public interest\" is civil society's contribution to the summit."
+            }
+          ]
+        }
+      ]
     }
   ],
   "changelog": [
