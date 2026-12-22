@@ -2325,7 +2325,12 @@
               "en"
             ],
             "places": [
-              "GB"
+              "GOV.UK",
+              "legislation.gov.uk",
+              "Parliament's sites",
+              "the regulators' sites",
+              "the National Cyber Security Centre's site",
+              "web search"
             ],
             "fields": [
               "functions"
@@ -4871,7 +4876,11 @@
               "no"
             ],
             "places": [
-              "NO"
+              "the government's site",
+              "the regulators' and agencies' sites",
+              "the Board of Technology's site",
+              "Simula's sites",
+              "web search"
             ],
             "fields": [
               "functions"
@@ -6745,7 +6754,11 @@
               "fr"
             ],
             "places": [
-              "CH"
+              "Fedlex",
+              "the federal offices' sites",
+              "the Cyber-Defence Campus's site",
+              "the federal commissions' sites",
+              "web search"
             ],
             "fields": [
               "functions"
@@ -14499,7 +14512,12 @@
               "en"
             ],
             "places": [
-              "US"
+              "GovInfo",
+              "the Federal Register",
+              "Congress's sites",
+              "the White House's site",
+              "the departments' and agencies' sites",
+              "web search"
             ],
             "fields": [
               "functions"
@@ -15159,7 +15177,11 @@
               "fr"
             ],
             "places": [
-              "CA"
+              "the Justice Laws site",
+              "the federal departments' and agencies' sites",
+              "the regulators' sites",
+              "the research councils' sites",
+              "web search"
             ],
             "fields": [
               "functions"
@@ -15649,7 +15671,11 @@
               "ja"
             ],
             "places": [
-              "JP"
+              "the e-Gov law database",
+              "the Cabinet Office's site",
+              "the ministries' and agencies' sites",
+              "the national research institutes' sites",
+              "web search"
             ],
             "fields": [
               "functions"
@@ -16373,7 +16399,11 @@
               "en"
             ],
             "places": [
-              "KR"
+              "the national law database",
+              "the science ministry's site",
+              "the ministries' and agencies' sites",
+              "the national research institutes' sites",
+              "web search"
             ],
             "fields": [
               "functions"
@@ -17167,7 +17197,10 @@
               "en"
             ],
             "places": [
-              "SG"
+              "Singapore Statutes Online",
+              "the ministries' and agencies' sites",
+              "the AI Verify Foundation's site",
+              "web search"
             ],
             "fields": [
               "functions"
@@ -17650,7 +17683,11 @@
               "en"
             ],
             "places": [
-              "AU"
+              "the Federal Register of Legislation",
+              "the departments' and agencies' sites",
+              "the regulators' sites",
+              "CSIRO's sites",
+              "web search"
             ],
             "fields": [
               "functions"
@@ -18598,7 +18635,12 @@
               "zh"
             ],
             "places": [
-              "TW"
+              "the law database",
+              "the Ministry of Digital Affairs' sites",
+              "the ministries' and agencies' sites",
+              "the Legislative Yuan's site",
+              "the public research institutes' sites",
+              "web search"
             ],
             "fields": [
               "functions"
@@ -29386,7 +29428,11 @@
               "en"
             ],
             "places": [
-              "IN"
+              "the Press Information Bureau",
+              "the ministries' and agencies' sites",
+              "the regulators' sites",
+              "Parliament's site",
+              "web search"
             ],
             "fields": [
               "functions"
@@ -183650,6 +183696,7 @@
       "id": "no-ffi-llm-security-2026",
       "url": "https://www.ffi.no/publikasjoner/arkiv/store-sprakmodeller-og-forsvarlig-sikkerhet-en-studie-av-sarbarheter-trusler-og-mulige-tiltak-for-bruk-i-egen-infrastruktur",
       "title": "Store språkmodeller og forsvarlig sikkerhet – en studie av sårbarheter, trusler og mulige tiltak for bruk i egen infrastruktur",
+      "title_en": "Large language models and adequate security: a study of vulnerabilities, threats and possible measures for use in one's own infrastructure",
       "publisher": "Forsvarets forskningsinstitutt",
       "type": "primary",
       "language": "no",
@@ -183694,6 +183741,7 @@
       "id": "no-research-council-ai-centres-2025",
       "url": "https://www.forskningsradet.no/nyheter/2025/forskningssentre-kunstig-intelligens/",
       "title": "Regjeringens milliardsatsing: Dette er Norges seks nye forskningssentre for kunstig intelligens",
+      "title_en": "The government's billion-kroner investment: these are Norway's six new research centres for artificial intelligence",
       "publisher": "Norges forskningsråd",
       "type": "primary",
       "language": "no",
@@ -183739,6 +183787,7 @@
       "id": "no-research-council-ai-centres-call-2025",
       "url": "https://www.forskningsradet.no/utlysninger/2025/forskningssentre-kunstig-intelligens/",
       "title": "Forskningssentre for kunstig intelligens (KI-senter)",
+      "title_en": "Research centres for artificial intelligence (AI centres)",
       "publisher": "Norges forskningsråd",
       "type": "primary",
       "language": "no",
@@ -183757,6 +183806,7 @@
       "id": "no-digdir-allocation-letter-2026",
       "url": "https://www.regjeringen.no/contentassets/9c922694cba941a5884132809284fe07/2026-tildelingsbrev-digitaliseringsdirektoratet.pdf",
       "title": "Tildelingsbrev 2026 – Digitaliseringsdirektoratet",
+      "title_en": "Allocation letter 2026: the Norwegian Digitalisation Agency",
       "publisher": "Digitaliserings- og forvaltningsdepartementet",
       "type": "primary",
       "language": "no",
@@ -183795,6 +183845,7 @@
       "id": "no-nkom-provider-duties-2026",
       "url": "https://nkom.no/ki/regulering/forpliktelser-leverandor",
       "title": "Forpliktelser til leverandører av høyrisiko KI",
+      "title_en": "Obligations for providers of high-risk AI",
       "publisher": "Nasjonal kommunikasjonsmyndighet",
       "type": "primary",
       "language": "no",
@@ -183839,6 +183890,7 @@
       "id": "no-nsm-risiko-2025",
       "url": "https://nsm.no/getfile.php/1314212-1738741587/NSM/Filer/Dokumenter/Rapporter/Risiko%202025.pdf",
       "title": "Risiko 2025",
+      "title_en": "Risk 2025",
       "publisher": "Nasjonal sikkerhetsmyndighet",
       "type": "primary",
       "language": "no",
@@ -183888,6 +183940,7 @@
       "id": "no-nkom-allocation-letter-2026",
       "url": "https://www.regjeringen.no/contentassets/a4e341d613e244a48ed8146d7e345b32/2026_tildelingsbrev-nasjonal-kommunikasjonsmyndighet.pdf",
       "title": "Tildelingsbrev for 2026 til Nasjonal kommunikasjonsmyndigheit",
+      "title_en": "Allocation letter for 2026 to the Norwegian Communications Authority",
       "publisher": "Digitaliserings- og forvaltningsdepartementet",
       "type": "primary",
       "language": "no",
@@ -183925,6 +183978,7 @@
       "id": "no-datatilsynet-allocation-letter-2026",
       "url": "https://www.regjeringen.no/contentassets/9c922694cba941a5884132809284fe07/2026-tildelingsbrev-datatilsynet.pdf",
       "title": "Tildelingsbrev 2026 – Datatilsynet",
+      "title_en": "Allocation letter 2026: the Norwegian Data Protection Authority",
       "publisher": "Digitaliserings- og forvaltningsdepartementet",
       "type": "primary",
       "language": "no",
@@ -184012,6 +184066,7 @@
       "id": "no-competition-authority-annual-report-2025",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Konkurransetilsynets-arsrapport-2025.pdf",
       "title": "Konkurransetilsynets årsrapport 2025",
+      "title_en": "The Norwegian Competition Authority's annual report 2025",
       "publisher": "Konkurransetilsynet",
       "type": "primary",
       "language": "no",
@@ -184056,6 +184111,7 @@
       "id": "no-ldo-ai",
       "url": "https://ldo.no/om-ombudet-og-vart-padriverarbeid/ki-og-digitalisering/",
       "title": "KI og digitalisering",
+      "title_en": "AI and digitalisation",
       "publisher": "Likestillings- og diskrimineringsombudet",
       "type": "primary",
       "language": "no",
@@ -184099,6 +184155,7 @@
       "id": "no-teknologiradet-superintelligence-2025",
       "url": "https://teknologiradet.no/publication/superintelligens-makt-og-menneskerettigheter/",
       "title": "Superintelligens, makt og menneskerettigheter",
+      "title_en": "Superintelligence, power and human rights",
       "publisher": "Teknologirådet",
       "type": "primary",
       "language": "no",
@@ -184154,6 +184211,7 @@
       "id": "no-expert-group-ai-security-2026",
       "url": "https://www.regjeringen.no/no/aktuelt/skal-vurdere-konsekvensen-av-ki-for-grunnleggende-sikkerhetsinteresser/id3192830/",
       "title": "Skal vurdere konsekvensen av KI for grunnleggende sikkerhetsinteresser",
+      "title_en": "To assess the consequences of AI for fundamental security interests",
       "publisher": "Digitaliserings- og forvaltningsdepartementet",
       "type": "primary",
       "language": "no",
@@ -184198,6 +184256,7 @@
       "id": "no-nim-ai-recommendations",
       "url": "https://www.nhri.no/anbefalinger/menneskerettigheter-og-nye-teknologier/",
       "title": "Menneskerettigheter, ny teknologi og kunstig intelligens",
+      "title_en": "Human rights, new technology and artificial intelligence",
       "publisher": "Norges institusjon for menneskerettigheter",
       "type": "primary",
       "language": "no",
@@ -184235,6 +184294,7 @@
       "id": "no-government-ai-omnibus-2026",
       "url": "https://www.regjeringen.no/no/aktuelt/regjeringen-sender-forenklinger-i-ki-forordningen-pa-horing/id3187283/",
       "title": "Regjeringen sender forenklinger i KI-forordningen på høring",
+      "title_en": "The government sends simplifications of the AI Act out for consultation",
       "publisher": "Digitaliserings- og forvaltningsdepartementet",
       "type": "primary",
       "language": "no",
@@ -184290,6 +184350,7 @@
       "id": "no-government-ai-law-changes-2026",
       "url": "https://www.regjeringen.no/no/aktuelt/tung-vil-sende-ki-loven-med-endringer-pa-horing/id3169693/",
       "title": "Tung vil sende KI-loven med endringer på høring",
+      "title_en": "Tung will send the AI bill, with changes, out for consultation",
       "publisher": "Digitaliserings- og forvaltningsdepartementet",
       "type": "primary",
       "language": "no",
@@ -184493,6 +184554,7 @@
       "id": "ch-bacs-ai-vulnerability-assessment-2026",
       "url": "https://www.bacs.admin.ch/dam/de/sd-web/0dua938cKTje/bacs-einschaetzung-einsatz-von-ki-bei-schwachstellenmanagement-de.pdf",
       "title": "Einschätzung BACS zu «Mythos» und anderen KI-Systemen beim Schwachstellenmanagement",
+      "title_en": "BACS assessment of \"Mythos\" and other AI systems in vulnerability management",
       "publisher": "Bundesamt für Cybersicherheit",
       "type": "primary",
       "language": "de",
@@ -184555,6 +184617,7 @@
       "id": "ch-bakom-ai-code-guide-2026",
       "url": "https://www.bakom.admin.ch/dam/de/sd-web/PmtwViJrHW7Q/Beilage%2002%20Handreichung%20f%C3%BCr%20einen%20KI-Kodex%20DE%20zu%20BRA%20UVEK.pdf",
       "title": "Handreichung für einen KI-Kodex",
+      "title_en": "Guide to an AI code",
       "publisher": "Bundesamt für Kommunikation",
       "type": "primary",
       "language": "de",
@@ -184599,6 +184662,7 @@
       "id": "ch-bakom-ai-regulation-status-2026",
       "url": "https://www.bakom.admin.ch/de/newnsb/s2TQiUUjrA5D",
       "title": "Bundesrat nimmt Zwischenstand der KI-Regulierung zur Kenntnis",
+      "title_en": "Federal Council takes note of the interim status of AI regulation",
       "publisher": "Bundesrat",
       "type": "primary",
       "language": "de",
@@ -184715,6 +184779,7 @@
       "id": "ch-edoeb-ai-data-protection",
       "url": "https://www.edoeb.admin.ch/de/ki-und-datenschutz",
       "title": "KI und Datenschutz",
+      "title_en": "AI and data protection",
       "publisher": "Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter",
       "type": "primary",
       "language": "de",
@@ -184794,6 +184859,7 @@
       "id": "ch-commissions-ai-release-2025",
       "url": "https://www.admin.ch/de/newnsb/5TQAtrQm-ZSJAINrnNrOA",
       "title": "Diskriminierende Algorithmen: Eidgenössische Kommissionen fordern an Konferenz gerechte und transparente KI",
+      "title_en": "Discriminatory algorithms: federal commissions call at a conference for fair and transparent AI",
       "publisher": "Eidgenössische Kommission für Frauenfragen und Eidgenössische Kommission gegen Rassismus",
       "type": "primary",
       "language": "de",
@@ -184885,6 +184951,7 @@
       "id": "tw-mol-ai-guidelines-2026",
       "url": "https://www.mol.gov.tw/1607/1632/1633/102661/post",
       "title": "勞動部發布「雇主運用人工智慧之勞動權益保障指引」 掌握AI的創新與效益，保障勞動者權益",
+      "title_en": "Ministry of Labor publishes the \"Guidelines on protecting labour rights when employers use artificial intelligence\": gaining from AI's innovation while protecting workers' rights",
       "publisher": "Ministry of Labor",
       "type": "primary",
       "language": "zh",
@@ -184945,6 +185012,7 @@
       "id": "tw-adi-ad-platform-fines-2026",
       "url": "https://moda.gov.tw/ADI/antifraud/admin0620/ad/1719",
       "title": "網路廣告平臺業 - 行政處分",
+      "title_en": "Online advertising platforms: administrative penalties",
       "publisher": "Administration for Digital Industries",
       "type": "primary",
       "language": "zh",
@@ -184995,6 +185063,7 @@
       "id": "tw-moda-ad-disclosure-fine-2025",
       "url": "https://moda.gov.tw/press/press-releases/16298",
       "title": "有關Meta所營Facebook平臺涉及廣告資訊揭露不全 數位發展部依法裁處",
+      "title_en": "Incomplete disclosure of advertising information on Meta's Facebook platform: Ministry of Digital Affairs imposes a penalty under the law",
       "publisher": "Ministry of Digital Affairs",
       "type": "primary",
       "language": "zh",
@@ -185013,6 +185082,7 @@
       "id": "tw-moj-fraud-act-2026",
       "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080226",
       "title": "詐欺犯罪危害防制條例",
+      "title_en": "Fraud Crime Hazard Prevention Act",
       "publisher": "Ministry of Justice",
       "type": "primary",
       "language": "zh",
@@ -185246,6 +185316,7 @@
       "id": "tw-ttc-annual-report-2025",
       "url": "https://www.ttc.org.tw/ReadFile/?n=808a21e5423b4a2cac56caf695ba82f8.pdf&p=Publics",
       "title": "財團法人電信技術中心 114 年度工作暨績效報告",
+      "title_en": "Telecom Technology Center: work and performance report for 2025",
       "publisher": "Telecom Technology Center",
       "type": "primary",
       "language": "zh",
@@ -185328,6 +185399,7 @@
       "id": "tw-nstc-ai-research-call-2025",
       "url": "https://ord.ncku.edu.tw/userfiles/files/20250528075235406.pdf",
       "title": "國科會 114 年度「邁向新世代前瞻人工智慧研究專案」計畫徵求公告",
+      "title_en": "National Science and Technology Council 2025 call for proposals: research programme \"Towards new-generation forward-looking artificial intelligence\"",
       "publisher": "National Science and Technology Council",
       "type": "primary",
       "language": "zh",
@@ -185382,6 +185454,7 @@
       "id": "tw-sinica-genai-risk-group",
       "url": "https://sub.daais.sinica.edu.tw/gair/index.html",
       "title": "中央研究院 生成式 AI 風險研究小組",
+      "title_en": "Academia Sinica research group on the risks of generative AI",
       "publisher": "Academia Sinica",
       "type": "primary",
       "language": "zh",
@@ -185471,6 +185544,7 @@
       "id": "tw-acs-ai-agents-2026",
       "url": "https://moda.gov.tw/ACS/press/news/press/19294",
       "title": "小心AI代理變資安破口 資安署提醒導入OpenClaw應落實五項資安防護",
+      "title_en": "Beware of AI agents becoming a security gap: Administration for Cyber Security says five protections should be put in place when adopting OpenClaw",
       "publisher": "Administration for Cyber Security",
       "type": "primary",
       "language": "zh",
@@ -185524,6 +185598,7 @@
       "id": "tw-bsmi-ai-standards-2026",
       "url": "https://www.bsmi.gov.tw/wSite/public/Data/f1782440707043.pdf",
       "title": "國家標準制定、修訂及廢止公布",
+      "title_en": "Announcement of national standards set, revised and withdrawn",
       "publisher": "Bureau of Standards, Metrology and Inspection",
       "type": "primary",
       "language": "zh",
@@ -185607,6 +185682,7 @@
       "id": "tw-cec-election-recall-act-2026",
       "url": "https://law.cec.gov.tw/LawContent.aspx?id=GL000292",
       "title": "公職人員選舉罷免法",
+      "title_en": "Civil Servants Election and Recall Act",
       "publisher": "Central Election Commission",
       "type": "primary",
       "language": "zh",
@@ -185671,6 +185747,7 @@
       "id": "tw-moda-frontier-ai-cyber-policy-2026",
       "url": "https://www-api.moda.gov.tw/File/Get/acs/zh-tw/dhH1wbixlhFpqFv",
       "title": "政府因應先進AI資安風險政策",
+      "title_en": "Government policy on responding to the cyber security risks of advanced AI",
       "publisher": "Administration for Cyber Security",
       "type": "primary",
       "language": "zh",
@@ -185720,6 +185797,7 @@
       "id": "tw-dset-about",
       "url": "https://dset.tw/",
       "title": "首頁 - 科技、民主與社會研究中心",
+      "title_en": "Home: Research Institute for Democracy, Society and Emerging Technology",
       "publisher": "Research Institute for Democracy, Society and Emerging Technology",
       "type": "primary",
       "language": "zh",
@@ -185780,6 +185858,7 @@
       "id": "tw-ly-ai-governance-report-2025",
       "url": "https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=6586&pid=251319",
       "title": "AI人工智慧治理問題研析－以建構可信任AI為中心",
+      "title_en": "Analysis of AI governance issues: centred on building trustworthy AI",
       "publisher": "Legal Bureau of the Legislative Yuan",
       "type": "primary",
       "language": "zh",
@@ -185840,6 +185919,7 @@
       "id": "tw-nhrc-ai-opinion-2025",
       "url": "https://nhrc-ws.cy.gov.tw/Download.ashx?n=6Ie654Gj5Lq65bel5pm65oWn55qE5Lq65qyK5rK755CG5oSP6KaL5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDM1L3JlbGZpbGUvMTIzNjIvNzU4OS8yMmY2YTE0Ny1iOGI3LTQ5YWUtYTYwYS1jNzcyYzZkZWYwOWIucGRm",
       "title": "臺灣人工智慧發展的人權治理意見書",
+      "title_en": "Opinion on human rights governance in the development of artificial intelligence in Taiwan",
       "publisher": "National Human Rights Commission",
       "type": "primary",
       "language": "zh",
@@ -185901,6 +185981,7 @@
       "id": "tw-aiec-evaluation-procedure-2025",
       "url": "https://www.aiec.org.tw/documents/20117/33634/%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7%28AI%29%E7%94%A2%E5%93%81%E8%88%87%E7%B3%BB%E7%B5%B1%E8%A9%95%E6%B8%AC%E7%94%B3%E8%AB%8B%E7%A8%8B%E5%BA%8F.pdf/68050aed-cb65-e0b2-f3a0-a56b6f961c23?t=1757578939020",
       "title": "人工智慧(AI)產品與系統評測申請程序(試運行)",
+      "title_en": "Application procedure for evaluating artificial intelligence (AI) products and systems (trial operation)",
       "publisher": "AI Product and System Evaluation Center",
       "type": "primary",
       "language": "zh",
@@ -186009,6 +186090,7 @@
       "id": "tw-ey-ai-strategy-committee-2026",
       "url": "https://www.ey.gov.tw/File/2D8E40EC143DA5C1",
       "title": "國家人工智慧戰略特別委員會設置要點",
+      "title_en": "Directions for establishing the National Artificial Intelligence Strategy Special Committee",
       "publisher": "Executive Yuan",
       "type": "primary",
       "language": "zh",
