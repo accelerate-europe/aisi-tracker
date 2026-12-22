@@ -4643,7 +4643,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return unique([].map.call(read.content.querySelectorAll("a.cn"), function (a) { return a.dataset.sourceId; }));
   }
   function renderStates(d) {
-    var R = recordSetup(d), box = el("div", "cards"); $("entries").appendChild(box); // attached, so citation glue measures in the page's own styles
+    var R = recordSetup(d), box = el("div", "cards"), home = $("world").closest("section").querySelector(".section-body"); home.appendChild(box); // attached, so citation glue measures in the page's own styles and at a section's width
     // Sources number by first use down the page (Citations). A record's parts are numbered as they are drawn, before statePage
     // sorts them into sections; where that differs from the page, the page is drawn again with its own order.
     window.renderState = function (id, lists) {
