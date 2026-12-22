@@ -9279,6 +9279,10 @@
           {
             "date": "2026-11-24",
             "scope": "Re-read of the French presidency's Paris Call for AI Safety and Security page. Left for review: Denmark's place on its endorsement list, published on 9 November and since updated. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -9327,6 +9331,21 @@
             "fields": [
               "functions"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "da",
+              "en"
+            ],
+            "places": [
+              "the ministries' and agencies' sites",
+              "the research centres' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -9339,7 +9358,12 @@
         "dk-datatilsynet-ai-guidance-2023",
         "dk-digst-ai-sandbox",
         "dk-ai-strategy-2024",
-        "dk-ai-taskforce-tor"
+        "dk-ai-taskforce-tor",
+        "dk-caisa-research-tracks",
+        "dk-research-agreements-2026-2029",
+        "dk-digitalisation-council-ai-2024",
+        "dk-nfa-technology-at-work",
+        "dk-dff-thematic-call-2026"
       ],
       "region": {
         "id": "150",
@@ -9359,28 +9383,53 @@
         "wikidata-jurisdiction-identifiers"
       ],
       "function_coverage": {
-        "date": "2026-12-15",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
             "bodies": [],
-            "searched": "Law 467/2025 and bill L 3 (2026-27); the government's AI strategy; the agencies' AI pages; searches for national AI model testing.",
+            "searched": "Law 467/2025 and bill L 3 (2026-27); the government's AI strategy; the pages and research briefs of the National Centre for AI in Society; the agencies' AI pages; searches for national AI model testing.",
             "source_ids": []
           },
           {
             "code": "evaluation_methods",
             "bodies": [],
-            "searched": "The government's AI strategy and the 2026-2029 research agreement; the agencies' AI pages; searches for national AI test methods and benchmarks.",
+            "searched": "The government's AI strategy and the 2026-2029 research agreement; the pages of the agencies and the National Centre for AI in Society; searches for national AI test methods and benchmarks.",
             "source_ids": []
           },
           {
             "code": "research",
-            "bodies": [],
-            "source_ids": [
-              "dk-ai-strategy-2024"
+            "bodies": [
+              {
+                "id": "bodies-2facf8fa223f58c5b1e327fe4e1b9b6c",
+                "name": "Det Nationale Center for Kunstig Intelligens i Samfundet",
+                "name_en": "National Centre for AI in Society",
+                "short": "CAISA",
+                "website": "https://www.caisa.dk/",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-f712a122e74a5cda840262ebac570438",
+                "name": "Danmarks Frie Forskningsfond",
+                "name_en": "Independent Research Fund Denmark",
+                "short": "DFF",
+                "website": "https://dff.dk/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-fbd75b68d5535a6fbd175e111879065d",
+                "name": "Det Nationale Forskningscenter for Arbejdsmiljø",
+                "name_en": "National Research Centre for the Working Environment",
+                "short": "NFA",
+                "website": "https://nfa.dk/",
+                "basis": "mandate"
+              }
             ],
-            "note": "The government's 2024 AI strategy says a centre for AI in society is to research, among other things, how to ensure more transparency and fewer errors and less misinformation when generative AI is used.",
-            "searched": "The government's 2024 AI strategy; searches for national AI risk research."
+            "source_ids": [
+              "dk-caisa-research-tracks",
+              "dk-dff-thematic-call-2026",
+              "dk-nfa-technology-at-work"
+            ]
           },
           {
             "code": "standards_guidance",
@@ -9451,17 +9500,24 @@
           },
           {
             "code": "risk_monitoring",
-            "bodies": [],
-            "source_ids": [
-              "dk-ai-strategy-2024"
+            "bodies": [
+              {
+                "id": "bodies-497651c7accb5f418f70f1b1c4873d5e",
+                "name": "Det Nationale Center for Kunstig Intelligens i Samfundet",
+                "name_en": "National Centre for AI in Society",
+                "short": "CAISA",
+                "website": "https://www.caisa.dk/",
+                "basis": "mandate"
+              }
             ],
-            "note": "The government's 2024 AI strategy says a centre for AI in society will carry out practice-oriented evaluation and monitoring of generative AI.",
-            "searched": "The government's 2024 AI strategy; the digital agency's and the data protection agency's pages; searches for national AI risk monitoring."
+            "source_ids": [
+              "dk-research-agreements-2026-2029"
+            ]
           },
           {
             "code": "foresight",
             "bodies": [],
-            "searched": "The government's AI strategy; the ministries' and agencies' AI pages; searches for national AI forecasts and scenarios.",
+            "searched": "The government's AI strategy; the National Centre for AI in Society's page on its scenario seminar of spring 2026; the ministries' and agencies' AI pages; searches for national AI forecasts and scenarios.",
             "source_ids": []
           },
           {
@@ -9473,18 +9529,25 @@
                 "name_en": "Digital Taskforce for Artificial Intelligence",
                 "website": "https://www.digmin.gopublic.dk/digitalisering/mere-om-digitalisering/digital-taskforce-for-kunstig-intelligens",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-42b0a82157e35b95999f2159eab7ff61",
+                "name": "Digitaliseringsrådet",
+                "name_en": "Digitalisation Council",
+                "basis": "activity"
               }
             ],
             "note": "The taskforce is set up for now until the end of 2027, with a decision on extending it due by mid-2027.",
             "source_ids": [
-              "dk-ai-taskforce-tor"
+              "dk-ai-taskforce-tor",
+              "dk-digitalisation-council-ai-2024"
             ]
           },
           {
             "code": "incident_response",
             "bodies": [],
             "source_ids": [],
-            "searched": "Law 467/2025 and bill L 3 (2026-27); searches for national AI incident reporting."
+            "searched": "Law 467/2025 and bill L 3 (2026-27); the National Centre for AI in Society's project on AI incidents; searches for national AI incident reporting."
           },
           {
             "code": "certification",
@@ -165147,60 +165210,7 @@
       "language": "da",
       "origin": "DK",
       "accessed": "2026-12-15",
-      "excerpts": [
-        {
-          "text": "Centeret skal blandt andet forske i, hvordan vi kan skabe mere værdi og sikre mere transparens og færre fejl og misinformation, når vi bruger generativ kunstig intelligens.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "DK"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "research"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15",
-          "gloss": "The centre shall, among other things, research how we can create more value and ensure more transparency and fewer errors and less misinformation when we use generative artificial intelligence.",
-          "anchors": [
-            {
-              "text": "Initiativ 2 Center for kunstig intelligens i samfundet",
-              "kind": "heading",
-              "gloss": "Initiative 2: Centre for artificial intelligence in society"
-            }
-          ]
-        },
-        {
-          "text": "Samtidig vil centeret udøve uafhængig forskning og praksisrettet evaluering og monitorering af generativ kunstig intelligens.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "DK"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "risk_monitoring"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15",
-          "gloss": "At the same time, the centre will carry out independent research and practice-oriented evaluation and monitoring of generative artificial intelligence.",
-          "anchors": [
-            {
-              "text": "Initiativ 2 Center for kunstig intelligens i samfundet",
-              "kind": "heading",
-              "gloss": "Initiative 2: Centre for artificial intelligence in society"
-            }
-          ]
-        }
-      ],
+      "excerpts": [],
       "snapshot": {
         "retrieved": "2026-12-15T17:25:06Z",
         "sha256": "8c41de4e1f3473862c1b6042309bdad261c18e316f7d6753609889af0c27a339",
@@ -173881,6 +173891,257 @@
               "text": "Valtiovarainministeriö Liikenne- ja viestintäministeriö Opetus- ja kulttuuriministeriö",
               "kind": "definition",
               "gloss": "[The letter is addressed to:] Ministry of Finance, Ministry of Transport and Communications, Ministry of Education and Culture"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-caisa-research-tracks",
+      "url": "https://caisa.dk/forskningsspor",
+      "title": "Forskningsspor",
+      "title_en": "Research tracks",
+      "publisher": "CAISA",
+      "type": "primary",
+      "language": "da",
+      "origin": "DK",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:08Z",
+        "sha256": "e6e12c811417e98ec54632523db67dd840245b3cf9e81e9163e8015c862be2bc",
+        "text_sha256": "ac0ba39a58b0905bb8359853bbeecabfa0dcedf85b525c6c2f22a77abbfac6cc",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Nye metoder til at sikre fairness, transparens og privatlivsbeskyttelse i næste generations AI-systemer, herunder autonome agenter og avancerede robotter.",
+          "gloss": "New methods to ensure fairness, transparency and privacy protection in the next generation of AI systems, including autonomous agents and advanced robots.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-2facf8fa223f58c5b1e327fe4e1b9b6c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "CAISA's tre tværdisciplinære forskningsspor",
+              "kind": "definition",
+              "gloss": "CAISA's three interdisciplinary research tracks"
+            },
+            {
+              "text": "Centeret skal blandt andet forske i, hvordan vi kan skabe mere værdi og sikre mere transparens og færre fejl og misinformation, når vi bruger generativ kunstig intelligens.",
+              "kind": "definition",
+              "gloss": "The centre is to research, among other things, how to create more value and ensure more transparency and fewer errors and less misinformation when we use generative AI.",
+              "source_id": "dk-ai-strategy-2024"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-research-agreements-2026-2029",
+      "url": "https://fudm.dk/media/o2qfwvqh/aftaler-om-forskning-og-innovation-2026-2029.pdf",
+      "title": "Aftaler om forskning og innovation 2026-2029",
+      "title_en": "Agreements on research and innovation 2026-2029",
+      "publisher": "Uddannelses- og Forskningsministeriet",
+      "type": "primary",
+      "published": "2025-11-06",
+      "language": "da",
+      "origin": "DK",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:08Z",
+        "sha256": "5f93d57ff4e9246400d224a5c79184ec4ae6359a1078415c607645e2aed1b475",
+        "text_sha256": "05074c2d817a57942d3fbde525ce3a5bfe32c8ccfc6426b4144b498779358bfd",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Centret bidrager desuden med evaluering og monitorering af generativ AI",
+          "gloss": "The centre also contributes to evaluating and monitoring generative AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-497651c7accb5f418f70f1b1c4873d5e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "videreførelse af Center for kunstig intelligens i samfundet (CAISA)",
+              "kind": "definition",
+              "gloss": "continuation of the Centre for AI in Society (CAISA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-dff-thematic-call-2026",
+      "url": "https://dff.dk/media/hjanarbj/opslag-af-tematiske-midler-2026-2029.pdf",
+      "title": "Opslag af tematiske midler 2026-2029",
+      "title_en": "Call for thematic funds 2026-2029",
+      "publisher": "Danmarks Frie Forskningsfond",
+      "type": "primary",
+      "published": "2026",
+      "language": "da",
+      "origin": "DK",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:09Z",
+        "sha256": "81e7b5da816a8782191c69bf4f55307b6525e72078f05787e5e636019ca230c3",
+        "text_sha256": "6632705a6364ccbc8f741c6f56c019e5b800d49535ad655e490d85a24c5b9755",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "I henhold til aftaleteksten afsættes midlerne til den tidlige og grundlagsskabende forskning, herunder med fokus på at belyse etiske spørgsmål samt kunstig intelligens’ indflydelse på den demokratiske og sikkerhedspolitiske udvikling.",
+          "gloss": "Under the agreement, the funds go to early and fundamental research, including on ethical questions and on artificial intelligence's influence on democratic and security-policy developments.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-f712a122e74a5cda840262ebac570438"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "er der årligt i 2026-2029 afsat 60 mio. kr. under DFF med henblik på at understøtte forskning i kunstig intelligens med særlig fokus på ansvarlig udvikling og anvendelse af teknologien.",
+              "kind": "definition",
+              "gloss": "DKK 60 million a year is allocated under the DFF in 2026-2029 to support research in artificial intelligence, with a special focus on responsible development and use of the technology."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-nfa-technology-at-work",
+      "url": "https://www.nfa.dk/en/technology-at-work",
+      "title": "Technology at Work",
+      "publisher": "National Research Centre for the Working Environment",
+      "type": "primary",
+      "language": "en",
+      "origin": "DK",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:11Z",
+        "sha256": "c40ca34868d50ca9ec56f72add48a63867b866c8a81639d565184bdc7091c72a",
+        "text_sha256": "f053f18ada33a70002e7ba2d4073fb5836479dd1db7538458873226b0dbb2423",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "how AI affects the working environment, both positively and negatively, in sectors such as education, social and healthcare services, knowledge work (employees who collect and process information), industry and retail.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-fbd75b68d5535a6fbd175e111879065d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "This is also reflected in NFA’s research, which, among other things, examines:",
+              "kind": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-digitalisation-council-ai-2024",
+      "url": "https://cdn2.gopublic.dk/digmin/Media/638465352300512004/Digitaliseringsr%C3%A5dets%20operative%20anbefalinger%20om%20kunstig%20intelligens.pdf",
+      "title": "Digitaliseringsrådets operative anbefalinger til kunstig intelligens",
+      "title_en": "The Digitalisation Council's operational recommendations on artificial intelligence",
+      "publisher": "Digitaliseringsrådet",
+      "type": "primary",
+      "published": "2024-02-20",
+      "language": "da",
+      "origin": "DK",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:15Z",
+        "sha256": "381b9e938b75006673aa6ef33e228155921acaf25389b3f6224f7f25ae1433e3",
+        "text_sha256": "0c4ca875f6bcebc3262867f205cec23f3bc25e855db80d77d4c7ad7e46fb76bc",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Derfor opstiller Digitaliseringsrådet en række operative anbefalinger til beslutningstagere, der skal fremme udnyttelsen af potentialerne ved anvendelse af kunstig intelligens",
+          "gloss": "The Digitalisation Council therefore sets out a number of operational recommendations to decision-makers to promote the use of the potential of artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-42b0a82157e35b95999f2159eab7ff61"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "der er behov for politisk handling for at øge udbredelsen af kunstig intelligens",
+              "kind": "definition",
+              "gloss": "political action is needed to increase the uptake of artificial intelligence"
             }
           ]
         }
