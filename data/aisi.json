@@ -658,7 +658,8 @@
       "jurisdictions[].timeline[].date_basis",
       "institutes[].function_notes",
       "institutes[].host_kind",
-      "jurisdictions[].related_bodies[].setup_kind"
+      "jurisdictions[].related_bodies[].setup_kind",
+      "institutes[].claims[].lead"
     ],
     "network_milestones": [
       {
@@ -48167,7 +48168,8 @@
           "text": "It released a new testing platform openly to strengthen AI safety evaluations.",
           "source_ids": [
             "depth-gb-inspect"
-          ]
+          ],
+          "lead": true
         },
         {
           "id": "claims-82020cebb1ad4568b35afce6b56d6d6e",
@@ -48187,7 +48189,8 @@
           "text": "Its research found pretraining data filtering in protein language models moderately effective at selectively degrading performance on viral proteins, but not durable against fine-tuning with modest computational resources and access to relevant data.",
           "source_ids": [
             "gb-protein-lm-filtering-2026"
-          ]
+          ],
+          "lead": true
         },
         {
           "id": "claims-587ff7aad81e4de586f6bc8a26ab894b",
@@ -48408,7 +48411,8 @@
           "text": "It published its first Frontier AI Trends Report, which draws on two years of evaluations to show how AI is developing.",
           "source_ids": [
             "gb-blog-trends-findings-2025"
-          ]
+          ],
+          "lead": true
         },
         {
           "id": "claims-921af6d2ab9947c3b5bc0d2210494c75",
@@ -48448,7 +48452,8 @@
           "text": "Its directors, whose role is to advise the Prime Minister on the dangerous capabilities and security risks of frontier AI, wrote with an update on AI progress and the risks of AI being used to create AI.",
           "source_ids": [
             "gb-pm-letter-2026"
-          ]
+          ],
+          "lead": true
         },
         {
           "id": "claims-c0cffafa21ab42b0a4a0fd80222f0cae",
@@ -48478,7 +48483,8 @@
           "text": "It told the Prime Minister that using AI in AI research will highly likely speed up progress substantially in 2027, with significant uncertainty on the size of the effect.",
           "source_ids": [
             "gb-pm-letter-2026"
-          ]
+          ],
+          "lead": true
         },
         {
           "id": "claims-a8f1d0f5e01e4b76aff6d04aa6b7a1ad",
@@ -48508,7 +48514,8 @@
           "text": "It has tested more than 50 models from AI companies, including OpenAI, Google DeepMind and Anthropic.",
           "source_ids": [
             "gb-hansard-lords-ai-2026-11-30"
-          ]
+          ],
+          "lead": true
         }
       ],
       "board": {
@@ -49388,7 +49395,8 @@
           "text": "It is researching how language models decide whether to refuse a request, and has published preliminary results.",
           "source_ids": [
             "fr-sgdsn-refusal-report-2026"
-          ]
+          ],
+          "lead": true
         },
         {
           "id": "claims-7061fc9f8cf94badb86bf0f48b814009",
@@ -49469,7 +49477,8 @@
           "text": "It developed a cybersecurity benchmark based on the France Cybersecurity Challenge.",
           "source_ids": [
             "fr-sgdsn-cybersecurity-evaluation-report-2026"
-          ]
+          ],
+          "lead": true
         },
         {
           "id": "claims-96b69c580b925c5e8ad71953794f526c",
