@@ -4034,7 +4034,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   function roleFound(value) { return value === "not_coded" ? null : value !== "not_found"; }
   // An institute's Functions lists what a text assigns to it or reports it doing, and nothing else (owner, 21 Dec 2026): a group
-  // without such a function is not drawn. What it has no entry for is the country's coverage, in EU framework (otherFunctions).
+  // without such a function is not drawn. What it has no entry for is the country's coverage, in EU framework or National framework (otherFunctions).
   function stateFunctions(i, m, cite, j) {
     var vocab = m.vocabularies.function || {}, cols = fnColumns(vocab), rows = fnRows(i, cols.codes), own = cols.columns.filter(function (code) { return fnCoded(rows[code].value); });
     if (!own.length) return null;
@@ -4043,12 +4043,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var foot = el("p", "small running-text"), method = el("a", null, STATE_WORDS.functionsMethod); method.href = "method.html#function-coverage"; foot.appendChild(method); box.appendChild(foot);
     return box;
   }
-  // The functions a member state's institute has no entry for, by who covers them: other national bodies, where they were searched,
-  // and the EU AI Office (owner, 21 Dec 2026). A row has no column for the institute, as the table is the country's coverage.
+  // The functions a state's institute has no entry for, by who covers them: other national bodies, where they were searched, and, for
+  // an EU member (eu), the EU AI Office (owner, 21 Dec 2026). A row has no column for the institute, as the table is the country's coverage.
+  // A function no column was searched for has no row: it would tell a reader only about our work.
   function otherFunctions(i, m, cite, eu, j) {
     var vocab = m.vocabularies.function || {}, cols = fnColumns(vocab), rows = fnRows(i, cols.codes), open = cols.columns.filter(function (code) { return !fnCoded(rows[code].value); }), cells = coverageCells(j);
-    if (!open.length) return [];
-    var box = fnTable((cells ? [coverageColumn(cells, cite, FN_TABLE.other)] : []).concat(officeColumn(fnRows(eu.office, cols.codes), eu.record)), vocab, [{ codes: open }], [], j.name);
+    var columns = (cells ? [coverageColumn(cells, cite, FN_TABLE.other)] : []).concat(eu ? officeColumn(fnRows(eu.office, cols.codes), eu.record) : []);
+    open = open.filter(function (code) { return columns.some(function (c) { return c.value(code) !== "not_coded"; }); }); if (!open.length) return [];
+    var box = fnTable(columns, vocab, [{ codes: open }], [], j.name);
     if (cells) box.appendChild(blankScope());
     return [el("h3", null, STATE_WORDS.otherFunctions), box];
   }
@@ -4113,7 +4115,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return out;
   }
   // The functions fold table (owner, 16, 17 and 21 Dec 2026): one renderer for an institute's own functions (stateFunctions), who covers
-  // the others in an EU member (otherFunctions) and who covers them all where there is no institute (stateCoverage); the caller gives
+  // the others in its state (otherFunctions) and who covers them all where there is no institute (stateCoverage); the caller gives
   // the columns and the rows. Each row is a function with a mark and a word per column. A row with evidence is a native disclosure whose
   // fold holds it full width; a row with none is a plain row. A summary holds text only: nothing interactive sits in it.
   var FN_TABLE = { other: "Other national bodies", office: "The EU AI Office's entries for this function" };
@@ -4394,7 +4396,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // Every state's page lists its developments (owner, 14 Dec 2026): a state without an institute record has that part alone.
     var refer = {}; Object.keys(lists.output_sources || {}).forEach(function (id) { refer[id] = outputAnchor({ lineage: lists.output_sources[id] }); }); // the Publications entries News refers back to
     var developments = function (cite) { return part("developments", [list(lists.developments.map(function (group) { return dateOnly(developmentItem(group, cite, null, "li", false, refer)); }))]); };
-    var framework = function (cite) { return j.eu_member ? part("framework", stateFramework(j, inst, R, cite, lists.ai_office || [])) : part("national", [stateNational(lists.framework || [], cite)]); }, steps = function (cite) { return part("steps", [stateSteps(lists.steps || [], j.status === "established" ? null : lists.next, cite)]); };
+    var framework = function (cite) { return j.eu_member ? part("framework", stateFramework(j, inst, R, cite, lists.ai_office || [])) : part("national", [stateNational(lists.framework || [], cite)].concat(inst ? otherFunctions(inst, m, cite, null, j) : [])); }, steps = function (cite) { return part("steps", [stateSteps(lists.steps || [], j.status === "established" ? null : lists.next, cite)]); };
     if (!inst) return { "@developments": developments, "@steps": steps, "@framework": framework, "@coverage": function (cite) { return part("coverage", stateCoverage(j, R, cite)); } };
     return {
       "@does": function (cite) { return part("does", [stateFunctions(inst, m, cite, j)]); },

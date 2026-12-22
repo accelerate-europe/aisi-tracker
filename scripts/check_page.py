@@ -16748,13 +16748,19 @@ def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
     return faults
 
 
-def function_place_faults(soup, record: dict, institute: dict | None) -> list[str]:
+def function_place_faults(soup, record: dict, institute: dict | None, office: dict | None = None) -> list[str]:
     """State pages (owner, 21 Dec 2026): an institute's Functions has a row for each function assigned to it or reported, and no other;
-    an EU member's EU framework has one for each function it has no entry for, and no other page has that table."""
+    the state's coverage table has one for each function it has no entry for: in EU framework for an EU member, in National framework
+    for another state. A function searched for neither the national bodies nor, in an EU member, the EU AI Office (office) has no row,
+    and no other page has that table."""
     if not institute or not institute.get("functions"):
         return []
     values = {row["code"]: row["value"] in EV_WORDS for row in institute["functions"]}
-    want = {"does": sorted(code for code, held in values.items() if held), "framework": sorted(code for code, held in values.items() if not held) if record.get("eu_member") else []}
+    want = {"does": sorted(code for code, held in values.items() if held), "framework": [], "national": []}
+    searched = {cell["code"] for cell in record.get("function_coverage", {}).get("cells", [])}
+    if record.get("eu_member"):
+        searched |= {row["code"] for row in (office or {}).get("functions", []) if row["value"] != "not_coded"}
+    want["framework" if record.get("eu_member") else "national"] = sorted(code for code, held in values.items() if not held and code in searched)
     got = {name: sorted(row["data-code"] for row in soup.select(f"main #{name} .fn-fold-table > .fn-fold[data-code]")) for name in want}
     return [f"#{name} has the functions {got[name]}, the record gives it {want[name]}" for name in want if got[name] != want[name]]
 
@@ -16925,6 +16931,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         # The Functions table (owner, 16 and 17 Dec 2026, item 37): the institute's column head names it with its derived status; every row has one cell per head, each naming its column for screen readers, and a
         # row's line holds nothing interactive.
         institute = next((i for i in data.get("institutes", []) if i["id"] == record.get("institute_id")), None)
+        office = next((i for i in data.get("institutes", []) if i["jurisdiction_id"] == "EU"), None)
         if institute:
             short = institute.get("short_name") or institute["name"]
             heads = soup.select(".fn-fold-head > [data-col=institute]")
@@ -16947,7 +16954,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for fault in parliament_step_faults(soup, data):
             problem(fault)
         for fault in (functions_vocabulary_faults(soup, record, data) + coverage_scope_faults(soup, record) + source_label_faults(soup)
-                      + evidence_fold_faults(soup) + function_place_faults(soup, record, institute) + body_link_faults(soup, institute) + gap_partition_faults(soup, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
+                      + evidence_fold_faults(soup) + function_place_faults(soup, record, institute, office) + body_link_faults(soup, institute) + gap_partition_faults(soup, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + coverage_lead_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + finding_section_repeats(soup)
                       + evidence_status_faults(soup, institute, function_quotes(data) if institute else {})):

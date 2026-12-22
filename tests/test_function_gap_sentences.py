@@ -82,6 +82,7 @@ def test_an_institute_page_has_no_lead_lines():
     assert gap_partition_faults(BeautifulSoup('<main><p class="fn-gaps">In 1</p></main>', "html.parser"), VOCAB)
 
 
+OFFICE = {"functions": [{"code": "b", "value": "not_found"}]}
 INSTITUTE = {"functions": [{"code": "a", "value": "both"}, {"code": "b", "value": "not_found"}]}
 
 
@@ -99,4 +100,20 @@ def place(does, framework):
     (True, "a", "", 1), (False, "a", "b", 1),  # the table missing, and drawn outside the EU
 ])
 def test_each_function_stands_once_in_its_place(member, does, framework, count):
-    assert len(function_place_faults(place(does, framework), {"eu_member": member}, INSTITUTE)) == count
+    assert len(function_place_faults(place(does, framework), {"eu_member": member}, INSTITUTE, OFFICE)) == count
+
+
+@pytest.mark.parametrize(("cells", "rows", "count"), [
+    ([{"code": "b"}], "b", 0), ([{"code": "b"}], "", 1),
+    ([], "", 0), ([], "b", 1),  # a function nobody was searched for has no row
+])
+def test_outside_the_eu_searched_functions_stand_in_national_framework(cells, rows, count):
+    soup = place("a", rows)
+    soup.select_one("#framework")["id"] = "national"
+    assert len(function_place_faults(soup, {"eu_member": False, "function_coverage": {"cells": cells}}, INSTITUTE, OFFICE)) == count
+
+
+def test_an_eu_member_has_no_row_for_a_function_neither_column_searched():
+    uncoded = {"functions": [{"code": "b", "value": "not_coded"}]}
+    assert function_place_faults(place("a", ""), {"eu_member": True}, INSTITUTE, uncoded) == []
+    assert len(function_place_faults(place("a", "b"), {"eu_member": True}, INSTITUTE, uncoded)) == 1
