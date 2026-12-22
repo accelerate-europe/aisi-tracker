@@ -3582,7 +3582,7 @@
           },
           {
             "date": "2026-12-22",
-            "scope": "Searched for the body behind Spain's AI sandbox only: the pilot's decree, its results report, its end and AESIA's tender notice of 18 December 2026. The other functions were last searched on 16 December 2026. Partial check, not a full record re-check."
+            "scope": "Searched for the body behind Spain's AI sandbox (the pilot's decree, its results report, its end and AESIA's prior information notice of 18 December 2026), and for national bodies under the other 11 functions: what was new since 16 December 2026, and without a date limit where no body was named. The Official State Gazette was read only in part for 16 to 21 December and not for 22 December. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3637,17 +3637,20 @@
           {
             "date": "2026-12-22",
             "languages": [
-              "es"
+              "es",
+              "en"
             ],
             "places": [
               "the Official State Gazette",
               "the Congress's site",
               "the government's and AESIA's sites",
+              "the national agencies' sites",
               "the EU's tender database",
+              "the Commission's list of AI Act authorities",
               "web search"
             ],
             "fields": [
-              "related_bodies"
+              "functions"
             ]
           }
         ]
@@ -3665,7 +3668,20 @@
         "es-rd210-2024-ministry-structure",
         "es-orden-tdf-619-2024",
         "es-cgpj-instruccion-2-2026",
-        "es-aesia-grok-bias-study-2026"
+        "es-aesia-grok-bias-study-2026",
+        "es-fnmt-verifia-2026",
+        "es-fnmt-verifia-procedure-2026",
+        "es-hispania-2040-report",
+        "es-aesia-instituto-mujeres-agreement-2026",
+        "es-mtdfp-ai-guide-2026",
+        "es-aepd-agentic-ai-guidance-2026",
+        "es-ccn-stic-863-2026",
+        "es-ccn-stic-2011-2026",
+        "es-bsc-esbbq-2026",
+        "es-tcu-bsc-2025",
+        "es-ces-opinion-ai-bill-2026",
+        "es-aepd-report-ai-bill-2026",
+        "es-cgpj-report-ai-bill-2026"
       ],
       "region": {
         "id": "150",
@@ -3709,7 +3725,7 @@
         ]
       },
       "function_coverage": {
-        "date": "2026-12-16",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
@@ -3735,16 +3751,33 @@
                 "name": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
                 "name_en": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-713c51209c72510eb04a5db981b92069",
+                "name": "Centro Criptológico Nacional",
+                "name_en": "National Cryptologic Centre",
+                "short": "CCN",
+                "website": "https://www.ccn.cni.es/es/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-81333f583a9c5464a51d5ac067799180",
+                "name": "Barcelona Supercomputing Center",
+                "short": "BSC",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "es-aesia-grok-bias-study-2026"
+              "es-aesia-grok-bias-study-2026",
+              "es-ccn-stic-2011-2026",
+              "es-bsc-esbbq-2026",
+              "es-tcu-bsc-2025"
             ]
           },
           {
             "code": "research",
             "bodies": [],
-            "searched": "AESIA's statute; the 2024 AI strategy and the IA360 plan; searches for national AI risk research outside the planned institute.",
+            "searched": "AESIA's statute; the 2024 AI strategy and the IA360 plan; the State Research Agency's 2025 call for AI projects; searches for national AI risk research outside the planned institute.",
             "source_ids": []
           },
           {
@@ -3757,10 +3790,36 @@
                 "short": "CGPJ",
                 "website": "https://www.poderjudicial.es/cgpj/",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-fd043dd65ead58438bacfd26c82d2c6d",
+                "name": "Ministerio para la Transformación Digital y de la Función Pública",
+                "name_en": "Ministry for Digital Transformation and the Civil Service",
+                "website": "https://digital.gob.es/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-01fd7356c6f654ac804117d836a18047",
+                "name": "Agencia Española de Protección de Datos",
+                "name_en": "Spanish Data Protection Agency",
+                "short": "AEPD",
+                "website": "https://www.aepd.es/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-cb12d62e60e95f6f846e27195c65be91",
+                "name": "Centro Criptológico Nacional",
+                "name_en": "National Cryptologic Centre",
+                "short": "CCN",
+                "website": "https://www.ccn.cni.es/es/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "es-cgpj-instruccion-2-2026"
+              "es-cgpj-instruccion-2-2026",
+              "es-mtdfp-ai-guide-2026",
+              "es-aepd-agentic-ai-guidance-2026",
+              "es-ccn-stic-863-2026"
             ],
             "searched": "AESIA's statute; the 16 AI Act compliance guides from the ministry's sandbox (December 2025); searches for national AI guidance."
           },
@@ -3794,24 +3853,41 @@
                 "name": "Dirección General de Inteligencia Artificial",
                 "name_en": "Directorate-General for Artificial Intelligence",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-e5ac2690ae22562c9affec66620ec55e",
+                "name": "Instituto de las Mujeres",
+                "name_en": "Institute of Women",
+                "website": "https://www.inmujeres.gob.es/",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
               "es-rd729-2023-aesia-statute",
-              "es-rd210-2024-ministry-structure"
+              "es-rd210-2024-ministry-structure",
+              "es-aesia-instituto-mujeres-agreement-2026"
             ]
           },
           {
             "code": "risk_monitoring",
             "bodies": [],
-            "searched": "AESIA's statute; the 2024 AI strategy; the IA360 plan; searches for national AI risk monitoring outside the planned institute.",
+            "searched": "AESIA's statute, its ideas lab and its count of public enquiries; the 2024 AI strategy; the IA360 plan; the National Security Department's yearly report; searches for national AI risk monitoring outside the planned institute.",
             "source_ids": []
           },
           {
             "code": "foresight",
-            "bodies": [],
-            "searched": "The 2024 AI strategy; the ministry's structure decree; searches for national AI forecasts.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-86b9d296f5b15e8cbe2161a96870838b",
+                "name": "Oficina Nacional de Prospectiva y Estrategia",
+                "name_en": "National Office of Foresight and Strategy",
+                "website": "https://futuros.gob.es/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "es-hispania-2040-report"
+            ]
           },
           {
             "code": "policy_advice",
@@ -3827,24 +3903,62 @@
                 "name": "Dirección General de Inteligencia Artificial",
                 "name_en": "Directorate-General for Artificial Intelligence",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-708d6c0fbb6750cfad53641316db388a",
+                "name": "Consejo Económico y Social",
+                "name_en": "Economic and Social Council",
+                "short": "CES",
+                "website": "https://www.ces.es/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-d93641ca602e576aba80691ace8afd45",
+                "name": "Agencia Española de Protección de Datos",
+                "name_en": "Spanish Data Protection Agency",
+                "short": "AEPD",
+                "website": "https://www.aepd.es/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-cf84301601b251e492734ffe7f1b78c3",
+                "name": "Consejo General del Poder Judicial",
+                "name_en": "General Council of the Judiciary",
+                "short": "CGPJ",
+                "website": "https://www.poderjudicial.es/cgpj/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
               "es-orden-tdf-619-2024",
-              "es-rd210-2024-ministry-structure"
+              "es-rd210-2024-ministry-structure",
+              "es-ces-opinion-ai-bill-2026",
+              "es-aepd-report-ai-bill-2026",
+              "es-cgpj-report-ai-bill-2026"
             ]
           },
           {
             "code": "incident_response",
             "bodies": [],
-            "searched": "The lapsed bill on the good use and governance of AI; AESIA's statute; the IA360 plan; searches for national AI incident reporting.",
+            "searched": "The lapsed bill on the good use and governance of AI; AESIA's statute, its complaint form and its agreement with the Institute of Women; the IA360 plan; searches for national AI incident reporting.",
             "source_ids": []
           },
           {
             "code": "certification",
-            "bodies": [],
-            "source_ids": [],
-            "searched": "AESIA's statute; the General Council of the Judiciary's Instruction 2/2026; the lapsed AI bill; searches for national AI certification and notified bodies."
+            "bodies": [
+              {
+                "id": "bodies-ccf79da4e4535ed78ec4f70bcc27e435",
+                "name": "Fábrica Nacional de Moneda y Timbre - Real Casa de la Moneda",
+                "name_en": "Royal Mint of Spain",
+                "short": "FNMT-RCM",
+                "website": "https://www.fnmt.es/",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "es-fnmt-verifia-2026",
+              "es-fnmt-verifia-procedure-2026"
+            ]
           },
           {
             "code": "sandbox",
@@ -168201,6 +168315,591 @@
         "text_sha256": "f38bf6678f7721cb85878abb97b4c2ac100c92fe0fd63f91b901302319573935",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "es-fnmt-verifia-2026",
+      "url": "https://www.sede.fnmt.gob.es/verifia",
+      "title": "VerifIA",
+      "title_en": "VerifIA: mark of compliance with the EU AI Act",
+      "publisher": "Fábrica Nacional de Moneda y Timbre - Real Casa de la Moneda",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:33Z",
+        "sha256": "f86982b48b294e3e10e777e66b05a97aaf1d071e8e11401d712d366f138467bb",
+        "text_sha256": "f84fbc3e3a0b99ee80c5584a3a1ba44c710b7dd97efd1aa6899d7dcef3f676c0",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "es el distintivo oficial de cumplimiento del Reglamento Europeo de Inteligencia Artificial (RIA), otorgado por la FNMT para acreditar que los sistemas de Inteligencia Artificial cumplen los requisitos establecidos por la normativa europea vigente.",
+          "gloss": "is the official mark of compliance with the EU AI Act, awarded by the FNMT to attest that AI systems meet the requirements of the European rules in force.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-ccf79da4e4535ed78ec4f70bcc27e435"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Cuando el resultado es favorable, se emite la certificación VerifIA y se procede a la inscripción pública del sistema.",
+              "kind": "definition",
+              "gloss": "When the result is favourable, the VerifIA certification is issued and the system is publicly registered.",
+              "source_id": "es-fnmt-verifia-procedure-2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-fnmt-verifia-procedure-2026",
+      "url": "https://www.sede.fnmt.gob.es/verifia/procedimiento",
+      "title": "VerifIA: Procedimiento",
+      "title_en": "VerifIA: procedure",
+      "publisher": "Fábrica Nacional de Moneda y Timbre - Real Casa de la Moneda",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:34Z",
+        "sha256": "dcc1a7edd27486a2ce7693fc8e8dd724ab1e47a823100efe00ea96938ecf1248",
+        "text_sha256": "dd0484188f773411eafa7c4dd0ea8b8fd6ab074578d957830e396409f1124306",
+        "text_scheme": 1
+      },
+      "excerpts": []
+    },
+    {
+      "id": "es-hispania-2040-report",
+      "url": "https://futuros.gob.es/sites/default/files/2025-03/HispanIA-2040-Report-EN.pdf",
+      "title": "HispanIA 2040: how artificial intelligence will improve our future",
+      "publisher": "National Office of Foresight and Strategy of the Government of Spain",
+      "type": "primary",
+      "published": "2025",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:33Z",
+        "sha256": "4d55410d8cc4048f6287fce22755a3945bc0b4079d31547b32d8eb21e0e67650",
+        "text_sha256": "78341e53b25b22d3278d7cf2091fc1e74fe6bf2cbc5bf95b8ec36017c8e2f8d6",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "A second possibility is that the replacement role of AI will outweigh that of complementarity and that AI will overtake most skilled workers in performing many of their work tasks, becoming less valuable or even dispensable.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-86b9d296f5b15e8cbe2161a96870838b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "National Office of Foresight and Strategy of the Government of Spain (coord).",
+              "kind": "definition"
+            },
+            {
+              "text": "Scenario II: substitution",
+              "kind": "heading"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-aesia-instituto-mujeres-agreement-2026",
+      "url": "https://www.boe.es/boe/dias/2026/04/20/pdfs/BOE-A-2026-8672.pdf",
+      "title": "Resolución de 10 de abril de 2026, de la Subsecretaría, por la que se publica el Convenio entre la Agencia Española de Supervisión de Inteligencia Artificial y el Instituto de las Mujeres, O.A., para la colaboración en la supervisión de sistemas de IA, la protección de los derechos fundamentales, la alfabetización y el desarrollo de laboratorios de ideas en materia de Inteligencia Artificial (BOE-A-2026-8672)",
+      "title_en": "Resolution of 10 April 2026 publishing the agreement between AESIA and the Institute of Women on supervising AI systems, protecting fundamental rights, AI literacy and developing ideas labs on AI (BOE-A-2026-8672)",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "published": "2026-04-20",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "legal_text": true,
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:33Z",
+        "sha256": "58de471ced83eadb6d3c2d2ce15c3920e09e375d51f029793350db0e1e81c006",
+        "text_sha256": "183c03f053f41f9d0ec1f52b74f308c0bec6ad64c09dfa9aadb264930f9d1522",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Prestar asesoría y asistencia técnica para que la AESIA, en el ejercicio de sus funciones, garantice el respeto al principio de igualdad de género y evite la posible existencia de sesgos discriminatorios en los sistemas de Inteligencia Artificial",
+          "gloss": "Provide advice and technical assistance so that AESIA, in carrying out its functions, ensures respect for the principle of gender equality and prevents possible discriminatory bias in AI systems",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-e5ac2690ae22562c9affec66620ec55e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Por el otro, el Instituto de las Mujeres, O.A., se compromete a:",
+              "kind": "definition",
+              "gloss": "For its part, the Institute of Women undertakes to:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-mtdfp-ai-guide-2026",
+      "url": "https://digital.gob.es/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial/2026/11/publicada-la--guia-para-la-adopcion-etica-de-la-inteligencia-art",
+      "title": "Publicada la ‘Guía para la adopción ética de la inteligencia artificial en las Administraciones públicas’",
+      "title_en": "Guide to the ethical adoption of AI in public administrations published",
+      "publisher": "Ministerio para la Transformación Digital y de la Función Pública",
+      "type": "primary",
+      "published": "2026-11-19",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:34Z",
+        "sha256": "cfd9b45b63d7bdbce7317f55940b0f4d8cc18551c7ed2ac4166985bf6a636952",
+        "text_sha256": "6e8301b12c1cdba1c75c6014410b2c15bebe22918f5e7dc1988d58a1264f8969",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "qué obligaciones corresponden a las administraciones públicas en función del papel que desempeñen como proveedor, responsable del despliegue o distribuidor",
+          "gloss": "what obligations fall on public administrations depending on their role as provider, deployer or distributor",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fd043dd65ead58438bacfd26c82d2c6d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "El Ministerio para la Transformación Digital y de la Función Pública, a través de la Secretaría de Estado de Digitalización e Inteligencia Artificial, ha publicado la ‘Guía para la adopción ética de la inteligencia artificial en las Administraciones públicas’",
+              "kind": "definition",
+              "gloss": "The Ministry for Digital Transformation and the Civil Service, through the State Secretariat for Digitalisation and Artificial Intelligence, has published the ‘Guide to the ethical adoption of artificial intelligence in public administrations’"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-aepd-agentic-ai-guidance-2026",
+      "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-agencia-publica-unas-orientaciones-sobre-inteligencia",
+      "title": "La Agencia publica unas orientaciones sobre Inteligencia Artificial agéntica desde la perspectiva de protección de datos",
+      "title_en": "The Agency publishes guidance on agentic AI from the perspective of data protection",
+      "publisher": "Agencia Española de Protección de Datos",
+      "type": "primary",
+      "published": "2026-02-18",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:35Z",
+        "sha256": "4e2aa2cd798ea265180bfc368a387cf678d96cf6cf55615d99c453d1ae84a7ac",
+        "text_sha256": "4d2efbbe3b581e62cbfb627a5a1c6fbf10baf9fde465f79786262b504c9b4646",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Estas orientaciones abordan las cuestiones de protección de datos que pueden surgir cuando responsables y encargados de tratamiento deciden utilizar sistemas de IA agéntica para implementar tratamientos de datos personales.",
+          "gloss": "This guidance addresses the data protection questions that can arise when controllers and processors decide to use agentic AI systems to process personal data.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-01fd7356c6f654ac804117d836a18047"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "La Agencia Española de Protección de Datos (AEPD) ha publicado unas orientaciones sobre",
+              "kind": "definition",
+              "gloss": "The Spanish Data Protection Agency (AEPD) has published guidance on"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-ccn-stic-863-2026",
+      "url": "https://www.ccn.cni.es/es/actualidad-ccn/1416-el-centro-criptologico-nacional-publica-una-nueva-guia-para-el-uso-seguro-de-la-inteligencia-artificial-en-el-marco-del-ens",
+      "title": "El Centro Criptológico Nacional publica una nueva guía para el uso seguro de la inteligencia artificial en el marco del ENS",
+      "title_en": "The CCN publishes a new guide for the safe use of AI under the National Security Framework",
+      "publisher": "Centro Criptológico Nacional",
+      "type": "primary",
+      "published": "2026-12-02",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:35Z",
+        "sha256": "d3f0534a6bf96cb6c8eb0266670a780a11d775642486109808430a3ffec5a525",
+        "text_sha256": "25deec1a544788caa0e987ee5dfe19f10752b3f9f09baa4db3c55066e4e76fa1",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "La nueva guía CCN-STIC 863 proporciona a las entidades un marco de referencia técnico y organizativo para la incorporación segura de los sistemas de inteligencia artificial a los sistemas de información sujetos al Esquema Nacional de Seguridad.",
+          "gloss": "The new guide CCN-STIC 863 gives entities a technical and organisational reference framework for safely bringing AI systems into the information systems subject to the National Security Framework.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb12d62e60e95f6f846e27195c65be91"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "es-ccn-stic-2011-2026",
+      "url": "https://www.ccn.cni.es/es/actualidad-ccn/1401-el-centro-criptologico-nacional-desarrolla-una-metodologia-de-evaluacion-de-seguridad-de-productos-con-inteligencia-artificial",
+      "title": "El Centro Criptológico Nacional desarrolla una metodología de evaluación de seguridad de productos con inteligencia artificial",
+      "title_en": "The CCN develops a method for evaluating the security of products with AI",
+      "publisher": "Centro Criptológico Nacional",
+      "type": "primary",
+      "published": "2026-10-29",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:36Z",
+        "sha256": "9454d9a12cd9e13dcdeee9c9f1a24f5c5619335067e2bcc2cd141dc38eb89bfa",
+        "text_sha256": "ca61e596d1d588fff1ef48f87682821c95a473b048c2e96009e8f91c04ad7f45",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "La metodología establece un marco común y comparable para que fabricantes, laboratorios y organismos usuarios puedan confiar en la seguridad de los productos con inteligencia artificial.",
+          "gloss": "The method sets a common, comparable framework so that manufacturers, laboratories and user bodies can trust the security of products with AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-713c51209c72510eb04a5db981b92069"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "La guía CCN-STIC-2011 ahora publicada por el CCN recoge esta metodología",
+              "kind": "definition",
+              "gloss": "The guide CCN-STIC-2011, now published by the CCN, contains this method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-bsc-esbbq-2026",
+      "url": "https://aclanthology.org/2026.lrec-1.309.pdf",
+      "title": "EsBBQ and CaBBQ: The Spanish and Catalan Bias Benchmarks for Question Answering",
+      "publisher": "ELRA Language Resources Association",
+      "type": "primary",
+      "published": "2026-05",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:36Z",
+        "sha256": "3826476adb4083480382fc6eae3a01a7b48bcb383d2e7476a7d2f43675725615",
+        "text_sha256": "5dbe8330fafdf2004c6d564740fd027934b413df3c71e87cbbbdde01e5e5a2c5",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "this paper introduces the Spanish and the Catalan Bias Benchmarks for Question Answering (EsBBQ and CaBBQ).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-81333f583a9c5464a51d5ac067799180"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Barcelona Supercomputing Center (BSC-CNS)",
+              "kind": "definition"
+            },
+            {
+              "text": "La naturaleza jurídica del BSC-CNS es la de un consorcio del sector público institucional estatal",
+              "kind": "definition",
+              "gloss": "The legal nature of BSC-CNS is that of a consortium of the state institutional public sector",
+              "source_id": "es-tcu-bsc-2025"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-tcu-bsc-2025",
+      "url": "https://www.boe.es/boe/dias/2025/12/13/pdfs/BOE-A-2025-25552.pdf",
+      "title": "Resolución de 7 de octubre de 2025, aprobada por la Comisión Mixta para las Relaciones con el Tribunal de Cuentas, en relación con el Informe de fiscalización del «Consorcio Barcelona Supercomputing Center-Centro Nacional de Supercomputación» (BSC-CNS), ejercicios 2015 a 2022 (BOE-A-2025-25552)",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "published": "2025-12-13",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:36Z",
+        "sha256": "1d7f1f767fba097d947c1de15e2358cf2b1e4c1b43dd9fceebb7c89ca27f0ebe",
+        "text_sha256": "9516ac4b7208e62a06620d70d09076364b98a05aee2b4ca539e8259743d3546f",
+        "text_scheme": 1
+      },
+      "title_en": "Resolution of 7 October 2025 of the joint committee for relations with the Court of Auditors on the audit report on the consortium BSC-CNS, 2015 to 2022, with the report (BOE-A-2025-25552)",
+      "excerpts": []
+    },
+    {
+      "id": "es-ces-opinion-ai-bill-2026",
+      "url": "https://www.ces.es/plenos/-/asset_publisher/erq5JFLXkSuZ/content/ACT_20260325_PLENO_ORDINARIO",
+      "title": "Sesión Ordinaria de 25 de marzo de 2026",
+      "title_en": "Ordinary session of 25 March 2026",
+      "publisher": "Consejo Económico y Social",
+      "type": "primary",
+      "published": "2026-03-25",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:37Z",
+        "sha256": "a99c70f4570deea381b8eca9d2fea8298b9689540d5b2caa6c69ddcc2bb69050",
+        "text_sha256": "a057b7c103eceb1ac3fa27d4683caaffc3cff4924a8e34f4e4971de3f4c9e820",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Dictamen sobre el Anteproyecto de Ley para el buen uso y la gobernanza de la Inteligencia Artificial, elaborado por la Comisión de Trabajo de Economía y Fiscalidad, y que fue solicitado el pasado 3 de marzo por el Ministerio para la Transformación Digital y de la Función Pública.",
+          "gloss": "Opinion on the draft law for the good use and governance of artificial intelligence, drawn up by the Economy and Taxation working committee and requested on 3 March by the Ministry for Digital Transformation and the Civil Service.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-708d6c0fbb6750cfad53641316db388a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "El Pleno del Consejo Económico y Social ha aprobado el",
+              "kind": "definition",
+              "gloss": "The plenary of the Economic and Social Council has approved the"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-aepd-report-ai-bill-2026",
+      "url": "https://www.aepd.es/documento/2026-0005.pdf",
+      "title": "Informe 0005/2026",
+      "title_en": "Report 0005/2026 on the draft AI governance law",
+      "publisher": "Agencia Española de Protección de Datos",
+      "type": "primary",
+      "published": "2026",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:38Z",
+        "sha256": "afe54d7c1c7d4ff7a255c819274de97d7e58b5024c946e619d2fc46c460b7df7",
+        "text_sha256": "fa25c88c41843899a19cd6507daeabe8e804567f367f4c4b80e4849b6d7411a7",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "se sugiere introducir expresamente a los organismos notificados, ya sea a través de un nuevo artículo 4 bis, o en el propio artículo 4",
+          "gloss": "it is suggested that notified bodies be expressly introduced, either through a new Article 4 bis or in Article 4 itself",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-d93641ca602e576aba80691ace8afd45"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "debería indicarse en la Exposición de Motivos de la norma que la misma ha sido sometida al previo informe de la Agencia Española de Protección de Datos",
+              "kind": "definition",
+              "gloss": "the explanatory memorandum of the law should state that it has been submitted for prior report to the Spanish Data Protection Agency"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-cgpj-report-ai-bill-2026",
+      "url": "https://www.poderjudicial.es/stfls/CGPJ/COMISI%C3%93N%20DE%20ESTUDIOS%20E%20INFORMES/INFORMES%20DE%20LEY/FICHERO/20260325%20Informe%20APL%20para%20el%20buen%20uso%20y%20la%20gobernanza%20de%20la%20IA.pdf",
+      "title": "Informe sobre el Anteproyecto de Ley para el buen uso y la gobernanza de la inteligencia artificial",
+      "title_en": "Report on the draft law for the good use and governance of AI",
+      "publisher": "Consejo General del Poder Judicial",
+      "type": "primary",
+      "published": "2026-03-25",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-22T02:37:47Z",
+        "sha256": "1475a8724117c497c578ce1da1fb9cf0d369ceb348cd41732093418fc911fcb8",
+        "text_sha256": "0156ec5279eed30cf74694a53e04185075d8ad97bc86a41a92b57d3b0510e4be",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Se sugiere valorar la incorporación de un cuarto ámbito en el artículo 1 del anteproyecto, referido a la gobernanza de los espacios controlados de pruebas para la IA",
+          "gloss": "It is suggested to consider adding a fourth area to Article 1 of the draft law, on the governance of regulatory sandboxes for AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-cf84301601b251e492734ffe7f1b78c3"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "se solicita informe sobre el Anteproyecto de Ley para el buen uso y la gobernanza de la Inteligencia Artificial",
+              "kind": "definition",
+              "gloss": "a report is requested on the draft law for the good use and governance of artificial intelligence"
+            }
+          ]
+        }
+      ]
     }
   ],
   "changelog": [
