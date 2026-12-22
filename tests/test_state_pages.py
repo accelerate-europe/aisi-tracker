@@ -94,7 +94,7 @@ const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p 
   sections:[{id:'record',nav:'Record',title:'Record & <more>',html:card.outerHTML.replace(' id="'+card.id+'"','')}],
   status:LABEL[j.status], stop:statusSwatch(j.status).outerHTML, correctionHref:correctionLink(j,m).href});
 const citedOrder=()=>[]; // this record cites nothing
-const findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
+const shownFinding=j=>({text:j.summary, ids:[]}), findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
 const recordSources=r=>r?r.source_ids || []:[], citations=()=>()=>el('span'), fieldCitations=()=>[], citeTarget=n=>n;
 const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, statusNote=()=>null, pageLink=(j,cls)=>{const a=el('a',cls,j.name+' page');a.href=j.page_path;a.setAttribute('aria-label',j.name+' page');return a;};
 const stateDownload=()=>el('a','state-dl','JSON'), sourceList=()=>el('ol',null,'Source');

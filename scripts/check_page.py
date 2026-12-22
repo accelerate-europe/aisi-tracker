@@ -10266,14 +10266,19 @@ def check_finding_repeats(html: str, data: dict) -> list[str]:
             for fault in [finding_repeat_fault(row, j) for row in finding_rows(card)] + [status_step_fault(card, j)] if fault]
 
 
+def status_step_line(record: dict) -> list[str]:
+    """The short line of the step that set a state's status, or nothing where the timeline has none."""
+    kind = {"exploring": "exploration_started", "proposed": "proposed", "planned": "commitment"}.get(record["status"])
+    return [" ".join(e["short"].split()) for e in record.get("timeline", [])
+            if e["event"] == kind and e["date"] == record.get("status_since") and e.get("short")][:1]  # authored order: the first sets it
+
+
 def status_step_fault(card, record: dict) -> str | None:
     """Owner, 18 Dec 2026, answer 76: the card of a state with a status but no institute names the step that set the status, in
     that event's own short line (a card has no Timeline; the state's page has, so its Finding leaves the step out)."""
     if record["status"] == "none_identified" or record.get("institute_id"):
         return None
-    kind = {"exploring": "exploration_started", "proposed": "proposed", "planned": "commitment"}.get(record["status"])
-    wanted = [" ".join(e["short"].split()) for e in record.get("timeline", [])
-              if e["event"] == kind and e["date"] == record.get("status_since") and e.get("short")][:1]  # authored order: the first sets it
+    wanted = status_step_line(record)
     said = []
     for row in finding_rows(card):
         value = copy.copy(row.select_one(".v"))
@@ -11753,6 +11758,51 @@ def check_status_filter(page, data: dict) -> list[str]:
     page.locator("#world-status").select_option("pos")
     if not (page.locator("#world-status").get_attribute("aria-label") or "").strip():
         errors.append("status select lacks its accessible name")
+    return errors + check_search_finds_every_state(page, states, noun)
+
+
+def check_search_finds_every_state(page, states: list[dict], noun: str) -> list[str]:
+    """A search in the table looks at every state, whatever the Status select says (hub, 22 Dec 2026): the select stands off
+    at All while the field holds text and has the reader's choice again when it is cleared, after typing and after a link."""
+    errors = []
+    field, select = page.locator("#world-filter"), page.locator("#world-status")
+    ids = {j["id"] for j in states if j["status"] == "none_identified"}
+    named = {j["id"]: j["name"] for j in states}
+    wanted = [i for i in ("IE", "UA") if i in ids] or sorted(ids)[:2]
+
+    def state(where: str, status: str, off: bool) -> None:
+        got = [select.input_value(), select.is_disabled()]
+        if got != [status, off]:
+            errors.append(f"table search, {where}: the Status select stands at {got}, expected {[status, off]}")
+
+    for chosen in ("pos", "established"):
+        select.select_option(chosen)
+        for jid in wanted:
+            field.fill(named[jid])
+            if jid not in page.locator("#world-rows > tr").evaluate_all("rows => rows.map(r => r.dataset.j)"):
+                errors.append(f"table search: {named[jid]!r} is not found while the Status is {chosen!r}")
+            state(named[jid], "", True)
+        field.fill("zzzz")
+        if page.locator("#world-rows > tr").count() or page.locator("#world-eu > tr").is_visible() or f"0 of {len(states)} {noun}" not in page.locator("#world-count").inner_text():
+            errors.append("table search: a name without a match does not leave an empty table that says 0")
+        state("no match", "", True)
+        field.fill("")
+        state("cleared", chosen, False)
+        if (shown := page.locator("#world-rows > tr").count()) != sum(j["status"] == "established" if chosen == "established" else j["status"] != "none_identified" for j in states):
+            errors.append(f"table search: clearing it shows {shown} rows for the Status {chosen!r}")
+    select.select_option("pos")
+    address, scrolled = page.evaluate("[location.hash, scrollY]")
+    page.evaluate("id => { location.hash = 'w-' + id.toLowerCase(); }", wanted[0])
+    try:
+        page.wait_for_function("id => document.activeElement?.id === 'w-' + id.toLowerCase()", arg=wanted[0], timeout=2000)
+    except Exception as exc:
+        if playwright_timeout(exc) is None:
+            raise
+        errors.append(f"table: #w-{wanted[0].lower()} does not reach its row")
+    state("after a link to a row", "", True)
+    field.fill("")
+    state("cleared after a link", "pos", False)
+    page.evaluate("([hash, y]) => { history.replaceState(null, '', hash || location.pathname); scrollTo(0, y); }", [address, scrolled])
     return errors
 
 
@@ -13065,6 +13115,37 @@ def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict
         copies.append(normalise(body.get_text()) if body else "")
     if len(copies) == 2 and entry is not None and group["texts"] == entry["texts"] and copies[0] != copies[1]:
         errors.append("Latest text differs from the same Developments item without citation markers")
+    return errors
+
+
+def check_record_findings(browser, base_url: str, data: dict) -> list[str]:
+    """The map panel of a state without an institute record says its Finding in words, never a citation alone: with a status,
+    the line of the step that set it where the summary is the status alone (owner, 18 Dec 2026, answer 76). Every state with
+    a status is opened, and two of each region without one, which all share one rule."""
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    errors, read = [], Counter()
+    try:
+        hydrated(page, base_url)
+        for region in LIST_REGIONS:
+            map_ready(page)
+            page.locator(f'#region-chips button[data-region="{region}"]').click()
+            map_ready(page)
+            pool = [state for state in region_map_pool(data, region) if not state.get("institute_id")]
+            none = [state for state in pool if state["status"] == "none_identified"]
+            for state in [state for state in pool if state not in none] + none[:2]:
+                open_record(page, state["id"])
+                said = page.evaluate("""() => { const r = document.getElementById('record'), dt = [...r.querySelectorAll('.record-rows dt')].find(n => n.textContent === 'Finding');
+                  if (!dt || !dt.nextElementSibling.getClientRects().length) return [r.dataset.j, null]; // absent or hidden
+                  const dd = dt.nextElementSibling.cloneNode(true); dd.querySelectorAll('.cites').forEach(n => n.remove()); return [r.dataset.j, dd.textContent.replace(/\\s+/g, ' ').trim()]; }""")
+                read[state["status"]] += 1
+                bare = re.fullmatch(r"\w+ since [^.]+\.", state["summary"])
+                wanted = status_step_line(state) if bare else []
+                if said[0] != state["id"] or not said[1] or (wanted and said[1] != wanted[0]):
+                    errors.append(f"map panel {state['id']}: the Finding reads {said}, expected {wanted or 'the finding in words'}")
+    finally:
+        page.close()
+    if not read["none_identified"] or not sum(n for status, n in read.items() if status != "none_identified"):
+        errors.append(f"map panel: the Finding was not read for states with and without a status: {dict(read)}")
     return errors
 
 
@@ -15655,6 +15736,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         *(("interactions", check, args) for check, args in passes),
         ("interactions", shared_links, (dist,)),
         ("interactions", check_development_edges, (data,)),
+        ("interactions", check_record_findings, (data,)),
         ("interactions", check_latest_news, (data,)),
         ("interactions", check_publications_browser, (data,)),
         ("interactions", check_publications_filters, (data,)),

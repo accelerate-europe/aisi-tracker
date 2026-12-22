@@ -113,7 +113,7 @@
  * Wide screens: at 1100px and wider, with default settings, nothing needs sideways scroll; phones may scroll the table and the status row sideways.
  * Worldwide table: the EU has a row like a state's, marked EU level: always first, outside the sort and every count, and shown when the filters match it (Europe as its region; owner, 22 Dec 2026). at 1100px and wider its default columns fit (Budget wraps); its head follows Sticky reading heads, including while scrolling sideways on phones.
  * Phone: Region and Columns keep their visible labels; icon-only controls follow Symbols at every width; the theme toggle sits in the header, not in the section bar.
- * Filters: the table's Status select defaults to Has or considers one (every status except none identified); the count line reads "N of M states", or "N of M states and territories" while a territory is tracked; All includes every tracked state and territory.
+ * Filters: the table's Status select defaults to Has or considers one (every status except none identified); the count line reads "N of M states", or "N of M states and territories" while a territory is tracked; All includes every tracked state and territory. A search looks at every state, whatever the Status: while the field holds text the select stands off at All, and the reader's choice returns when the field is cleared; a link to a row (State names; #w-) searches for its state in the same way (hub, 22 Dec 2026; check_page check_status_filter). The Region select stays in force.
  * Hero: the wordmark row, section bar and title block share one full-width --surface band, with content in the page measure; the sticky section bar keeps that colour. The band ends after the title block, and the first section sits on --ground. Method shares the head and footer bands. Title and quiet update date with the linked version ("Updated 4 Nov 2026 · v1.0.2"); the Atom feed of developments, publications and releases (feed.xml) is a head alternate link and linked from Developments, Publications, the footer and Data; no lede line; the first screen follows: Headline (only the counts bold, with their "of" and "more": "11 of 193", "5 more", as the owner's mock), Region chips beside the search, then Map and Region list (legend names only, their short definitions on hover, focus or tap); one map view, no population view.
  * Developments: the first item in News; its heading follows Headings. Entries at every width have a small, muted, normal-weight, single-line "date · states" label, then the sentence at body size and colour on the same left edge. A work's quoted title, here and in a map record's Latest, links to its document (published.work_link: a PDF, arXiv or DOI copy first, else its first document source) and that source carries no number (Citation links; owner, 6 Dec 2026). Ten entries, three open; earlier entries behind the control at the list's end, followed by the foot row: the feed symbol with "Feed", then the download icon at the right end (Downloads; check_page check_news_layout).
  * Publications: the item after Developments in News; its heading follows Headings. Credited outputs, ordered by credit date newest first, then institute display name, title, institute ID and lineage lexically ascending. Five entries stay open; a counted fold holds the earlier outputs within 30 days before the newest credit date when there are two or more of them (one shows with the five; Folds). Partial dates enter that fold only when their whole range fits before the earliest possible newest date; the first five are kept regardless of age. Each entry shares the Developments dateline, date then institute display name, with the title below linking to the work itself (its own document of that title, else its first own document, else its first source); an output that credits the institute as a named contributor names its first source's publisher instead, then ", with " and the institute's short form (owner, 3 Dec 2026: never the crediting institute as byline), unless the institute published it itself; the feed entry's title uses the same name; a title in another language shows the English title its own document records, the one the Developments line uses, alone, in summary text (Naming); long names wrap on phones. The heading stands alone: no (i), no dotted word and no introduction, as the list shows what it holds (22 Dec 2026). The list ends with its fold control and foot row (Downloads), whose left end links to every publication on a page of its own (publications.html; owner, 22 Dec 2026): each work once with all its institutes, by month, newest first, the original title under its English one, its topics last in the small line, the whole list open in the saved page; two rows of toggle buttons filter it, topics and institutes, several at once ("or" within a row, "and" between the rows), each with the number of works it would leave beside the other row's choice, one that would leave none off but in its place; a phone scrolls each row sideways; there is no title search, since the browser's own search and the command palette find a title (owner, 22 Dec 2026). The filters need the script and keep their state in the address, so an institute's page links to its own part, and every work has an address of its own, which shows it whatever the filters. Its feed lists the same works (scripts/publications_page.py, display.publication_works).
@@ -3087,6 +3087,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var NONE_OPENING = /^(?:No qualifying (?:national )?(?:government )?(?:institute|designation)(?: or commitment)? (?:identified|confirmed)[.;]|No qualifying institute identified as of (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\.)\s*/;
   var STATUS_OPENING = /^(Planned|Proposed|Exploring) (?:since )?(?:(?:\d{1,2} )?[A-Z][a-z]+ )?\d{4}(?:: |\.$)/; // the generated summary's "Exploring 1 June 2026: ", or all of a state without an institute's "Exploring since 1 June 2026." (answer 75, 17 Dec 2026), which the status line above already says: the rest is the finding, possibly nothing
   function findingText(j) { var said = STATUS_OPENING.exec(j.summary), t = j.status === "none_identified" ? j.summary.replace(NONE_OPENING, "") : said && said[1].toLowerCase() === j.status ? j.summary.slice(said[0].length) : j.summary; if (!t && said) return ""; t = t || j.summary; return t.charAt(0).toUpperCase() + t.slice(1); }
+  // The Finding with its sources. The main page has no Timeline, so there a state whose summary is its status alone reads the step
+  // that set it (owner, 18 Dec 2026, answer 76); its own page has one.
+  function shownFinding(j) {
+    var text = findingText(j), step = !STATE_PAGES && !text && j.status_step;
+    return step ? { text: step.text, ids: step.citations.text } : { text: text, ids: fieldCitations(j, ["finding"]) };
+  }
   function asOf(day, lead) {
     // The date a figure holds for, in brackets after its lead phrase, if any; only the phrase's last word stays on the date's line, so a long phrase wraps at narrow widths.
     var words = lead ? lead.split(" ") : [], last = words.pop(), span = el("span", "date-text", (last ? last + " " : "") + "(");
@@ -3624,10 +3630,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         noted(row("Status", qualified(statusSince(j), statusQualifiers(j), true), fieldCitations(j, ["since"])));
       };
       steps.Finding = function () {
-        /* A card has no Timeline, so a state whose summary is its status alone reads the step that set it (owner, 18 Dec 2026, answer 76); its own page has one. */
-        var finding = findingText(j), step = !STATE_PAGES && !finding && j.status_step;
-        if (step) row("Finding", step.text, step.citations.text);
-        else row("Finding", finding, fieldCitations(j, ["finding"]));
+        var finding = shownFinding(j); row("Finding", finding.text, finding.ids);
       };
     }
     (STATE_PAGES ? stateRowOrder(j, inst) : CARD_ROWS).forEach(function (label) {
@@ -5453,7 +5456,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           if (label === "Form" && rr && rr.members) dd.appendChild(membersValue(rr.members, cite, inst)); // a network's members belong to its Form, as on the card
         });
       } else {
-        row("Finding", findingText(j), fieldCitations(j, ["finding"]));
+        var finding = shownFinding(j); row("Finding", finding.text, finding.ids);
         // A state without an institute record shows its newest development too, unless that is the act the status and the finding already give.
         var news = j.display.latest_development;
         if (news && !latestIsStatusAct(j, news)) row("Latest", developmentItem(news, cite, null, null, true));
@@ -6271,7 +6274,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (unionRow) $("world-eu").replaceChildren(unionRow.tr);
     var ws = $("world-status"), wr = $("world-region");
     // Status select; "pos" (every status except none identified) is the default, "" shows all.
-    var sv = "pos";
+    var sv = "pos"; // the Status the reader chose; a search leaves it out of force and keeps it
     var statusOptions = [["pos", "Has or considers one"]].concat(ORDER.filter(function (s) { return all.some(has(s)); }).map(function (s) { return [s, LABEL[s]]; })).concat([["", "All"]]).map(function (x) {
       var o = el("option", null, x[1]); o.value = x[0]; ws.appendChild(o); return o;
     });
@@ -6291,7 +6294,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var FIRST_SORT = { status: -1, eur: -1, staff: -1 };
     // A state without a card: its row in the table, found by name with every status shown.
     function showInTable(j) {
-      $("world-filter").value = j.name; sv = ""; wr.value = ""; draw();
+      $("world-filter").value = j.name; wr.value = ""; draw();
       var row = document.getElementById("w-" + j.id.toLowerCase()); if (!row) return;
       row.scrollIntoView({ block: "center" });
       // Arrival: the row itself takes focus and the tint, as a card does; its first link may be an institute's own site, and a
@@ -6308,13 +6311,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       wr.parentNode.classList.toggle("is-filtered", !!rv);
       wr.setAttribute("aria-label", "Region: " + (rv ? wr.options[wr.selectedIndex].textContent : "All regions"));
       function placed(r) { return (!q || r.q.indexOf(q) >= 0) && (!rv || (r === unionRow ? rv === "c:Europe" : rv.slice(0, 2) === "c:" ? r.cont === rv.slice(2) : r.region === rv.slice(2))); }
-      function chosen(r) { return !sv || (sv === "pos" ? r.j.status !== "none_identified" : r.j.status === sv); }
+      var st = q ? "" : sv; // a search looks at every state, whatever its status (principle: Filters)
+      function chosen(r) { return !st || (st === "pos" ? r.j.status !== "none_identified" : r.j.status === st); }
       var base = W.filter(placed);
       statusOptions.forEach(function (o) {
         var v = o.value, n = v === "" ? base.length : v === "pos" ? base.filter(function (r) { return r.j.status !== "none_identified"; }).length : base.filter(function (r) { return r.j.status === v; }).length;
         o.textContent = (v === "" ? "All" : v === "pos" ? "Has or considers one" : LABEL[v]) + " (" + n + ")";
       });
-      ws.value = sv; ws.parentNode.classList.toggle("is-filtered", sv !== "pos");
+      ws.value = st; ws.disabled = !!q; ws.setAttribute("aria-label", q ? "Status, off during a search" : "Status"); ws.parentNode.classList.toggle("is-filtered", !q && sv !== "pos");
       shown = base.filter(chosen);
       if (unionRow) unionRow.tr.hidden = !(placed(unionRow) && chosen(unionRow));
       shown.sort(function (a, b) { return sorted(a.s[sortK], b.s[sortK], sortDir) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id); });
