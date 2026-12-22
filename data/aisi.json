@@ -3502,7 +3502,11 @@
           ],
           "kind": "ai_act_authority",
           "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0",
-          "designation_note": "A bill the Senate adopted in February 2026 would let it investigate breaches of certain AI Act bans, transparency duties, rules for vocational-training AI and rules for high-risk AI in some consumer products."
+          "designation_note": "three of the bans, some transparency duties, high-risk AI in vocational training and some consumer products",
+          "designation_step": {
+            "text": "bill adopted by the Senate",
+            "date": "2026-02-18"
+          }
         },
         {
           "name": "Autorité de régulation de la communication audiovisuelle et numérique (Arcom)",
@@ -3521,7 +3525,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-c01fd9ea79105752a0863587f779b4ce",
-          "designation_note": "A bill the Senate adopted in February 2026 would have it check two of the AI Act's bans and some transparency duties."
+          "designation_note": "two of the bans and some transparency duties",
+          "designation_step": {
+            "text": "bill adopted by the Senate",
+            "date": "2026-02-18"
+          }
         },
         {
           "name": "Commission nationale de l'informatique et des libertés (CNIL)",
@@ -3541,7 +3549,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-f610ed0737415b45919de7073ff161f1",
-          "designation_note": "A bill the Senate adopted in February 2026 would have it check compliance with most of the AI Act's bans and supervise most of the uses the Act lists as high-risk, for example in biometrics and employment. It would also certify biometric AI systems intended for police, immigration or asylum authorities when these undergo an outside assessment under the Act."
+          "designation_note": "most bans and most listed high-risk uses, for example in biometrics and employment",
+          "designation_step": {
+            "text": "bill adopted by the Senate",
+            "date": "2026-02-18"
+          }
         },
         {
           "name": "Autorité de contrôle prudentiel et de résolution (ACPR)",
@@ -3560,7 +3572,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-e863af4b955f5a5f8c9c175544c92aaf",
-          "designation_note": "A bill the Senate adopted in February 2026 would have it check financial firms' AI for credit scoring and for life and health insurance pricing."
+          "designation_note": "financial firms' AI for credit scoring and for life and health insurance pricing",
+          "designation_step": {
+            "text": "bill adopted by the Senate",
+            "date": "2026-02-18"
+          }
         },
         {
           "name": "Conseil d'État",
@@ -3579,7 +3595,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-01cac79d68a1576dbc66fe1e08d97e79",
-          "designation_note": "A bill the Senate adopted in February 2026 would have it supervise high-risk AI systems that administrative courts use in their judicial work."
+          "designation_note": "high-risk AI that administrative courts use in their judicial work",
+          "designation_step": {
+            "text": "bill adopted by the Senate",
+            "date": "2026-02-18"
+          }
         },
         {
           "name": "Cour de cassation",
@@ -3597,7 +3617,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-b82c636a549e5ab08ae7b1d3a744b104",
-          "designation_note": "A bill the Senate adopted in February 2026 would have it supervise high-risk AI that civil and criminal courts and prosecutors use in judicial work."
+          "designation_note": "high-risk AI that civil and criminal courts and prosecutors use in judicial work",
+          "designation_step": {
+            "text": "bill adopted by the Senate",
+            "date": "2026-02-18"
+          }
         },
         {
           "name": "Cour des comptes",
@@ -3616,7 +3640,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-a7c2e5c4b9ee5515b38ca398b1caaa31",
-          "designation_note": "A bill the Senate adopted in February 2026 would have it supervise high-risk AI systems that financial courts use in their judicial work."
+          "designation_note": "high-risk AI that financial courts use in their judicial work",
+          "designation_step": {
+            "text": "bill adopted by the Senate",
+            "date": "2026-02-18"
+          }
         },
         {
           "name": "Hauts fonctionnaires de défense et de sécurité des ministères de l'Économie et de l'Aménagement du territoire",
@@ -3651,7 +3679,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9",
-          "designation_note": "A bill the Senate adopted in February 2026 would let its officers investigate breaches of the AI Act by the bodies that assess toys' conformity. The government told the Senate that this lets the DGE act as notifying authority, which oversees those bodies, for the toy sector."
+          "designation_note": "bodies that assess high-risk AI in toys",
+          "designation_step": {
+            "text": "bill adopted by the Senate",
+            "date": "2026-02-18"
+          }
         }
       ],
       "claims": [],
@@ -4348,9 +4380,9 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "The Federal Network Agency lists the Bavarian State Ministry for Housing, Construction and Transport as one of Germany's five notifying authorities. The implementing law (KI-MIG) leaves it to the Länder to name the notifying authority for AI in cableways. The Bavarian act that gives the ministry this task was not found.",
           "kind": "ai_act_authority",
-          "id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd"
+          "id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd",
+          "designation_note": "It covers AI in cableways. The federal law leaves it to the Länder to name this authority; the Bavarian act that does so was not found."
         },
         {
           "name": "Zentralstelle der Länder für Sicherheitstechnik (ZLS)",
@@ -4843,9 +4875,9 @@
             "single_point_of_contact"
           ],
           "designation_basis": "none_yet",
-          "designation_note": "AESIA's designation as Spain's single point of contact is not final. The European Commission's list names AESIA in this role and marks the national decision as still pending. The government's AI governance bill (121/000096, Article 6.1) would have designated it. The bill lapsed on 6 October 2026, when parliament was dissolved. No act in force that designates AESIA was found.",
           "kind": "ai_act_authority",
-          "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+          "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3",
+          "designation_note": "The designation is not final: the European Commission's list marks it as pending, and the bill that would have made it lapsed on 6 October 2026."
         }
       ],
       "next_check": {
@@ -6066,15 +6098,23 @@
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "nl-ai-act-consultation-page-2026",
+            "nl-ai-act-consultation-memorandum-2026"
           ],
           "designation_state": "proposed",
           "authority_roles": [
+            "market_surveillance",
             "single_point_of_contact"
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-88c94229d9d359b39401c860242deda6"
+          "id": "related_bodies-88c94229d9d359b39401c860242deda6",
+          "designation_note": "high-risk AI in radio equipment and some critical infrastructure; contact point on behalf of the Minister of Economic Affairs",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
         },
         {
           "name": "Minister van Economische Zaken en Klimaat",
@@ -6084,7 +6124,8 @@
             "nl-ai-act-consultation-bill-2026",
             "eu-ai-act-authorities-2026",
             "nl-college-ai-authority",
-            "r5-eu-ai-act-article74"
+            "r5-eu-ai-act-article74",
+            "nl-ai-act-consultation-page-2026"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -6095,7 +6136,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86",
-          "designation_note": "A draft law published for consultation in April 2026 would have the minister supervise high-risk AI in radio equipment and in critical infrastructure, for the latter in categories still to be specified. With the Dutch Data Protection Authority, the minister would also coordinate national supervision and help supervisors build AI expertise. The minister would also be the national contact point and the notifying authority for biometric AI, except systems for police, immigration or asylum authorities."
+          "designation_note": "high-risk AI in radio equipment and some critical infrastructure; as notifying authority, biometric AI outside policing and migration",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
         },
         {
           "name": "Autoriteit Persoonsgegevens (AP)",
@@ -6106,7 +6151,8 @@
             "nl-ai-act-consultation-bill-2026",
             "eu-ai-act-authorities-2026",
             "r5-eu-ai-act-article74",
-            "nl-college-ai-authority"
+            "nl-college-ai-authority",
+            "nl-ai-act-consultation-page-2026"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -6115,7 +6161,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
-          "designation_note": "A draft law published for consultation in April 2026 would have it supervise high-risk AI, for example in biometrics and employment, and receive reports of serious incidents in such areas. It would also supervise banned AI practices, for operators still to be specified."
+          "designation_note": "most listed high-risk uses, for example in biometrics and employment; bans and transparency duties, for some operators",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
         },
         {
           "name": "Autoriteit Financiële Markten (AFM)",
@@ -6126,7 +6176,8 @@
             "nl-ai-act-consultation-bill-2026",
             "eu-ai-act-authorities-2026",
             "r5-eu-ai-act-article74",
-            "nl-college-ai-authority"
+            "nl-college-ai-authority",
+            "nl-ai-act-consultation-page-2026"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -6135,7 +6186,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3",
-          "designation_note": "A draft law published for consultation in April 2026 would have it, alongside other authorities, check compliance with the AI Act's bans and transparency duties. It would also supervise high-risk AI for credit scoring and life and health insurance; which types of AI providers and users it covers in all these areas is still to be specified."
+          "designation_note": "bans, transparency duties, high-risk AI for credit scoring and life and health insurance, for some operators",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
         },
         {
           "name": "De Nederlandsche Bank (DNB)",
@@ -6145,7 +6200,8 @@
             "nl-ai-act-consultation-bill-2026",
             "eu-ai-act-authorities-2026",
             "r5-eu-ai-act-article74",
-            "nl-college-ai-authority"
+            "nl-college-ai-authority",
+            "nl-ai-act-consultation-page-2026"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -6154,7 +6210,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0",
-          "designation_note": "A draft law published for consultation in April 2026 would have it supervise banned AI practices and AI for credit scoring and life and health insurance, for operators still to be specified."
+          "designation_note": "bans, high-risk AI for credit scoring and life and health insurance, for some operators",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
         },
         {
           "name": "Minister van Infrastructuur en Waterstaat",
@@ -6163,16 +6223,22 @@
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
             "eu-ai-act-authorities-2026",
-            "nl-college-ai-authority"
+            "nl-college-ai-authority",
+            "nl-ai-act-consultation-page-2026"
           ],
           "designation_state": "proposed",
           "authority_roles": [
-            "market_surveillance"
+            "market_surveillance",
+            "notifying"
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-26e3961ed09359058e50c370b047722a",
-          "designation_note": "A draft law published for consultation in April 2026 would have the minister supervise high-risk AI in cableways, recreational craft and critical infrastructure, for the last in categories still to be specified."
+          "designation_note": "high-risk AI in cableways, recreational craft and some critical infrastructure; as notifying authority, the first two",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
         },
         {
           "name": "Procureur-generaal bij de Hoge Raad",
@@ -6182,7 +6248,8 @@
             "nl-ai-act-consultation-bill-2026",
             "eu-ai-act-authorities-2026",
             "nl-college-ai-authority",
-            "r5-eu-ai-act-article74"
+            "r5-eu-ai-act-article74",
+            "nl-ai-act-consultation-page-2026"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -6191,7 +6258,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02",
-          "designation_note": "A draft law published for consultation in April 2026 would have this office supervise high-risk AI that most courts, including the Supreme Court, use in administering justice, without power to fine."
+          "designation_note": "high-risk AI that most courts, including the Supreme Court, use in administering justice",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
         },
         {
           "name": "Voorzitter van de Afdeling bestuursrechtspraak van de Raad van State",
@@ -6201,7 +6272,8 @@
             "nl-ai-act-consultation-bill-2026",
             "eu-ai-act-authorities-2026",
             "nl-college-ai-authority",
-            "r5-eu-ai-act-article74"
+            "r5-eu-ai-act-article74",
+            "nl-ai-act-consultation-page-2026"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -6210,7 +6282,105 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d",
-          "designation_note": "A draft law published for consultation in April 2026 would have this office supervise high-risk AI that the division it presides over uses in administering justice, without power to fine."
+          "designation_note": "high-risk AI that the division uses in administering justice",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
+        },
+        {
+          "name": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+          "name_en": "Netherlands Food and Consumer Product Safety Authority (NVWA)",
+          "website": "https://english.nvwa.nl/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "nl-ai-act-consultation-memorandum-2026",
+            "eu-ai-act-authorities-2026",
+            "nl-ai-act-consultation-page-2026"
+          ],
+          "designation_state": "proposed",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-17d0607befa25360834af4aadcb017a3",
+          "designation_note": "high-risk AI in toys, gas appliances, consumer machinery and consumer protective equipment",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
+        },
+        {
+          "name": "Nederlandse Arbeidsinspectie (NLA)",
+          "name_en": "Netherlands Labour Authority (NLA)",
+          "website": "https://www.nllabourauthority.nl/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "nl-ai-act-consultation-memorandum-2026",
+            "eu-ai-act-authorities-2026",
+            "nl-ai-act-consultation-page-2026"
+          ],
+          "designation_state": "proposed",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-04913bffd1cb580fb11eb7e8a0f08d68",
+          "designation_note": "high-risk AI in lifts, pressure and explosion-proof equipment, and machinery and protective equipment for professional use",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
+        },
+        {
+          "name": "Inspectie Leefomgeving en Transport (ILT)",
+          "name_en": "Human Environment and Transport Inspectorate (ILT)",
+          "website": "https://english.ilent.nl/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "nl-ai-act-consultation-memorandum-2026",
+            "eu-ai-act-authorities-2026",
+            "nl-ai-act-consultation-page-2026"
+          ],
+          "designation_state": "proposed",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-ad3b691c214d5a1582f0aba874d8b10c",
+          "designation_note": "high-risk AI in recreational craft, personal watercraft, cableways and some critical infrastructure",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
+        },
+        {
+          "name": "Minister van Volksgezondheid, Welzijn en Sport",
+          "name_en": "Minister of Health, Welfare and Sport",
+          "website": "https://www.rijksoverheid.nl/ministeries/ministerie-van-volksgezondheid-welzijn-en-sport",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "nl-ai-act-consultation-bill-2026",
+            "eu-ai-act-authorities-2026",
+            "nl-ai-act-consultation-page-2026",
+            "nl-ai-act-consultation-memorandum-2026"
+          ],
+          "designation_state": "proposed",
+          "authority_roles": [
+            "market_surveillance",
+            "notifying"
+          ],
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf",
+          "designation_note": "enforcement for high-risk AI covered by medical device rules; notifying authority for the same AI",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
         },
         {
           "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd (IGJ)",
@@ -6219,7 +6389,8 @@
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
             "eu-ai-act-authorities-2026",
-            "nl-college-ai-authority"
+            "nl-college-ai-authority",
+            "nl-ai-act-consultation-page-2026"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -6228,7 +6399,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f",
-          "designation_note": "A draft law published for consultation in April 2026 would have this office check that high-risk AI systems covered by medical device rules comply with the AI Act."
+          "designation_note": "supervision of high-risk AI covered by medical device rules",
+          "designation_step": {
+            "text": "draft law put out to consultation",
+            "date": "2026-04-20"
+          }
         }
       ],
       "next_check": {
@@ -6836,6 +7011,21 @@
                   "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd",
                   "name_en": "Inspector General of the Health and Youth Care Inspectorate",
                   "short": "IGJ"
+                },
+                {
+                  "body_id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf",
+                  "name": "Minister van Volksgezondheid, Welzijn en Sport",
+                  "name_en": "Minister of Health, Welfare and Sport"
+                },
+                {
+                  "name": "Nederlandse Voedsel- en Warenautoriteit",
+                  "name_en": "Netherlands Food and Consumer Product Safety Authority",
+                  "short": "NVWA"
+                },
+                {
+                  "name": "Nederlandse Arbeidsinspectie",
+                  "name_en": "Netherlands Labour Authority",
+                  "short": "NLA"
                 }
               ]
             },
@@ -6843,7 +7033,8 @@
             "source_ids": [
               "nl-ai-act-consultation-bill-2026",
               "r5-eu-ai-act-article74",
-              "nl-college-ai-authority"
+              "nl-college-ai-authority",
+              "nl-ai-act-consultation-memorandum-2026"
             ]
           },
           {
@@ -7088,6 +7279,16 @@
                   "name": "Inspecteur-generaal van de Inspectie gezondheidszorg en jeugd",
                   "name_en": "Inspector General of the Health and Youth Care Inspectorate",
                   "short": "IGJ"
+                },
+                {
+                  "name": "Nederlandse Voedsel- en Warenautoriteit",
+                  "name_en": "Netherlands Food and Consumer Product Safety Authority",
+                  "short": "NVWA"
+                },
+                {
+                  "name": "Nederlandse Arbeidsinspectie",
+                  "name_en": "Netherlands Labour Authority",
+                  "short": "NLA"
                 }
               ]
             },
@@ -7097,7 +7298,8 @@
               "nl-ai-act-consultation-bill-2026",
               "r5-eu-ai-act-article74",
               "nl-ap-rdi-ai-safety-advice-2026",
-              "nl-college-ai-authority"
+              "nl-college-ai-authority",
+              "nl-ai-act-consultation-memorandum-2026"
             ]
           },
           {
@@ -8401,8 +8603,7 @@
           "designation_state": "designated",
           "designation_basis": "law",
           "kind": "ai_act_authority",
-          "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766",
-          "designation_note": "ACN is a market surveillance authority and Italy's single point of contact under the AI Act. Law 132/2025, Article 20(2), gave it both roles. A legislative decree of October 2026 names it again as a market surveillance authority."
+          "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766"
         },
         {
           "name": "Agenzia per l'Italia digitale (AgID)",
@@ -8422,8 +8623,7 @@
           "designation_state": "designated",
           "designation_basis": "law",
           "kind": "ai_act_authority",
-          "id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890",
-          "designation_note": "AgID is Italy's notifying authority under the AI Act. Law 132/2025, Article 20(2), gave it this role. Article 4 of a legislative decree of October 2026 names it again."
+          "id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890"
         },
         {
           "name": "Banca d'Italia",
@@ -8435,7 +8635,8 @@
             "it-dlgs179-2026-art5",
             "it-gu-law132-2025-art20",
             "it-law132-article20",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "r5-eu-ai-act-article74"
           ],
           "authority_roles": [
             "market_surveillance"
@@ -8444,7 +8645,7 @@
           "designation_basis": "decree",
           "kind": "ai_act_authority",
           "id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a",
-          "designation_note": "The Bank of Italy is a market surveillance authority under Article 74(6) of the AI Act. Law 132/2025, Article 20, left this role with it, CONSOB and IVASS."
+          "designation_note": "high-risk AI tied to the financial services of the firms it supervises"
         },
         {
           "name": "CONSOB",
@@ -8455,7 +8656,8 @@
             "it-dlgs179-2026-art5",
             "it-gu-law132-2025-art20",
             "it-law132-article20",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "r5-eu-ai-act-article74"
           ],
           "authority_roles": [
             "market_surveillance"
@@ -8464,7 +8666,7 @@
           "designation_basis": "decree",
           "kind": "ai_act_authority",
           "id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28",
-          "designation_note": "CONSOB is a market surveillance authority under Article 74(6) of the AI Act. Law 132/2025, Article 20, left this role with it, the Bank of Italy and IVASS."
+          "designation_note": "high-risk AI tied to the financial services of the firms it supervises"
         },
         {
           "name": "IVASS",
@@ -8475,7 +8677,8 @@
             "it-dlgs179-2026-art5",
             "it-gu-law132-2025-art20",
             "it-law132-article20",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "r5-eu-ai-act-article74"
           ],
           "authority_roles": [
             "market_surveillance"
@@ -8484,7 +8687,7 @@
           "designation_basis": "decree",
           "kind": "ai_act_authority",
           "id": "related_bodies-4e74849e95025a8a87dd5a67d9253985",
-          "designation_note": "IVASS is a market surveillance authority under Article 74(6) of the AI Act. Law 132/2025, Article 20, left this role with it, the Bank of Italy and CONSOB."
+          "designation_note": "high-risk AI tied to the financial services of the firms it supervises"
         },
         {
           "name": "Garante per la protezione dei dati personali",
@@ -10707,8 +10910,8 @@
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "designation_note": "The data protection authority says it is the market surveillance authority for high-risk AI in areas such as law enforcement, border management, justice and democracy. It bases this on Article 74(8) of the AI Act and, under current law, on sections 18 and 31 of the Data Protection Act. A draft law sent to consultation on 16 December 2026 would have it supervise the AI Act's bans, except where another authority is named, and, from December 2027, high-risk AI in areas such as biometrics and law enforcement.",
-          "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
+          "id": "related_bodies-eb4847beae095e15994e517c89757ed3",
+          "designation_note": "by its own account, high-risk AI in areas such as law enforcement; under the draft law, also education, employment and bans"
         },
         {
           "name": "KI-Marktüberwachungsbehörde",
@@ -10727,7 +10930,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-9706bfd827b4509083c74003f224d561",
-          "designation_note": "A draft law in consultation since December 2026 would create it at the regulator RTR as single contact point, supervising most transparency duties, AI no other authority covers and, from December 2027, high-risk AI in areas including critical infrastructure."
+          "designation_note": "most transparency duties; high-risk AI in critical infrastructure, emergency calls and radio equipment; AI no other authority covers",
+          "designation_step": {
+            "text": "draft law sent to consultation",
+            "date": "2026-12-16"
+          }
         },
         {
           "name": "Bundesamt für Sicherheit im Gesundheitswesen",
@@ -10745,7 +10952,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-f93b3750bf8e590b991506398dcc831b",
-          "designation_note": "A draft law sent to consultation on 16 December 2026 would have it supervise high-risk AI in medical devices and in-vitro diagnostics once the AI Act's rules for it apply, from August 2028."
+          "designation_note": "high-risk AI in medical devices and in-vitro diagnostics",
+          "designation_step": {
+            "text": "draft law sent to consultation",
+            "date": "2026-12-16"
+          }
         },
         {
           "name": "Bundesamt für Verbrauchergesundheit",
@@ -10763,7 +10974,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36",
-          "designation_note": "A draft law sent to consultation on 16 December 2026 would have it supervise high-risk AI in toys once the AI Act's rules for it apply, from August 2028."
+          "designation_note": "high-risk AI in toys",
+          "designation_step": {
+            "text": "draft law sent to consultation",
+            "date": "2026-12-16"
+          }
         },
         {
           "name": "Oberste Seilbahnbehörde",
@@ -10781,7 +10996,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb",
-          "designation_note": "A draft law sent to consultation on 16 December 2026 would have it supervise high-risk AI in cableways once the AI Act's rules for it apply, from August 2028."
+          "designation_note": "high-risk AI in cableways",
+          "designation_step": {
+            "text": "draft law sent to consultation",
+            "date": "2026-12-16"
+          }
         },
         {
           "name": "Bundesamt für Eich- und Vermessungswesen",
@@ -10799,7 +11018,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263",
-          "designation_note": "A draft law sent to consultation on 16 December 2026 would have it supervise high-risk AI in products such as recreational craft and lifts once the AI Act's rules for it apply, from August 2028."
+          "designation_note": "high-risk AI in products such as recreational craft and lifts",
+          "designation_step": {
+            "text": "draft law sent to consultation",
+            "date": "2026-12-16"
+          }
         },
         {
           "name": "Finanzmarktaufsichtsbehörde",
@@ -10817,7 +11040,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-cde72319a17a5f35915be588f04eeac4",
-          "designation_note": "A draft law in consultation since 16 December 2026 would have it supervise AI in regulated financial business: banned practices, transparency duties and, from December 2027, credit scoring and life and health insurance pricing."
+          "designation_note": "in regulated financial business: bans, transparency duties, credit scoring, life and health insurance pricing",
+          "designation_step": {
+            "text": "draft law sent to consultation",
+            "date": "2026-12-16"
+          }
         },
         {
           "name": "Kommunikationsbehörde Austria",
@@ -10832,7 +11059,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c",
-          "designation_note": "A draft law in consultation since 16 December 2026 would have it supervise transparency duties and certain bans, including on manipulative AI, where AI used within its remit directly shapes media content for the public."
+          "designation_note": "transparency duties and certain bans, where AI shapes media content for the public",
+          "designation_step": {
+            "text": "draft law sent to consultation",
+            "date": "2026-12-16"
+          }
         },
         {
           "name": "Telekom-Control-Kommission",
@@ -10841,13 +11072,18 @@
           "source_ids": [
             "eu-ai-act-authorities-2026",
             "at-ki-dg-draft-2026",
-            "at-bka-ai-supervision-2026"
+            "at-bka-ai-supervision-2026",
+            "eu-market-surveillance-regulation-2019"
           ],
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-66de58ae59be569ba454ff0387baea6b",
-          "designation_note": "A draft law sent to consultation on 16 December 2026 would have it enforce certain corrective measures, at an AI supervisory authority's request, when a firm has not followed that authority's order."
+          "designation_note": "restricting access to a website or app when a firm ignores a market-surveillance authority's order",
+          "designation_step": {
+            "text": "draft law sent to consultation",
+            "date": "2026-12-16"
+          }
         },
         {
           "name": "Für Digitalisierung zuständige Bundesministerin oder zuständiger Bundesminister",
@@ -10865,7 +11101,10 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71",
-          "designation_note": "A draft law sent to consultation on 16 December 2026 would make this minister the notifying authority, which decides which bodies may assess high-risk AI systems."
+          "designation_step": {
+            "text": "draft law sent to consultation",
+            "date": "2026-12-16"
+          }
         }
       ],
       "next_check": {
@@ -12665,17 +12904,18 @@
           "website": "https://www.vlaamseregulatormedia.be/",
           "source_ids": [
             "be-vl-media-decree-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "r5-eu-ai-act-article74"
           ],
           "designation_basis": "decree",
           "counts_as_aisi": false,
           "designation_state": "designated",
-          "designation_note": "The Flemish Regulator for the Media is a market surveillance authority only for Article 50(4) of the AI Act, and only for broadcasting. A Flemish decree of 16 October 2026 gives it this role.",
           "authority_roles": [
             "market_surveillance"
           ],
           "kind": "ai_act_authority",
-          "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
+          "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590",
+          "designation_note": "disclosure of deepfakes and of some AI-generated text, only in broadcasting"
         }
       ],
       "function_coverage": {
@@ -13022,7 +13262,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-37a2089a60165502bdc297538657f264",
-          "designation_note": "A bill the government approved in November 2026 would make it the main supervisor of the AI Act and the single contact point."
+          "designation_note": "everything the bill does not give to another authority",
+          "designation_step": {
+            "text": "bill approved by the government",
+            "date": "2026-11-09"
+          }
         },
         {
           "name": "Úřad pro technickou normalizaci, metrologii a státní zkušebnictví (ÚNMZ)",
@@ -13042,7 +13286,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1",
-          "designation_note": "A bill the government approved in November 2026 would have it approve the bodies that assess AI systems against the AI Act and set up a regulatory sandbox, a controlled environment for testing AI."
+          "designation_note": "also sets up the AI regulatory sandbox",
+          "designation_step": {
+            "text": "bill approved by the government",
+            "date": "2026-11-09"
+          }
         },
         {
           "name": "Česká národní banka",
@@ -13061,7 +13309,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb",
-          "designation_note": "A bill the government approved in November 2026 would have it supervise how the firms it oversees comply with the AI Act in their licensed business."
+          "designation_note": "the firms it oversees, in their licensed business",
+          "designation_step": {
+            "text": "bill approved by the government",
+            "date": "2026-11-09"
+          }
         },
         {
           "name": "Úřad pro ochranu osobních údajů",
@@ -13080,7 +13332,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-f069cd2f21c55525b352ecfed383c469",
-          "designation_note": "A bill the government approved in November 2026 would have it supervise high-risk AI in law enforcement, migration, asylum and border control, the justice system and elections."
+          "designation_note": "high-risk AI in law enforcement, migration, asylum, border control, justice and elections",
+          "designation_step": {
+            "text": "bill approved by the government",
+            "date": "2026-11-09"
+          }
         },
         {
           "name": "Veřejný ochránce práv",
@@ -13096,7 +13352,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce",
-          "designation_note": "A bill the government approved in November 2026 would have it list the public bodies that protect fundamental rights and can therefore request documents on AI systems under the AI Act."
+          "designation_note": "keeps the list of public bodies that protect fundamental rights",
+          "designation_step": {
+            "text": "bill approved by the government",
+            "date": "2026-11-09"
+          }
         },
         {
           "name": "Česká agentura pro standardizaci",
@@ -13111,7 +13371,11 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848",
-          "designation_note": "A bill the government approved in November 2026 would have it run an AI regulatory sandbox, a controlled environment for testing AI systems, and select the participants."
+          "designation_note": "runs the AI regulatory sandbox and selects its participants",
+          "designation_step": {
+            "text": "bill approved by the government",
+            "date": "2026-11-09"
+          }
         }
       ],
       "function_coverage": {
@@ -16357,9 +16621,9 @@
             "single_point_of_contact"
           ],
           "designation_basis": "cabinet_decision",
-          "designation_note": "The Cypriot cabinet designated the Commissioner of Electronic Communications. The European Commission's list calls the office the Commissioner of Communications and marks the national decision as pending final adoption.",
           "kind": "ai_act_authority",
-          "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
+          "id": "related_bodies-44979f109a605db6a0580c59b50e66e1",
+          "designation_note": "The European Commission's list, which calls the office the Commissioner of Communications, still marks the national decision as pending."
         },
         {
           "name": "Commissioner for Personal Data Protection",
@@ -111598,17 +111862,6 @@
               {
                 "id": "DE"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "DE"
-              },
               "function_coverage",
               "cells",
               {
@@ -111667,6 +111920,17 @@
                 "id": "bodies-a25d52a2152a456b8ca8c04550395bcf"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd"
+              },
+              "authority_roles"
             ]
           ],
           "accessed": "2026-10-17",
@@ -112438,7 +112702,7 @@
               {
                 "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766"
               },
-              "designation_note"
+              "authority_roles"
             ]
           ],
           "gloss": "Market surveillance authority and single point of contact."
@@ -112496,7 +112760,7 @@
               {
                 "id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890"
               },
-              "designation_note"
+              "authority_roles"
             ]
           ],
           "accessed": "2026-11-07"
@@ -113049,17 +113313,6 @@
                 "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
               },
               "authority_roles"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
-              },
-              "designation_note"
             ]
           ],
           "gloss": "The Minister [of Economic Affairs and Climate Policy] is the single point of contact referred to in Article 70(2) of the AI Act.",
@@ -113777,6 +114030,28 @@
                 "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "designation_state"
             ]
           ],
           "accessed": "2026-12-22"
@@ -113920,39 +114195,6 @@
               {
                 "id": "NL"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
               "function_coverage",
               "cells",
               {
@@ -113968,61 +114210,6 @@
           "text": "De markttoezichtautoriteiten, bedoeld in artikel 2.2, eerste lid, onderdeel c, van deze wet zijn bevoegd tot oplegging van een bestuurlijke boete",
           "gloss": "The market surveillance authorities referred to in Article 2.2(1)(c) of this act have the power to impose an administrative fine",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -114164,28 +114351,6 @@
           "text": "De markttoezichtautoriteiten, bedoeld in artikel 2.2, eerste lid, onderdeel e, van deze wet zijn bevoegd tot oplegging van een bestuurlijke boete",
           "gloss": "The market surveillance authorities referred to in Article 2.2(1)(e) of this act have the power to impose an administrative fine",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -114355,17 +114520,6 @@
               {
                 "id": "NL"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
               "function_coverage",
               "cells",
               {
@@ -114381,17 +114535,6 @@
           "text": "het ondersteunen van de markttoezichtautoriteiten bij de ontwikkeling van relevante kennis en expertise met betrekking tot artificiële intelligentie",
           "gloss": "supporting the market surveillance authorities in developing relevant knowledge and expertise on artificial intelligence",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -114655,28 +114798,6 @@
               {
                 "id": "NL"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
               "function_coverage",
               "cells",
               {
@@ -114710,28 +114831,6 @@
           "text": "Ten aanzien van de in artikel 2.2, eerste lid, onderdeel c, onder 4°, aangewezen markttoezichtautoriteiten zijn de volgende bepalingen niet van toepassing: a. hoofdstuk 3 van deze wet;",
           "gloss": "The following provisions do not apply to the market surveillance authorities designated in Article 2.2(1)(c)(4): a. Chapter 3 of this act;",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -114781,17 +114880,6 @@
           "text": "de Centrale Raad van Beroep, het College van Beroep voor het bedrijfsleven en het parket bij de Hoge Raad: de procureur-generaal bij de Hoge Raad;",
           "gloss": "the Central Appeals Tribunal, the Trade and Industry Appeals Tribunal and the office of the Procurator General at the Supreme Court: the Procurator General at the Supreme Court;",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -115014,6 +115102,157 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Onze Minister wordt aangewezen als aanmeldende autoriteit als bedoeld in artikel 28, eerste lid, van Verordening (EU) 2024/1689, voor zover het een AI-systeem met een hoog risico betreft.",
+          "gloss": "Our Minister is designated as notifying authority under Article 28(1) of Regulation (EU) 2024/1689, as far as a high-risk AI system is concerned.",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "designation_state"
+            ]
+          ]
+        },
+        {
+          "text": "Onze Minister is de markttoezichtautoriteit bedoeld in artikel 10, tweede lid, van Verordening (EU) 2019/1020, voor zover het betreft de handhaving",
+          "gloss": "Our Minister is the market surveillance authority under Article 10(2) of Regulation (EU) 2019/1020, as far as enforcement is concerned",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "Onze Minister verricht de taken van aanmeldende autoriteit als bedoeld in artikel 23 van de verordening kabelbaaninstallaties en de taken van aanmeldende autoriteit als bedoeld in artikel 28 van de verordening artificiële intelligentie",
+          "gloss": "Our Minister carries out the tasks of notifying authority under Article 23 of the Cableways Regulation and the tasks of notifying authority under Article 28 of the AI Act",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "authority_roles"
+            ]
+          ]
+        },
+        {
+          "text": "verricht Onze Minister de taken van aanmeldende autoriteit als bedoeld in artikel 28 van de verordening artificiële intelligentie",
+          "gloss": "[For high-risk AI systems under the directive on recreational craft,] Our Minister carries out the tasks of notifying authority under Article 28 of the AI Act",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "authority_roles"
+            ]
+          ]
         }
       ],
       "origin": "NL",
@@ -120605,42 +120844,6 @@
             ]
           ],
           "accessed": "2026-12-21"
-        },
-        {
-          "text": "Je mets aux voix l’amendement n° 444. (L’amendement est adopté.)",
-          "gloss": "I put amendment no. 444 to the vote. (The amendment is adopted.)",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "FR"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
-              },
-              "designation_note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "Séance du 17 février 2026",
-          "gloss": "Session of 17 February 2026",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "FR"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
-              },
-              "designation_note"
-            ]
-          ],
-          "accessed": "2026-12-22"
         }
       ],
       "origin": "FR",
@@ -124880,17 +125083,6 @@
                 "id": "related_bodies-1c98c0ca4a4a5b12838d9260989c588b"
               },
               "designation_basis"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
-              },
-              "designation_note"
             ]
           ],
           "accessed": "2026-10-17"
@@ -124929,7 +125121,7 @@
               {
                 "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
               },
-              "designation_note"
+              "authority_roles"
             ]
           ],
           "accessed": "2026-10-17"
@@ -134865,38 +135057,6 @@
       },
       "excerpts": [
         {
-          "text": "Member States shall designate as market surveillance authorities for the purposes of this Regulation either the competent data protection supervisory authorities under Regulation (EU) 2016/679 or Directive (EU) 2016/680,",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
-              },
-              "designation_note"
-            ]
-          ]
-        },
-        {
-          "text": "or any other authority designated pursuant to the same conditions laid down in Articles 41 to 44 of Directive (EU) 2016/680.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
-              },
-              "designation_note"
-            ]
-          ]
-        },
-        {
           "text": "The AI Office, after consulting the Board, may conduct evaluations of the general-purpose AI model concerned:",
           "supports": [
             [
@@ -135624,17 +135784,6 @@
               {
                 "id": "NL"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
               "function_coverage",
               "cells",
               {
@@ -135663,40 +135812,7 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-37a2089a60165502bdc297538657f264"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
               },
               "designation_state"
             ],
@@ -135709,7 +135825,7 @@
               {
                 "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
               },
-              "designation_note"
+              "designation_state"
             ],
             [
               "jurisdictions",
@@ -135840,17 +135956,6 @@
               {
                 "id": "NL"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
               "function_coverage",
               "cells",
               {
@@ -135865,17 +135970,6 @@
         {
           "text": "Sharing of information on serious incidents",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -136601,6 +136695,17 @@
                 "id": "bodies-56dd4a16eacc46bc835b3e463c3b1107"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -136623,6 +136728,17 @@
                 "id": "bodies-59f95c266b1a4311aafc3e85a6424b08"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -137855,17 +137971,6 @@
               {
                 "id": "FR"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "FR"
-              },
               "function_coverage",
               "cells",
               {
@@ -138018,17 +138123,6 @@
               {
                 "id": "CZ"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-37a2089a60165502bdc297538657f264"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
               "function_coverage",
               "cells",
               {
@@ -138043,17 +138137,6 @@
         {
           "text": "and shall be made to the national competent authority chosen for that purpose by the Member States where the incident occurred",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-37a2089a60165502bdc297538657f264"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -138193,17 +138276,6 @@
                 "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
-              },
-              "designation_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -138264,6 +138336,39 @@
                 "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4e74849e95025a8a87dd5a67d9253985"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -138353,6 +138458,45 @@
               "related_bodies",
               {
                 "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_note"
+            ]
+          ]
+        },
+        {
+          "text": "responsible for the financial supervision of those institutions under that legislation in so far as the placing on the market, putting into service, or the use of the AI system is in direct connection with the provision of those financial services.",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4e74849e95025a8a87dd5a67d9253985"
               },
               "designation_note"
             ]
@@ -163966,7 +164110,7 @@
               {
                 "id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890"
               },
-              "designation_note"
+              "authority_roles"
             ]
           ],
           "accessed": "2026-11-07"
@@ -164036,17 +164180,6 @@
           "text": "sono autorita' nazionali di vigilanza del mercato ai sensi del medesimo regolamento",
           "gloss": "are national market surveillance authorities under the same Regulation",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -164218,6 +164351,17 @@
                 "id": "bodies-b809cf069ea9413fa591d1063df1e9d8"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766"
+              },
+              "authority_roles"
             ]
           ],
           "accessed": "2026-11-07"
@@ -164235,7 +164379,7 @@
               {
                 "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766"
               },
-              "designation_note"
+              "authority_roles"
             ]
           ],
           "accessed": "2026-11-07"
@@ -167094,7 +167238,7 @@
               {
                 "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766"
               },
-              "designation_note"
+              "authority_roles"
             ]
           ]
         },
@@ -167152,7 +167296,7 @@
               {
                 "id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890"
               },
-              "designation_note"
+              "authority_roles"
             ]
           ]
         },
@@ -170044,17 +170188,6 @@
               {
                 "id": "CZ"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-37a2089a60165502bdc297538657f264"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
               "function_coverage",
               "cells",
               {
@@ -170075,6 +170208,17 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "authority_roles"
             ]
           ],
           "accessed": "2026-12-15",
@@ -170183,31 +170327,9 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-37a2089a60165502bdc297538657f264"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
-              },
-              "designation_note"
             ],
             [
               "jurisdictions",
@@ -170227,51 +170349,7 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
               },
               "designation_state"
             ],
@@ -170284,7 +170362,7 @@
               {
                 "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
               },
-              "designation_note"
+              "designation_state"
             ],
             [
               "jurisdictions",
@@ -170350,6 +170428,78 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_step",
+              "text"
             ]
           ]
         },
@@ -170543,31 +170693,9 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-37a2089a60165502bdc297538657f264"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
-              },
-              "designation_note"
             ],
             [
               "jurisdictions",
@@ -170587,51 +170715,7 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
               },
               "designation_state"
             ],
@@ -170644,7 +170728,7 @@
               {
                 "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
               },
-              "designation_note"
+              "designation_state"
             ],
             [
               "jurisdictions",
@@ -170710,6 +170794,78 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_step",
+              "date"
             ]
           ],
           "accessed": "2026-12-22"
@@ -190499,7 +190655,7 @@
               {
                 "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
               },
-              "designation_note"
+              "designation_basis"
             ]
           ],
           "accessed": "2026-12-22"
@@ -226385,94 +226541,6 @@
               {
                 "id": "NL"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
               "function_coverage",
               "cells",
               {
@@ -233347,42 +233415,9 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
-              },
-              "designation_note"
             ],
             [
               "jurisdictions",
@@ -233402,31 +233437,9 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
-              },
-              "designation_note"
             ],
             [
               "jurisdictions",
@@ -233446,31 +233459,9 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
-              },
-              "designation_note"
             ],
             [
               "jurisdictions",
@@ -233490,40 +233481,7 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-66de58ae59be569ba454ff0387baea6b"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-66de58ae59be569ba454ff0387baea6b"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
               },
               "designation_state"
             ],
@@ -233536,7 +233494,7 @@
               {
                 "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
               },
-              "designation_note"
+              "designation_state"
             ],
             [
               "jurisdictions",
@@ -233615,6 +233573,222 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-32524a8895d25620ac8655acdb6c4b6c"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-66de58ae59be569ba454ff0387baea6b"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-66de58ae59be569ba454ff0387baea6b"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
+              },
+              "designation_step",
+              "date"
             ]
           ],
           "accessed": "2026-12-22"
@@ -233683,42 +233857,9 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-f93b3750bf8e590b991506398dcc831b"
-              },
-              "designation_note"
             ],
             [
               "jurisdictions",
@@ -233738,31 +233879,9 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-2ba5bf17dca85d3ab46663cc55799c36"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-2e70167d5466503c8a0f3f2b4525fffb"
-              },
-              "designation_note"
             ],
             [
               "jurisdictions",
@@ -233782,31 +233901,9 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-a809ce82f56058e8b43a68ff6d970263"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-cde72319a17a5f35915be588f04eeac4"
-              },
-              "designation_note"
             ],
             [
               "jurisdictions",
@@ -245555,17 +245652,6 @@
               {
                 "id": "FR"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "FR"
-              },
               "function_coverage",
               "cells",
               {
@@ -245581,17 +245667,6 @@
           "text": "La Commission nationale de l’informatique et des libertés, en tant qu’organisme notifié au titre du règlement (UE) 2024/1689",
           "gloss": "The CNIL, as a notified body under Regulation (EU) 2024/1689",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "FR"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -245635,17 +245710,6 @@
               {
                 "id": "FR"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "FR"
-              },
               "function_coverage",
               "cells",
               {
@@ -245684,22 +245748,13 @@
               {
                 "id": "FR"
               },
-              "related_bodies",
+              "function_coverage",
+              "cells",
               {
-                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+                "code": "certification"
               },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "FR"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-c01fd9ea79105752a0863587f779b4ce"
-              },
-              "designation_note"
+              "pending_law",
+              "note"
             ],
             [
               "jurisdictions",
@@ -245710,7 +245765,68 @@
               {
                 "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0"
               },
-              "designation_note"
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c01fd9ea79105752a0863587f779b4ce"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c01fd9ea79105752a0863587f779b4ce"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f610ed0737415b45919de7073ff161f1"
+              },
+              "designation_step",
+              "date"
             ],
             [
               "jurisdictions",
@@ -245721,7 +245837,8 @@
               {
                 "id": "related_bodies-e863af4b955f5a5f8c9c175544c92aaf"
               },
-              "designation_note"
+              "designation_step",
+              "text"
             ],
             [
               "jurisdictions",
@@ -245730,9 +245847,10 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
+                "id": "related_bodies-e863af4b955f5a5f8c9c175544c92aaf"
               },
-              "designation_note"
+              "designation_step",
+              "date"
             ],
             [
               "jurisdictions",
@@ -245743,7 +245861,20 @@
               {
                 "id": "related_bodies-01cac79d68a1576dbc66fe1e08d97e79"
               },
-              "designation_note"
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-01cac79d68a1576dbc66fe1e08d97e79"
+              },
+              "designation_step",
+              "date"
             ],
             [
               "jurisdictions",
@@ -245754,7 +245885,20 @@
               {
                 "id": "related_bodies-b82c636a549e5ab08ae7b1d3a744b104"
               },
-              "designation_note"
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b82c636a549e5ab08ae7b1d3a744b104"
+              },
+              "designation_step",
+              "date"
             ],
             [
               "jurisdictions",
@@ -245765,20 +245909,44 @@
               {
                 "id": "related_bodies-a7c2e5c4b9ee5515b38ca398b1caaa31"
               },
-              "designation_note"
+              "designation_step",
+              "text"
             ],
             [
               "jurisdictions",
               {
                 "id": "FR"
               },
-              "function_coverage",
-              "cells",
+              "related_bodies",
               {
-                "code": "certification"
+                "id": "related_bodies-a7c2e5c4b9ee5515b38ca398b1caaa31"
               },
-              "pending_law",
-              "note"
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
+              },
+              "designation_step",
+              "date"
             ]
           ],
           "accessed": "2026-12-22"
@@ -246334,6 +246502,24 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "pour les systèmes d'intelligence artificielle à haut risque relevant du point 3 de l'annexe III dudit règlement pour ce qui concerne le domaine de la formation professionnelle",
+          "gloss": "for high-risk artificial intelligence systems under point 3 of Annex III to that regulation as regards the field of vocational training",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0"
+              },
+              "designation_note"
+            ]
+          ]
         }
       ]
     },
@@ -246665,17 +246851,6 @@
               {
                 "id": "AT"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
               "function_coverage",
               "cells",
               {
@@ -246683,6 +246858,17 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "authority_roles"
             ]
           ],
           "accessed": "2026-12-22"
@@ -246701,17 +246887,6 @@
                 "id": "related_bodies-9706bfd827b4509083c74003f224d561"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
-              },
-              "designation_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -246800,17 +246975,6 @@
               {
                 "id": "AT"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
               "function_coverage",
               "cells",
               {
@@ -246826,17 +246990,6 @@
           "text": "Abweichend von Abs. 1 übernimmt die FMA die Aufsicht über die Einhaltung der Verbote bestimmter Praktiken nach Art. 5 der KI-Verordnung, soweit die betreffenden Praktiken",
           "gloss": "By way of derogation from (1), the FMA takes on oversight of compliance with the prohibitions of certain practices under Art. 5 of the AI Act, in so far as the practices concerned",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -247427,17 +247580,6 @@
               {
                 "id": "AT"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
               "function_coverage",
               "cells",
               {
@@ -247445,6 +247587,17 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
+              },
+              "authority_roles"
             ]
           ],
           "accessed": "2026-12-22"
@@ -247469,17 +247622,6 @@
               {
                 "id": "AT"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
               "function_coverage",
               "cells",
               {
@@ -247487,6 +247629,17 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fcd8ff3cd07551fbbd7f629721d54a71"
+              },
+              "authority_roles"
             ]
           ],
           "accessed": "2026-12-22"
@@ -247828,6 +247981,78 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Bewertung und Klassifikation von Notrufen",
+          "gloss": "assessment and classification of emergency calls",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_note"
+            ]
+          ]
+        },
+        {
+          "text": "Hochrisiko-KI-Systeme der Produktkategorie Funkanlagen",
+          "gloss": "high-risk AI systems of the product category radio equipment",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9706bfd827b4509083c74003f224d561"
+              },
+              "designation_note"
+            ]
+          ]
+        },
+        {
+          "text": "allgemeine und berufliche Bildung nach Art. 6 Abs. 2",
+          "gloss": "general and vocational education under Art. 6(2)",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
+              },
+              "designation_note"
+            ]
+          ]
+        },
+        {
+          "text": "Beschäftigung, Personalmanagement und Zugang zur Selbstständigkeit",
+          "gloss": "employment, personnel management and access to self-employment",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
+              },
+              "designation_note"
+            ]
+          ]
         }
       ]
     },
@@ -247989,17 +248214,6 @@
               {
                 "id": "CZ"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-37a2089a60165502bdc297538657f264"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
               "function_coverage",
               "cells",
               {
@@ -248007,6 +248221,17 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "authority_roles"
             ]
           ],
           "accessed": "2026-12-22"
@@ -248015,17 +248240,6 @@
           "text": "je příslušným orgánem podle čl. 73 odst. 10 nařízení o umělé inteligenci",
           "gloss": "[Czech Telecommunication Office:] is the competent authority under Article 73(10) of the AI Act",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-37a2089a60165502bdc297538657f264"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -248172,17 +248386,6 @@
               {
                 "id": "CZ"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
               "function_coverage",
               "cells",
               {
@@ -248203,17 +248406,6 @@
               {
                 "id": "CZ"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
               "function_coverage",
               "cells",
               {
@@ -248221,6 +248413,17 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "authority_roles"
             ]
           ],
           "accessed": "2026-12-22"
@@ -248229,17 +248432,6 @@
           "text": "rozhoduje o žádostech o oznámení subjektů posuzování shody podle čl. 29 nařízení o umělé inteligenci",
           "gloss": "decides on applications for the notification of conformity assessment bodies under Article 29 of the AI Act",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
-              },
-              "designation_note"
-            ],
             [
               "jurisdictions",
               {
@@ -250032,6 +250224,812 @@
           "accessed": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "nl-ai-act-consultation-page-2026",
+      "url": "https://www.internetconsultatie.nl/uaiv/b1",
+      "title": "Uitvoeringswet AI-verordening",
+      "title_en": "AI Act Implementation Act",
+      "publisher": "Ministerie van Economische Zaken en Klimaat (EZK)",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "nl",
+      "origin": "NL",
+      "published": "2026-04-20",
+      "excerpts": [
+        {
+          "text": "Startdatum consultatie 20-04-2026",
+          "gloss": "Start date of the consultation: 20 April 2026",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4e4a3dd29e95a91a36c5e2d8f2f787f"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17d0607befa25360834af4aadcb017a3"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17d0607befa25360834af4aadcb017a3"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad3b691c214d5a1582f0aba874d8b10c"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad3b691c214d5a1582f0aba874d8b10c"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-04913bffd1cb580fb11eb7e8a0f08d68"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-04913bffd1cb580fb11eb7e8a0f08d68"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-88c94229d9d359b39401c860242deda6"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-88c94229d9d359b39401c860242deda6"
+              },
+              "designation_step",
+              "date"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T20:29:12Z",
+        "sha256": "214b008ce8fe6fa7de4893317ee57a85406b2549dc663a6450fc04e007307aff",
+        "text_sha256": "aa27d96ac31f9294fe5f8dfa36db2d276d6c9bcf4ab2bd1ee0b3b4f052495c52",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-market-surveillance-regulation-2019",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019R1020",
+      "title": "Regulation (EU) 2019/1020 on market surveillance and compliance of products",
+      "publisher": "European Union, EUR-Lex",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "EU",
+      "published": "2019-06-25",
+      "legal_text": true,
+      "excerpts": [
+        {
+          "text": "where a request according to point (i) has not been complied with, to require information society service providers to restrict access to the online interface",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-66de58ae59be569ba454ff0387baea6b"
+              },
+              "designation_note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T20:34:13Z",
+        "sha256": "810792903052f340215cf2622b9a61abe1e3b5da3c0a760cbb8cb4133874c4d6",
+        "text_sha256": "f516ea4689f007e09a0176be8dac1c964c443248558e9103e3da39e8330361c6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-ai-act-consultation-memorandum-2026",
+      "url": "https://www.internetconsultatie.nl/uaiv/document/15487",
+      "title": "Uitvoeringswet AI-verordening: memorie van toelichting",
+      "title_en": "AI Act Implementation Act: explanatory memorandum",
+      "publisher": "Ministerie van Economische Zaken en Klimaat (EZK)",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "nl",
+      "origin": "NL",
+      "published": "2026-04-20",
+      "excerpts": [
+        {
+          "text": "In het voorgestelde vijfde lid van artikel 8 Wmh wordt bepaald dat de Minister van VWS wordt aangewezen als aanmeldende autoriteit als bedoeld in artikel 28, eerste lid, van de AI-verordening.",
+          "gloss": "The proposed fifth paragraph of Article 8 of the Medical Devices Act provides that the Minister of Health, Welfare and Sport is designated as notifying authority under Article 28(1) of the AI Act.",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "designation_state"
+            ]
+          ]
+        },
+        {
+          "text": "de Minister van Volksgezondheid, Welzijn en Sport (hierna: de Minister van VWS)",
+          "gloss": "the Minister of Health, Welfare and Sport (hereinafter: the Minister of VWS)",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb680902839c541d9a69d5d34f0fb0bf"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "de NVWA voor speelgoed, gasinstallaties, machines voor consumenten en persoonlijke beschermingsmiddelen voor consumenten",
+          "gloss": "the NVWA for toys, gas appliances, machinery for consumers and personal protective equipment for consumers",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17d0607befa25360834af4aadcb017a3"
+              },
+              "designation_note"
+            ]
+          ]
+        },
+        {
+          "text": "worden de vijf bestaande markttoezichtautoriteiten voor deze producten aangewezen, te weten de RDI, de ILT, de Inspectie voor Gezondheidszorg en Jeugd (IGJ), de Nederlandse Voedsel- en Warenautoriteit (NVWA) en de Nederlandse Arbeidsinspectie (NLA).",
+          "gloss": "the five existing market surveillance authorities for these products are designated, namely the RDI, the ILT, the Health and Youth Care Inspectorate (IGJ), the Netherlands Food and Consumer Product Safety Authority (NVWA) and the Netherlands Labour Authority (NLA).",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17d0607befa25360834af4aadcb017a3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17d0607befa25360834af4aadcb017a3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17d0607befa25360834af4aadcb017a3"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17d0607befa25360834af4aadcb017a3"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad3b691c214d5a1582f0aba874d8b10c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad3b691c214d5a1582f0aba874d8b10c"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad3b691c214d5a1582f0aba874d8b10c"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad3b691c214d5a1582f0aba874d8b10c"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-04913bffd1cb580fb11eb7e8a0f08d68"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-04913bffd1cb580fb11eb7e8a0f08d68"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-04913bffd1cb580fb11eb7e8a0f08d68"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-04913bffd1cb580fb11eb7e8a0f08d68"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-88c94229d9d359b39401c860242deda6"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-88c94229d9d359b39401c860242deda6"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "de ILT voor pleziervaartuigen, waterscooters en kabelbaaninstallaties",
+          "gloss": "the ILT for recreational craft, personal watercraft and cableways",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad3b691c214d5a1582f0aba874d8b10c"
+              },
+              "designation_note"
+            ]
+          ]
+        },
+        {
+          "text": "de NLA voor liften en veiligheidscomponenten van liften, explosieveilig materieel, drukapparatuur, machines voor professioneel gebruik en persoonlijke beschermingsmiddelen voor professioneel gebruik",
+          "gloss": "the NLA for lifts and safety components of lifts, explosion-proof equipment, pressure equipment, machinery for professional use and personal protective equipment for professional use",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-04913bffd1cb580fb11eb7e8a0f08d68"
+              },
+              "designation_note"
+            ]
+          ]
+        },
+        {
+          "text": "Onder de verantwoordelijkheid van de Minister van Economische Zaken en Klimaat zullen de taken van het centraal contactpunt worden uitgevoerd door de Rijksinspectie Digitale Infrastructuur (RDI), die hiertoe gemandateerd zal worden.",
+          "gloss": "Under the responsibility of the Minister of Economic Affairs and Climate Policy, the tasks of the single point of contact will be carried out by the Dutch Authority for Digital Infrastructure (RDI), which will be mandated for this.",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-88c94229d9d359b39401c860242deda6"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-88c94229d9d359b39401c860242deda6"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-88c94229d9d359b39401c860242deda6"
+              },
+              "designation_state"
+            ]
+          ]
+        },
+        {
+          "text": "de RDI voor radioapparatuur",
+          "gloss": "the RDI for radio equipment",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-88c94229d9d359b39401c860242deda6"
+              },
+              "designation_note"
+            ]
+          ]
+        },
+        {
+          "text": "De RDI en de Inspectie voor Leefomgeving en Transport (ILT) worden aangewezen als markttoezichtautoriteit voor hoog-risico AI-systemen in de kritieke infrastructuur.",
+          "gloss": "The RDI and the Human Environment and Transport Inspectorate (ILT) are designated as market surveillance authority for high-risk AI systems in critical infrastructure.",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad3b691c214d5a1582f0aba874d8b10c"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-88c94229d9d359b39401c860242deda6"
+              },
+              "designation_note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T20:36:40Z",
+        "sha256": "9b6375da25bc370de3f2aef7d5ea5a409e2315a8248d8d23f51d63fa1fc32eca",
+        "text_sha256": "10920743e62eecebd59625f3c27058a0a31b156efa6ec86d3fe4f9fb6669bdca",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
