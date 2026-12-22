@@ -3107,6 +3107,10 @@
           {
             "date": "2026-12-22",
             "scope": "Searched the Bundesrat's site and the Federal Law Gazette for the 2027 federal budget only. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3167,6 +3171,22 @@
             "fields": [
               "funding"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "de",
+              "en"
+            ],
+            "places": [
+              "the federal ministries' and agencies' sites",
+              "the national research bodies' sites",
+              "the advisory bodies' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -3183,7 +3203,19 @@
         "de-bsi-evasion-checklist-2026",
         "de-bafin-ai-ict-guidance-2025",
         "de-bfdi-ki-handreichung-2025",
-        "de-ptb-ki-metrology"
+        "de-ptb-ki-metrology",
+        "de-cyberagentur-board",
+        "de-lobbyregister-cispa",
+        "de-tab-ai-biotech-2026",
+        "de-cyberagentur-rsml-2026",
+        "de-bundesdruckerei-group",
+        "de-bufi-2026-security-research",
+        "de-bmas-think-tank-publications",
+        "de-efi-ai-policy-2026",
+        "de-bundesdruckerei-moeve-2026",
+        "de-cispa-research",
+        "de-svrv-ai-agents-2026",
+        "de-dlr-ai-safety-security"
       ],
       "region": {
         "id": "150",
@@ -3402,13 +3434,22 @@
         }
       ],
       "function_coverage": {
-        "date": "2026-12-16",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
-            "bodies": [],
-            "source_ids": [],
-            "searched": "The KI-MIG; the BSI's, the Federal Network Agency's and BaFin's AI pages outside the institute's work, including the BSI's 2026 publication on indirect prompt injection; searches for national AI model testing outside the institute."
+            "bodies": [
+              {
+                "id": "bodies-936f28f245115861b2e516a05210a82e",
+                "name": "Bundesdruckerei",
+                "website": "https://www.bundesdruckerei.de/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "de-bundesdruckerei-moeve-2026",
+              "de-bundesdruckerei-group"
+            ]
           },
           {
             "code": "evaluation_methods",
@@ -3443,13 +3484,21 @@
                 "short": "PTB",
                 "website": "https://www.ptb.de/",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-bdf917e923725ae69805e46ff1beef44",
+                "name": "Bundesdruckerei",
+                "website": "https://www.bundesdruckerei.de/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
               "de-bsi-ki-topic",
               "de-bsi-aicriv-finance-2026",
               "de-ki-mig-2026",
-              "de-ptb-ki-metrology"
+              "de-ptb-ki-metrology",
+              "de-bundesdruckerei-moeve-2026",
+              "de-bundesdruckerei-group"
             ]
           },
           {
@@ -3462,10 +3511,48 @@
                 "name_en": "Federal Office for Information Security (BSI)",
                 "short": "BSI",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-b0a0f6e228f95f5ebcd25eaba7d612c1",
+                "name": "Agentur für Innovation in der Cybersicherheit",
+                "name_en": "Agency for Innovation in Cybersecurity",
+                "short": "Cyberagentur",
+                "website": "https://www.cyberagentur.de/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-e17e4eb9235b5479825472236252ae14",
+                "name": "Deutsches Zentrum für Luft- und Raumfahrt",
+                "name_en": "German Aerospace Center",
+                "short": "DLR",
+                "website": "https://www.dlr.de/",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-df22af99505e532fbd8f576306d7c2d1",
+                "name": "Bundesministerium für Forschung, Technologie und Raumfahrt",
+                "name_en": "Federal Ministry of Research, Technology and Space",
+                "short": "BMFTR",
+                "website": "https://www.bmftr.bund.de/",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-8851b1700a9a5b83a509c566bd4d6b85",
+                "name": "CISPA - Helmholtz-Zentrum für Informationssicherheit",
+                "name_en": "CISPA Helmholtz Center for Information Security",
+                "short": "CISPA",
+                "website": "https://cispa.de/",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
-              "de-bsi-ki-topic"
+              "de-bsi-ki-topic",
+              "de-cyberagentur-rsml-2026",
+              "de-cyberagentur-board",
+              "de-dlr-ai-safety-security",
+              "de-bufi-2026-security-research",
+              "de-cispa-research",
+              "de-lobbyregister-cispa"
             ]
           },
           {
@@ -3604,20 +3691,58 @@
           {
             "code": "risk_monitoring",
             "bodies": [],
-            "searched": "The KI-MIG; the BSI's and the Federal Network Agency's AI pages outside the institute's work, including the BSI's 2024 and June 2026 assessments of AI's effect on the cyber threat landscape; searches for national AI risk monitoring outside the institute.",
+            "searched": "The KI-MIG; the BSI's 2026 report on IT security; the labour ministry's AI Observatory page; the Federal Criminal Police Office's cybercrime report; searches for national AI risk monitoring outside the institute.",
             "source_ids": []
           },
           {
             "code": "foresight",
-            "bodies": [],
-            "searched": "The KI-MIG; the federal ministries' AI pages; searches for national AI forecasts and scenarios outside the institute.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-40e187d503605cc7a615adff69690c5b",
+                "name": "Bundesministerium für Arbeit und Soziales",
+                "name_en": "Federal Ministry of Labour and Social Affairs",
+                "short": "BMAS",
+                "website": "https://www.bmas.de/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "de-bmas-think-tank-publications"
+            ]
           },
           {
             "code": "policy_advice",
-            "bodies": [],
-            "searched": "The federal ministries' AI pages, including the economy ministry's on its expert commission on competition and AI; searches for standing AI policy advice bodies.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-e139a5d0aa1751bcbcbbe4830d2a3169",
+                "name": "Büro für Technikfolgen-Abschätzung beim Deutschen Bundestag",
+                "name_en": "Office of Technology Assessment at the German Bundestag",
+                "short": "TAB",
+                "website": "https://www.tab-beim-bundestag.de/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-43fca136ea6f5f69b4b6e7e9c0a8bfb5",
+                "name": "Expertenkommission Forschung und Innovation",
+                "name_en": "Commission of Experts for Research and Innovation",
+                "short": "EFI",
+                "website": "https://www.e-fi.de/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-c44fc64ede17529cafaa0deda3b9bf0a",
+                "name": "Sachverständigenrat für Verbraucherfragen",
+                "name_en": "Advisory Council for Consumer Affairs",
+                "short": "SVRV",
+                "website": "https://www.svr-verbraucherfragen.de/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "de-tab-ai-biotech-2026",
+              "de-efi-ai-policy-2026",
+              "de-svrv-ai-agents-2026"
+            ]
           },
           {
             "code": "incident_response",
@@ -3647,7 +3772,7 @@
           {
             "code": "certification",
             "bodies": [],
-            "searched": "The KI-MIG; searches for national AI certification and notified bodies.",
+            "searched": "The KI-MIG; the PTB's and the BSI's pages on AI testing and on the criteria catalogue AIC4; searches for national AI certification and notified bodies.",
             "source_ids": []
           },
           {
@@ -169676,6 +169801,561 @@
           ]
         }
       ]
+    },
+    {
+      "id": "de-bundesdruckerei-moeve-2026",
+      "url": "https://www.bundesdruckerei.de/de/newsroom/pressemitteilungen/moeve-benchmark-geht-online",
+      "title": "MÖVE-Benchmark geht online",
+      "title_en": "MÖVE benchmark goes online",
+      "publisher": "Bundesdruckerei",
+      "type": "primary",
+      "published": "2026-07-14",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:17Z",
+        "sha256": "45568e9cd66be5db6b90c9cb3042a99316f9b2e3286861fe98d29dcbe7abce26",
+        "text_sha256": "1f96aaf9938f4298cfc2418790fca670b3008f863818eee2fb3fbcf881b8340d",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Jedes Modell durchläuft auf Basis dieser Kriterien eine automatisierte Bewertung. Die Ergebnisse fließen in einen interaktiven Online-Vergleich ein",
+          "gloss": "Each model goes through an automated assessment based on these criteria. The results feed into an interactive online comparison",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-936f28f245115861b2e516a05210a82e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Das seit Januar 2025 laufende, bundesdruckereieigene Forschungs- und Innovationsprojekt MÖVE ist der erste ganzheitliche KI-Modellvergleich",
+              "kind": "definition",
+              "gloss": "MÖVE, Bundesdruckerei's own research and innovation project, running since January 2025, is the first holistic comparison of AI models"
+            },
+            {
+              "text": "MÖVE-Benchmark geht online",
+              "kind": "heading",
+              "gloss": "MÖVE benchmark goes online"
+            },
+            {
+              "text": "Die Bundesdruckerei Gruppe GmbH ist ein direktes, hundertprozentiges Beteiligungsunternehmen des Bundes.",
+              "kind": "definition",
+              "gloss": "Bundesdruckerei Gruppe GmbH is a company directly and wholly owned by the federation.",
+              "source_id": "de-bundesdruckerei-group"
+            }
+          ]
+        },
+        {
+          "text": "Dafür analysiert MÖVE die Anzahl von Halluzinationen in KI-generierten Texten, die Vereinbarkeit der Antworten mit demokratischen Grundwerten, eine effiziente und ressourcenschonende Arbeitsweise",
+          "gloss": "For this, MÖVE analyses the number of hallucinations in AI-generated texts and whether the answers are compatible with basic democratic values, and an efficient way of working that saves resources",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-bdf917e923725ae69805e46ff1beef44"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Die Bundesdruckerei GmbH veröffentlicht das Forschungsprojekt MÖVE",
+              "kind": "definition",
+              "gloss": "Bundesdruckerei GmbH publishes the research project MÖVE"
+            },
+            {
+              "text": "MÖVE-Benchmark geht online",
+              "kind": "heading",
+              "gloss": "MÖVE benchmark goes online"
+            },
+            {
+              "text": "Die Bundesdruckerei Gruppe GmbH ist ein direktes, hundertprozentiges Beteiligungsunternehmen des Bundes.",
+              "kind": "definition",
+              "gloss": "Bundesdruckerei Gruppe GmbH is a company directly and wholly owned by the federation.",
+              "source_id": "de-bundesdruckerei-group"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-bundesdruckerei-group",
+      "url": "https://www.bundesdruckerei.de/de/konzern/konzernstruktur",
+      "title": "Konzernstruktur",
+      "title_en": "Group structure",
+      "publisher": "Bundesdruckerei",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:49:27Z",
+        "sha256": "7266afb2f79ea8a0bc9d5b8b83a7f92bcb08f03f3c31aedea87d94c77b0541ea",
+        "text_sha256": "f0b8258cf171fb3271b8458366f0393d8961c0fc54bfbf3511c7ffe2db94a429",
+        "text_scheme": 1
+      },
+      "excerpts": []
+    },
+    {
+      "id": "de-cyberagentur-board",
+      "url": "https://www.cyberagentur.de/ueber-uns/aufsichtsrat/",
+      "title": "Aufsichtsrat",
+      "title_en": "Supervisory board",
+      "publisher": "Agentur für Innovation in der Cybersicherheit",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:49:28Z",
+        "sha256": "b097b234d486cd731ec5029bea6c8252c13aa6fc8c501972a68e9c2094384d5f",
+        "text_sha256": "8f8628f7b4e11982657c360579b5a71ccfb15097c169628272662b11216688f6",
+        "text_scheme": 1
+      },
+      "excerpts": []
+    },
+    {
+      "id": "de-dlr-ai-safety-security",
+      "url": "https://www.dlr.de/de/ki/ueber-uns/das-institut-fuer-ki-sicherheit",
+      "title": "Das Institut für KI-Sicherheit",
+      "title_en": "The Institute for AI Safety and Security",
+      "publisher": "Deutsches Zentrum für Luft- und Raumfahrt",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:16Z",
+        "sha256": "6378c025ce712181e49b46f52ea5c935138ab636947023d8917804846da0d9fc",
+        "text_sha256": "90da73c5f2f571042c1e1a06aebd754caea6fa1bff89adedbdf1f5ebf732f026",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Unser Fokus liegt auf sicherer und norm- bzw. standardkonformer KI, Cybersicherheit in offenen Daten- und Dienste-Ökosystemen und KI, sowie der Automatisierung in Mobilität und Logistik.",
+          "gloss": "Our focus is on AI that is safe and complies with norms and standards, on cyber security in open data and service ecosystems and AI, and on automation in mobility and logistics.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-e17e4eb9235b5479825472236252ae14"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Das 2020 gegründete DLR-Institut leistet interdisziplinäre und bereichsübergreifende KI-Forschung",
+              "kind": "definition",
+              "gloss": "The DLR institute, founded in 2020, carries out interdisciplinary and cross-field AI research"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-bufi-2026-security-research",
+      "url": "https://bundesbericht-forschung-innovation.de/bundesbericht-2026/6-sicherheits-und-verteidigungsforschung/",
+      "title": "Bundesbericht Forschung und Innovation 2026: 6 Sicherheits- und Verteidigungsforschung",
+      "title_en": "Federal Report on Research and Innovation 2026: 6 Security and defence research",
+      "publisher": "Bundesministerium für Forschung, Technologie und Raumfahrt",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:20Z",
+        "sha256": "9ed6508ed83cf996bda6cba2fb22d2b95b0154ff60e0f0f33341931ca0fb26c4",
+        "text_sha256": "1f094fe92572a83b7cb11b43648705a87a009f086ee3999298c0e62548f51c7c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Das BMFTR fördert FuE-Projekte, die innovative Lösungen zu sicheren und vertrauenswürdigen KI-Systemen und KI-gestützte Sicherheitslösungen entwickeln",
+          "gloss": "The BMFTR funds R&D projects that develop innovative solutions for secure and trustworthy AI systems and AI-based security solutions",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-df22af99505e532fbd8f576306d7c2d1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "de-bmas-think-tank-publications",
+      "url": "https://www.denkfabrik-bmas.de/diskurs/publikationen",
+      "title": "Publikationen der Abteilung Denkfabrik des BMAS",
+      "title_en": "Publications of the ministry's think tank department",
+      "publisher": "Bundesministerium für Arbeit und Soziales",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:17Z",
+        "sha256": "8a522e90b90b3bbaf43c352cbcf9155daf4a9c264af7b7edaa11534bb933dc17",
+        "text_sha256": "dc57ebad7c0c21475ad5181941c222ec4a863ad2adcb894961b618e96361d472",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "In dieser Foresight-Studie skizzieren drei Szenarien mögliche Entwicklungen, wie sich GKI bis 2030 in Deutschland technisch weiterentwickeln und in Unternehmen und Arbeitswelt verbreiten könnte.",
+          "gloss": "In this foresight study, three scenarios sketch how generative AI could develop technically in Germany by 2030 and spread in companies and the world of work.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-40e187d503605cc7a615adff69690c5b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Publikationen der Abteilung Denkfabrik des BMAS",
+              "kind": "heading",
+              "gloss": "Publications of the BMAS's think tank department"
+            },
+            {
+              "text": "Generative Künstliche Intelligenz (GKI) entwickelt sich rasant.",
+              "kind": "definition",
+              "gloss": "Generative AI (GKI) is developing rapidly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-tab-ai-biotech-2026",
+      "url": "https://www.tab-beim-bundestag.de/news-2026-08-ki-und-biotechnologie-neue-tab-studie-analysiert-sicherheitsrisiken-und-handlungsoptionen.php",
+      "title": "KI und Biotechnologie: Neue TAB-Studie analysiert Sicherheitsrisiken und Handlungsoptionen",
+      "title_en": "AI and biotechnology: new TAB study analyses security risks and options for action",
+      "publisher": "Büro für Technikfolgen-Abschätzung beim Deutschen Bundestag",
+      "type": "primary",
+      "published": "2026-08-13",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:17Z",
+        "sha256": "7e0bbe0698968dd5bf4ec324441d504ecb639c565c6aa1626fbe8279b429d5d6",
+        "text_sha256": "900a5db5e214466a82942184191defaeaef471e505ba36d5aaed58f72a2ed7fa",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Angesichts möglicher biologischer Bedrohungen mit potenziell gravierenden Folgen empfiehlt das TAB ein kontinuierliches Monitoring der hochdynamischen Entwicklungen an der Schnittstelle von KI und Biotechnologie.",
+          "gloss": "In view of possible biological threats with potentially grave consequences, the TAB recommends continuous monitoring of the fast-moving developments where AI meets biotechnology.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-e139a5d0aa1751bcbcbbe4830d2a3169"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Das TAB analysiert im Auftrag des Deutschen Bundestages",
+              "kind": "definition",
+              "gloss": "On behalf of the German Bundestag, the TAB analyses"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-efi-ai-policy-2026",
+      "url": "https://www.e-fi.de/aktuelles/mitteilungen/mitteilung?cHash=ee92f3d9c6ed1d591ad37d695d28ce36&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=101",
+      "title": "Künstliche Intelligenz muss in die Anwendung kommen",
+      "title_en": "Artificial intelligence must be put to use",
+      "publisher": "Expertenkommission Forschung und Innovation",
+      "type": "primary",
+      "published": "2026-02-11",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:19Z",
+        "sha256": "8b5cb4b0ae86a346320e4651c5717d78eac5cf879017f5e3b14ea24260ed8b6f",
+        "text_sha256": "0db6afaf20047948f30b068ca2855af54e3aa1ee45bad89c6621da3101b5ab68",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "In ihrem neuen Jahresgutachten rät die Expertenkommission, KI-Politik konsequent europäisch zu denken",
+          "gloss": "In its new annual report the commission of experts advises thinking of AI policy in consistently European terms",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-43fca136ea6f5f69b4b6e7e9c0a8bfb5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Die Expertenkommission Forschung und Innovation (EFI) leistet wissenschaftliche Politikberatung für die Bundesregierung",
+              "kind": "definition",
+              "gloss": "The Commission of Experts for Research and Innovation (EFI) gives the federal government scientific policy advice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-svrv-ai-agents-2026",
+      "url": "https://www.svr-verbraucherfragen.de/gutachten-zu-ki-agenten/",
+      "title": "Gutachten zu KI-Agenten",
+      "title_en": "Report on AI agents",
+      "publisher": "Sachverständigenrat für Verbraucherfragen",
+      "type": "primary",
+      "published": "2026-10-08",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T04:34:19Z",
+        "sha256": "4fd7046cf3c22fce95fa60590b421512f85f141fe8537aaae02fdcf59d431bd1",
+        "text_sha256": "761b949bdff69abfbfe08cc76644d5247adfc619deccd4db694d8e8b2d54e066",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "werden konkrete Empfehlungen erarbeitet, wie die Verbraucherpolitik auf diese Entwicklung reagieren kann.",
+          "gloss": "concrete recommendations are worked out on how consumer policy can respond to this development.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-c44fc64ede17529cafaa0deda3b9bf0a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Am 8. Oktober 2026 hat der Sachverständigenrat für Verbraucherfragen (SVRV) sein Gutachten „Verbraucherschutz im Agentic Commerce – KI-Agenten als Herausforderung für die Verbraucherpolitik“ an die Staatssekretärin im Bundeministerium der Justiz und für Verbraucherschutz",
+              "kind": "definition",
+              "gloss": "On 8 October 2026 the Advisory Council for Consumer Affairs (SVRV) [handed over] its report \"Consumer protection in agentic commerce: AI agents as a challenge for consumer policy\" to the state secretary at the Federal Ministry of Justice and Consumer Protection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-cyberagentur-rsml-2026",
+      "url": "https://www.cyberagentur.de/presse/ki-training-unter-beschuss-cyberagentur-setzt-auf-abwehrstrategie/",
+      "title": "KI-Training unter Beschuss – Cyberagentur setzt auf Abwehrstrategie",
+      "title_en": "AI training under fire: Cyberagentur relies on a defence strategy",
+      "publisher": "Agentur für Innovation in der Cybersicherheit",
+      "type": "primary",
+      "published": "2026-01-26",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:05:35Z",
+        "sha256": "32d085376c4415b0b4fa309accf4bf07ab118af4d2236bb2f37b366a7588753d",
+        "text_sha256": "ef02af35ca172ccb99afbac98fad982f0534a4a3e5992f21043c50a43d07d78b",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Drei verbleibende Konsortien arbeiten nun daran, den Trainingsprozess von KI-Systemen gegen Manipulationen abzusichern",
+          "gloss": "Three remaining consortia are now working on securing the training process of AI systems against manipulation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-b0a0f6e228f95f5ebcd25eaba7d612c1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Im Rahmen des RSML-Wettbewerbs finanziert die Cyberagentur mehrere Lösungsansätze parallel.",
+              "kind": "definition",
+              "gloss": "Under the RSML competition, the Cyberagentur funds several approaches in parallel."
+            },
+            {
+              "text": "die Cyberagentur als Unternehmen der Bundesrepublik Deutschland",
+              "kind": "definition",
+              "gloss": "the Cyberagentur, as a company of the Federal Republic of Germany",
+              "source_id": "de-cyberagentur-board"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-cispa-research",
+      "url": "https://cispa.de/en/research",
+      "title": "Research at CISPA",
+      "publisher": "CISPA Helmholtz Center for Information Security",
+      "type": "primary",
+      "language": "en",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:05:35Z",
+        "sha256": "effecad9c260ea2490c8c21bdcdf655e7633a4cfd9119e28c0856ecd7d79f147",
+        "text_sha256": "e6cd7e2ebd684f5a9dee53e323a389ac2579d5d0197efa669a7ed82de4df6401",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "As a Helmholtz Center dedicated to information security, we combine cutting-edge foundational research with innovative application-oriented research in the areas of cybersecurity, privacy, and trustworthy artificial intelligence.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-8851b1700a9a5b83a509c566bd4d6b85"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Gesellschafter der CISPA - Helmholtz-Zentrum für Informationssicherheit gGmbH sind die Bundrepublik Deutschland und das Land Saarland.",
+              "kind": "definition",
+              "gloss": "The owners of CISPA Helmholtz Center for Information Security are the Federal Republic of Germany and the state of Saarland.",
+              "source_id": "de-lobbyregister-cispa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-lobbyregister-cispa",
+      "url": "https://www.lobbyregister.bundestag.de/suche/R001367",
+      "title": "Lobbyregister: CISPA - Helmholtz-Zentrum für Informationssicherheit gGmbH",
+      "title_en": "Lobby register: CISPA Helmholtz Center for Information Security",
+      "publisher": "Deutscher Bundestag",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:05:35Z",
+        "sha256": "3638c2f1c0fb469630c610704ead3c1ed467d6e66561358d19efbacca34265b0",
+        "text_sha256": "43bbfe15dfbcc5ef8059ce8c7ae4fb16a99210df9b6fd796486da0129a1777fc",
+        "text_scheme": 1
+      },
+      "excerpts": []
     }
   ],
   "changelog": [
