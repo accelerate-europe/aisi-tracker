@@ -4993,7 +4993,7 @@
               "se-gov-genai-guidelines-assignment-2024",
               "se-imy-gdpr-ai-2026"
             ],
-            "note": "A government assignment tasked Digg and IMY with drawing up guidelines for the use of generative AI in public administration."
+            "note": "A one-off government assignment tasked Digg, together with IMY, with drawing up guidelines for the use of generative AI in public administration."
           },
           {
             "code": "regulatory_enforcement",
@@ -5767,10 +5767,8 @@
               }
             ],
             "source_ids": [
-              "it-dm173-2025",
-              "it-gu-law132-2025-art19"
-            ],
-            "note": "The national AI strategy is prepared and updated by the unit of the Presidency of the Council of Ministers responsible for technological innovation and digital transition, in agreement with the national AI authorities."
+              "it-dm173-2025"
+            ]
           },
           {
             "code": "incident_response",
@@ -6402,9 +6400,11 @@
           "counts_as_aisi": false,
           "source_ids": [
             "ie-ai-office-established-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "ie-si405-2026"
           ],
           "authority_roles": [
+            "market_surveillance",
             "single_point_of_contact"
           ],
           "designation_state": "designated",
@@ -38927,7 +38927,7 @@
       "jurisdiction_id": "ES",
       "host": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
       "legal_form": "unit_in_existing_body",
-      "mandate": "Will evaluate the most advanced models before and after deployment, with voluntary pre-release access and in cooperation with the EU AI Office; incident protocols; a periodic report on frontier capabilities and risks.",
+      "mandate": "Will evaluate the most advanced models before and after deployment, with voluntary pre-release access and in cooperation with the EU AI Office; defining response protocols for incidents; a periodic report on frontier capabilities and risks.",
       "website": null,
       "check": {
         "last_checked": "2026-10-16",
@@ -99316,9 +99316,9 @@
           "accessed": "2026-10-17",
           "anchors": [
             {
-              "text": "Tekoälyasetuksen 6 artiklan 2 kohdassa tarkoitettuja liitteen III mukaisia suuririskisiä",
+              "text": "Tekoälyasetuksen 6 artiklan 2 kohdassa tarkoitettuja liitteen III mukaisia suuririskisiä tekoälyjärjestelmiä valvova markkinavalvontaviranomainen on:",
               "kind": "provision",
-              "gloss": "Those referred to in Article 6(2) of the AI Regulation as high-risk under Annex III"
+              "gloss": "The market surveillance authority supervising the high-risk AI systems of Annex III referred to in Article 6(2) of the AI Regulation is:"
             }
           ]
         },
@@ -99353,7 +99353,7 @@
           ]
         },
         {
-          "text": "3) Lääkealan turvallisuus- ja kehittämiskeskus, jos vaatimustenmukaisuuden",
+          "text": "3) Lääkealan turvallisuus- ja kehittämiskeskus",
           "supports": [
             [
               "jurisdictions",
@@ -99373,7 +99373,7 @@
             ]
           ],
           "accessed": "2026-12-15",
-          "gloss": "3) the Finnish Medicines Agency, if a conformity",
+          "gloss": "3) the Finnish Medicines Agency",
           "anchors": [
             {
               "text": "8 § Ilmoittamisesta vastaavat viranomaiset",
@@ -99447,9 +99447,9 @@
           "gloss": "4) the Data Protection Ombudsman, where the AI system is intended to be used in the areas referred to in points 1, 3, 4 or 6 to 8 of that Annex",
           "anchors": [
             {
-              "text": "Tekoälyasetuksen 6 artiklan 2 kohdassa tarkoitettuja liitteen III mukaisia suuririskisiä",
+              "text": "Tekoälyasetuksen 6 artiklan 2 kohdassa tarkoitettuja liitteen III mukaisia suuririskisiä tekoälyjärjestelmiä valvova markkinavalvontaviranomainen on:",
               "kind": "provision",
-              "gloss": "Those referred to in Article 6(2) of the AI Regulation as high-risk under Annex III"
+              "gloss": "The market surveillance authority supervising the high-risk AI systems of Annex III referred to in Article 6(2) of the AI Regulation is:"
             }
           ],
           "supports": [
@@ -117743,6 +117743,10 @@
             {
               "text": "Department of Security and Transparency of Artificial Intelligence",
               "kind": "heading"
+            },
+            {
+              "text": "AI Safety Research Center",
+              "kind": "membership"
             }
           ],
           "supports": [
@@ -159059,6 +159063,54 @@
                 "code": "sandbox"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-28b2853c36404567b2c8d6de7b081b04"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-98063b9ddcc648a690d88fec6faaa9b3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-cdf841c94f274ae7b2ba050cf5283e64"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-15"
@@ -161996,6 +162048,11 @@
               "text": "Ministerstvo průmyslu a obchodu (MPO)",
               "kind": "definition",
               "gloss": "Ministry of Industry and Trade (MPO)"
+            },
+            {
+              "text": "Vláda schválila návrh na zajištění implementace AI Aktu, novým gestorem je MPO",
+              "kind": "provision",
+              "gloss": "The government approved the proposal for implementing the AI Act; MPO is the new lead body"
             }
           ]
         }
@@ -162042,9 +162099,9 @@
           "gloss": "In this respect ČTÚ points out that, under Article 50(5) of the AI Act, clear and distinguishable forms of labelling must be used.",
           "anchors": [
             {
-              "text": "Naproti tomu povinnost zavádějícího subjektu podle čl. 50 odst. 4 se vztahuje toliko na tzv. deep fake a texty zveřejňované za účelem informování veřejnosti o záležitostech veřejného zájmu",
-              "kind": "provision",
-              "gloss": "By contrast, the deployer's obligation under Article 50(4) applies only to so-called deep fakes and texts published to inform the public on matters of public interest"
+              "text": "doporučuje dotčeným subjektům vyhodnotit, zda daná činnost nespadá pod některou z těchto výjimek",
+              "kind": "definition",
+              "gloss": "recommends that the parties concerned assess whether the activity falls under one of these exceptions"
             }
           ]
         }
@@ -162174,46 +162231,6 @@
         "retrieved": "2026-12-15T18:46:34Z",
         "sha256": "ef6e0acf11094765ab012981b893e5990b484c97db1b73fd45bef0091c7cbf19",
         "text_sha256": "ed17c58e2444dcf85c76b165af259b973025db140ae64522de5e8e19a35e0410",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "it-gu-law132-2025-art19",
-      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=25G00143&art.dataPubblicazioneGazzetta=2025-09-25&art.flagTipoArticolo=0&art.idArticolo=19&art.idGruppo=3&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
-      "title": "Legge 23 settembre 2025, n. 132, articolo 19",
-      "title_en": "Law No. 132 of 23 September 2025, Article 19",
-      "publisher": "Istituto Poligrafico e Zecca dello Stato (Gazzetta Ufficiale)",
-      "type": "primary",
-      "published": "2025-09-25",
-      "language": "it",
-      "origin": "IT",
-      "legal_text": true,
-      "accessed": "2026-12-15",
-      "excerpts": [
-        {
-          "text": "La strategia nazionale per l'intelligenza artificiale e' predisposta e aggiornata dalla struttura della Presidenza del Consiglio dei ministri competente in materia di innovazione tecnologica e transizione digitale, d'intesa con le Autorita' nazionali per l'intelligenza artificiale",
-          "gloss": "The national AI strategy is prepared and updated by the unit of the Presidency of the Council of Ministers responsible for technological innovation and digital transition, in agreement with the national AI authorities",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-15T16:18:56Z",
-        "sha256": "75c64e977ecdd2b6b41d5c0b1c8154defdacf917411a298d837189d8ba1ae3af",
-        "text_sha256": "0479f526aa8a6c11ce33d298723d36ead8cd911beddefb9b078be2e19b203e91",
         "text_scheme": 1
       }
     },
@@ -164181,66 +164198,11 @@
               "function_coverage",
               "cells",
               {
-                "code": "model_testing"
-              },
-              "bodies",
-              {
-                "id": "bodies-63ffcfea114b5b79b47c076901c9ef59"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "evaluation_methods"
-              },
-              "bodies",
-              {
-                "id": "bodies-37abba03a12d51db86e8622a662b5d0a"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "research"
               },
               "bodies",
               {
                 "id": "bodies-ffac8f2f76cc5809ae9cf29cec62cba7"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-21"
-        },
-        {
-          "text": "het uitvoeren van technische en socio-technische evaluaties van AI-modellen en -systemen",
-          "gloss": "carrying out technical and socio-technical evaluations of AI models and systems",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "model_testing"
-              },
-              "bodies",
-              {
-                "id": "bodies-63ffcfea114b5b79b47c076901c9ef59"
               },
               "name"
             ]
@@ -164268,7 +164230,19 @@
               "name"
             ]
           ],
-          "accessed": "2026-12-21"
+          "accessed": "2026-12-21",
+          "anchors": [
+            {
+              "text": "Met de inrichting van de AI Safety & Security Unit (AISS) heeft de AP haar technische en wetenschappelijke expertise op het gebied van AI-veiligheid verder versterkt.",
+              "kind": "definition",
+              "gloss": "By setting up the AI Safety & Security Unit (AISS), the AP has further strengthened its technical and scientific expertise in AI safety."
+            },
+            {
+              "text": "De AISS-unit richt zich op een breed spectrum aan AI-veiligheidsrisico’s. De werkzaamheden zijn gericht op vier samenhangende activiteiten:",
+              "kind": "provision",
+              "gloss": "The AISS unit covers a broad range of AI safety risks. Its work is directed at four related activities:"
+            }
+          ]
         },
         {
           "text": "Binnen de AISS-unit wordt onder meer onderzoek gedaan naar de risico’s van autonome AI-systemen (agentic AI)",
@@ -164361,6 +164335,29 @@
             ]
           ],
           "accessed": "2026-12-21"
+        },
+        {
+          "text": "De AISS-unit van de AP werkt samen met de AI Safety Unit van het Europese AI Office op het gebied van de evaluatie van AI-modellen en de ontwikkeling van evaluatiemethoden.",
+          "gloss": "The AP's AISS unit works with the AI Safety Unit of the European AI Office on evaluating AI models and developing evaluation methods.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-63ffcfea114b5b79b47c076901c9ef59"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
