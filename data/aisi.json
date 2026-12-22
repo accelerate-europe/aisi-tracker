@@ -6214,7 +6214,8 @@
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
             "eu-ai-act-authorities-2026",
-            "nl-college-ai-authority"
+            "nl-college-ai-authority",
+            "r5-eu-ai-act-article74"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -6232,7 +6233,8 @@
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
             "eu-ai-act-authorities-2026",
-            "nl-college-ai-authority"
+            "nl-college-ai-authority",
+            "r5-eu-ai-act-article74"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -119547,6 +119549,54 @@
                 "id": "bodies-d3056280eacd468f878bed1072b2e0da"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-2bf2f3410df14ab0a0fa6e7addac7466"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-8a21381bd6e94b6a8aee3d7d1ff87a11"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-14dea4d2a03f45539e4aa8195206be51"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -119607,6 +119657,54 @@
                 "id": "bodies-2bf2f3410df14ab0a0fa6e7addac7466"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d3056280eacd468f878bed1072b2e0da"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-8a21381bd6e94b6a8aee3d7d1ff87a11"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-14dea4d2a03f45539e4aa8195206be51"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -119651,6 +119749,54 @@
                 "id": "bodies-8a21381bd6e94b6a8aee3d7d1ff87a11"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d3056280eacd468f878bed1072b2e0da"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-2bf2f3410df14ab0a0fa6e7addac7466"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-14dea4d2a03f45539e4aa8195206be51"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -119693,6 +119839,54 @@
               "bodies",
               {
                 "id": "bodies-14dea4d2a03f45539e4aa8195206be51"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d3056280eacd468f878bed1072b2e0da"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-2bf2f3410df14ab0a0fa6e7addac7466"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-8a21381bd6e94b6a8aee3d7d1ff87a11"
               },
               "note"
             ]
@@ -120268,7 +120462,14 @@
               "note"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Česká agentura pro standardizaci (ČAS):",
+              "kind": "definition",
+              "gloss": "Czech Standards Agency (ČAS):"
+            }
+          ]
         }
       ],
       "origin": "CZ",
@@ -138438,6 +138639,34 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "8. Administration of justice and democratic processes: (a) AI systems intended to be used by a judicial authority or on their behalf to assist a judicial authority",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_note"
+            ]
+          ]
         }
       ],
       "legal_text": true,
@@ -188257,6 +188486,54 @@
                 "id": "bodies-d3056280eacd468f878bed1072b2e0da"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-2bf2f3410df14ab0a0fa6e7addac7466"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-8a21381bd6e94b6a8aee3d7d1ff87a11"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-14dea4d2a03f45539e4aa8195206be51"
+              },
+              "note"
             ]
           ]
         },
@@ -189726,7 +190003,13 @@
               "note"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "National Guidance for the Responsible and Safe Use of Artificial Intelligence in Health and Social Care Services",
+              "kind": "heading"
+            }
+          ]
         },
         {
           "text": "The service has assurances of the following from the AI developer: rigorous testing, verification of conformity assessment if required, use of representative data, evidence-based evaluation and validation in real-world settings.",
@@ -200199,7 +200482,13 @@
               "note"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Implementing Minimum Risk Management Practices for High-Impact AI"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -207893,6 +208182,28 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Ministry of Health (MOH) proactively scans the environment through various channels",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-e280d29c9ff55e9a9d48a3ce4fcc2f8b"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -249872,6 +250183,26 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Compete ao CBIA:",
+          "gloss": "It is for the CBIA:",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "pending_law",
+              "note"
+            ]
+          ]
         }
       ]
     },
