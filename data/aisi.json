@@ -19531,7 +19531,7 @@
           "name": "中国工程院",
           "name_en": "Chinese Academy of Engineering",
           "website": "https://www.cae.cn/",
-          "role": "With a research centre on technology strategy, it published a list of AI technologies that may become important in the next 5 to 10 years.",
+          "role": "With the China Center for Information and Electronic Engineering Science and Technology Development Strategy, it published a list of AI technologies that may become important in the next 5 to 10 years.",
           "counts_as_aisi": false,
           "source_ids": [
             "cn-cae-emerging-ai-2025"
@@ -19990,19 +19990,14 @@
                 "basis": "activity",
                 "name_en": "National Natural Science Foundation of China",
                 "short": "NSFC"
-              },
-              {
-                "id": "bodies-e873d5eb739e4d9b8d9f66ad102f3d5f",
-                "body_id": "related_bodies-1bd7b9d42ab55f11b3c6c1b1e532ba59",
-                "name": "China AI Safety and Development Association (CnAISDA)",
-                "basis": "mandate",
-                "claim_id": "claims-a8350d8c00694e07854dd48af9c2396c"
               }
             ],
             "source_ids": [
               "cn-nsfc-ai-safety-2026",
-              "cn-cnaisda-home-r5"
-            ]
+              "cn-cnaisda-home-r5",
+              "cn-zhejiang-government-support-2026"
+            ],
+            "note": "The China AI Safety and Development Association (CnAISDA), which says that it conducts and supports research on AI safety, is not listed because a source reports government support for it but no government text that sets it up was found."
           },
           {
             "code": "standards_guidance",
@@ -128164,6 +128159,18 @@
                 "id": "CN"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-10-17",
@@ -128201,6 +128208,18 @@
                 "id": "claims-a8350d8c00694e07854dd48af9c2396c"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-10-17",
