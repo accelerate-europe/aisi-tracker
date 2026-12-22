@@ -16305,7 +16305,21 @@
             "scope": "Status confidence raised to high: primary texts state the establishment (the assistant minister's statement that Australia has established the AI Safety Institute, and the department's annual report on its formal launch on 1 June 2026). Partial check, not a full record re-check."
           }
         ],
-        "last_checked_basis": "historical_upper_bound"
+        "last_checked_basis": "historical_upper_bound",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "AU"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "au-minister",
@@ -16315,7 +16329,24 @@
         "depth-au-home",
         "depth-au-forum",
         "au-disr-annual-report-2025-26",
-        "au-charlton-afr-speech-2026"
+        "au-charlton-afr-speech-2026",
+        "au-csiro-joint-testing-2026",
+        "au-csiro-responsible-ai-centre-2024",
+        "au-csiro-pattern-catalogue",
+        "au-esafety-ai-companions-2026",
+        "au-esafety-codes-guidance-2026",
+        "au-naic-guidance-ai-adoption",
+        "au-oaic-genai-guidance-2024",
+        "au-asd-ai-testing-environments-2026",
+        "au-online-safety-amendment-act-2026",
+        "au-duty-of-care-2026",
+        "au-asd-frontier-ai-2026",
+        "au-jsa-genai-adoption-2025",
+        "au-pc-productivity-pillars",
+        "au-apra-ai-letter",
+        "au-jasanz-accreditation",
+        "au-pm-ai-protections-2026",
+        "au-oaic-adm-transparency-2026"
       ],
       "region": {
         "id": "009",
@@ -16408,6 +16439,289 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "related_bodies": [
+        {
+          "name": "Commonwealth Scientific and Industrial Research Organisation",
+          "website": "https://www.csiro.au/",
+          "role": "It takes part in joint testing of AI agents through its Data61 arm.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "au-csiro-joint-testing-2026",
+            "au-csiro-responsible-ai-centre-2024",
+            "au-csiro-pattern-catalogue"
+          ],
+          "kind": "other",
+          "id": "related_bodies-5870cfa4e46a46cc88b300b40056a0a4"
+        },
+        {
+          "name": "eSafety Commissioner",
+          "website": "https://www.esafety.gov.au/",
+          "role": "It has powers to remove apps and websites that use AI to create fake nude images.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "au-esafety-ai-companions-2026",
+            "au-duty-of-care-2026",
+            "au-esafety-codes-guidance-2026",
+            "au-online-safety-amendment-act-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-da72b30459f44acdab484e057a3c2ab9"
+        },
+        {
+          "name": "National AI Centre",
+          "website": "https://www.ai.gov.au/",
+          "role": "It publishes guidance for developers and deployers of AI systems.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "au-naic-guidance-ai-adoption"
+          ],
+          "kind": "other",
+          "id": "related_bodies-0b590ecd4007432a858d11432e1e032b"
+        },
+        {
+          "name": "Office of the Australian Information Commissioner",
+          "website": "https://www.oaic.gov.au/",
+          "role": "It gives privacy guidance to developers of generative AI models.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "au-oaic-genai-guidance-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-91142b5970cf4be0b8292865db311eab"
+        },
+        {
+          "name": "Australian Signals Directorate",
+          "website": "https://www.asd.gov.au/",
+          "role": "It publishes guidance for organisations that test AI models and agents used in cyber security.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "au-asd-ai-testing-environments-2026",
+            "au-asd-frontier-ai-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-eb89fda28be6476b8c577b226a2ae73f"
+        },
+        {
+          "name": "Jobs and Skills Australia",
+          "website": "https://www.jobsandskills.gov.au/",
+          "role": "It modelled scenarios for the adoption of generative AI and their effects on the labour market.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "au-jsa-genai-adoption-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-5af9d446670442c9888ccc05d4a73c5e"
+        },
+        {
+          "name": "Productivity Commission",
+          "website": "https://www.pc.gov.au/",
+          "role": "It recommended to the government how to regulate AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "au-pc-productivity-pillars"
+          ],
+          "kind": "other",
+          "id": "related_bodies-3fff2ac1ad244aee861c1c03fda8482a"
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-78601835e3674e878186fa53fa9303c7",
+                "body_id": "related_bodies-5870cfa4e46a46cc88b300b40056a0a4",
+                "name": "Commonwealth Scientific and Industrial Research Organisation",
+                "basis": "activity",
+                "short": "CSIRO"
+              }
+            ],
+            "source_ids": [
+              "au-csiro-joint-testing-2026"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The science agency's pages on responsible AI engineering and on the oversight of AI, and the defence science agency's method for ethical AI; searches for federal bodies that develop methods for evaluating AI.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-9bdc6022c4ca4eee98c0ced721c21d68",
+                "body_id": "related_bodies-5870cfa4e46a46cc88b300b40056a0a4",
+                "name": "Commonwealth Scientific and Industrial Research Organisation",
+                "basis": "activity",
+                "short": "CSIRO"
+              },
+              {
+                "id": "bodies-1a36f9035cf0443c91bb811fbac9f9f7",
+                "body_id": "related_bodies-da72b30459f44acdab484e057a3c2ab9",
+                "name": "eSafety Commissioner",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "au-csiro-responsible-ai-centre-2024",
+              "au-esafety-ai-companions-2026"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-c65a09874d62431ea0b3eb52506b2f96",
+                "body_id": "related_bodies-0b590ecd4007432a858d11432e1e032b",
+                "name": "National AI Centre",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-d4bb0b2c53eb47e6a0feca142b7987a7",
+                "body_id": "related_bodies-91142b5970cf4be0b8292865db311eab",
+                "name": "Office of the Australian Information Commissioner",
+                "basis": "activity",
+                "short": "OAIC"
+              },
+              {
+                "id": "bodies-e1e0767f86984bc385c1981c8482d9c4",
+                "body_id": "related_bodies-eb89fda28be6476b8c577b226a2ae73f",
+                "name": "Australian Signals Directorate",
+                "basis": "activity",
+                "short": "ASD"
+              },
+              {
+                "id": "bodies-9a3c3524c46e46dfab1307a8d7e8f3f1",
+                "body_id": "related_bodies-da72b30459f44acdab484e057a3c2ab9",
+                "name": "eSafety Commissioner",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-ceb75b7d72854479b605e9d792ad27c0",
+                "body_id": "related_bodies-5870cfa4e46a46cc88b300b40056a0a4",
+                "name": "Commonwealth Scientific and Industrial Research Organisation",
+                "basis": "activity",
+                "short": "CSIRO"
+              }
+            ],
+            "note": "The Australian Prudential Regulation Authority is not listed because its expectations on managing AI risk apply to the financial firms it regulates.",
+            "source_ids": [
+              "au-naic-guidance-ai-adoption",
+              "au-oaic-genai-guidance-2024",
+              "au-asd-ai-testing-environments-2026",
+              "au-esafety-codes-guidance-2026",
+              "au-csiro-pattern-catalogue",
+              "au-apra-ai-letter"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-c970dfc9026a4763867c1181fb561b65",
+                "body_id": "related_bodies-da72b30459f44acdab484e057a3c2ab9",
+                "name": "eSafety Commissioner",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "au-online-safety-amendment-act-2026",
+              "au-duty-of-care-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [],
+            "searched": "The working papers and yearly review of the digital regulators' forum and the national AI plan; searches for support to regulators on AI.",
+            "source_ids": []
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-0a68bc3950c54540aa6699de90a0262a",
+                "body_id": "related_bodies-eb89fda28be6476b8c577b226a2ae73f",
+                "name": "Australian Signals Directorate",
+                "basis": "mandate",
+                "short": "ASD"
+              }
+            ],
+            "source_ids": [
+              "au-asd-frontier-ai-2026"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [
+              {
+                "id": "bodies-287c8806fd98427ca017e896b7ba31cf",
+                "body_id": "related_bodies-5af9d446670442c9888ccc05d4a73c5e",
+                "name": "Jobs and Skills Australia",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "au-jsa-genai-adoption-2025"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-555b3833970747bda643a8fc09c3be5a",
+                "body_id": "related_bodies-3fff2ac1ad244aee861c1c03fda8482a",
+                "name": "Productivity Commission",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "au-pc-productivity-pillars"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The rapid review of arrangements for an AI-driven cyber incident, the cyber response plan and the cyber security strategy's action plan; searches for a body that collects reports of AI incidents.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "note": "The Joint Accreditation System of Australia and New Zealand is not listed because it accredits the bodies that certify management systems, including those for AI.",
+            "searched": "The accreditation body's list of schemes and the medicines regulator's page on AI in medical devices; searches for certification of AI systems.",
+            "source_ids": [
+              "au-jasanz-accreditation"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "searched": "The Treasury's 2026 paper on sandboxes in financial services and the national AI plan; searches for a regulatory sandbox for AI.",
+            "source_ids": []
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-4256690e6acd4019b85f4b4ecaa2384a",
+          "date": "2026-12-10",
+          "text": "A new rule makes organisations covered by the Privacy Act say in their privacy policies how they use automated decision-making, including AI, with significant effects on people.",
+          "source_ids": [
+            "au-oaic-adm-transparency-2026"
+          ]
+        },
+        {
+          "id": "national_framework-e259036663994c1f9ad2f4659a0ec453",
+          "date": "2026-11-10",
+          "text": "The government announced that it will legislate mandatory safety and security protections for all frontier AI companies that wish to operate in Australia.",
+          "source_ids": [
+            "au-pm-ai-protections-2026"
+          ]
+        }
       ]
     },
     {
@@ -176847,6 +177161,885 @@
         "retrieved": "2026-12-22T03:18:07Z",
         "sha256": "61e260fcf4cc937c255a61a2bfb9cc927c1ddaecdda17f8399095cdf4019f52a",
         "text_sha256": "b6b2a3eed9c2ed7a95b5b507352d22e49fd445607e2bc95d46a69e4561149caa",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-csiro-joint-testing-2026",
+      "url": "https://research.csiro.au/ss/wp-content/uploads/sites/281/2026/03/coffee_talk_26-2.pdf",
+      "title": "Operationalising Scalable Oversight and Verification for AI in Practice",
+      "publisher": "Commonwealth Scientific and Industrial Research Organisation",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2026-03",
+      "archive_url": "https://web.archive.org/web/20260623014248if_/https://research.csiro.au/ss/wp-content/uploads/sites/281/2026/03/coffee_talk_26-2.pdf",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Therefore, we conduct the 3rd AISI Joint Testing focusing on Agent",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-78601835e3674e878186fa53fa9303c7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5870cfa4e46a46cc88b300b40056a0a4"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Data61, CSIRO"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:28Z",
+        "sha256": "87b9e6663215f0b77e92e803abbd16775fe2b6d273bd8af747ce2b11714c6e3d",
+        "text_sha256": "abdb0f03ec2f2b6da01eb72d6f8b9b7ad8d6eeb2b7bc2c9409ce7183a1667b75",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-csiro-responsible-ai-centre-2024",
+      "url": "https://www.csiro.au/en/news/All/News/2024/December/Landmark-research-centre-positions-Australia-for-a-safe-and-responsible-AI-future",
+      "title": "Landmark research centre positions Australia for a safe and responsible AI future",
+      "publisher": "Commonwealth Scientific and Industrial Research Organisation",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2024-12-09",
+      "archive_url": "https://web.archive.org/web/20260713221414/https://www.csiro.au/en/news/All/News/2024/December/Landmark-research-centre-positions-Australia-for-a-safe-and-responsible-AI-future",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Tackling misinformation: developing methods that enable attribution of trusted data sources to AI-generated content to avoid misinformation and misuse.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-9bdc6022c4ca4eee98c0ced721c21d68"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "RAIR Centre will initially focus research around four key themes"
+            }
+          ]
+        },
+        {
+          "text": "The landmark collaboration will bring together experts from Australia’s national science agency, CSIRO, and The University of Adelaide",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-9bdc6022c4ca4eee98c0ced721c21d68"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:22Z",
+        "sha256": "4e3ff0e32aef157f3ff6290250169f1cfd780f76cb7c7df044a0f5d244f8ccbf",
+        "text_sha256": "48b18bfe08a7f9ee0dabee5cc603b94c3b1e4af74b33bb4429210d609e9670aa",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-csiro-pattern-catalogue",
+      "url": "https://research.csiro.au/ss/science/projects/responsible-ai-pattern-catalogue/",
+      "title": "Responsible AI Pattern Catalogue",
+      "publisher": "Commonwealth Scientific and Industrial Research Organisation",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "archive_url": "https://web.archive.org/web/20260707010216/https://research.csiro.au/ss/science/projects/responsible-ai-pattern-catalogue/",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "we focus on patterns that practitioners and broader stakeholders can undertake to ensure that responsible AI systems are responsibly developed throughout the entire lifecycle with different levels of governance",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-ceb75b7d72854479b605e9d792ad27c0"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:21Z",
+        "sha256": "89b15e1be1a3e8365e83326c4877323c5d69545981da13cd4b972fff7ba7339d",
+        "text_sha256": "be6d468379490a2c6372791c375367680f1bbd4601d11bf2eaa2aec5706af53d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-esafety-ai-companions-2026",
+      "url": "https://www.esafety.gov.au/research/talking-to-machines-childrens-experiences-with-ai-assistants-and-companions",
+      "title": "Talking to machines: Children's experiences with AI assistants and companions",
+      "publisher": "eSafety Commissioner",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2026-08",
+      "archive_url": "https://web.archive.org/web/20261102014306/https://www.esafety.gov.au/research/talking-to-machines-childrens-experiences-with-ai-assistants-and-companions",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "1 in 5 children who had used an AI assistant or companion (20%) had experienced potentially inappropriate or harmful interactions with these tools.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-1a36f9035cf0443c91bb811fbac9f9f7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:46Z",
+        "sha256": "9da863e80923f04112dcb860896b6848517c2e3c356c5d9c04ff35073c0bf6a4",
+        "text_sha256": "1d73465d642a0ddee80de5c90f09d5faf3b4e91e3eaaecfcbdb169f548be9b98",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-esafety-codes-guidance-2026",
+      "url": "https://www.esafety.gov.au/sites/default/files/2026-09/Online-Safety-Codes-and-Standards-Regulatory-Guidance-September2026.pdf",
+      "title": "Online Safety Codes and Standards: Regulatory Guidance",
+      "publisher": "eSafety Commissioner",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2026-09",
+      "archive_url": "https://web.archive.org/web/20261125201606if_/https://www.esafety.gov.au/sites/default/files/2026-09/Online-Safety-Codes-and-Standards-Regulatory-Guidance-September2026.pdf",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "eSafety considers that for a general-purpose model to effectively mitigate the risk of generating high impact material, among other measures, relevant matching tools and classifiers should be deployed on training data, in user prompts and model outputs.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-9a3c3524c46e46dfab1307a8d7e8f3f1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:55Z",
+        "sha256": "bfbf367323ef64e5f28ae57455215730a6ac8be4fdc036ef57d19cbb9aef92d9",
+        "text_sha256": "c165de51802e3ffea461a95ba99a406e5e9d7c8356df5a8ba9ff85da35992963",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-naic-guidance-ai-adoption",
+      "url": "https://www.ai.gov.au/sites/default/files/2026-10/Guidance-for-AI-adoption-implementation-guidance.pdf",
+      "title": "Guidance for AI adoption: implementation guidance",
+      "publisher": "National AI Centre",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2025-10",
+      "archive_url": "https://web.archive.org/web/20261125194718if_/https://www.ai.gov.au/sites/default/files/2026-10/Guidance-for-AI-adoption-implementation-guidance.pdf",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This guidance applies to both developers and deployers of AI systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c65a09874d62431ea0b3eb52506b2f96"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0b590ecd4007432a858d11432e1e032b"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "National Artificial Intelligence centre"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:54Z",
+        "sha256": "54d7d8f5c416add39981cc57f29a4dc98ad20c0840cde7673a6cc0f4190d39bc",
+        "text_sha256": "2817922146813c4f221d5bd8b86048e81c80650b7fb859cff9debde7195a69c5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-oaic-genai-guidance-2024",
+      "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-developing-and-training-generative-ai-models",
+      "title": "Guidance on privacy and developing and training generative AI models",
+      "publisher": "Office of the Australian Information Commissioner",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2024-10-21",
+      "archive_url": "https://web.archive.org/web/20261126153936/https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-developing-and-training-generative-ai-models",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This guidance is intended for developers of generative artificial intelligence (AI) models or systems who are subject to the Privacy Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4bb0b2c53eb47e6a0feca142b7987a7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-91142b5970cf4be0b8292865db311eab"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:21Z",
+        "sha256": "4498ece2ac06cbc27351ac440caee638a7019469a95317066b0630ecfe5a98dd",
+        "text_sha256": "863dc2d9fc0cc2def2fbafa909e36348967cae4c5f7e36477dae40e1b65e5ba9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-asd-ai-testing-environments-2026",
+      "url": "https://www.cyber.gov.au/publication/securing-ai-testing-environments",
+      "title": "Securing AI testing environments",
+      "publisher": "Australian Signals Directorate",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2026-11-12",
+      "archive_url": "https://web.archive.org/web/20261122201100/https://www.cyber.gov.au/publication/securing-ai-testing-environments",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The publication provides guidance for organisations testing AI models and AI agents used in cyber security activities.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e1e0767f86984bc385c1981c8482d9c4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb89fda28be6476b8c577b226a2ae73f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:47Z",
+        "sha256": "4f5760243daac8b4d10446234e4fe4b31595e0d379bef1169fb978c847ecdaa5",
+        "text_sha256": "d5b5a1064d6f091d31442ca73620b8f048f55d8317e09269c19c814b73c415da",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-online-safety-amendment-act-2026",
+      "url": "https://www.legislation.gov.au/C2026A00117/asmade/2026-12-02/text/original/epub/OEBPS/document_1/document_1.html",
+      "title": "Online Safety Amendment (Digital Duty of Care) Act 2026",
+      "publisher": "Parliament of Australia",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2026-12-02",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Commissioner may require app distribution services and internet search engine services to take down apps or websites for end‑users in Australia if those apps or websites are predominantly designed, or used, for generating fake nude material.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c970dfc9026a4763867c1181fb561b65"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:39:29Z",
+        "sha256": "575aab03eac42fa5ae07e183f96718f2c63dcbfcbce4540c7c92596e69ea2fa6",
+        "text_sha256": "282342e8c40c5aef532defc220f1df4c3f43794a03beacfcf33cdb45d94c1964",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-duty-of-care-2026",
+      "url": "https://www.infrastructure.gov.au/media-communications/internet/online-safety/digital-duty-care",
+      "title": "Digital Duty of Care",
+      "publisher": "Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "archive_url": "https://web.archive.org/web/20261205171904/https://www.infrastructure.gov.au/media-communications/internet/online-safety/digital-duty-care",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "expanding the eSafety Commissioner’s powers to remove ‘nudify’ apps and websites that use AI to create fake nude or sexual images of real people",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-da72b30459f44acdab484e057a3c2ab9"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c970dfc9026a4763867c1181fb561b65"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:55Z",
+        "sha256": "7f00cc5c74d8e45f24331c79a580b4f85ebb67bcb6110ad10c32de709469816e",
+        "text_sha256": "689a6f677570750e5735e7aa5c53fb367a94e4a5594cd0a0b4ae31da19f47264",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-asd-frontier-ai-2026",
+      "url": "https://www.cyber.gov.au/news/frontier-ai-models-and-their-impact-on-cyber-security",
+      "title": "Frontier AI models and their impact on cyber security",
+      "publisher": "Australian Signals Directorate",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2026-04-30",
+      "archive_url": "https://web.archive.org/web/20261007095141/https://www.cyber.gov.au/news/frontier-ai-models-and-their-impact-on-cyber-security",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "ASD will continue to monitor frontier AI developments in close consultation with Five Eyes partners and the Australian cyber security community.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-0a68bc3950c54540aa6699de90a0262a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:27:03Z",
+        "sha256": "37f3877e0b476070737d1370878135301b0fe977daa0f4911bbadf26b85ceb35",
+        "text_sha256": "7e14e2393e99465e6a70d56541ab26b1476597488b4aa30b72ca666c7a4d4b3c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-jsa-genai-adoption-2025",
+      "url": "https://www.jobsandskills.gov.au/studies/generative-artificial-intelligence-capacity-study/our-gen-ai-transition-adoption",
+      "title": "Our Gen AI Transition – Adoption",
+      "publisher": "Jobs and Skills Australia",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "archive_url": "https://web.archive.org/web/20261002110620/https://www.jobsandskills.gov.au/studies/generative-artificial-intelligence-capacity-study/our-gen-ai-transition-adoption",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "We also modelled different adoption scenarios (simultaneous, non-market lag, augmentation-first) to assess their labour market impacts.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-287c8806fd98427ca017e896b7ba31cf"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5af9d446670442c9888ccc05d4a73c5e"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Our Gen AI Transition – Adoption | Jobs and Skills Australia"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:55Z",
+        "sha256": "4a080f1aa33c866dbddc20deddb219237078d5965b7110506565f3cfdcff4d1d",
+        "text_sha256": "7b6a21345f9d67fada8e74b03c5eac3927319266e5585fc0732db49eea6477cd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-pc-productivity-pillars",
+      "url": "https://www.pc.gov.au/inquiries-and-research/five-productivity-inquiries/meeting-productivity-challenge/",
+      "title": "Meeting the productivity challenge - Five productivity pillars inquiries",
+      "publisher": "Productivity Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2025-12-19",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The report, Harnessing data and digital technologies, recommends an approach to regulating AI based on finding and fixing gaps in current regulations",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-555b3833970747bda643a8fc09c3be5a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3fff2ac1ad244aee861c1c03fda8482a"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:30Z",
+        "sha256": "9989faf2d7442aabec58a91cc60f76acd6b94457099f53f8a8984b4021e0172d",
+        "text_sha256": "9c2673a76d62a70055486417b0f15a652c864a734c68460cc1c90a7beda1699f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-apra-ai-letter",
+      "url": "https://www.apra.gov.au/news-and-publications/apra-letter-industry-artificial-intelligence-ai",
+      "title": "APRA Letter to Industry on Artificial Intelligence (AI)",
+      "publisher": "Australian Prudential Regulation Authority",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "APRA requires regulated entities to ensure appropriate risk management of AI, including setting risk appetite, managing AI related exposures, and ensuring appropriate oversight and accountability.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "APRA has called for a step-change in how banks, insurers and superannuation trustees manage AI-related risks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:30Z",
+        "sha256": "98d7b07b96fcdc3e2a14007432e425bb23ccbb818342e5b84e38224aaadb22bb",
+        "text_sha256": "3685e7367804f5c5d336e56f654df86f14b2ec36df426d7219b86b29bade66e9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-jasanz-accreditation",
+      "url": "https://www.jasanz.org/what-is-accreditation",
+      "title": "What is accreditation?",
+      "publisher": "Joint Accreditation System of Australia and New Zealand",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "JASANZ does not certify products, management systems, or individuals. We accredit the organisations that do.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Artificial Intelligence Management System",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:30Z",
+        "sha256": "fbb76e63cebe286d08530caeb24c413dbeff41f155dd5811a70d42497cb4b8d8",
+        "text_sha256": "94059465f2e7d4f12ce91f05a46a69c1f92b7eb8c686617ee6db87f20aebb7ba",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-pm-ai-protections-2026",
+      "url": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
+      "title": "New Australian AI safety and security protections",
+      "publisher": "Prime Minister of Australia",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2026-11-10",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "strong mandatory safety and security protections will be legislated through the AI Standards and apply to all frontier AI companies that wish to operate in Australia.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e259036663994c1f9ad2f4659a0ec453"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Tuesday 10 November 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e259036663994c1f9ad2f4659a0ec453"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:27:14Z",
+        "sha256": "32318e1f8b2576d6985536403db7d2c273c3eef5ad08712bec38dae08bd14e3b",
+        "text_sha256": "64f93d5da75427e338387452f8fbb70340e6e891450e161a8fd65b5c1e9b6210",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-oaic-adm-transparency-2026",
+      "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+      "title": "New AI transparency rule gives Australians greater control over their data",
+      "publisher": "Office of the Australian Information Commissioner",
+      "type": "primary",
+      "language": "en",
+      "origin": "AU",
+      "published": "2026-12-10",
+      "archive_url": "https://web.archive.org/web/20261220235750/https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "must insert information into their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on individuals.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-4256690e6acd4019b85f4b4ecaa2384a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "From 10 December 2026, entities that are regulated by the Privacy Act, including medium and large companies and Commonwealth government agencies,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-4256690e6acd4019b85f4b4ecaa2384a"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:26:31Z",
+        "sha256": "e1ef81f3b396f341c118e2e3be353fc785df8c55c659923f50f5c8230553a7ca",
+        "text_sha256": "24d7c113dc22f121fa5067245c66ae9b9d3db3cbd80b061fcd3b9f8ccaecd660",
         "text_scheme": 1
       }
     }
