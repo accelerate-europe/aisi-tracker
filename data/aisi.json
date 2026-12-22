@@ -5429,7 +5429,7 @@
       ],
       "next_check": {
         "date": "2027-01-11",
-        "reason": "Rescheduled from 20 November 2026. Check the AI Act authorities after the decision naming them ends on 31 December 2026 and PTS and Digg merge on 1 January 2027, the NCSC report, and any government response to the AI Commission's institute recommendation."
+        "reason": "Rescheduled from 20 November 2026. Check the AI Act authorities before their assignment, extended by the decision of 10 December 2026, ends on 1 September 2027, and after PTS and Digg merge on 1 January 2027, the NCSC report, and any government response to the AI Commission's institute recommendation."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -5470,6 +5470,10 @@
           {
             "date": "2026-12-02",
             "scope": "Overdue follow-up and news search from 1 November 2026 in English and Swedish, with a re-read of the record against its saved sources. No report from the NCSC (the national cyber security centre) on its assignment, due orally by 13 November, and no government response to the AI Commission's recommendation of an AI security institute were found. The NCSC's page of 11 October lists a review of the security of AI models released on the market among the outcomes of a project; it assigns no body to test or evaluate AI models. PTS and Digg are to merge into a new agency on 1 January 2027, and the decision naming the AI Act authorities runs until 31 December 2026; both are left for the next check. The government's press listing could be read only from 25 November. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -5518,6 +5522,22 @@
             "fields": [
               "functions"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "sv",
+              "en"
+            ],
+            "places": [
+              "the government's site",
+              "the agencies' sites",
+              "the state research institutes' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -5536,7 +5556,10 @@
         "se-gov-ai-strategy-assignment-2026",
         "se-gov-fra-ai-cyber-assignment-2026",
         "se-imy-gdpr-ai-2026",
-        "se-vinnova-ai-resilience-call-2026"
+        "se-vinnova-ai-resilience-call-2026",
+        "se-ai-act-assignment-extended-2026",
+        "se-ncsc-ai-attack-advice-2026",
+        "se-foi-ai-model-evaluation-2026"
       ],
       "region": {
         "id": "150",
@@ -5608,18 +5631,28 @@
         }
       ],
       "function_coverage": {
-        "date": "2026-12-15",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
-            "bodies": [],
-            "searched": "The government's decision of 4 June 2026 on AI Act authorities and its AI strategy assignments; the regulators' pages; searches for national AI model testing.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-e6c521ac4e165c72957c4e545d9f8106",
+                "name": "Totalförsvarets forskningsinstitut",
+                "name_en": "Swedish Defence Research Agency",
+                "short": "FOI",
+                "website": "https://www.foi.se/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "se-foi-ai-model-evaluation-2026"
+            ]
           },
           {
             "code": "evaluation_methods",
             "bodies": [],
-            "searched": "The government's AI strategy, its action plan and assignments; searches for national AI test methods and tools.",
+            "searched": "The defence research agency FOI's reports on evaluating AI models; the state research institute RISE's pages on AI testing; the government's AI strategy and its assignments; searches for national AI test methods and tools.",
             "source_ids": []
           },
           {
@@ -5648,11 +5681,20 @@
                 "name_en": "Swedish Authority for Privacy Protection",
                 "short": "IMY",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-45b427bef7615b509750ff56d58ab8c0",
+                "name": "Nationellt cybersäkerhetscenter",
+                "name_en": "National Cyber Security Centre",
+                "short": "NCSC",
+                "website": "https://www.ncsc.se/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
               "se-gov-genai-guidelines-assignment-2024",
-              "se-imy-gdpr-ai-2026"
+              "se-imy-gdpr-ai-2026",
+              "se-ncsc-ai-attack-advice-2026"
             ],
             "note": "A one-off government assignment tasked Digg, together with IMY, with drawing up guidelines for the use of generative AI in public administration."
           },
@@ -5690,9 +5732,10 @@
                 "basis": "mandate"
               }
             ],
-            "note": "The government's assignment of these roles runs until 31 December 2026.",
+            "note": "The government's assignment of these roles runs until 1 September 2027.",
             "source_ids": [
-              "se-government-ai-authorities-decision-2026"
+              "se-government-ai-authorities-decision-2026",
+              "se-ai-act-assignment-extended-2026"
             ]
           },
           {
@@ -5713,18 +5756,27 @@
                 "name": "Läkemedelsverket",
                 "name_en": "Medical Products Agency",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61",
+                "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
+                "name": "Post- och telestyrelsen (PTS)",
+                "name_en": "Swedish Post and Telecom Authority (PTS)",
+                "short": "PTS",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
-              "se-government-ai-authorities-decision-2026"
+              "se-government-ai-authorities-decision-2026",
+              "se-ai-act-assignment-extended-2026"
             ],
-            "note": "The government's assignment of these roles runs until 31 December 2026."
+            "note": "The government's assignment of these roles runs until 1 September 2027."
           },
           {
             "code": "risk_monitoring",
             "bodies": [],
             "note": "In a one-off assignment, the government tasked the National Defence Radio Establishment (FRA), through the National Cyber Security Centre, with coordinating the analysis of risks, vulnerabilities and dependencies linked to the use of advanced AI models in cyber security, reporting orally by 13 November 2026.",
-            "searched": "The government's AI strategy and its assignments to agencies; the agencies' AI pages and reports; searches for national AI risk or capability monitoring.",
+            "searched": "The government's AI strategy and its assignments to agencies; the National Cyber Security Centre's threat report 2026/27 and its assessment of AI-assisted attacks; the agencies' AI pages; searches for national AI risk or capability monitoring.",
             "source_ids": [
               "se-gov-fra-ai-cyber-assignment-2026"
             ]
@@ -5732,7 +5784,7 @@
           {
             "code": "foresight",
             "bodies": [],
-            "searched": "The government's AI strategy, its action plan and assignments; searches for national AI forecasts and scenarios.",
+            "searched": "The government's AI strategy, its action plan and assignments; the cyber security centre's threat report 2026/27; searches for national AI forecasts and scenarios.",
             "source_ids": []
           },
           {
@@ -5762,17 +5814,18 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "PTS, IMY, the Financial Supervisory Authority and the Medical Products Agency receive serious-incident reports as market surveillance authorities (AI Act, art. 73), but the government decision that makes them market surveillance authorities runs only until 31 December 2026.",
+            "note": "PTS, IMY, the Financial Supervisory Authority and the Medical Products Agency receive serious-incident reports as market surveillance authorities (AI Act, art. 73), but the government decision that makes them market surveillance authorities runs only until 1 September 2027.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
-              "r5-eu-ai-act-article74"
+              "r5-eu-ai-act-article74",
+              "se-ai-act-assignment-extended-2026"
             ],
-            "searched": "The government's decision designating the AI Act's authorities; the agencies' AI pages; searches for national AI incident reporting."
+            "searched": "The government's decisions of 4 June and 10 December 2026 on the AI Act's authorities; its assignment to the National Defence Radio Establishment on AI-driven cyber threats; the agencies' AI pages; searches for national AI incident reporting."
           },
           {
             "code": "certification",
             "bodies": [],
-            "searched": "The government's decision of 4 June 2026 on AI Act authorities; Swedac's pages; searches for national AI certification.",
+            "searched": "The government's decision of 4 June 2026 on AI Act authorities; Swedac's and RISE's pages; searches for national AI certification.",
             "source_ids": []
           },
           {
@@ -5788,9 +5841,10 @@
               }
             ],
             "source_ids": [
-              "se-government-ai-authorities-decision-2026"
+              "se-government-ai-authorities-decision-2026",
+              "se-ai-act-assignment-extended-2026"
             ],
-            "note": "The government's assignment of this role runs until 31 December 2026."
+            "note": "The government's assignment of this role runs until 1 September 2027."
           }
         ]
       }
@@ -101419,61 +101473,6 @@
           "gloss": "The Medical Products Agency shall be the market surveillance authority responsible for market surveillance of the high-risk AI systems referred to in Article 6(1) of the AI Regulation"
         },
         {
-          "text": "Uppdraget ska pågå t.o.m. den 31 december 2026.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15",
-          "gloss": "The assignment shall run until 31 December 2026."
-        },
-        {
           "text": "inrätta en regulatorisk sandlåda för AI enligt artikel 57",
           "supports": [
             [
@@ -101499,6 +101498,36 @@
             {
               "text": "PTS ska därutöver",
               "kind": "provision",
+              "gloss": "PTS shall in addition"
+            }
+          ]
+        },
+        {
+          "text": "vara gemensam kontaktpunkt för AI-förordningen enligt artikel 70.2 i förordningen",
+          "gloss": "be the single point of contact for the AI Act under Article 70(2) of the regulation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "PTS ska därutöver",
+              "kind": "definition",
               "gloss": "PTS shall in addition"
             }
           ]
@@ -172713,6 +172742,181 @@
             ]
           ],
           "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "se-ai-act-assignment-extended-2026",
+      "url": "https://www.regeringen.se/contentassets/95f1274db99646b99d344079166d6a6d/forlangd-tid-for-uppdraget-att-vara-nationella-behoriga-myndigheter-enligt-al-forordningen.pdf",
+      "title": "Förlängd tid för uppdraget att vara nationella behöriga myndigheter enligt AI-förordningen",
+      "title_en": "Extended time for the assignment to be national competent authorities under the AI Act",
+      "publisher": "Regeringen",
+      "type": "primary",
+      "published": "2026-12-10",
+      "language": "sv",
+      "origin": "SE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:45:50Z",
+        "sha256": "dfe0e2eb1c2bca483c41a60042c8e9c9018c6d25243d38be2180ad6534b36f52",
+        "text_sha256": "d38f6c043d3d74f22d2ef12adf0c67ea12bd9c6d28daa0f464e992d7cbb1bf16",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Uppdraget ska i stället pågå t.o.m. den 1 september 2027.",
+          "gloss": "The assignment shall instead run until 1 September 2027.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "se-foi-ai-model-evaluation-2026",
+      "url": "https://foi.se/rest-api/report/FOI-R--5787--SE",
+      "title": "DeepSeek: Ändamålsenlighet och tillförlitlighet",
+      "title_en": "DeepSeek: Purposefulness and trustworthiness",
+      "publisher": "Totalförsvarets forskningsinstitut",
+      "type": "primary",
+      "published": "2026-03",
+      "language": "sv",
+      "origin": "SE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:03:05Z",
+        "sha256": "008c32ab220b5ef1f2281afe9fe38f076701320cd50b84d7688286f34466c48b",
+        "text_sha256": "4e73c9e8c25be4782264593560be18bca08c33af7a95c00085751b9aaf3a590d",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Syftet har varit att undersöka om det finns tecken på dold agenda, otillbörlig påverkan eller andra säkerhetsrisker i de svar som genereras av modellerna. Huvudsakligt studieobjekt har varit den kinesiska språkmodellfamiljen DeepSeek och dess olika varianter.",
+          "gloss": "The aim has been to examine whether there are signs of a hidden agenda, undue influence or other security risks in the answers the models generate. The main object of study has been the Chinese language model family DeepSeek and its various variants.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6c521ac4e165c72957c4e545d9f8106"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "I samtliga experiment, om inget annat anges, utvärderas modellen deepseek-r1:671b",
+              "kind": "definition",
+              "gloss": "In all experiments, unless otherwise stated, the model deepseek-r1:671b is evaluated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "se-ncsc-ai-attack-advice-2026",
+      "url": "https://www.ncsc.se/siteassets/publikationer/skydda-dig-mot-ai-forstarkta-angrepp-rek-for-beslutsfattare-och-organisationer.pdf",
+      "title": "Skydda dig mot AI-förstärkta angrepp",
+      "title_en": "Protect yourself against AI-enhanced attacks",
+      "publisher": "Nationellt cybersäkerhetscenter",
+      "type": "primary",
+      "published": "2026-06",
+      "language": "sv",
+      "origin": "SE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:03:06Z",
+        "sha256": "dfdaeab85506b1006e4d734e02df6c648056625a6389ee2067b38fefc1522bda",
+        "text_sha256": "aa2eeae3c7427e4d77f36ac9298b86e9d5705e7a76aedb8a52e30b532c151367",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Skydda hela AI-livscykeln. Säkra AI genom att bygga in säkerhet i varje del av AI-systemet från början.",
+          "gloss": "Protect the whole AI life cycle. Secure AI by building security into every part of the AI system from the start.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-45b427bef7615b509750ff56d58ab8c0"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Rekommendationer för beslutsfattare och organisationer.",
+              "kind": "definition",
+              "gloss": "Recommendations for decision-makers and organisations."
+            }
+          ]
         }
       ]
     }
