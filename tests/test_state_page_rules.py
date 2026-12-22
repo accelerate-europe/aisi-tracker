@@ -78,7 +78,7 @@ WHO_RECORD = {"id": "FR", "name": "France", "eu_member": True, "claims": [{"id":
     {"code": "research", "searched": "Two sites.", "note": "It has two sites.", "citations": {"note": ["s2"]},
      "bodies": [{"id": "b1", "name": "Centre national", "name_en": "National Centre", "short": "CN", "basis": "activity", "claim_id": "c1", "website": "https://cn.example/", "member_id": "m1"}],
      "sector_bodies": [{"id": "b2", "name": "Bank", "basis": "mandate", "note": "It guides banks.", "citations": {"note": ["s6"]}}]},
-    {"code": "enforcement", "bodies": [], "pending_law": {"note": "A bill would name it.", "citations": {"note": ["s3"]}, "named_bodies": [{"name": "Regulator"}, {"name": "Watch", "short": "W"}, {"name": "Court", "body_id": "r3"}, {"name": "Ministry"}, {"name": "Audit"}]}}]},
+    {"code": "enforcement", "bodies": [], "pending_law": {"note": "A bill would name it.", "citations": {"note": ["s3"]}, "named_bodies": [{"name": "Regulator"}, {"name": "Watch", "short": "W"}, {"name": "Court", "body_id": "r3"}, {"name": "Ministry", "body_id": "r2"}, {"name": "Audit"}]}}]},
     "status": "established", "related_bodies": [{"id": f"r{n}", "name": name, "kind": "ai_act_authority"} for n, name in enumerate(("Regulator", "Watch (W)", "Bank", "High Court", "Audit"))]}
 WHO_INSTITUTE = {"short_name": "FRA", "national_partners": {"entries": [{"id": "m1", "relation": "member"}]}, "functions": [{"code": "research", "value": "not_found"}, {"code": "enforcement", "value": "mandate"}]}
 WHO_OFFICE = {"functions": [{"code": "research", "value": "not_found"}, {"code": "enforcement", "value": "activity", "claim_ids": ["e1", "e2"], "newest": "e1"}],
@@ -98,7 +98,7 @@ WHO_PAGE = f"""<main><h3 id="ai-act-authorities">AI Act authorities</h3><div id=
 <p class="who-name" data-body="b2"><span class="fn-mark fn-mandate"></span>Bank <span>Assigned</span></p><div class="who-said">It guides banks.{who_cite("s6")}</div></div><details class="who-checked"><summary>What we checked</summary><p>Two sites.</p></details></td>
 <td data-col="office" data-label="EU AI Office"><span class="who-word">Not found</span></td><td data-col="peer" data-label="AISIs with this role"></td></tr>
 <tr data-code="enforcement"><th>Enforcement</th><td data-col="institute" data-label="FRA"><span class="fn-mark fn-mandate"></span><span class="who-word">Assigned</span><a href="#fn-enforcement">See the evidence</a></td>
-<td data-col="other" data-label="Other national bodies"><div class="who-pending"><span>Pending law</span><p class="who-name">Regulator, Watch (W), Ministry <a href="#ai-act-authorities">and 2 more</a></p> A bill would name it.{who_cite("s3")}</div></td>
+<td data-col="other" data-label="Other national bodies"><div class="who-pending"><span>Pending law</span><p class="who-name">Regulator, Watch (W), Court <a href="#ai-act-authorities">and 2 more</a></p> A bill would name it.{who_cite("s3")}</div></td>
 <td data-col="office" data-label="EU AI Office"><span class="fn-mark fn-activity"></span><span class="who-word">Active</span><p class="who-said">It opened a case.{who_cite("s5")}</p></td>
 <td data-col="peer" data-label="AISIs with this role"></td></tr></tbody></table></div></section></main>"""
 
@@ -116,7 +116,7 @@ WHO_PAGE = f"""<main><h3 id="ai-act-authorities">AI Act authorities</h3><div id=
     ("who-cell", "other", "the cell's own note does not follow"),
     ("Pending law</span>", "Assigned</span>", "the pending law is not told"),
     ('href="#ai-act-authorities"', 'href="#sources"', "the pending law is not told"),  # the others' link leads to their list
-    ("and 2 more", "and 3 more", "the pending law is not told"), (", Ministry", "", "the pending law is not told"),  # the one the list does not have
+    ("and 2 more", "and 3 more", "the pending law is not told"), (", Court", "", "the pending law is not told"),
     ('<h3 id="ai-act-authorities">', "<h3>", "the pending law is not told"),
     (who_cite("s3"), "", "the pending law is not told"),
     (who_cite("s3"), who_cite("s1"), "the pending law is not told"),  # another source
@@ -142,6 +142,13 @@ def test_the_table_of_who_does_what_follows_the_record(old, new, fault):
     assert old in WHO_PAGE
     faults = who_table_faults(BeautifulSoup(WHO_PAGE.replace(old, new, 1) if old else WHO_PAGE, "html.parser"), WHO_RECORD, WHO_INSTITUTE, WHO_OFFICE, WHO_VOCAB)
     assert faults == [] if fault is None else fault in " ".join(faults), faults
+
+
+def test_a_body_left_out_under_a_pending_law_stands_among_the_authorities():
+    from scripts.check_page import who_table_faults
+    lacking = {**WHO_RECORD, "related_bodies": WHO_RECORD["related_bodies"][:4]}  # without Audit, the fifth body named
+    faults = who_table_faults(BeautifulSoup(WHO_PAGE, "html.parser"), lacking, WHO_INSTITUTE, WHO_OFFICE, WHO_VOCAB)
+    assert faults == ["enforcement: under the pending law ['Audit'] are left out, but AI Act authorities does not list them"]
 
 
 def test_a_note_stands_in_its_own_row():

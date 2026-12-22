@@ -17249,16 +17249,16 @@ IN_THE = r"^The |(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|M
 BASIS_WORDS = {"mandate": "Assigned", "activity": "Active", "both": "Active"}
 
 
-def pending_names(record: dict, bodies: list[dict]) -> str:
-    """The names under "Pending law": every body, up to three; of more, those the page's AI Act authorities do not list, then listed ones up to
-    three in all, and how many more stand in that list."""
+def pending_names(record: dict, bodies: list[dict]) -> tuple[str, list[str]]:
+    """The names under "Pending law": every body, or of more than three the record's first three and how many more stand in the page's AI Act
+    authorities; with it, the names left out that this list does not have."""
     full = lambda b: (b.get("name_en") or b["name"]) + (f" ({b['short']})" if b.get("short") and f"({b['short']})" not in b.get("name_en", b["name"]) and b["short"] != b.get("name_en", b["name"]) else "")  # noqa: E731
     closest = (record.get("closest_body") or {}).get("body_id") if record.get("status") == "none_identified" else None
-    acts = [b for b in record.get("related_bodies", []) if b["kind"] == "ai_act_authority" and b["id"] != closest and record.get("eu_member")]
-    listed = [b for b in bodies if b.get("body_id") in {a["id"] for a in acts} or full(b) in map(full, acts)]
-    kept = listed if len(bodies) <= 3 else listed[:max(0, 3 - (len(bodies) - len(listed)))]
-    shown = [full(b) for b in bodies if b not in listed or b in kept]
-    return ", ".join(shown) + (f" and {len(bodies) - len(shown)} more" if len(shown) < len(bodies) else "")
+    acts = [b for b in record.get("related_bodies", []) if b["kind"] == "ai_act_authority" and record.get("eu_member")]
+    shown = bodies[:3] if acts and len(bodies) > 3 else bodies
+    listed = [b for b in acts if b["id"] != closest]
+    lost = [full(b) for b in bodies[len(shown):] if b.get("body_id") not in {a["id"] for a in listed} and full(b) not in map(full, listed)]
+    return ", ".join(map(full, shown)) + (f" and {len(bodies) - len(shown)} more" if len(shown) < len(bodies) else ""), lost
 
 
 def who_table_faults(soup, record: dict, institute: dict | None, office: dict | None, vocab: dict) -> list[str]:
@@ -17356,8 +17356,11 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
             if told != (want := [" ".join(page_currency(n["text"]).split()) for n in (holder or {}).get("function_notes", []) if col in parts and kept and n["code"] == code]):
                 faults.append(f"{code}: the {col}'s notes read {told}, the record {want}")
         pending, named = other.select(".who-pending"), cell.get("pending_law")
+        names, lost = pending_names(record, named["named_bodies"]) if named else ("", [])
+        if lost:
+            faults.append(f"{code}: under the pending law {lost} are left out, but AI Act authorities does not list them")
         if len(pending) != int(bool(named)) or named and (not words(pending[0]).startswith("Pending law") or page_currency(named["note"]) not in words(pending[0]) or sources(pending[0]) != sorted(citation_fields(named, ["note"]))
-                                                          or words(pending[0].select_one(".who-name")) != (names := pending_names(record, named["named_bodies"]))
+                                                          or words(pending[0].select_one(".who-name")) != names
                                                           or [words(a) for a in pending[0].select(".who-name a[href='#ai-act-authorities']")] != re.findall(r"and \d+ more$", names)
                                                           or names.endswith(" more") and not soup.select("h3#ai-act-authorities")):
             faults.append(f"{code}: the pending law is not told as the record has it")

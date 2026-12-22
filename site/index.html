@@ -4177,13 +4177,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     return box;
   }
-  // A law's many bodies (23 Dec 2026): over three, the cell names those that AI Act authorities on the same page does not list,
-  // then listed ones up to three names in all, and a link there gives the number of the others.
+  // A law's many bodies (23 Dec 2026): of more than three, the cell names the record's first three and a link leads to AI Act authorities on the
+  // same page, which lists them all (who_table_faults holds the record to that). A state without that list names every body here.
   function pendingNames(j, bodies) {
-    var closest = j.status === "none_identified" && (j.closest_body || {}).body_id, acts = !j.eu_member ? [] : (j.related_bodies || []).filter(function (x) { return x.kind === "ai_act_authority" && x.id !== closest; });
-    function listed(b) { return acts.some(function (x) { return x.id === b.body_id || fullName(x) === fullName(b); }); }
-    var room = bodies.length > 3 ? Math.max(0, 3 - bodies.filter(function (b) { return !listed(b); }).length) : bodies.length;
-    var shown = bodies.filter(function (b) { return !listed(b) || room-- > 0; }); return { shown: shown, more: bodies.length - shown.length };
+    var list = j.eu_member && (j.related_bodies || []).some(function (x) { return x.kind === "ai_act_authority"; }), shown = list && bodies.length > 3 ? bodies.slice(0, 3) : bodies;
+    return { shown: shown, more: bodies.length - shown.length };
   }
   function whoNational(j, inst, cell, cite) {
     var box = el("div"), sector = cell.sector_bodies || [], pending = cell.pending_law;
