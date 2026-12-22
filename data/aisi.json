@@ -8418,8 +8418,10 @@
               }
             ],
             "source_ids": [
-              "at-dsb-ai-faq"
-            ]
+              "at-dsb-ai-faq",
+              "at-bka-ai-supervision-2026"
+            ],
+            "note": "A draft law sent to public consultation on 16 December 2026, due to take effect mostly on 1 April 2027, would give a new market surveillance authority at RTR responsibility for AI in critical infrastructure, emergency calls and radio equipment, and leave fields such as medical devices, banks and insurers, data protection and the media to the authorities already in charge of them."
           },
           {
             "code": "regulatory_support",
@@ -174816,6 +174818,83 @@
               "gloss": "Quarterly overview of threats"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "at-bka-ai-supervision-2026",
+      "url": "https://www.bundeskanzleramt.gv.at/bundeskanzleramt/nachrichten-der-bundesregierung/2026/12/neue-ki-aufsicht-bei-der-rtr.html",
+      "title": "Neue KI-Aufsicht bei der RTR – klare Regeln für Deepfakes und Chatbots",
+      "title_en": "New AI supervision at RTR: clear rules for deepfakes and chatbots",
+      "publisher": "Bundeskanzleramt",
+      "type": "primary",
+      "language": "de",
+      "origin": "AT",
+      "published": "2026-12-16",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T07:37:00Z",
+        "sha256": "034f1e85c741497df3bc30fb7e1139bb5ee1b2f5756936e08e430bc68bddf1e5",
+        "text_sha256": "4c765775024d8beb9c399150393ff3dec971c8b5a3156c6cd8bd6f5f42161ee9",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Das KI-Durchführungsgesetz geht am 16. Dezember 2026 in Begutachtung.",
+          "gloss": "The AI implementation act goes to public consultation on 16 December 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "eine neue KI-Marktüberwachungsbehörde mit eigenen Aufgaben in den Bereichen KI (künstliche Intelligenz) in kritischer Infrastruktur, bei Notrufen und im Bereich von Funkanlagen bei der Rundfunk und Telekom Regulierungs-GmbH (RTR)",
+          "gloss": "a new AI market surveillance authority with its own tasks for AI (artificial intelligence) in critical infrastructure, in emergency calls and in radio equipment, at the broadcasting and telecoms regulator RTR",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Für Medizinprodukte, Banken und Versicherungen oder Datenschutzfragen sowie KI-Themen im Medienbereich bleiben die bereits zuständigen Behörden verantwortlich. Das Gesetz soll mit 1. April 2027 in Kraft treten, vereinzelte Bestimmungen jedoch erst mit 1. Juli 2027.",
+          "gloss": "For medical devices, banks and insurers, data protection questions and AI matters in the media, the authorities already competent remain responsible. The act is to enter into force on 1 April 2027, but some provisions only on 1 July 2027.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     }
