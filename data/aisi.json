@@ -30448,6 +30448,24 @@
               "closest_body",
               "related_bodies"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en",
+              "ar"
+            ],
+            "places": [
+              "the federal legislation portal",
+              "the Cabinet's site",
+              "the AI office's site",
+              "the government portal",
+              "the Emirates News Agency",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -30458,7 +30476,14 @@
         "ae-morganlewis-2026",
         "r4-ae-mbrsg-aisi-brief",
         "ae-dmo-ai-data-authority-2026",
-        "ae-khaleejtimes-testing-2026"
+        "ae-khaleejtimes-testing-2026",
+        "ae-ai-in-the-ring-2025",
+        "ae-ai-charter-2024",
+        "ae-ai-charter-launch-2024",
+        "ae-csc-ai-security-policy",
+        "ae-ai-council",
+        "ae-cabinet-resolution-14-2019",
+        "ae-wam-federal-ai-use-2026"
       ],
       "related_bodies": [
         {
@@ -30478,7 +30503,8 @@
           "kind": "other",
           "id": "related_bodies-4130419392c35d04ad9188e1a10a392d",
           "source_ids": [
-            "ae-zawya-2026"
+            "ae-zawya-2026",
+            "ae-csc-ai-security-policy"
           ]
         },
         {
@@ -30490,6 +30516,29 @@
           "source_ids": [
             "ae-dmo-ai-data-authority-2026"
           ]
+        },
+        {
+          "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
+          "website": "https://ai.gov.ae/",
+          "role": "It announced a benchmark of how well AI models reflect Emirati culture and values.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ae-ai-in-the-ring-2025",
+            "ae-ai-charter-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af"
+        },
+        {
+          "name": "UAE Council for Artificial Intelligence and Blockchain",
+          "website": "https://ai.gov.ae/ai_council/",
+          "role": "It is tasked with proposing policies for AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "ae-ai-council"
+          ],
+          "kind": "other",
+          "id": "related_bodies-c968915111bb457fa390c5bfca86f917"
         }
       ],
       "next_check": {
@@ -30543,6 +30592,155 @@
           "text": "The press release describes a collaboration to establish the UAE's National AI Test and Validation Lab to provide \"sovereign, independent assessment and certification for AI models, agents, and applications\".",
           "source_ids": [
             "ae-zawya-2026"
+          ]
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-e4881760b84b478680967321d42090a7",
+                "body_id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af",
+                "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "ae-ai-in-the-ring-2025"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-996427b16aab46e1b29d575dd42e77a6",
+                "body_id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af",
+                "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "ae-ai-in-the-ring-2025"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The pages of the AI office, the AI council and the research council, and the federal budget statements; searches for research on AI risks by a federal body.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-c60c5c4224de426c8192c356567fb33f",
+                "body_id": "related_bodies-4130419392c35d04ad9188e1a10a392d",
+                "name": "Cyber Security Council",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-d4877cbbe16243f383fc906d9c21142a",
+                "body_id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af",
+                "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "ae-csc-ai-security-policy",
+              "ae-ai-charter-2024"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "The laws on data protection, media and children's safety online, and the decree-law of December 2026 on the use of AI by federal bodies; searches for a body that enforces rules on AI.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [],
+            "searched": "The Cabinet's decisions of April 2025 and June 2026 and the report on the decree-law of December 2026; searches for a body that supports AI regulators.",
+            "source_ids": []
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The Cyber Security Council's reports and statements; searches for a body that tracks AI risks over time.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The foresight pages of the Ministry of Cabinet Affairs and the publications of the Government Development and the Future Office; searches for scenarios about the future of AI.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-65b500e75dd545df829074eec6ac71fe",
+                "body_id": "related_bodies-c968915111bb457fa390c5bfca86f917",
+                "name": "UAE Council for Artificial Intelligence and Blockchain",
+                "basis": "mandate"
+              }
+            ],
+            "note": "The Artificial Intelligence and Data Authority is not listed because the announcement of June 2026 approved its creation but does not show it at work yet.",
+            "source_ids": [
+              "ae-ai-council",
+              "ae-dmo-ai-data-authority-2026"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The national plan for responding to cyber incidents and the page on the AI security policy; searches for a body that collects AI incidents.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [
+              {
+                "id": "bodies-80237c0e32a849f49a77a2f06e6f845b",
+                "body_id": "related_bodies-ef587708babd5273ab213348c3f527a8",
+                "name": "National AI Test and Validation Lab",
+                "basis": "mandate",
+                "claim_id": "claims-0787bc8094014cfd8121768d05a9dc2a"
+              }
+            ],
+            "source_ids": [
+              "ae-zawya-2026"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The Legislation Lab, set up by a Cabinet resolution of 2019 to handle provisional licences, is not listed because no recent sign of its work on AI was found.",
+            "searched": "The Cabinet resolution of 2019 on the Legislation Lab, the government portal's page on regulatory sandboxes and news of licences; searches for a sandbox for AI at work today.",
+            "source_ids": [
+              "ae-cabinet-resolution-14-2019"
+            ]
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-8e3fca56d2b045be9dfe5a22b79df6b6",
+          "date": "2026-12-08",
+          "text": "The government announced a decree-law on how federal bodies use AI, which does not cover private companies.",
+          "source_ids": [
+            "ae-wam-federal-ai-use-2026"
+          ]
+        },
+        {
+          "id": "national_framework-8cb7cfa32c71481fbec3a7d87215c4de",
+          "date": "2024-07",
+          "text": "The AI office launched a charter, dated July 2024, with principles for developing and using AI.",
+          "source_ids": [
+            "ae-ai-charter-launch-2024",
+            "ae-ai-charter-2024"
           ]
         }
       ]
@@ -140419,6 +140617,24 @@
             ]
           ],
           "accessed": "2026-11-19"
+        },
+        {
+          "text": "Today we approved the establishment of the Artificial Intelligence and Data Authority, the single national body responsible for data, artificial intelligence and digital government in the UAE",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -190667,6 +190883,432 @@
         "retrieved": "2026-12-22T06:48:20Z",
         "sha256": "0ea16305211820a14bf8f662dc9714d5b6981b5edbb3bc373da4ccac1817e303",
         "text_sha256": "18d0b333db4de865acbd4c0bfbc91046a3c2951bbe7675ff73bebf2d586b35cd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ae-ai-in-the-ring-2025",
+      "url": "https://www.zawya.com/en/press-release/research-and-studies/uae-announces-google-gemini-is-now-the-most-culturally-accurate-ai-for-arabs-u74nmd6j",
+      "title": "UAE announces Google Gemini is now the most culturally accurate AI for Arabs",
+      "publisher": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
+      "type": "primary",
+      "language": "en",
+      "origin": "AE",
+      "published": "2025-11-28",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Gemini earned the top ranking following a review of over 400 questions across 7 cultural dimensions and 5,200 generated responses from 11 major language models.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-e4881760b84b478680967321d42090a7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Remote Work Applications Office announced that Google Gemini has ranked first in the “AI in the Ring” Index"
+            }
+          ]
+        },
+        {
+          "text": "the world’s first benchmark designed to evaluate how effectively AI language models reflect Emirati culture, dialects, traditions, and national values",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-996427b16aab46e1b29d575dd42e77a6"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Remote Work Applications Office announced that Google Gemini has ranked first in the “AI in the Ring” Index"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:48:21Z",
+        "sha256": "ad926db9fa7492bc56c863e1804b8673d08b2b744b9d05e700105d5b2f666f21",
+        "text_sha256": "ac1f9fe255cfac32e68d7e54909c0f461fb6280a474cae7aacf7b2d1165b0a69",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ae-ai-charter-2024",
+      "url": "https://ai.gov.ae/wp-content/uploads/2024/07/UAEAI-Methaq-EN2-3.pdf",
+      "title": "The UAE Charter for the Development & Use of Artificial Intelligence",
+      "publisher": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
+      "type": "primary",
+      "language": "en",
+      "origin": "AE",
+      "published": "2024-07",
+      "archive_url": "https://web.archive.org/web/20250728014103if_/https://ai.gov.ae/wp-content/uploads/2024/07/UAEAI-Methaq-EN2-3.pdf",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "charter for the development and use of AI serves as a guiding framework to protect the rights of the UAE community in the development or use of AI solutions and technologies.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4877cbbe16243f383fc906d9c21142a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "source_id": "ae-ai-charter-launch-2024",
+              "text": "Remote Work Applications Office has launched the Charter for the Development and Use of Artificial Intelligence in the UAE"
+            }
+          ]
+        },
+        {
+          "text": "July 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-8cb7cfa32c71481fbec3a7d87215c4de"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:48:22Z",
+        "sha256": "2f1de5776449748a91964cd5b061f88b36265ba0be8a5d7a91120e27a6908c1c",
+        "text_sha256": "9a4833e4fc1f917f7f639764d5c4ecbbe878867f4d9eaa57d83cc95aed39b200",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ae-ai-charter-launch-2024",
+      "url": "https://www.zawya.com/en/press-release/government-news/the-artificial-intelligence-office-launches-the-uae-charter-for-the-development-and-use-of-artificial-intelligence-imnh2q6o",
+      "title": "The Artificial Intelligence Office launches the UAE Charter for the Development and Use of Artificial Intelligence",
+      "publisher": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
+      "type": "primary",
+      "language": "en",
+      "origin": "AE",
+      "published": "2024-07-30",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Remote Work Applications Office has launched the Charter for the Development and Use of Artificial Intelligence in the UAE",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-8cb7cfa32c71481fbec3a7d87215c4de"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The principles of the charter include importance of safety and fairness to provide an equitable environment for society."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:50:47Z",
+        "sha256": "bee2cb271bfda11ad754665f4604d988f375b64d3edceee118411af3e51de338",
+        "text_sha256": "c96be5064c428ed7fd99c1659710d0e5556073287e0bcad80ad7e2d7a5ab432b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ae-csc-ai-security-policy",
+      "url": "https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/cyber-activities/The-National-Cyber-Security-Policy-for-Artificial-Intelligence",
+      "title": "The National Cyber Security Policy for Artificial Intelligence",
+      "publisher": "Government of the United Arab Emirates",
+      "type": "primary",
+      "language": "en",
+      "origin": "AE",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The National Artificial Intelligence Security Policy defines minimum security requirements for adoption of AI in the UAE.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c60c5c4224de426c8192c356567fb33f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "The Cyber Security Council has established this policy to enhance cyber security in artificial intelligence"
+            },
+            {
+              "kind": "definition",
+              "text": "enhance the security posture of organisations and individuals within the UAE using artificial intelligence."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:48:21Z",
+        "sha256": "57c9569fd5cfb6c0d6529466d5f6c17aba62292c28f02da6369d11ba2530236e",
+        "text_sha256": "75573078beda21f47c2289e0664c00711e220f0b1723492e154e0a88edd52ad7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ae-ai-council",
+      "url": "https://ai.gov.ae/ai_council/",
+      "title": "AI Council",
+      "publisher": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
+      "type": "primary",
+      "language": "en",
+      "origin": "AE",
+      "archive_url": "https://web.archive.org/web/20261217040723/https://ai.gov.ae/ai_council/",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "UAE Council for Artificial Intelligence and Blockchain is tasked with proposing policies to create an A.I.-friendly ecosystem; to advance research in the sector; and to promote collaboration between the public and private sectors",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-65b500e75dd545df829074eec6ac71fe"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c968915111bb457fa390c5bfca86f917"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:48:23Z",
+        "sha256": "9ecedc71009628e00d90a20314f9619cdf1092597c00ce77657adf4856c0249b",
+        "text_sha256": "4d833893cdf6ffcb4acca2d5f19d3bd67783440c65c6413ec5a114434f8c877e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ae-cabinet-resolution-14-2019",
+      "url": "https://uaelegislation.gov.ae/en/legislations/2557/download",
+      "title": "Cabinet Resolution No. (14) of 2019 Organizing the Issuance of Temporary Licenses for Innovative Future Projects",
+      "publisher": "General Secretariat of the Cabinet",
+      "type": "primary",
+      "language": "en",
+      "origin": "AE",
+      "published": "2019-01-29",
+      "archive_url": "https://web.archive.org/web/20250607014625if_/https://uaelegislation.gov.ae/en/legislations/2557/download",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Any project that is applied with modern technologies of a future character or using artificial intelligence tools, and for which there is no organized legislation in the state.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Cabinet Resolution No. (14) of 2019 Organizing the Issuance of Temporary Licenses for Innovative Future Projects"
+            },
+            {
+              "kind": "definition",
+              "text": "Laboratory established under this Resolution to exercise the functions specified therein."
+            }
+          ]
+        },
+        {
+          "text": "Applications for provisional licensing of innovative projects shall be submitted to the Legislation Lab in accordance with the mechanisms it specifies.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:48:42Z",
+        "sha256": "5746152f697be3b48141fab8534fecceffd84d79ece48e75ee58496cc80b2c37",
+        "text_sha256": "8b7471bc04c1652b48e4f5fa3e92ab0798406cdee63d5096eb9b2d4b384ecb2b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ae-wam-federal-ai-use-2026",
+      "url": "https://www.wam.ae/en/article/c3ncxte-uae-government-issues-federal-decree-law",
+      "title": "UAE Government issues Federal Decree-Law regulating use of artificial intelligence systems by federal entities",
+      "publisher": "Emirates News Agency",
+      "type": "primary",
+      "language": "en",
+      "origin": "AE",
+      "published": "2026-12-08",
+      "archive_url": "https://web.archive.org/web/20261209105542/https://www.wam.ae/en/article/c3ncxte-uae-government-issues-federal-decree-law",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Decree-Law does not apply to the use of AI systems by private sector establishments and by establishments in free zones or financial free zones.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-8e3fca56d2b045be9dfe5a22b79df6b6"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "UAE Government issues Federal Decree-Law regulating use of artificial intelligence systems by federal entities"
+            },
+            {
+              "kind": "definition",
+              "text": "The Decree-Law applies to the use of AI systems by federal entities, their committees, and entities and persons entrusted with tasks relating to government functions and operations."
+            }
+          ]
+        },
+        {
+          "text": "DUBAI, 8th December, 2026 (WAM)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-8e3fca56d2b045be9dfe5a22b79df6b6"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:50:48Z",
+        "sha256": "bb8228286396dcbe884ed976e633a21201b02253b0e206b2156566b4755b09ef",
+        "text_sha256": "8afcf257a6fdc75ec6702b4ea92dd7bbcb7f23fdc920dbaa8f16a49d09e5790b",
         "text_scheme": 1
       }
     }
