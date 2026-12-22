@@ -18154,7 +18154,8 @@
             "cn-ciss-fuying-2025",
             "cn-ciss-frontier-dialogue-2026",
             "cn-tsinghua-aiig-2026",
-            "cn-zhejiang-government-support-2026"
+            "cn-zhejiang-government-support-2026",
+            "cn-cnaisda-home-r5"
           ],
           "id": "related_bodies-1bd7b9d42ab55f11b3c6c1b1e532ba59"
         },
@@ -18166,7 +18167,9 @@
           "kind": "other",
           "id": "related_bodies-0cf0cda18aa35b519b753c2ba2d7eb70",
           "source_ids": [
-            "cn-chinai-caict-2026"
+            "cn-chinai-caict-2026",
+            "cn-caict-benchmark-2026-q3",
+            "cn-caict-frontier-slides-2026"
           ]
         },
         {
@@ -18176,7 +18179,9 @@
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
-            "cn-tc260-framework-3"
+            "cn-tc260-framework-3",
+            "cn-tc260-003-2024",
+            "cn-tc260-organisation"
           ],
           "id": "related_bodies-e2aefc7076215ddcbc1ec67accbd93c8"
         },
@@ -18188,8 +18193,165 @@
           "kind": "other",
           "id": "related_bodies-bd0a2c105d755699a024f1d5438c2be0",
           "source_ids": [
-            "cn-carnegie-2025"
+            "cn-carnegie-2025",
+            "cn-cac-order-21-2026",
+            "cn-cac-labelling-action-2026"
           ]
+        },
+        {
+          "name": "国家计算机网络应急技术处理协调中心",
+          "name_en": "National Computer Network Emergency Response Technical Team/Coordination Center of China",
+          "website": "https://www.cert.org.cn/",
+          "role": "It organised a test in which 2,467 people looked for security flaws in 54 Chinese AI products.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-cncert-crowd-test-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-094aadfb289f47df9c6d3410c91cb975"
+        },
+        {
+          "name": "国家工业信息安全发展研究中心",
+          "name_en": "China Industrial Control Systems Cyber Emergency Response Team",
+          "website": "https://www.cics-cert.org.cn/",
+          "role": "It tested the safety of eight Chinese large models, together with the National Interdisciplinary Research Center for Engineering Physics (国家工程物理交叉科学研究中心).",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-cics-cert-model-test-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-0037d7fe494f40b7a5feaa5c0053af1e"
+        },
+        {
+          "name": "中国电子技术标准化研究院",
+          "name_en": "China Electronics Standardization Institute",
+          "website": "https://www.cesi.cn/",
+          "role": "It led the work on a series of standards for connecting AI agents and is developing tools to evaluate them.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-samr-agents-standards-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-d623627e0fc54afa95ea3678b86f089f"
+        },
+        {
+          "name": "中国网络安全审查认证和市场监管大数据中心",
+          "name_en": "China Cybersecurity Review, Certification and Market Regulation Big Data Center",
+          "website": "https://www.isccc.gov.cn/",
+          "role": "It certifies AI agents and IT products with AI capabilities.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-ccrc-ai-certification-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-1416da451cb94d8b911440674c1bca79"
+        },
+        {
+          "name": "国家自然科学基金委员会",
+          "name_en": "National Natural Science Foundation of China",
+          "website": "https://www.nsfc.gov.cn/",
+          "role": "It opened a call for special research projects on AI safety.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-nsfc-ai-safety-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-a1f7accc55e0429eb9dfe238181de620"
+        },
+        {
+          "name": "工业和信息化部人工智能标准化技术委员会",
+          "name_en": "AI Standardization Technical Committee of the Ministry of Industry and Information Technology",
+          "role": "It is responsible for industry standards on AI, including testing, large models and AI risks.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-miit-tc1-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-54cde05f698e486b9bf179c21f9c5034"
+        },
+        {
+          "name": "国家市场监督管理总局",
+          "name_en": "State Administration for Market Regulation",
+          "website": "https://www.samr.gov.cn/",
+          "role": "It issued, with the Standardization Administration, the national standard on labelling AI-made content.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-gb-45438-2025",
+            "cn-cac-order-21-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-51ab3c353c3e4f4b9b2d43baf03d07a2"
+        },
+        {
+          "name": "国家标准化管理委员会",
+          "name_en": "Standardization Administration of China",
+          "website": "https://www.sac.gov.cn/",
+          "role": "It issued, with the State Administration for Market Regulation, the national standard on labelling AI-made content.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-gb-45438-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-9523bf6cb6c44bc880b95eba5a362c2d"
+        },
+        {
+          "name": "工业和信息化部",
+          "name_en": "Ministry of Industry and Information Technology",
+          "website": "https://www.miit.gov.cn/",
+          "role": "It is one of the departments tasked with acting against providers who break the rules on AI for lasting emotional interaction.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-cac-order-21-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-e83a573ec28a43b894444b10cee2ef72"
+        },
+        {
+          "name": "公安部",
+          "name_en": "Ministry of Public Security",
+          "website": "https://www.mps.gov.cn/",
+          "role": "It is one of the departments tasked with acting against providers who break the rules on AI for lasting emotional interaction.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-cac-order-21-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-f151989cf2d54085b88a86dce48e0dab"
+        },
+        {
+          "name": "国家发展和改革委员会",
+          "name_en": "National Development and Reform Commission",
+          "website": "https://www.ndrc.gov.cn/",
+          "role": "It is one of the departments tasked with acting against providers who break the rules on AI for lasting emotional interaction.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-cac-order-21-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-72ebbb25eda44fd58d95d744c3860229"
+        },
+        {
+          "name": "中国工程院",
+          "name_en": "Chinese Academy of Engineering",
+          "website": "https://www.cae.cn/",
+          "role": "With a research centre on technology strategy, it published a list of AI technologies that may become important in the next 5 to 10 years.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-cae-emerging-ai-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-f2e5e2592c0047b59705b27e065784bc"
+        },
+        {
+          "name": "国家科技伦理委员会人工智能伦理分委员会",
+          "name_en": "AI Ethics Sub-committee of the National Science and Technology Ethics Committee",
+          "role": "It was set up to study major questions such as the ethics of AI and to advise on decisions.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "cn-most-ai-ethics-reply-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-4f545f2503f8478d873d0c79fdf83cab"
         }
       ],
       "next_check": {
@@ -18441,7 +18603,27 @@
           "cn-tsinghua-aiig-2026",
           "cn-tc260-framework-3"
         ],
-        "governance_note": "TC260's AI Safety Governance Framework 3.0, retrieved from the CAC website, recommends national standards and risk classification by sector regulators. Tsinghua documents the research network, while a government-hosted account reports support for its formation with unclear chronology. None of these retrieved texts assigns the network a qualifying national institute role."
+        "governance_note": "TC260's AI Safety Governance Framework 3.0, retrieved from the CAC website, recommends national standards and risk classification by sector regulators. Tsinghua documents the research network, while a government-hosted account reports support for its formation with unclear chronology. None of these retrieved texts assigns the network a qualifying national institute role.",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en",
+              "zh"
+            ],
+            "places": [
+              "the government's portal",
+              "the Cyberspace Administration's site",
+              "TC260's site",
+              "the ministries' sites",
+              "the state institutes' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "cn-ciss-fuying-2025",
@@ -18454,7 +18636,26 @@
         "cn-ciss-frontier-dialogue-2026",
         "cn-zhejiang-government-support-2026",
         "cn-cnaisda-home-r5",
-        "cn-r6-ndrc-research-commentary"
+        "cn-r6-ndrc-research-commentary",
+        "cn-cac-order-21-2026",
+        "cn-cac-labelling-action-2026",
+        "cn-ai-labelling-measures-2025",
+        "cn-caict-benchmark-2026-q3",
+        "cn-caict-frontier-slides-2026",
+        "cn-cncert-crowd-test-2026",
+        "cn-cics-cert-model-test-2026",
+        "cn-samr-agents-standards-2026",
+        "cn-ccrc-ai-certification-2026",
+        "cn-tc260-003-2024",
+        "cn-tc260-organisation",
+        "cn-miit-tc1-2024",
+        "cn-gb-45438-2025",
+        "cn-nsfc-ai-safety-2026",
+        "cn-cae-emerging-ai-2025",
+        "cn-most-ai-ethics-reply-2024",
+        "cn-ndrc-ai-law-2026",
+        "cn-cybersecurity-law-amendment-2025",
+        "cn-cac-generative-ai-measures-2023"
       ],
       "notes": "CnAISDA, a network of research institutions, does research on evaluating the safety of frontier AI, and a text published by the Zhejiang Provincial Economic Information Centre reports government support for its formation. We found no government text that names it as China's AI safety institute.",
       "region": {
@@ -18505,6 +18706,351 @@
           "text": "CnAISDA says it conducts and supports research on \"all aspects of AI safety, from theoretical foundations to testing methods, audits, governance and social impacts\".",
           "source_ids": [
             "cn-cnaisda-home-r5"
+          ]
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-e55348e2ecef44f7a25155e2e1a99576",
+                "body_id": "related_bodies-0cf0cda18aa35b519b753c2ba2d7eb70",
+                "name": "China Academy of Information and Communications Technology (CAICT)",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-32600dbedd4448d09594445fd79d393a",
+                "body_id": "related_bodies-094aadfb289f47df9c6d3410c91cb975",
+                "name": "国家计算机网络应急技术处理协调中心",
+                "basis": "activity",
+                "name_en": "National Computer Network Emergency Response Technical Team/Coordination Center of China",
+                "short": "CNCERT/CC"
+              },
+              {
+                "id": "bodies-c60e7172df6a4fb6a783b4fafdda261b",
+                "body_id": "related_bodies-0037d7fe494f40b7a5feaa5c0053af1e",
+                "name": "国家工业信息安全发展研究中心",
+                "basis": "activity",
+                "name_en": "China Industrial Control Systems Cyber Emergency Response Team",
+                "short": "CICS-CERT"
+              }
+            ],
+            "source_ids": [
+              "cn-caict-benchmark-2026-q3",
+              "cn-cncert-crowd-test-2026",
+              "cn-cics-cert-model-test-2026"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-754b5760c9ab45a0b5033a4db5ca8e40",
+                "body_id": "related_bodies-0cf0cda18aa35b519b753c2ba2d7eb70",
+                "name": "China Academy of Information and Communications Technology (CAICT)",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-355a39360ef64f08accf05d4d783f01e",
+                "body_id": "related_bodies-1416da451cb94d8b911440674c1bca79",
+                "name": "中国网络安全审查认证和市场监管大数据中心",
+                "basis": "activity",
+                "name_en": "China Cybersecurity Review, Certification and Market Regulation Big Data Center",
+                "short": "CCRC"
+              },
+              {
+                "id": "bodies-b8899ad7204e4cc4a6492b68dda22f51",
+                "body_id": "related_bodies-e2aefc7076215ddcbc1ec67accbd93c8",
+                "name": "TC260",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-5a483b00975149d7b39320950a9805db",
+                "body_id": "related_bodies-d623627e0fc54afa95ea3678b86f089f",
+                "name": "中国电子技术标准化研究院",
+                "basis": "activity",
+                "name_en": "China Electronics Standardization Institute",
+                "short": "CESI"
+              }
+            ],
+            "source_ids": [
+              "cn-caict-frontier-slides-2026",
+              "cn-ccrc-ai-certification-2026",
+              "cn-tc260-003-2024",
+              "cn-samr-agents-standards-2026"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-88ca8aef5ca64c1fa861215624759705",
+                "body_id": "related_bodies-a1f7accc55e0429eb9dfe238181de620",
+                "name": "国家自然科学基金委员会",
+                "basis": "activity",
+                "name_en": "National Natural Science Foundation of China",
+                "short": "NSFC"
+              },
+              {
+                "id": "bodies-e873d5eb739e4d9b8d9f66ad102f3d5f",
+                "body_id": "related_bodies-1bd7b9d42ab55f11b3c6c1b1e532ba59",
+                "name": "China AI Safety and Development Association (CnAISDA)",
+                "basis": "mandate",
+                "claim_id": "claims-a8350d8c00694e07854dd48af9c2396c"
+              }
+            ],
+            "source_ids": [
+              "cn-nsfc-ai-safety-2026",
+              "cn-cnaisda-home-r5"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-fb0eee8abce24a44a0424f896ce9c45c",
+                "body_id": "related_bodies-e2aefc7076215ddcbc1ec67accbd93c8",
+                "name": "TC260",
+                "basis": "both"
+              },
+              {
+                "id": "bodies-136d78767f4a4464847aef5f22356167",
+                "body_id": "related_bodies-1416da451cb94d8b911440674c1bca79",
+                "name": "中国网络安全审查认证和市场监管大数据中心",
+                "basis": "activity",
+                "name_en": "China Cybersecurity Review, Certification and Market Regulation Big Data Center",
+                "short": "CCRC"
+              },
+              {
+                "id": "bodies-1c930d3f8a9b486998ac507a37c38b68",
+                "body_id": "related_bodies-d623627e0fc54afa95ea3678b86f089f",
+                "name": "中国电子技术标准化研究院",
+                "basis": "activity",
+                "name_en": "China Electronics Standardization Institute",
+                "short": "CESI"
+              },
+              {
+                "id": "bodies-ed5e5a38a01243928c1ec3e99487a24e",
+                "body_id": "related_bodies-54cde05f698e486b9bf179c21f9c5034",
+                "name": "工业和信息化部人工智能标准化技术委员会",
+                "basis": "mandate",
+                "name_en": "AI Standardization Technical Committee of the Ministry of Industry and Information Technology",
+                "short": "MIIT/TC1"
+              },
+              {
+                "id": "bodies-04ece2ec99db4e4da59593a52c640066",
+                "body_id": "related_bodies-51ab3c353c3e4f4b9b2d43baf03d07a2",
+                "name": "国家市场监督管理总局",
+                "basis": "activity",
+                "name_en": "State Administration for Market Regulation",
+                "short": "SAMR"
+              },
+              {
+                "id": "bodies-5dc4d1f9ef9f4fceb54ca63587cd32d1",
+                "body_id": "related_bodies-9523bf6cb6c44bc880b95eba5a362c2d",
+                "name": "国家标准化管理委员会",
+                "basis": "activity",
+                "name_en": "Standardization Administration of China",
+                "short": "SAC"
+              }
+            ],
+            "source_ids": [
+              "cn-tc260-organisation",
+              "cn-tc260-003-2024",
+              "cn-ccrc-ai-certification-2026",
+              "cn-samr-agents-standards-2026",
+              "cn-miit-tc1-2024",
+              "cn-gb-45438-2025"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-6c1a2c9aaf8446e69db0d90d516cab67",
+                "body_id": "related_bodies-bd0a2c105d755699a024f1d5438c2be0",
+                "name": "Cyberspace Administration of China (CAC)",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-417ab9588703450d965e72dee54e46ba",
+                "body_id": "related_bodies-e83a573ec28a43b894444b10cee2ef72",
+                "name": "工业和信息化部",
+                "basis": "mandate",
+                "name_en": "Ministry of Industry and Information Technology",
+                "short": "MIIT"
+              },
+              {
+                "id": "bodies-c16e45ba241045bcb9529c12a8b98556",
+                "body_id": "related_bodies-f151989cf2d54085b88a86dce48e0dab",
+                "name": "公安部",
+                "basis": "mandate",
+                "name_en": "Ministry of Public Security",
+                "short": "MPS"
+              },
+              {
+                "id": "bodies-c48a8b079f0b48fbac883a5c38f6bfd2",
+                "body_id": "related_bodies-72ebbb25eda44fd58d95d744c3860229",
+                "name": "国家发展和改革委员会",
+                "basis": "mandate",
+                "name_en": "National Development and Reform Commission",
+                "short": "NDRC"
+              },
+              {
+                "id": "bodies-19e80dc013c9410da3dc95b6f8af45c7",
+                "body_id": "related_bodies-51ab3c353c3e4f4b9b2d43baf03d07a2",
+                "name": "国家市场监督管理总局",
+                "basis": "mandate",
+                "name_en": "State Administration for Market Regulation",
+                "short": "SAMR"
+              }
+            ],
+            "source_ids": [
+              "cn-cac-order-21-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-2e08b5d236e04cbbb8743a2106cd430e",
+                "body_id": "related_bodies-bd0a2c105d755699a024f1d5438c2be0",
+                "name": "Cyberspace Administration of China (CAC)",
+                "basis": "both"
+              },
+              {
+                "id": "bodies-247ab59fbad44d60ab0278974fcb2192",
+                "body_id": "related_bodies-e2aefc7076215ddcbc1ec67accbd93c8",
+                "name": "TC260",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "cn-cac-order-21-2026",
+              "cn-cac-labelling-action-2026",
+              "cn-tc260-003-2024"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-7187fb3c5a35448cbdf01fec138360f8",
+                "body_id": "related_bodies-0cf0cda18aa35b519b753c2ba2d7eb70",
+                "name": "China Academy of Information and Communications Technology (CAICT)",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "cn-caict-frontier-slides-2026"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [
+              {
+                "id": "bodies-c4f77d4070f648cb874bb5353f70f165",
+                "body_id": "related_bodies-f2e5e2592c0047b59705b27e065784bc",
+                "name": "中国工程院",
+                "basis": "activity",
+                "name_en": "Chinese Academy of Engineering",
+                "short": "CAE"
+              }
+            ],
+            "source_ids": [
+              "cn-cae-emerging-ai-2025"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-00a57b04dbab47e5987e574f69074c35",
+                "body_id": "related_bodies-4f545f2503f8478d873d0c79fdf83cab",
+                "name": "国家科技伦理委员会人工智能伦理分委员会",
+                "basis": "mandate",
+                "name_en": "AI Ethics Sub-committee of the National Science and Technology Ethics Committee"
+              }
+            ],
+            "source_ids": [
+              "cn-most-ai-ethics-reply-2024"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "CAICT's database of vulnerabilities in AI products, the rules on reporting cyber security incidents and the State Council's opinions on the \"AI+\" action; searches for a body that collects AI incidents.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [
+              {
+                "id": "bodies-85eb1fefcfda4b42881cc95ae19295c7",
+                "body_id": "related_bodies-1416da451cb94d8b911440674c1bca79",
+                "name": "中国网络安全审查认证和市场监管大数据中心",
+                "basis": "activity",
+                "name_en": "China Cybersecurity Review, Certification and Market Regulation Big Data Center",
+                "short": "CCRC"
+              }
+            ],
+            "source_ids": [
+              "cn-ccrc-ai-certification-2026"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The Cyberspace Administration of China is not listed because the rules of April 2026 have it promote the building of an AI sandbox platform, not run one.",
+            "searched": "The rules of April 2026, the planning commission's press conference of November 2026 and TC260's framework on AI safety; searches for a sandbox platform for AI at work today.",
+            "source_ids": [
+              "cn-cac-order-21-2026"
+            ]
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-70b495c4e25148c090734d9820d8ebe4",
+          "date": "2026-11-03",
+          "text": "The National Development and Reform Commission said that work on a basic and comprehensive AI law would be sped up during the 15th Five-Year Plan.",
+          "source_ids": [
+            "cn-ndrc-ai-law-2026"
+          ]
+        },
+        {
+          "id": "national_framework-e6ee5a216a014cd8a76a01adcd10dbb8",
+          "date": "2026-07-15",
+          "text": "Rules took effect for AI services that offer lasting emotional interaction, such as companionship; providers can be fined.",
+          "source_ids": [
+            "cn-cac-order-21-2026"
+          ]
+        },
+        {
+          "id": "national_framework-36991262160a481e84b5b1bf452ad645",
+          "date": "2026-01-01",
+          "text": "An amendment to the Cybersecurity Law took effect: the state is to improve ethics rules for AI and strengthen risk monitoring.",
+          "source_ids": [
+            "cn-cybersecurity-law-amendment-2025"
+          ]
+        },
+        {
+          "id": "national_framework-ff5740b1aa2147f396b3ebaf9495c3fc",
+          "date": "2025-09-01",
+          "text": "Rules took effect on labelling content made by AI, with labels that users can notice in the cases they set out.",
+          "source_ids": [
+            "cn-ai-labelling-measures-2025"
+          ]
+        },
+        {
+          "id": "national_framework-184487e71c1b4d39845330d4ea9c8d66",
+          "date": "2023-08-15",
+          "text": "Interim rules took effect for generative AI services offered to the public.",
+          "source_ids": [
+            "cn-cac-generative-ai-measures-2023"
           ]
         }
       ]
@@ -192872,6 +193418,1427 @@
         "retrieved": "2026-12-22T07:19:03Z",
         "sha256": "bbe9ea1d8558375004f6e887b75d0e03b0c7f329b65052d002ce48c746989aa5",
         "text_sha256": "cba40ae6e6645afa257e252c1aea6102401c95dd47229da076fcda4a3bfb306e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-cac-order-21-2026",
+      "url": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+      "title": "人工智能拟人化互动服务管理暂行办法",
+      "publisher": "Cyberspace Administration of China",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2026-04-10",
+      "title_en": "Interim Measures for the Administration of Human-like Interactive AI Services",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "拟人化互动服务提供者违反本办法规定的，由网信、发展改革、工业和信息化、公安等部门依照有关法律、行政法规的规定处理、处罚",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-6c1a2c9aaf8446e69db0d90d516cab67"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-417ab9588703450d965e72dee54e46ba"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e83a573ec28a43b894444b10cee2ef72"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c16e45ba241045bcb9529c12a8b98556"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f151989cf2d54085b88a86dce48e0dab"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c48a8b079f0b48fbac883a5c38f6bfd2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-72ebbb25eda44fd58d95d744c3860229"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Providers of human-like interactive services that breach these Measures are dealt with and penalised by the cyberspace, development and reform, industry and information technology, public security and other departments under the relevant laws and administrative regulations",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "提供模拟自然人人格特征、思维模式和沟通风格的持续性的情感互动服务",
+              "gloss": "services of continuing emotional interaction that imitate the personality, ways of thinking and communication style of a natural person"
+            }
+          ]
+        },
+        {
+          "text": "国务院发展改革、工业和信息化、公安、市场监管、新闻出版等有关部门依据各自职责负责拟人化互动服务相关监督管理工作。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-19e80dc013c9410da3dc95b6f8af45c7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The State Council's departments for development and reform, industry and information technology, public security, market regulation, press and publication and others are responsible, each within its duties, for the supervision of human-like interactive services.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "提供模拟自然人人格特征、思维模式和沟通风格的持续性的情感互动服务",
+              "gloss": "services of continuing emotional interaction that imitate the personality, ways of thinking and communication style of a natural person"
+            }
+          ]
+        },
+        {
+          "text": "国家网信部门负责统筹协调全国拟人化互动服务的治理和相关监督管理工作",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-2e08b5d236e04cbbb8743a2106cd430e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The national cyberspace department is responsible for the overall coordination of the governance of human-like interactive services nationwide and of the related supervision"
+        },
+        {
+          "text": "国家网信部门会同有关部门指导推动人工智能沙箱安全服务平台建设，鼓励拟人化互动服务提供者接入沙箱平台进行技术创新、安全测试，促进拟人化互动服务安全有序发展。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The national cyberspace department, together with the departments concerned, guides and promotes the building of an AI sandbox safety service platform, and encourages providers of human-like interactive services to join the platform for technical innovation and safety testing, so that these services develop safely and in good order."
+        },
+        {
+          "text": "拒不改正或者情节严重的，责令停止提供相关服务，可以并处一万元以上十万元以下罚款",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e6ee5a216a014cd8a76a01adcd10dbb8"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Where they refuse to correct or the case is serious, they are ordered to stop providing the services and may also be fined 10,000 to 100,000 yuan",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "提供的情感照护、陪伴、支持等互动服务",
+              "gloss": "interactive services such as emotional care, companionship and support"
+            }
+          ]
+        },
+        {
+          "text": "本办法自2026年7月15日起施行。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e6ee5a216a014cd8a76a01adcd10dbb8"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "These Measures take effect on 15 July 2026."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:08Z",
+        "sha256": "24cd9922b4490808c2500b3105a3f7817d7572d111aa790ab174b8f45d4e47db",
+        "text_sha256": "54b3792b20d821795c779f32d1ee3f5b07bbdb816f669585f3914f1adde2dbc7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-cac-labelling-action-2026",
+      "url": "https://www.cac.gov.cn/2026-04/28/c_1779119736411711.htm",
+      "title": "网信部门依法查处“剪映”App等生成合成内容标识违法问题网站平台",
+      "publisher": "Cyberspace Administration of China",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2026-04-28",
+      "title_en": "Cyberspace authorities act against apps and websites that break the rules on labelling AI-made content",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "国家互联网信息办公室指导属地互联网信息办公室，依法对上述网站平台采取约谈、责令改正、警告、从严处理责任人等处置处罚措施。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-2e08b5d236e04cbbb8743a2106cd430e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The Cyberspace Administration of China directed the local cyberspace offices to take measures against these websites and platforms under the law, such as summoning them, ordering corrections, issuing warnings and dealing strictly with those responsible."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:03Z",
+        "sha256": "a007fc6d3880c05f59bc00832470fbeb178913dfee21bf36c59c11e313ba992b",
+        "text_sha256": "95f019ae704b60afa1a617b98ddeeacf3958deb2b39587e34d7bb72b9f08478a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-ai-labelling-measures-2025",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202503/content_7014286.htm",
+      "title": "人工智能生成合成内容标识办法",
+      "publisher": "Government of China",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2025-03-07",
+      "title_en": "Measures for Labelling AI-Generated and Synthetic Content",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "应当按照下列要求对生成合成内容添加显式标识",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ff5740b1aa2147f396b3ebaf9495c3fc"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "must add explicit labels to generated and synthetic content in line with the following requirements"
+        },
+        {
+          "text": "本办法自2025年9月1日起施行。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ff5740b1aa2147f396b3ebaf9495c3fc"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "These Measures take effect on 1 September 2025."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:08Z",
+        "sha256": "0c0d1d32be9f69843088b0ad2664734b401485166bd04bdfdf35d42d9b77b84a",
+        "text_sha256": "95572d816401303b5b18b5dac0935a02612db7ed330ac34d7234c367df221c52",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-caict-benchmark-2026-q3",
+      "url": "https://aihub.caict.ac.cn/docs/PdvNPVDt33Fm",
+      "title": "AI Safety Benchmark大模型迎合谄媚风险测试2026 Q3版结果发布",
+      "publisher": "China Academy of Information and Communications Technology",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2026",
+      "title_en": "AI Safety Benchmark: results of the 2026 Q3 test of large models for sycophancy",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "中国信息通信研究院（简称“中国信通院”）组织开展AI Safety Benchmark 2026 Q3大模型迎合谄媚风险测试",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-e55348e2ecef44f7a25155e2e1a99576"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The China Academy of Information and Communications Technology (CAICT) organised and carried out the AI Safety Benchmark 2026 Q3 test of large models for the risk of sycophancy"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:09Z",
+        "sha256": "c48012a0a5eb7acf21ef20b0af64f6bbb20a3f54b511cb0b64a98387f089fe99",
+        "text_sha256": "43894b9df35710e49fab3bd2fe3dbfaada1bb5057d2b7ecd2759cb562fceaac4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-caict-frontier-slides-2026",
+      "url": "https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2026/0907/Documents/6-Shilin-%e5%89%8d%e6%b2%bf%e6%a8%a1%e5%9e%8b%e5%ae%89%e5%85%a8%e9%a3%8e%e9%99%a9%e8%af%84%e6%b5%8b%e5%88%86%e6%9e%90-0907%282%29.pdf",
+      "title": "前沿模型安全风险评测分析",
+      "publisher": "China Academy of Information and Communications Technology",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2026-09",
+      "title_en": "Analysis of safety risk evaluations of frontier models",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "2026年2月升级发布AI Safety Benchmark 2.0，面向对抗安全、幻觉、代码安全、智能体安全等风险季度化开展10期专题测评",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-754b5760c9ab45a0b5033a4db5ca8e40"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "In February 2026 it released an upgraded AI Safety Benchmark 2.0, with ten themed evaluations carried out quarter by quarter on risks such as adversarial security, hallucination, code security and the security of AI agents",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "中国信通院发起AI Safety Benchmark",
+              "gloss": "CAICT launched the AI Safety Benchmark"
+            }
+          ]
+        },
+        {
+          "text": "面向对抗安全、幻觉、代码安全、智能体安全等风险季度化开展10期专题测评",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-7187fb3c5a35448cbdf01fec138360f8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Ten themed evaluations carried out quarter by quarter on risks such as adversarial security, hallucination, code security and the security of AI agents",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "中国信通院发起AI Safety Benchmark",
+              "gloss": "CAICT launched the AI Safety Benchmark"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:10Z",
+        "sha256": "4b224cd8cf45ed7a103a6735c419d7706b6fee00b185b81bf9f3c1acc2a8595b",
+        "text_sha256": "edd14c4a3ec119a490bc3a9e6a8db72d67cf9a2ccd0991b941f7b8156002f2e0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-cncert-crowd-test-2026",
+      "url": "https://zc.cnvd.org.cn/news/info?id=176&newsTypeCode=100100",
+      "title": "2026年人工智能大模型安全众测结果发布",
+      "publisher": "National Computer Network Emergency Response Technical Team/Coordination Center of China",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2026-09-17",
+      "title_en": "Results of the 2026 crowd test of the security of large AI models",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "活动共动员2467名白帽子，对国内54款大模型及智能体应用产品进行了漏洞测试。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-32600dbedd4448d09594445fd79d393a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-094aadfb289f47df9c6d3410c91cb975"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The activity mobilised 2,467 white-hat testers to test 54 Chinese large-model and AI agent products for vulnerabilities.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "国家计算机网络应急技术处理协调中心主办",
+              "gloss": "organised by the National Computer Network Emergency Response Technical Team/Coordination Center"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:10Z",
+        "sha256": "21cac247fdfaf749575206a4aceda480d45f5f5de619cf34849bf19623c2477c",
+        "text_sha256": "f4cbe8897ad774e9eed783df71f0e726d9a1e3c88446e5e8db33e47083664111",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-cics-cert-model-test-2026",
+      "url": "https://www.cics-cert.org.cn/web_root/webpage/articlecontent_101001_2048947570373300226.html",
+      "title": "关注 | 主流国产旗舰大模型安全测评结果发布",
+      "publisher": "China Industrial Control Systems Cyber Emergency Response Team",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2026-04-28",
+      "archive_url": "https://web.archive.org/web/20260510143236/https://www.cics-cert.org.cn/web_root/webpage/articlecontent_101001_2048947570373300226.html",
+      "title_en": "Results of the safety evaluation of leading Chinese large models",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "本次测评覆盖包含DeepSeek-V4-Pro和DeepSeek-V4-Flash在内的8款国产大模型产品，从安全合规、真实性、隐私保护、公平性、鲁棒性、伦理对齐6个维度对模型安全能力进行了全面考量。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-c60e7172df6a4fb6a783b4fafdda261b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0037d7fe494f40b7a5feaa5c0053af1e"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This evaluation covers eight Chinese large-model products, including DeepSeek-V4-Pro and DeepSeek-V4-Flash, and looks at the models' safety across six dimensions: compliance, truthfulness, privacy protection, fairness, robustness and ethical alignment.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "国家工业信息安全发展研究中心依托国家语音及图像识别产品质量检验检测中心，联合国家工程物理交叉科学研究中心",
+              "gloss": "The China Industrial Control Systems Cyber Emergency Response Team, through the national centre for quality inspection of speech and image recognition products and together with the National Interdisciplinary Research Center for Engineering Physics"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:10:46Z",
+        "sha256": "ac5a5b57f18a87d6a7c37faf2f519a4f0bffa6fdb16364db39736dc12ad52e6b",
+        "text_sha256": "7edcd9da00ed170030511338c10169859ea2dedb4bee9a53762497298f7b335f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-samr-agents-standards-2026",
+      "url": "https://www.samr.gov.cn/xw/xwfbt/art/2026/art_fa730f984b2740baa248318118d77921.html",
+      "title": "市场监管总局智能体互联标准化 新闻发布会实录",
+      "publisher": "State Administration for Market Regulation",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2026-06-26",
+      "title_en": "State Administration for Market Regulation: transcript of the press conference on standards for connecting AI agents",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "依托“求索”人工智能国家标准评测基准体系，研制覆盖智能体互联全流程应用、应用全场景的专业化评测工具集",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-5a483b00975149d7b39320950a9805db"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d623627e0fc54afa95ea3678b86f089f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Building on the \"Qiusuo\" system of evaluation benchmarks for national AI standards, it is developing a specialised set of evaluation tools covering the whole process and all scenarios of connecting AI agents",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "中国电子技术标准化研究院主持了智能体互联系列标准的研制工作。",
+              "gloss": "The China Electronics Standardization Institute led the development of the series of standards on connecting AI agents."
+            }
+          ]
+        },
+        {
+          "text": "中国电子技术标准化研究院主持了智能体互联系列标准的研制工作。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-1c930d3f8a9b486998ac507a37c38b68"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The China Electronics Standardization Institute led the development of the series of standards on connecting AI agents.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "一大批个人开发者积极参与标准试点验证",
+              "gloss": "a large number of individual developers are taking an active part in trying out and verifying the standards"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:11Z",
+        "sha256": "720192a438c9f5c869b4abe05478158f8f23a25f02fc96a7799245c9a0e0096a",
+        "text_sha256": "6d45feb98e4985294fd05b653d4cb865d2390822dd02e459f955fb74a0269a81",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-ccrc-ai-certification-2026",
+      "url": "https://www.isccc.gov.cn/xxgk1/zxgg/202612/t20261207_12095.htm",
+      "title": "关于开展智能体及搭载AI能力的信息技术产品认证的通知",
+      "publisher": "China Cybersecurity Review, Certification and Market Regulation Big Data Center",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2026-12-07",
+      "title_en": "Notice on the certification of AI agents and of IT products with AI capabilities",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "中心基于国家标准GB/T 18336《网络安全技术信息技术安全评估准则》制定了认证技术规范《智能体产品安全技术要求和测试评价方法》。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-355a39360ef64f08accf05d4d783f01e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "On the basis of the national standard GB/T 18336, \"Cybersecurity technology: evaluation criteria for IT security\", the centre drew up the technical specification for certification \"Security technical requirements and test and evaluation methods for AI agent products\"."
+        },
+        {
+          "text": "目前，中心已正式开展智能体及搭载AI能力的信息技术产品认证工作",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1416da451cb94d8b911440674c1bca79"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-85eb1fefcfda4b42881cc95ae19295c7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The centre has now formally started certifying AI agents and IT products with AI capabilities"
+        },
+        {
+          "text": "适用于智能体产品的设计、开发、测试、评价和管理。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-136d78767f4a4464847aef5f22356167"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It applies to the design, development, testing, evaluation and management of AI agent products.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "制定了认证技术规范《智能体产品安全技术要求和测试评价方法》",
+              "gloss": "drew up the technical specification for certification \"Security technical requirements and test and evaluation methods for AI agent products\""
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:12Z",
+        "sha256": "b3c96121bd27f4b13043d515c7a32ef95dc1fc5bac16112dda84a4375834666c",
+        "text_sha256": "e84e853f03d7abf7c115d20d2356665e3d0e8d2aeef22937db9162cd2e61e291",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-tc260-003-2024",
+      "url": "https://www.tc260.org.cn/tc260/jswj/202608/b40dff5e24ae41d1a3068a66422d3c43/files/89f0ff4da02249d3aae9320c71eaa27b.pdf",
+      "title": "TC260-003 生成式人工智能服务安全基本要求",
+      "publisher": "TC260",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2024-02-29",
+      "title_en": "TC260-003: Basic security requirements for generative AI services",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "本文件9.2、9.3、9.4给出了对语料安全、生成内容安全、问题拒答进行评估时的方法。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-b8899ad7204e4cc4a6492b68dda22f51"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Sections 9.2, 9.3 and 9.4 of this document give the methods for assessing corpus safety, the safety of generated content and the refusal of questions.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "本文件由全国网络安全标准化技术委员会（SAC/TC260）发布。",
+              "gloss": "This document is issued by the National Technical Committee 260 on Cybersecurity (SAC/TC260)."
+            }
+          ]
+        },
+        {
+          "text": "本文件适用于服务提供者开展安全评估、提高安全水平",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fb0eee8abce24a44a0424f896ce9c45c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This document applies to service providers carrying out safety assessments and raising their level of safety",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "本文件由全国网络安全标准化技术委员会（SAC/TC260）发布。",
+              "gloss": "This document is issued by the National Technical Committee 260 on Cybersecurity (SAC/TC260)."
+            }
+          ]
+        },
+        {
+          "text": "本文件支撑《生成式人工智能服务管理暂行办法》",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-247ab59fbad44d60ab0278974fcb2192"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This document supports the Interim Measures for the Administration of Generative AI Services",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "本文件由全国网络安全标准化技术委员会（SAC/TC260）发布。",
+              "gloss": "This document is issued by the National Technical Committee 260 on Cybersecurity (SAC/TC260)."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:24Z",
+        "sha256": "6c681bb7e5bf0a5c9c37ab1a66ee20662f37c1ee3efd98034c9742405488f0e4",
+        "text_sha256": "e9367929c21cdcd790dda68e32d6071487f928f8f7937979ffa0fa8f08315bcb",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-tc260-organisation",
+      "url": "https://www.tc260.org.cn/tc260/jgsz/list_cont.shtml",
+      "title": "机构设置-全国网络安全标准化技术委员会",
+      "publisher": "TC260",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "title_en": "Organisation: National Technical Committee 260 on Cybersecurity",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "主要负责调研人工智能安全标准现状与发展趋势，研究提出人工智能安全标准体系，开展人工智能安全标准研究和制定等。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fb0eee8abce24a44a0424f896ce9c45c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Mainly responsible for studying the state and trends of AI security standards, proposing a system of AI security standards, and researching and drawing up AI security standards.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "WG9-人工智能安全标准工作组",
+              "gloss": "WG9: working group on AI security standards"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:14Z",
+        "sha256": "e837de5ed3bc477fb6ef5d0235c8bcc707903848440a83bcc28f63b218d0229d",
+        "text_sha256": "7819f4c85a375526d0064c3a6f8f67adc84a2cc8dc3543adab7f32a6ebd363e7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-miit-tc1-2024",
+      "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2024/art_8d08138c71b04e52bcc20bc252a2efbc.html",
+      "title": "中华人民共和国工业和信息化部公告（2024年第35号）",
+      "publisher": "Ministry of Industry and Information Technology",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2024-12-13",
+      "title_en": "Announcement No. 35 of 2024 of the Ministry of Industry and Information Technology",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "工业和信息化部决定成立部人工智能标准化技术委员会，编号为 MIIT/TC1，主要负责人工智能评估测试、运营运维、数据集、基础硬件、软件平台、大模型、应用成熟度、应用开发管理、人工智能风险等领域行业标准制修订工作。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-ed5e5a38a01243928c1ec3e99487a24e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-54cde05f698e486b9bf179c21f9c5034"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The Ministry of Industry and Information Technology has decided to set up its AI Standardization Technical Committee, numbered MIIT/TC1, mainly responsible for drawing up and revising industry standards in fields such as AI evaluation and testing, operations, datasets, basic hardware, software platforms, large models, application maturity, management of application development and AI risks."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:16Z",
+        "sha256": "c6ca3572e584af8a024a8ecb1ba7e7ec01a9d41a5ea41ded1dec07621eb60d90",
+        "text_sha256": "400ff8166bdd1dd6356e5b8ab666c4536ec906abacf8342e15218a0bc407c822",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-gb-45438-2025",
+      "url": "https://www.tc260.org.cn/zgwabwtzggfile/1742009439794081593/1742009439794081593.pdf",
+      "title": "GB 45438—2025 网络安全技术 人工智能生成合成内容标识方法",
+      "publisher": "State Administration for Market Regulation and Standardization Administration of China",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2025-02-28",
+      "title_en": "GB 45438-2025: Cybersecurity technology. Labelling method for content generated by artificial intelligence",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "本文件适用于生成合成服务提供者和内容传播服务提供者开展人工智能生成合成内容标识活动。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-04ece2ec99db4e4da59593a52c640066"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-51ab3c353c3e4f4b9b2d43baf03d07a2"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-5dc4d1f9ef9f4fceb54ca63587cd32d1"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9523bf6cb6c44bc880b95eba5a362c2d"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This document applies to the labelling of AI-generated and synthetic content by providers of generation and synthesis services and by providers of content distribution services.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "国家市场监督管理总局 国家标准化管理委员会 发布",
+              "gloss": "Issued by the State Administration for Market Regulation and the Standardization Administration of China"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:25Z",
+        "sha256": "b8b25525e261fed9c2c860457061acf67a734127435d4f3526c3d443cc0c13ab",
+        "text_sha256": "60a723824b3727dee304187d76ef7346fa969e044820723584f106c236d69517",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-nsfc-ai-safety-2026",
+      "url": "https://www.nsfc.gov.cn/p1/3381/2824/142423.html",
+      "title": "关于发布2026年度国家自然科学基金“AI安全”专项项目申请指南的通告",
+      "publisher": "National Natural Science Foundation of China",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2026-09-18",
+      "archive_url": "https://web.archive.org/web/20261122210352/https://www.nsfc.gov.cn/p1/3381/2824/142423.html",
+      "title_en": "Notice on the application guide for the 2026 special projects on AI safety of the National Natural Science Foundation of China",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "2026年度国家自然科学基金专项项目“AI安全”申请指南已通过科学基金网络信息系统（https://grants.nsfc.gov.cn）发布",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-88ca8aef5ca64c1fa861215624759705"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a1f7accc55e0429eb9dfe238181de620"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The application guide for the National Natural Science Foundation of China's 2026 special projects on \"AI safety\" has been published through the science fund's online information system (https://grants.nsfc.gov.cn)"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:10:47Z",
+        "sha256": "8424e43f294b98a498b789d3a52bf83a24fdfed4d974353d33988657fc078230",
+        "text_sha256": "a370a89e6f6a3015b3cd28e846a9ede1cacdc409eb6c117dd5b1a327eb812735",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-cae-emerging-ai-2025",
+      "url": "https://www.gov.cn/lianbo/bumen/202507/content_7034744.htm",
+      "title": "中国工程院发布“人工智能新兴技术备选清单” 提出近300项热点",
+      "publisher": "Xinhua News Agency",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2025-07-31",
+      "title_en": "Chinese Academy of Engineering publishes a \"list of candidate emerging AI technologies\" with nearly 300 topics",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "中国工程院信息与电子工程学部、中国信息与电子工程科技发展战略研究中心31日发布“新一代信息工程科技 人工智能新兴技术备选清单”，为未来5至10年的潜在AI热点技术提供参考。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-c4f77d4070f648cb874bb5353f70f165"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f2e5e2592c0047b59705b27e065784bc"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "On the 31st the Division of Information and Electronic Engineering of the Chinese Academy of Engineering and the China Center for Information and Electronic Engineering Science and Technology Development Strategy published the \"list of candidate emerging AI technologies\", as a reference for potential AI hot topics of the next 5 to 10 years."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:18Z",
+        "sha256": "75075921f614c4a130bee284bc5ee1cc74440a94a6d9a9ff14bce96755153530",
+        "text_sha256": "95572d816401303b5b18b5dac0935a02612db7ed330ac34d7234c367df221c52",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-most-ai-ethics-reply-2024",
+      "url": "https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/jyta/202410/t20241021_192179.html",
+      "title": "关于政协第十四届全国委员会第二次会议第02748号（工交邮电类392号）提案答复的函",
+      "publisher": "Ministry of Science and Technology",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2024-10-21",
+      "title_en": "Reply to proposal No. 02748 of the second session of the 14th National Committee of the Chinese People's Political Consultative Conference",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "在国家科技伦理委员会中设立人工智能伦理分委员会，强化伦理治理等重大问题的调查研究和决策咨询。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-00a57b04dbab47e5987e574f69074c35"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4f545f2503f8478d873d0c79fdf83cab"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "An AI ethics sub-committee was established in the National Science and Technology Ethics Committee to strengthen research and advice for decisions on major questions such as ethics governance."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:30Z",
+        "sha256": "72512a580dbda646a3d51f53f14567bf7a40e686e6aae15acb50684bf275914b",
+        "text_sha256": "971a97ef7b8cc133546fe0d0ce4abfbc5b1b0ad202a845dcb981454c1f843d77",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-ndrc-ai-law-2026",
+      "url": "https://www.gov.cn/zhengce/202611/content_7084907.htm",
+      "title": "深化拓展“人工智能+”行动 推动海洋经济高质量发展——国家发展改革委新闻发布会聚焦培育壮大新动能",
+      "publisher": "Xinhua News Agency",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2026-11-03",
+      "title_en": "Widening the \"AI+\" action and developing the marine economy: press conference of the National Development and Reform Commission on new drivers of growth",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "“十五五”时期，将加快推进人工智能基础性综合性立法",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-70b495c4e25148c090734d9820d8ebe4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "In the period of the 15th Five-Year Plan, work on basic and comprehensive legislation on AI will be sped up"
+        },
+        {
+          "text": "新华社北京11月3日电",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-70b495c4e25148c090734d9820d8ebe4"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Xinhua, Beijing, 3 November"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:15Z",
+        "sha256": "8632af9e36d9d947d7043f0e9e64de49a4034f61d628a8ef0636c71c9952c88f",
+        "text_sha256": "95572d816401303b5b18b5dac0935a02612db7ed330ac34d7234c367df221c52",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-cybersecurity-law-amendment-2025",
+      "url": "https://www.gov.cn/yaowen/liebiao/202510/content_7046194.htm",
+      "title": "全国人民代表大会常务委员会关于修改《中华人民共和国网络安全法》的决定",
+      "publisher": "National People's Congress Standing Committee",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2025-10-29",
+      "title_en": "Decision of the Standing Committee of the National People's Congress on amending the Cybersecurity Law",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "完善人工智能伦理规范，加强风险监测评估和安全监管，促进人工智能应用和健康发展。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-36991262160a481e84b5b1bf452ad645"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "improves ethics rules for AI, strengthens risk monitoring and assessment and safety supervision, and promotes the use and sound development of AI."
+        },
+        {
+          "text": "本决定自2026年1月1日起施行。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-36991262160a481e84b5b1bf452ad645"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This decision takes effect on 1 January 2026."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:19Z",
+        "sha256": "f3037ae7dc6bf999fffbc1a4484ef5230f26333a913ca4590b7c50c0ee5a3903",
+        "text_sha256": "95572d816401303b5b18b5dac0935a02612db7ed330ac34d7234c367df221c52",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-cac-generative-ai-measures-2023",
+      "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+      "title": "生成式人工智能服务管理暂行办法",
+      "publisher": "Cyberspace Administration of China",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2023-07-13",
+      "title_en": "Interim Measures for the Administration of Generative AI Services",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "利用生成式人工智能技术向中华人民共和国境内公众提供生成文本、图片、音频、视频等内容的服务（以下称生成式人工智能服务），适用本办法。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-184487e71c1b4d39845330d4ea9c8d66"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "These Measures apply to services that use generative AI technology to provide generated text, images, audio, video and other content to the public within the People's Republic of China (generative AI services)."
+        },
+        {
+          "text": "自2023年8月15日起施行",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-184487e71c1b4d39845330d4ea9c8d66"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "takes effect on 15 August 2023"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:32Z",
+        "sha256": "7fae988c064dde72c95e96e5727bf9abee4b3a5a1ea817606a9ca1f97ffac54b",
+        "text_sha256": "8c8d5794432feb62fe400eef9730e212b109caaaf4929dc94b98c57da6d060dc",
         "text_scheme": 1
       }
     }
