@@ -15148,12 +15148,52 @@
             "scope": "Attempted preservation of cited source copies and checked saved-copy hashes; failures remain in source access notes. This source-evidence work is not a full factual recheck of the record."
           }
         ],
-        "last_checked_basis": "historical_upper_bound"
+        "last_checked_basis": "historical_upper_bound",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "SG"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "sg-imda",
         "sg-site",
-        "sg-pilot-2024"
+        "sg-pilot-2024",
+        "sg-imda-ai",
+        "sg-imda-agent-testing-2026",
+        "sg-govtech-model-benchmark-2025",
+        "sg-govtech-rabakbench",
+        "sg-aivf-about",
+        "sg-csa-coding-handbook-2026",
+        "sg-ccs-aim-toolkit-2025",
+        "sg-aisg-sea-helm",
+        "sg-aisg-programme",
+        "sg-csa-llm-challenge-2024",
+        "sg-ccs-ai-market-study-2026",
+        "sg-aivf-genai-framework",
+        "sg-csa-securing-ai",
+        "sg-pdpc-genai-guidelines-2026",
+        "sg-pdpc-genai-guidelines-text-2026",
+        "sg-moh-ai-healthcare",
+        "sg-mlaw-genai-guide-2026",
+        "sg-mddi-election-ads-2024",
+        "sg-election-ads-commencement-2025",
+        "sg-mddi-ai-incidents-2026",
+        "sg-sac-ai-management-2025",
+        "sg-aivf-tester-accreditation",
+        "sg-sal-ai-law-reform-2020",
+        "sg-pdpc-ai-governance",
+        "sg-mddi-pq-access-2026",
+        "sg-mddi-ai-risk-thresholds-2026"
       ],
       "region": {
         "id": "142",
@@ -15203,6 +15243,364 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "related_bodies": [
+        {
+          "name": "Infocomm Media Development Authority",
+          "website": "https://www.imda.gov.sg/",
+          "role": "It publishes a governance framework for organisations that deploy agentic AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "sg-imda-ai",
+            "sg-imda-agent-testing-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-5d3fd4591c784b529b8b7dba5b0d9351"
+        },
+        {
+          "name": "AI Verify Foundation",
+          "website": "https://aiverifyfoundation.sg/",
+          "role": "It aims to develop AI testing tools with the open-source community.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "sg-aivf-about",
+            "sg-aivf-genai-framework"
+          ],
+          "kind": "other",
+          "id": "related_bodies-bb17f1dd16ac4a589145e6c291452bdb"
+        },
+        {
+          "name": "Government Technology Agency of Singapore",
+          "website": "https://www.tech.gov.sg/",
+          "role": "It publishes a multilingual benchmark for the safety of AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "sg-govtech-model-benchmark-2025",
+            "sg-govtech-rabakbench"
+          ],
+          "kind": "other",
+          "id": "related_bodies-37463dff20ab4e7d95578a3a5092ca03"
+        },
+        {
+          "name": "Cyber Security Agency of Singapore",
+          "website": "https://www.csa.gov.sg/",
+          "role": "It publishes guidelines that help system owners secure AI throughout its lifecycle.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "sg-csa-coding-handbook-2026",
+            "sg-csa-securing-ai",
+            "sg-csa-llm-challenge-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-1e5a3b5c96bd4cba94fc52fce02708ea"
+        },
+        {
+          "name": "Competition and Consumer Commission of Singapore",
+          "website": "https://www.ccs.gov.sg/",
+          "role": "It sets out principles for businesses that develop and deploy AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "sg-ccs-aim-toolkit-2025",
+            "sg-ccs-ai-market-study-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-14bb18ab487a467e8b4d77c59889d00f"
+        },
+        {
+          "name": "AI Singapore",
+          "website": "https://aisingapore.org/",
+          "role": "It supports research that mitigates the risks of AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "sg-aisg-sea-helm",
+            "sg-aisg-programme"
+          ],
+          "kind": "other",
+          "id": "related_bodies-3ea9bfcddc274a079f36d03eea1945b1"
+        },
+        {
+          "name": "Personal Data Protection Commission",
+          "website": "https://www.pdpc.gov.sg/",
+          "role": "It gives guidance on using personal data to develop generative AI models.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "sg-pdpc-genai-guidelines-text-2026",
+            "sg-pdpc-genai-guidelines-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-342fa89445084d76bab8805c8dbcebd1"
+        },
+        {
+          "name": "Singapore Academy of Law, Law Reform Committee",
+          "website": "https://sal.org.sg/",
+          "role": "It set up a subcommittee to make recommendations on applying the law to AI systems.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "sg-sal-ai-law-reform-2020"
+          ],
+          "kind": "other",
+          "id": "related_bodies-d062a0cae5bf4192816bfb8d477b6db9"
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-a1ea082897a74101a9d12a865e04567a",
+                "body_id": "related_bodies-5d3fd4591c784b529b8b7dba5b0d9351",
+                "name": "Infocomm Media Development Authority",
+                "basis": "activity",
+                "short": "IMDA"
+              },
+              {
+                "id": "bodies-c70abe11b93043e0bc7b1e84d965e630",
+                "body_id": "related_bodies-37463dff20ab4e7d95578a3a5092ca03",
+                "name": "Government Technology Agency of Singapore",
+                "basis": "activity",
+                "short": "GovTech"
+              }
+            ],
+            "source_ids": [
+              "sg-imda-ai",
+              "sg-govtech-model-benchmark-2025"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-f6e117681e0247b19b8e86bafe0b88d1",
+                "body_id": "related_bodies-5d3fd4591c784b529b8b7dba5b0d9351",
+                "name": "Infocomm Media Development Authority",
+                "basis": "activity",
+                "short": "IMDA"
+              },
+              {
+                "id": "bodies-d7ec5b2e04554ce490db817efc7e9012",
+                "body_id": "related_bodies-bb17f1dd16ac4a589145e6c291452bdb",
+                "name": "AI Verify Foundation",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-33598eb3a01e4de6b04d5440b67075bf",
+                "body_id": "related_bodies-37463dff20ab4e7d95578a3a5092ca03",
+                "name": "Government Technology Agency of Singapore",
+                "basis": "activity",
+                "short": "GovTech"
+              },
+              {
+                "id": "bodies-e75a510f1daf487f8b65e59f6b953ac7",
+                "body_id": "related_bodies-1e5a3b5c96bd4cba94fc52fce02708ea",
+                "name": "Cyber Security Agency of Singapore",
+                "basis": "activity",
+                "short": "CSA"
+              },
+              {
+                "id": "bodies-16c2e237eb5647c0b47db5a68afa3479",
+                "body_id": "related_bodies-14bb18ab487a467e8b4d77c59889d00f",
+                "name": "Competition and Consumer Commission of Singapore",
+                "basis": "activity",
+                "short": "CCS"
+              },
+              {
+                "id": "bodies-aaf9d467d3a14c3f98e5e0935aeec18e",
+                "body_id": "related_bodies-3ea9bfcddc274a079f36d03eea1945b1",
+                "name": "AI Singapore",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "sg-imda-agent-testing-2026",
+              "sg-aivf-about",
+              "sg-govtech-rabakbench",
+              "sg-csa-coding-handbook-2026",
+              "sg-ccs-aim-toolkit-2025",
+              "sg-aisg-sea-helm"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-5d6b4350b94e422c9e6f2c0d95fbeac5",
+                "body_id": "related_bodies-3ea9bfcddc274a079f36d03eea1945b1",
+                "name": "AI Singapore",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-3ef3b3a5b803428b9884c47ae7c36beb",
+                "body_id": "related_bodies-1e5a3b5c96bd4cba94fc52fce02708ea",
+                "name": "Cyber Security Agency of Singapore",
+                "basis": "activity",
+                "short": "CSA"
+              },
+              {
+                "id": "bodies-86d026cbc7c8431ab1e701af6f5d4c6f",
+                "body_id": "related_bodies-14bb18ab487a467e8b4d77c59889d00f",
+                "name": "Competition and Consumer Commission of Singapore",
+                "basis": "activity",
+                "short": "CCS"
+              }
+            ],
+            "source_ids": [
+              "sg-aisg-programme",
+              "sg-csa-llm-challenge-2024",
+              "sg-ccs-ai-market-study-2026"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-bd05a55256d54d5a98513ecaf0b4c200",
+                "body_id": "related_bodies-5d3fd4591c784b529b8b7dba5b0d9351",
+                "name": "Infocomm Media Development Authority",
+                "basis": "activity",
+                "short": "IMDA"
+              },
+              {
+                "id": "bodies-cb48e5e01e9943a2a23df9d9b85fd539",
+                "body_id": "related_bodies-bb17f1dd16ac4a589145e6c291452bdb",
+                "name": "AI Verify Foundation",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-f333ab877b4e4a30938edf44bc161c97",
+                "body_id": "related_bodies-1e5a3b5c96bd4cba94fc52fce02708ea",
+                "name": "Cyber Security Agency of Singapore",
+                "basis": "activity",
+                "short": "CSA"
+              },
+              {
+                "id": "bodies-528ce630f94a4ee8835d22b93b1d6515",
+                "body_id": "related_bodies-342fa89445084d76bab8805c8dbcebd1",
+                "name": "Personal Data Protection Commission",
+                "basis": "activity",
+                "short": "PDPC"
+              },
+              {
+                "id": "bodies-a304559405924e2a86cdb8d0e4951a91",
+                "body_id": "related_bodies-14bb18ab487a467e8b4d77c59889d00f",
+                "name": "Competition and Consumer Commission of Singapore",
+                "basis": "activity",
+                "short": "CCS"
+              }
+            ],
+            "note": "The Ministry of Health and the Ministry of Law are not listed because their guidance covers AI in healthcare and in legal services.",
+            "source_ids": [
+              "sg-imda-ai",
+              "sg-aivf-genai-framework",
+              "sg-csa-securing-ai",
+              "sg-pdpc-genai-guidelines-text-2026",
+              "sg-pdpc-genai-guidelines-2026",
+              "sg-ccs-ai-market-study-2026",
+              "sg-moh-ai-healthcare",
+              "sg-mlaw-genai-guide-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "note": "The Returning Officer is not listed because the officer's corrective directions on digitally manipulated content cover election advertising about candidates only.",
+            "searched": "The online safety and election laws and the pages of the privacy, competition and media regulators; searches for powers under rules on AI.",
+            "source_ids": [
+              "sg-mddi-election-ads-2024"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [],
+            "searched": "The civil service journal's article on AI governance and the media authority's transparency guidelines; searches for support to regulators on AI.",
+            "source_ids": []
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The cyber security agency's annual review and the government's replies in parliament on AI risks; searches for a body that tracks AI capabilities or risks.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The pages of the Centre for Strategic Futures and the civil service journal; searches for scenarios about the future of AI.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-1ef1465c79aa432db32e9e93d40eb97e",
+                "body_id": "related_bodies-d062a0cae5bf4192816bfb8d477b6db9",
+                "name": "Singapore Academy of Law, Law Reform Committee",
+                "basis": "mandate"
+              }
+            ],
+            "note": "The National AI Council is not listed because it sets strategic direction, nor is the Advisory Council on the Ethical Use of AI and Data, because its published membership is for the term 2022-2025.",
+            "source_ids": [
+              "sg-sal-ai-law-reform-2020",
+              "sg-mddi-pq-access-2026",
+              "sg-pdpc-ai-governance"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "note": "The Infocomm Media Development Authority and the Cyber Security Agency are not listed because they are still studying how to strengthen the reporting of serious AI incidents.",
+            "searched": "The government's replies in parliament on AI incidents and the cyber security agency's pages; searches for a body that collects reports of AI incidents.",
+            "source_ids": [
+              "sg-mddi-ai-incidents-2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "note": "The Singapore Accreditation Council and the AI Verify Foundation are not listed because they accredit the firms that certify AI management systems or test AI systems.",
+            "searched": "The pages of the accreditation council, the foundation and the cyber security agency; searches for certification of AI systems.",
+            "source_ids": [
+              "sg-sac-ai-management-2025",
+              "sg-aivf-tester-accreditation"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The Infocomm Media Development Authority and the AI Verify Foundation are not listed because their AI assurance sandbox brings companies together with specialist testers.",
+            "searched": "The media authority's and the foundation's pages on their sandbox; searches for sandboxes under a regulator's supervision.",
+            "source_ids": [
+              "sg-imda-ai"
+            ]
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-5371d204bf2344e3bc0c46a95c10cc52",
+          "date": "2026-10-06",
+          "text": "The National AI Council sets the strategic direction on AI and the agencies carry out the measures, the digital ministry told parliament.",
+          "source_ids": [
+            "sg-mddi-pq-access-2026"
+          ]
+        },
+        {
+          "id": "national_framework-e20b6a56c0d64ed5b9968c783651935b",
+          "date": "2026-07-07",
+          "text": "Existing laws already address many AI risks, the digital ministry told parliament.",
+          "source_ids": [
+            "sg-mddi-ai-risk-thresholds-2026"
+          ]
+        },
+        {
+          "id": "national_framework-419a499e16814bc88950368f3a7fac87",
+          "date": "2025-01-22",
+          "text": "An act took effect that is meant to prevent the misuse of digitally generated or manipulated content of candidates during elections.",
+          "source_ids": [
+            "sg-mddi-ai-risk-thresholds-2026",
+            "sg-election-ads-commencement-2025"
+          ]
+        }
       ]
     },
     {
@@ -137845,6 +138243,52 @@
             ]
           ],
           "accessed": "2026-10-24"
+        },
+        {
+          "text": "The National AI Council provides strategic direction, while the relevant agencies develop and implement the necessary measures.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-5371d204bf2344e3bc0c46a95c10cc52"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Parliament Sitting on 6 October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-5371d204bf2344e3bc0c46a95c10cc52"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "accessed": "2026-10-24",
@@ -172463,6 +172907,1328 @@
         "retrieved": "2026-12-22T02:44:50Z",
         "sha256": "e4638e9810ee2550feccb4028d1bb844a022457c596e56270be73814e01f4ae9",
         "text_sha256": "3eec5ad079313c6ecc80a1481440ac82bc7ebb89b0b1f8891bd8c5cfe32ae15a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-imda-ai",
+      "url": "https://www.imda.gov.sg/about-imda/emerging-technologies-and-research/artificial-intelligence",
+      "title": "Artificial Intelligence in Singapore | IMDA",
+      "publisher": "Infocomm Media Development Authority",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "archive_url": "https://web.archive.org/web/20261010031205/https://www.imda.gov.sg/about-imda/emerging-technologies-and-research/artificial-intelligence",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This Challenge brought together more than 350 participants from 9 countries across Asia-Pacific to red team four LLMs (Aya, Claude, Llama, SEA-LION) for cultural bias stereotypes in both English and regional languages.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-a1ea082897a74101a9d12a865e04567a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "IMDA, in partnership with Humane Intelligence, conducted the world's first-ever multicultural and multilingual AI safety red teaming exercise focused on Asia-Pacific in November and December 2024."
+            }
+          ]
+        },
+        {
+          "text": "It is targeted at organisations looking to deploy agentic AI, whether through developing AI agents in-house or using third-party agentic solutions.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5d3fd4591c784b529b8b7dba5b0d9351"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-bd05a55256d54d5a98513ecaf0b4c200"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "IMDA first published the Model AI Governance Framework for Agentic AI in Jan 2026."
+            }
+          ]
+        },
+        {
+          "text": "is a testing ground for builders and deployers of GenAI applications to get them tested by specialist technical testers.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "An initiative by IMDA and AI Verify Foundation"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:33Z",
+        "sha256": "250b8e997715347004d49131ab3cfda31227ec9c643a85b58831bf1871a18ca3",
+        "text_sha256": "991c5a00372cb0bd9a4697a14e814266e0c9aafd12ebbb353312cce4ba486ec4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-imda-agent-testing-2026",
+      "url": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/new-initiatives-to-strengthen-ai-safety-and-resilience",
+      "title": "New Initiatives to Strengthen AI Safety and Resilience | IMDA",
+      "publisher": "Infocomm Media Development Authority",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2026-10-14",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Agentic Testing Starter Kit provides a 4-step structured testing approach for agentic systems:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-f6e117681e0247b19b8e86bafe0b88d1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The Infocomm Media Development Authority (IMDA) announced three new initiatives today to strengthen AI safety and resilience"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:14:15Z",
+        "sha256": "035edaa23e6f11d1af87646cbdb387fb90cf8463386fdb510082ed1cadaf9b7a",
+        "text_sha256": "55d19ccc5b8a4462f3602aa38d3d6cddb63237c829c041b94b14c132a5a5572f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-govtech-model-benchmark-2025",
+      "url": "https://blog.ai.gov.sg/benchmarking-gpt-5-gpt-oss-a-responsible-ai-approach/",
+      "title": "Benchmarking GPT-5 & GPT-OSS: A Responsible AI Approach",
+      "publisher": "Government Technology Agency of Singapore",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2025-08-08",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "benchmark 28 of the leading and popular models, including the recently released GPT Open Source (GPT-OSS) variants and GPT-5.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-c70abe11b93043e0bc7b1e84d965e630"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "GovTech AI Practice Responsible AI Team"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:31Z",
+        "sha256": "b9e51acba0c8abdea0a84b7fd9db17fba25ccdcf4bd03ca4ab2e116e50e8ec65",
+        "text_sha256": "07e692e24372defc46fad4e7cd0d0c2212160da16bb37a75a3e66430e9ec1554",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-govtech-rabakbench",
+      "url": "https://govtech-responsibleai.github.io/playbook/tools/rabakbench/",
+      "title": "RabakBench | Responsible AI Playbook",
+      "publisher": "Government Technology Agency of Singapore",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2026-07-25",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "RabakBench is a multilingual AI safety benchmark tailored to Singapore's linguistic landscape, covering Singlish, Chinese, Malay, and Tamil.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37463dff20ab4e7d95578a3a5092ca03"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-33598eb3a01e4de6b04d5440b67075bf"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Government Technology Agency of Singapore"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:31Z",
+        "sha256": "338abccc7ca590d422ce34fe671a1619f6c7c6dd8123b8644e5812bec95c2e77",
+        "text_sha256": "bf1b3f9b166092f1375e3e7534156210808b6b1a1b3e428de463fe009386d70e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-aivf-about",
+      "url": "https://aiverifyfoundation.sg/about-aivf/about-the-foundation/",
+      "title": "About us – AI Verify Foundation",
+      "publisher": "AI Verify Foundation",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Foundation aims to harness the collective power and contributions of the global open-source community to develop AI testing tools to enable responsible AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-d7ec5b2e04554ce490db817efc7e9012"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bb17f1dd16ac4a589145e6c291452bdb"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The not-for-profit Foundation is a wholly owned subsidiary of the Infocommunications Media Development Authority of Singapore (IMDA)."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:31Z",
+        "sha256": "d6de3b6184bb0dbb821641756622b5d828a01694a06f3df5961e85f0e9688515",
+        "text_sha256": "d9716ab3dbefd53be698701d407a1727bd773fb688e04b81805c4d579dcfbc6a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-csa-coding-handbook-2026",
+      "url": "https://www.csa.gov.sg/resources/publications/security-assessment-handbook-for-agentic-ai-coding-assistants/",
+      "title": "Security Assessment Handbook for Agentic AI Coding Assistants | Cyber Security Agency of Singapore",
+      "publisher": "Cyber Security Agency of Singapore",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2026-10-15",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "CSA developed the Security Assessment Handbook for Coding Assistants to provide security practitioners and developers with a practical methodology to assess their security and determine appropriate safeguards for their deployments.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-e75a510f1daf487f8b65e59f6b953ac7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:31Z",
+        "sha256": "b76c934f3184c5ecef6a2f90fcd9af04fdf6a214967d171aaceec2f71e28a660",
+        "text_sha256": "5c3af58178efa840f9a502a46fb95b60fd3e2b69d15df86ff3fefa3b910ec5df",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-ccs-aim-toolkit-2025",
+      "url": "https://www.ccs.gov.sg/resources/ai-markets-toolkit/fact-sheet/",
+      "title": "AI Markets Toolkit: fact sheet",
+      "publisher": "Competition and Consumer Commission of Singapore",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2025-10-01",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "These are tests (namely Explainability and Fairness tests) that could be conducted on the business's AI model by the AIM toolkit",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-16c2e237eb5647c0b47db5a68afa3479"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The AIM toolkit is developed by the Competition and Consumer Commission of Singapore"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:31Z",
+        "sha256": "15bb9a174ed67e6fc5afdba9e22ea79840acb760e732ad23f2732535baf22d22",
+        "text_sha256": "ca2f0d7ebc21192850734df28c3fa51b662c136dff9e686214a566c067a958b8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-aisg-sea-helm",
+      "url": "https://github.com/aisingapore/SEA-HELM",
+      "title": "aisingapore/SEA-HELM",
+      "publisher": "AI Singapore",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "SEA-HELM (SouthEast Asian Holistic Evaluation of Language Models) is an assessment of large language models (LLMs) across various tasks, emphasizing Southeast Asian languages.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-aaf9d467d3a14c3f98e5e0935aeec18e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "aisingapore/SEA-HELM: A comprehensive evaluation framework for the SEA region"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:31Z",
+        "sha256": "ca947bd62329c18e541a6b701655afe80c1e8b7e8f632e7425f7ce00a3cdf398",
+        "text_sha256": "b94c5b3418d5a35417d6b9903eba79f16ceaa4f55f7d7d27a16d26103eb118fa",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-aisg-programme",
+      "url": "https://aisingapore.org/",
+      "title": "AI Singapore",
+      "publisher": "AI Singapore",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This pillar supports research that mitigates the risks of AI by promoting fairness, accountability, transparency, ethics, and safety.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3ea9bfcddc274a079f36d03eea1945b1"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-5d6b4350b94e422c9e6f2c0d95fbeac5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "AI Singapore brings together all Singapore-based research institutions"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:31Z",
+        "sha256": "3ff799b5b0380b4817272b66ff5cd12b1f3efe3debd1456fda83ef7a2b89b942",
+        "text_sha256": "6ea0080913727311e53f926b2dba09ba4108b128a851a09dc1da8bcd2822ad49",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-csa-llm-challenge-2024",
+      "url": "https://www.csa.gov.sg/news-events/events/global-challenge-for-safe-and-secure-large-language-models-llms/",
+      "title": "Global Challenge for Safe and Secure Large Language Models (LLMs) | Cyber Security Agency of Singapore",
+      "publisher": "Cyber Security Agency of Singapore",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2024-07-02",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Aimed at advancing artificial intelligence (AI) security, the competition will be conducted over eight months and split into two tracks, focused on developing robust security measures and innovative approaches to mitigating jailbreaking attacks on LLMs.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-3ef3b3a5b803428b9884c47ae7c36beb"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "CSA's CyberSG R&D Programme Office (CRPO), in collaboration with AI Singapore, is launching the Global Challenge for Safe and Secure Large Language Models (LLMs)!"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:31Z",
+        "sha256": "44725b029b1ecad6fa18649b400c14bdca9553b2c9c2f3010328d119d9141d35",
+        "text_sha256": "d0ed80fbb1ff1904f396ab22b9121f8ad8683e510d9c5a202a9f2df1141469af",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-ccs-ai-market-study-2026",
+      "url": "https://www.ccs.gov.sg/media-and-events/newsroom/announcements-and-media-releases/ccs-releases-findings-on-singapore-s-artificial-intelligence-market-and-sets-out-guiding-principles-to-safeguard-competition-and-consumers/",
+      "title": "CCS Releases Findings on Singapore’s Artificial Intelligence Market and Sets Out Guiding Principles to Safeguard Competition and Consumers",
+      "publisher": "Competition and Consumer Commission of Singapore",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2026-11-27",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "CCS has developed a set of eight pro-market guiding principles to encourage businesses to develop and deploy AI in ways that promote competition, fairness, transparency and consumer trust",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-14bb18ab487a467e8b4d77c59889d00f"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a304559405924e2a86cdb8d0e4951a91"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The study examined three broad areas: market power and structure in AI markets; AI-enabled anti-competitive practices; and risks posed by AI to consumer protection.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-86d026cbc7c8431ab1e701af6f5d4c6f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "CCS engaged a wide range of stakeholders including industry players, government agencies, academics and research institutes"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:32Z",
+        "sha256": "5432c59c91b499cd2d21325d64cda8fc6c8f27fcbe89da0515753e70f108b2ab",
+        "text_sha256": "f0f7a3e253cd135731ddc9e01386455b4a32367b17ba25f378a08b1057540960",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-aivf-genai-framework",
+      "url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
+      "title": "MGF for GenAI - AI Verify Foundation",
+      "publisher": "AI Verify Foundation",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Proposed Framework identified 9 dimensions to support a comprehensive and trusted AI ecosystem and provided practical suggestions that model developers and policymakers could apply as initial steps.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb48e5e01e9943a2a23df9d9b85fd539"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "MGF for GenAI was first developed by the Foundation and IMDA"
+            }
+          ]
+        },
+        {
+          "text": "The feedback received on the Proposed Framework was instructive in finalising MGF for GenAI, released on 30 May 2024.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb48e5e01e9943a2a23df9d9b85fd539"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:32Z",
+        "sha256": "80dbe3e2550aefaf4c90bab964e5bf898ceadb4671b986a0dc75e6c4a61b72c5",
+        "text_sha256": "c1762f7f0aaafbddb6cea2a8cfa7b9e28642d1d4e4a3725bc7868cfa0909896f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-csa-securing-ai",
+      "url": "https://www.csa.gov.sg/resources/publications/guidelines-and-companion-guide-on-securing-ai-systems/",
+      "title": "Guidelines and Companion Guide on Securing AI Systems | Cyber Security Agency of Singapore",
+      "publisher": "Cyber Security Agency of Singapore",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2024-10-15",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Cyber Security Agency of Singapore (CSA) has developed Guidelines on Securing AI Systems to help system owners secure AI throughout its lifecycle.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1e5a3b5c96bd4cba94fc52fce02708ea"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f333ab877b4e4a30938edf44bc161c97"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:32Z",
+        "sha256": "eb0ea0d240a60438772886ca8c3522530bfafb2f5745f10961f4699d02ba2b0d",
+        "text_sha256": "ceb9649620103b9e0fb43263a095ad6a879923bf7b62a46550b1b090b7646a1a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-pdpc-genai-guidelines-2026",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-generative-ai",
+      "title": "PDPC | Advisory Guidelines on Use of Personal Data in Generative AI",
+      "publisher": "Personal Data Protection Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2026-07-20",
+      "archive_url": "https://web.archive.org/web/20261217024842/https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-generative-ai",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "How personal data can be collected and used to develop Generative AI models;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-528ce630f94a4ee8835d22b93b1d6515"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-342fa89445084d76bab8805c8dbcebd1"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "These Advisory Guidelines provide guidance on:"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:34Z",
+        "sha256": "8e80ad7d62132a6a0e487da8bc00c5f80a64250dc7a6d759184db995a3639ded",
+        "text_sha256": "1168585627336fcbe22e501bb876ba6ee8356609511c8989b6dbb68505987fe1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-pdpc-genai-guidelines-text-2026",
+      "url": "https://www.pdpc.gov.sg/assets/143cb9d4-532e-4cca-9a77-bcc0415ca294",
+      "title": "Advisory Guidelines on Use of Personal Data in Generative AI (full text)",
+      "publisher": "Personal Data Protection Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2026-07-20",
+      "archive_url": "https://web.archive.org/web/20261009155258if_/https://www.pdpc.gov.sg/assets/143cb9d4-532e-4cca-9a77-bcc0415ca294",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Organisations should be clear about their role and the applicable PDPA obligations in each context, and develop and implement policies and practices as necessary for them to meet their various obligations.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-528ce630f94a4ee8835d22b93b1d6515"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Advisory Guidelines on Use of Personal Data in Generative AI"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:46:34Z",
+        "sha256": "de6e09e378c5137ac11dac4188a3e5970db43dcb5e5c8cb17d74c8e37825a7af",
+        "text_sha256": "0bda147181997bb0b75a86a2da1df52bddb357d1c99dd2eac220d4fa8d8dd70f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-moh-ai-healthcare",
+      "url": "https://www.moh.gov.sg/others/health-regulation/emerging-regulatory-policy-issues/",
+      "title": "Emerging Regulatory Policy Issues",
+      "publisher": "Ministry of Health",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "AIHGle 2.0 provides practical guidance to support the safe development, deployment, and use of AI in healthcare, benefitting patients and improving trust.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:31Z",
+        "sha256": "8564f5b337186007aed804dbe16a797f5ef959b8a3e65a1ec05d9bdeaba4de9d",
+        "text_sha256": "515af2cfe942bee2136ea75720a5ef15972ce5a0206c71f9540cedf7e56e8b89",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-mlaw-genai-guide-2026",
+      "url": "https://www.mlaw.gov.sg/newsroom/news/launch-of-guide-for-using-generative-artificial-intelligence-in-the-legal-sector/",
+      "title": "Launch of Guide for Using Generative Artificial Intelligence in the Legal Sector",
+      "publisher": "Ministry of Law",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2026-03-06",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "the Guide promotes the safe and responsible use of GenAI across the legal services sector",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:32Z",
+        "sha256": "1f77a3548786f3ff0579608a0ea9c61a636a668d6a68d779ada4332e95f9568a",
+        "text_sha256": "f5f0d3901815df5efc34a8923537edd933a04ab183667fb05a7d266709569ab4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-mddi-election-ads-2024",
+      "url": "https://www.mddi.gov.sg/newsroom/new-legal-measures-uphold-integrity-online-advertising-elections/",
+      "title": "New Legal Measures to Uphold Integrity of Online Advertising During Elections",
+      "publisher": "Ministry of Digital Development and Information",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2024-09-09",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Returning Officer (RO) can issue corrective directions to individuals who publish such content, social media services, and Internet Access Service Providers",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "This prohibition will only apply to OEA depicting persons who are running as candidates for an election.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:14:15Z",
+        "sha256": "1023fabacd4f70637972f329431a22f7a06f88f079d573bb579e97b5cde8e899",
+        "text_sha256": "19e0ca89aec0ada70168bf69fb14b213550b3eaaf4dcd358c89adf9fa2ee3ff0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-election-ads-commencement-2025",
+      "url": "https://www.eld.gov.sg/gazettes/2025/Elections%20(Integrity%20of%20Online%20Advertising)%20(Amendment)%20Act%202024%20(Commencement)%20Notification%202025.pdf",
+      "title": "Elections (Integrity of Online Advertising) (Amendment) Act 2024 (Commencement) Notification 2025",
+      "publisher": "Elections Department Singapore",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2025-01",
+      "archive_url": "https://web.archive.org/web/20251221232857if_/https://www.eld.gov.sg/gazettes/2025/Elections%20(Integrity%20of%20Online%20Advertising)%20(Amendment)%20Act%202024%20(Commencement)%20Notification%202025.pdf",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Elections (Integrity of Online Advertising) (Amendment) Act 2024 comes into operation on 22 January 2025.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-419a499e16814bc88950368f3a7fac87"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:14:15Z",
+        "sha256": "7154ebb8571f1d73f0ba69bb3abaa4c26a3fa297077e1d1689ead8dc464c63a7",
+        "text_sha256": "8f5a70b3fed0a6157d0ced62be07a5590d3478ed0da86c5b15c5fe619d44320a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-mddi-ai-incidents-2026",
+      "url": "https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-reporting-of-serious-and-near-miss-incidents-involving-autonomous-ai-systems/",
+      "title": "MDDI's Response to PQ on Reporting of Serious and Near-Miss Incidents Involving Autonomous AI Systems",
+      "publisher": "Ministry of Digital Development and Information",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2026-11-04",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "IMDA and CSA are therefore studying how to strengthen the reporting of serious AI-related incidents, including whether additional reporting or information-sharing arrangements are needed.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:32Z",
+        "sha256": "5069bb4e3ff6a8efad54bc13fc02ca90cf2347367db39b210f197a8706c07d72",
+        "text_sha256": "bac6f05e4df288be5a7fc39a285f8eab62fc2857b00706692639815bdef08dae",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-sac-ai-management-2025",
+      "url": "https://www.sac-accreditation.gov.sg/media/launch-of-iso-iec-42001-artificial-intelligence-management-systems-accreditation-programme/",
+      "title": "Launch of ISO/IEC 42001 Artificial Intelligence Management Systems Accreditation Programme",
+      "publisher": "Singapore Accreditation Council",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2025-02-17",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "SAC accreditation aims to ensure CBs are competent to certify organisations' AIMS, thereby promoting quality assurance and responsible AI practices across industries.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:33Z",
+        "sha256": "004d4a27510f5ce1708aca8add2f96318b58ff4fb9e41de4d3381f452a4fe4cb",
+        "text_sha256": "71c862b0405ebca58b686a87fafae787354fe636b2e1c24e197339183c3823a9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-aivf-tester-accreditation",
+      "url": "https://aiverifyfoundation.sg/ai-assurance/tester-accreditation/",
+      "title": "AI Tester Accreditation Programme",
+      "publisher": "AI Verify Foundation",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "AI Tester Accreditation Programme (AI TAP) accredits testing service firms that can technically assess AI systems for safety, reliability, and governance risks.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:34Z",
+        "sha256": "ebb4164b0a41523037cd939b314c05dbef7881846a98bd3f0005c36f43f11896",
+        "text_sha256": "7bc0ccd2d33c57ac0bc689508003fb8f4472611dcb93661966e61c7654a2fced",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-sal-ai-law-reform-2020",
+      "url": "https://sal.org.sg/wp-content/uploads/2025/02/2020-Applying-Ethical-Principles-for-AI-in-Regulatory-Reform_ebook.pdf",
+      "title": "Applying Ethical Principles for Artificial Intelligence in Regulatory Reform",
+      "publisher": "Singapore Academy of Law",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2020-07",
+      "archive_url": "https://web.archive.org/web/20251029014947if_/https://sal.org.sg/wp-content/uploads/2025/02/2020-Applying-Ethical-Principles-for-AI-in-Regulatory-Reform_ebook.pdf",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "the Singapore Academy of Law’s Law Reform Committee (‘LRC’) established a Subcommittee on Robotics and Artificial Intelligence to consider, and make recommendations regarding, the application of the law to AI systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1ef1465c79aa432db32e9e93d40eb97e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d062a0cae5bf4192816bfb8d477b6db9"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "the LRC is now publishing a series of reports addressing discrete legal issues arising in an AI context",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1ef1465c79aa432db32e9e93d40eb97e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:38Z",
+        "sha256": "51926203f8b496462ae0eec660483f47ebd3808f36e33a423942e902199f11a8",
+        "text_sha256": "9173603a96d87de7cf10274d35163e96acd0d18f1190ea4af5399e2f4adcdbe4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-pdpc-ai-governance",
+      "url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance",
+      "title": "PDPC | Singapore’s Approach to AI Governance",
+      "publisher": "Personal Data Protection Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2023-11-03",
+      "archive_url": "https://web.archive.org/web/20261209033207/https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Advisory Council members for the term 2022-2025 are:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:35Z",
+        "sha256": "67a892228ed26038e6d15c5dbd38c944b6a5721df084f5d99ebc36a2713636b8",
+        "text_sha256": "e19a10c851cf7e5057da832891d6748cf59476e52775d46ec1bacd8fe8c32fb3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sg-mddi-ai-risk-thresholds-2026",
+      "url": "https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-key-risk-thresholds-to-regulate-high-risk-ai-deployments-and-implementing-mandatory-human-oversight-for-fully-automated-decisions-materially-affecting-individuals/",
+      "title": "MDDI's Response to PQ on Key Risk Thresholds to Regulate High-risk AI Deployments and Implementing Mandatory Human Oversight for Fully Automated Decisions Materially Affecting Individuals",
+      "publisher": "Ministry of Digital Development and Information",
+      "type": "primary",
+      "language": "en",
+      "origin": "SG",
+      "published": "2026-07-07",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "In Singapore’s context, many AI risks are already addressed through existing legislation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e20b6a56c0d64ed5b9968c783651935b"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Parliament Sitting on 7 July 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e20b6a56c0d64ed5b9968c783651935b"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "the Elections (Integrity of Online Advertising)(Amendment) Act was passed to prevent the misuse of digitally generated or manipulated content of candidates during elections.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-419a499e16814bc88950368f3a7fac87"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T03:11:33Z",
+        "sha256": "3c1e7d5bd49ed0b75fdc1121ab38014875172b6169aa6f476f79edc6fea80fd2",
+        "text_sha256": "58a3ca50039c516be7133b4284fa2e4647a64184920c9760c5d4389605f1c3dd",
         "text_scheme": 1
       }
     }
