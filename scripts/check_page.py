@@ -1459,7 +1459,7 @@ def check_origins(browser, base_url: str, dist: Path) -> list[str]:
     """The tracker and its Method page request nothing from another origin (fonts, scripts and map are vendored
     under assets/), and both text faces load from the vendored font files."""
     errors = []
-    for name in ("index.html", "method.html"):
+    for name in ("index.html", "method.html", "publications.html"):
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         foreign, fonts = [], []
         local = lambda url: url.startswith((base_url, "data:", "blob:"))  # noqa: E731
@@ -4543,13 +4543,136 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
     return result
 
 
+def check_publications_page(dist: Path, data: dict) -> list[str]:
+    """publications.html and its feed against the canonical outputs: every credited lineage once, dated and linked by its
+    earliest credit, with every institute it credits; newest first under its month; a filter option for each institute and
+    kind; and a feed of the same works, in the same order, under ids of feed.xml's form."""
+    path = dist / "publications.html"
+    if not path.is_file():
+        return ["publications.html: missing"]
+    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    address = PUBLIC_URL + "publications.html"
+    errors = check_share_tags(soup, "publications.html", soup.title.get_text(strip=True) if soup.title else "", address)
+    errors += [f"publications.html: {error}" for error in check_footer_licence(soup)]
+    if [a.get("href") for a in soup.select("a.navtitle, #foot > a")] != ["index.html#publications"] * 2:
+        errors.append("publications.html: the bar and the footer must lead back to the tracker's Publications section")
+    if [n.get("href") for n in soup.select('head link[rel="alternate"][type="application/atom+xml"], .feed-link')] != ["publications.xml"] * 2:
+        errors.append("publications.html: must link publications.xml in its head and once on the page")
+    credits = defaultdict(list)
+    for row in expected_publications(data, window=False):
+        credits[row["lineage"]].append(row)
+    outputs = {(i["id"], o["lineage"]): o for i in data["institutes"] for o in i.get("outputs", [])}
+    sources = {source["id"]: source for source in data["sources"]}
+    rows = Keyed(soup, "main .publication-row", "data-lineage")
+    listed = [str(row.get("data-lineage")) for row in soup.select("main .publication-row")]
+    if sorted(listed) != sorted(credits):
+        errors.append(f"publications.html: must list each credited work once: {len(listed)} entries, {len(set(listed))} works, {len(credits)} expected")
+    leads = {}
+    for lineage, credited in credits.items():
+        # The earliest credit leads, on one date the author or publisher, then the institute's id.
+        lead = min(credited, key=lambda c: (c["date"], outputs[c["institute_id"], c["lineage"]].get("attribution") == "named_contributor", c["institute_id"]))
+        # Its link opens the work itself: its own document of the title shown, else its first own document, else the first source.
+        cited = [sources[sid] for sid in outputs[lead["institute_id"], lineage]["source_ids"]]
+        linked = min(cited, key=lambda s: (not (own := (s.get("output_role"), s.get("output_lineage")) == ("document", lineage)), not (own and s.get("title") == lead["title"])))
+        leads[lineage] = {**lead, "url": source_href(linked), "language": linked.get("language")}
+    for lineage, credited in credits.items():
+        row = rows.one(lineage)
+        if row is None:
+            continue
+        lead, link, date = leads[lineage], row.select_one(".publication-title a"), row.select_one("time")
+        if not link or link.get("href") != lead["url"] or not date or date.get("datetime") != lead["date"] or " ".join(link.get_text().split()) != " ".join((lead["title_en"] or lead["title"]).split()):
+            errors.append(f"publications.html: {lineage} must give the date, link and title of its leading credit")
+        if lead["title_en"] and lead["title"] not in [p.get_text(strip=True) for p in row.select("p[data-title]")]:
+            errors.append(f"publications.html: {lineage} lacks its original title")
+        if (" · in " in row.select_one(".publication-facts").get_text()) != ((lead["language"] or "en").split("-")[0] != "en"):
+            errors.append(f"publications.html: {lineage} must name the language of the document it links where that is not English")
+        if sorted(str(row.get("data-institutes")).split()) != sorted(c["institute_id"] for c in credited) or row.get("data-kind") != outputs[lead["institute_id"], lineage]["type"]:
+            errors.append(f"publications.html: {lineage} must name every institute it credits and its kind")
+    dates = [str(t.get("datetime")) for t in soup.select("main .publication-row time")]
+    if dates != sorted(dates, reverse=True) or any({str(t.get("datetime"))[:7] for t in section.select("time")} != {str(section.get("aria-labelledby")).removeprefix("month-")} for section in soup.select("main section")):
+        errors.append("publications.html: works must stand newest first, each under its own month")
+    total = soup.select_one("#publication-count")
+    if not total or total.get_text(strip=True) != (count := f"{len(credits)} publication{'' if len(credits) == 1 else 's'}"):
+        errors.append(f"publications.html: the count must read {count}")
+    for name, want in (("institute", {c["institute_id"] for group in credits.values() for c in group}), ("kind", {outputs[c["institute_id"], c["lineage"]]["type"] for c in leads.values()})):
+        got = [str(o.get("value")) for o in soup.select(f"#publication-{name} option") if o.get("value")]
+        if sorted(got) != sorted(want):
+            errors.append(f"publications.html: the {name} filter offers {sorted(got)}, expected {sorted(want)}")
+    try:
+        root = ElementTree.parse(dist / "publications.xml").getroot()
+    except (OSError, ElementTree.ParseError) as exc:
+        return errors + [f"publications.xml missing or invalid: {exc}"]
+    ns = "{http://www.w3.org/2005/Atom}"
+    if root.tag != ns + "feed" or not all(root.findtext(ns + t) for t in ("id", "title", "updated")) or root.find(f"{ns}author/{ns}name") is None or root.findtext(ns + "id") == FEED_ID:
+        errors.append("publications.xml: not an Atom feed with its own id, a title, updated and an author")
+    got = [(e.findtext(ns + "id"), e.findtext(ns + "updated"), [n.get("href") for n in e.findall(ns + "link")]) for e in root.findall(ns + "entry")]
+    entry_id = "tag:aisi.accelerate-europe.org,2026:publication/{}/{}".format
+    if len(got) != len(listed):
+        errors.append(f"publications.xml: {len(got)} entries for {len(listed)} works")
+    for lineage, (identity, updated, links) in zip(listed, got):
+        if lineage in leads and (identity != entry_id(url_quote(leads[lineage]["institute_id"], safe=""), url_quote(lineage, safe="")) or links != [leads[lineage]["url"]] or not str(updated).startswith(leads[lineage]["date"])):
+            errors.append(f"publications.xml: the entry for {lineage} must carry the id, date and link of its leading credit, in the page's order")
+    return errors
+
+
+def check_publications_filters(browser, base_url: str, data: dict) -> list[str]:
+    """The Publications page's filters: an institute page's address opens its own part, a filter goes into the address, Show all
+    clears them, an unknown value filters nothing, and without the script the whole list stands without controls."""
+    errors, credited = [], defaultdict(set)
+    for row in expected_publications(data, window=False):
+        credited[row["lineage"]].add(row["institute_id"])
+    total = len(credited)
+    if not total:
+        return []
+    institute = min(sorted({i for group in credited.values() for i in group}), key=lambda i: sum(i in group for group in credited.values()))
+    own = sum(institute in group for group in credited.values())
+    url, shown = base_url + "publications.html", ".publication-row:visible"
+    for width in (1440, 390, 320):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        faults = []
+        page.on("pageerror", lambda error: faults.append(f"JavaScript error: {error}"))  # noqa: B023 - read before the next width
+        try:
+            page.goto(f"{url}#institute={institute}", wait_until="load")
+            if page.locator(shown).count() != own or page.locator("#publication-institute").input_value() != institute or not page.locator("#publication-count").inner_text().startswith(f"{own} " if own == total else f"{own} of {total} "):
+                faults.append(f"#institute={institute} must show its {own} of {total} works")
+            page.locator("#publications-show-all").click()
+            if page.locator(shown).count() != total or page.evaluate("location.hash"):
+                faults.append("Show all must clear every filter and the address")
+            title = page.locator(".publication-title a").first.inner_text()
+            page.locator("#publication-search").fill(title)  # as shown: the script alone decides how text is folded
+            if not page.locator(".publication-row").first.is_visible() or "q=" not in page.evaluate("location.hash"):
+                faults.append("a search for a title must find its work and enter the address")
+            page.locator("#publication-search").fill("qqzzxx")
+            if page.locator(shown).count():
+                faults.append("a search for a word no title has must find nothing")
+            page.goto(f"{url}?unknown#institute=none", wait_until="load")
+            if page.locator(shown).count() != total:
+                faults.append("an unknown institute must filter nothing")
+            if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
+                faults.append("scrolls sideways")
+        finally:
+            page.close()
+        errors.extend(f"publications.html {width}px: {fault}" for fault in faults)
+    context = browser.new_context(java_script_enabled=False)
+    try:
+        page = context.new_page()
+        page.goto(f"{url}#institute={institute}", wait_until="load")
+        if page.locator(shown).count() != total or page.locator("main .tbar").is_visible():
+            errors.append("publications.html without the script: must show the whole list and no filter")
+    finally:
+        context.close()
+    return errors
+
+
 def check_update_links(soup) -> list[str]:
     errors = []
     for section, prefix, filename in (("development-section", "news", "news.csv"), ("publication-section", "publications", "outputs.csv")):
         links = soup.select(f'.group#news > section#{section} > .section-body > .section-foot a')
-        if [(a.get("id"), a.get("href"), a.get("download")) for a in links] != [(prefix + "-feed", "feed.xml", None), (prefix + "-download", "data/" + filename, filename)]:
-            errors.append(f"{section}: foot row must link the feed then its own {filename} download")
-        if links and not all(word in links[0].get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
+        page = [("publications-all", "publications.html", None)] if prefix == "publications" else []  # the page of every publication, at the row's left end
+        if [(a.get("id"), a.get("href"), a.get("download")) for a in links] != [*page, (prefix + "-feed", "feed.xml", None), (prefix + "-download", "data/" + filename, filename)]:
+            errors.append(f"{section}: foot row must link {'all publications, ' if page else ''}the feed then its own {filename} download")
+        feeds = [a for a in links if a.get("href") == "feed.xml"]
+        if feeds and not all(word in feeds[0].get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
             errors.append(f"{section}: feed tooltip must name developments, publications and releases")
     footer = soup.select_one('footer a.foot-feed[href="feed.xml"]')
     if not footer or footer.get_text(strip=True) != "Follow news" or not all(word in footer.get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
@@ -9102,7 +9225,7 @@ def check_theme_default(browser, base_url: str, dist: Path) -> list[str]:
         if not theme_state_matches(state(page), "dark", "dark", "dark") or page.evaluate(stored) != "dark":
             errors.append(f"theme: a toggle before the script takes over is lost ({state(page)})")
         api = sorted(dist.glob("api/v*/index.html"))
-        others = {"Method": "method.html", "404": "404.html"} | ({"API index": api[-1].relative_to(dist).as_posix()} if api else {})
+        others = {"Method": "method.html", "Publications": "publications.html", "404": "404.html"} | ({"API index": api[-1].relative_to(dist).as_posix()} if api else {})
         if not api:
             errors.append("theme: no API index page to check")
         for theme in ("dark", "light", None):  # None: nothing stored, so the dark system decides
@@ -14057,7 +14180,7 @@ def check_wordmark_states(browser, base_url: str, dist: Path) -> list[str]:
     including inactive media rules, and reject any :visited rule (wordmark_visited_errors).
     """
     errors = []
-    paths = ["", "method.html", *(path.relative_to(dist).as_posix() for path in sorted(dist.glob("api/v*/index.html"))), "404.html"]
+    paths = ["", "method.html", "publications.html", *(path.relative_to(dist).as_posix() for path in sorted(dist.glob("api/v*/index.html"))), "404.html"]
     snapshot = """n => [n, n.querySelector('.wm'), n.querySelector('sup')].map(e => {
       if (!e) return null;
       const s = getComputedStyle(e); return {color: s.color, line: s.textDecorationLine};
@@ -15356,6 +15479,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_development_edges, (data,)),
         ("interactions", check_latest_news, (data,)),
         ("interactions", check_publications_browser, (data,)),
+        ("interactions", check_publications_filters, (data,)),
         ("interactions", check_access_edges, (data,)),
         ("interactions", check_clickable_widths, ()),
         ("interactions", check_info_geometry, ()),
@@ -17168,7 +17292,7 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
             return write_shard(chrome, dist, data, shard, results, jobs, quarantine)
         skip_static = skip_static or merge_only
         html, base_url = ("", None) if skip_static else render(chrome, dist)
-        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_finding_repeats(html, data) + check_parliament_steps(html, data) + check_launch_assets(dist) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
+        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_finding_repeats(html, data) + check_parliament_steps(html, data) + check_launch_assets(dist) + check_publications_page(dist, data) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
         if not errors and not static_only:
             errors.extend(check_merged(dist, data, merge, timings) if merge else check_browser(chrome, dist, data, screenshots, jobs, timings, only, quarantine, job_limit(deadline)))
     except JobsNotRun:

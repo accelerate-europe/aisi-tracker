@@ -31,7 +31,7 @@ from check_page import LOCALE, NOT_RUN, browser_env, chrome_problem, find_chrome
 from preview import NOTICE, REPLACED, replaced_selector, SOURCE_REPO, data_date, frozen_url, index_html, not_found_html, read_json, vienna
 
 PREFIX = "/aisi-tracker-preview/"
-PAGES = ("index.html", "method.html", "api/v1/index.html", *(state_page(record_id) for record_id in STATE_SAMPLE))
+PAGES = ("index.html", "method.html", "publications.html", "api/v1/index.html", *(state_page(record_id) for record_id in STATE_SAMPLE))
 ROOT_REFERENCE = re.compile(r'''(?:href|src)\s*=\s*["']/|fetch\(\s*["']/|url\(\s*["']?/''', re.I)
 
 
@@ -328,6 +328,7 @@ CHANGED_FILES = {
     "api/v1/institutes/*.json": "citation and dataset DOI replaced, preview provenance added",
     "llms.txt": "citation replaced, live links to the frozen copy, the version sentence says preview",
     "feed.xml": "live links and ids to the frozen copy, title and citation marked",
+    "publications.xml": "the same as feed.xml",
     "robots.txt": "the live crawl rules replaced by Disallow",
     "sitemap.xml": "removed: it lists live addresses",
     "preview-build.json": "added: the preview's own provenance",

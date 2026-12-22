@@ -11,7 +11,7 @@ import pytest
 from bs4 import BeautifulSoup
 from jsonschema import Draft202012Validator
 
-from scripts import agent_files, check_page, display, method_copy, published
+from scripts import agent_files, check_page, display, method_copy, publications_page, published
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -427,3 +427,100 @@ def test_method_rename_only_and_generated_contract():
     validator = Draft202012Validator({**publication_schema, "$defs": schema["$defs"]})
     assert list(validator.iter_errors(display.recent_publications(data))) == []
     assert display.recent_publications(data) == check_page.expected_publications(data)
+
+
+def joint_sample():
+    """Two institutes credited for one work: b first, as its author; a later, as a named contributor to another document."""
+    data = sample()
+    for state in data["jurisdictions"]:
+        state["kind"] = "state"
+    data["dataset"] |= {"version": "1.0.0", "as_of": "2026-12-01", "license_note": " ".join(check_page.LICENCE_NOTE_LINES), "maintainers": [{"name": "A Person"}]}
+    data["institutes"][0]["short_name"], data["institutes"][1]["short_name"] = "A-AISI", "United Kingdom AISI"
+    for institute in data["institutes"]:
+        institute["outputs"] = [{"attribution": "own_publication", "type": "report"} | o for o in institute["outputs"] if o["credit"]]
+    a, b = (institute["outputs"] for institute in data["institutes"])
+    a[1] |= {"lineage": "joint", "attribution": "named_contributor", "credit": {"institute_id": "a", "date": "2026-11-20"}, "source_ids": ["second"]}
+    b[0] |= {"lineage": "joint", "type": "joint_testing", "credit": {"institute_id": "b", "date": "2026-11-10"}}
+    return data
+
+
+def test_a_joint_work_is_listed_once_and_led_by_its_earliest_credit():
+    data = joint_sample()
+    works = {w["lineage"]: w for w in display.publication_works(data)}
+    assert len(works) == len(display.publication_works(data)) == len({r["lineage"] for r in display.publication_rows(data)})
+    joint = works["joint"]
+    assert (joint["date"], joint["url"], joint["type"], joint["institute_id"]) == ("2026-11-10", data["sources"][0]["url"], "joint_testing", "b")
+    assert joint["name"] == "United Kingdom AISI, A-AISI (Austria)"  # the leading institute first; a country only where the name lacks it
+    contributor, author = data["institutes"][0]["outputs"][1], data["institutes"][1]["outputs"][0]
+    contributor["credit"]["date"] = "2026-11-10"  # on one date the author leads
+    assert {w["lineage"]: w for w in display.publication_works(data)}["joint"]["institute_id"] == "b"
+    author["attribution"] = "named_contributor"  # both contribute: publication_rows' order, and the publisher stays named
+    for source in data["sources"]:
+        source["publisher"] = "OpenAI"
+    joint = {w["lineage"]: w for w in display.publication_works(data)}["joint"]
+    assert (joint["institute_id"], joint["name"]) == ("a", "OpenAI, with A-AISI (Austria), United Kingdom AISI")
+
+
+def write_publications(data, folder):
+    (folder / "publications.html").write_text(publications_page.publications_page(data, (ROOT / "site/index.html").read_text()), encoding="utf-8")
+    (folder / "publications.xml").write_text(agent_files.publications_feed_xml(data), encoding="utf-8")
+
+
+def test_publications_page_and_feed_pass_the_gate_and_mutations_fail(tmp_path):
+    data = joint_sample()
+    write_publications(data, tmp_path)
+    assert check_page.check_publications_page(tmp_path, data) == []
+    page, feed = ((tmp_path / name).read_text() for name in ("publications.html", "publications.xml"))
+    entries = {e["id"] for e in agent_files.feed_entries(data) if e["kind"] == "publication"}
+    assert entries & set(re.findall(r"<id>([^<]*)</id>", feed))  # one work, one id in both feeds
+    for name, old, new in (("publications.html", 'data-lineage="joint"', 'data-lineage="z-2"'), ("publications.html", 'datetime="2026-11-10"', 'datetime="2026-11-20"'),
+                           ("publications.html", 'data-institutes="b a"', 'data-institutes="b"'), ("publications.html", '<option value="b"', '<option value="c"'),
+                           ("publications.xml", "publication/b/joint", "publication/b/other")):
+        text = page if name.endswith("html") else feed
+        assert old in text, old
+        (tmp_path / name).write_text(text.replace(old, new), encoding="utf-8")
+        assert check_page.check_publications_page(tmp_path, data), old
+        (tmp_path / name).write_text(text, encoding="utf-8")
+
+
+def test_a_work_links_the_document_it_names(tmp_path):
+    """Not an index or a notice that the record happens to cite first; the entry names the language of what it opens."""
+    data = joint_sample()
+    output = data["institutes"][1]["outputs"][0]
+    first = data["sources"][0]
+    own = {"output_role": "document", "output_lineage": "joint", "publisher": "B", "type": "primary"}
+    data["sources"] += [own | {"id": "notice", "url": "https://example.org/notice", "title": "A notice", "language": "ko"},
+                        own | {"id": "work", "url": "https://example.org/work.pdf", "title": output["title"], "language": "en"}]
+    first["title"], first["output_role"] = "Our publications", "context"
+    lead = lambda: next(w for w in display.publication_works(data) if w["lineage"] == "joint")  # noqa: E731
+    output["source_ids"] = [first["id"], "notice", "work"]
+    assert (lead()["url"], lead()["language"]) == ("https://example.org/work.pdf", "en")
+    write_publications(data, tmp_path)
+    assert check_page.check_publications_page(tmp_path, data) == []
+    output["source_ids"] = [first["id"], "notice"]
+    assert (lead()["url"], lead()["language"]) == ("https://example.org/notice", "ko")
+    write_publications(data, tmp_path)
+    assert " · in Korean" in (tmp_path / "publications.html").read_text()
+    assert check_page.check_publications_page(tmp_path, data) == []
+    output["source_ids"] = [first["id"]]
+    assert lead()["url"] == first["url"]
+
+
+def test_publications_gate_accepts_edge_records(tmp_path):
+    """The lead alone gives the kind, also where two credits share a date and a link; one work is "1 publication"."""
+    data = joint_sample()
+    a, b = (institute["outputs"] for institute in data["institutes"])
+    a[1] |= {"credit": {"institute_id": "a", "date": "2026-11-10"}, "source_ids": list(b[0]["source_ids"]), "type": "evaluation"}
+    a[:] = [a[1]]
+    b[:] = [b[0]]
+    write_publications(data, tmp_path)
+    assert '"publication-count"' in (tmp_path / "publications.html").read_text() and "1 publication<" in (tmp_path / "publications.html").read_text()
+    assert check_page.check_publications_page(tmp_path, data) == []
+
+
+def test_publications_page_without_works(tmp_path):
+    data = joint_sample()
+    for institute in data["institutes"]:
+        institute["outputs"] = []
+    write_publications(data, tmp_path)
+    assert check_page.check_publications_page(tmp_path, data) == []
