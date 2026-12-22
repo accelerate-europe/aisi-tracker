@@ -14857,6 +14857,18 @@
           ],
           "kind": "other",
           "id": "related_bodies-00d6699be4734d67abb25c9442189df1"
+        },
+        {
+          "id": "related_bodies-b0b2bc98de26423b9cc67d24b165f45c",
+          "name": "Federal Trade Commission",
+          "website": "https://www.ftc.gov/",
+          "role": "It enforces the platforms' duty to remove intimate images shared without consent, including those made or altered with AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-pl-119-12",
+            "us-ftc-take-it-down"
+          ],
+          "kind": "other"
         }
       ],
       "function_coverage": {
@@ -15019,13 +15031,19 @@
           },
           {
             "code": "regulatory_enforcement",
-            "bodies": [],
+            "bodies": [
+              {
+                "id": "bodies-99089c6968a543d187fd09522a996e41",
+                "body_id": "related_bodies-b0b2bc98de26423b9cc67d24b165f45c",
+                "name": "Federal Trade Commission",
+                "basis": "mandate",
+                "short": "FTC"
+              }
+            ],
             "source_ids": [
               "us-pl-119-12",
               "us-ftc-take-it-down"
-            ],
-            "note": "The Federal Trade Commission is not listed because the rule it enforces covers all intimate images shared without consent, not only those made with AI.",
-            "searched": "The Take It Down Act and the Federal Trade Commission's releases on it; searches for a federal body that enforces rules on AI."
+            ]
           },
           {
             "code": "regulatory_support",
@@ -16772,6 +16790,18 @@
           ],
           "kind": "other",
           "id": "related_bodies-0e3ee4e6d44f457e92a761e9adc44371"
+        },
+        {
+          "id": "related_bodies-228165b5d8424b99b9e13aa73a9713d0",
+          "name": "공정거래위원회",
+          "name_en": "Korea Fair Trade Commission",
+          "website": "https://www.ftc.go.kr/",
+          "role": "Its guideline requires a label on advertisements in which virtual people made with AI recommend a product.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "kr-kftc-virtual-people-2026"
+          ],
+          "kind": "other"
         }
       ],
       "function_coverage": {
@@ -16985,9 +17015,17 @@
                 "basis": "mandate",
                 "name_en": "Ministry of Science and ICT",
                 "short": "MSIT"
+              },
+              {
+                "id": "bodies-8aa54f70356441d4bfb6d7c8914eec5b",
+                "body_id": "related_bodies-228165b5d8424b99b9e13aa73a9713d0",
+                "name": "공정거래위원회",
+                "basis": "mandate",
+                "name_en": "Korea Fair Trade Commission",
+                "short": "KFTC"
               }
             ],
-            "note": "The Ministry of Science and ICT has suspended investigations and fines under the act for at least a year, and the Korea Fair Trade Commission is not listed because it said only that it will monitor advertisements that use virtual people made with AI without a label.",
+            "note": "The Ministry of Science and ICT has suspended investigations and fines under the act for at least a year.",
             "source_ids": [
               "kr-ai-basic-act",
               "kr-msit-act-explainer-2026",
@@ -177176,7 +177214,11 @@
               {
                 "code": "regulatory_enforcement"
               },
-              "note"
+              "bodies",
+              {
+                "id": "bodies-99089c6968a543d187fd09522a996e41"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22",
@@ -177219,7 +177261,22 @@
               {
                 "code": "regulatory_enforcement"
               },
-              "note"
+              "bodies",
+              {
+                "id": "bodies-99089c6968a543d187fd09522a996e41"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b0b2bc98de26423b9cc67d24b165f45c"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-22",
@@ -183074,7 +183131,7 @@
       "accessed": "2026-12-22",
       "excerpts": [
         {
-          "text": "공정위는 AI 가상인물을 활용했음에도 심사지침대로 표시되지 않은 표시·광고를 시정하도록 독려하는 모니터링을 실시하여 개정된 심사지침의 원활한 안착을 유도할 예정이다.",
+          "text": "개정되는 심사지침은 공정위가 추천ㆍ보증 등을 활용한 표시․광고가 부당한지를 판단하기 위한 구체적 기준이 담긴 하위 규정",
           "supports": [
             [
               "jurisdictions",
@@ -183086,11 +183143,49 @@
               {
                 "code": "regulatory_enforcement"
               },
-              "note"
+              "bodies",
+              {
+                "id": "bodies-8aa54f70356441d4bfb6d7c8914eec5b"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22",
-          "gloss": "The Commission will monitor advertisements that use virtual people made with AI without the label that its guideline requires, and urge their correction."
+          "gloss": "The amended review guideline is a subordinate rule with the concrete criteria by which the Commission judges whether advertising that uses recommendations or endorsements is unfair"
+        },
+        {
+          "text": "우선 AI로 생성한 가상인물이 추천·보증하는 경우 가상인물임을 표시하도록 하였다.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-8aa54f70356441d4bfb6d7c8914eec5b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-228165b5d8424b99b9e13aa73a9713d0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "First, where a virtual person generated with AI recommends or endorses something, it must be labelled as a virtual person."
         }
       ],
       "snapshot": {
