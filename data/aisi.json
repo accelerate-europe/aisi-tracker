@@ -2568,7 +2568,7 @@
         {
           "id": "national_framework-26ecb4fff8774f8891aa1852751d12ba",
           "date": "2026-11-11",
-          "text": "Responsibility for AI is shared between the Department for Business, Innovation, Science and Trade, the Department for Digital, Culture, Media and Sport and the Cabinet Office.",
+          "text": "Responsibility for AI is shared between the Department for Business, Innovation, Science and Trade, the Department for Digital, Culture, Media and Sport and the Cabinet Office. Responsibility for the AI Security Institute was transferred to the Cabinet Office, the government's memorandum of November 2026 says.",
           "source_ids": [
             "gb-si-2026-1147-memorandum",
             "gb-si-2026-1147"
@@ -4160,7 +4160,7 @@
           "code": "regulatory_support",
           "basis": "mandate",
           "body_id": "related_bodies-28b4121e14c756dbb9146baaedddf010",
-          "text": "The Federal Network Agency lists it as one of Germany's notifying authorities under section 3 of the KI-MIG, for the other product areas in Annex I, Section A, of the AI Act, among them toys, lifts and radio equipment.",
+          "text": "The Federal Network Agency lists it as one of Germany's notifying authorities under section 3 of the KI-MIG, for the other product areas in Annex I, Section A, of the AI Act, among them toys and lifts.",
           "source_ids": [
             "de-bnetza-notifying-authorities",
             "r5-eu-ai-act-article74"
@@ -4497,7 +4497,7 @@
                 "basis": "mandate"
               }
             ],
-            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
+            "note": "Market surveillance authorities are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73) once the rules for those systems apply, from 2 December 2027 for those in Annex III.",
             "source_ids": [
               "de-ki-mig-2026",
               "r5-eu-ai-act-article74"
@@ -4939,8 +4939,10 @@
             ],
             "source_ids": [
               "es-fnmt-verifia-2026",
-              "es-fnmt-verifia-procedure-2026"
-            ]
+              "es-fnmt-verifia-procedure-2026",
+              "es-rd729-2023-aesia-statute"
+            ],
+            "note": "AESIA, the AI supervision agency, is not listed because its statute of 2023 has it design a voluntary certification scheme and monitor certification, without saying that it certifies systems itself."
           },
           {
             "code": "sandbox",
@@ -5117,16 +5119,6 @@
           ],
           "kind": "other",
           "id": "related_bodies-522c905d54ae4973810ef69981766089"
-        },
-        {
-          "name": "Ekspertgruppe om kunstig intelligens og grunnleggende sikkerhetsinteresser",
-          "name_en": "Expert group on AI and fundamental security interests",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "no-expert-group-ai-security-2026"
-          ],
-          "kind": "other",
-          "id": "related_bodies-f96fcaed9c634adf8979180316eb8ce9"
         }
       ],
       "next_check": {
@@ -5327,7 +5319,7 @@
           "code": "research",
           "basis": "activity",
           "body_id": "related_bodies-6d475656830a42c78f393aa301c7e87a",
-          "text": "It funds national AI research centres, one of which is to study the ethics, risk and robustness of AI models.",
+          "text": "It announced six national AI research centres, paid for from the government's one-billion-kroner funding for AI research, one of which is to study the ethics, risk and robustness of AI models.",
           "source_ids": [
             "no-research-council-ai-centres-2025"
           ]
@@ -5407,17 +5399,6 @@
           "text": "It co-wrote a report that explores scenarios for a 2030 with superintelligence and what they mean for human rights.",
           "source_ids": [
             "no-teknologiradet-superintelligence-2025"
-          ]
-        },
-        {
-          "id": "claims-04a605db47fc4036afc47d8fbd3f969a",
-          "kind": "function",
-          "code": "policy_advice",
-          "basis": "mandate",
-          "body_id": "related_bodies-f96fcaed9c634adf8979180316eb8ce9",
-          "text": "It is to advise the government on what AI means for fundamental security interests.",
-          "source_ids": [
-            "no-expert-group-ai-security-2026"
           ]
         },
         {
@@ -5575,7 +5556,11 @@
             "code": "regulatory_enforcement",
             "bodies": [],
             "searched": "The government's announcements on the AI bill, the entry for the EU AI Act in the EEA law register, and the communications authority's page on enforcement; searches for a body that enforces rules on AI.",
-            "source_ids": []
+            "source_ids": [
+              "no-government-ai-omnibus-2026",
+              "no-nkom-allocation-letter-2026"
+            ],
+            "note": "The Norwegian Communications Authority (Nkom), which its 2026 allocation letter calls the national coordinating market surveillance authority under the EU AI Act, is not listed because the bill to bring that act into Norwegian law was still being prepared in October 2026."
           },
           {
             "code": "regulatory_support",
@@ -5647,14 +5632,6 @@
             "code": "policy_advice",
             "bodies": [
               {
-                "id": "bodies-1f7b64fae2e74ec1a0ac36af1f3f0906",
-                "body_id": "related_bodies-f96fcaed9c634adf8979180316eb8ce9",
-                "name": "Ekspertgruppe om kunstig intelligens og grunnleggende sikkerhetsinteresser",
-                "basis": "mandate",
-                "name_en": "Expert group on AI and fundamental security interests",
-                "claim_id": "claims-04a605db47fc4036afc47d8fbd3f969a"
-              },
-              {
                 "id": "bodies-6671c06a0f044eea9f0c02ecf0083ee1",
                 "body_id": "related_bodies-e57f677ab2eb46aca3d81d7e00a31710",
                 "name": "Norges institusjon for menneskerettigheter",
@@ -5676,7 +5653,8 @@
               "no-expert-group-ai-security-2026",
               "no-nim-ai-recommendations",
               "no-ldo-ai"
-            ]
+            ],
+            "note": "An expert group on AI and fundamental security interests is not listed because its task, proposals to the government by 1 March 2027, is a single one that is still under way."
           },
           {
             "code": "incident_response",
@@ -6553,7 +6531,7 @@
                 "name": "Autoriteit Persoonsgegevens (AP)",
                 "name_en": "Dutch Data Protection Authority (AP)",
                 "short": "AP",
-                "basis": "mandate"
+                "basis": "both"
               },
               {
                 "id": "bodies-a8af6346fcb25999a7ebe60b6cccec72",
@@ -6658,7 +6636,7 @@
                 "basis": "activity"
               }
             ],
-            "note": "Under a draft implementing act, the market surveillance authorities would jointly set up an AI regulatory sandbox.",
+            "note": "The Dutch AI Regulatory Sandbox of the AP and the RDI opened on 9 December 2026; a draft act implementing the EU AI Act would make setting up such a sandbox a joint task of the market surveillance authorities.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026",
               "nl-rdi-dars-2026"
@@ -7129,10 +7107,11 @@
           {
             "code": "risk_monitoring",
             "bodies": [],
-            "note": "In a one-off assignment, the government tasked the National Defence Radio Establishment (FRA), through the National Cyber Security Centre, with coordinating the analysis of risks, vulnerabilities and dependencies linked to the use of advanced AI models in cyber security, reporting orally by 13 November 2026.",
+            "note": "In a one-off assignment, the government tasked the National Defence Radio Establishment (FRA), through the National Cyber Security Centre, with coordinating the analysis of risks, vulnerabilities and dependencies linked to the use of advanced AI models in cyber security and with being the contact point for companies that make advanced AI models, reporting orally by 13 November 2026.",
             "searched": "The government's AI strategy and its assignments to agencies; the National Cyber Security Centre's threat report 2026/27 and its assessment of AI-assisted attacks; the agencies' AI pages; searches for national AI risk or capability monitoring.",
             "source_ids": [
-              "se-gov-fra-ai-cyber-assignment-2026"
+              "se-gov-fra-ai-cyber-assignment-2026",
+              "se-gov"
             ]
           },
           {
@@ -7168,7 +7147,7 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "PTS, IMY, the Financial Supervisory Authority and the Medical Products Agency receive serious-incident reports as market surveillance authorities (AI Act, art. 73), but the government decision that makes them market surveillance authorities runs only until 1 September 2027.",
+            "note": "PTS, IMY, the Financial Supervisory Authority and the Medical Products Agency are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73), but the government decision that makes them market surveillance authorities runs only until 1 September 2027, before the rules for those systems apply, from 2 December 2027 for those in Annex III.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "r5-eu-ai-act-article74",
@@ -8202,8 +8181,10 @@
             "source_ids": [
               "it-ai4i-ais-lab-2026",
               "it-ai4i-jailbreak-report-2026",
-              "it-dl73-2021-art62bis"
-            ]
+              "it-dl73-2021-art62bis",
+              "it-acn-divisions-2026"
+            ],
+            "note": "The National Cybersecurity Agency (ACN) is not listed because the preventive tests of AI software on its page are security checks of software components."
           },
           {
             "code": "evaluation_methods",
@@ -8494,7 +8475,7 @@
               "it-dlgs179-2026-art5",
               "r5-eu-ai-act-article74"
             ],
-            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73)."
+            "note": "Market surveillance authorities are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73) once the rules for those systems apply, from 2 December 2027 for those in Annex III."
           },
           {
             "code": "certification",
@@ -8816,7 +8797,8 @@
         "pl-pie-home",
         "pl-il-ai-act-guide-2026",
         "pl-cyber-plenipotentiary-ai-2026",
-        "pl-ideas-ellis-research"
+        "pl-ideas-ellis-research",
+        "pl-ai-policy-comments-opinions-2026"
       ],
       "region": {
         "id": "150",
@@ -8860,7 +8842,7 @@
           "code": "international_cooperation",
           "basis": "activity",
           "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
-          "text": "NASK's director describes \"the cooperation between the Korea AI Safety Institute at ETRI and the AI Safety Research Center at NASK\".",
+          "text": "NASK's director describes \"the cooperation between the Korea AI Safety Institute at ETRI and the AI Safety Research Center at NASK\", under a memorandum of understanding.",
           "source_ids": [
             "pl-nask-korea-aisi-2026"
           ]
@@ -8916,8 +8898,11 @@
               }
             ],
             "source_ids": [
-              "pl-nask-red-team-2026"
-            ]
+              "pl-nask-red-team-2026",
+              "pl-nask-openai-2026",
+              "pl-openai-nask-2026"
+            ],
+            "note": "NASK and OpenAI call NASK's AI Safety Research Centre the Polish AI Safety Institute, which is their description and not a designation by the government."
           },
           {
             "code": "evaluation_methods",
@@ -9128,8 +9113,10 @@
               "pl-ai-act1003-2026",
               "pl-grai-decision-2026",
               "pl-pie-ai-priorities-2025",
-              "pl-pie-home"
-            ]
+              "pl-pie-home",
+              "pl-ai-policy-comments-opinions-2026"
+            ],
+            "note": "The digital affairs ministry says it does not plan the Office for AI Security that the Digitalisation Council had recommended considering as a counterpart of the UK institute."
           },
           {
             "code": "incident_response",
@@ -9143,7 +9130,7 @@
                 "basis": "mandate"
               }
             ],
-            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
+            "note": "Market surveillance authorities are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73) once the rules for those systems apply, from 2 December 2027 for those in Annex III.",
             "source_ids": [
               "pl-ai-act1003-2026",
               "r5-eu-ai-act-article74"
@@ -9961,7 +9948,7 @@
                 "body_id": "related_bodies-fa6521205a20404c8e13c06f4350cfa4"
               }
             ],
-            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
+            "note": "Market surveillance authorities are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73) once the rules for those systems apply, from 2 December 2027 for those in Annex III.",
             "source_ids": [
               "ie-si405-2026",
               "ie-ai-designation-si366-2025",
@@ -10036,8 +10023,8 @@
         }
       ],
       "next_check": {
-        "date": "2027-10-16",
-        "reason": "Routine yearly re-check of a state where an institute is plausible (in Europe, the G20 or the OECD, or a signatory of the Bletchley Declaration)."
+        "date": "2027-04-01",
+        "reason": "The draft law implementing the EU AI Act is to take effect on 1 April 2027, some provisions on 1 July."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -10393,7 +10380,7 @@
               "at-dsb-ai-faq",
               "r5-eu-ai-act-article74"
             ],
-            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73)."
+            "note": "Market surveillance authorities are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73) once the rules for those systems apply, from 2 December 2027 for those in Annex III."
           },
           {
             "code": "certification",
@@ -10404,10 +10391,11 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027, and the Federal Chancellery, presenting the draft implementing law, says at least one is being prepared.",
             "searched": "The federal budget and AI strategy; the Court of Audit's report on AI in the federal administration; searches for a national AI regulatory sandbox.",
             "source_ids": [
-              "r5-eu-ai-act-article74"
+              "r5-eu-ai-act-article74",
+              "at-bka-ai-supervision-2026"
             ]
           }
         ]
@@ -11019,7 +11007,7 @@
                 "basis": "mandate"
               }
             ],
-            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
+            "note": "Market surveillance authorities are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73) once the rules for those systems apply, from 2 December 2027 for those in Annex III.",
             "source_ids": [
               "fi-ai-supervision-act1377-2025",
               "r5-eu-ai-act-article74"
@@ -11122,8 +11110,8 @@
         }
       ],
       "next_check": {
-        "date": "2027-10-16",
-        "reason": "Routine yearly re-check of a state where an institute is plausible (in Europe, the G20 or the OECD, or a signatory of the Bletchley Declaration)."
+        "date": "2027-01-20",
+        "reason": "To see how CAISA is funded after 2026 and what the government's Digitalisation Council recommends on AI."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -11832,8 +11820,8 @@
       },
       "institute_id": null,
       "next_check": {
-        "date": "2027-10-16",
-        "reason": "Routine yearly re-check of a state where an institute is plausible (in Europe, the G20 or the OECD, or a signatory of the Bletchley Declaration)."
+        "date": "2027-02-15",
+        "reason": "To read the cyber security agency NÚKIB's threat report for the last quarter of 2026 and see how the Committee for AI stands beside the new Government Council for AI."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -12051,7 +12039,7 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "Under an implementing bill the government has approved, the Czech Telecommunication Office would be the main supervisory authority and single point of contact for the AI Act.",
+            "note": "Under a bill to implement the EU AI Act that the government has approved, the Czech Telecommunication Office would be the main supervisory authority and single point of contact, and the Czech National Bank and the Office for Personal Data Protection would supervise in defined areas.",
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; the Czech Telecommunication Office's announcements; searches for designated market surveillance authorities.",
             "source_ids": [
               "cz-mpo-ai-council-bill-2026"
@@ -12150,7 +12138,7 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The government's 2025 AI Act implementation plan makes the Czech Standards Agency responsible for a regulatory sandbox, whose conditions an implementing bill the government has approved would set.",
+            "note": "Under a bill to implement the EU AI Act that the government has approved, the Office for Technical Standardisation, Metrology and State Testing would set up a regulatory sandbox and the Czech Standards Agency, which the government's 2025 implementation plan already made responsible for one, would run it.",
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; the Czech Standards Agency's announcements; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "cz-cas-ai-implementation-plan-2025",
@@ -15876,7 +15864,7 @@
         {
           "id": "national_framework-e88d284b42ee5d7898da239c218f8af4",
           "date": "2026-06-02",
-          "text": "Section 3 of Executive Order 14409 orders the design of a voluntary framework with AI developers. That section does not authorise mandatory government licensing of new AI models.",
+          "text": "Section 3 of Executive Order 14409 orders a classified benchmarking process for the advanced cyber capabilities of AI models, for which the Director of the National Security Agency sets the threshold in consultation with other officials. It also orders the design of a voluntary framework with AI developers, and does not authorise mandatory government licensing of new AI models.",
           "source_ids": [
             "us-eo-14409"
           ]
@@ -17461,7 +17449,7 @@
           {
             "code": "foresight",
             "bodies": [],
-            "note": "The National Institute of Science and Technology Policy is not listed because life alongside AI and robots is only one of its 2050 scenarios.",
+            "note": "The National Institute of Science and Technology Policy is not listed because its 2050 scenarios are about society in general; living with AI and robots is one issue common to them.",
             "searched": "The science policy institute's foresight surveys and scenarios; searches for official scenarios on the future of AI.",
             "source_ids": [
               "jp-nistep-2050-scenarios"
@@ -17517,10 +17505,11 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "The Advanced AI Utilisation Advisory Board is not listed because it tracks risk cases in ministries' own generative AI systems.",
+            "note": "The Advanced AI Utilisation Advisory Board is not listed because it tracks risk cases in ministries' own generative AI systems, and the AI Basic Plan of July 2026 names the collection and sharing of international AI incident information in its passage on J-AISI without saying who is to do it.",
             "searched": "The government's generative AI guideline and the computer emergency response centre's pages; searches for a national body that collects AI incidents.",
             "source_ids": [
-              "jp-digital-genai-guideline-2026"
+              "jp-digital-genai-guideline-2026",
+              "jp-ai-basic-plan-2026"
             ]
           },
           {
@@ -20065,7 +20054,7 @@
                 "id": "bodies-6c1a2c9aaf8446e69db0d90d516cab67",
                 "body_id": "related_bodies-bd0a2c105d755699a024f1d5438c2be0",
                 "name": "Cyberspace Administration of China (CAC)",
-                "basis": "mandate"
+                "basis": "both"
               },
               {
                 "id": "bodies-417ab9588703450d965e72dee54e46ba",
@@ -20101,8 +20090,11 @@
               }
             ],
             "source_ids": [
-              "cn-cac-order-21-2026"
-            ]
+              "cn-cac-order-21-2026",
+              "cn-cac-labelling-action-2026",
+              "cn-cac-generative-ai-measures-2023"
+            ],
+            "note": "The 2026 measures on human-like interactive AI services also give the authorities for press and publication a part in supervision (Art. 4), and the 2023 measures on generative AI services those for education, science and technology, and broadcasting (Art. 16)."
           },
           {
             "code": "regulatory_support",
@@ -20258,7 +20250,7 @@
           "tw-moi-pop-2025"
         ]
       },
-      "summary": "No qualifying institute identified. AIEC evaluates language models for trustworthiness and performance; NICS tests model safeguards and AI-agent security. Neither has been designated or tasked by the government to test models for their capabilities and risks.",
+      "summary": "No qualifying institute identified. AIEC evaluates language models for trustworthiness and performance; NICS tests model safeguards and AI-agent security. Neither has been designated or tasked by the government to test advanced AI models for their capabilities and risks.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -20892,7 +20884,7 @@
                 "id": "bodies-a50b0afde7be4881ae5ecf57881004ac",
                 "body_id": "related_bodies-cd16ac73e6d042539af013b5b818f0e4",
                 "name": "Ministry of Digital Affairs",
-                "basis": "mandate",
+                "basis": "both",
                 "short": "MODA"
               },
               {
@@ -20904,7 +20896,8 @@
               }
             ],
             "source_ids": [
-              "tw-moj-ai-basic-act-2026"
+              "tw-moj-ai-basic-act-2026",
+              "tw-mol-ai-guidelines-2026"
             ]
           },
           {
@@ -21251,12 +21244,6 @@
             "code": "standards_guidance",
             "bodies": [
               {
-                "id": "bodies-74db0d9e413e463bb5c1fc9891f65d54",
-                "body_id": "related_bodies-82a98300434f584c997273949537a132",
-                "name": "AI Malaysia Berhad",
-                "basis": "mandate"
-              },
-              {
                 "id": "bodies-ef88877d136549ae909d4fda787e56bc",
                 "body_id": "related_bodies-56af1e95dff5484d80d90567b24a9107",
                 "name": "Department of Standards Malaysia",
@@ -21291,7 +21278,8 @@
               "my-nacsa-aiscf-2026",
               "my-mosti-aige-2024",
               "my-jpdp-admp-guideline-2026"
-            ]
+            ],
+            "note": "AI Malaysia Berhad is not listed because its announced task of developing governance frameworks, codes of ethics and standards does not say whom they are for."
           },
           {
             "code": "regulatory_enforcement",
@@ -21349,7 +21337,10 @@
             "code": "incident_response",
             "bodies": [],
             "searched": "CyberSecurity Malaysia's incident service and the parliamentary record of November 2026; searches for a body other than the institute that collects AI incidents.",
-            "source_ids": []
+            "source_ids": [
+              "my-hansard-dr-2026-11-24"
+            ],
+            "note": "The government told parliament in November 2026 that the AI Safety Institute is to build a national AI incident registry."
           },
           {
             "code": "certification",
@@ -21364,7 +21355,10 @@
             "code": "sandbox",
             "bodies": [],
             "searched": "The national technology sandbox, MyDIGITAL's request for a study and the central bank's sandbox; searches for a regulatory sandbox for AI run by a body other than the institute.",
-            "source_ids": []
+            "source_ids": [
+              "my-hansard-dr-2026-11-24"
+            ],
+            "note": "The government told parliament in November 2026 that the AI Safety Institute is to create an AI sandbox."
           }
         ]
       },
@@ -27548,7 +27542,7 @@
       "id": "BR",
       "name": "Brazil",
       "kind": "state",
-      "summary": "No qualifying institute or commitment identified. PBIA action 51 provides for a national centre researching AI risks, safety, transparency and reliability and supporting systems audits; its remit to evaluate advanced models remains unresolved. The separate CEBRI and ITS Rio AISO design is a non-governmental proposal, with no government adoption found. PL 2338/2023 still awaits a rapporteur opinion in the Chamber special committee.",
+      "summary": "No qualifying institute or commitment identified. PBIA action 51 provides for a national centre researching AI risks, safety, transparency and reliability and supporting systems audits; its remit to evaluate advanced models remains unresolved. The separate CEBRI and ITS Rio AISO design is a non-governmental proposal, with no government adoption found. The rapporteur of the general AI bill, PL 2338/2023, has presented a text, and the Chamber put the vote off to February 2027.",
       "check": {
         "last_checked": "2026-10-17",
         "method": "individual",
@@ -27746,7 +27740,7 @@
         },
         {
           "name": "ANPD and the regulatory system discussed under PL 2338/2023",
-          "role": "ANPD handles data protection, and AI regulation is proposed. PL 2338/2023 awaits a rapporteur opinion. The government bill PL 6237/2025 joined to it proposes regulatory coordination and advisory committees. ANPD finished the tests of its first AI and data-protection sandbox, publishing the final monitoring report on 5 November 2026, and is preparing a second edition on the safe use of digital games by children and adolescents. No designation as a national institute to evaluate advanced models was established.",
+          "role": "ANPD handles data protection and enforces two 2026 decrees with rules on AI; a general AI law is proposed. The rapporteur of that bill, PL 2338/2023, has presented a text, and the Chamber of Deputies put the vote off to February 2027. The government bill PL 6237/2025 joined to it proposes regulatory coordination and advisory committees. ANPD finished the tests of its first AI and data-protection sandbox, publishing the final monitoring report on 5 November 2026, and is preparing a second edition on the safe use of digital games by children and adolescents. No designation as a national institute to evaluate advanced models was established.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -27754,7 +27748,10 @@
             "br-r6-executive-bill-record",
             "br-r6-executive-bill",
             "br-r6-anpd-sandbox",
-            "br-anpd-sandbox-concluded-2026"
+            "br-anpd-sandbox-concluded-2026",
+            "br-camara-vote-postponed-2026",
+            "br-decree-12880-2026",
+            "br-decree-12976-2026"
           ],
           "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
         },
@@ -27816,7 +27813,7 @@
           "name": "Agência Brasileira de Inteligência",
           "name_en": "Brazilian Intelligence Agency",
           "website": "https://www.gov.br/abin/pt-br",
-          "role": "It identifies and monitors what drives AI, above all its geopolitical and economic side.",
+          "role": "It says the challenge for intelligence lies in identifying and monitoring what drives AI, above all its geopolitical and geoeconomic side.",
           "counts_as_aisi": false,
           "source_ids": [
             "br-abin-challenges-2027"
@@ -32290,7 +32287,7 @@
                 "id": "bodies-1449702cff9546c487c81c585fc56418",
                 "body_id": "related_bodies-7446aba5da8c45dd8a808a9fdaf133da",
                 "name": "Committee on generative AI and copyright, Department for Promotion of Industry and Internal Trade",
-                "basis": "mandate"
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -32562,11 +32559,12 @@
         {
           "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
           "website": "https://ai.gov.ae/",
-          "role": "It announced a benchmark of how well AI models reflect Emirati culture and values.",
+          "role": "It announced a benchmark of how well AI models reflect Emirati culture and values. The announcement of June 2026 says its functions pass to the new Artificial Intelligence and Data Authority.",
           "counts_as_aisi": false,
           "source_ids": [
             "ae-ai-in-the-ring-2025",
-            "ae-ai-charter-2024"
+            "ae-ai-charter-2024",
+            "ae-dmo-ai-data-authority-2026"
           ],
           "kind": "other",
           "id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af"
@@ -42315,7 +42313,7 @@
         "za-nrf-thematic-research-2025",
         "za-president-ai-plan-2026"
       ],
-      "notes": "Officials had until 30 November 2026 to submit the revised policy to the minister, TechCentral reported in October 2026. The communications department said in November 2026 that it was preparing plans for carrying out the policy at the same time, so that work can begin once it is approved.",
+      "notes": "Officials had until 30 November 2026 to submit the revised policy to the minister, TechCentral reported in October 2026. The communications department said in October 2026 that it was preparing plans for carrying out the policy at the same time, so that work can begin once it is approved.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -42525,12 +42523,6 @@
             "code": "policy_advice",
             "bodies": [
               {
-                "id": "bodies-e648154e7a254a5ea3d7456b01b086a1",
-                "body_id": "related_bodies-65131546c36742eca4d2f01336642dde",
-                "name": "Expert Review Panel on the National AI Policy",
-                "basis": "mandate"
-              },
-              {
                 "id": "bodies-eb50fa6279ea406fbd1326613f01ecfd",
                 "body_id": "related_bodies-a86110b5d2aa4d1d87fb67f1f3f9863f",
                 "name": "National Advisory Council on Innovation",
@@ -42549,7 +42541,8 @@
               "za-pq5301-reply-2026",
               "za-naci-performance-plan-2026",
               "za-assaf-ai-forum"
-            ]
+            ],
+            "note": "The Expert Review Panel on the National AI Policy is not listed because its review of the policy is a single task that is still under way."
           },
           {
             "code": "incident_response",
@@ -43527,7 +43520,8 @@
           "source_ids": [
             "gb-ltw-2023",
             "gb-taskforce-rename",
-            "gb-taskforce-institute-2023"
+            "gb-taskforce-institute-2023",
+            "gb-taskforce-2023"
           ],
           "counterparty_type": "developer",
           "counterparty": "Google DeepMind",
@@ -43542,7 +43536,8 @@
           "source_ids": [
             "gb-ltw-2023",
             "gb-taskforce-rename",
-            "gb-taskforce-institute-2023"
+            "gb-taskforce-institute-2023",
+            "gb-taskforce-2023"
           ],
           "counterparty_type": "developer",
           "counterparty": "OpenAI",
@@ -43557,7 +43552,8 @@
           "source_ids": [
             "gb-ltw-2023",
             "gb-taskforce-rename",
-            "gb-taskforce-institute-2023"
+            "gb-taskforce-institute-2023",
+            "gb-taskforce-2023"
           ],
           "counterparty_type": "developer",
           "counterparty": "Anthropic",
@@ -43690,9 +43686,10 @@
           "counterparty": "Government of Canada, for the Canadian AI Safety Institute",
           "state": "announced",
           "date": "2026-10-13",
-          "scope": "Renewed partnership committing the institutes to cooperation on frontier AI risks, evaluations and safeguards, including information sharing and exploring staff exchanges and coordinated evaluations.",
+          "scope": "Renewed government partnership that recommits to cooperation between the two institutes; it covers information sharing on frontier AI risks and capabilities, evaluation practice, societal resilience and technical standards, and exploring staff exchanges and coordinated evaluations.",
           "source_ids": [
-            "gb-ca-renewal-2026"
+            "gb-ca-renewal-2026",
+            "r3-ca-uk-renewal-domestic"
           ],
           "participation": "named_implementer",
           "domestic_interagency": false,
@@ -43703,7 +43700,6 @@
           "counterparty_type": "government",
           "counterparty": "Singapore Ministry of Digital Development and Information, for Singapore AI Safety Institute",
           "state": "signed",
-          "date": "2024-11-06",
           "scope": "Memorandum of cooperation covering AI safety research, international standards and safety testing, naming both AI Safety Institutes among the participating bodies.",
           "source_ids": [
             "r3-gb-sg-agreement-release",
@@ -47093,6 +47089,21 @@
             "source_ids": [
               "fr-roadmap"
             ]
+          },
+          {
+            "id": "np-fr-cnil",
+            "name": "Commission nationale de l'informatique et des libertés",
+            "name_en": "National Commission for Information Technology and Civil Liberties",
+            "website": "https://www.cnil.fr/",
+            "acronym": "CNIL",
+            "what": "data protection authority",
+            "relation": "works_with",
+            "how": "Partnered on PANAME, an open-source library presented at the institute's day in 2026, which checks whether an AI model has memorised personal data.",
+            "source_ids": [
+              "fr-sgdsn-inesia-press-release-2026-12",
+              "fr-sgdsn-overview-report-2026",
+              "fr-cnil-ai-model-gdpr-status"
+            ]
           }
         ],
         "groups": [
@@ -47425,7 +47436,7 @@
             "start": "2027-01-01",
             "end": "2027-12-31"
           },
-          "notes": "The cut from the draft follows the Budget Committee's recommendation of 20 November 2026 (printed paper 21/9061, p. 325). The government's written answer of 5 October 2026 names this title as the institute's 2027 funding source; there and in its answer of 19 October 2026 the government says budget questions are still under discussion within government. The title had EUR 89m in 2026.",
+          "notes": "The cut from the draft follows the Budget Committee's recommendation of 12 November 2026 (printed paper 21/9061 of 20 November 2026, p. 325). The government's written answer of 5 October 2026 names this title as the institute's 2027 funding source; there and in its answer of 19 October 2026 the government says budget questions are still under discussion within government. The title had EUR 89m in 2026.",
           "coverage": "not_institute_specific",
           "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
         }
@@ -48106,10 +48117,11 @@
         ]
       },
       "eu_position": {
-        "text": "In its first phase, AISI Deutschland is run by the BSI and the Federal Network Agency. The Federal Network Agency is also Germany's market surveillance authority under the AI Act, unless the implementing law (KI-MIG) provides otherwise.",
+        "text": "In its first phase, AISI Deutschland is run by the BSI and the Federal Network Agency, the founding announcement of 31 August 2026 says; BSI's digest for November 2026 also names ZITiS as part of its operational core. The Federal Network Agency is also Germany's market surveillance authority under the AI Act, unless the implementing law (KI-MIG) provides otherwise.",
         "source_ids": [
           "de-bmds",
-          "de-ki-mig-2026"
+          "de-ki-mig-2026",
+          "de-bsi-digest-2026-11"
         ]
       },
       "ai_office_links": [
@@ -48992,6 +49004,21 @@
               "no-prop1s-2026-27-dfd",
               "j7-no-datatilsynet-en"
             ]
+          },
+          {
+            "id": "np-no-nsm",
+            "name": "Nasjonal sikkerhetsmyndighet",
+            "name_en": "Norwegian National Security Authority",
+            "website": "https://nsm.no/",
+            "acronym": "NSM",
+            "what": "national security authority",
+            "relation": "planned",
+            "cyber_agency": true,
+            "how": "Is named in the UK-Norway statement as the body through which KI Norge and the UK institute are to cooperate on cybersecurity.",
+            "source_ids": [
+              "gb-no-ai-statement-2026",
+              "no-nsm-risiko-2025"
+            ]
           }
         ],
         "groups": [
@@ -49003,8 +49030,7 @@
               "np-no-datatilsynet"
             ]
           }
-        ],
-        "notes": "Cyber agency searched on 19 October 2026 in Norwegian and English: NSM (including NCSC Norway); six documents were read, including the institute's current pages, its host's report and NSM's own pages."
+        ]
       },
       "testing_capacity": {
         "state": "not_published",
@@ -49193,7 +49219,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
-          "text": "It is to be established as a national arena for responsible innovation, development and use of AI.",
+          "text": "The government assigned the agency on 27 June 2025 to establish KI Norge as a national arena for responsible innovation, development and use of AI.",
           "source_ids": [
             "no-digdir-ki-norge-report-2025"
           ]
@@ -49896,7 +49922,7 @@
           "kind": "function",
           "code": "incident_response",
           "basis": "mandate",
-          "text": "Under the AI Act, relevant information about serious incidents is to be reported to it without undue delay.",
+          "text": "It is to receive serious-incident reports from providers of general-purpose AI models with systemic risk (AI Act, Art. 55).",
           "source_ids": [
             "r5-eu-ai-act-article74"
           ]
@@ -50095,7 +50121,7 @@
           "funding_source": "supranational",
           "coverage": "whole_institute",
           "id": "funding-7507fd8b7767470bbecb06ab3f94cca2",
-          "notes": "The staff costs come from the Digital Europe Programme's administrative support appropriations, the operational costs from its Specific Objective 2, 'Artificial Intelligence'."
+          "notes": "These staff costs come from the Digital Europe Programme's administrative support appropriations, the operational costs from its Specific Objective 2, 'Artificial Intelligence'."
         }
       ]
     },
@@ -50644,7 +50670,6 @@
           "counterparty_type": "other",
           "counterparty": "OpenMined",
           "state": "signed",
-          "date": "2026-03-27",
           "scope": "A collaborative research and development agreement (CRADA) for research on evaluating AI systems when the data, models or benchmarks must remain confidential.",
           "source_ids": [
             "depth-us-openmined"
@@ -51990,7 +52015,7 @@
             "ca-pm-ai-for-all-2026-06-04",
             "ca-budget-2026-chapter-5"
           ],
-          "notes": "This is separate from the CAD 50m five-year allocation of 2024. The sources give no funding period and no yearly split. The Question Period Note says the money is also for work on AI transparency and a Canada Trusted AI Certification programme, without saying how much goes to each. Budget 2026 puts the whole AI for All strategy at CAD 2,038m over 2026-27 to 2030-31 and gives the institute no line of its own.",
+          "notes": "This is separate from the CAD 50m five-year allocation of 2024. The sources give no funding period and no yearly split. The Question Period Note says the money is also for work on AI transparency and a Canada Trusted AI Certification programme, without saying how much goes to each. A table in Budget 2026 gives CAD 2,038m for AI for All over 2026-27 to 2030-31, and the institute has no line of its own. The chapter's text speaks of an initial investment of CAD 2.7bn on a cash basis, without giving years.",
           "id": "funding-f9ea264762c8593293364a58539295d9",
           "coverage": "whole_institute",
           "decision_date": "2026-06-04"
@@ -52355,7 +52380,7 @@
           "counterparty": "UK Government, for the UK AI Security Institute",
           "state": "announced",
           "date": "2026-10-13",
-          "scope": "Renewed partnership committing the institutes to cooperation on frontier AI risks, evaluations and safeguards, including information sharing and exploring staff exchanges and coordinated evaluations.",
+          "scope": "Renewed government partnership that recommits to cooperation between the two institutes; it covers information sharing on frontier AI risks and capabilities, evaluation practice, societal resilience and technical standards, and exploring staff exchanges and coordinated evaluations.",
           "source_ids": [
             "r3-ca-uk-renewal-domestic",
             "gb-ca-renewal-2026"
@@ -52369,7 +52394,6 @@
           "counterparty_type": "institute",
           "counterparty": "Korea AI Safety Institute",
           "state": "signed",
-          "date": "2026-07-08",
           "scope": "Memorandum of understanding between the two institutes to exchange information on AI risks, methods, tools and evaluations, support interoperable guidelines and standards for evaluating frontier AI, and hold regular consultations.",
           "source_ids": [
             "ca-kr-mou-2026"
@@ -53393,7 +53417,7 @@
         {
           "date": "2024-09-18",
           "type": "guidance",
-          "title": "AIセーフティに関する評価観点ガイド（第1.20版）",
+          "title": "AIセーフティに関する評価観点ガイド",
           "source_ids": [
             "depth-jp-evaluation-guide",
             "catalogue-jp-2-1",
@@ -53404,7 +53428,7 @@
           ],
           "lineage": "evaluation-perspectives",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53422,7 +53446,7 @@
         {
           "date": "2024-09-25",
           "type": "guidance",
-          "title": "Guide to Red Teaming Methodology on AI Safety, version 1.10",
+          "title": "Guide to Red Teaming Methodology on AI Safety",
           "source_ids": [
             "depth-jp-redteam-guide",
             "catalogue-jp-16-6",
@@ -53432,7 +53456,7 @@
           ],
           "lineage": "red-teaming-methodology",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53473,7 +53497,7 @@
         {
           "date": "2025-02-07",
           "type": "guidance",
-          "title": "Data Quality Management Guidebook (Version 1.03)",
+          "title": "Data Quality Management Guidebook",
           "source_ids": [
             "catalogue-jp-dq-103",
             "catalogue-jp-index",
@@ -53484,7 +53508,7 @@
           ],
           "lineage": "data-quality-guide",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53560,7 +53584,7 @@
         {
           "date": "2025-03",
           "type": "guidance",
-          "title": "Known Attacks and Their Impacts on AI Systems, second edition",
+          "title": "Known Attacks and Their Impacts on AI Systems",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-5-2",
@@ -53569,7 +53593,7 @@
           ],
           "lineage": "known-attacks-impacts",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53647,7 +53671,7 @@
           ],
           "lineage": "business-demonstration-vision",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage. The item-bound original institute listing dates the first release 30 June 2025; the separately cited English version 1.0 source is dated 10 July 2025.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage. The item-bound original institute listing dates the first release 30 June 2025; the separately cited English version 1.0 source is dated 10 July 2025.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53741,7 +53765,7 @@
         {
           "date": "2026-02-05",
           "type": "guidance",
-          "title": "Chief AI Officer Guidebook, version 1.00",
+          "title": "Chief AI Officer Guidebook",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-10-2",
@@ -53749,7 +53773,7 @@
           ],
           "lineage": "chief-ai-officer-guide",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53766,7 +53790,7 @@
         {
           "date": "2026-02-05",
           "type": "guidance",
-          "title": "Practical Manual for Establishing a Chief AI Officer and Implementing AI Governance, version 1.00",
+          "title": "Practical Manual for Establishing a Chief AI Officer and Implementing AI Governance",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-10-3",
@@ -53774,7 +53798,7 @@
           ],
           "lineage": "chief-ai-officer-manual",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53791,7 +53815,7 @@
         {
           "date": "2026-04-02",
           "type": "guidance",
-          "title": "Guide to Evaluation Perspectives on AI Safety in the Healthcare Sector, version 1.0",
+          "title": "Guide to Evaluation Perspectives on AI Safety in the Healthcare Sector",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-9-6",
@@ -53800,7 +53824,7 @@
           ],
           "lineage": "healthcare-evaluation-guide",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title identifies the latest version; the date is the earliest public version of this lineage. The item-bound original institute listing dates publication 2 April 2026; the separately cited English document source is dated 3 April 2026.",
+          "attribution_note": "Original J-AISI publication on its output site. Drafts, revisions, translations, summaries and companion annexes are counted once within this document lineage. The title leaves out the version number; the date is the earliest public version of this lineage. The item-bound original institute listing dates publication 2 April 2026; the separately cited English document source is dated 3 April 2026.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -53942,7 +53966,7 @@
         {
           "date": "2026-05-14",
           "type": "tool",
-          "title": "データ品質マネジメントチェックリスト (Version 1.00)",
+          "title": "データ品質マネジメントチェックリスト",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-3-6",
@@ -53950,7 +53974,7 @@
           ],
           "lineage": "data-quality-checklist",
           "attribution": "own_publication",
-          "attribution_note": "Original J-AISI publication on its output site. The title identifies the latest version; the date is the earliest public version of this lineage.",
+          "attribution_note": "Original J-AISI publication on its output site. The title leaves out the version number; the date is the earliest public version of this lineage.",
           "qualifies_as": "none",
           "qualification_note": "Management checklist for data governance, not a model evaluation tool or benchmark.",
           "credit": {
@@ -54865,7 +54889,8 @@
         "kr-forecast-1-2025",
         "kr-trend-26-02-2026",
         "kr-aisi-eng",
-        "kr-seminar-8-2026"
+        "kr-seminar-8-2026",
+        "pl-nask-korea-aisi-2026"
       ],
       "people": [
         {
@@ -54930,7 +54955,6 @@
           "counterparty_type": "institute",
           "counterparty": "Canadian AI Safety Institute",
           "state": "signed",
-          "date": "2026-07-08",
           "scope": "Memorandum of understanding between the two institutes to exchange information on AI risks, methods, tools and evaluations, support interoperable guidelines and standards for evaluating frontier AI, and hold regular consultations. Reported by Innovation, Science and Economic Development Canada.",
           "source_ids": [
             "ca-kr-mou-2026"
@@ -54966,6 +54990,18 @@
           "domestic_interagency": false,
           "peer_institute_id": "sg-aisi",
           "id": "agreements-a079d7bcc63f5c7aa4325fc9574ff7ed"
+        },
+        {
+          "state": "announced",
+          "scope": "Memorandum of understanding on cooperation in AI safety, under which joint research and development projects are also possible; reported by NASK on 7 January 2026, signing date not stated.",
+          "source_ids": [
+            "pl-nask-korea-aisi-2026"
+          ],
+          "counterparty": "NASK (Poland)",
+          "counterparty_type": "other",
+          "participation": "institute_party",
+          "domestic_interagency": false,
+          "id": "agreements-f555b595091254f98a5ed278baec4ae5"
         }
       ],
       "wikidata": "Q139585197",
@@ -55200,13 +55236,14 @@
         "entries": [
           {
             "id": "np-kr-national-ai-committee-safety-and-trust-subcommittee",
-            "name": "국가인공지능위원회",
-            "name_en": "National AI Committee (Safety and Trust Subcommittee)",
+            "name": "국가인공지능전략위원회",
+            "name_en": "National AI Strategy Committee",
             "what": "national AI policy committee",
             "relation": "works_with",
-            "how": "Works with the institute through its Safety and Trust Subcommittee on policy development, coordination and institutional improvements.",
+            "how": "Works with the institute on policy through its Safety and Trust Subcommittee; the institute's undated page calls it the National AI Committee.",
             "source_ids": [
-              "kr-aisi-sub31"
+              "kr-aisi-sub31",
+              "kr-ai-basic-act"
             ]
           },
           {
@@ -55422,14 +55459,23 @@
           ]
         },
         {
+          "id": "claims-999d329c97615ca4a5741495f25687a9",
+          "kind": "function",
+          "code": "convening",
+          "basis": "activity",
+          "text": "It launched with the Korea AI Safety Consortium, for which 24 organisations from industry, academia and research signed a memorandum of understanding.",
+          "source_ids": [
+            "kr-nst-launch-2024"
+          ]
+        },
+        {
           "id": "claims-a6875c99d7d9439dac478304b5053976",
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
-          "text": "The government's plan of October 2024 puts it at the centre of an AI safety partnership of industry, academia and research institutes; 24 organisations have signed a memorandum for the Korea AI Safety Consortium.",
+          "text": "The government's plan of October 2024 puts it at the centre of an AI safety partnership of industry, academia and research institutes.",
           "source_ids": [
-            "kr-policy-briefing-2024-10-18",
-            "kr-nst-launch-2024"
+            "kr-policy-briefing-2024-10-18"
           ]
         },
         {
@@ -55497,9 +55543,19 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "With the Singapore institute, it designed the test scenarios for a joint evaluation of data leakage by AI agents.",
+          "text": "It ran, with the Singapore institute, a joint test of AI agents that set out to design more realistic tasks, tools and environments.",
           "source_ids": [
-            "sg-kr-agent-2026"
+            "fix-output-sg-kr-january"
+          ]
+        },
+        {
+          "id": "claims-2550b3cd10f5583f86b79f2ebf491248",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "activity",
+          "text": "It publishes a quarterly AI Safety Forecast Report that examines global AI safety trends.",
+          "source_ids": [
+            "kr-forecast-1-2025"
           ]
         },
         {
@@ -55517,7 +55573,7 @@
           "kind": "function",
           "code": "foresight",
           "basis": "activity",
-          "text": "Its quarterly AI Safety Forecast Report projects future scenarios from 249 keywords and 970 connections extracted from 98 key news articles selected by PhD-level experts between May and July 2025.",
+          "text": "An issue of its quarterly AI Safety Forecast Report, announced in August 2025, projected future scenarios from 249 keywords and 970 connections extracted from 98 key news articles selected by PhD-level experts between May and July 2025.",
           "source_ids": [
             "kr-forecast-1-2025"
           ]
@@ -55787,7 +55843,6 @@
           "counterparty_type": "government",
           "counterparty": "UK Department for Science, Innovation and Technology, for the UK AI Safety Institute",
           "state": "signed",
-          "date": "2024-11-06",
           "scope": "MOC covering AI safety research, international standards and safety testing, naming both AI Safety Institutes among the participating bodies.",
           "source_ids": [
             "sg-uk-moc-2024"
@@ -55800,7 +55855,7 @@
           "counterparty_type": "institute",
           "counterparty": "Korea AI Safety Institute",
           "state": "signed",
-          "scope": "Memorandum of understanding between the two institutes to strengthen cooperation centred on AI safety evaluation, announced on 19 January 2026 by the Korean institute; signing date not stated. No Singapore source mentions it.",
+          "scope": "Memorandum of understanding between the two institutes to strengthen cooperation centred on AI safety evaluation, announced on 19 January 2026 by the Korean institute, which says the two disclose it jointly and at the same time; signing date not stated.",
           "source_ids": [
             "kr-sg-mou-2026"
           ],
@@ -56093,9 +56148,9 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "It authored 'How should evaluators test AI systems (as opposed to models)?'",
+          "text": "It published 'How should evaluators test AI systems (as opposed to models)?', a post on what is needed to evaluate AI systems for safety, reliability and capability.",
           "source_ids": [
-            "r3-gb-network-best-practice-release"
+            "fix-output-sg-aisi-system-evaluation-guidance"
           ]
         },
         {
@@ -56834,7 +56889,7 @@
             "named_as": "Australia’s AI Safety Institute"
           }
         ],
-        "notes": "No access event is recorded: the sources do not establish access to a named model before its public release or beyond publicly available access. The MOU is 'a statement of intent and is not intended to have legal effect' and contains no access term; Anthropic's announcement commits it to joint safety and security evaluations with the institute. On 6 October 2026 Anthropic said it was 'finalizing an agreement with the AI Safety Institute to enable it to run its own independent evaluations of our models'; no report of its conclusion was found. On 18 September 2026 a deputy secretary of the department told a parliamentary committee that colleagues in the National Intelligence Community were working with the companies and the US government 'to make sure we secure the access that we need to do the testing and evaluation that we need'. No legal power: Australia has no AI act. At a Senate estimates hearing on 29 October 2026 (uncorrected proof Hansard) a deputy secretary said the institute was still working through the technical aspects of how Anthropic and Microsoft, with which it has MOUs, would give it access to frontier models. The General Manager said that in the meantime the institute reaches Anthropic models through its technical partners, and that it tested frontier models with those partners in June 2026; she took on notice which models, so no event is recorded. In answers to written questions of 18 September 2026 from the Joint Select Committee on AI, the department says that the institute did not have early access to OpenAI's GPT-6 Astra or Anthropic's Fable 5.1 and Mythos 5.1, that the government has not signed an AI-related memorandum of understanding with OpenAI or Google, that the Australian Signals Directorate has provisioned access to restricted frontier capability such as Mythos to enable government testing supported by the institute, and that since starting operations on 1 June 2026 the institute and its technical partners have accessed hundreds of open-weight and closed-weight AI models and systems. The answers do not date the restricted access or establish that the institute itself received it, so no access event is recorded from them.",
+        "notes": "No access event is recorded: the sources do not establish access to a named model before its public release or beyond publicly available access. The MOU is 'a statement of intent and is not intended to have legal effect' and contains no access term; Anthropic's announcement commits it to joint safety and security evaluations with the institute. On 6 October 2026 Anthropic said it was 'finalizing an agreement with the AI Safety Institute to enable it to run its own independent evaluations of our models'; no report of its conclusion was found. On 18 September 2026 a deputy secretary of the department told a parliamentary committee that colleagues in the National Intelligence Community were working with the companies and the US government 'to make sure we secure the access that we need to do the testing and evaluation that we need'. No legal power: Australia has no AI act. At a Senate estimates hearing on 29 October 2026 (uncorrected proof Hansard) a deputy secretary said the institute was still working through the technical aspects of how Anthropic and Microsoft, with which it has MOUs, would give it access to frontier models. The General Manager said that in the meantime the institute reaches Anthropic models through its technical partners, and that it tested frontier models with those partners in June 2026. The question of which models were tested was taken on notice, so no event is recorded. In answers to written questions of 18 September 2026 from the Joint Select Committee on AI, the department says that the institute did not have early access to OpenAI's GPT-6 Astra or Anthropic's Fable 5.1 and Mythos 5.1, that the government has not signed an AI-related memorandum of understanding with OpenAI or Google, that the Australian Signals Directorate has provisioned access to restricted frontier capability such as Mythos to enable government testing supported by the institute, and that since starting operations on 1 June 2026 the institute and its technical partners have accessed hundreds of open-weight and closed-weight AI models and systems. The answers do not date the restricted access or establish that the institute itself received it, so no access event is recorded from them. At the hearing of 29 October 2026 a senior department official said \"we have arrangements through the Australian Signals Directorate and other government bodies to access models through their mechanisms, which can include pre-deployment models\".",
         "source_ids": [
           "au-anthropic-mou-2026",
           "au-anthropic-news-2026",
@@ -56908,7 +56963,7 @@
           "technical": 7,
           "technical_qualifier": "at_least",
           "as_of": "2026-10-29",
-          "description": "Headcount 29, equal to 27.4 full-time equivalent posts, as the institute's General Manager told a Senate estimates hearing on 29 October 2026 (uncorrected proof Hansard). Asked how many are in technical roles, she said seven staff, 6.4 full-time equivalent, work on evaluating models and six, 5.8 full-time equivalent, are in the regulatory engagement team. The technical count of at least 7 is the staff evaluating models.",
+          "description": "Headcount 29, equal to 27.4 full-time equivalent posts, as the institute's General Manager told a Senate estimates hearing on 29 October 2026 (uncorrected proof Hansard). Asked how many are in technical roles, the General Manager said seven staff, 6.4 full-time equivalent, work on evaluating models and six, 5.8 full-time equivalent, are in the regulatory engagement team. The technical count of at least 7 is the staff evaluating models.",
           "source_ids": [
             "au-senate-estimates-eco-2026-10-29"
           ],
@@ -56939,6 +56994,26 @@
         "notes": "It works with technical partners, including the Australian Signals Directorate and CSIRO."
       },
       "claims": [
+        {
+          "id": "claims-4bdc99ac2eeb59b7926defdba9875ab5",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "text": "It tests models routinely, a senior department official told a Senate hearing on 29 October 2026.",
+          "source_ids": [
+            "au-senate-estimates-eco-2026-10-29"
+          ]
+        },
+        {
+          "id": "claims-6ff7aac22b205dcc9a2f1d073082098a",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "text": "It says, through its general manager at a Senate hearing on 29 October 2026, that it tested frontier models with technical partners in June 2026.",
+          "source_ids": [
+            "au-senate-estimates-eco-2026-10-29"
+          ]
+        },
         {
           "id": "claims-c49f43f8274043a3aba4dc027dfe8f69",
           "kind": "function",
@@ -60930,7 +61005,7 @@
           "anchors": [
             {
               "text": "Serán funciones del Instituto",
-              "kind": "heading",
+              "kind": "provision",
               "gloss": "The Institute's functions will be"
             },
             {
@@ -60993,7 +61068,7 @@
           "anchors": [
             {
               "text": "Serán funciones del Instituto",
-              "kind": "heading",
+              "kind": "provision",
               "gloss": "The Institute's functions will be"
             },
             {
@@ -61023,7 +61098,7 @@
           "anchors": [
             {
               "text": "Serán funciones del Instituto",
-              "kind": "heading",
+              "kind": "provision",
               "gloss": "The Institute's functions will be"
             },
             {
@@ -61053,7 +61128,7 @@
           "anchors": [
             {
               "text": "Serán funciones del Instituto",
-              "kind": "heading",
+              "kind": "provision",
               "gloss": "The Institute's functions will be"
             },
             {
@@ -61808,6 +61883,18 @@
                 "id": "claims-f296277fce99425184fd10933235cbd4"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "note"
             ]
           ],
           "gloss": "Be the contact point for companies that make advanced AI models.",
@@ -65534,6 +65621,39 @@
                 "id": "gb-2023-04-24-named"
               },
               "by"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-f02ce8c4fd6a5e758c916762da66d059"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-e3cffa20f04b555bbd71b8ef6483639e"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-eb5a6f3daab05a76ad2d7197b1474354"
+              },
+              "scope"
             ]
           ],
           "accessed": "2026-10-21"
@@ -69153,18 +69273,14 @@
               {
                 "code": "standards_guidance"
               },
-              "bodies",
-              {
-                "id": "bodies-74db0d9e413e463bb5c1fc9891f65d54"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
           "anchors": [
             {
-              "kind": "definition",
-              "text": "AI Malaysia will spearhead the following core responsibilities:"
+              "text": "AI Malaysia will spearhead the following core responsibilities:",
+              "kind": "heading"
             }
           ]
         }
@@ -71963,14 +72079,14 @@
       "id": "lac-eaforum-map",
       "url": "https://forum.effectivealtruism.org/posts/3sL6iB6WzKHJciwta/latin-america-in-search-of-its-stake-in-ai-safety-a-map",
       "title": "Latin America in search of its stake in AI safety: A Map",
-      "publisher": "Tomás Aguirre, via EA Forum",
+      "publisher": "EA Forum",
       "type": "secondary",
       "accessed": "2026-10-16",
       "language": "en",
       "published": "2026-06-18",
       "archive_url": "https://web.archive.org/web/20260903123906/https://forum.effectivealtruism.org/posts/3sL6iB6WzKHJciwta/latin-america-in-search-of-its-stake-in-ai-safety-a-map",
       "origin": null,
-      "access_note": "The retrieved page identifies Tomás Aguirre as the author. The author's publishing jurisdiction was not established; the EA Forum host is not used as a substitute.",
+      "access_note": "The page's byline is a user name, not a full name, so no author is given. The author's publishing jurisdiction was not established; the EA Forum host is not used as a substitute.",
       "snapshot": {
         "retrieved": "2026-10-17T14:20:24Z",
         "sha256": "549eb1f4a879cf4c75bd26ce594136198413982f76169cd7a06edd8f6c6982ea",
@@ -71981,7 +72097,7 @@
     {
       "id": "br-mobiletime-2026-08",
       "url": "https://www.mobiletime.com.br/noticias/20/08/2026/governo-supercomputador2/",
-      "title": "Governo lança nova fase do plano de IA",
+      "title": "Governo Federal anuncia nova fase do PBIA, com edital de R$ 1 bi para supercomputador",
       "publisher": "Mobile Time",
       "type": "secondary",
       "published": "2026-08-20",
@@ -71989,7 +72105,7 @@
       "accessed": "2026-10-16",
       "archive_url": "https://web.archive.org/web/20260825145708/https://www.mobiletime.com.br/noticias/20/08/2026/governo-supercomputador2/",
       "origin": "BR",
-      "title_en": "Government launches new phase of the AI plan",
+      "title_en": "Federal Government announces new phase of the PBIA, with R$ 1bn call for a supercomputer",
       "snapshot": {
         "retrieved": "2026-10-17T14:20:25Z",
         "sha256": "d5a48633924e3f6fffea9acb676909bd51e104db04abfdc405c6d48020785e8e",
@@ -75764,23 +75880,6 @@
             ]
           ],
           "accessed": "2026-10-21"
-        },
-        {
-          "text": "The scenarios used in this evaluation were designed jointly by SG AISI and KR AISI.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "kr-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-65dbd8ba0bf34347855b4ad9ef8461f8"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-12-18"
         }
       ],
       "origin": "SG",
@@ -76945,6 +77044,99 @@
           ],
           "accessed": "2026-12-12",
           "gloss": "Under the authority of the Secretary-General for Defence and National Security, he will steer the Institute's growth."
+        },
+        {
+          "text": "PANAME. Publiée à l’occasion de la journée, cette bibliothèque open source réalisée en partenariat avec la CNIL permet de vérifier si un modèle d’IA a mémorisé des données personnelles et peut les restituer.",
+          "gloss": "PANAME. Published on the occasion of the day, this open-source library, made in partnership with the CNIL, makes it possible to check whether an AI model has memorised personal data and can reproduce it.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-cnil"
+              },
+              "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-cnil"
+              },
+              "what"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-cnil"
+              },
+              "relation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-cnil"
+              },
+              "how"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Présentés dans le cadre de la journée « Évaluation et sécurité de l’IA », les travaux de l’INESIA suivent le front de la science",
+          "gloss": "Presented as part of the day \"Evaluation and security of AI\", the work of INESIA follows the front line of science",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-cnil"
+              },
+              "how"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Cette journée a également été l’occasion de présenter de premiers outils souverains contribuant à l’évaluation des modèles d’intelligence artificielle",
+          "gloss": "This day was also the occasion to present first sovereign tools contributing to the evaluation of artificial intelligence models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-cnil"
+              },
+              "how"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -79940,7 +80132,7 @@
           "anchors": [
             {
               "text": "A Magyar Mesterséges Intelligencia Tanács (a továbbiakban: Tanács) testületként működő, ügydöntő jogkörrel nem rendelkező szerv, amely",
-              "kind": "heading",
+              "kind": "definition",
               "gloss": "The Hungarian Artificial Intelligence Council (the Council) is a collegial body without decision-making powers, which"
             }
           ],
@@ -87652,7 +87844,7 @@
           "anchors": [
             {
               "text": "Contributed by Canada AISI",
-              "kind": "heading"
+              "kind": "definition"
             }
           ]
         },
@@ -87675,7 +87867,7 @@
           "anchors": [
             {
               "text": "Contributed by Japan AISI",
-              "kind": "heading"
+              "kind": "definition"
             }
           ]
         },
@@ -87698,7 +87890,7 @@
           "anchors": [
             {
               "text": "Contributed by Korea AISI",
-              "kind": "heading"
+              "kind": "definition"
             }
           ]
         },
@@ -87721,7 +87913,7 @@
           "anchors": [
             {
               "text": "Contributed by France AISI",
-              "kind": "heading"
+              "kind": "definition"
             },
             {
               "text": "INESIA - the French AISI",
@@ -87750,7 +87942,7 @@
           "anchors": [
             {
               "text": "Contributed by Kenya AISI",
-              "kind": "heading"
+              "kind": "definition"
             }
           ]
         }
@@ -98322,6 +98514,17 @@
                 "id": "np-kr-kaisic"
               },
               "what"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-999d329c97615ca4a5741495f25687a9"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-20"
@@ -98664,7 +98867,7 @@
           "anchors": [
             {
               "text": "The following discussion represents the views of the project team at UK AISI",
-              "kind": "heading"
+              "kind": "definition"
             }
           ],
           "accessed": "2026-10-17"
@@ -99806,7 +100009,7 @@
       "id": "catalogue-gb-69",
       "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
       "title": "Adversarial machine learning: A taxonomy and terminology of attacks and mitigations",
-      "publisher": "AI Security Institute / credited authors",
+      "publisher": "NIST",
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "en",
@@ -101756,7 +101959,7 @@
       "language": "ja",
       "excerpts": [
         {
-          "text": "ヘルスケア領域における AI セーフティ評価観点ガイド 付録 1 付録： プロンプトとスキルによる AI セーフティ評価の 実践例",
+          "text": "ヘルスケア領域における AI セーフティ評価観点ガイド 付録",
           "supports": [
             [
               "institutes",
@@ -101771,7 +101974,7 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "gloss": "Guide to AI safety evaluation perspectives in healthcare. Appendix 1. Appendix: practical examples of AI safety evaluation using prompts and skills"
+          "gloss": "Guide to AI safety evaluation perspectives in healthcare, appendix"
         }
       ],
       "origin": "JP",
@@ -102675,7 +102878,7 @@
           "anchors": [
             {
               "text": "Japan AI Safety Institute",
-              "kind": "heading"
+              "kind": "definition"
             }
           ]
         },
@@ -102698,7 +102901,7 @@
           "anchors": [
             {
               "text": "Japan AI Safety Institute",
-              "kind": "heading"
+              "kind": "definition"
             }
           ]
         }
@@ -103479,7 +103682,7 @@
           "anchors": [
             {
               "text": "Initial Public Draft",
-              "kind": "heading"
+              "kind": "definition"
             }
           ]
         }
@@ -103966,7 +104169,7 @@
       "id": "catalogue-ca-review-pdf",
       "url": "https://report.buildingsafeai.ca/caisi-2025-year-in-review",
       "title": "CAISI Research Program at CIFAR: 2025 Year in Review",
-      "publisher": "Canadian AI Safety Institute",
+      "publisher": "CIFAR",
       "type": "primary",
       "language": "en",
       "accessed": "2026-10-17",
@@ -104913,23 +105116,6 @@
                 "id": "agreements-6a3be5439dc15bf7aa254cff92a1faaa"
               },
               "participation"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "March 27, 2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "us-caissi"
-              },
-              "agreements",
-              {
-                "id": "agreements-6a3be5439dc15bf7aa254cff92a1faaa"
-              },
-              "date"
             ]
           ],
           "accessed": "2026-10-17"
@@ -115128,34 +115314,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "6 November 2024",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "agreements",
-              {
-                "id": "agreements-31e7cbe2636c5d20bd43335b00f45036"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "sg-aisi"
-              },
-              "agreements",
-              {
-                "id": "agreements-736fd8fc09c05e11ba356a43530ec041"
-              },
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
           "text": "The Memorandum of Cooperation (MoC) on Collaboration on the Safety of Artificial Intelligence was signed by Minister for Digital Development and Information, Josephine Teo, and Secretary of State for Science, Innovation, and Technology, Peter Kyle.",
           "supports": [
             [
@@ -118411,6 +118569,29 @@
               "date"
             ]
           ]
+        },
+        {
+          "text": "The goal of this exercise was to explore these gaps in greater detail, and to design more realistic tasks, tools, and environments so that the findings are more closely aligned with real-world deployments.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-65dbd8ba0bf34347855b4ad9ef8461f8"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "The Korea and Singapore AI Safety Institutes concluded a bilateral testing exercise, testing whether AI agents can correctly execute multi-step tasks in common usage scenarios without leaking sensitive data.",
+              "kind": "definition"
+            }
+          ]
         }
       ],
       "origin": "SG",
@@ -119474,7 +119655,7 @@
           "anchors": [
             {
               "text": "Canadian Artificial Intelligence Safety Institute",
-              "kind": "heading"
+              "kind": "definition"
             }
           ]
         }
@@ -119643,6 +119824,29 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "This blog explores these considerations and outlines what is needed to evaluate AI systems for safety, reliability and capability.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-20f3a4a585014bd1b6d4f954624d66b1"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "How should evaluators test AI systems (as opposed to models)?",
+              "kind": "heading"
+            }
+          ]
         },
         {
           "text": "July 8, 2026",
@@ -122535,17 +122739,6 @@
               },
               "credit",
               "institute_id"
-            ],
-            [
-              "institutes",
-              {
-                "id": "sg-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-20f3a4a585014bd1b6d4f954624d66b1"
-              },
-              "text"
             ]
           ]
         },
@@ -123602,6 +123795,17 @@
                 "id": "agreements-8b43e005f085573a92243e7ef94a1427"
               },
               "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-70aac9854e0256138af30a11ab9aff1c"
+              },
+              "scope"
             ]
           ],
           "accessed": "2026-10-17"
@@ -123619,9 +123823,48 @@
                 "id": "agreements-8b43e005f085573a92243e7ef94a1427"
               },
               "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-70aac9854e0256138af30a11ab9aff1c"
+              },
+              "scope"
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "The partnership recommits to cooperation between the Canadian AI Safety Institute and the UK AI Security Institute as frontier AI capabilities continue to advance.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-70aac9854e0256138af30a11ab9aff1c"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-8b43e005f085573a92243e7ef94a1427"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -126984,7 +127227,13 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "url": "https://r.jina.ai/https://eur-lex.europa.eu/legal-content/EN/AUTO/?uri=CELEX:02024R1689-20260727"
+          "url": "https://r.jina.ai/https://eur-lex.europa.eu/legal-content/EN/AUTO/?uri=CELEX:02024R1689-20260727",
+          "anchors": [
+            {
+              "text": "providers of general-purpose AI models with systemic risk shall:",
+              "kind": "heading"
+            }
+          ]
         },
         {
           "text": "The AI Office shall be responsible for conformity assessments and tests of AI systems referred to in paragraph 1 of this Article that are classified as high-risk and subject to a third-party conformity assessment pursuant to Article 43",
@@ -127493,29 +127742,6 @@
           ]
         },
         {
-          "text": "6. Directive 2014/53/EU of the European Parliament and of the Council of 16 April 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of radio equipment",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "DE"
-              },
-              "claims",
-              {
-                "id": "claims-e93b60c2385746d293650baed8961f54"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-12-21",
-          "anchors": [
-            {
-              "text": "Section A. List of Union harmonisation legislation based on the New Legislative Framework",
-              "kind": "heading"
-            }
-          ]
-        },
-        {
           "text": "It shall apply from 2 August 2026.",
           "supports": [
             [
@@ -127586,6 +127812,96 @@
             ]
           ],
           "accessed": "2026-12-21"
+        },
+        {
+          "text": "(c) Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from: (i) 2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "legal_text": true,
@@ -128171,6 +128487,13 @@
                 "code": "research"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-17",
@@ -134835,7 +135158,7 @@
       "id": "j7-gb-lasr-launch",
       "url": "https://www.gov.uk/government/news/uk-and-its-allies-must-stay-one-step-ahead-in-new-ai-arms-race",
       "title": "UK and its allies must stay one step ahead in new AI arms race",
-      "publisher": "Laboratory for AI Security Research",
+      "publisher": "Cabinet Office and Foreign, Commonwealth & Development Office",
       "type": "primary",
       "accessed": "2026-10-20",
       "language": "en",
@@ -141392,6 +141715,18 @@
                 "id": "claims-c86a9cf9ca38497084adb323bc3d25e9"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-10-21",
@@ -141819,6 +142154,18 @@
                 "code": "policy_advice"
               },
               "note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-kr-national-ai-committee-safety-and-trust-subcommittee"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22",
@@ -142462,7 +142809,7 @@
               "gloss": "As a key follow-up to the AI Seoul Summit held last May, the government plans to establish and operate an AI Safety Institute dedicated to evaluating and researching AI safety and cooperating with the AI safety institutes of major countries."
             },
             {
-              "kind": "heading",
+              "kind": "provision",
               "text": "연구소는 네 가지 핵심 기능을 수행할 계획입니다.",
               "gloss": "The institute plans to perform four core functions."
             }
@@ -142492,7 +142839,7 @@
               "gloss": "As a key follow-up to the AI Seoul Summit held last May, the government plans to establish and operate an AI Safety Institute dedicated to evaluating and researching AI safety and cooperating with the AI safety institutes of major countries."
             },
             {
-              "kind": "heading",
+              "kind": "provision",
               "text": "연구소는 네 가지 핵심 기능을 수행할 계획입니다.",
               "gloss": "The institute plans to perform four core functions."
             }
@@ -143770,6 +144117,23 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Authority will bring together under one mandate the functions previously held by three separate entities: The Office of Artificial Intelligence, Digital Economy and Remote Work Applications;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -144080,34 +144444,6 @@
                 "id": "agreements-5351ee6d38f15518a01a92f05c991295"
               },
               "participation"
-            ]
-          ],
-          "accessed": "2026-10-24"
-        },
-        {
-          "text": "July 8, 2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "agreements",
-              {
-                "id": "agreements-98e55099d0ff5b20895ad87dbf2c59a0"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "kr-aisi"
-              },
-              "agreements",
-              {
-                "id": "agreements-5351ee6d38f15518a01a92f05c991295"
-              },
-              "date"
             ]
           ],
           "accessed": "2026-10-24"
@@ -147652,6 +147988,24 @@
             ]
           ],
           "accessed": "2026-11-25"
+        },
+        {
+          "text": "이 사실을 공동으로 대외에 동시에 공개한다",
+          "gloss": "disclose this fact jointly to the public at the same time",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-a2e6c97f5f3457b0b4e0ee60a952d502"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -152530,7 +152884,7 @@
           "anchors": [
             {
               "text": "sono autorita' nazionali di vigilanza del mercato ai sensi del medesimo regolamento",
-              "kind": "heading",
+              "kind": "definition",
               "gloss": "are national market-surveillance authorities under the same regulation"
             }
           ]
@@ -152582,7 +152936,7 @@
           "anchors": [
             {
               "text": "sono autorita' nazionali di vigilanza del mercato ai sensi del medesimo regolamento",
-              "kind": "heading",
+              "kind": "definition",
               "gloss": "are national market-surveillance authorities under the same regulation"
             }
           ]
@@ -152634,7 +152988,7 @@
           "anchors": [
             {
               "text": "sono autorita' nazionali di vigilanza del mercato ai sensi del medesimo regolamento",
-              "kind": "heading",
+              "kind": "definition",
               "gloss": "are national market-surveillance authorities under the same regulation"
             }
           ]
@@ -152691,13 +153045,21 @@
                 "id": "bodies-b809cf069ea9413fa591d1063df1e9d8"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-11-07",
           "anchors": [
             {
               "text": "sono autorita' nazionali di vigilanza del mercato ai sensi del medesimo regolamento",
-              "kind": "heading",
+              "kind": "definition",
               "gloss": "are national market-surveillance authorities under the same regulation"
             }
           ]
@@ -156621,6 +156983,25 @@
           ],
           "gloss": "On NASK's side the cooperation will be led by the AI Safety Research Centre, which serves as the Polish Artificial Intelligence Safety Institute (AISI). Together with OpenAI it will research the safety of increasingly advanced AI systems.",
           "accessed": "2026-11-10"
+        },
+        {
+          "text": "Ośrodek Badań nad Bezpieczeństwem Sztucznej Inteligencji, który pełni funkcję polskiego Instytutu Bezpieczeństwa Sztucznej Inteligencji (AISI)",
+          "gloss": "the AI Safety Research Centre, which serves as the Polish Artificial Intelligence Safety Institute (AISI)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -156647,7 +157028,27 @@
         "sha256": "e5c6390fb9a65e2fd8b4d7e77dfaa0f2de1ca04041a326e51d461939b357b316",
         "text_sha256": "9b9dab586dbc5d13283f31abb02a7f604f134477d48389c82823c961b404bd01",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "NASK’s AI Safety Research Center – serving as the Polish Artificial Intelligence Safety Institute (AISI)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "pl-nask-korea-aisi-2026",
@@ -156683,7 +157084,101 @@
             ]
           ],
           "accessed": "2026-11-15",
-          "language": "en"
+          "language": "en",
+          "anchors": [
+            {
+              "text": "Mam nadzieję, że wraz z podpisaniem Memorandum rzeczywista i praktyczna współpraca pomiędzy Koreańskim Instytutem Badań nad Bezpieczeństwem Sztucznej Inteligencji a NASK naprawdę się rozpocznie.",
+              "kind": "definition",
+              "gloss": "I hope that with the signing of the memorandum, real and practical cooperation between the Korea AI Safety Institute and NASK will truly begin."
+            }
+          ]
+        },
+        {
+          "text": "Mam nadzieję, że wraz z podpisaniem Memorandum rzeczywista i praktyczna współpraca pomiędzy Koreańskim Instytutem Badań nad Bezpieczeństwem Sztucznej Inteligencji a NASK naprawdę się rozpocznie.",
+          "gloss": "I hope that with the signing of the memorandum, real and practical cooperation between the Korea AI Safety Institute and NASK will truly begin.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-f555b595091254f98a5ed278baec4ae5"
+              },
+              "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-f555b595091254f98a5ed278baec4ae5"
+              },
+              "counterparty"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-f555b595091254f98a5ed278baec4ae5"
+              },
+              "participation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-f555b595091254f98a5ed278baec4ae5"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "na mocy Memorandum będzie też możliwa realizacja wspólnych projektów badawczo-rozwojowych",
+          "gloss": "under the memorandum it will also be possible to carry out joint research and development projects",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-f555b595091254f98a5ed278baec4ae5"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Memorandum uznaje znaczenie prowadzenia badań nad bezpieczeństwem AI w naszych lokalnych językach i kontekstach, odzwierciedlając praktyczne doświadczenie, jakie obie instytucje wnoszą.",
+          "gloss": "The memorandum recognises the importance of conducting research on AI safety in our local languages and contexts, reflecting the practical experience that both institutions bring.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-f555b595091254f98a5ed278baec4ae5"
+              },
+              "participation"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -157763,6 +158258,14 @@
                 "code": "regulatory_enforcement"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-15",
@@ -157860,6 +158363,51 @@
               "note"
             ]
           ]
+        },
+        {
+          "text": "Jeho zřizovatelem bude Úřad pro technickou normalizaci, metrologii a státní zkušebnictví a provozovatelem Česká agentura pro standardizaci.",
+          "gloss": "It will be set up by the Office for Technical Standardisation, Metrology and State Testing and run by the Czech Standards Agency.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Zákon upravuje také podmínky pro takzvaný regulační sandbox",
+              "kind": "definition",
+              "gloss": "The law also sets the conditions for a so-called regulatory sandbox"
+            }
+          ]
+        },
+        {
+          "text": "Ve vymezených oblastech budou dohled vykonávat také Česká národní banka a Úřad pro ochranu osobních údajů.",
+          "gloss": "In defined areas, the Czech National Bank and the Office for Personal Data Protection will also exercise supervision.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -157987,6 +158535,19 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "held on 29 October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -158047,27 +158608,23 @@
               {
                 "id": "ZA"
               },
-              "function_coverage",
-              "cells",
+              "related_bodies",
               {
-                "code": "policy_advice"
+                "id": "related_bodies-65131546c36742eca4d2f01336642dde"
               },
-              "bodies",
-              {
-                "id": "bodies-e648154e7a254a5ea3d7456b01b086a1"
-              },
-              "name"
+              "role"
             ],
             [
               "jurisdictions",
               {
                 "id": "ZA"
               },
-              "related_bodies",
+              "function_coverage",
+              "cells",
               {
-                "id": "related_bodies-65131546c36742eca4d2f01336642dde"
+                "code": "policy_advice"
               },
-              "role"
+              "note"
             ]
           ],
           "accessed": "2026-12-14"
@@ -158386,6 +158943,66 @@
                 "id": "agreements-558e5548aaf54f04a8a17b3f5939783b"
               },
               "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-no-nsm"
+              },
+              "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-no-nsm"
+              },
+              "what"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-no-nsm"
+              },
+              "relation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-no-nsm"
+              },
+              "how"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-no-nsm"
+              },
+              "cyber_agency"
             ]
           ],
           "accessed": "2026-11-13"
@@ -159915,24 +160532,6 @@
           "accessed": "2026-11-14"
         },
         {
-          "text": "Oppdrag om å etablere KI Norge – nasjonal arena  \nfor ansvarlig innovasjon, utvikling og bruk av kunstig  \nintelligens",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "claims",
-              {
-                "id": "claims-4a54b14b493840d6bb3a6c280e221021"
-              },
-              "text"
-            ]
-          ],
-          "gloss": "Assignment to establish KI Norge: a national arena for responsible innovation, development and use of artificial intelligence",
-          "accessed": "2026-11-14"
-        },
-        {
           "text": "KI Norge er nå en avdeling i Digdir med både faste og utlånte ressurser.",
           "gloss": "KI Norge is now a department in Digdir with both permanent and seconded staff.",
           "supports": [
@@ -159946,6 +160545,24 @@
             ]
           ],
           "accessed": "2026-11-20"
+        },
+        {
+          "text": "Oppdrag fra supplerende tildelingsbrev nr. 3 av 27. juni 2025 Oppdrag om å etablere KI Norge – nasjonal arena for ansvarlig innovasjon, utvikling og bruk av kunstig intelligens",
+          "gloss": "Assignments from supplementary allocation letter no. 3 of 27 June 2025: assignment to establish KI Norge, a national arena for responsible innovation, development and use of artificial intelligence",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "claims",
+              {
+                "id": "claims-4a54b14b493840d6bb3a6c280e221021"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -161711,6 +162328,17 @@
               },
               "model_access",
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-6ff7aac22b205dcc9a2f1d073082098a"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-11-20"
@@ -161728,6 +162356,37 @@
             ]
           ],
           "accessed": "2026-11-20"
+        },
+        {
+          "text": "It is the case that the AI Safety Institute tests models, and it does that routinely.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-4bdc99ac2eeb59b7926defdba9875ab5"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "we have arrangements through the Australian Signals Directorate and other government bodies to access models through their mechanisms, which can include pre-deployment models.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -162771,6 +163430,17 @@
                 "id": "claims-d84f602f33904c6bb9f35ad0279a4cab"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-2550b3cd10f5583f86b79f2ebf491248"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-11-25",
@@ -163080,6 +163750,44 @@
               "gloss": "the Malaysia AI Safety Institute under AI Malaysia"
             }
           ]
+        },
+        {
+          "text": "pengoperasian Institut Keselamatan AI Malaysia untuk mewujudkan persekitaran AI Sandbox serta membina registri insiden AI kebangsaan.",
+          "gloss": "the operation of the Malaysian AI Safety Institute to create an AI sandbox environment and build a national AI incident registry.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "kerajaan menegaskan bahawa peruntukan kepada AI Malaysia Berhad bukanlah peruntukan yang khusus untuk negeri.",
+              "kind": "definition",
+              "gloss": "the government stresses that the allocation to AI Malaysia Berhad is not one meant for the states."
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -163149,10 +163857,6 @@
           ],
           "accessed": "2026-11-30",
           "anchors": [
-            {
-              "text": "Dear Prime Minister",
-              "kind": "heading"
-            },
             {
               "text": "the directors of the AI Security Institute, our role is to advise you on the dangerous capabilities and security risks of frontier AI",
               "kind": "definition"
@@ -164090,25 +164794,7 @@
       "origin": "JP",
       "output_role": "document",
       "output_lineage": "data-quality-guide",
-      "excerpts": [
-        {
-          "text": "(Version 1.03)",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "jp-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "data-quality-guide"
-              },
-              "title"
-            ]
-          ],
-          "accessed": "2026-11-30"
-        }
-      ],
+      "excerpts": [],
       "snapshot": {
         "retrieved": "2026-11-30T21:56:19Z",
         "sha256": "21d5978262055af0a1615678316b589bc8bcc6a58e9a91bc6888f87e515418f1",
@@ -167524,6 +168210,24 @@
             ]
           ],
           "accessed": "2026-12-09"
+        },
+        {
+          "text": "Berlin, den 12. November 2026 Der Haushaltsausschuss",
+          "gloss": "Berlin, 12 November 2026, the Budget Committee",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -168977,7 +169681,7 @@
           "anchors": [
             {
               "text": "EUROPEAN COMMISSION, AI OFFICE",
-              "kind": "heading"
+              "kind": "definition"
             }
           ]
         },
@@ -169000,7 +169704,7 @@
           "anchors": [
             {
               "text": "EUROPEAN COMMISSION, AI OFFICE",
-              "kind": "heading"
+              "kind": "definition"
             },
             {
               "text": "was procured under the tender “Technical assistance for AI safety” – lot 4 “Harmful manipulation”. The tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, Equistamp and Apart Research.",
@@ -169921,6 +170625,23 @@
             ]
           ],
           "accessed": "2026-12-13"
+        },
+        {
+          "text": "Supported by an initial investment of $2.7 billion on a cash basis, the strategy strengthens digital privacy protections",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "funding",
+              {
+                "id": "funding-f9ea264762c8593293364a58539295d9"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "CA",
@@ -170255,6 +170976,30 @@
                 "lineage": "paname-2026"
               },
               "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-cnil"
+              },
+              "relation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-cnil"
+              },
+              "how"
             ]
           ],
           "accessed": "2026-12-13"
@@ -170356,6 +171101,30 @@
               },
               "credit",
               "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-cnil"
+              },
+              "relation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-cnil"
+              },
+              "how"
             ]
           ],
           "accessed": "2026-12-13"
@@ -171431,6 +172200,21 @@
             ]
           ],
           "accessed": "2026-12-13"
+        },
+        {
+          "text": "Den operativen Nukleus des AISI Deutschland bilden BSI, ZITiS und Bundesnetzagentur.",
+          "gloss": "BSI, ZITiS and the Federal Network Agency form the operational core of AISI Deutschland.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "eu_position",
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "DE",
@@ -171649,7 +172433,7 @@
           "anchors": [
             {
               "text": "Resultado tramitación",
-              "kind": "heading",
+              "kind": "definition",
               "gloss": "Outcome of proceedings"
             }
           ]
@@ -171682,7 +172466,7 @@
           "anchors": [
             {
               "text": "Concluido - (Caducado)",
-              "kind": "heading",
+              "kind": "definition",
               "gloss": "Concluded (lapsed)"
             }
           ]
@@ -172107,7 +172891,7 @@
             },
             {
               "text": "L'Osservatorio, coerentemente con il Regolamento (UE) 2024/1689",
-              "kind": "heading",
+              "kind": "provision",
               "gloss": "The observatory, in line with Regulation (EU) 2024/1689"
             }
           ]
@@ -172957,6 +173741,25 @@
               "gloss": "Dutch AI Regulatory Sandbox gives developers clarity on AI rules"
             }
           ]
+        },
+        {
+          "text": "Staatssecretaris Willemijn Aerdts van Digitale Economie en Soevereiniteit heeft vandaag de Dutch AI Regulatory Sandbox geopend.",
+          "gloss": "State Secretary Willemijn Aerdts for the Digital Economy and Sovereignty opened the Dutch AI Regulatory Sandbox today.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -174635,7 +175438,7 @@
       "type": "primary",
       "language": "fr",
       "origin": "BE",
-      "published": "2024-05-25",
+      "published": "2024-06-06",
       "legal_text": true,
       "title_en": "Royal Decree of 25 May 2024 establishing a Steering Committee on Artificial Intelligence",
       "accessed": "2026-12-15",
@@ -175701,13 +176504,13 @@
           "gloss": "the audit of AI systems, in particular the study of the security questions raised by large language models and by agentic AI models",
           "anchors": [
             {
-              "kind": "heading",
+              "kind": "definition",
               "text": "la vocation du programme de recherche du PEReN est de",
               "gloss": "the purpose of PEReN's research programme is to"
             },
             {
-              "kind": "definition",
-              "text": "le PEReN a identifié trois axes de travaux de recherche",
+              "kind": "heading",
+              "text": "le PEReN a identifié trois axes de travaux de recherche :",
               "gloss": "PEReN has identified three lines of research work"
             }
           ]
@@ -175782,6 +176585,25 @@
           ],
           "accessed": "2026-12-16",
           "gloss": "The CNIL offers providers a method for assessing whether their models are subject to the GDPR."
+        },
+        {
+          "text": "la documentation de l’analyse du statut du modèle doit pouvoir être présentée aux autorités de protection des données telles que la CNIL",
+          "gloss": "it must be possible to present the documentation of the analysis of the model's status to data protection authorities such as the CNIL",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-cnil"
+              },
+              "what"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -176157,6 +176979,84 @@
               "kind": "provision",
               "text": "b) Al Departamento de Sistemas de Inteligencia Artificial orientados a las Administraciones Públicas le corresponde:",
               "gloss": "b) the Department for AI Systems for Public Administrations is responsible for:"
+            }
+          ]
+        },
+        {
+          "text": "1.º Diseñar y publicar el programa o esquema de certificación de los sistemas de inteligencia artificial, de acuerdo a la normativa y criterios que resulten aplicables.",
+          "gloss": "To design and publish the certification programme or scheme for AI systems, in line with the applicable rules and criteria.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Agencia Española de Supervisión de Inteligencia Artificial",
+              "kind": "definition",
+              "gloss": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)"
+            }
+          ]
+        },
+        {
+          "text": "3.º Control y seguimiento de la actividad certificadora y sus responsables.",
+          "gloss": "Control and monitoring of certification activity and those responsible for it.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Agencia Española de Supervisión de Inteligencia Artificial",
+              "kind": "definition",
+              "gloss": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)"
+            }
+          ]
+        },
+        {
+          "text": "a través de la creación de un marco de certificación voluntario para entidades privadas",
+          "gloss": "through the creation of a voluntary certification framework for private entities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Agencia Española de Supervisión de Inteligencia Artificial",
+              "kind": "definition",
+              "gloss": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)"
             }
           ]
         }
@@ -177141,6 +178041,17 @@
                 "id": "related_bodies-0487de6ccc824c41925fb19fe6b82db3"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -177150,6 +178061,23 @@
               "text": "the Secretary of the Treasury, the Secretary of War, through the Director of NSA, and the Secretary of Homeland Security, through the Director of CISA"
             }
           ]
+        },
+        {
+          "text": "determine the threshold at which an AI model should be designated a ``covered frontier model'' for the purposes of this order, sharing such assessments with AI developers and researchers as appropriate. Such a determination shall be made by the Director of NSA, in consultation with",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -177826,6 +178754,22 @@
                 "code": "policy_advice"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6906f9e03ea2538cbd7f0e43fd74a81d"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -178368,7 +179312,7 @@
           "accessed": "2026-12-22",
           "anchors": [
             {
-              "kind": "heading",
+              "kind": "definition",
               "text": "A secure, standardised and vendor-neutral platform to evaluate AI models against real Defence use cases."
             }
           ]
@@ -179505,6 +180449,23 @@
               "text": "AI responsibilities are distributed between the"
             }
           ]
+        },
+        {
+          "text": "responsibility for AI strategy, public sector AI adoption and the AI Security Institute transferred to the Cabinet Office.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-26ecb4fff8774f8891aa1852751d12ba"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -181666,7 +182627,7 @@
           "gloss": "Operators and providers of AI systems draw up a business continuity plan in advance, to limit damage and recover early if the systems fail.",
           "anchors": [
             {
-              "kind": "heading",
+              "kind": "definition",
               "text": "人工知能戦略本部決定",
               "gloss": "Decision of the AI Strategic Headquarters"
             }
@@ -181859,7 +182820,7 @@
       "id": "jp-ai-business-guidelines-2026",
       "url": "https://www.soumu.go.jp/main_content/001064279.pdf",
       "title": "AI 事業者ガイドライン（第 1.2 版）",
-      "publisher": "経済産業省",
+      "publisher": "総務省・経済産業省",
       "type": "primary",
       "language": "ja",
       "origin": "JP",
@@ -181902,7 +182863,7 @@
           "gloss": "These guidelines are for everyone who develops, provides or uses AI in business, public bodies included.",
           "anchors": [
             {
-              "kind": "heading",
+              "kind": "definition",
               "text": "総務省 経済産業省",
               "gloss": "MIC and METI"
             }
@@ -182133,6 +183094,32 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "A future of living at ease alongside AI and robots was described."
+        },
+        {
+          "text": "社会的分断をどう乗り越えるか、また AI/ロボットを含む多様な存在との共生ができるか、がテーマ間で共通した課題として議論された",
+          "gloss": "how to overcome social division, and whether living together with diverse beings, including AI and robots, is possible, were discussed as issues common to the themes",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "科学技術・学術政策研究所（以下、NISTEP）",
+              "kind": "definition",
+              "gloss": "National Institute of Science and Technology Policy (NISTEP)"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -187888,10 +188875,9 @@
           "gloss": "The centre will research how to develop AI that meets sustainability goals on energy use, safety and responsibility, among other things by looking at AI models' environmental impact, ethics, risk and robustness.",
           "anchors": [
             {
+              "text": "Regjeringens KI-milliard er fordelt og det er besluttet å opprette seks nasjonale forskningssentre på kunstig intelligens.",
               "kind": "definition",
-              "text": "KI-sentrene skal utløse økt nasjonal KI-innsats utover den innsatsen som Forskningsrådet finansierer.",
-              "gloss": "The AI centres are to bring about more national work on AI beyond the work that the Research Council funds.",
-              "source_id": "no-research-council-ai-centres-call-2025"
+              "gloss": "The government's AI billion has been distributed and it has been decided to set up six national research centres for artificial intelligence."
             }
           ]
         }
@@ -188047,6 +189033,37 @@
               "gloss": "Recommendations to organisations for the secure development and use of AI tools"
             }
           ]
+        },
+        {
+          "text": "Risiko fra Nasjonal sikkerhetsmyndighet (NSM) er én av tre offentlige trussel- og risikovurderinger",
+          "gloss": "\"Risiko\" from the Norwegian National Security Authority (NSM) is one of three public threat and risk assessments",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-no-nsm"
+              },
+              "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-no-nsm"
+              },
+              "what"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -188081,6 +189098,18 @@
                 "id": "claims-c17e8ab9db8e4299b96a80ac2d90e4a6"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -188340,26 +189369,53 @@
       "accessed": "2026-12-22",
       "excerpts": [
         {
-          "text": "Ekspertgruppen skal gi strategiske råd og forslag til prioriteringer.",
+          "text": "Gruppen skal levere sine forslag til regjeringen innen 1. mars 2027.",
+          "gloss": "The group is to deliver its proposals to the government by 1 March 2027.",
           "supports": [
             [
               "jurisdictions",
               {
                 "id": "NO"
               },
-              "claims",
+              "function_coverage",
+              "cells",
               {
-                "id": "claims-04a605db47fc4036afc47d8fbd3f969a"
+                "code": "policy_advice"
               },
-              "text"
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
-          "gloss": "The expert group is to give strategic advice and propose priorities.",
           "anchors": [
             {
-              "kind": "definition",
               "text": "Nå setter Digitaliserings- og forvaltningsdepartementet ned en hurtigarbeidende ekspertgruppe som skal vurdere konsekvenser av kunstig intelligens for grunnleggende sikkerhetsinteresser.",
+              "kind": "definition",
+              "gloss": "The Ministry of Digitalisation and Public Governance is now setting up a fast-working expert group to assess the consequences of artificial intelligence for fundamental security interests."
+            }
+          ]
+        },
+        {
+          "text": "Ekspertgruppen skal gi strategiske råd og forslag til prioriteringer.",
+          "gloss": "The expert group is to give strategic advice and proposals for priorities.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Nå setter Digitaliserings- og forvaltningsdepartementet ned en hurtigarbeidende ekspertgruppe som skal vurdere konsekvenser av kunstig intelligens for grunnleggende sikkerhetsinteresser.",
+              "kind": "definition",
               "gloss": "The Ministry of Digitalisation and Public Governance is now setting up a fast-working expert group to assess the consequences of artificial intelligence for fundamental security interests."
             }
           ]
@@ -188435,6 +189491,18 @@
                 "id": "national_framework-763bb6143649449f9ea011518578e0f3"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -189119,6 +190187,52 @@
               "gloss": "The Ministry of Labor issues the guidelines on safeguarding workers' rights when employers use AI"
             }
           ]
+        },
+        {
+          "text": "由數位發展部依該法訂定「人工智慧風險分類框架」，作為各目的事業主管機關推動AI風險治理之基礎",
+          "gloss": "the Ministry of Digital Affairs lays down the AI risk classification framework under that act, as the basis on which the competent authorities for each sector pursue AI risk governance",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-a50b0afde7be4881ae5ecf57881004ac"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "勞動部循此政策方向，依據「人工智慧風險分類框架」，從鉅觀至微觀檢視AI運用所衍生的勞動議題",
+          "gloss": "Following this policy direction, the Ministry of Labour examined, on the basis of the AI risk classification framework, the labour issues that arise from the use of AI, from the macro to the micro level",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-a50b0afde7be4881ae5ecf57881004ac"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -189616,7 +190730,7 @@
           "gloss": "It continues research on specific AI risk topics in a topic-oriented way.",
           "anchors": [
             {
-              "kind": "heading",
+              "kind": "definition",
               "text": "中央研究院 生成式 AI 風險研究小組",
               "gloss": "Academia Sinica, Generative AI Risk Research Group"
             }
@@ -189646,7 +190760,7 @@
           "gloss": "carried out interdisciplinary research and made related recommendations; through the joint efforts of the group's members, on 8 July 2024 this academy sent the research report of the Generative AI Risk Research Group to the Legislative Yuan by the deadline",
           "anchors": [
             {
-              "kind": "heading",
+              "kind": "definition",
               "text": "中央研究院 生成式 AI 風險研究小組",
               "gloss": "Academia Sinica, Generative AI Risk Research Group"
             }
@@ -192347,6 +193461,28 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "The paper captures the recommendations of an eight-member committee constituted by DPIIT",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1449702cff9546c487c81c585fc56418"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -192821,7 +193957,7 @@
           "anchors": [
             {
               "text": "A Platform for Characterizing Artificial Intelligence Safety and Robustness developped at CEA List",
-              "kind": "heading"
+              "kind": "definition"
             }
           ]
         }
@@ -193797,6 +194933,37 @@
                 "id": "bodies-c6d1abbb03ce538b905259ce30dff25d"
               },
               "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Divisione sicurezza architetture e nuove tecnologie",
+              "kind": "heading",
+              "gloss": "Division for the security of architectures and new technologies"
+            },
+            {
+              "text": "L'ACN è l'Autorità nazionale per la cybersicurezza",
+              "kind": "definition",
+              "gloss": "The ACN is the national cyber security authority"
+            }
+          ]
+        },
+        {
+          "text": "esegue i test preventivi sulle componenti software dei sistemi afferenti a infrastrutture di telecomunicazione, servizi cloud ed edge e tecnologie emergenti, ivi inclusi quelle relative all’intelligenza artificiale",
+          "gloss": "carries out preventive tests on the software components of systems for telecommunications infrastructure, cloud and edge services and emerging technologies, including those related to artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -196984,6 +198151,32 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Außerdem wird mindestens ein sogenanntes Reallabor vorbereitet, in dem Unternehmen neue KI-Anwendungen unter behördlicher Begleitung erproben können.",
+          "gloss": "In addition, at least one so-called regulatory sandbox is being prepared, in which companies can try out new AI applications under the guidance of the authorities.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Zusätzlich regelt das Gesetz, wie Unternehmen Hochrisiko-KI unter realen Bedingungen testen können.",
+              "kind": "definition",
+              "gloss": "The act also governs how companies can test high-risk AI under real conditions."
+            }
+          ]
         }
       ]
     },
@@ -197631,6 +198824,17 @@
                 "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-22",
@@ -197725,6 +198929,17 @@
                 "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-22",
@@ -197885,6 +199100,56 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "21 December 2026, 21:08"
+        },
+        {
+          "text": "o texto do projeto, com quase 50 páginas, foi apresentado pelo relator, deputado Aguinaldo Ribeiro (PP-PB)",
+          "gloss": "the text of the bill, almost 50 pages long, was presented by the rapporteur, federal deputy Aguinaldo Ribeiro (PP-PB)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "ficou para fevereiro a votação, no Plenário da Câmara, do projeto (PL 2338/23)",
+          "gloss": "the vote on the bill (PL 2338/23) in the Chamber's plenary was put off to February",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -198155,7 +199420,7 @@
               "text": "The following standards have been issued in terms of section 24(1)(a) of the Standards Act."
             },
             {
-              "kind": "heading",
+              "kind": "provision",
               "text": "the Board of the South African Bureau of Standards has acted in regard to standards in the manner set out in the Schedules to this notice."
             }
           ]
@@ -198182,7 +199447,7 @@
               "text": "The following standards have been issued in terms of section 24(1)(a) of the Standards Act."
             },
             {
-              "kind": "heading",
+              "kind": "provision",
               "text": "the Board of the South African Bureau of Standards has acted in regard to standards in the manner set out in the Schedules to this notice."
             }
           ]
@@ -199642,7 +200907,7 @@
       "accessed": "2026-12-22",
       "excerpts": [
         {
-          "text": "must ensure that generated or manipulated content that closely resemble real people or events are clearly labelled.",
+          "text": "Licensed Service Providers must ensure that generated or manipulated content that closely resemble real people or events are clearly labelled.",
           "supports": [
             [
               "jurisdictions",
@@ -199660,14 +200925,28 @@
           "accessed": "2026-12-22",
           "anchors": [
             {
-              "kind": "heading",
-              "text": "applications service providers and content applications service providers, which utilise Internet access service to enable communication between users or to provide content"
-            },
-            {
               "kind": "definition",
               "text": "manipulated content (e.g., deepfakes) from real content."
             }
           ]
+        },
+        {
+          "text": "The RMC applies to applications service providers and content applications service providers, which utilise Internet access service to enable communication between users or to provide content, licensed under the Communications and Multimedia Act 1998 (“Licensed Service Providers”)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199902,6 +201181,18 @@
                 "id": "bodies-19e80dc013c9410da3dc95b6f8af45c7"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200035,6 +201326,22 @@
               "bodies",
               {
                 "id": "bodies-2e08b5d236e04cbbb8743a2106cd430e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-6c1a2c9aaf8446e69db0d90d516cab67"
               },
               "name"
             ]
@@ -201173,6 +202480,25 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "takes effect on 15 August 2023"
+        },
+        {
+          "text": "第十六条 网信、发展改革、教育、科技、工业和信息化、公安、广播电视、新闻出版等部门，依据各自职责依法加强对生成式人工智能服务的管理。",
+          "gloss": "Article 16: The departments for cyberspace, development and reform, education, science and technology, industry and information technology, public security, broadcasting, press and publication and others strengthen, each within its duties and under the law, the management of generative AI services.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -201181,6 +202507,78 @@
         "text_sha256": "8c8d5794432feb62fe400eef9730e212b109caaaf4929dc94b98c57da6d060dc",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "pl-ai-policy-comments-opinions-2026",
+      "url": "https://www.gov.pl/attachment/185d40c4-97db-44fa-9668-083d4fd1a293",
+      "title": "Tabela uwag_OPINIOWANIE 12.26",
+      "title_en": "Table of comments from the opinion stage, December 2026 (draft AI policy to 2030)",
+      "publisher": "Ministerstwo Cyfryzacji",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "pl",
+      "origin": "PL",
+      "snapshot": {
+        "retrieved": "2026-12-22T11:03:47Z",
+        "sha256": "3adde7aadbe759e6f483a69ed87994af8d9ca784e92cf4703055a434cf2f56e0",
+        "text_sha256": "9a1d64befc30ef37ff67810e465703f201d6bed9b767dc43683b49b8a8996e09",
+        "text_scheme": 1
+      },
+      "published": "2026-12-21",
+      "excerpts": [
+        {
+          "text": "Nie jest planowane powołanie „Urzędu ds. Bezpieczeństwa Sztucznej Inteligencji (UBSI)”.",
+          "gloss": "There are no plans to set up an \"Office for AI Security (UBSI)\".",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Stanowisko MC",
+              "kind": "heading",
+              "gloss": "Position of the Ministry of Digital Affairs (MC)"
+            }
+          ]
+        },
+        {
+          "text": "Rada rekomenduje ponadto rozważenie powołania Urzędu ds. Bezpieczeństwa Sztucznej Inteligencji (UBSI) — odpowiednika UK AI Safety Institute",
+          "gloss": "The Council also recommends considering setting up an Office for AI Security (UBSI), a counterpart of the UK AI Safety Institute",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Rada ds. Cyfryzacji",
+              "kind": "definition",
+              "gloss": "Digitalisation Council"
+            }
+          ]
+        }
+      ]
     }
   ],
   "changelog": [
