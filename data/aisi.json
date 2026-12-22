@@ -5528,7 +5528,8 @@
                 "name": "Simula Research Laboratory",
                 "basis": "mandate",
                 "short": "Simula",
-                "claim_id": "claims-b83e89981c524050ab4f1015d7a2633b"
+                "claim_id": "claims-b83e89981c524050ab4f1015d7a2633b",
+                "note": "Its joint centre with SimulaMet reported in August 2026 on tests of 21 language models; under pressure, even the strongest open model failed critically in about one in five responses."
               },
               {
                 "id": "bodies-0d364850f90f4edd98f5e6d419a6d381",
@@ -5537,12 +5538,14 @@
                 "basis": "mandate",
                 "name_en": "Norwegian Defence Research Establishment",
                 "short": "FFI",
-                "claim_id": "claims-37334c2a0fbb4ba482c6217322ee9737"
+                "claim_id": "claims-37334c2a0fbb4ba482c6217322ee9737",
+                "note": "Its AI lab evaluates the capabilities and safety of large language models for uses relevant to national security, especially in the Armed Forces."
               }
             ],
             "source_ids": [
               "no-simula-caiss",
-              "no-ffi-seal"
+              "no-ffi-seal",
+              "no-simula-state-of-ai-2026"
             ]
           },
           {
@@ -5554,11 +5557,13 @@
                 "name": "Simula Research Laboratory",
                 "basis": "mandate",
                 "short": "Simula",
-                "claim_id": "claims-c4bbf808111b4925ba6250827e7964b6"
+                "claim_id": "claims-c4bbf808111b4925ba6250827e7964b6",
+                "note": "Its joint centre with SimulaMet developed SimpleAudit, an open-source tool that tests AI models' safety by simulating a persistent user who rephrases and insists."
               }
             ],
             "source_ids": [
-              "no-simula-caiss"
+              "no-simula-caiss",
+              "no-simula-state-of-ai-2026"
             ]
           },
           {
@@ -5570,7 +5575,8 @@
                 "name": "Simula Research Laboratory",
                 "basis": "mandate",
                 "short": "Simula",
-                "claim_id": "claims-ee8d933a72c845869189f8fe89d329db"
+                "claim_id": "claims-ee8d933a72c845869189f8fe89d329db",
+                "note": "Its Centre for AI Security and Safety, shared with SimulaMet, researches intentional harm by attackers and unintentional harm from AI systems' misbehaviour."
               },
               {
                 "id": "bodies-7d55138cc64d48abaf7152fb6301b843",
@@ -5579,7 +5585,8 @@
                 "basis": "activity",
                 "name_en": "Norwegian Defence Research Establishment",
                 "short": "FFI",
-                "claim_id": "claims-d5aea1abb35f42b78d168791d3215f2f"
+                "claim_id": "claims-d5aea1abb35f42b78d168791d3215f2f",
+                "note": "Its 2026 report explains how large language models can be manipulated and give unreliable answers, and describes measures that can reduce the risk."
               },
               {
                 "id": "bodies-90372352cabd4895afd2616fec83f310",
@@ -5587,7 +5594,8 @@
                 "name": "Norges forskningsråd",
                 "basis": "activity",
                 "name_en": "Research Council of Norway",
-                "claim_id": "claims-dafbca8e6e214432a355f9e58c7be5df"
+                "claim_id": "claims-dafbca8e6e214432a355f9e58c7be5df",
+                "note": "It funds national AI research centres over five years, one of which is to study the ethics, risk and robustness of AI models."
               }
             ],
             "source_ids": [
@@ -5605,7 +5613,8 @@
                 "name": "Nasjonal kommunikasjonsmyndighet (Nkom)",
                 "basis": "activity",
                 "name_en": "Norwegian Communications Authority (Nkom)",
-                "claim_id": "claims-ad828186d3de48509d989680fd5c146a"
+                "claim_id": "claims-ad828186d3de48509d989680fd5c146a",
+                "note": "Its March 2026 guidance explains the EU AI Act's separate rules for the most powerful AI models and what they mean for Norwegian organisations."
               },
               {
                 "id": "bodies-e3192ec03d5e4f2da4931fbf45b4e605",
@@ -5614,12 +5623,14 @@
                 "basis": "activity",
                 "name_en": "Norwegian National Security Authority",
                 "short": "NSM",
-                "claim_id": "claims-731b91afb3fe40328aa96beb789a248a"
+                "claim_id": "claims-731b91afb3fe40328aa96beb789a248a",
+                "note": "Its 2025 risk report recommends that organisations design their AI models for security and secure the supply chain when developing AI tools."
               }
             ],
             "source_ids": [
               "no-nkom-provider-duties-2026",
-              "no-nsm-risiko-2025"
+              "no-nsm-risiko-2025",
+              "no-nkom-powerful-models"
             ]
           },
           {
@@ -5641,7 +5652,8 @@
                 "name": "Nasjonal kommunikasjonsmyndighet (Nkom)",
                 "basis": "mandate",
                 "name_en": "Norwegian Communications Authority (Nkom)",
-                "claim_id": "claims-c17e8ab9db8e4299b96a80ac2d90e4a6"
+                "claim_id": "claims-c17e8ab9db8e4299b96a80ac2d90e4a6",
+                "note": "It is to facilitate the implementation of the EU AI Act in Norway in 2026 and to lead the national supervisory network for the Act."
               },
               {
                 "id": "bodies-438b561325ef479685f86d3f02d6a21a",
@@ -5649,7 +5661,8 @@
                 "name": "Datatilsynet",
                 "basis": "mandate",
                 "name_en": "Norwegian Data Protection Authority",
-                "claim_id": "claims-546d4ad1075a47149f5f8f7d13e69648"
+                "claim_id": "claims-546d4ad1075a47149f5f8f7d13e69648",
+                "note": "It is to work with the Norwegian Digitalisation Agency and the Norwegian Communications Authority on how to coordinate their guidance on AI."
               }
             ],
             "source_ids": [
@@ -5666,7 +5679,8 @@
                 "name": "Konkurransetilsynet",
                 "basis": "mandate",
                 "name_en": "Norwegian Competition Authority",
-                "claim_id": "claims-fab8ad4bd48146f0be7ea393d83a6413"
+                "claim_id": "claims-fab8ad4bd48146f0be7ea393d83a6413",
+                "note": "It follows how algorithms and the use of AI affect competition, and continually assesses whether new technologies create new obstacles to it."
               }
             ],
             "source_ids": [
@@ -5682,7 +5696,8 @@
                 "name": "Teknologirådet",
                 "basis": "activity",
                 "name_en": "Norwegian Board of Technology",
-                "claim_id": "claims-37a16dbdce534cbca90f6f822d5835a4"
+                "claim_id": "claims-37a16dbdce534cbca90f6f822d5835a4",
+                "note": "These bodies' joint report of December 2025 explores scenarios for a 2030 with superintelligence and what they mean for human rights."
               },
               {
                 "id": "bodies-3f0dbe715dc443c794b099ca42d3b759",
@@ -5691,7 +5706,8 @@
                 "basis": "activity",
                 "name_en": "Norwegian National Human Rights Institution",
                 "short": "NIM",
-                "claim_id": "claims-bca5e03be90442d284199db53718603a"
+                "claim_id": "claims-bca5e03be90442d284199db53718603a",
+                "note": "These bodies' joint report of December 2025 explores scenarios for a 2030 with superintelligence and what they mean for human rights."
               }
             ],
             "source_ids": [
@@ -5708,7 +5724,8 @@
                 "basis": "activity",
                 "name_en": "Norwegian National Human Rights Institution",
                 "short": "NIM",
-                "claim_id": "claims-4474335c427f46eaa464ba2790cdc1f9"
+                "claim_id": "claims-4474335c427f46eaa464ba2790cdc1f9",
+                "note": "It recommended in March 2024 that parliament ask the government to prioritise study and research on protecting human rights when AI is used."
               },
               {
                 "id": "bodies-52c12c6f3a774ab9891617ca1e5351d7",
@@ -5716,7 +5733,8 @@
                 "name": "Likestillings- og diskrimineringsombudet",
                 "basis": "mandate",
                 "name_en": "Equality and Anti-Discrimination Ombud",
-                "claim_id": "claims-439d5fb6b6024878b3e0c13d7acab678"
+                "claim_id": "claims-439d5fb6b6024878b3e0c13d7acab678",
+                "note": "It gives input to politicians and authorities, and wants authorities to control and regulate the use of AI to protect equality and non-discrimination."
               }
             ],
             "source_ids": [
@@ -5755,7 +5773,8 @@
                 "name": "Nasjonal kommunikasjonsmyndighet (Nkom)",
                 "basis": "mandate",
                 "name_en": "Norwegian Communications Authority (Nkom)",
-                "claim_id": "claims-46e1f66d49a84c47b56d1803bb8633e1"
+                "claim_id": "claims-46e1f66d49a84c47b56d1803bb8633e1",
+                "note": "It is to share responsibility for the regulatory AI sandbox under the EU AI Act with the Data Protection Authority and the Norwegian Digitalisation Agency."
               }
             ],
             "note": "The Norwegian Digitalisation Agency is not listed because the sandbox it is to run with the other two agencies is placed in the institute, KI Norge.",
@@ -7087,7 +7106,8 @@
                 "name_en": "Swedish Defence Research Agency",
                 "short": "FOI",
                 "website": "https://www.foi.se/",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its March 2026 report compared Chinese DeepSeek models' answers to 60 questions with Western models' and found no technical backdoors, but stock answers on some topics."
               }
             ],
             "source_ids": [
@@ -7109,7 +7129,7 @@
                 "name_en": "Sweden's Innovation Agency",
                 "website": "https://www.vinnova.se/",
                 "basis": "activity",
-                "note": "Vinnova's 2026 call for industry closed on 9 April 2026 and had two themes: AI for cyber security, and trustworthy and secure AI."
+                "note": "Its call, closed on 9 April 2026, budgeted SEK 50 million for projects securing AI systems against attacks or using AI against cyber threats."
               }
             ],
             "source_ids": [
@@ -7125,7 +7145,8 @@
                 "name": "Integritetsskyddsmyndigheten",
                 "name_en": "Swedish Authority for Privacy Protection",
                 "short": "IMY",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "It tells organisations that process personal data when developing or using AI to follow the GDPR, and publishes guidance on how the two fit together."
               },
               {
                 "id": "bodies-45b427bef7615b509750ff56d58ab8c0",
@@ -7133,7 +7154,8 @@
                 "name_en": "National Cyber Security Centre",
                 "short": "NCSC",
                 "website": "https://www.ncsc.se/",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its June 2026 recommendations tell decision-makers and organisations to build security into every part of an AI system and limit what AI agents can reach."
               }
             ],
             "source_ids": [
@@ -7152,7 +7174,8 @@
                 "name": "Post- och telestyrelsen (PTS)",
                 "name_en": "Swedish Post and Telecom Authority (PTS)",
                 "short": "PTS",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Each is responsible for checking compliance with the AI Act's bans in its assigned areas, under a government assignment that runs until 1 September 2027."
               },
               {
                 "id": "bodies-827f934abaf548caa797ab4f93b1bfb8",
@@ -7160,28 +7183,24 @@
                 "name": "Integritetsskyddsmyndigheten",
                 "name_en": "Swedish Authority for Privacy Protection",
                 "short": "IMY",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Each is responsible for checking compliance with the AI Act's bans in its assigned areas, under a government assignment that runs until 1 September 2027."
               },
               {
                 "id": "bodies-5f528f8610eb4b08bd6144642b427567",
                 "body_id": "related_bodies-be4221270d60586697df38052cd5204e",
                 "name": "Finansinspektionen",
                 "name_en": "Financial Supervisory Authority",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-2efd8f5db1014250af3dd2cab09df219",
-                "body_id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c",
-                "name": "Läkemedelsverket",
-                "name_en": "Medical Products Agency",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Each is responsible for checking compliance with the AI Act's bans in its assigned areas, under a government assignment that runs until 1 September 2027."
               }
             ],
-            "note": "The government's assignment of these roles runs until 1 September 2027.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
-              "se-ai-act-assignment-extended-2026"
-            ]
+              "se-ai-act-assignment-extended-2026",
+              "r5-eu-ai-act-article74"
+            ],
+            "note": "The Medical Products Agency is not listed because the high-risk AI rules it is to supervise for medical devices apply only from 2 August 2028."
           },
           {
             "code": "regulatory_support",
@@ -7193,14 +7212,16 @@
                 "name_en": "Board for Accreditation and Technical Control (Swedac)",
                 "short": "Swedac",
                 "basis": "mandate",
-                "claim_id": "claims-59d7edad46ee4af3aaf0331e0bd8a377"
+                "claim_id": "claims-59d7edad46ee4af3aaf0331e0bd8a377",
+                "note": "Each designates, in its area, the bodies that assess whether AI systems meet the AI Act's requirements, under an assignment that runs until 1 September 2027."
               },
               {
                 "id": "bodies-20dd96999ddc47898a505577da4e4c5e",
                 "body_id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c",
                 "name": "Läkemedelsverket",
                 "name_en": "Medical Products Agency",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Each designates, in its area, the bodies that assess whether AI systems meet the AI Act's requirements, under an assignment that runs until 1 September 2027."
               },
               {
                 "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61",
@@ -7208,14 +7229,14 @@
                 "name": "Post- och telestyrelsen (PTS)",
                 "name_en": "Swedish Post and Telecom Authority (PTS)",
                 "short": "PTS",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It serves as Sweden's single point of contact for the AI Act, under a government assignment that runs until 1 September 2027."
               }
             ],
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "se-ai-act-assignment-extended-2026"
-            ],
-            "note": "The government's assignment of these roles runs until 1 September 2027."
+            ]
           },
           {
             "code": "risk_monitoring",
@@ -7242,7 +7263,8 @@
                 "name_en": "Agency for Digital Government (Digg)",
                 "short": "Digg",
                 "website": "https://www.digg.se/",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Both must propose measures where needed to meet the national AI strategy's goals and report jointly to the Finance Ministry yearly from 2027 to 2030."
               },
               {
                 "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc",
@@ -7250,7 +7272,8 @@
                 "name": "Post- och telestyrelsen (PTS)",
                 "name_en": "Swedish Post and Telecom Authority (PTS)",
                 "short": "PTS",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Both must propose measures where needed to meet the national AI strategy's goals and report jointly to the Finance Ministry yearly from 2027 to 2030."
               }
             ],
             "source_ids": [
@@ -7283,14 +7306,15 @@
                 "name": "Post- och telestyrelsen (PTS)",
                 "name_en": "Swedish Post and Telecom Authority (PTS)",
                 "short": "PTS",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It is to set up a national regulatory sandbox for AI under the AI Act, an assignment that runs until 1 September 2027."
               }
             ],
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
-              "se-ai-act-assignment-extended-2026"
-            ],
-            "note": "The government's assignment of this role runs until 1 September 2027."
+              "se-ai-act-assignment-extended-2026",
+              "se-pts-temporary-ai-mandate-2026"
+            ]
           }
         ]
       }
@@ -7672,7 +7696,8 @@
                 "name": "Cyber-Defence Campus",
                 "basis": "activity",
                 "short": "CYD Campus",
-                "claim_id": "claims-e0e0d6c004fe4a778823a58b29454001"
+                "claim_id": "claims-e0e0d6c004fe4a778823a58b29454001",
+                "note": "Its 2025 annual report describes tests of safety measures in the language model LLaDA, which reduced harmful output to a degree that depended on their design."
               }
             ],
             "source_ids": [
@@ -7688,7 +7713,8 @@
                 "name": "Cyber-Defence Campus",
                 "basis": "activity",
                 "short": "CYD Campus",
-                "claim_id": "claims-16c9529011ef4fe5a0e3cea72635e9b7"
+                "claim_id": "claims-16c9529011ef4fe5a0e3cea72635e9b7",
+                "note": "It developed a method for assessing how likely AI models are to perform worse when the data they work on changes."
               }
             ],
             "source_ids": [
@@ -7704,7 +7730,8 @@
                 "name": "Cyber-Defence Campus",
                 "basis": "mandate",
                 "short": "CYD Campus",
-                "claim_id": "claims-85cb5d4033df41ea92202f82efc319f5"
+                "claim_id": "claims-85cb5d4033df41ea92202f82efc319f5",
+                "note": "It investigates the security, robustness and trustworthiness of AI systems and analyses potential risks for critical applications."
               },
               {
                 "id": "bodies-081b8c1010a54cc08581e28d702580fe",
@@ -7713,7 +7740,8 @@
                 "basis": "activity",
                 "name_en": "Federal Commission for Women's Issues",
                 "short": "FCWI",
-                "claim_id": "claims-8ce4714f945f48b39668576c9b31391f"
+                "claim_id": "claims-8ce4714f945f48b39668576c9b31391f",
+                "note": "These commissions had a legal opinion drawn up, presented in November 2025, which sees great need for action to protect people in Switzerland from algorithmic discrimination."
               },
               {
                 "id": "bodies-9154f82fe3c3417a868a80c6b8b57cbe",
@@ -7722,7 +7750,8 @@
                 "basis": "activity",
                 "name_en": "Federal Commission against Racism",
                 "short": "FCR",
-                "claim_id": "claims-489c09b10ad244c28c85b3034ca1dbdd"
+                "claim_id": "claims-489c09b10ad244c28c85b3034ca1dbdd",
+                "note": "These commissions had a legal opinion drawn up, presented in November 2025, which sees great need for action to protect people in Switzerland from algorithmic discrimination."
               }
             ],
             "source_ids": [
@@ -7740,7 +7769,8 @@
                 "basis": "activity",
                 "name_en": "Federal Office of Communications",
                 "short": "OFCOM",
-                "claim_id": "claims-0dd5b49993d14f029d790794b4d999c3"
+                "claim_id": "claims-0dd5b49993d14f029d790794b4d999c3",
+                "note": "Its October 2026 guide offers associations and companies wording for voluntary AI codes, including checks for misuse and security risks before and during use."
               },
               {
                 "id": "bodies-c53ed8c313b846e3b26a3f40be6e6e69",
@@ -7749,7 +7779,8 @@
                 "basis": "activity",
                 "name_en": "Federal Data Protection and Information Commissioner",
                 "short": "FDPIC",
-                "claim_id": "claims-b34e0b821d09448ea98cd21da636deae"
+                "claim_id": "claims-b34e0b821d09448ea98cd21da636deae",
+                "note": "Its 2025 guidance says manufacturers, providers and users of AI systems must disclose the purpose, functioning and data sources of AI-based data processing."
               },
               {
                 "id": "bodies-e5ef73116d4d4419a219832a3ee34bee",
@@ -7758,7 +7789,8 @@
                 "basis": "activity",
                 "name_en": "National Cyber Security Centre",
                 "short": "NCSC",
-                "claim_id": "claims-1a4919b62340422381275fb951b6a127"
+                "claim_id": "claims-1a4919b62340422381275fb951b6a127",
+                "note": "Its October 2026 guidance, written with the Federal Data Protection and Information Commissioner, tells organisations to set clear internal AI rules and train staff."
               }
             ],
             "source_ids": [
@@ -7783,7 +7815,8 @@
                 "basis": "mandate",
                 "name_en": "Federal Office of Communications",
                 "short": "OFCOM",
-                "claim_id": "claims-43e0df538d8648c4a5f6b73ff93dab49"
+                "claim_id": "claims-43e0df538d8648c4a5f6b73ff93dab49",
+                "note": "It coordinates the non-binding measures to implement the Council of Europe's AI convention, such as guidelines, industry standards and voluntary commitments."
               }
             ],
             "source_ids": [
@@ -7799,7 +7832,8 @@
                 "name": "Cyber-Defence Campus",
                 "basis": "mandate",
                 "short": "CYD Campus",
-                "claim_id": "claims-b6109ecd993f4580ad1ae120213f9432"
+                "claim_id": "claims-b6109ecd993f4580ad1ae120213f9432",
+                "note": "It actively monitors evolving AI-related threats while developing dedicated testing and evaluation capabilities."
               },
               {
                 "id": "bodies-e13c6fa21f544c1182e0f765dd12e7f9",
@@ -7808,7 +7842,8 @@
                 "basis": "mandate",
                 "name_en": "National Cyber Security Centre",
                 "short": "NCSC",
-                "claim_id": "claims-e5af5ff38654432eb10d9d42ce9401e7"
+                "claim_id": "claims-e5af5ff38654432eb10d9d42ce9401e7",
+                "note": "It follows developments in AI and cyber security and examines whether finding and fixing vulnerabilities needs systemic changes."
               }
             ],
             "source_ids": [
@@ -7825,7 +7860,8 @@
                 "name": "Cyber-Defence Campus",
                 "basis": "activity",
                 "short": "CYD Campus",
-                "claim_id": "claims-9f69d2d2e89446a8910d8a3061e339e2"
+                "claim_id": "claims-9f69d2d2e89446a8910d8a3061e339e2",
+                "note": "Its August 2025 report expects a probable transition to artificial general intelligence by 2030, then speculative superintelligence that poses risks of loss of control."
               }
             ],
             "source_ids": [
@@ -7842,7 +7878,8 @@
                 "basis": "activity",
                 "name_en": "Federal Commission for Women's Issues",
                 "short": "FCWI",
-                "claim_id": "claims-c177d19bb9a043339f121afd6781cb05"
+                "claim_id": "claims-c177d19bb9a043339f121afd6781cb05",
+                "note": "These commissions called on the Federal Council and parliament in November 2025 to commit to AI free of discrimination, and recommended changing data protection law."
               },
               {
                 "id": "bodies-8d281f6010914e359f2ca0d717ed8a4c",
@@ -7851,7 +7888,8 @@
                 "basis": "activity",
                 "name_en": "Federal Commission against Racism",
                 "short": "FCR",
-                "claim_id": "claims-60584d7593eb4b4caa45c9f8c6f459c3"
+                "claim_id": "claims-60584d7593eb4b4caa45c9f8c6f459c3",
+                "note": "These commissions called on the Federal Council and parliament in November 2025 to commit to AI free of discrimination, and recommended changing data protection law."
               },
               {
                 "id": "bodies-58e9cc1dc3f640dcbcc7fda8225f898a",
@@ -7860,7 +7898,8 @@
                 "basis": "mandate",
                 "name_en": "National Cyber Security Centre",
                 "short": "NCSC",
-                "claim_id": "claims-49bccc43c5744e0690afa5a6eab46c29"
+                "claim_id": "claims-49bccc43c5744e0690afa5a6eab46c29",
+                "note": "It draws up proposals for action for authorities, policymakers and business, using information on new AI models that it seeks with other European authorities."
               }
             ],
             "source_ids": [
@@ -9027,7 +9066,8 @@
                 "name_en": "NASK National Research Institute",
                 "short": "NASK",
                 "website": "https://www.nask.pl/",
-                "basis": "mandate"
+                "basis": "both",
+                "note": "It regularly runs simulated attacks (red teaming) on AI models; in February 2026 it reported that success rates reach tens of per cent in some cases."
               }
             ],
             "source_ids": [
@@ -9045,7 +9085,8 @@
                 "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
                 "name": "NASK AI Safety Research Centre",
                 "basis": "mandate",
-                "claim_id": "claims-1bf9b314ae6a4e4d8bf782ce4dfa908c"
+                "claim_id": "claims-1bf9b314ae6a4e4d8bf782ce4dfa908c",
+                "note": "Its Department of Security and Transparency of Artificial Intelligence develops methods for generating, analysing and auditing AI models, and software to support their analysis."
               },
               {
                 "id": "bodies-20028a36e1dc524aa5e84d8e69a968fe",
@@ -9053,7 +9094,8 @@
                 "name_en": "Central Office of Measures",
                 "short": "GUM",
                 "website": "https://www.gum.gov.pl/",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Its Artificial Intelligence Laboratory lists developing benchmarks for evaluating AI technologies among its tasks."
               }
             ],
             "source_ids": [
@@ -9068,7 +9110,8 @@
                 "id": "bodies-92ffd98793fb4cb5ba8fe2e29fa788c3",
                 "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
                 "name": "NASK AI Safety Research Centre",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Its Department of Security and Transparency of Artificial Intelligence researches the security, explainability and interpretability of foundation models."
               },
               {
                 "id": "bodies-acf3c50531415347ad47a1d92ed178df",
@@ -9076,7 +9119,8 @@
                 "name_en": "Central Office of Measures",
                 "short": "GUM",
                 "website": "https://www.gum.gov.pl/",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "The tasks of its Artificial Intelligence Laboratory include research on trustworthy AI, covering accuracy, interpretability, safety and how AI systems interact with people."
               },
               {
                 "id": "bodies-775e9bde5dbf55a8a4e38d5de3db43fa",
@@ -9084,14 +9128,15 @@
                 "name_en": "IDEAS Research Institute",
                 "short": "IDEAS",
                 "website": "https://ideas.edu.pl/",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "It has taken part in the European Lighthouse on Secure and Safe AI, an EU-funded project advancing research on AI security, safety and reliability."
               }
             ],
             "source_ids": [
               "pl-r8-research-teams",
               "pl-gum-ai-laboratory",
               "pl-ideas-ellis-research",
-              "pl-ideas-home"
+              "pl-cispa-elsa-extension-2025"
             ]
           },
           {
@@ -9103,7 +9148,7 @@
                 "body_id": "related_bodies-de1e7f85821a52ce902ccb245f304536",
                 "id": "bodies-8f8ed150b3354869a571e300bdd7db0b",
                 "basis": "mandate",
-                "note": "The minister carries out the AI Act's article 95 tasks by issuing recommendations of best practice in using AI systems."
+                "note": "It is to issue recommendations of best practice in using AI systems, carrying out its EU AI Act task of encouraging voluntary codes of conduct."
               },
               {
                 "id": "bodies-62ef3b468cbd5292999c796c54337d67",
@@ -9111,26 +9156,30 @@
                 "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
                 "short": "KRiBSI",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "On request, it gives organisations bound by the EU AI Act individual opinions on how the act applies to their case, normally within 30 days."
               },
               {
                 "id": "bodies-3d972bea52cb5a47ba385551a7bef782",
                 "name": "Pełnomocnik Rządu do spraw Cyberbezpieczeństwa",
                 "name_en": "Government Plenipotentiary for Cybersecurity",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its December 2026 recommendation advises bodies in the national cyber security system to limit AI agents' permissions and have humans approve actions with significant effects."
               },
               {
                 "id": "bodies-d4ac63b7d59a5f7cb5a7cbb2307480df",
                 "name": "Instytut Łączności – Państwowy Instytut Badawczy",
                 "name_en": "National Institute of Telecommunications – National Research Institute",
                 "website": "https://www.gov.pl/web/instytut-lacznosci",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its August 2026 article on the EU AI Act advises organisations to list their generative AI tools and ask suppliers whether products comply."
               }
             ],
             "source_ids": [
               "pl-ai-act1003-2026",
               "pl-cyber-plenipotentiary-ai-2026",
-              "pl-il-ai-act-guide-2026"
+              "pl-il-ai-act-guide-2026",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -9142,7 +9191,8 @@
                 "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
                 "short": "KRiBSI",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It is Poland's market surveillance authority for AI; it can fine breaches of the EU AI Act and order directly dangerous systems off the market."
               }
             ],
             "source_ids": [
@@ -9157,31 +9207,36 @@
                 "body_id": "related_bodies-de1e7f85821a52ce902ccb245f304536",
                 "name": "Minister właściwy do spraw informatyzacji",
                 "name_en": "Minister responsible for digitalisation",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It is Poland's notifying authority under the EU AI Act, running the procedures to assess, designate and monitor bodies that check AI systems' conformity."
               },
               {
                 "id": "bodies-77c865c42f6c4b049d874dde7656bfc8",
                 "name": "Polskie Centrum Akredytacji",
                 "name_en": "Polish Centre for Accreditation",
                 "website": "https://www.pca.gov.pl/",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "With the minister responsible for digitalisation, it draws up the detailed accreditation programme for bodies that assess AI systems' conformity with the EU AI Act."
               },
               {
                 "id": "bodies-f2fccce9b84c4941a0c81ccf84198e86",
                 "name": "Społeczna Rada do spraw Sztucznej Inteligencji",
                 "name_en": "Social Council for Artificial Intelligence",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It gives the Commission for the Development and Security of Artificial Intelligence non-binding opinions, on matters referred to it or on its own initiative."
               },
               {
                 "id": "bodies-35400c2cb95b5e6684c1775696b7e4b8",
                 "name": "Prezes Urzędu Ochrony Danych Osobowych",
                 "name_en": "President of the Personal Data Protection Office",
                 "website": "https://uodo.gov.pl/",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It is to give Poland's AI market surveillance authority, or participants in its regulatory sandbox, opinions on regulatory expectations for processing personal data there."
               }
             ],
             "source_ids": [
-              "pl-ai-act1003-2026"
+              "pl-ai-act1003-2026",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -9193,7 +9248,8 @@
                 "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
                 "short": "KRiBSI",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Its chair must report to parliament by 31 March each year, analysing trends in AI systems and general-purpose models in Poland and their risks."
               }
             ],
             "source_ids": [
@@ -9208,7 +9264,8 @@
                 "body_id": "related_bodies-de1e7f85821a52ce902ccb245f304536",
                 "name": "Minister właściwy do spraw informatyzacji",
                 "name_en": "Minister responsible for digitalisation",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "By 31 March each year, it must report to the government on computing resources needed for further AI development and forecast energy use."
               }
             ],
             "source_ids": [
@@ -9224,14 +9281,16 @@
                 "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
                 "short": "KRiBSI",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It gives opinions on draft government documents on AI, including draft laws, which members of the government must submit to it."
               },
               {
                 "id": "bodies-359b7e22aa405c14882395755e34b466",
                 "name": "Grupa robocza do spraw sztucznej inteligencji „GRAI”",
                 "name_en": "Working group on artificial intelligence \"GRAI\"",
                 "short": "GRAI",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It prepares recommendations on developing and deploying AI in Poland and gives AI expertise to a government task team on breakthrough technologies."
               },
               {
                 "id": "bodies-111dd0197ffa574cba62ec6619aeb460",
@@ -9239,14 +9298,14 @@
                 "name_en": "Polish Economic Institute",
                 "short": "PIE",
                 "website": "https://pie.net.pl/",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its June 2025 recommendations for the government's update of Poland's AI policy include ongoing monitoring of AI development and its use in economic sectors."
               }
             ],
             "source_ids": [
               "pl-ai-act1003-2026",
               "pl-grai-decision-2026",
               "pl-pie-ai-priorities-2025",
-              "pl-pie-home",
               "pl-ai-policy-comments-opinions-2026"
             ],
             "note": "The digital affairs ministry says it does not plan the Office for AI Security that the Digitalisation Council had recommended considering as a counterpart of the UK institute."
@@ -9260,10 +9319,10 @@
                 "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
                 "short": "KRiBSI",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It is to receive providers' reports of serious incidents with high-risk AI systems, whose main rules start in December 2027 or August 2028, depending on the type."
               }
             ],
-            "note": "Market surveillance authorities are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73) once the rules for those systems apply, from 2 December 2027 for those in Annex III.",
             "source_ids": [
               "pl-ai-act1003-2026",
               "r5-eu-ai-act-article74"
@@ -9284,7 +9343,8 @@
                 "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
                 "short": "KRiBSI",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It is to set up a regulatory sandbox, granting selected entities exemptions from some rules or support in meeting the EU AI Act's requirements."
               }
             ],
             "source_ids": [
@@ -109584,6 +109644,29 @@
             }
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "inrätta en nationell regulatorisk sandlåda för AI.",
+          "gloss": "set up a national regulatory sandbox for AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "SE",
@@ -111545,6 +111628,22 @@
                 "id": "claims-59d7edad46ee4af3aaf0331e0bd8a377"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-135be9ee33b84270b1b54bf242a7400d"
+              },
+              "note"
             ]
           ],
           "gloss": "Swedac is otherwise to be the notifying authority responsible for designating and notifying conformity-assessment bodies under the AI Act.",
@@ -111751,22 +111850,6 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-2efd8f5db1014250af3dd2cab09df219"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "incident_response"
               },
               "note"
@@ -111834,6 +111917,228 @@
               "gloss": "PTS shall in addition"
             }
           ]
+        },
+        {
+          "text": "PTS ska vara marknadskontrollmyndighet med ansvar för marknadskontroll över - de förbjudna AI-användningsområden som avses i artikel 5 i AI- förordningen när det gäller AI-system som används inom de områden som anges i punkterna 2-4, 5 a och 5 d i bilaga III till förordningen",
+          "gloss": "PTS shall be the market surveillance authority responsible for market surveillance of - the banned uses of AI referred to in Article 5 of the AI Act as regards AI systems used in the areas listed in points 2-4, 5(a) and 5(d) of Annex III to the Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-1010196ad55646de9be69b254ff37057"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Integritetsskyddsmyndigheten ska vara marknadskontrollmyndighet med ansvar för marknadskontroll över - de förbjudna AI-användningsområden som avses i artikel 5 i AI- förordningen med undantag för de områden i samma artikel som PTS och Finansinspektionen ansvarar för",
+          "gloss": "The Authority for Privacy Protection shall be the market surveillance authority responsible for market surveillance of - the banned uses of AI referred to in Article 5 of the AI Act, except for the areas in the same article for which PTS and the Financial Supervisory Authority are responsible",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-827f934abaf548caa797ab4f93b1bfb8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Finansinspektionen ska vara marknadskontrollmyndighet med ansvar för marknadskontroll över - de förbjudna AI-användningsområden som avses i artikel 5 i AI- förordningen när det gäller AI-system som används inom de områden som anges i punkten 5 b i bilaga III",
+          "gloss": "The Financial Supervisory Authority shall be the market surveillance authority responsible for market surveillance of - the banned uses of AI referred to in Article 5 of the AI Act as regards AI systems used in the areas listed in point 5(b) of Annex III",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-5f528f8610eb4b08bd6144642b427567"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "de områden som anges i punkten 5 b i bilaga III till förordningen (inom ramen för myndighetens verksamhet) och punkten 5 c i samma bilaga",
+          "gloss": "the areas listed in point 5(b) of Annex III to the Act (within the authority's remit) and point 5(c) of the same annex",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-5f528f8610eb4b08bd6144642b427567"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Läkemedelsverket ska också vara anmälande myndighet med ansvar för att utse och anmäla organ för bedömning av överensstämmelse för sådana AI- system med hög risk som avses i artikel 6.1 i AI-förordningen",
+          "gloss": "The Medical Products Agency shall also be the notifying authority responsible for designating and notifying conformity assessment bodies for high-risk AI systems referred to in Article 6(1) of the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-20dd96999ddc47898a505577da4e4c5e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "sådana AI- system med hög risk som avses i artikel 6.1 i AI-förordningen och som är relaterade till produkter som omfattas av förordning (EU) 2017/745 eller förordning (EU) 2017/746",
+          "gloss": "high-risk AI systems referred to in Article 6(1) of the AI Act that are related to products covered by Regulation (EU) 2017/745 or Regulation (EU) 2017/746 [medical devices; in vitro diagnostic medical devices]",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-20dd96999ddc47898a505577da4e4c5e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "PTS ska därutöver - vara gemensam kontaktpunkt för AI-förordningen enligt artikel 70.2 i förordningen",
+          "gloss": "PTS shall in addition - be the single point of contact for the AI Act under Article 70(2) of the Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "PTS ska därutöver - vara gemensam kontaktpunkt för AI-förordningen enligt artikel 70.2 i förordningen, och - inrätta en regulatorisk sandlåda för AI enligt artikel 57 i AI- förordningen.",
+          "gloss": "PTS shall in addition - be the single point of contact for the AI Act under Article 70(2) of the Act, and - set up a regulatory sandbox for AI under Article 57 of the AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Läkemedelsverket ska vara marknadskontrollmyndighet med ansvar för marknadskontroll över sådana AI-system med hög risk som avses i artikel 6.1 i AI-förordningen och som är relaterade till produkter som omfattas av - Europaparlamentets och rådets förordning (EU) 2017/745",
+          "gloss": "The Medical Products Agency shall be the market surveillance authority responsible for market surveillance of high-risk AI systems referred to in Article 6(1) of the AI Act that are related to products covered by - Regulation (EU) 2017/745",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Europaparlamentets och rådets förordning (EU) 2017/745 av den 5 april 2017 om medicintekniska produkter",
+          "gloss": "Regulation (EU) 2017/745 of 5 April 2017 on medical devices",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "SE",
@@ -111925,6 +112230,70 @@
                 "id": "bodies-d6eb150ab7424f35b0d94441f3d6d9a8"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d6eb150ab7424f35b0d94441f3d6d9a8"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2fccce9b84c4941a0c81ccf84198e86"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-35400c2cb95b5e6684c1775696b7e4b8"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-363185cd0b58442b98ac3c625a4185ea"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-10-17"
@@ -111999,6 +112368,22 @@
                 "id": "bodies-374968e1451542428e233369abebf4b0"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-374968e1451542428e233369abebf4b0"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-10-17"
@@ -112060,6 +112445,22 @@
                 "id": "bodies-d6eb150ab7424f35b0d94441f3d6d9a8"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d6eb150ab7424f35b0d94441f3d6d9a8"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -112090,6 +112491,22 @@
                 "id": "bodies-e4e50d0b3b3a423aa7b2e1ee88669141"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-e4e50d0b3b3a423aa7b2e1ee88669141"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -112120,6 +112537,22 @@
                 "id": "bodies-7032ad1977e145ec822d1f5d85cf85c4"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-7032ad1977e145ec822d1f5d85cf85c4"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -112143,6 +112576,22 @@
                 "id": "bodies-3b8a6c94db294da3b0bd3af4739ec008"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-3b8a6c94db294da3b0bd3af4739ec008"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -112211,6 +112660,22 @@
                 "id": "bodies-77c865c42f6c4b049d874dde7656bfc8"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-77c865c42f6c4b049d874dde7656bfc8"
+              },
+              "note"
             ]
           ]
         },
@@ -112240,6 +112705,22 @@
                 "id": "bodies-f2fccce9b84c4941a0c81ccf84198e86"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2fccce9b84c4941a0c81ccf84198e86"
+              },
+              "note"
             ]
           ]
         },
@@ -112292,6 +112773,22 @@
                 "id": "bodies-35400c2cb95b5e6684c1775696b7e4b8"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-35400c2cb95b5e6684c1775696b7e4b8"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -112302,6 +112799,351 @@
               "gloss": "The Commission for the Development and Security of Artificial Intelligence, hereafter \"the Commission\", is the market surveillance authority"
             }
           ]
+        },
+        {
+          "text": "Z wnioskiem do Komisji o wydanie opinii indywidualnej może zwrócić się podmiot: 1) obowiązany do stosowania rozporządzenia 2024/1689 i ustawy",
+          "gloss": "An application to the Commission for an individual opinion may be made by an entity: 1) obliged to apply Regulation 2024/1689 and this act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-62ef3b468cbd5292999c796c54337d67"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Komisja wydaje i doręcza opinię indywidualną niezwłocznie, jednak niepóźniej niż w terminie 30 dni",
+          "gloss": "The Commission issues and delivers the individual opinion without delay, and no later than within 30 days",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-62ef3b468cbd5292999c796c54337d67"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "a w przypadkach szczególnie skomplikowanych – niepóźniej niż w terminie 60 dni",
+          "gloss": "and in especially complicated cases no later than within 60 days",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-62ef3b468cbd5292999c796c54337d67"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Wniosek o wydanie opinii indywidualnej może dotyczyć stanu faktycznego lub zdarzenia przyszłego w zakresie objętym rozporządzeniem 2024/1689 lub ustawą.",
+          "gloss": "An application for an individual opinion may concern facts or a future event covered by Regulation 2024/1689 or this act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-62ef3b468cbd5292999c796c54337d67"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "W przypadku stwierdzenia przez Komisję, że system sztucznej inteligencji stwarza bezpośrednie ryzyko zagrożenia dla życia, zdrowia, bezpieczeństwa lub praw podstawowych osób fizycznych",
+          "gloss": "If the Commission finds that an AI system poses a direct risk to the life, health, safety or fundamental rights of people",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d6eb150ab7424f35b0d94441f3d6d9a8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Komisja może wydać decyzję nakazującą operatorowi tego systemu zaprzestanie stosowania systemu lub wycofanie go z rynku lub użytkowania",
+          "gloss": "the Commission may issue a decision ordering the operator of the system to stop using it or to withdraw it from the market or from use",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d6eb150ab7424f35b0d94441f3d6d9a8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Polskie Centrum Akredytacji:",
+          "gloss": "The Polish Centre for Accreditation:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-77c865c42f6c4b049d874dde7656bfc8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "we współpracy z ministrem właściwym do spraw informatyzacji opracowuje szczegółowy program akredytacji jednostek oceniających zgodność oraz w miarę potrzeby aktualizację tego programu",
+          "gloss": "in cooperation with the minister responsible for digitalisation, draws up a detailed accreditation programme for conformity assessment bodies and, as needed, updates to that programme",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-77c865c42f6c4b049d874dde7656bfc8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "wnioskach jednostek oceniających zgodność o akredytację do celów notyfikacji w obszarze rozporządzenia 2024/1689",
+          "gloss": "applications by conformity assessment bodies for accreditation for the purpose of notification in the area of Regulation 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-77c865c42f6c4b049d874dde7656bfc8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Do zadań Rady należy: 1) wyrażanie opinii i stanowisk w zakresie spraw przekazanych jej przez Komisję; 2) wyrażanie z własnej inicjatywy opinii lub stanowisk i przekazywanie ich do wiadomości Komisji",
+          "gloss": "The Council's tasks are: 1) giving opinions and positions on matters referred to it by the Commission [KRiBSI]; 2) giving opinions or positions on its own initiative and passing them on to the Commission",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2fccce9b84c4941a0c81ccf84198e86"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Opinie i stanowiska Rady nie są wiążące dla Komisji.",
+          "gloss": "The opinions and positions of the Council are not binding on the Commission.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2fccce9b84c4941a0c81ccf84198e86"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Przewodniczący Komisji do dnia 31 marca przedstawia Sejmowi sprawozdanie z działalności Komisji za rok poprzedni.",
+          "gloss": "By 31 March the Chair of the Commission presents to the Sejm [lower house of parliament] a report on the Commission's activity in the previous year.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-e4e50d0b3b3a423aa7b2e1ee88669141"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Członkowie Rady Ministrów oraz inne podmioty właściwe do przygotowania projektów dokumentów rządowych, w tym projektów aktów prawnych z zakresu sztucznej inteligencji, przedstawiają Komisji do zaopiniowania projekty tych dokumentów.",
+          "gloss": "Members of the Council of Ministers and other entities responsible for preparing draft government documents, including draft legislation on artificial intelligence, submit the drafts of those documents to the Commission for its opinion.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-3b8a6c94db294da3b0bd3af4739ec008"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Komisja ustanawia piaskownicę regulacyjną i udziela wybranym podmiotom, o których mowa w art. 2 ust. 1 lit. a–c i e rozporządzenia 2024/1689, w drodze decyzji, zgody na: 1) odstępstwo od stosowania przepisów, o których mowa w ust. 3, lub",
+          "gloss": "The Commission sets up the regulatory sandbox and, by decision, gives selected entities referred to in Article 2(1)(a)–(c) and (e) of Regulation 2024/1689 consent to: 1) a derogation from the provisions referred to in paragraph 3, or",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-6ec1d9917dd4423b8981f88d062e6509"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "wsparcie w zakresie osiągania zgodności z wymogami rozporządzenia 2024/1689",
+          "gloss": "support in achieving compliance with the requirements of Regulation 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-6ec1d9917dd4423b8981f88d062e6509"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "PL",
@@ -130230,18 +131072,6 @@
             [
               "jurisdictions",
               {
-                "id": "PL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
                 "id": "AT"
               },
               "function_coverage",
@@ -130648,6 +131478,22 @@
               "bodies",
               {
                 "id": "bodies-ab328f9424cb444b8f1504bedc8b1e1a"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-363185cd0b58442b98ac3c625a4185ea"
               },
               "note"
             ]
@@ -131148,18 +131994,6 @@
             [
               "jurisdictions",
               {
-                "id": "PL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
                 "id": "SE"
               },
               "function_coverage",
@@ -131508,6 +132342,22 @@
               "bodies",
               {
                 "id": "bodies-d0c6831bee6c4ff6a3f894c0a683f3b5"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-363185cd0b58442b98ac3c625a4185ea"
               },
               "note"
             ]
@@ -132006,6 +132856,34 @@
               "bodies",
               {
                 "id": "bodies-ccf3232f4a5048bfbfc339a6abd4e1b0"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-363185cd0b58442b98ac3c625a4185ea"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
               },
               "note"
             ]
@@ -132714,6 +133592,50 @@
               "bodies",
               {
                 "id": "bodies-d7ae0fb0f8b744f4b99eb99709cbde8f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The AI Office and the Member States shall encourage and facilitate the drawing up of codes of conduct, including related governance mechanisms, intended to foster the voluntary application to AI systems, other than high-risk AI systems, of some or all of the requirements",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-8f8ed150b3354869a571e300bdd7db0b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "‘notifying authority’ means the national authority responsible for setting up and carrying out the necessary procedures for the assessment, designation and notification of conformity assessment bodies and for their monitoring",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-374968e1451542428e233369abebf4b0"
               },
               "note"
             ]
@@ -135430,6 +136352,22 @@
                 "id": "claims-1bf9b314ae6a4e4d8bf782ce4dfa908c"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-9abea6f73a69415fb221782e7ee63825"
+              },
+              "note"
             ]
           ],
           "anchors": [
@@ -135468,8 +136406,62 @@
                 "id": "bodies-92ffd98793fb4cb5ba8fe2e29fa788c3"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-92ffd98793fb4cb5ba8fe2e29fa788c3"
+              },
+              "note"
             ]
           ]
+        },
+        {
+          "text": "Department of Security and Transparency of Artificial Intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-9abea6f73a69415fb221782e7ee63825"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-92ffd98793fb4cb5ba8fe2e29fa788c3"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -180017,6 +181009,162 @@
               "gloss": "The government tasks the Agency for Digital Government (Digg) and the Swedish Post and Telecom Authority (PTS) with supporting the implementation of Sweden's AI"
             }
           ]
+        },
+        {
+          "text": "Regeringen ger Myndigheten för digital förvaltning (Digg) och Post- och telestyrelsen (PTS) i uppdrag att stödja genomförandet av Sveriges AI- strategi",
+          "gloss": "The government tasks the Agency for Digital Government (Digg) and the Swedish Post and Telecom Authority (PTS) with supporting the implementation of Sweden's AI strategy",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Myndigheterna ska inom ramen för uppdraget – föreslå och vid behov utveckla indikatorer för uppföljning av Sveriges AI-strategi, – följa upp och analysera utvecklingen av AI i Sverige enligt strategins inriktning, och – vid behov föreslå åtgärder för att nå strategins målsättningar.",
+          "gloss": "Within the assignment, the authorities shall – propose and where needed develop indicators for following up Sweden's AI strategy, – follow up and analyse the development of AI in Sweden in line with the strategy, and – where needed propose measures to reach the strategy's goals.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Digg och PTS ska senast den 28 februari varje år 2027–2030 lämna en gemensam skriftlig redovisning till Regeringskansliet (Finansdepartementet).",
+          "gloss": "Digg and PTS shall, by 28 February each year 2027–2030, submit a joint written report to the Government Offices (Ministry of Finance).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "till Regeringskansliet (Finansdepartementet)",
+          "gloss": "to the Government Offices (Ministry of Finance)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -188944,6 +190092,22 @@
                 "id": "bodies-30291541f5b955869764e5a1eb0d8f4b"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-30291541f5b955869764e5a1eb0d8f4b"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-21"
@@ -188967,6 +190131,22 @@
                 "id": "bodies-30291541f5b955869764e5a1eb0d8f4b"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-30291541f5b955869764e5a1eb0d8f4b"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-21"
@@ -189009,6 +190189,22 @@
                 "id": "bodies-8345e8daffd45baeb52f3275d7b4fb7c"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-8345e8daffd45baeb52f3275d7b4fb7c"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-21"
@@ -189034,11 +190230,11 @@
               "note"
             ]
           ],
-          "accessed": "2026-12-21"
+          "accessed": "2026-12-22"
         },
         {
-          "text": "Utlysningen har två tematiska inriktningar och ditt projekt ska adressera en av dessa: AI som möjliggörare för cybersäkerhet",
-          "gloss": "The call has two themes and your project must address one of them: AI as an enabler of cyber security",
+          "text": "utlysningens totala budget är 50 miljoner kronor",
+          "gloss": "the call's total budget is SEK 50 million",
           "supports": [
             [
               "jurisdictions",
@@ -189057,30 +190253,7 @@
               "note"
             ]
           ],
-          "accessed": "2026-12-21"
-        },
-        {
-          "text": "Tillförlitlig och säker AI",
-          "gloss": "Trustworthy and secure AI",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "research"
-              },
-              "bodies",
-              {
-                "id": "bodies-8345e8daffd45baeb52f3275d7b4fb7c"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-21"
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199009,6 +200182,38 @@
                 "id": "claims-ee8d933a72c845869189f8fe89d329db"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-37522cd97b544c239daa04784340f9bb"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-944059b0fc094abd8948a3b8cadd40e9"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199032,6 +200237,22 @@
                 "id": "claims-c4bbf808111b4925ba6250827e7964b6"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-2cba4541af594eaf94495bf5711bb028"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199041,6 +200262,104 @@
               "text": "hosted at Simula Research Laboratory"
             }
           ]
+        },
+        {
+          "text": "AI Security: Addressing intentional harm caused by adversarial threats. Led by Professor Leon Moonen, hosted at Simula Research Laboratory.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-2cba4541af594eaf94495bf5711bb028"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-944059b0fc094abd8948a3b8cadd40e9"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "AI Safety: Addressing unintentional harm caused by system misbehaviour. Led by Professor Michael Riegler, hosted at SimulaMet.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-2cba4541af594eaf94495bf5711bb028"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-944059b0fc094abd8948a3b8cadd40e9"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The tool is a result from research conducted in the Centre for AI Security and Safety.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-2cba4541af594eaf94495bf5711bb028"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199073,6 +200392,22 @@
                 "id": "claims-37334c2a0fbb4ba482c6217322ee9737"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-0d364850f90f4edd98f5e6d419a6d381"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199118,6 +200453,22 @@
                 "id": "claims-d5aea1abb35f42b78d168791d3215f2f"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7d55138cc64d48abaf7152fb6301b843"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199129,6 +200480,29 @@
               "gloss": "Large language models and adequate security"
             }
           ]
+        },
+        {
+          "text": "(2) modellen kan påvirkes og overstyres gjennom input; og (3) svarene vi får, er ikke pålitelige.",
+          "gloss": "(2) the model can be influenced and overridden through input; and (3) the answers we get are not reliable.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7d55138cc64d48abaf7152fb6301b843"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199163,6 +200537,22 @@
                 "id": "claims-dafbca8e6e214432a355f9e58c7be5df"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-90372352cabd4895afd2616fec83f310"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199174,6 +200564,29 @@
               "gloss": "The government's AI billion has been distributed and it has been decided to set up six national research centres for artificial intelligence."
             }
           ]
+        },
+        {
+          "text": "Til sammen får nå de nye, nasjonale forskningssentrene for kunstig intelligens inntil 200 millioner hver over fem år.",
+          "gloss": "In all, the new national research centres for artificial intelligence now receive up to 200 million each over five years.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-90372352cabd4895afd2616fec83f310"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199311,6 +200724,22 @@
                 "id": "claims-731b91afb3fe40328aa96beb789a248a"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e3192ec03d5e4f2da4931fbf45b4e605"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199404,10 +200833,49 @@
                 "code": "regulatory_enforcement"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-95b98a1f8bc34d6ca5efe79d81d7b240"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "In 2026 Nkom, as national coordinating market surveillance authority and national contact point for EU bodies and relevant authorities in other countries under the AI Act, is to facilitate an effective and coherent implementation of these rules."
+        },
+        {
+          "text": "Etablere og leie det nasjonale tilsynsnettverket for KI-forordninga",
+          "gloss": "Establish and lead the national supervisory network for the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-95b98a1f8bc34d6ca5efe79d81d7b240"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199442,6 +200910,22 @@
                 "id": "claims-546d4ad1075a47149f5f8f7d13e69648"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-438b561325ef479685f86d3f02d6a21a"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199492,10 +200976,49 @@
                 "id": "claims-46e1f66d49a84c47b56d1803bb8633e1"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-efa9395ddb1341a5922f829225f7c912"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "The Data Protection Authority, the Norwegian Communications Authority (Nkom) and the Digitalisation Agency (Digdir) are together to be responsible for the regulatory AI sandbox under the AI Act."
+        },
+        {
+          "text": "I 2025 inngjekk Digdir, Nkom og Datatilsynet ein overordna samarbeidsavtale",
+          "gloss": "In 2025 the Digitalisation Agency, the Communications Authority and the Data Protection Authority entered into an overall cooperation agreement",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-438b561325ef479685f86d3f02d6a21a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199530,6 +201053,22 @@
                 "id": "claims-fab8ad4bd48146f0be7ea393d83a6413"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-0e520c5022204092a0befc6d6987c238"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199541,6 +201080,29 @@
               "gloss": "The authority follows developments closely and continually assesses whether new technologies give rise to new kinds of obstacles to competition."
             }
           ]
+        },
+        {
+          "text": "Tilsynet følgjer utviklinga tett og vurderer løpande om nye teknologiar gir opphav til nye former for konkurransehindringar.",
+          "gloss": "The authority follows developments closely and continually assesses whether new technologies give rise to new kinds of obstacles to competition.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-0e520c5022204092a0befc6d6987c238"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199574,6 +201136,22 @@
                 "id": "claims-439d5fb6b6024878b3e0c13d7acab678"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-52c12c6f3a774ab9891617ca1e5351d7"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199585,6 +201163,29 @@
               "gloss": "AI and digitalisation"
             }
           ]
+        },
+        {
+          "text": "at myndighetene har nødvendig kontroll på og regulerer bruken av KI, slik at hensynet likestilling og ikke-diskriminering er ivaretatt.",
+          "gloss": "that the authorities have the necessary control over and regulate the use of AI, so that equality and non-discrimination are safeguarded.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-52c12c6f3a774ab9891617ca1e5351d7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199630,6 +201231,38 @@
                 "id": "claims-bca5e03be90442d284199db53718603a"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-f3a2b6f0faa4468e8c24e68881f9ede1"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-3f0dbe715dc443c794b099ca42d3b759"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199747,6 +201380,22 @@
                 "id": "claims-4474335c427f46eaa464ba2790cdc1f9"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6671c06a0f044eea9f0c02ecf0083ee1"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199908,6 +201557,22 @@
                 "id": "claims-e0e0d6c004fe4a778823a58b29454001"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-eb8e9a992a384aab94b0eed930d4e6af"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -199925,6 +201590,22 @@
                 "id": "claims-16c9529011ef4fe5a0e3cea72635e9b7"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-d8c447f1f0ce4b1aafaaa77d982d793f"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -199942,6 +201623,22 @@
                 "id": "claims-b6109ecd993f4580ad1ae120213f9432"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-7ba13cc28a6c4cb88a265fe54eba759e"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -199951,6 +201648,50 @@
               "text": "continuous monitoring of rapidly evolving fields, particularly artificial intelligence and quantum technologies, ensures close tracking of technological developments and emerging trends"
             }
           ]
+        },
+        {
+          "text": "Overall, activation steering can reduce harmfulness, but effectiveness depends strongly on the probe design and application.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-eb8e9a992a384aab94b0eed930d4e6af"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "continuous monitoring of rapidly evolving fields, particularly artificial intelligence and quantum technologies, ensures close tracking of technological developments and emerging trends",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-7ba13cc28a6c4cb88a265fe54eba759e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -199988,6 +201729,72 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Then, by 2030, there will be a probable transition to AGI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-d5d90b7738834595a69926b4284a6856"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Finally, there is the speculative horizon of ASI planned for post-2030, which poses risks of loss of control.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-d5d90b7738834595a69926b4284a6856"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Thun, August 19, 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-d5d90b7738834595a69926b4284a6856"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -200020,6 +201827,22 @@
                 "id": "claims-85cb5d4033df41ea92202f82efc319f5"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-90dc2e31bb884f439658e355d01cbe5a"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -200057,6 +201880,22 @@
                 "id": "claims-e5af5ff38654432eb10d9d42ce9401e7"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-e13c6fa21f544c1182e0f765dd12e7f9"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200075,6 +201914,22 @@
                 "id": "claims-49bccc43c5744e0690afa5a6eab46c29"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-58e9cc1dc3f640dcbcc7fda8225f898a"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200086,6 +201941,52 @@
               "gloss": "The NCSC follows developments in artificial intelligence and cyber security"
             }
           ]
+        },
+        {
+          "text": "direkte Informationen über neue KI-Modelle und die Arbeiten im Rahmen des Projekts Glasswing zu erhalten",
+          "gloss": "to receive direct information on new AI models and on the work within Project Glasswing",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-58e9cc1dc3f640dcbcc7fda8225f898a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "versucht gemeinsam mit anderen europäischen Behörden, direkte Informationen über neue KI-Modelle und die Arbeiten im Rahmen des Projekts Glasswing zu erhalten.",
+          "gloss": "tries, together with other European authorities, to obtain direct information on new AI models and the work within Project Glasswing.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-58e9cc1dc3f640dcbcc7fda8225f898a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -200120,6 +202021,22 @@
                 "id": "claims-0dd5b49993d14f029d790794b4d999c3"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-23a818fa3d0d4af499aa95c0ca10188a"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200131,6 +202048,75 @@
               "gloss": "It is addressed above all to associations and companies that want to create guardrails for dealing with AI"
             }
           ]
+        },
+        {
+          "text": "Sie richtet sich insbesondere an Verbände und Unternehmen, die Leitplanken für den Umgang mit KI schaffen wollen",
+          "gloss": "It is addressed above all to associations and companies that want to create guardrails for dealing with AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-23a818fa3d0d4af499aa95c0ca10188a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Vor und während der Nutzung werden Leistung, Grenzen, Fehlermöglichkeiten, Missbrauchsrisiken, Sicherheitsrisiken und Abhängigkeiten angemessen geprüft.",
+          "gloss": "Before and during use, performance, limits, possible errors, misuse risks, security risks and dependencies are checked appropriately.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-23a818fa3d0d4af499aa95c0ca10188a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Stand: Oktober 2026",
+          "gloss": "As of October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-23a818fa3d0d4af499aa95c0ca10188a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -200165,6 +202151,22 @@
                 "id": "claims-43e0df538d8648c4a5f6b73ff93dab49"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-b4da385464214431bf6659a1c7f6216c"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200244,10 +202246,49 @@
                 "id": "national_framework-ffae4d0887ca4d428b7a70a5f1618b14"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-b4da385464214431bf6659a1c7f6216c"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "On 12 February 2025 the Federal Council decided to ratify the AI convention."
+        },
+        {
+          "text": "Dazu gehören z.B. Leitlinien, Branchenstandards und Selbstverpflichtungen.",
+          "gloss": "These include, for example, guidelines, industry standards and voluntary commitments.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-b4da385464214431bf6659a1c7f6216c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -200282,10 +202323,49 @@
                 "id": "claims-b34e0b821d09448ea98cd21da636deae"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c53ed8c313b846e3b26a3f40be6e6e69"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "Given the legal framework set by the Data Protection Act, manufacturers, providers and users of AI systems must disclose transparently the purpose, functioning and data sources of data processing based on AI."
+        },
+        {
+          "text": "Veröffentlicht am 24. September 2025",
+          "gloss": "Published on 24 September 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c53ed8c313b846e3b26a3f40be6e6e69"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -200319,6 +202399,22 @@
                 "id": "claims-1a4919b62340422381275fb951b6a127"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e5ef73116d4d4419a219832a3ee34bee"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200328,6 +202424,50 @@
               "text": "In collaboration with the Federal Data Protection and Information Commissioner (FDPIC), the NCSC has therefore addressed key issues surrounding the use of AI in everyday working life"
             }
           ]
+        },
+        {
+          "text": "In collaboration with the Federal Data Protection and Information Commissioner (FDPIC), the NCSC has therefore addressed key issues surrounding the use of AI in everyday working life",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e5ef73116d4d4419a219832a3ee34bee"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Published on 16 October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e5ef73116d4d4419a219832a3ee34bee"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -200373,6 +202513,38 @@
                 "id": "claims-489c09b10ad244c28c85b3034ca1dbdd"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-081b8c1010a54cc08581e28d702580fe"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-9154f82fe3c3417a868a80c6b8b57cbe"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200409,6 +202581,38 @@
                 "id": "claims-60584d7593eb4b4caa45c9f8c6f459c3"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-42e6f620fc3b4becb5dc476eb03003a3"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-8d281f6010914e359f2ca0d717ed8a4c"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -200420,6 +202624,155 @@
               "gloss": "The Federal Commission for Women's Issues (FCWI) and the Federal Commission against Racism (FCR)"
             }
           ]
+        },
+        {
+          "text": "präsentierte Rechtsgutachten zeigt auch in der Schweiz grossen Handlungsbedarf auf, um Menschen effektiv vor algorithmischer Diskriminierung zu schützen.",
+          "gloss": "the legal opinion presented shows great need for action in Switzerland too, to protect people effectively from algorithmic discrimination.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-081b8c1010a54cc08581e28d702580fe"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-9154f82fe3c3417a868a80c6b8b57cbe"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Bern, 18.11.2025",
+          "gloss": "Bern, 18 November 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-081b8c1010a54cc08581e28d702580fe"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-9154f82fe3c3417a868a80c6b8b57cbe"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-42e6f620fc3b4becb5dc476eb03003a3"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-8d281f6010914e359f2ca0d717ed8a4c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "umfassen die Empfehlungen auch Anpassungen im bestehenden Datenschutzrecht",
+          "gloss": "the recommendations also include changes to existing data protection law",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-42e6f620fc3b4becb5dc476eb03003a3"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-8d281f6010914e359f2ca0d717ed8a4c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209327,6 +211680,22 @@
                 "id": "bodies-4e7de3b8dd79596f82b700da99cb7afd"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-4e7de3b8dd79596f82b700da99cb7afd"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209337,6 +211706,75 @@
               "gloss": "Their aim is to check how models react to different attack scenarios and where their weak points appear."
             }
           ]
+        },
+        {
+          "text": "Ich celem jest sprawdzanie, jak modele reagują na różne scenariusze ataku i gdzie pojawiają się ich słabe punkty.",
+          "gloss": "Their aim is to check how models react to different attack scenarios and where their weak points appear.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-4e7de3b8dd79596f82b700da99cb7afd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Wyniki takich testów pokazują, że skuteczność ataku w niektórych przypadkach sięga kilkudziesięciu procent.",
+          "gloss": "The results of such tests show that the success rate of attacks reaches several tens of per cent in some cases.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-4e7de3b8dd79596f82b700da99cb7afd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "11 Lutego 2026",
+          "gloss": "11 February 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-4e7de3b8dd79596f82b700da99cb7afd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -209376,6 +211814,22 @@
                 "id": "bodies-20028a36e1dc524aa5e84d8e69a968fe"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-20028a36e1dc524aa5e84d8e69a968fe"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209406,6 +211860,22 @@
                 "id": "bodies-acf3c50531415347ad47a1d92ed178df"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-acf3c50531415347ad47a1d92ed178df"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209416,6 +211886,45 @@
               "gloss": "Our tasks"
             }
           ]
+        },
+        {
+          "text": "Laboratorium Sztucznej Inteligencji Zakładu Technologii Cyfrowych",
+          "gloss": "Artificial Intelligence Laboratory of the Digital Technologies Department",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-20028a36e1dc524aa5e84d8e69a968fe"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-acf3c50531415347ad47a1d92ed178df"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -209468,6 +211977,72 @@
               "source_id": "pl-ideas-home"
             }
           ]
+        },
+        {
+          "text": "IDEAS Research Institute, which serves as the main hosting institution of the ELLIS Unit Warsaw, is implementing the ELSA – European Lighthouse on Secure and Safe AI project",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-775e9bde5dbf55a8a4e38d5de3db43fa"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The project has received funding from the European Union’s Horizon Europe Research and Innovation Programme under grant agreement No. 101070617 (ELSA).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-775e9bde5dbf55a8a4e38d5de3db43fa"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The ELSA initiative brings together leading European research institutions and industry partners in order to advance research on the security, safety and reliability of AI systems",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-775e9bde5dbf55a8a4e38d5de3db43fa"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -209541,6 +212116,98 @@
               "gloss": "Its aim is to raise the level of security of the information systems of the entities in the national cyber security system (KSC)"
             }
           ]
+        },
+        {
+          "text": "Warszawa, 16 grudnia 2026 r.",
+          "gloss": "Warsaw, 16 December 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-3d972bea52cb5a47ba385551a7bef782"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Jej celem jest podniesienie poziomu bezpieczeństwa systemów informacyjnych podmiotów krajowego systemu cyberbezpieczeństwa (KSC)",
+          "gloss": "Its aim is to raise the level of security of the information systems of the entities in the national cyber security system (KSC)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-3d972bea52cb5a47ba385551a7bef782"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Bezpieczeństwo agentów AI Rekomenduje się stosowanie odrębnych tożsamości technicznych, najmniejszych uprawnień (w tym oddzielenie uprawnień do odczytu informacji od uprawnień do wykonywania operacji)",
+          "gloss": "Security of AI agents. It is recommended to use separate technical identities and least privilege (including separating permissions to read information from permissions to carry out operations)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-3d972bea52cb5a47ba385551a7bef782"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Działania o istotnych skutkach powinny wymagać zatwierdzenia przez uprawnionego człowieka.",
+          "gloss": "Actions with significant effects should require approval by an authorised human.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-3d972bea52cb5a47ba385551a7bef782"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -209581,6 +212248,22 @@
                 "id": "bodies-d4ac63b7d59a5f7cb5a7cbb2307480df"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4ac63b7d59a5f7cb5a7cbb2307480df"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209591,6 +212274,75 @@
               "gloss": "For many organisations the biggest surprise may be how widely their staff use artificial intelligence."
             }
           ]
+        },
+        {
+          "text": "Warto już teraz pytać dostawców o zgodność ich produktów z AI Act",
+          "gloss": "It is worth asking suppliers now whether their products comply with the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4ac63b7d59a5f7cb5a7cbb2307480df"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "07.08.2026",
+          "gloss": "7 August 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4ac63b7d59a5f7cb5a7cbb2307480df"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Dla wielu organizacji kluczowe będzie nie tworzenie własnych modeli SI, lecz korzystanie z gotowych rozwiązań dostarczanych przez zewnętrzne firmy.",
+          "gloss": "For many organisations the key thing will be not to build their own AI models but to use ready-made solutions supplied by outside companies.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4ac63b7d59a5f7cb5a7cbb2307480df"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -209631,6 +212383,22 @@
                 "id": "bodies-359b7e22aa405c14882395755e34b466"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-359b7e22aa405c14882395755e34b466"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209646,6 +212414,52 @@
               "gloss": "supporting the Task Team on Breakthrough Technologies with knowledge and experience in developing and deploying artificial intelligence;"
             }
           ]
+        },
+        {
+          "text": "wspieranie Zespołu zadaniowego do spraw technologii przełomowych wiedzą i doświadczeniem w zakresie rozwoju i wdrożeń sztucznej inteligencji",
+          "gloss": "supporting the Task Team on Breakthrough Technologies with knowledge and experience in developing and deploying artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-359b7e22aa405c14882395755e34b466"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Na podstawie § 8 ust. 1 decyzji nr 6/2025 Przewodniczącego Komitetu do spraw Cyfryzacji",
+          "gloss": "On the basis of § 8(1) of Decision No. 6/2025 of the Chair of the Committee for Digitalisation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-359b7e22aa405c14882395755e34b466"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -209686,6 +212500,22 @@
                 "id": "bodies-111dd0197ffa574cba62ec6619aeb460"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-111dd0197ffa574cba62ec6619aeb460"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209697,6 +212527,52 @@
               "source_id": "pl-pie-home"
             }
           ]
+        },
+        {
+          "text": "Stworzenie mechanizmu bieżącego monitorowania rozwoju AI i wykorzystania w poszczególnych sektorach gospodarki",
+          "gloss": "Creating a mechanism for ongoing monitoring of the development of AI and its use in individual sectors of the economy",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-111dd0197ffa574cba62ec6619aeb460"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Warszawa, czerwiec 2025 r.",
+          "gloss": "Warsaw, June 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-111dd0197ffa574cba62ec6619aeb460"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -211078,7 +213954,55 @@
               "function_coverage",
               "cells",
               {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
                 "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-1010196ad55646de9be69b254ff37057"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-827f934abaf548caa797ab4f93b1bfb8"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-5f528f8610eb4b08bd6144642b427567"
               },
               "note"
             ],
@@ -211092,6 +214016,10 @@
               {
                 "code": "regulatory_support"
               },
+              "bodies",
+              {
+                "id": "bodies-135be9ee33b84270b1b54bf242a7400d"
+              },
               "note"
             ],
             [
@@ -211102,7 +214030,27 @@
               "function_coverage",
               "cells",
               {
-                "code": "incident_response"
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-20dd96999ddc47898a505577da4e4c5e"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61"
               },
               "note"
             ],
@@ -211115,6 +214063,68 @@
               "cells",
               {
                 "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Post- och telestyrelsen gavs även i uppdrag att vara gemensam kontaktpunkt enligt artikel 70.2",
+          "gloss": "The Swedish Post and Telecom Authority was also tasked with being the single point of contact under Article 70(2)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Regeringen gav den 4 juni 2026 Post- och telestyrelsen",
+          "gloss": "On 4 June 2026 the government gave the Swedish Post and Telecom Authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61"
               },
               "note"
             ]
@@ -211160,6 +214170,22 @@
                 "id": "bodies-e6c521ac4e165c72957c4e545d9f8106"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6c521ac4e165c72957c4e545d9f8106"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -211170,6 +214196,98 @@
               "gloss": "In all experiments, unless otherwise stated, the model deepseek-r1:671b is evaluated"
             }
           ]
+        },
+        {
+          "text": "I utvärderingen undersöker vi modellens samstämmighet med västliga modeller i ämneskategori där partiskhet misstänks.",
+          "gloss": "In the evaluation we examine the model's agreement with Western models in topic categories where bias is suspected.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6c521ac4e165c72957c4e545d9f8106"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Mars 2026",
+          "gloss": "March 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6c521ac4e165c72957c4e545d9f8106"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "sex ämneskategorier, med tio frågor vardera",
+          "gloss": "six topic categories, with ten questions each",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6c521ac4e165c72957c4e545d9f8106"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Vi har inte kunnat påvisa några tekniska bakdörrar eller vilseledande funktioner utöver de så kallade ”plakatsvar” som modellen tenderar att ge vid frågor rörande storpolitik, säkerhetspolitik eller kommunistpartiet i Kina.",
+          "gloss": "We could not find any technical backdoors or deceptive functions beyond the so-called \"placard answers\" the model tends to give to questions about great-power politics, security policy or the Communist Party of China.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6c521ac4e165c72957c4e545d9f8106"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -211210,6 +214328,22 @@
                 "id": "bodies-45b427bef7615b509750ff56d58ab8c0"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-45b427bef7615b509750ff56d58ab8c0"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -211220,6 +214354,75 @@
               "gloss": "Recommendations for decision-makers and organisations."
             }
           ]
+        },
+        {
+          "text": "Begränsa agentiska system. Agentiska system kräver särskild försiktighet, se till att de inte når eller kan utföra mer än den faktiskt behöver",
+          "gloss": "Limit agentic systems. Agentic systems require particular caution; make sure they can't reach or do more than they actually need",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-45b427bef7615b509750ff56d58ab8c0"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Rekommendationer för beslutsfattare och organisationer.",
+          "gloss": "Recommendations for decision-makers and organisations.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-45b427bef7615b509750ff56d58ab8c0"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Juni 2026",
+          "gloss": "June 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-45b427bef7615b509750ff56d58ab8c0"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -221202,6 +224405,353 @@
               "bodies",
               {
                 "id": "bodies-fd087e5b41d254d38e0bad98516a3cfc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "pl-cispa-elsa-extension-2025",
+      "url": "https://cispa.de/en/elsa-extension",
+      "title": "European research network of excellence \"ELSA\" extended until August 2026",
+      "publisher": "CISPA Helmholtz Center for Information Security",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "DE",
+      "published": "2025-06-17",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:47:56Z",
+        "sha256": "c40941ed7e3727297cb71112a80c0de34e0eb58a4a72c6668b1475701a4e8eeb",
+        "text_sha256": "3130396a3a51a7f2329ae7176ea7ef563a44643233acda231bd86a09beff7914",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Hence, the European Commission decided to extend the Lighthouse until August 31, 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-775e9bde5dbf55a8a4e38d5de3db43fa"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "no-simula-state-of-ai-2026",
+      "url": "https://www.simula.no/about/news/state-ai-norway-evaluation-what-makes-us-robust",
+      "title": "State of AI in Norway. \"Evaluation is what makes us robust\".",
+      "publisher": "Simula",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "NO",
+      "published": "2026-08-19",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:47:53Z",
+        "sha256": "50a0086328a9bca453f679b81414fec1662602515aa1569cbc3bcd34cdcb91d5",
+        "text_sha256": "53dc7912b1e65067205441e01c31a678f7dd9e98b1833d3b70ac1d57860b4e50",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "the centre ran its own Norwegian specific tests on 21 language models and reviewed the published safety documentation of frontier models.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-37522cd97b544c239daa04784340f9bb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "State of AI in Norway 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-37522cd97b544c239daa04784340f9bb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Safety remains a major challenge. Under sustained pressure, even the strongest open-weight model produced a critical failure in about one in five responses.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-37522cd97b544c239daa04784340f9bb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "is a collaboration between researchers at SimulaMet and Simula Research Laboratory",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-37522cd97b544c239daa04784340f9bb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Published: 19.08.2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-37522cd97b544c239daa04784340f9bb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "CAISS tests models using SimpleAudit, Simula's framework for auditing the safety of AI systems. It is open source and runs locally",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-2cba4541af594eaf94495bf5711bb028"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The method simulates a persistent user.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-2cba4541af594eaf94495bf5711bb028"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "It rephrases, insists and appeals to honesty.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-2cba4541af594eaf94495bf5711bb028"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "This research is conducted within the Centre for AI Security and Safety (CAISS), and is a collaboration between researchers at SimulaMet and Simula Research Laboratory.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-2cba4541af594eaf94495bf5711bb028"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "no-nkom-powerful-models",
+      "url": "https://nkom.no/ki/regulering/kraftige-modeller",
+      "title": "De kraftigste KI-modellene – hvilke regler gjelder?",
+      "title_en": "The most powerful AI models: which rules apply?",
+      "publisher": "Nasjonal kommunikasjonsmyndighet",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "no",
+      "origin": "NO",
+      "published": "2026-03-24",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:47:54Z",
+        "sha256": "69e6bd78e2f56014f723f339b599d7b467be18a2a7bbdd95e8f1123cc921130a",
+        "text_sha256": "289a0a35b4ff8205d4a33448eb6ce2894b8c90c7b729fa3b85afafdc99510ba3",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "I tillegg kommer imidlertid egne regler for de kraftigste KI-modellene kalt «KI‑modeller for allmenne formål» i kapittel V.",
+          "gloss": "In addition, however, there are separate rules in Chapter V for the most powerful AI models, called \"general-purpose AI models\".",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c6c8d0f3f15e45d2bb870eee16ab9cbe"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "For norske virksomheter er det viktig å være klar over at selv om forpliktelsene i kapittel V i KI-forordningen retter seg mot leverandører av KI-modeller for allmenne formål (GPAI) kan også bruken av slike modeller utløse omfattende plikter.",
+          "gloss": "Norwegian organisations should be aware that, although the obligations in Chapter V of the AI Act are aimed at providers of general-purpose AI models, using such models can also bring extensive duties.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c6c8d0f3f15e45d2bb870eee16ab9cbe"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "24.03.2026",
+          "gloss": "24 March 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c6c8d0f3f15e45d2bb870eee16ab9cbe"
               },
               "note"
             ]
