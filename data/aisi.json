@@ -52340,6 +52340,16 @@
           "id": "funding-7507fd8b7767470bbecb06ab3f94cca2",
           "notes": "These staff costs come from the Digital Europe Programme's administrative support appropriations, the operational costs from its Specific Objective 2, 'Artificial Intelligence'."
         }
+      ],
+      "function_notes": [
+        {
+          "id": "function_notes-e2eccca732fb55129c0d61d4b26ae7e9",
+          "code": "sandbox",
+          "text": "The AI Office may set up an AI regulatory sandbox at EU level for the AI systems that it alone supervises, such as those in very large online platforms (AI Act, Article 57(3a)).",
+          "source_ids": [
+            "r5-eu-ai-act-article74"
+          ]
+        }
       ]
     },
     {
@@ -59407,6 +59417,16 @@
           "text": "It contributed to the network's best-practice guidance on automated evaluation of large language models.",
           "source_ids": [
             "au-best-practice-guidance-2026"
+          ]
+        }
+      ],
+      "function_notes": [
+        {
+          "id": "function_notes-26defc9b1fbb55d6964e4f40179c9215",
+          "code": "model_testing",
+          "text": "It has arrangements to access models through the Australian Signals Directorate and other government bodies, which can include models before their release, a senior department official told a Senate hearing on 29 October 2026.",
+          "source_ids": [
+            "au-senate-estimates-eco-2026-10-29"
           ]
         }
       ]
@@ -78657,6 +78677,7 @@
       "publisher": "Singapore AI Safety Institute",
       "type": "primary",
       "accessed": "2026-10-17",
+      "access_note": "The institute's resources page dates the report 16 June 2026; the PDF itself carries an arXiv stamp of 15 June 2026.",
       "published": "2026-06-16",
       "language": "en",
       "excerpts": [
@@ -138501,6 +138522,57 @@
               "designation_note"
             ]
           ]
+        },
+        {
+          "text": "The AI Office may establish an AI regulatory sandbox at Union level for AI systems covered by Article 75(1).",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-e2eccca732fb55129c0d61d4b26ae7e9"
+              },
+              "text"
+            ]
+          ]
+        },
+        {
+          "text": "The AI Office shall be exclusively competent for the supervision and enforcement of the obligations under this Regulation in relation to the following AI systems:",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-e2eccca732fb55129c0d61d4b26ae7e9"
+              },
+              "text"
+            ]
+          ]
+        },
+        {
+          "text": "AI systems that constitute or that are integrated into a very large online platform or very large online search engine designated in accordance with Regulation (EU) 2022/2065.",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-e2eccca732fb55129c0d61d4b26ae7e9"
+              },
+              "text"
+            ]
+          ]
         }
       ],
       "legal_text": true,
@@ -175048,9 +175120,37 @@
               },
               "model_access",
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-26defc9b1fbb55d6964e4f40179c9215"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "The AI Safety Institute works with our technical partners, including the ASD and CSIRO, and we do have arrangements for access to frontier AI closed models and open-weight models through our technical partners, as well as our own access.",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-26defc9b1fbb55d6964e4f40179c9215"
+              },
+              "text"
+            ]
+          ]
         }
       ],
       "snapshot": {
