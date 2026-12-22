@@ -6694,19 +6694,19 @@ def check_panel_tips(browser, base_url: str) -> list[str]:
     return errors
 
 
-TINT_JS = """(sel) => { const n = document.querySelector(sel); if (!n) return 'missing';
-  return rgb(getComputedStyle(n).backgroundColor).join() === rgb(token('--highlight-fill')).join(); }"""
+TINT_JS = """(sel, ground = '--highlight-fill') => { const n = document.querySelector(sel); if (!n) return 'missing';
+  return rgb(getComputedStyle(n).backgroundColor).join() === rgb(token(ground)).join(); }"""
 
 
 def check_highlight_tint(browser, base_url: str) -> list[str]:
     """Sweep finding 1 (principle: Highlight): a Funding row, a grouped Functions row (its list item, as the button lies under
     its cells), a function button and a download row take the one --highlight-fill tint on hover and on keyboard focus; the
-    theme toggle on hover, and an open region, take it too."""
+    theme toggle on hover takes it too, and an open region the opened panels' one ground."""
     errors = []
     page = browser.new_page(viewport={"width": 1440, "height": 900})
 
-    def tinted(sel: str):
-        return page.evaluate("s => {" + CONTRAST_JS + " return (" + TINT_JS + ")(s); }", sel)
+    def tinted(sel: str, ground: str = "--highlight-fill"):
+        return page.evaluate("([s, g]) => {" + CONTRAST_JS + " return (" + TINT_JS + ")(s, g); }", [sel, ground])
 
     def point_at(selector: str) -> bool:
         box = page.evaluate("""s => { const n = [...document.querySelectorAll(s)].find(x => x.checkVisibility()); if (!n) return null;
@@ -6755,8 +6755,8 @@ def check_highlight_tint(browser, base_url: str) -> list[str]:
             errors.append("highlight: hovering a function button does not give it the --highlight-fill tint")
         page.evaluate("[...document.querySelectorAll('.region:not(.region-world) .region-head')].find(x => x.checkVisibility()).click()")
         page.wait_for_timeout(300)
-        if tinted(".region.open") is not True:
-            errors.append("highlight: an open region does not take the --highlight-fill tint")
+        if tinted(".region.open", "--selection-detail-ground") is not True:
+            errors.append("highlight: an open region does not take the opened panels' --selection-detail-ground")
     finally:
         page.close()
     return errors
@@ -6896,7 +6896,8 @@ STATE_READING_WIDTH_JS = """() => {
       if (box.closest('table, .partner-chips, nav, .vh, [hidden]') || box.closest('.state-section > h2')) continue;
       if (!box.getClientRects().length) continue;
       const card = box.parentElement && box.parentElement.closest('.ev-actor'), cardStyle = card && getComputedStyle(card);  // an actor's block holds the card's padding
-      const end = card ? card.getBoundingClientRect().right - parseFloat(cardStyle.borderRightWidth) - parseFloat(cardStyle.paddingRight) : edge;
+      const row = box.parentElement && box.parentElement.closest('.fn-fold-body');  // an opened row is as wide as the table and holds its text inside its own padding (Disclosure)
+      const end = card ? card.getBoundingClientRect().right - parseFloat(cardStyle.borderRightWidth) - parseFloat(cardStyle.paddingRight) : row ? edge - parseFloat(getComputedStyle(row).paddingRight) : edge;
       if (!box.matches('.row > .v, .ev-tray, .ev-head > .ev-status, .ev-line > .ev-val')) {  // the card's status lines and values are grid items with text of their own  // a label and value row's value cell is always measured: it holds the row's text, whatever its markup
         const style = getComputedStyle(box), parent = box.parentElement && getComputedStyle(box.parentElement);
         if (!['block', 'list-item', 'flex', 'grid', 'flow-root'].includes(style.display) || !parent || !flow.has(parent.display) || ['absolute', 'fixed'].includes(style.position) || style.float !== 'none') continue;
@@ -6904,9 +6905,8 @@ STATE_READING_WIDTH_JS = """() => {
         const lines = [...box.childNodes].some(n => n.nodeType === Node.TEXT_NODE ? n.textContent.trim() : n.nodeType === Node.ELEMENT_NODE && getComputedStyle(n).display.startsWith('inline') && n.textContent.trim());
         if (!lines) continue;  // a wrapper of other blocks, not a box that lays out lines
       }
-      const step = box.matches('.fn-fold[open] > *') ? parseFloat(getComputedStyle(box).paddingRight) : 0;  // an opened row's ground reaches a step past the edge; its lines end at it (Disclosure)
-      const right = box.getBoundingClientRect().right - step;  // the box itself: a right margin that shortens it is a fault
-      if (Math.abs(right - end) > 2) out.push(box.tagName + '.' + [...box.classList].join('.') + ' ' + (section.id || '?') + ': "' + box.textContent.trim().slice(0, 40) + '" ends at ' + Math.round(right) + 'px, the ' + (card ? "card's inner edge" : 'edge') + ' is ' + Math.round(end) + 'px');
+      const right = box.getBoundingClientRect().right;  // the box itself: a right margin that shortens it is a fault
+      if (Math.abs(right - end) > 2) out.push(box.tagName + '.' + [...box.classList].join('.') + ' ' + (section.id || '?') + ': "' + box.textContent.trim().slice(0, 40) + '" ends at ' + Math.round(right) + 'px, the ' + (card ? "card's inner edge" : row ? "row's inner edge" : 'edge') + ' is ' + Math.round(end) + 'px');
     }
   }
   return out;
@@ -6942,8 +6942,7 @@ COLUMN_EDGE_JS = """() => {
     const text = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     const draws = text || el.matches('table, img, svg, canvas, hr') || ['Top', 'Bottom', 'Right', 'Left'].some(s => parseFloat(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none') || cs.backgroundColor !== 'rgba(0, 0, 0, 0)';
     if (!draws) continue;
-    const step = el.matches('.fn-fold[open] > *');  // an opened row's ground reaches a step past the column on both sides, within the gutter; its lines stay in it (Disclosure)
-    let rr = r.right - (step ? parseFloat(cs.paddingRight) : 0), ll = r.left + (step ? parseFloat(cs.paddingLeft) : 0);
+    let rr = r.right, ll = r.left;
     if (text && !el.matches('table, img, svg') && cs.backgroundColor === 'rgba(0, 0, 0, 0)' && !['Top','Bottom','Right','Left'].some(s => parseFloat(cs['border' + s + 'Width']) > 0)) {
       rr = 0; ll = Infinity;  // its own text only: a child, a visually hidden one included, is measured as itself
       for (const n of el.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const q of rg.getClientRects()) { if (q.width) { rr = Math.max(rr, q.right); ll = Math.min(ll, q.left); } } }
