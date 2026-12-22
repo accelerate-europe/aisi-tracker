@@ -280,8 +280,8 @@ a:where(:not(.wordmark)):focus-visible { text-decoration-color: currentColor; }
 .quiet-links :is(a, .g) { text-decoration-line: none; }
 .quiet-links :is(a:not(:has(> abbr.g:only-child)), .g):focus-visible, .quiet-links a:focus-visible > abbr.g:only-child { text-decoration-line: underline; } /* a link that is one term shows only the term's dotted line */
 @media (hover: hover) { .quiet-links :is(a:not(:has(> abbr.g:only-child)), .g):hover, .quiet-links a:hover > abbr.g:only-child { text-decoration-line: underline; } } /* a link that is one glossary term keeps only the term's dotted line, not two lines */
-:is(.correction, .popover a):focus-visible { color: var(--ink); text-decoration-line: underline; }
-@media (hover: hover) { :is(.correction, .popover a):hover { color: var(--ink); text-decoration-line: underline; } }
+:is(.correction, .source-more, .popover a):focus-visible { color: var(--ink); text-decoration-line: underline; }
+@media (hover: hover) { :is(.correction, .source-more, .popover a):hover { color: var(--ink); text-decoration-line: underline; } }
 a, abbr.g { position: relative; } /* the anchor of the hit area below */
 a::before, .cite-group::before, abbr.g::before { content: ""; position: absolute; inset-inline: 0; top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
 /* Inline source links use their text boxes, so tight meta lines cannot steal clicks; the correction link has its own line (.source-after, one hit tall), so it keeps the full hit box. */
@@ -718,7 +718,6 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .card .foot { font: var(--type-meta); color: var(--muted); }
 .source-footer-line { font: var(--type-meta); color: var(--muted); display: block; min-height: var(--hit); width: fit-content; max-width: 100%; }
 .source-count { display: inline-flex; align-items: first baseline; gap: var(--sp-2); white-space: nowrap; }
-.source-more { margin: var(--sp-3) 0 0; }
 .source-after { font: var(--type-meta); color: var(--muted); min-height: var(--hit); margin: var(--sp-3) 0 0; }
 .meta-item { display: inline-block; baseline-source: first; max-width: 100%; white-space: normal; } /* one item of a dot-separated line: an atomic box, so lines break only between items; it wraps inside only when it alone is wider than its container, aligned by its first line */
 .meta-tail { white-space: nowrap; }
@@ -742,6 +741,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .quote-original, .quote-anchor > .anchor-copy { display: block; margin-top: var(--sp-1); } /* the translated quote's original, muted, below it (Naming) */
 .srcs ol { padding-left: 0; list-style-position: inside; } /* markers stay inside the panel; wrapped source text shares its left edge */
 .two > .prose-panel > ul { padding-left: 0; list-style-position: inside; } /* narrative items start on the shared text axis, including their markers */
+.source-more { display: block; font: var(--type-meta); color: var(--muted); width: fit-content; min-height: var(--hit); margin-top: var(--sp-1); } /* the gap keeps its text, taller than its line, off the correction link's hit area */
 .correction { color: var(--muted); display: inline-block; width: fit-content; min-height: var(--hit); }
 .cards.minis { --columns: 1; gap: 0; }
 .card.mini { gap: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
@@ -2227,14 +2227,19 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (order.length) {
       var det = el("details", "srcs"), summary = el("summary", "source-footer-line");
       summary.appendChild(count); det.appendChild(summary); det.appendChild(sourceList(order, S, true));
-      if (j.more_sources && PAGES_LISTED) { var rest = el("a", "standalone", j.more_sources + (j.more_sources === 1 ? " more source" : " more sources") + " on the " + j.name + " page"); rest.href = j.page_path + "#sources"; det.appendChild(el("p", "source-more running-text")).appendChild(rest); } // the state's page lists what only it draws
       if (tail) det.appendChild(tail);
+      if (j.more_sources && PAGES_LISTED) det.appendChild(moreSourcesLink(j)); // on its own line, as two full hit boxes in one wrapped line would stretch it
       foot.appendChild(det);
     } else {
       var line = el("div", "source-footer-line"); line.appendChild(count); foot.appendChild(line);
       if (tail) foot.appendChild(tail);
     }
     return foot;
+  }
+  // The state's page lists the sources of what only it draws; the card says how many they are.
+  function moreSourcesLink(j) {
+    var a = el("a", "source-more", j.more_sources + (j.more_sources === 1 ? " more source" : " more sources") + " on the " + j.name + " page");
+    a.href = j.page_path + "#sources"; return a;
   }
   // The repository's correction issue form (.github/ISSUE_TEMPLATE/correction.yml); card links prefill its title and State or institute field.
   function correctionUrl(m) { return m.repository + "/issues/new?template=correction.yml"; }

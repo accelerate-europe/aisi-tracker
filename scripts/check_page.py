@@ -16352,7 +16352,7 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
         listed = {li["data-source-id"] for li in BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser").select("#sources li[data-source-id]")} if left and path.is_file() else set()
         if missing := sorted(left - listed):
             errors.append(f"{j['page_path']}: does not list {', '.join(missing)}, which the main page's data leaves to it")
-        link = soup.select_one(f'.card[data-j="{j["id"]}"] .source-more a')
+        link = soup.select_one(f'.card[data-j="{j["id"]}"] details.srcs > a.source-more')
         want = f"{len(left)} more source{'' if len(left) == 1 else 's'} on the {j['name']} page" if left and j["card"] and page["state_pages_listed"] else None
         if (link.get_text() if link else None) != want or link and link.get("href") != j["page_path"] + "#sources":
             errors.append(f"index.html: {j['id']}'s card must end its sources with {want!r}")
