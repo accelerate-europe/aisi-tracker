@@ -2359,7 +2359,6 @@
         "gb-ncsc-secure-ai-guidelines",
         "gb-mhra-ambient-voice-2026",
         "gb-ofgem-ethical-ai-2026",
-        "gb-jchr-ai-response-2026",
         "gb-cma-publisher-requirement-2026",
         "gb-digital-plan-update-2026",
         "gb-boe-stability-strategy-2026",
@@ -2956,7 +2955,7 @@
                 "claim_id": "claims-06dac5a964bf44f9b2d18fbbd8681ecb"
               }
             ],
-            "note": "The Health and Safety Executive and the Office for Product Safety and Standards are among the sector regulators that carry out or commission research on AI in their fields.",
+            "note": "The sector regulators, such as the Health and Safety Executive and the Office for Product Safety and Standards, are not listed because their research on AI concerns their own fields.",
             "source_ids": [
               "gb-aria-safeguarded-ai",
               "gb-ncsc-review-2025-ai",
@@ -2999,7 +2998,7 @@
                 "claim_id": "claims-2567f6119cca40d2b67c2fcaca8bd263"
               }
             ],
-            "note": "The Financial Conduct Authority, the Medicines and Healthcare products Regulatory Agency and Ofgem are among the sector regulators that also publish guidance on AI in their fields.",
+            "note": "The sector regulators, such as the Financial Conduct Authority, the Medicines and Healthcare products Regulatory Agency and Ofgem, are not listed because their guidance on AI concerns their own fields.",
             "source_ids": [
               "gb-si-2026-425",
               "gb-ncsc-secure-ai-guidelines",
@@ -3022,10 +3021,8 @@
                 "claim_id": "claims-f3e0f85b691344699b67ff04b4613cfa"
               }
             ],
-            "note": "The Information Commission enforces data protection law, which includes rules on solely automated decision-making.",
             "source_ids": [
-              "gb-cma-publisher-requirement-2026",
-              "gb-jchr-ai-response-2026"
+              "gb-cma-publisher-requirement-2026"
             ]
           },
           {
@@ -3064,7 +3061,7 @@
                 "claim_id": "claims-e0568e8c116049afb0c7f9aa8b8e66d6"
               }
             ],
-            "note": "The Bank of England, the Health and Safety Executive and Ofqual are among the sector regulators that monitor AI in their fields.",
+            "note": "The sector regulators, such as the Bank of England, the Health and Safety Executive and Ofqual, are not listed because they monitor AI in their own fields.",
             "source_ids": [
               "gb-ncsc-ai-threat-2027",
               "gb-boe-stability-strategy-2026",
@@ -3105,7 +3102,7 @@
                 "claim_id": "claims-ee868b3fdac244d7aa699dcb641d6120"
               }
             ],
-            "note": "The Financial Conduct Authority published a review of how AI could reshape retail financial services by 2030 and beyond.",
+            "note": "The Financial Conduct Authority is not listed because its review of how AI could develop by 2030 and beyond concerns retail financial services.",
             "source_ids": [
               "gb-go-science-ai-2030",
               "gb-ai-economics-institute-2026",
@@ -3149,7 +3146,7 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "The Medicines and Healthcare products Regulatory Agency takes reports of safety concerns about AI as a medical device, and the government plans a National Agentic Security Unit to detect, investigate and respond to incidents involving unsafe AI agents.",
+            "note": "The Medicines and Healthcare products Regulatory Agency is not listed because it takes reports about AI as a medical device, nor is the National Agentic Security Unit for incidents involving unsafe AI agents, because it is still planned.",
             "searched": "The medicines regulator's reporting scheme and the cyber security centre's pages; searches for a national body that collects AI incidents.",
             "source_ids": [
               "gb-mhra-yellow-card-ai",
@@ -3165,7 +3162,7 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The Financial Conduct Authority and the Medicines and Healthcare products Regulatory Agency run schemes for testing AI in their own fields.",
+            "note": "The Financial Conduct Authority and the Medicines and Healthcare products Regulatory Agency are not listed because their schemes for testing AI concern their own fields.",
             "searched": "The pages of the financial, medicines and data protection regulators and the plans for AI Growth Labs; searches for a cross-sector AI sandbox.",
             "source_ids": [
               "gb-fca-ai-lab",
@@ -13610,7 +13607,7 @@
                 "short": "CISA"
               }
             ],
-            "note": "The Chief Digital and Artificial Intelligence Office developed test and evaluation frameworks for AI in defence systems, and the General Services Administration gives federal agencies a tool to evaluate commercial AI models.",
+            "note": "The Chief Digital and Artificial Intelligence Office is not listed because its test and evaluation frameworks are for AI in defence systems, nor is the General Services Administration, because its tool to evaluate AI models is for federal agencies.",
             "source_ids": [
               "us-nist-aria",
               "us-nist-dioptra",
@@ -13683,7 +13680,7 @@
                 "short": "GAO"
               }
             ],
-            "note": "The Food and Drug Administration publishes guidance on AI in medical devices, and the Office of Management and Budget sets risk management practices for federal agencies' own high-impact uses of AI.",
+            "note": "The Food and Drug Administration is not listed because its guidance is on AI in medical devices, nor is the Office of Management and Budget, because its risk management practices are for federal agencies' own uses of AI.",
             "source_ids": [
               "us-15usc278h-1",
               "us-nist-ai-rmf",
@@ -13727,7 +13724,7 @@
                 "short": "ODNI"
               }
             ],
-            "note": "The Financial Stability Oversight Council monitors potential risks to financial stability from the adoption of AI.",
+            "note": "The Financial Stability Oversight Council is not listed because it monitors the risks of AI to financial stability.",
             "source_ids": [
               "us-nspm-11",
               "us-fsoc-annual-report-2026"
@@ -13777,7 +13774,7 @@
                 "basis": "activity"
               }
             ],
-            "note": "The National Artificial Intelligence Advisory Committee, set up by law to advise the President, was unable to meet in fiscal year 2026 because it had too few members.",
+            "note": "The National Artificial Intelligence Advisory Committee, set up by law to advise the President, is not listed because it had too few members to meet in fiscal year 2026.",
             "source_ids": [
               "us-pcast",
               "us-gao-27-108458",
@@ -13807,7 +13804,7 @@
           {
             "code": "certification",
             "bodies": [],
-            "note": "The Food and Drug Administration reviews medical devices that use AI before they are marketed.",
+            "note": "The Food and Drug Administration is not listed because its review before marketing covers medical devices, including those that use AI.",
             "searched": "The device regulator's AI pages and the health IT certification criteria; searches for federal certification of AI systems.",
             "source_ids": [
               "us-fda-pccp-2024",
@@ -14012,14 +14009,12 @@
         "jp-aist-genai-quality-pdf",
         "jp-mic-ai-network-conference",
         "jp-nistep-2050-scenarios",
-        "jp-ppc-openai-2023",
         "jp-ipa-ai-bulletin",
         "jp-ai-expert-panel-2025",
         "jp-consumer-ai-panel",
         "jp-ai-digital-panel",
         "jp-scj-genai-2025",
         "jp-digital-genai-guideline-2026",
-        "jp-cas-sandbox",
         "jp-pmda-ap01-2026",
         "jp-ai-act-page",
         "jp-ai-working-group-2026"
@@ -14286,6 +14281,18 @@
           "id": "related_bodies-fefc619581bb47fa8a17b38fb90e4a3b"
         },
         {
+          "name": "人工知能（AI）技術の利用と消費者問題に関する専門調査会",
+          "name_en": "Expert Panel on the Use of AI Technology and Consumer Issues",
+          "website": "https://www.cao.go.jp/consumer/kabusoshiki/ai_technology/index.html",
+          "role": "The Consumer Commission's panel examines consumer problems from the use of AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-consumer-ai-panel"
+          ],
+          "kind": "other",
+          "id": "related_bodies-00f276a8ce264ee6ae95021a608d48f1"
+        },
+        {
           "name": "AI・デジタル改革推進専門調査会",
           "name_en": "AI and Digital Transformation Expert Panel",
           "website": "https://www.digital.go.jp/councils/ai-digital-expert",
@@ -14489,7 +14496,7 @@
                 "name_en": "Cabinet Office, Secretariat of Intellectual Property Strategy"
               }
             ],
-            "note": "The education ministry publishes a guideline on using generative AI in schools.",
+            "note": "The education ministry is not listed because its guideline on generative AI is for schools.",
             "source_ids": [
               "jp-mic-ai-security-guideline-2026",
               "jp-ai-business-guidelines-2026",
@@ -14506,11 +14513,8 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "The Personal Information Protection Commission issued an alert to OpenAI under the data protection act in June 2023.",
             "searched": "The AI promotion act and the data protection commission's pages; searches for measures or powers under rules on AI.",
-            "source_ids": [
-              "jp-ppc-openai-2023"
-            ]
+            "source_ids": []
           },
           {
             "code": "regulatory_support",
@@ -14537,7 +14541,7 @@
           {
             "code": "foresight",
             "bodies": [],
-            "note": "The National Institute of Science and Technology Policy describes a future of living alongside AI and robots among its 2050 scenarios.",
+            "note": "The National Institute of Science and Technology Policy is not listed because life alongside AI and robots is only one of its 2050 scenarios.",
             "searched": "The science policy institute's foresight surveys and scenarios; searches for official scenarios on the future of AI.",
             "source_ids": [
               "jp-nistep-2050-scenarios"
@@ -14568,6 +14572,13 @@
                 "name_en": "AI and Digital Transformation Expert Panel"
               },
               {
+                "id": "bodies-e6ef24a6589c4a7ca03247c55a8afa93",
+                "body_id": "related_bodies-00f276a8ce264ee6ae95021a608d48f1",
+                "name": "人工知能（AI）技術の利用と消費者問題に関する専門調査会",
+                "basis": "mandate",
+                "name_en": "Expert Panel on the Use of AI Technology and Consumer Issues"
+              },
+              {
                 "id": "bodies-171854b2243d420295c2186033b534b8",
                 "body_id": "related_bodies-fb46c9a2dc9a460b87f1344e8da7849c",
                 "name": "日本学術会議",
@@ -14575,19 +14586,18 @@
                 "name_en": "Science Council of Japan"
               }
             ],
-            "note": "The Consumer Commission's expert panel on AI examines consumer problems that exist now or may arise as the use of AI spreads.",
             "source_ids": [
               "jp-mic-ai-network-conference",
               "jp-ai-expert-panel-2025",
               "jp-ai-digital-panel",
-              "jp-scj-genai-2025",
-              "jp-consumer-ai-panel"
+              "jp-consumer-ai-panel",
+              "jp-scj-genai-2025"
             ]
           },
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "The Advanced AI Utilisation Advisory Board tracks risk cases specific to generative AI in ministries' own systems.",
+            "note": "The Advanced AI Utilisation Advisory Board is not listed because it tracks risk cases in ministries' own generative AI systems.",
             "searched": "The government's generative AI guideline and the computer emergency response centre's pages; searches for a national body that collects AI incidents.",
             "source_ids": [
               "jp-digital-genai-guideline-2026"
@@ -14596,7 +14606,7 @@
           {
             "code": "certification",
             "bodies": [],
-            "note": "The Pharmaceuticals and Medical Devices Agency reviewed software that supports endoscopy diagnosis and is built on an earlier product to improve its AI performance.",
+            "note": "The Pharmaceuticals and Medical Devices Agency is not listed because its reviews cover medical devices, such as software that supports endoscopy diagnosis with AI.",
             "searched": "The accreditation bodies' pages on the AI management system standard and the device agency's reviews; searches for national certification of AI systems.",
             "source_ids": [
               "jp-pmda-ap01-2026"
@@ -14605,11 +14615,8 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The regulatory sandbox scheme lets new technologies such as AI be tried out for a limited period without regulations applying.",
             "searched": "The government's regulatory reform portal and the industry ministry's page on the sandbox scheme; searches for the body responsible for running it.",
-            "source_ids": [
-              "jp-cas-sandbox"
-            ]
+            "source_ids": []
           }
         ]
       },
@@ -167408,50 +167415,6 @@
       }
     },
     {
-      "id": "gb-jchr-ai-response-2026",
-      "url": "https://publications.parliament.uk/pa/jt5902/jtselect/jtrights/844/report.html",
-      "title": "Human Rights and the Regulation of AI: Government Response",
-      "publisher": "UK Parliament",
-      "type": "primary",
-      "language": "en",
-      "origin": "GB",
-      "published": "2026-11-20",
-      "archive_url": "https://web.archive.org/web/20261125073910/https://publications.parliament.uk/pa/jt5902/jtselect/jtrights/844/report.html",
-      "accessed": "2026-12-22",
-      "excerpts": [
-        {
-          "text": "The Government reformed the rules on solely automated decision-making in the UK GDPR in the Data (Use and Access) Act",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "GB"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "The Information Commissioner’s Office enforces the UK General Data Protection Regulation and the Data Protection Act 2018 wherever those requirements apply."
-            }
-          ]
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-22T00:17:52Z",
-        "sha256": "81bd66baee41c26b499e91117558d98c601ff63881ae5d9482fad43ce8676700",
-        "text_sha256": "3eb517704cb99db06cef8f86abf828a21d6a8075738a3b953268a9f3875a21de",
-        "text_scheme": 1
-      }
-    },
-    {
       "id": "gb-cma-publisher-requirement-2026",
       "url": "https://assets.publishing.service.gov.uk/media/6a1ec73a59fb7a60f827f64e/Publisher_CR_Notice.pdf",
       "title": "Publisher Conduct Requirement Notice",
@@ -170678,45 +170641,6 @@
       }
     },
     {
-      "id": "jp-ppc-openai-2023",
-      "url": "https://www.ppc.go.jp/files/pdf/230602_alert_AI_utilize.pdf",
-      "title": "生成AIサービスの利用に関する注意喚起等について：OpenAIに対する注意喚起",
-      "publisher": "個人情報保護委員会",
-      "type": "primary",
-      "language": "ja",
-      "origin": "JP",
-      "published": "2023-06-02",
-      "title_en": "Alert to OpenAI",
-      "accessed": "2026-12-22",
-      "excerpts": [
-        {
-          "text": "当委員会は、令和５年６月１日付けで、OpenAI, L.L.C. 及び OpenAI OpCo, LLC に対し、個人情報の保護に関する法律（平成 15 年法律第 57 号。以下「法」とい う。）第 147 条の規定に基づき、下記概要のとおり、注意喚起を行った。",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "JP"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "gloss": "On 1 June 2023 the Commission issued an alert to OpenAI under Article 147 of the Act on the Protection of Personal Information."
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-22T00:18:09Z",
-        "sha256": "8cfeb45121f4ff3f4b824cad6d02c9e68c040da18141e806deefb9bf43c2892d",
-        "text_sha256": "750d378ad141038b9ace93504e2b64d2edfd4788e362491613245ab5bfa7a988",
-        "text_scheme": 1
-      }
-    },
-    {
       "id": "jp-ipa-ai-bulletin",
       "url": "https://www.ipa.go.jp/digital/ai/security/ai-security-bulletin.html",
       "title": "AIセキュリティ短信",
@@ -170836,7 +170760,22 @@
               {
                 "code": "policy_advice"
               },
-              "note"
+              "bodies",
+              {
+                "id": "bodies-e6ef24a6589c4a7ca03247c55a8afa93"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-00f276a8ce264ee6ae95021a608d48f1"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-22",
@@ -171048,44 +170987,6 @@
         "retrieved": "2026-12-22T00:18:10Z",
         "sha256": "dbe4497a86bbd1c9ccd9c9c0ba5483bb8cc20c0b70569f7482cfc9d08e09175f",
         "text_sha256": "ed0df7570b6a60b875decdf56b558d751ad6bffb667e7993cbca0ec0e4f6d07b",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "jp-cas-sandbox",
-      "url": "https://www.cas.go.jp/jp/seisaku/su-portal/kiseikaikaku.html",
-      "title": "⑥ 規制改革｜スタートアップ育成ポータルサイト",
-      "publisher": "内閣官房",
-      "type": "primary",
-      "language": "ja",
-      "origin": "JP",
-      "title_en": "Regulatory reform, startup support portal",
-      "accessed": "2026-12-22",
-      "excerpts": [
-        {
-          "text": "期間や参加者を限定することで規制の適用を受けずに、AI・IoT・ブロックチェーン等の新技術や新しいビジネスモデルを実証できる制度。",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "JP"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "gloss": "A scheme in which new technologies such as AI, IoT and blockchain, and new business models, can be tried out without regulations applying, by limiting the period and participants."
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-22T00:18:16Z",
-        "sha256": "8f930688a951376ffd78aced63737258d7d5a0e45b5f5a23c3f0f09843127241",
-        "text_sha256": "260f7cb80ba8f14ce8b8d88db9095ad91fcc467402c5fcc16d8fb5b3849b15fb",
         "text_scheme": 1
       }
     },
