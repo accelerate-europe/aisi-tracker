@@ -13151,7 +13151,21 @@
             "scope": "Date note: bound the November 2023 announcement to the record notes; no other field re-checked."
           }
         ],
-        "last_checked_basis": "historical_upper_bound"
+        "last_checked_basis": "historical_upper_bound",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "US"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "us-caissi",
@@ -13164,7 +13178,38 @@
         "jp-joint-2025",
         "us-commerce-2023",
         "us-commerce-2024-02",
-        "us-eo-14409"
+        "us-eo-14409",
+        "us-gao-27-108814",
+        "us-doe-ai-testbeds",
+        "us-nist-aria-pilot",
+        "us-nist-genai",
+        "us-nist-aria",
+        "us-nist-dioptra",
+        "us-doe-ai-strategy-2025",
+        "us-15usc9461",
+        "us-nsf-25-515",
+        "us-iarpa-bengal",
+        "us-15usc9414",
+        "us-15usc278h-1",
+        "us-nist-ai-rmf",
+        "us-50usc3602-ai-security",
+        "us-fda-pccp-2024",
+        "us-omb-m-25-21",
+        "us-gao-21-519sp",
+        "us-pl-119-12",
+        "us-ftc-take-it-down",
+        "us-pcast",
+        "us-gao-27-108458",
+        "us-uscc-recommendations-2026",
+        "us-crs-if13372",
+        "us-eo-14365",
+        "us-cdao-te-frameworks",
+        "us-nspm-11",
+        "us-gsa-ai-strategy",
+        "us-fda-ai-device-list",
+        "us-cisa-ai-playbook",
+        "us-fsoc-annual-report-2026",
+        "us-naiac-fy2026"
       ],
       "region": {
         "id": "019",
@@ -13280,8 +13325,462 @@
           "source_ids": [
             "us-eo-14409"
           ]
+        },
+        {
+          "id": "national_framework-dfb411e3ad734baca4b79ed17de1747d",
+          "date": "2026-12-10",
+          "text": "No federal law has set up broad regulatory powers specific to AI or prohibited AI, the Congressional Research Service reports.",
+          "source_ids": [
+            "us-crs-if13372"
+          ]
+        },
+        {
+          "id": "national_framework-bea6b9c6d26e44a2bded10b1c398ad49",
+          "date": "2025-12-11",
+          "text": "Executive Order 14365 makes a minimally burdensome national policy framework for AI the policy of the United States.",
+          "source_ids": [
+            "us-eo-14365"
+          ]
         }
-      ]
+      ],
+      "related_bodies": [
+        {
+          "name": "National Institute of Standards and Technology",
+          "website": "https://www.nist.gov/",
+          "role": "It is to develop a voluntary risk management framework for trustworthy AI systems.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-nist-genai",
+            "us-nist-aria-pilot",
+            "us-15usc278h-1",
+            "us-nist-aria",
+            "us-nist-dioptra",
+            "us-nist-ai-rmf"
+          ],
+          "kind": "other",
+          "id": "related_bodies-eb7cbd0f79314a10b9e07f9890a537ae"
+        },
+        {
+          "name": "Government Accountability Office",
+          "website": "https://www.gao.gov/",
+          "role": "It tested four widely used generative AI platforms in spring 2026.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-gao-27-108814",
+            "us-gao-21-519sp",
+            "us-gao-27-108458"
+          ],
+          "kind": "other",
+          "id": "related_bodies-c4fcb12abfe44c20a6d550d624f52147"
+        },
+        {
+          "name": "Department of Energy",
+          "website": "https://www.energy.gov/",
+          "role": "Its teams use testbeds at the national laboratories for red teaming of AI models.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-doe-ai-testbeds",
+            "us-doe-ai-strategy-2025",
+            "us-15usc9461"
+          ],
+          "kind": "other",
+          "id": "related_bodies-71b59d659b4d4f598d0ce2b7054ba7a2"
+        },
+        {
+          "name": "Department of the Treasury",
+          "website": "https://home.treasury.gov/",
+          "role": "It is one of three bodies told to develop a classified process for benchmarking the cyber capabilities of AI models.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-eo-14409"
+          ],
+          "kind": "other",
+          "id": "related_bodies-61c6f0ec4af2426ebb17c07c67fdefc0"
+        },
+        {
+          "name": "National Security Agency",
+          "website": "https://www.nsa.gov/",
+          "role": "It is one of three bodies told to develop a classified process for benchmarking the cyber capabilities of AI models.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-eo-14409",
+            "us-50usc3602-ai-security",
+            "depth-us-incident-guidance"
+          ],
+          "kind": "other",
+          "id": "related_bodies-5c7545ef5adf4588b1574a7c42b0c29a"
+        },
+        {
+          "name": "Cybersecurity and Infrastructure Security Agency",
+          "website": "https://www.cisa.gov/",
+          "role": "It is one of three bodies told to develop a classified process for benchmarking the cyber capabilities of AI models.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-eo-14409",
+            "depth-us-incident-guidance",
+            "us-cisa-ai-playbook"
+          ],
+          "kind": "other",
+          "id": "related_bodies-0487de6ccc824c41925fb19fe6b82db3"
+        },
+        {
+          "name": "National Science Foundation",
+          "website": "https://www.nsf.gov/",
+          "role": "It funds research on attacks on AI systems, among other topics in security, privacy and trust.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-nsf-25-515"
+          ],
+          "kind": "other",
+          "id": "related_bodies-0e3483f4295f49679521d96c02a88024"
+        },
+        {
+          "name": "Intelligence Advanced Research Projects Activity",
+          "website": "https://www.iarpa.gov/",
+          "role": "Its BENGAL programme studies the threats and vulnerabilities of large language models.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-iarpa-bengal"
+          ],
+          "kind": "other",
+          "id": "related_bodies-036acfbbe6654e64ad60baadc273f0a3"
+        },
+        {
+          "name": "Office of the Director of National Intelligence",
+          "website": "https://www.dni.gov/",
+          "role": "Its director is to prioritise collecting and analysing foreign AI technologies that threaten national security.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-nspm-11"
+          ],
+          "kind": "other",
+          "id": "related_bodies-25b1f66827b24debbfcaa2ab4270076f"
+        },
+        {
+          "name": "Federal Trade Commission",
+          "website": "https://www.ftc.gov/",
+          "role": "It enforces the platforms' duty to remove intimate images shared without consent, including those made or altered with AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-pl-119-12",
+            "us-ftc-take-it-down"
+          ],
+          "kind": "other",
+          "id": "related_bodies-45b4bf0bd33c44a191617ffc1133afc7"
+        },
+        {
+          "name": "President's Council of Advisors on Science and Technology",
+          "website": "https://www.whitehouse.gov/ostp/presidents-council-of-advisors-on-science-and-technology/",
+          "role": "Its members advise the President on the opportunities and challenges of new technologies.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-pcast"
+          ],
+          "kind": "other",
+          "id": "related_bodies-2904f7d94c9c45f6b93a88b3892e37a1"
+        },
+        {
+          "name": "Congressional Research Service",
+          "website": "https://www.congress.gov/crs-products",
+          "role": "It sets out options for Congress on AI regulation.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-crs-if13372"
+          ],
+          "kind": "other",
+          "id": "related_bodies-53848678e1a44b308ce8a2db034d4821"
+        },
+        {
+          "name": "U.S.-China Economic and Security Review Commission",
+          "website": "https://www.uscc.gov/",
+          "role": "It recommends action to Congress, including limits on deploying Chinese open-weight AI models in sensitive applications.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "us-uscc-recommendations-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-00d6699be4734d67abb25c9442189df1"
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-acd2401469274933bf147b4bbf120d1a",
+                "body_id": "related_bodies-eb7cbd0f79314a10b9e07f9890a537ae",
+                "name": "National Institute of Standards and Technology",
+                "basis": "activity",
+                "short": "NIST"
+              },
+              {
+                "id": "bodies-1ed4d6f0d10846a69fa132f8c33040bc",
+                "body_id": "related_bodies-c4fcb12abfe44c20a6d550d624f52147",
+                "name": "Government Accountability Office",
+                "basis": "activity",
+                "short": "GAO"
+              },
+              {
+                "id": "bodies-11132a45547746b0924333705ec251a7",
+                "body_id": "related_bodies-71b59d659b4d4f598d0ce2b7054ba7a2",
+                "name": "Department of Energy",
+                "basis": "activity",
+                "short": "DOE"
+              }
+            ],
+            "source_ids": [
+              "us-nist-genai",
+              "us-nist-aria-pilot",
+              "us-gao-27-108814",
+              "us-doe-ai-testbeds"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-6bea54374740425980fb420096b0f557",
+                "body_id": "related_bodies-eb7cbd0f79314a10b9e07f9890a537ae",
+                "name": "National Institute of Standards and Technology",
+                "basis": "activity",
+                "short": "NIST"
+              },
+              {
+                "id": "bodies-c240d239747b40c49583145f5358f070",
+                "body_id": "related_bodies-71b59d659b4d4f598d0ce2b7054ba7a2",
+                "name": "Department of Energy",
+                "basis": "activity",
+                "short": "DOE"
+              },
+              {
+                "id": "bodies-4814d11d0e2a4fd48fd1f026bf1e5e7b",
+                "body_id": "related_bodies-61c6f0ec4af2426ebb17c07c67fdefc0",
+                "name": "Department of the Treasury",
+                "basis": "mandate",
+                "short": "Treasury"
+              },
+              {
+                "id": "bodies-51ee9eeb1f564736af54bbd5b3f201e4",
+                "body_id": "related_bodies-5c7545ef5adf4588b1574a7c42b0c29a",
+                "name": "National Security Agency",
+                "basis": "mandate",
+                "short": "NSA"
+              },
+              {
+                "id": "bodies-4605f086d28b40e9bcbf9ed81e467707",
+                "body_id": "related_bodies-0487de6ccc824c41925fb19fe6b82db3",
+                "name": "Cybersecurity and Infrastructure Security Agency",
+                "basis": "mandate",
+                "short": "CISA"
+              }
+            ],
+            "note": "The Chief Digital and Artificial Intelligence Office developed test and evaluation frameworks for AI in defence systems, and the General Services Administration gives federal agencies a tool to evaluate commercial AI models.",
+            "source_ids": [
+              "us-nist-aria",
+              "us-nist-dioptra",
+              "us-doe-ai-strategy-2025",
+              "us-eo-14409",
+              "us-cdao-te-frameworks",
+              "us-gsa-ai-strategy"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-256a092abd5e40498786a7af7f3654c5",
+                "body_id": "related_bodies-71b59d659b4d4f598d0ce2b7054ba7a2",
+                "name": "Department of Energy",
+                "basis": "mandate",
+                "short": "DOE"
+              },
+              {
+                "id": "bodies-98f680d981ef4ed4894869e2ce92b5f1",
+                "body_id": "related_bodies-0e3483f4295f49679521d96c02a88024",
+                "name": "National Science Foundation",
+                "basis": "activity",
+                "short": "NSF"
+              },
+              {
+                "id": "bodies-915c74d0bd4f46f4ab3eb2499e6f5c7d",
+                "body_id": "related_bodies-036acfbbe6654e64ad60baadc273f0a3",
+                "name": "Intelligence Advanced Research Projects Activity",
+                "basis": "activity",
+                "short": "IARPA"
+              }
+            ],
+            "source_ids": [
+              "us-15usc9461",
+              "us-nsf-25-515",
+              "us-iarpa-bengal"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-26f3c719ceac45f597bfd43ebbbd1088",
+                "body_id": "related_bodies-eb7cbd0f79314a10b9e07f9890a537ae",
+                "name": "National Institute of Standards and Technology",
+                "basis": "both",
+                "short": "NIST"
+              },
+              {
+                "id": "bodies-b2b05a5c57d44c699a315b546a80dc34",
+                "body_id": "related_bodies-5c7545ef5adf4588b1574a7c42b0c29a",
+                "name": "National Security Agency",
+                "basis": "both",
+                "short": "NSA"
+              },
+              {
+                "id": "bodies-2ef6cad99df0412f916db72880db3ccc",
+                "body_id": "related_bodies-0487de6ccc824c41925fb19fe6b82db3",
+                "name": "Cybersecurity and Infrastructure Security Agency",
+                "basis": "activity",
+                "short": "CISA"
+              },
+              {
+                "id": "bodies-f76dae705e304194bafdd8d1582bd802",
+                "body_id": "related_bodies-c4fcb12abfe44c20a6d550d624f52147",
+                "name": "Government Accountability Office",
+                "basis": "activity",
+                "short": "GAO"
+              }
+            ],
+            "note": "The Food and Drug Administration publishes guidance on AI in medical devices, and the Office of Management and Budget sets risk management practices for federal agencies' own high-impact uses of AI.",
+            "source_ids": [
+              "us-15usc278h-1",
+              "us-nist-ai-rmf",
+              "us-50usc3602-ai-security",
+              "depth-us-incident-guidance",
+              "us-gao-21-519sp",
+              "us-fda-pccp-2024",
+              "us-omb-m-25-21"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-7845f08f53354f33aadda84b1ea77092",
+                "body_id": "related_bodies-45b4bf0bd33c44a191617ffc1133afc7",
+                "name": "Federal Trade Commission",
+                "basis": "mandate",
+                "short": "FTC"
+              }
+            ],
+            "source_ids": [
+              "us-pl-119-12",
+              "us-ftc-take-it-down"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [],
+            "searched": "Executive Orders 14409 and 14365, budget office memorandum M-25-21 and the derivatives regulator's innovation pages; searches for federal support to AI regulators.",
+            "source_ids": []
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-808809f86aaa4b0dadecb46392fca66e",
+                "body_id": "related_bodies-25b1f66827b24debbfcaa2ab4270076f",
+                "name": "Office of the Director of National Intelligence",
+                "basis": "mandate",
+                "short": "ODNI"
+              }
+            ],
+            "note": "The Financial Stability Oversight Council monitors potential risks to financial stability from the adoption of AI.",
+            "source_ids": [
+              "us-nspm-11",
+              "us-fsoc-annual-report-2026"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The accountability office's AI reports and the intelligence community's 2026 threat assessment; searches for official AI forecasts and scenarios.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-235b76a6621643999e1339eb36338c3c",
+                "body_id": "related_bodies-2904f7d94c9c45f6b93a88b3892e37a1",
+                "name": "President's Council of Advisors on Science and Technology",
+                "basis": "mandate",
+                "short": "PCAST"
+              },
+              {
+                "id": "bodies-67bbc98948914e5aac226de8e51054fc",
+                "body_id": "related_bodies-c4fcb12abfe44c20a6d550d624f52147",
+                "name": "Government Accountability Office",
+                "basis": "activity",
+                "short": "GAO"
+              },
+              {
+                "id": "bodies-10a573409c7342768dffd0514de4c84d",
+                "body_id": "related_bodies-53848678e1a44b308ce8a2db034d4821",
+                "name": "Congressional Research Service",
+                "basis": "activity",
+                "short": "CRS"
+              },
+              {
+                "id": "bodies-ae882e4df9044f459a99c312dc1b6f05",
+                "body_id": "related_bodies-00d6699be4734d67abb25c9442189df1",
+                "name": "U.S.-China Economic and Security Review Commission",
+                "basis": "activity",
+                "short": "USCC"
+              }
+            ],
+            "note": "The National Artificial Intelligence Advisory Committee, set up by law to advise the President, was unable to meet in fiscal year 2026 because it had too few members.",
+            "source_ids": [
+              "us-pcast",
+              "us-gao-27-108458",
+              "us-crs-if13372",
+              "us-uscc-recommendations-2026",
+              "us-naiac-fy2026",
+              "us-15usc9414"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-2d3a97206ea24640a1552fd5a36c2848",
+                "body_id": "related_bodies-0487de6ccc824c41925fb19fe6b82db3",
+                "name": "Cybersecurity and Infrastructure Security Agency",
+                "basis": "activity",
+                "short": "CISA"
+              }
+            ],
+            "source_ids": [
+              "us-cisa-ai-playbook",
+              "depth-us-incident-guidance"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "note": "The Food and Drug Administration reviews medical devices that use AI before they are marketed.",
+            "searched": "The device regulator's AI pages and the health IT certification criteria; searches for federal certification of AI systems.",
+            "source_ids": [
+              "us-fda-pccp-2024",
+              "us-fda-ai-device-list"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "searched": "Bills on federal AI sandboxes and the pages of the health and financial regulators; searches for a federal AI regulatory sandbox.",
+            "source_ids": []
+          }
+        ]
+      }
     },
     {
       "id": "CA",
@@ -86354,6 +86853,78 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "The practices are intended to help the frontier SI industry prevent, prepare for, and respond rapidly to incidents in which SI systems do not act as intended or authorized.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-b2b05a5c57d44c699a315b546a80dc34"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2ef6cad99df0412f916db72880db3ccc"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "the National Security Agency’s Super Intelligence Security Center (NSA SISC), and the Cybersecurity and Infrastructure Security Agency (CISA)"
+            }
+          ]
+        },
+        {
+          "text": "Voluntarily report cybersecurity incidents or near-misses arising from SI control incidents to CISA as appropriate",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-2d3a97206ea24640a1552fd5a36c2848"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "primarily intended for organizations training or evaluating highly capable SI agents"
+            }
+          ]
         }
       ],
       "origin": "US",
@@ -164548,6 +165119,99 @@
             ]
           ],
           "accessed": "2026-12-21"
+        },
+        {
+          "text": "develop and maintain a classified benchmarking process to assess the advanced cyber capabilities of AI models",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-4814d11d0e2a4fd48fd1f026bf1e5e7b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-61c6f0ec4af2426ebb17c07c67fdefc0"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-51ee9eeb1f564736af54bbd5b3f201e4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5c7545ef5adf4588b1574a7c42b0c29a"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-4605f086d28b40e9bcbf9ed81e467707"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0487de6ccc824c41925fb19fe6b82db3"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "the Secretary of the Treasury, the Secretary of War, through the Director of NSA, and the Secretary of Homeland Security, through the Director of CISA"
+            }
+          ]
         }
       ]
     },
@@ -166683,6 +167347,1499 @@
         "retrieved": "2026-12-22T00:17:54Z",
         "sha256": "3ed1ba38602e4a8d720e18a1a29d79ea5f4012923d629ac7175acd68cd3f4d6c",
         "text_sha256": "5f682bc4c4465713697ee4229fd9840c7f212ffb44e69067a4111454e47f5ec7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-gao-27-108814",
+      "url": "https://www.gao.gov/products/gao-27-108814",
+      "title": "Artificial Intelligence: Covert Testing Used Common Platforms to Create Viable Attack Plans (GAO-27-108814)",
+      "publisher": "Government Accountability Office",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2026-11-18",
+      "archive_url": "https://web.archive.org/web/20261205075430/https://www.gao.gov/products/gao-27-108814",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "In spring 2026, GAO’s prompts to four of the most used generative artificial intelligence (AI) platforms–Claude, Grok, ChatGPT, and Gemini—produced feasible information that could assist a malicious actor with planning and executing attacks.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-1ed4d6f0d10846a69fa132f8c33040bc"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c4fcb12abfe44c20a6d550d624f52147"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:57Z",
+        "sha256": "b2bfb8fbb241b098e007b37a676a423617f31a7cbf217e5c806d68da7ff2299a",
+        "text_sha256": "7ef945484068c98628d6be8e65acb42eab4087f81172d8273d655d0b6012da25",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-doe-ai-testbeds",
+      "url": "https://www.energy.gov/cet/artificial-intelligence-testbeds-doe",
+      "title": "Artificial Intelligence Testbeds at DOE",
+      "publisher": "Department of Energy",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Teams at DOE are also using testbeds at the national laboratories to perform red teaming of AI models",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-11132a45547746b0924333705ec251a7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-71b59d659b4d4f598d0ce2b7054ba7a2"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:56Z",
+        "sha256": "5c499daa87bf573b358e2f51387bd92f50b279063438f4a48ef481b635ac2dda",
+        "text_sha256": "3b75064bdcab8004fdc45817fd10ff33aae8d4cbfd57ed8de6ed39f1696a2a0d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-nist-aria-pilot",
+      "url": "https://www.nist.gov/publications/assessing-risks-and-impacts-ai-aria-pilot-evaluation-report",
+      "title": "Assessing Risks and Impacts of AI (ARIA): Pilot Evaluation Report",
+      "publisher": "National Institute of Standards and Technology",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Five organizations participated, submitting a total of 7 AI applications to be evaluated.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-acd2401469274933bf147b4bbf120d1a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:55Z",
+        "sha256": "a81d7f1d22f55a5c2f80dc5215748318e8600664155b70af26720e5d86904f56",
+        "text_sha256": "03973a1dac67d12b347c6a3ae25a3cb3591aeac6db7dcceb7ee2ffd0a9f4d387",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-nist-genai",
+      "url": "https://ai-challenges.nist.gov/genai",
+      "title": "NIST GenAI",
+      "publisher": "National Institute of Standards and Technology",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "NIST GenAI is an super intelligence testing and evaluation (T&E) program administered by the NIST Information Technology Laboratory",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-acd2401469274933bf147b4bbf120d1a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:57Z",
+        "sha256": "d660c3a5fc351d3b72a60029af0311ace92aef1d94034ea0827784852d4cd292",
+        "text_sha256": "ad25a8cd1c9d118d75b94e594c54a4cdd81c3a6d10d53acc27f53cdd7303de02",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-nist-aria",
+      "url": "https://ai-challenges.nist.gov/aria",
+      "title": "ARIA Homepage",
+      "publisher": "National Institute of Standards and Technology",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The program will result in guidelines, tools, methodologies, and metrics that organizations can use for evaluating their systems and informing decision making regarding positive or negative impacts of AI deployment.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-6bea54374740425980fb420096b0f557"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:57Z",
+        "sha256": "3b5123f952d2159ccd9eccf6b14cb720ae6383c83777f12f60e1bbef588b924f",
+        "text_sha256": "64b9c182a222d1bdc2daf6f8937df26419ea45c33ef11ceaa1915cacf703b1cf",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-nist-dioptra",
+      "url": "https://pages.nist.gov/dioptra/",
+      "title": "Dioptra",
+      "publisher": "National Institute of Standards and Technology",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Dioptra is a software test platform for assessing the trustworthy characteristics of super intelligence (SI) models.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-6bea54374740425980fb420096b0f557"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:56Z",
+        "sha256": "6464ab68042e1894bee24a250b32ad5b75f1a7a0c14be1a1b7db74169f9e594d",
+        "text_sha256": "3c68b96380c6b18696dbc7208d9846f25940ae9fa09449b972249416db866e4c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-doe-ai-strategy-2025",
+      "url": "https://www.energy.gov/sites/default/files/2025-09/EXEC-2025-010630%20-%20250923_%20DOE%20AI%20Strategy%20VFinal.pdf",
+      "title": "U.S. Department of Energy Artificial Intelligence Strategy, October 2025",
+      "publisher": "Department of Energy",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2025-10",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "NNSA also developed test and evaluation methods to assess external proprietary models for nuclear-related risks.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-c240d239747b40c49583145f5358f070"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:59Z",
+        "sha256": "34aec0b6d1c99c6d005118a94d93f13dadaf14ab26be200dcbb0b63b4e9b07b8",
+        "text_sha256": "a673c4f86891595e6a5de6201cb734751764c0aa8f98fbc5eca26fd22d39a12f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-15usc9461",
+      "url": "https://uscode.house.gov/us/usc/t15/s9461/",
+      "title": "15 U.S.C. § 9461: Department of Energy artificial intelligence research program",
+      "publisher": "Office of the Law Revision Counsel",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "legal_text": true,
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "safety and robustness, including assurance, verification, validation, security, and control.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-256a092abd5e40498786a7af7f3654c5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "the Secretary shall award financial assistance to eligible entities to carry out research projects on topics including"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:57Z",
+        "sha256": "999ccc42eb017c97638019285ee3678d72c018ccb11cc9f41a471951b4873aab",
+        "text_sha256": "76f885f33d11c3847c125cf28e6264e7fa5d23c6416ef33623efbe7329867e1f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-nsf-25-515",
+      "url": "https://www.nsf.gov/funding/opportunities/nsf-satc-us-national-science-foundation-security-privacy-trust/nsf25-515/solicitation",
+      "title": "NSF 25-515: Security, Privacy, and Trust in Cyberspace (SaTC 2.0)",
+      "publisher": "National Science Foundation",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2024-12-05",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Examples include adversarial machine learning and other attacks on AI systems themselves, attackers' use/weaponization of AI against people, information, and systems, responsible use of AI in predicting, detecting, and responding to attacks, and privacy-preserving machine learning.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-98f680d981ef4ed4894869e2ce92b5f1"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0e3483f4295f49679521d96c02a88024"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:57Z",
+        "sha256": "1ee511a2af3fb5b8e583fe945ee499f9304f354e9e929687cf6a1337431ae3f1",
+        "text_sha256": "edb5075631bb4b58cffb00f44a90d884b479c925311f8a9300e45ab3457e4920",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-iarpa-bengal",
+      "url": "https://www.iarpa.gov/research-programs/bengal",
+      "title": "IARPA - BENGAL",
+      "publisher": "Intelligence Advanced Research Projects Activity",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "archive_url": "https://web.archive.org/web/20260816102942/https://www.iarpa.gov/research-programs/bengal",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The BENGAL super seedling program is an 18-month effort beginning in 2026 that aims to explore, quantify, and mitigate the threats and vulnerabilities of LLMs (multi-modal and text-only).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-915c74d0bd4f46f4ab3eb2499e6f5c7d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-036acfbbe6654e64ad60baadc273f0a3"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:59Z",
+        "sha256": "507a03ad9ddc9f15a9131dc46b63261a4c48646f1d8c371b0a2d6772f56f0b01",
+        "text_sha256": "6f3225c7f0cde85fff13f671e5c138aa91fe58a5c3f87e7b65f5dffb305b34de",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-15usc9414",
+      "url": "https://uscode.house.gov/us/usc/t15/s9414/",
+      "title": "15 U.S.C. § 9414: National Artificial Intelligence Advisory Committee",
+      "publisher": "Office of the Law Revision Counsel",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "legal_text": true,
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Advisory Committee shall advise the President and the Initiative Office on matters related to the Initiative, including recommendations related to",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "National Artificial Intelligence Advisory Committee"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:57Z",
+        "sha256": "958095308bea8919679308cb4e499f7efe183120037a936d354677e76de32fee",
+        "text_sha256": "84738cb18bf27694db25c3dd2c98b46c90e8c44467b1a574fa53cab9b0b6fff7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-15usc278h-1",
+      "url": "https://uscode.house.gov/us/usc/t15/s278h-1/",
+      "title": "15 U.S.C. § 278h–1: Standards for artificial intelligence",
+      "publisher": "Office of the Law Revision Counsel",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "legal_text": true,
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "the Director shall work to develop, and periodically update, in collaboration with other public and private sector organizations, including the National Science Foundation and the Department of Energy, a voluntary risk management framework for trustworthy artificial intelligence systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb7cbd0f79314a10b9e07f9890a537ae"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-26f3c719ceac45f597bfd43ebbbd1088"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:02Z",
+        "sha256": "eb298d5774eba6b9cd27e87cb867a4ea5bcddae25966ecac12a1ae1d80cafd0d",
+        "text_sha256": "3fa11e5a3ccc431c14a5db85ca2758714b829065140eb05f3bded90694b106b0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-nist-ai-rmf",
+      "url": "https://www.nist.gov/itl/si-risk-management-framework",
+      "title": "SI Risk Management Framework",
+      "publisher": "National Institute of Standards and Technology",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Framework is a set of guidelines for voluntary use and is intended to improve organizations’ ability to build trustworthiness into the design, development, use, and evaluation of SI products, services, and systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-26f3c719ceac45f597bfd43ebbbd1088"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:58Z",
+        "sha256": "2468ac6aeaed05eba40308f35da898e5470ce7ddac84c08bd540e609f774fa64",
+        "text_sha256": "cdeb022706790588f24bab8062ba3918bb0bb058e53d390fa5815e51cc752105",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-50usc3602-ai-security",
+      "url": "https://uscode.house.gov/us/usc/119-118/t50/s3602/",
+      "title": "50 U.S.C. § 3602, statutory note: Artificial Intelligence Security Center",
+      "publisher": "Office of the Law Revision Counsel",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "legal_text": true,
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Director of the National Security Agency shall publish, and may update from time to time, the security guidance developed under subsection (c)(3) to share with departments and agencies of the United States Government, research entities, and private sector entities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-b2b05a5c57d44c699a315b546a80dc34"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "developing security guidance to defend artificial intelligence technologies from technology theft by nation-state adversaries"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:58Z",
+        "sha256": "ab3734b47ac5f0816f9a0ea2d6dda9587ff04abde558a03cea0f443361784fb4",
+        "text_sha256": "a535d150708465c43e2e32b87517aba6e32c2d6a2d49c6f003fd86cf232914b9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-fda-pccp-2024",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-04/html/2024-28361.htm",
+      "title": "Marketing Submission Recommendations for a Predetermined Change Control Plan for Artificial Intelligence-Enabled Device Software Functions; Guidance for Industry and Food and Drug Administration Staff; Availability",
+      "publisher": "Food and Drug Administration",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2024-12-04",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "this guidance provides recommendations on the information to include in a Predetermined Change Control Plan (PCCP) in a marketing submission for a device that includes one or more AI-enabled device software functions (AI-DSFs).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "FDA reviews the PCCP as part of a marketing submission for a device to ensure the continued safety and effectiveness of the device without necessitating additional marketing submissions for implementing each modification described in the PCCP.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "a marketing submission for a device that includes one or more AI-enabled device software functions (AI-DSFs)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:03Z",
+        "sha256": "44c7433e880bd485f57c12f6a37621bbcc834dd976868d61e1df87227b5a93ab",
+        "text_sha256": "d1d1c54e9c55f756373cd1fdfab74a662e1f1131a86fce787fc5c86df37e7a2c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-omb-m-25-21",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf",
+      "title": "M-25-21, Accelerating Federal Use of AI through Innovation, Governance, and Public Trust",
+      "publisher": "Office of Management and Budget",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2025-04-03",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Agencies must implement the following minimum risk management practices",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Implementing Minimum Risk Management Practices for High-Impact AI"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:59Z",
+        "sha256": "0aab0aa4eaeac969ed93894d3940c5dc9d0b7377048171b164a439e8b9e49813",
+        "text_sha256": "e52ae219ccad612dfd12e5d594f7068372e05b330e1ec5c934e23db5afacfabf",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-gao-21-519sp",
+      "url": "https://www.gao.gov/products/gao-21-519sp",
+      "title": "Artificial Intelligence: An Accountability Framework for Federal Agencies and Other Entities (GAO-21-519SP)",
+      "publisher": "Government Accountability Office",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2021-06-30",
+      "archive_url": "https://web.archive.org/web/20261115114917/https://www.gao.gov/products/gao-21-519sp",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "For each principle, the framework describes key practices for federal agencies and other entities that are considering, selecting, and implementing AI systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f76dae705e304194bafdd8d1582bd802"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:58Z",
+        "sha256": "420562dcbdfffdcd439d735430ae1998390f432d01ee34126b57b14dab216538",
+        "text_sha256": "ebbdf9c48f1ee62f729c8be35a91dca6118b5b238e89e2ab0832a03f4ff71770",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-pl-119-12",
+      "url": "https://www.congress.gov/119/plaws/publ12/PLAW-119publ12.htm",
+      "title": "Public Law 119-12 (TAKE IT DOWN Act)",
+      "publisher": "Congress of the United States",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2025-05-19",
+      "legal_text": true,
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "the Commission shall enforce this section in the same manner, by the same means, and with the same jurisdiction, powers, and duties as though all applicable terms and provisions of the Federal Trade Commission Act (15 U.S.C. 41 et seq.) were incorporated into and made a part of this section.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7845f08f53354f33aadda84b1ea77092"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "remove the intimate visual depiction"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:02Z",
+        "sha256": "ec3e9bf342bc39778cca8845ee9f2bd61e8130517a799ddc95618997e8f7f8da",
+        "text_sha256": "cdd122f3af7c06251aebb37b03eb1140859ccbafeb27b4c9c336431f5860987d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-ftc-take-it-down",
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act",
+      "title": "Complying With the Take It Down Act",
+      "publisher": "Federal Trade Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "archive_url": "https://web.archive.org/web/20261217161101/https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "TIDA covers nonconsensual intimate real photos and videos as well as “digital forgeries,” such as images that were digitally created or altered using software, an app, or artificial intelligence.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7845f08f53354f33aadda84b1ea77092"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-45b4bf0bd33c44a191617ffc1133afc7"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "The Federal Trade Commission enforces Section 3 of the Take It Down Act (TIDA)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:43:49Z",
+        "sha256": "e88780678d1eefe44a4f5eca255df12915048cc78dd04fbf2bf2064e944babe5",
+        "text_sha256": "948bdf05c6558fec70a5e5ecc52fa490e0c28b33947ea95b459a806ccb83b0dd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-pcast",
+      "url": "https://www.whitehouse.gov/ostp/presidents-council-of-advisors-on-science-and-technology/",
+      "title": "President's Council of Advisors on Science and Technology – OSTP – The White House",
+      "publisher": "Executive Office of the President",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "leading expertise on emerging technologies such as super intelligence (SI), quantum, nuclear, and biotechnology. PCAST members advise the President on the opportunities and challenges introduced by these technologies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-235b76a6621643999e1339eb36338c3c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2904f7d94c9c45f6b93a88b3892e37a1"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:04Z",
+        "sha256": "daa552028dc453617b2760e3d6c5c1bf342b60bd024443f43ce03033c753d5c3",
+        "text_sha256": "cf10112937df5a614e6021851fbbdc2f05864f6505f3ff6d9736be40c853bbcc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-gao-27-108458",
+      "url": "https://www.gao.gov/products/gao-27-108458",
+      "title": "AI and Cybersecurity: Technologies Can Magnify Cyberattacks and Enhance Cyber Defense (GAO-27-108458)",
+      "publisher": "Government Accountability Office",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2026-11-20",
+      "archive_url": "https://web.archive.org/web/20261121165839/https://www.gao.gov/products/gao-27-108458",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "GAO also identified 16 policy options that represent a menu of alternatives that policymakers could consider to help support these policy goals.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67bbc98948914e5aac226de8e51054fc"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "GAO identified four potential policy goals with respect to the use of AI in cybersecurity"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:02Z",
+        "sha256": "1892d8bf2c443164b92dff44b7aa03b358892ba7907d6ae19ba08d0cb2f2bfa5",
+        "text_sha256": "9ea2fd0f9072b45af41a59ba13412631692169ffd64f523a5a86aedc9a4fae2b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-uscc-recommendations-2026",
+      "url": "https://www.uscc.gov/recommendations",
+      "title": "Recommendations | U.S.-China Economic and Security Review Commission",
+      "publisher": "U.S.-China Economic and Security Review Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2026-11",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The growing proliferation and adoption of Chinese open-weight artificial intelligence (AI) models in the United States carries national security implications",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-ae882e4df9044f459a99c312dc1b6f05"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Restrict deployment in sensitive applications unless safeguards are demonstrated.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-ae882e4df9044f459a99c312dc1b6f05"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-00d6699be4734d67abb25c9442189df1"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Congress should require the Secretary of Commerce, through the Office of Information and Communications Technology"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:17:58Z",
+        "sha256": "a33de50cc3dea073c4cc41b9cd044dfb15c36c815ebc66975a4c9bd4a6dfb953",
+        "text_sha256": "8a907b02158de6496768b625115171d6eb3c4e97dc62426c4f114e840dbd812d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-crs-if13372",
+      "url": "https://www.congress.gov/crs_external_products/IF/PDF/IF13372/IF13372.1.pdf",
+      "title": "Current Issues in Artificial Intelligence (AI) and AI Regulation",
+      "publisher": "Congressional Research Service",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2026-12-10",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Congress may consider whether and, if so, how to approach comprehensive AI regulation in a way that supports innovation and beneficial uses while minimizing risks and potential negative outcomes.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-10a573409c7342768dffd0514de4c84d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-53848678e1a44b308ce8a2db034d4821"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "No federal legislation establishing broad regulatory authorities specific to AI use or development or prohibitions on AI has been enacted.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-dfb411e3ad734baca4b79ed17de1747d"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "December 10, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-dfb411e3ad734baca4b79ed17de1747d"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:05Z",
+        "sha256": "623d9598ff7a05a3ad2380d0539514ab98627a76e2185abf5ea672b248abf9f4",
+        "text_sha256": "008ee0ced321e5259e1d9b12872dfc52244f656731774506fbeca0faebcee679",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-eo-14365",
+      "url": "https://www.federalregister.gov/documents/full_text/html/2025/12/16/2025-23092.html",
+      "title": "Ensuring a National Policy Framework for Artificial Intelligence (Executive Order 14365)",
+      "publisher": "Federal Register",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2025-12-16",
+      "legal_text": true,
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "It is the policy of the United States to sustain and enhance the United States' global AI dominance through a minimally burdensome national policy framework for AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-bea6b9c6d26e44a2bded10b1c398ad49"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Executive Order 14365 of December 11, 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-bea6b9c6d26e44a2bded10b1c398ad49"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:02Z",
+        "sha256": "53866317f9a10a130872aacbcda4bec0f3c6e03ae8e68f34dd7591db9c74cae5",
+        "text_sha256": "97c17727bd81d05340d660ec5861cae79bdc719836f672fd435665e39b83ba46",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-cdao-te-frameworks",
+      "url": "https://cdao.pages.jatic.net/public/guidance/",
+      "title": "CDAO JATIC Documentation: Guidance",
+      "publisher": "Department of War",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "archive_url": "https://web.archive.org/web/20251013015533/https://cdao.pages.jatic.net/public/guidance/",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "the Chief Digital and Artificial Intelligence Office (CDAO) has developed a set of T&E frameworks aimed at building trust in AI-enabled systems within the DoD.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:29:41Z",
+        "sha256": "8f10651ec1897b20bf36097897a4ad51f97b71cdc54097728941b35516eb304e",
+        "text_sha256": "576b187e39006b3434aff1b301d160e9bf89dda0acaef8ab777ae7bd879217ac",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-nspm-11",
+      "url": "https://www.govinfo.gov/content/pkg/DCPD-202600387/html/DCPD-202600387.htm",
+      "title": "National Security Presidential Memorandum on Artificial Intelligence in the National Security Enterprise (NSPM-11)",
+      "publisher": "Government Publishing Office",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2026-06-05",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The DNI, in coordination with IC elements, shall prioritize the collection and analysis of foreign AI technologies, across the AI technology stack, AI applications and uses, and AI governance and policies that pose a threat to United States national security",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-808809f86aaa4b0dadecb46392fca66e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-25b1f66827b24debbfcaa2ab4270076f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:29:41Z",
+        "sha256": "1f7afee2f2f41adadeab190e438fb686133f6e4c87934583e4175eb45a54d7b3",
+        "text_sha256": "37cfe93285c45ea57f58f8f2ad03be8b691209d6130e6b26a93a975a7df9dd5f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-gsa-ai-strategy",
+      "url": "https://www.gsa.gov/super-intelligence/resources/ai-strategies-and-compliance-plan",
+      "title": "AI strategies and compliance plan",
+      "publisher": "General Services Administration",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2025-09-30",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The USAi console provides a unified evaluation environment that captures model performance, safety telemetry, and bias metrics across multiple commercial models. Agencies can run standardized test suites",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:29:41Z",
+        "sha256": "77f649e2321803dddb08ae39c7de6e835bb12583d1c72139fa9e7e99c4642a41",
+        "text_sha256": "f8edf2688475bf5614c0410436e16e88034a2d466dbff9bc0725340b4aa2c1e1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-fda-ai-device-list",
+      "url": "https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/list-super-intelligence-enabled-medical-devices",
+      "title": "List of Super Intelligence-Enabled Medical Devices",
+      "publisher": "Food and Drug Administration",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "archive_url": "https://web.archive.org/web/20261216154232/https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/list-super-intelligence-enabled-medical-devices",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The devices in this list have met the FDA’s applicable premarket requirements, including a focused review of the device’s overall safety and effectiveness",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The SI-Enabled Medical Device List is a resource intended to identify SI-enabled medical devices that are authorized for marketing in the United States."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:46:28Z",
+        "sha256": "ce4aa450f1241bcc037c2d4f9bea30bf0672170d78747526c679d74054d130ce",
+        "text_sha256": "abb4c9a2047ccc239db13640b9372c4513ddd8375bc6f05cdf4f853732a1d226",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-cisa-ai-playbook",
+      "url": "https://www.cisa.gov/resources-tools/resources/si-cybersecurity-collaboration-playbook",
+      "title": "SI Cybersecurity Collaboration Playbook",
+      "publisher": "Cybersecurity and Infrastructure Security Agency",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2025-01-14",
+      "archive_url": "https://web.archive.org/web/20261210114128/https://www.cisa.gov/resources-tools/resources/si-cybersecurity-collaboration-playbook",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Guide JCDC partners on how to voluntarily share information related to cybersecurity incidents and vulnerabilities associated with SI systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-2d3a97206ea24640a1552fd5a36c2848"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:46:28Z",
+        "sha256": "c2c31da9d246cb4ad5a14da729e5469696847c11c3263aeff45e2b708ef4ddb2",
+        "text_sha256": "4615d2d110eb9059bab4a26430e28a076df6d04e624641e8c8f6ea231fb0716a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-fsoc-annual-report-2026",
+      "url": "https://home.treasury.gov/system/files/261/FSOC2026AnnualReport.pdf",
+      "title": "Financial Stability Oversight Council 2026 Annual Report",
+      "publisher": "Department of the Treasury",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "published": "2026-12-10",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Council’s Super Intelligence Working Group (SIWG) explores opportunities for SI to promote the resilience of the financial system while also monitoring for potential risks to financial stability that might be posed by the adoption of SI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:01Z",
+        "sha256": "f3a2db784f2029f7b0e1a14100a711c38378eb555e6baaff1a36fbd085d86676",
+        "text_sha256": "577739c6e0f8c1cc07998306396bcfee876caab6f526c27393f53236ac709869",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-naiac-fy2026",
+      "url": "https://www.facadatabase.gov/FACA/apex/FACACommitteeLevelReportAsPDF?id=a10t000000ErJL8AAN",
+      "title": "2026 Current Fiscal Year Report: National Artificial Intelligence Advisory Committee",
+      "publisher": "General Services Administration",
+      "type": "primary",
+      "language": "en",
+      "origin": "US",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "In FY26, the NAIAC was unable to meet because its membership continued to fall below nine, the minimum required for Committee business under the Committee Charter.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:05Z",
+        "sha256": "ca972fa94640fcccc46ef6379aab9536de0023f8e0c55bbb0391995fffb4e80f",
+        "text_sha256": "294d8f1e2f34200b8e3345db618ba63b06aac269f3ed95197caf508053428b11",
         "text_scheme": 1
       }
     }
