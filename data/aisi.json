@@ -18349,10 +18349,12 @@
           "counts_as_aisi": false,
           "source_ids": [
             "jp-nict-create",
-            "jp-nict-evaluation-2026"
+            "jp-nict-evaluation-2026",
+            "jp-ai-working-group-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-5d69160a56c040da8c25034b9bf285b8"
+          "id": "related_bodies-5d69160a56c040da8c25034b9bf285b8",
+          "setup_kind": "research_institute"
         },
         {
           "name": "国立情報学研究所",
@@ -18362,10 +18364,12 @@
           "counts_as_aisi": false,
           "source_ids": [
             "jp-nii-safety-wg",
-            "jp-nii-llm-jp-31"
+            "jp-nii-llm-jp-31",
+            "jp-ai-working-group-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-1b99d5153f284851b14da83ac633956f"
+          "id": "related_bodies-1b99d5153f284851b14da83ac633956f",
+          "setup_kind": "research_institute"
         },
         {
           "name": "産業技術総合研究所",
@@ -18378,7 +18382,8 @@
             "jp-aist-genai-quality-pdf"
           ],
           "kind": "other",
-          "id": "related_bodies-e9662389ba8f43c88fc7810132fc57b1"
+          "id": "related_bodies-e9662389ba8f43c88fc7810132fc57b1",
+          "setup_kind": "research_institute"
         },
         {
           "name": "理化学研究所",
@@ -18390,7 +18395,8 @@
             "jp-riken-aip-safety"
           ],
           "kind": "other",
-          "id": "related_bodies-50062491737245b9be5c47dc5cf6a99b"
+          "id": "related_bodies-50062491737245b9be5c47dc5cf6a99b",
+          "setup_kind": "research_institute"
         },
         {
           "name": "科学技術振興機構",
@@ -18905,6 +18911,25 @@
           "source_ids": [
             "jp-ai-basic-plan-2026"
           ]
+        },
+        {
+          "id": "national_framework-92db03e226a852e1862357a247e3022f",
+          "date": "2025-09-01",
+          "text": "Japan's AI promotion act has been fully in force since September 2025. It adds no cross-sector rules specific to AI and relies on existing laws and guidelines.",
+          "source_ids": [
+            "jp-ai-act-page",
+            "jp-cao-ai-law-draft-report-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-b6bebbe5e5db581dbc85f2b70f8cb39d",
+          "date": "2026-11-27",
+          "text": "The AI Safety Institute, set up in February 2024 within the Innovation Platform Agency, is central to the government's work on AI safety.",
+          "source_ids": [
+            "jp-ai-working-group-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -19108,6 +19133,29 @@
           "source_ids": [
             "kr-msit-act-explainer-2026"
           ]
+        },
+        {
+          "id": "national_framework-b3b479623f6f5f5180ad3589daea3086",
+          "date": "2026-01-22",
+          "text": "Korea's AI Basic Act, in force since 22 January 2026, requires labels on AI-generated content and sets safety duties for the most advanced AI and AI that could seriously affect people's safety or rights.",
+          "source_ids": [
+            "kr-ai-act-support-desk",
+            "kr-ai-basic-act",
+            "kr-ai-basic-act-decree",
+            "kr-msit-act-explainer-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-c99fea1e1bdd5d1d86518fe7453073e5",
+          "date": "2026-01-28",
+          "text": "The Ministry of Science and ICT enforces the act, but in January 2026 the government suspended investigations and fines for at least a year. The act gives the existing AI Safety Institute a legal basis.",
+          "source_ids": [
+            "kr-ai-basic-act",
+            "kr-msit-act-explainer-2026",
+            "kr-spri-ai-safety-policy-2025"
+          ],
+          "opening": true
         }
       ],
       "related_bodies": [
@@ -19124,7 +19172,8 @@
             "kr-iitp-ai-safety-call-2025"
           ],
           "kind": "other",
-          "id": "related_bodies-cbb109e1878e42dcba683b89ce11eb5d"
+          "id": "related_bodies-cbb109e1878e42dcba683b89ce11eb5d",
+          "setup_kind": "ai_supervisor"
         },
         {
           "name": "한국지능정보사회진흥원",
@@ -19177,10 +19226,12 @@
           "role": "It edits an international standard on red teaming AI systems.",
           "counts_as_aisi": false,
           "source_ids": [
-            "kr-etri-red-team-standard-2025"
+            "kr-etri-red-team-standard-2025",
+            "kr-ai-red-teaming-guide-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-9e2f28a4a8f8434ab5f81a01854aa4b1"
+          "id": "related_bodies-9e2f28a4a8f8434ab5f81a01854aa4b1",
+          "setup_kind": "research_institute"
         },
         {
           "name": "정보통신기획평가원",
@@ -19243,7 +19294,8 @@
             "kr-kisdi-impact-assessment-2025"
           ],
           "kind": "other",
-          "id": "related_bodies-1e4517ca94414ba88bb661f1c89a7b7a"
+          "id": "related_bodies-1e4517ca94414ba88bb661f1c89a7b7a",
+          "setup_kind": "research_institute"
         },
         {
           "name": "국가인권위원회",
@@ -19280,7 +19332,8 @@
             "kr-nafi-genai-policy-2024"
           ],
           "kind": "other",
-          "id": "related_bodies-b0d835f6b4ee427282549a9b056ef9c4"
+          "id": "related_bodies-b0d835f6b4ee427282549a9b056ef9c4",
+          "setup_kind": "research_institute"
         },
         {
           "name": "국회입법조사처",
@@ -19304,7 +19357,8 @@
             "kr-spri-ai-safety-policy-2025"
           ],
           "kind": "other",
-          "id": "related_bodies-0e3ee4e6d44f457e92a761e9adc44371"
+          "id": "related_bodies-0e3ee4e6d44f457e92a761e9adc44371",
+          "setup_kind": "research_institute"
         },
         {
           "id": "related_bodies-228165b5d8424b99b9e13aa73a9713d0",
@@ -19515,7 +19569,20 @@
                 "note": "Its December 2023 guide on generative AI and copyright has a chapter of information for AI businesses."
               }
             ],
-            "note": "The Financial Services Commission and the Ministry of Food and Drug Safety are not listed because their guidelines cover AI in finance and in medical devices.",
+            "sector_bodies": [
+              {
+                "id": "bodies-a00b6d7a0b635ddfb5661f3d78b3fb8e",
+                "name": "Financial Services Commission",
+                "basis": "activity",
+                "note": "Its June 2026 guideline sets out how AI systems should be used across the financial sector."
+              },
+              {
+                "id": "bodies-943708a2fb8752c6a5ff9ee6b60f3bf8",
+                "name": "Ministry of Food and Drug Safety",
+                "basis": "activity",
+                "note": "Its January 2025 guideline covers the approval and review of medical devices that use generative AI."
+              }
+            ],
             "source_ids": [
               "kr-ai-basic-act",
               "kr-kisa-ai-security-guide-2025",
@@ -20118,7 +20185,26 @@
                 "note": "Its eight principles of November 2026 encourage businesses to develop and deploy AI in ways that promote competition, fairness, transparency and consumer trust."
               }
             ],
-            "note": "The Ministry of Health and the Ministry of Law are not listed because their guidance covers AI in healthcare and in legal services.",
+            "sector_bodies": [
+              {
+                "id": "bodies-e280d29c9ff55e9a9d48a3ce4fcc2f8b",
+                "name": "Ministry of Health",
+                "basis": "activity",
+                "note": "With the Health Sciences Authority, it updated guidelines on the safe development, deployment and use of AI in healthcare."
+              },
+              {
+                "id": "bodies-2098f4fff79150219c7888972f6693ab",
+                "name": "Health Sciences Authority",
+                "basis": "activity",
+                "note": "With the Ministry of Health, it updated guidelines on the safe development, deployment and use of AI in healthcare."
+              },
+              {
+                "id": "bodies-9f4e7695b5a8532c8824af190cf33ca9",
+                "name": "Ministry of Law",
+                "basis": "activity",
+                "note": "In March 2026 it launched a guide on using generative AI safely and responsibly in legal services."
+              }
+            ],
             "source_ids": [
               "sg-imda-ai",
               "sg-aivf-genai-framework",
@@ -20134,10 +20220,18 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "The Returning Officer is not listed because the officer's corrective directions on digitally manipulated content cover election advertising about candidates only.",
+            "sector_bodies": [
+              {
+                "id": "bodies-bbd94e7796b057689627f3d657ce806c",
+                "name": "Returning Officer",
+                "basis": "mandate",
+                "note": "During elections, it can order individuals, social media and internet providers to remove or block manipulated online election advertising that falsely shows a candidate's words or actions."
+              }
+            ],
             "searched": "The online safety and election laws and the pages of the privacy, competition and media regulators; searches for powers under rules on AI.",
             "source_ids": [
-              "sg-mddi-election-ads-2024"
+              "sg-mddi-election-ads-2024",
+              "sg-election-ads-commencement-2025"
             ]
           },
           {
@@ -20162,11 +20256,11 @@
             "code": "policy_advice",
             "bodies": [],
             "note": "The National AI Council is not listed because it sets strategic direction, nor is the Advisory Council on the Ethical Use of AI and Data, because its published membership is for the term 2022-2025.",
+            "searched": "The digital ministry's answers in parliament, the privacy commission's page on AI governance and the reports on AI by the Singapore Academy of Law's Law Reform Committee; searches for a body that advises the government on AI.",
             "source_ids": [
               "sg-mddi-pq-access-2026",
               "sg-pdpc-ai-governance"
-            ],
-            "searched": "The digital ministry's answers in parliament, the privacy commission's page on AI governance and the Law Reform Committee's reports on AI; searches for a body that advises the government on AI."
+            ]
           },
           {
             "code": "incident_response",
@@ -20223,6 +20317,25 @@
             "sg-mddi-ai-risk-thresholds-2026",
             "sg-election-ads-commencement-2025"
           ]
+        },
+        {
+          "id": "national_framework-3574da144ec55bc4b9eebb4c8b797735",
+          "date": "2026-07-07",
+          "text": "Singapore has no law on AI in general. Existing laws already cover many of its risks, the government says (July 2026).",
+          "source_ids": [
+            "sg-chambers-ai-2026",
+            "sg-mddi-ai-risk-thresholds-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-9d0e59a092cb52dfa01e135f45ff3513",
+          "date": "2026-10-06",
+          "text": "The Singapore AI Safety Institute is building the technical ability to evaluate advanced AI systems.",
+          "source_ids": [
+            "sg-mddi-pq-access-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -20405,7 +20518,8 @@
             "au-csiro-pattern-catalogue"
           ],
           "kind": "other",
-          "id": "related_bodies-5870cfa4e46a46cc88b300b40056a0a4"
+          "id": "related_bodies-5870cfa4e46a46cc88b300b40056a0a4",
+          "setup_kind": "research_institute"
         },
         {
           "name": "eSafety Commissioner",
@@ -20420,7 +20534,8 @@
             "au-esafety-nudify-direction-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-da72b30459f44acdab484e057a3c2ab9"
+          "id": "related_bodies-da72b30459f44acdab484e057a3c2ab9",
+          "setup_kind": "ai_supervisor"
         },
         {
           "name": "National AI Centre",
@@ -20570,14 +20685,29 @@
                 "note": "Its online catalogue offers managers and development teams reusable practices for developing AI systems responsibly throughout their life cycle."
               }
             ],
-            "note": "The Australian Prudential Regulation Authority is not listed because its expectations on managing AI risk apply to the financial firms it regulates.",
+            "sector_bodies": [
+              {
+                "id": "bodies-aecc1536c6fa5cfabf2a8d13df838038",
+                "name": "Australian Prudential Regulation Authority",
+                "basis": "activity",
+                "note": "Its April 2026 letter requires the financial firms it regulates to manage AI risks, including by deciding how much risk they accept and ensuring oversight."
+              },
+              {
+                "id": "bodies-22059337eca755f9a823d5ebd55fc29b",
+                "name": "Australian Securities and Investments Commission",
+                "basis": "activity",
+                "note": "Its October 2024 report says it expects licensed financial firms to consider carefully whether they are ready to use AI safely and responsibly."
+              }
+            ],
             "source_ids": [
               "au-naic-guidance-ai-adoption",
               "au-oaic-genai-guidance-2024",
               "au-asd-ai-testing-environments-2026",
               "au-esafety-codes-guidance-2026",
               "au-csiro-pattern-catalogue",
-              "au-apra-ai-letter"
+              "au-apra-ai-letter",
+              "au-pc-data-digital-report-2025",
+              "au-asic-rep-798-2024"
             ]
           },
           {
@@ -20690,6 +20820,27 @@
           "source_ids": [
             "au-pm-ai-protections-2026"
           ]
+        },
+        {
+          "id": "national_framework-15bdc075ee4852e6865e9a3a33691417",
+          "date": "2025-12-10",
+          "text": "Existing general laws can apply to AI in Australia, which had no broad AI law as of December 2025. A 2026 online safety law sets minimum safety standards for online services, including AI chatbots, from December 2027.",
+          "source_ids": [
+            "au-pc-data-digital-report-2025",
+            "au-pmc-ai-infrastructure-paper-2026",
+            "au-duty-of-care-2026",
+            "au-online-safety-amendment-act-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-9b6c2e11e0185527af88e3a13937f763",
+          "date": "2026-11-10",
+          "text": "In November 2026 the government announced plans for mandatory safety and security rules for companies with the most advanced AI, enforced by a new regulator that would work with the Australian AI Safety Institute.",
+          "source_ids": [
+            "au-pm-ai-protections-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -20724,8 +20875,10 @@
           "source_ids": [
             "cn-chinai-caict-2026",
             "cn-caict-benchmark-2026-q3",
-            "cn-caict-frontier-slides-2026"
-          ]
+            "cn-caict-frontier-slides-2026",
+            "cn-ciss-frontier-dialogue-2026"
+          ],
+          "setup_kind": "research_institute"
         },
         {
           "name": "TC260",
@@ -20751,7 +20904,8 @@
             "cn-carnegie-2025",
             "cn-cac-order-21-2026",
             "cn-cac-labelling-action-2026"
-          ]
+          ],
+          "setup_kind": "ai_supervisor"
         },
         {
           "name": "国家计算机网络应急技术处理协调中心",
@@ -20835,7 +20989,8 @@
             "cn-cac-order-21-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-51ab3c353c3e4f4b9b2d43baf03d07a2"
+          "id": "related_bodies-51ab3c353c3e4f4b9b2d43baf03d07a2",
+          "setup_kind": "ai_supervisor"
         },
         {
           "name": "国家标准化管理委员会",
@@ -20859,7 +21014,8 @@
             "cn-cac-order-21-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-e83a573ec28a43b894444b10cee2ef72"
+          "id": "related_bodies-e83a573ec28a43b894444b10cee2ef72",
+          "setup_kind": "ai_supervisor"
         },
         {
           "name": "公安部",
@@ -20871,7 +21027,8 @@
             "cn-cac-order-21-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-f151989cf2d54085b88a86dce48e0dab"
+          "id": "related_bodies-f151989cf2d54085b88a86dce48e0dab",
+          "setup_kind": "ai_supervisor"
         },
         {
           "name": "国家发展和改革委员会",
@@ -20883,7 +21040,8 @@
             "cn-cac-order-21-2026"
           ],
           "kind": "other",
-          "id": "related_bodies-72ebbb25eda44fd58d95d744c3860229"
+          "id": "related_bodies-72ebbb25eda44fd58d95d744c3860229",
+          "setup_kind": "ai_supervisor"
         },
         {
           "name": "中国工程院",
@@ -21359,12 +21517,12 @@
                 "note": "In September 2026 it published the application guide for its special research projects on AI safety."
               }
             ],
+            "note": "The China AI Safety and Development Association (CnAISDA), which says that it conducts and supports research on AI safety, is not listed because a source reports government support for it but no government text that sets it up was found.",
             "source_ids": [
               "cn-nsfc-ai-safety-2026",
               "cn-cnaisda-home-r5",
               "cn-zhejiang-government-support-2026"
-            ],
-            "note": "The China AI Safety and Development Association (CnAISDA), which says that it conducts and supports research on AI safety, is not listed because a source reports government support for it but no government text that sets it up was found."
+            ]
           },
           {
             "code": "standards_guidance",
@@ -21479,13 +21637,22 @@
                 "note": "With other departments, it is responsible for warning providers that break the 2022 rules on recommendation algorithms, ordering corrections and fining those that refuse."
               }
             ],
+            "sector_bodies": [
+              {
+                "id": "bodies-0e128ef3cc6f560296be1aa16b8407a3",
+                "name": "National Radio and Television Administration",
+                "basis": "mandate",
+                "note": "It is among the bodies that deal with breaches of the rules on labelling AI-generated content, each within its duties."
+              }
+            ],
+            "note": "The 2026 measures on human-like interactive AI services also give the authorities for press and publication a part in supervision (Art. 4), and the 2023 measures on generative AI services those for education, science and technology, and broadcasting (Art. 16).",
             "source_ids": [
               "cn-cac-order-21-2026",
               "cn-cac-labelling-action-2026",
               "cn-cac-generative-ai-measures-2023",
-              "cn-cac-algorithm-provisions-2021"
-            ],
-            "note": "The 2026 measures on human-like interactive AI services also give the authorities for press and publication a part in supervision (Art. 4), and the 2023 measures on generative AI services those for education, science and technology, and broadcasting (Art. 16)."
+              "cn-cac-algorithm-provisions-2021",
+              "cn-ai-labelling-measures-2025"
+            ]
           },
           {
             "code": "regulatory_support",
@@ -21633,6 +21800,28 @@
           "source_ids": [
             "cn-cac-generative-ai-measures-2023"
           ]
+        },
+        {
+          "id": "national_framework-96b6270b1d595b7780e5e366c21f0a4b",
+          "date": "2026-11-03",
+          "text": "China had no single, comprehensive AI law in February 2026; in November the government said it would speed up work on one under its new five-year plan.",
+          "source_ids": [
+            "cn-cms-ai-regulation-2026",
+            "cn-ndrc-ai-law-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-167ca6b7867856f6947e9e19bf5734f4",
+          "date": "2026-07-15",
+          "text": "The Cyberspace Administration of China coordinates supervision under the 2026 rules on AI services for lasting emotional interaction. In February 2025 former vice foreign minister Fu Ying said that China had set up the China AI Safety and Development Association, with government support, as its counterpart to AI safety institutes.",
+          "source_ids": [
+            "cn-cac-order-21-2026",
+            "cn-tsinghua-aiig-2026",
+            "cn-ciss-fuying-2025",
+            "cn-ciss-frontier-dialogue-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -33819,6 +34008,25 @@
           "source_ids": [
             "in-ls-q1645-2026"
           ]
+        },
+        {
+          "id": "national_framework-a8e5d2ca7ec75100aaedfdff517768ff",
+          "date": "2026-02-20",
+          "text": "India has no separate law on AI: the national guidelines of November 2025 found none needed for now, because existing laws can be applied. Since February 2026, rules for online platforms have set duties for AI-generated content such as deepfakes.",
+          "source_ids": [
+            "in-guidelines-2025",
+            "in-ls-q1645-2026"
+          ],
+          "opening": true
+        },
+        {
+          "id": "national_framework-60c00a6ebcc75bd5a65aa144879d99ac",
+          "date": "2026-07-29",
+          "text": "The AI Safety Institute is to do safety research, develop standards, test AI systems and evaluate emerging risks.",
+          "source_ids": [
+            "in-ls-q1645-2026"
+          ],
+          "opening": true
         }
       ]
     },
@@ -57170,7 +57378,8 @@
             "kr-seminar-8-2026"
           ]
         }
-      ]
+      ],
+      "host_kind": "research_institute"
     },
     {
       "id": "sg-aisi",
@@ -57792,7 +58001,8 @@
             "sg-site"
           ]
         }
-      ]
+      ],
+      "host_kind": "research_institute"
     },
     {
       "id": "au-aisi",
@@ -66475,6 +66685,13 @@
                 "id": "funding-aa4eb9dd0f8e5c199d30dbd5b4354075"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "host_kind"
             ]
           ],
           "accessed": "2026-10-19"
@@ -69953,6 +70170,42 @@
             ]
           ],
           "gloss": "China has established, with government support, the China AI Development and Safety Research Network as its counterpart to AISI."
+        },
+        {
+          "text": "傅莹说，中方已经在政府支持下成立了对应AISI的“中国人工智能发展与安全研究网络”",
+          "gloss": "Fu Ying said that China, with government support, had set up the “China AI Development and Safety Research Network” as a counterpart to the AISIs",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-167ca6b7867856f6947e9e19bf5734f4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "傅莹是中国外交部原副部长",
+          "gloss": "Fu Ying is a former vice minister of foreign affairs of China",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-167ca6b7867856f6947e9e19bf5734f4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -70002,6 +70255,40 @@
             ]
           ],
           "accessed": "2026-10-18"
+        },
+        {
+          "text": "officially launched in February 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-167ca6b7867856f6947e9e19bf5734f4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Initiated jointly by leading Chinese universities, research institutions, and think tanks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-167ca6b7867856f6947e9e19bf5734f4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -74496,6 +74783,23 @@
                 "id": "bodies-fd228711af394a9b81077bbf2f1281b7"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Existing laws (for e.g. on information technology, data protection, consumer protection and statutory civil and criminal codes, etc.), can be used to govern AI applications. Therefore, at this stage, a separate law to regulate AI is not needed given the current assessment of risks.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a8e5d2ca7ec75100aaedfdff517768ff"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -100589,6 +100893,13 @@
                 "id": "kr-2024-11-27-launched"
               },
               "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "host_kind"
             ]
           ],
           "accessed": "2026-10-17"
@@ -138032,6 +138343,35 @@
                 "id": "CN"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-167ca6b7867856f6947e9e19bf5734f4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "中国信息通信研究院、中国电子信息产业发展研究院等国内顶尖高校、科研机构与智库共同发起",
+          "gloss": "jointly initiated by leading Chinese universities, research institutions and think tanks such as ... the China Academy of Information and Communications Technology and the China Center for Information Industry Development",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0cf0cda18aa35b519b753c2ba2d7eb70"
+              },
+              "setup_kind"
             ]
           ],
           "accessed": "2026-12-22"
@@ -152064,6 +152404,17 @@
                 "id": "bodies-17aa625537b14222ae84bd39c85061c5"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b3b479623f6f5f5180ad3589daea3086"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -152260,6 +152611,132 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "A National AI Strategy Committee is set up under the President to deliberate and decide on the main policies for the development of AI and a foundation of trust."
+        },
+        {
+          "text": "인공지능사업자가 이 법을 위반한 사실이 있다고 인정되면 인공지능사업자에게 해당 위반행위의 중지나 시정을 위하여 필요한 조치를 명할 수 있다.",
+          "gloss": "If it finds that an AI business operator has broken this act, it may order it to take the measures needed to stop or correct the breach.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cbb109e1878e42dcba683b89ce11eb5d"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "인공지능사업자는 생성형 인공지능 또는 이를 이용한 제품 또는 서비스를 제공하는 경우 그 결과물이 생성형 인공지능에 의하여 생성되었다는 사실을 표시하여야 한다.",
+          "gloss": "AI business operators providing generative AI, or products or services using it, must label the output as generated by generative AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b3b479623f6f5f5180ad3589daea3086"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "인공지능사업자는 고영향 인공지능 또는 이를 이용한 제품ㆍ서비스를 제공하는 경우 고영향 인공지능의 안전성ㆍ신뢰성을 확보하기 위하여 다음 각 호의 내용을 포함하는 조치를 대통령령으로 정하는 바에 따라 이행하여야 한다.",
+          "gloss": "AI business operators providing high-impact AI, or products or services using it, must take measures, including the following, to ensure its safety and reliability, as set by decree.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b3b479623f6f5f5180ad3589daea3086"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "과학기술정보통신부장관은 제1항 및 제2항에 따른 조사 결과 인공지능사업자가 이 법을 위반한 사실이 있다고 인정되면",
+          "gloss": "If the Minister of Science and ICT finds from an investigation under paragraphs 1 and 2 that an AI business operator has broken this act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c99fea1e1bdd5d1d86518fe7453073e5"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "인공지능안전연구소(이하 “안전연구소”라 한다)를 운영할 수 있다.",
+          "gloss": "may run the AI Safety Institute",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c99fea1e1bdd5d1d86518fe7453073e5"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "3. 인공지능안전 평가 기준ㆍ방법 연구",
+          "gloss": "3. Research on criteria and methods for evaluating AI safety",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c99fea1e1bdd5d1d86518fe7453073e5"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "6. 제32조에 따른 인공지능시스템의 안전성 확보에 관한 지원",
+          "gloss": "6. Support for ensuring the safety of AI systems under Article 32",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c99fea1e1bdd5d1d86518fe7453073e5"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -152344,6 +152821,17 @@
                 "id": "bodies-17aa625537b14222ae84bd39c85061c5"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b3b479623f6f5f5180ad3589daea3086"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -152367,6 +152855,17 @@
                 "id": "bodies-17aa625537b14222ae84bd39c85061c5"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b3b479623f6f5f5180ad3589daea3086"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -156943,6 +157442,17 @@
               },
               "testing_capacity",
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-60c00a6ebcc75bd5a65aa144879d99ac"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-09"
@@ -156958,6 +157468,17 @@
               "national_framework",
               {
                 "id": "national_framework-da8ee8de6cbf4a7aa682ba11b7023c1c"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a8e5d2ca7ec75100aaedfdff517768ff"
               },
               "text"
             ]
@@ -157026,6 +157547,79 @@
               "national_framework",
               {
                 "id": "national_framework-a48a5bc00e804b7884606d7f99432080"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a8e5d2ca7ec75100aaedfdff517768ff"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "their provisions apply irrespective of the underlying technology used, including AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a8e5d2ca7ec75100aaedfdff517768ff"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "were notified on 10th February, 2026 and came into force on 20th February, 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a8e5d2ca7ec75100aaedfdff517768ff"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a8e5d2ca7ec75100aaedfdff517768ff"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "TO BE ANSWERED ON: 29.07.2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-60c00a6ebcc75bd5a65aa144879d99ac"
               },
               "date"
             ]
@@ -158908,6 +159502,34 @@
                 "id": "national_framework-5371d204bf2344e3bc0c46a95c10cc52"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-9d0e59a092cb52dfa01e135f45ff3513"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Singapore AI Safety Institute, or AISI, is building technical capabilities to evaluate advanced AI systems, and develop practical methods for testing and assurance.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-9d0e59a092cb52dfa01e135f45ff3513"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -200516,6 +201138,24 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "As an evaluation platform for the various aspects of AI, we develop test datasets, evaluation environments and evaluation methods and provide them in a widely usable form."
+        },
+        {
+          "text": "国立研究開発法人 産業技術総合研究所",
+          "gloss": "National Research and Development Agency, National Institute of Advanced Industrial Science and Technology",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e9662389ba8f43c88fc7810132fc57b1"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -200736,6 +201376,24 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "Our unit conducts research on issues of AI safety and reliability, such as privacy protection and fairness, with methods from machine learning, computer security and human-computer interaction."
+        },
+        {
+          "text": "国立研究開発法人理化学研究所",
+          "gloss": "National Research and Development Agency RIKEN",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-50062491737245b9be5c47dc5cf6a99b"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -202469,6 +203127,17 @@
                 "id": "national_framework-7c4ec5f978084f21880de436284c3193"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-92db03e226a852e1862357a247e3022f"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -202485,6 +203154,17 @@
               "national_framework",
               {
                 "id": "national_framework-7c4ec5f978084f21880de436284c3193"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-92db03e226a852e1862357a247e3022f"
               },
               "date"
             ]
@@ -202555,10 +203235,93 @@
                 "id": "national_framework-84ec27340b9f4ef8ad9d151e2b44f343"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b6bebbe5e5db581dbc85f2b70f8cb39d"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "27 November 2026"
+        },
+        {
+          "text": "国立研究開発法人情報通信研究機構",
+          "gloss": "National Research and Development Agency, National Institute of Information and Communications Technology",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5d69160a56c040da8c25034b9bf285b8"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "大学共同利用機関法人情報・システム研究機構 国立情報学研究所",
+          "gloss": "Inter-University Research Institute Corporation, Research Organization of Information and Systems, National Institute of Informatics",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1b99d5153f284851b14da83ac633956f"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "独立行政法人情 報処理推進機構（ＩＰＡ）に令和 6 年 2 月に設置されたＡＩセーフティ・インスティテュー ト",
+          "gloss": "the AI Safety Institute, set up in February 2024 in the incorporated administrative agency IPA",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b6bebbe5e5db581dbc85f2b70f8cb39d"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "日本政府におけるＡＩの安全性に関する取組の中核的な役 割を担っている。",
+          "gloss": "It plays the central role in the Japanese government’s work on AI safety.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b6bebbe5e5db581dbc85f2b70f8cb39d"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -205994,7 +206757,97 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-e280d29c9ff55e9a9d48a3ce4fcc2f8b"
+              },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-2098f4fff79150219c7888972f6693ab"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Updated jointly by MOH and the Health Sciences Authority (HSA), the Artificial Intelligence in Healthcare Guidelines(AIHGle 2.0)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-e280d29c9ff55e9a9d48a3ce4fcc2f8b"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-e280d29c9ff55e9a9d48a3ce4fcc2f8b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-2098f4fff79150219c7888972f6693ab"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-2098f4fff79150219c7888972f6693ab"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -206031,7 +206884,49 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-9f4e7695b5a8532c8824af190cf33ca9"
+              },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Ministry of Law (“MinLaw”) launched the Guide for Using Generative Artificial Intelligence (“GenAI”) in the Legal Sector (the “Guide”), at “The Next Charter: Shaping Singapore’s Legal Future Together” on 6 March 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-9f4e7695b5a8532c8824af190cf33ca9"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-9f4e7695b5a8532c8824af190cf33ca9"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -206056,7 +206951,7 @@
       "accessed": "2026-12-22",
       "excerpts": [
         {
-          "text": "The Returning Officer (RO) can issue corrective directions to individuals who publish such content, social media services, and Internet Access Service Providers",
+          "text": "prohibit the publication of digitally generated or manipulated3 OEA that realistically depicts a candidate saying or doing something that he or she did not in fact say or do.",
           "supports": [
             [
               "jurisdictions",
@@ -206067,6 +206962,10 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-bbd94e7796b057689627f3d657ce806c"
               },
               "note"
             ]
@@ -206074,7 +206973,7 @@
           "accessed": "2026-12-22"
         },
         {
-          "text": "This prohibition will only apply to OEA depicting persons who are running as candidates for an election.",
+          "text": "The Returning Officer (RO) can issue corrective directions to individuals who publish such content, social media services, and Internet Access Service Providers to take down offending content, or to disable access by Singapore users to such content during the election period.",
           "supports": [
             [
               "jurisdictions",
@@ -206085,6 +206984,48 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-bbd94e7796b057689627f3d657ce806c"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-bbd94e7796b057689627f3d657ce806c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "can issue corrective directions to individuals who publish such content, social media services, and Internet Access Service Providers to take down offending content, or to disable access",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-bbd94e7796b057689627f3d657ce806c"
               },
               "note"
             ]
@@ -206124,6 +207065,22 @@
                 "id": "national_framework-419a499e16814bc88950368f3a7fac87"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-bbd94e7796b057689627f3d657ce806c"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -206308,6 +207265,17 @@
                 "id": "national_framework-e20b6a56c0d64ed5b9968c783651935b"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-3574da144ec55bc4b9eebb4c8b797735"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -206323,6 +207291,17 @@
               "national_framework",
               {
                 "id": "national_framework-e20b6a56c0d64ed5b9968c783651935b"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-3574da144ec55bc4b9eebb4c8b797735"
               },
               "date"
             ]
@@ -206540,6 +207519,35 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "2026년 1월 22일 인공지능기본법 시행",
+          "gloss": "AI Basic Act in force, 22 January 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b3b479623f6f5f5180ad3589daea3086"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b3b479623f6f5f5180ad3589daea3086"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -206590,6 +207598,17 @@
                 "id": "bodies-31fb21de048b4b5f954f52e6fcc5f09a"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c99fea1e1bdd5d1d86518fe7453073e5"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -206606,6 +207625,17 @@
               "national_framework",
               {
                 "id": "national_framework-cfb1994098cb4124be9ad3f5396b923c"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c99fea1e1bdd5d1d86518fe7453073e5"
               },
               "date"
             ]
@@ -206632,6 +207662,35 @@
                 "id": "bodies-31fb21de048b4b5f954f52e6fcc5f09a"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c99fea1e1bdd5d1d86518fe7453073e5"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "‘고영향 인공지능’은 사람의 생명, 신체의 안전 및 기본권에 중대한 영향을 미치거나 위험을 초래할 우려가 있는 인공지능시스템",
+          "gloss": "\"High-impact AI\" means AI systems that may seriously affect or endanger people's life, physical safety and basic rights",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-b3b479623f6f5f5180ad3589daea3086"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -207142,6 +208201,24 @@
                 "id": "bodies-fc8d6498905647dc97a2d477ca01d10c"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "책임연구원(한국전자통신연구원)",
+          "gloss": "principal researcher (Electronics and Telecommunications Research Institute)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9e2f28a4a8f8434ab5f81a01854aa4b1"
+              },
+              "setup_kind"
             ]
           ],
           "accessed": "2026-12-22"
@@ -208733,7 +209810,8 @@
       "accessed": "2026-12-22",
       "excerpts": [
         {
-          "text": "금융분야 인공지능 가이드라인",
+          "text": "동 가이드라인은 금융분야 전반에서 인공지능시스템의 바람직한 활용 방향을 제시하는 것을 목적으로 한다.",
+          "gloss": "This guideline aims to set out the desirable direction for using AI systems across the financial sector.",
           "supports": [
             [
               "jurisdictions",
@@ -208745,11 +209823,60 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-a00b6d7a0b635ddfb5661f3d78b3fb8e"
+              },
               "note"
             ]
           ],
-          "accessed": "2026-12-22",
-          "gloss": "The guideline for AI in the financial sector"
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "금융분야 인공지능 가이드라인 2026. 6",
+          "gloss": "AI guideline for the financial sector, June 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-a00b6d7a0b635ddfb5661f3d78b3fb8e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "금융위원회",
+          "gloss": "Financial Services Commission",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-a00b6d7a0b635ddfb5661f3d78b3fb8e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -208784,11 +209911,61 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-943708a2fb8752c6a5ff9ee6b60f3bf8"
+              },
               "note"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "Guideline on the approval and review of generative AI medical devices"
+        },
+        {
+          "text": "등록일 2025-01-24",
+          "gloss": "registered 24 January 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-943708a2fb8752c6a5ff9ee6b60f3bf8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "식품의약품안전처",
+          "gloss": "Ministry of Food and Drug Safety",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-943708a2fb8752c6a5ff9ee6b60f3bf8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209057,6 +210234,24 @@
                 "id": "bodies-963b0da2dc9c46a59045e65dcd1645cf"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "국회미래연구원 메인페이지 연구 자료실",
+          "gloss": "National Assembly Futures Institute, main page, research library",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b0d835f6b4ee427282549a9b056ef9c4"
+              },
+              "setup_kind"
             ]
           ],
           "accessed": "2026-12-22"
@@ -209361,6 +210556,24 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "수록지명 정책연구 권호 정책연구25-17 발행사항 정보통신정책연구원",
+          "gloss": "Series: Policy Research 25-17; publisher: Korea Information Society Development Institute",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1e4517ca94414ba88bb661f1c89a7b7a"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209481,6 +210694,42 @@
                 "id": "bodies-3acde1ab2a684ca8b33a96ec84f4d028"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "SPRi - 소프트웨어정책연구소 : 연구보고서",
+          "gloss": "SPRi, Software Policy & Research Institute: research reports",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0e3ee4e6d44f457e92a761e9adc44371"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "한국도 AI 안전연구소 설립하며",
+          "gloss": "Korea too has set up an AI safety institute",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c99fea1e1bdd5d1d86518fe7453073e5"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -210066,6 +211315,23 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Australia’s national science agency, CSIRO",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5870cfa4e46a46cc88b300b40056a0a4"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -210412,6 +211678,57 @@
                 "id": "bodies-9a3c3524c46e46dfab1307a8d7e8f3f1"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "eSafety is Australia’s independent online safety regulator.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-da72b30459f44acdab484e057a3c2ab9"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Services that use machine learning models to enable users to generate material (generative AI services)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-da72b30459f44acdab484e057a3c2ab9"
+              },
+              "setup_kind"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "This guidance provides information about the Codes and Standards and the functions of eSafety in monitoring and enforcing compliance.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-da72b30459f44acdab484e057a3c2ab9"
+              },
+              "setup_kind"
             ]
           ],
           "accessed": "2026-12-22"
@@ -210879,6 +212196,23 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "2 December 2027",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-15bdc075ee4852e6865e9a3a33691417"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -210912,6 +212246,23 @@
                 "id": "related_bodies-da72b30459f44acdab484e057a3c2ab9"
               },
               "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Digital Duty of Care sets minimum safety standards for online services that Australians use every day, including games, apps, social media platforms and AI chatbots.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-15bdc075ee4852e6865e9a3a33691417"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -211305,6 +212656,10 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-aecc1536c6fa5cfabf2a8d13df838038"
+              },
               "note"
             ]
           ],
@@ -211323,7 +212678,77 @@
               {
                 "code": "standards_guidance"
               },
+              "sector_bodies",
+              {
+                "id": "bodies-aecc1536c6fa5cfabf2a8d13df838038"
+              },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "30 April 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-aecc1536c6fa5cfabf2a8d13df838038"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "including setting risk appetite",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-aecc1536c6fa5cfabf2a8d13df838038"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Australian Prudential Regulation Authority (APRA)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-aecc1536c6fa5cfabf2a8d13df838038"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -211414,6 +212839,17 @@
                 "id": "national_framework-e259036663994c1f9ad2f4659a0ec453"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-9b6c2e11e0185527af88e3a13937f763"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -211431,6 +212867,79 @@
                 "id": "national_framework-e259036663994c1f9ad2f4659a0ec453"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-9b6c2e11e0185527af88e3a13937f763"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-9b6c2e11e0185527af88e3a13937f763"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Government will propose these protections be enforced by a new targeted regulator for AI safety, which will work with the Australian AI Safety Institute to provide technical expertise and oversight as global standards evolve.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-9b6c2e11e0185527af88e3a13937f763"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Frontier AI is the term used for the most sophisticated models at the cutting edge of current technological capability.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-9b6c2e11e0185527af88e3a13937f763"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Further details of the legislation will become available in due course as the Government completes its detailed work and consultation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-9b6c2e11e0185527af88e3a13937f763"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -216994,6 +218503,42 @@
                 "id": "bodies-9736fbad36564e4b9cd470f11048dc5b"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "AI法（令和７年５月成立、９月全面施行）はイノベーションの促進とリスク対応の両立を指向し、専らＡ Ｉに着目した横断的な規律を設けず、既存の法令やガイドライン等のソフトローを適切に組み合わせて対応。",
+          "gloss": "The AI act (passed in May 2025, fully in force in September) aims both to promote innovation and to deal with risks; it sets no cross-cutting rules aimed only at AI and combines existing laws with soft law such as guidelines.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-92db03e226a852e1862357a247e3022f"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "既存の法令やガイドライン等のソフトローを適切に組み合わせて対応",
+          "gloss": "responds by combining existing laws with soft law such as guidelines",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-92db03e226a852e1862357a247e3022f"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -236216,6 +237761,50 @@
                 "code": "regulatory_enforcement"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e83a573ec28a43b894444b10cee2ef72"
+              },
+              "setup_kind"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f151989cf2d54085b88a86dce48e0dab"
+              },
+              "setup_kind"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-72ebbb25eda44fd58d95d744c3860229"
+              },
+              "setup_kind"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-51ab3c353c3e4f4b9b2d43baf03d07a2"
+              },
+              "setup_kind"
             ]
           ],
           "accessed": "2026-12-22",
@@ -236262,6 +237851,28 @@
                 "id": "bodies-2e08b5d236e04cbbb8743a2106cd430e"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bd0a2c105d755699a024f1d5438c2be0"
+              },
+              "setup_kind"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-167ca6b7867856f6947e9e19bf5734f4"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -236322,6 +237933,17 @@
               "national_framework",
               {
                 "id": "national_framework-e6ee5a216a014cd8a76a01adcd10dbb8"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-167ca6b7867856f6947e9e19bf5734f4"
               },
               "date"
             ]
@@ -236451,6 +238073,17 @@
                 "id": "bodies-2e08b5d236e04cbbb8743a2106cd430e"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-167ca6b7867856f6947e9e19bf5734f4"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22"
@@ -236748,6 +238381,52 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "These Measures take effect on 1 September 2025."
+        },
+        {
+          "text": "违反本办法规定的，由网信、电信、公安和广播电视等有关主管部门依据职责，按照有关法律、行政法规、部门规章的规定予以处理。",
+          "gloss": "Breaches of these Measures are dealt with by the cyberspace, telecommunications, public security, radio and television and other competent departments, within their duties, under the relevant laws, administrative regulations and departmental rules.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-0e128ef3cc6f560296be1aa16b8407a3"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局制定了《人工智能生成合成内容标识办法》",
+          "gloss": "The Cyberspace Administration of China, the Ministry of Industry and Information Technology, the Ministry of Public Security and the National Radio and Television Administration drew up the Measures for Labelling AI-Generated and Synthetic Content",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-0e128ef3cc6f560296be1aa16b8407a3"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -238622,6 +240301,17 @@
                 "id": "national_framework-70b495c4e25148c090734d9820d8ebe4"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-96b6270b1d595b7780e5e366c21f0a4b"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -238638,6 +240328,17 @@
               "national_framework",
               {
                 "id": "national_framework-70b495c4e25148c090734d9820d8ebe4"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-96b6270b1d595b7780e5e366c21f0a4b"
               },
               "date"
             ]
@@ -241471,6 +243172,73 @@
                 "id": "bodies-555b3833970747bda643a8fc09c3be5a"
               },
               "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Australian Securities and Investments Commission (ASIC) should continue to update the taxonomy annually.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-22059337eca755f9a823d5ebd55fc29b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Australia and New Zealand are both yet to introduced broad-based technology-specific regulation to their legislatures.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-15bdc075ee4852e6865e9a3a33691417"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "No. 111 | 10 December 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-15bdc075ee4852e6865e9a3a33691417"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-15bdc075ee4852e6865e9a3a33691417"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-12-22"
@@ -245913,6 +247681,195 @@
               "national_framework",
               {
                 "id": "national_framework-b95b72857e405cd2930baabcf6c56544"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "au-asic-rep-798-2024",
+      "url": "https://download.asic.gov.au/media/mtllqjo0/rep-798-published-29-october-2024.pdf",
+      "title": "Beware the gap: Governance arrangements in the face of AI innovation (Report 798)",
+      "publisher": "Australian Securities and Investments Commission",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "AU",
+      "published": "2024-10-29",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:18Z",
+        "sha256": "6b70b389541eb1b1999116b2ad88a87abf169552b38e5f44bf6e3cb00ac448fa",
+        "text_sha256": "4409ba80748c167539d642cc7aa0a885fb84107269a43121c1cac389dea07180",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "We expect licensees to carefully consider their readiness to deploy AI safely and responsibly.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-22059337eca755f9a823d5ebd55fc29b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "REPORT 798 | OCTOBER 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-22059337eca755f9a823d5ebd55fc29b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "au-pmc-ai-infrastructure-paper-2026",
+      "url": "https://www.pmc.gov.au/sites/default/files/resource/download/ai-consultation-paper.pdf",
+      "title": "Getting it right: Building AI infrastructure that works for Australia",
+      "publisher": "Department of the Prime Minister and Cabinet",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "AU",
+      "published": "2026-09",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.pmc.gov.au/sites/default/files/resource/download/ai-consultation-paper.pdf.",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:14:18Z",
+        "sha256": "96e896a2aa5816b15fe489cbe093d30bd2385405c165c239afe9a9b7578efe59",
+        "text_sha256": "425adba3b65ba9d0cb7b8ff89f395316efdd499ac4f24fb8246ad4bd9e605903",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Australia has strong existing, largely technology-neutral legal frameworks, including sector-specific guidance and standards, that can apply to AI and other emerging technologies.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-15bdc075ee4852e6865e9a3a33691417"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "cn-cms-ai-regulation-2026",
+      "url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/china",
+      "title": "AI laws and regulations in China",
+      "publisher": "CMS",
+      "type": "secondary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "CN",
+      "published": "2026-02-17",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:15:26Z",
+        "sha256": "42c68b4d77088ba3196877a3bb1f6f318da5e0a034fda9e97ae7cb9477cf8dbf",
+        "text_sha256": "a5c0ba9fb1aa4a9c225af8d17f749d11595d64112876690a30418d5bf8b0c6b0",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "China does not yet have a standalone, comprehensive AI statute",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-96b6270b1d595b7780e5e366c21f0a4b"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "17 Feb 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-96b6270b1d595b7780e5e366c21f0a4b"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "sg-chambers-ai-2026",
+      "url": "https://chambers.com/practice-guides/guides/artificial-intelligence-2026/singapore/law-and-practice",
+      "title": "Artificial Intelligence 2026: Singapore, Law and Practice",
+      "publisher": "Chambers and Partners",
+      "type": "secondary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "SG",
+      "published": "2026",
+      "snapshot": {
+        "retrieved": "2026-12-22T18:15:30Z",
+        "sha256": "97054367cfd5e88c655876576f8fe2ef676cc03fca0c2e89ea030eef1532c023",
+        "text_sha256": "d3e86719d4a29cf044041035b2dac7058b7db565039cf5bba636a54bdc654ef6",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Singapore does not have horizontal, omnibus laws applying the use of AI in general (in contrast to the EU).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-3574da144ec55bc4b9eebb4c8b797735"
               },
               "text"
             ]
