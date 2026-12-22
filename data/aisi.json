@@ -3952,7 +3952,8 @@
                 "name_en": "Royal Mint of Spain",
                 "short": "FNMT-RCM",
                 "website": "https://www.fnmt.es/",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "The mint describes this mark on two pages of its own website; neither names a legal basis for it."
               }
             ],
             "source_ids": [
@@ -4742,7 +4743,7 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for Chapter II of the AI Act, and its changes to sector laws would designate further authorities, such as the Inspector General of the Health and Youth Care Inspectorate for medical devices; the tracker does not list all of them.",
+            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for Chapter II of the AI Act, and its changes to sector laws would designate further authorities, such as the Inspector General of the Health and Youth Care Inspectorate for medical devices.",
             "searched": "The draft AI Act Implementation Act (consultation 20 April to 1 June 2026) and the cabinet's letters on AI Act supervision; searches for a designating act.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026"
@@ -4804,7 +4805,7 @@
           {
             "code": "foresight",
             "bodies": [],
-            "searched": "RDI's annual report and pages; the cabinet's AI vision of 2026; searches for national AI forecasts and scenarios.",
+            "searched": "RDI's annual report and pages; the joint advice of the AP and the RDI of 10 December 2026; the cabinet's AI vision of 2026; searches for national AI forecasts and scenarios.",
             "source_ids": []
           },
           {
@@ -4835,11 +4836,12 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "Under a draft implementing act, the AP would be the market surveillance authority for high-risk AI systems used in biometrics, education, employment, public benefits, emergency calls, law enforcement, migration and border control, and elections (AI Act, Annex III, points 1, 3, 4, 5(a) and (d), 6, 7 and 8(b)). Its tasks would include the rules on sharing information about serious incidents (Chapter IX, section 2).",
-            "searched": "The draft AI Act Implementation Act and the data protection authority's pages; searches for a designating act.",
+            "note": "Under a draft implementing act, the AP would be the market surveillance authority for high-risk AI systems used in biometrics, education, employment, public benefits, emergency calls, law enforcement, migration and border control, and elections (AI Act, Annex III, points 1, 3, 4, 5(a) and (d), 6, 7 and 8(b)). Its tasks would include the rules on sharing information about serious incidents (Chapter IX, section 2). The AP and the RDI say in their joint advice of 10 December 2026 that they have been given a coordinating role in the supervision, meant to offer one central contact point, for example for reports of incidents.",
+            "searched": "The draft AI Act Implementation Act and the data protection authority's pages; the joint advice of the AP and the RDI of 10 December 2026; searches for a designating act.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026",
-              "r5-eu-ai-act-article74"
+              "r5-eu-ai-act-article74",
+              "nl-ap-rdi-ai-safety-advice-2026"
             ]
           },
           {
@@ -14290,7 +14292,7 @@
         "id-komdigi-rperpres-2026-05",
         "id-korika-rua-2026"
       ],
-      "notes": "A member of the steering committee of the research agency BRIN proposed in September 2026 that Indonesia set up an AI safety institute to test AI systems before they are used in sectors that affect many people. The Ministry of Communication and Digital Affairs (Komdigi) said in May 2025 that it would explore an AI Safety Institute Network or an AI laboratory in Indonesia.",
+      "notes": "A member of the steering committee of the research agency BRIN proposed in September 2026 that Indonesia set up an AI safety institute to test AI systems before they are used in sectors that affect many people. The Ministry of Communication and Digital Affairs (Komdigi) said in May 2025 that it would explore an AI Safety Institute Network, which it called an international network, or an AI laboratory in Indonesia, as a centre for research and policy collaboration. Its statement does not mention testing AI models.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -19339,11 +19341,11 @@
       "id": "TR",
       "name": "Turkey",
       "kind": "state",
-      "summary": "No qualifying institute or commitment identified. Action 16 of the 2026-2030 plan strengthens TÜBİTAK BİLGEM AI Institute capacity for AI safety and performance evaluation and requires high-impact systems to be tested before deployment and major updates.",
+      "summary": "No qualifying institute or commitment identified. Action 16 of the 2026-2030 plan strengthens TÜBİTAK BİLGEM AI Institute capacity for AI safety and performance evaluation and says that high-impact systems will be assessed before deployment and at major updates.",
       "related_bodies": [
         {
           "name": "TÜBİTAK BİLGEM Artificial Intelligence Institute",
-          "role": "Its tests cover security, performance, robustness, bias, explainability, data protection and cyber resistance. Pre-deployment and major-update testing applies to high-impact systems defined by sensitive uses. It is an existing public AI institute whose general AI safety-assessment capacity is strengthened by action 16.",
+          "role": "It is an existing public AI institute. Action 16 of the government's AI plan for 2026 to 2030 says that the capacity within it to evaluate the safety and security of AI will be strengthened, with test methods, tools and guides covering security, performance, robustness, bias, explainability, data protection and resistance to cyber threats. High-impact systems, defined by sensitive uses, are to be assessed against these criteria before they go live and at major updates; the passage does not say by whom.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -20151,7 +20153,7 @@
         "recheck-lac-ctu-caitf-2026",
         "bb-barbadostoday-digital-2030"
       ],
-      "notes": "The Ministry of Industry, Innovation, Science and Technology asked parliament in March 2026 to fund its plan for a digital economy by 2030, which includes a data centre with computing power for AI. A regional report of July 2026 lists no national AI strategy.",
+      "notes": "The Ministry of Industry, Innovation, Science and Technology asked parliament in March 2026 to fund its plan for a digital economy by 2030, which includes a data centre with computing power for AI. A regional report of July 2026 lists no national AI strategy as of early 2026.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Look for the secure AI framework or a national AI policy."
@@ -20897,7 +20899,7 @@
           "id": "related_bodies-f2dd877d76525b22915a925c850f084b"
         }
       ],
-      "notes": "The Ministry of Science said in August 2026 that the government would soon present a new AI bill to replace the one in the Senate. A state AI laboratory is also being designed, to help ministries and municipalities develop technology.",
+      "notes": "The Ministry of Science said in August 2026 that the government would soon present a new AI bill to replace the one in the Senate. It said that a state AI laboratory was also being designed, to help ministries and municipalities develop technology.",
       "next_check": {
         "date": "2026-12-15",
         "reason": "Check whether the replacement AI bill was filed and whether it creates an evaluation body"
@@ -21705,7 +21707,7 @@
         "gd-nowgrenada-redhead",
         "gd-gazette-26-2026"
       ],
-      "notes": "The Digital Transformation Agency Act of August 2026 provides for an agency to lead, coordinate and oversee digital transformation across the public sector, and it takes effect on a day that the minister appoints. The Act does not mention AI and gives the agency no task of testing AI models. A regional report of July 2026 lists no national AI strategy.",
+      "notes": "The Digital Transformation Agency Act of August 2026 provides for an agency to lead, coordinate and oversee digital transformation across the public sector, and it takes effect on a day that the minister appoints. The Act does not mention AI and gives the agency no task of testing AI models. A regional report of July 2026 lists no national AI strategy as of early 2026.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Gazette Nos. 58 and 60 of November 2026, the rest of Nos. 59 and 61 and S.R.&O. No. 28 of 2026, none read in full on 9 December; and any gazetted assignment of AI policy or digital transformation after the 2026 election."
@@ -22453,7 +22455,7 @@
         "kn-sknis-hanley-2026",
         "recheck-lac-ctu-caitf-2026"
       ],
-      "notes": "In September 2026 the acting prime minister said that the country is advancing a whole-of-government technology strategy and supports the Caribbean AI Task Force. A regional report of July 2026 lists no national AI strategy.",
+      "notes": "In September 2026 the acting prime minister said that the country is advancing a whole-of-government technology strategy and supports the Caribbean AI Task Force. A regional report of July 2026 lists no national AI strategy as of early 2026.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Look for a government source on AI or a national digital strategy."
@@ -23126,7 +23128,7 @@
           ]
         }
       ],
-      "notes": "The National Assembly reported in August 2026 that Bill 588, on the adaptive governance of AI, had had its third debate.",
+      "notes": "The National Assembly reported in August 2026 that Bill 588, on the adaptive governance of AI, had had its third debate. Its report does not say whether the bill has become law.",
       "next_check": {
         "date": "2027-01-16",
         "reason": "Check any implementing act for INC and its model-evaluation remit; the current strategy names a cybersecurity institute with an AI-security specialisation. Read the current AI governance bill for any qualifying institute provision."
@@ -23592,7 +23594,7 @@
           "id": "related_bodies-d470e1c4f038548081155e8ee2182a9c"
         }
       ],
-      "notes": "The agency keeps registers of AI systems and runs a supervised sandbox. Its Resolution 0001/2025 says that compliance checks confirm that controls exist 'rather than a detailed technical review' (Art. 17) and leaves impact assessments to the operators (Art. 15). It gives the agency no task of testing AI models.",
+      "notes": "The agency keeps registers of AI systems and runs a supervised sandbox. Its Resolution 0001/2025 says that compliance checks confirm that controls exist 'rather than a detailed technical review' (Art. 17) and leaves impact assessments to the operators (Art. 15). It gives the agency no task of testing AI models. It may check compliance through documents, remote audits or visits, announced in advance unless public safety is at imminent risk (Art. 28), but may not demand source code, model weights or raw training data (Art. 19).",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Check whether ANIA starts evaluating or certifying models directly."
@@ -30660,7 +30662,7 @@
         "fix-output-network-multilingual-arxiv",
         "r5-sg-multilingual-full-report-page"
       ],
-      "notes": "The AI strategy's implementation roadmap says that the planned national institute is to lead research, oversight and capacity building in AI safety and governance. Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science.",
+      "notes": "The AI strategy's implementation roadmap says that the planned national institute is to lead research, oversight and capacity building in AI safety and governance. That wording does not mention testing AI models; the draft AI policy of July 2026, which has not been adopted, does. Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -33852,7 +33854,7 @@
         "za-pq5301-reply-2026",
         "za-techcentral-ai-policy-2026"
       ],
-      "notes": "Officials had until 30 November 2026 to submit the revised policy to the minister, TechCentral reported in October 2026. The communications department is preparing plans for carrying out the policy at the same time, so that work can begin once it is approved.",
+      "notes": "Officials had until 30 November 2026 to submit the revised policy to the minister, TechCentral reported in October 2026. The communications department said in November 2026 that it was preparing plans for carrying out the policy at the same time, so that work can begin once it is approved.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -64395,6 +64397,13 @@
                 "id": "funding-b60809279d92488ebf5dcea4813d9da9"
               },
               "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-10-24"
@@ -71816,6 +71825,34 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "La ANIA podrá verificar el cumplimiento mediante revisiones documentales, auditorías remotas o visitas in situ notificadas con antelación, salvo en casos de riesgo inminente para la seguridad pública.",
+          "gloss": "ANIA may verify compliance through document reviews, remote audits or on-site visits notified in advance, except in cases of imminent risk to public safety.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SV"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Queda estrictamente prohibido exigir la divulgación de secretos comerciales, código fuente, arquitectura del modelo, ponderaciones, datos de entrenamiento en bruto",
+          "gloss": "It is strictly forbidden to demand the disclosure of trade secrets, source code, model architecture, weights, raw training data",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SV"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "SV",
@@ -72099,33 +72136,6 @@
           "accessed": "2026-12-22"
         },
         {
-          "text": "Table 3.3 - National AI Strategy and UNESCO Readiness Assessment Status, CARICOM",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "BB"
-              },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "GD"
-              },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "KN"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
           "text": "Grenada None reported None reported",
           "supports": [
             [
@@ -72184,6 +72194,27 @@
               "jurisdictions",
               {
                 "id": "AG"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BB"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GD"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KN"
               },
               "notes"
             ]
@@ -84099,6 +84130,42 @@
             ]
           ],
           "accessed": "2026-12-14"
+        },
+        {
+          "text": "yapay zekâ güvenlik değerlendirme",
+          "gloss": "AI safety evaluation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a3752ffebbe754e59fec908533fa039b"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "kapasitesi güçlendirilecektir. Bu kapasite; güvenlik,",
+          "gloss": "capacity will be strengthened. This capacity [covers] security,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a3752ffebbe754e59fec908533fa039b"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -120394,6 +120461,20 @@
         {
           "text": "Kemkomdigi akan menjajaki kemungkinan pembentukan AI Safety Institute Network atau laboratorium AI di Indonesia yang dapat menjadi pusat kolaborasi riset dan kebijakan.",
           "gloss": "The ministry will explore the possibility of forming an AI Safety Institute Network or an AI laboratory in Indonesia that can become a centre for research and policy collaboration.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ID"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "kedua pihak menjajaki inisiatif pembentukan AI Safety Institute Network, sebuah jejaring internasional yang akan mendorong kolaborasi antara pemerintah, institusi akademik, pelaku industri, dan masyarakat sipil",
+          "gloss": "both sides explored an initiative to form an AI Safety Institute Network, an international network that will encourage collaboration between governments, academic institutions, industry and civil society",
           "supports": [
             [
               "jurisdictions",
@@ -167281,6 +167362,44 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Daarom hebben de AP en de RDI een coördinerende rol gekregen, die zij via het AITCC gezamenlijk invullen.",
+          "gloss": "The AP and the RDI have therefore been given a coordinating role, which they fulfil together through the AITCC.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "één centraal aanspreekpunt te bieden voor burgers, ondernemingen en Europese actoren, bijvoorbeeld voor (sandbox)vragen en incidentmeldingen",
+          "gloss": "to offer one central contact point for the public, companies and European actors, for example for (sandbox) questions and incident reports",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -168363,6 +168482,29 @@
               "source_id": "es-fnmt-verifia-procedure-2026"
             }
           ]
+        },
+        {
+          "text": "otorgado por la FNMT para acreditar que los sistemas de Inteligencia Artificial cumplen los requisitos",
+          "gloss": "awarded by the FNMT to attest that AI systems meet the requirements",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-ccf79da4e4535ed78ec4f70bcc27e435"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
