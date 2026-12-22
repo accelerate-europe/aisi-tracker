@@ -7548,6 +7548,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English, with the enterprise department's news page (newest 9 November). Left for review: Ireland's place on the endorsement list of the French presidency's Paris Call for AI Safety and Security, published on 9 November and since updated, with no Irish government announcement of the endorsement found. The Dublin Declaration page of 9 November names no evaluator and the AI Office's role is already in the record. No new institute mandate or access agreement was found, and Irish-language news was not searched. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -7610,6 +7614,21 @@
             "fields": [
               "functions"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "the Irish Statute Book",
+              "the departments' and regulators' sites",
+              "the advisory councils' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -7627,7 +7646,14 @@
         "ie-ncsc-secure-ai-2026",
         "ie-hiqa-ai-guidance-2026",
         "ie-dpc-ai-llm-2024",
-        "ie-cbi-phd-call-2026"
+        "ie-cbi-phd-call-2026",
+        "ie-nesc-home",
+        "ie-nsai-iso-42001",
+        "ie-esri-finance-ai-income-2026",
+        "ie-wrc-ai-act-role",
+        "ie-nesc-ai-report-2026",
+        "ie-dete-ai-act-organisation",
+        "ie-research-ireland-us-partnership-2026"
       ],
       "region": {
         "id": "150",
@@ -7647,7 +7673,7 @@
         "wikidata-jurisdiction-identifiers"
       ],
       "function_coverage": {
-        "date": "2026-12-15",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
@@ -7673,10 +7699,17 @@
                 "name": "Central Bank of Ireland",
                 "basis": "activity",
                 "note": "Central Bank of Ireland's 2026 call for PhD projects names evaluation science for complex AI systems in financial services as one of two topics."
+              },
+              {
+                "id": "bodies-a0c1f1badb35530080974efc77e4d35b",
+                "name": "Research Ireland",
+                "website": "https://www.researchireland.ie/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "ie-cbi-phd-call-2026"
+              "ie-cbi-phd-call-2026",
+              "ie-research-ireland-us-partnership-2026"
             ]
           },
           {
@@ -7707,13 +7740,27 @@
                 "body_id": "related_bodies-ad4d9a0811ae5cf9b321e51cc4b69103",
                 "name": "Data Protection Commission",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-8a00611b6261546baf7eda571d1883d9",
+                "name": "Department of Enterprise, Tourism and Employment",
+                "website": "https://enterprise.gov.ie/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-03db95bd415d52ef93cc1fa6c63955bf",
+                "body_id": "related_bodies-9104d0ab1fcf448b8dec94b322b5f345",
+                "name": "Workplace Relations Commission",
+                "basis": "activity"
               }
             ],
             "source_ids": [
               "ie-dper-ai-guidelines-2025",
               "ie-ncsc-secure-ai-2026",
               "ie-hiqa-ai-guidance-2026",
-              "ie-dpc-ai-llm-2024"
+              "ie-dpc-ai-llm-2024",
+              "ie-dete-ai-act-organisation",
+              "ie-wrc-ai-act-role"
             ]
           },
           {
@@ -7873,9 +7920,16 @@
           },
           {
             "code": "foresight",
-            "bodies": [],
-            "searched": "The national AI strategies and the Intelligence: Applied programme; the AI Advisory Council's papers; searches for national AI forecasts and scenarios.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-fd087e5b41d254d38e0bad98516a3cfc",
+                "name": "Department of Finance",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "ie-esri-finance-ai-income-2026"
+            ]
           },
           {
             "code": "policy_advice",
@@ -7885,10 +7939,19 @@
                 "body_id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
                 "name": "AI Office of Ireland",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-b814cae3b4a5500a9425ea7eda32983a",
+                "name": "National Economic and Social Council",
+                "short": "NESC",
+                "website": "https://www.nesc.ie/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "ie-act31-2026-s9"
+              "ie-act31-2026-s9",
+              "ie-nesc-ai-report-2026",
+              "ie-nesc-home"
             ]
           },
           {
@@ -7987,8 +8050,11 @@
           {
             "code": "certification",
             "bodies": [],
-            "searched": "The designation regulations S.I. 366/2025 and S.I. 405/2026; the standards authority's AI roadmap; searches for national AI certification.",
-            "source_ids": []
+            "searched": "The designation regulations S.I. 366/2025 and S.I. 405/2026; the standards authority's AI roadmap and its certification pages; searches for national AI certification.",
+            "source_ids": [
+              "ie-nsai-iso-42001"
+            ],
+            "note": "The National Standards Authority of Ireland (NSAI) certifies organisations' AI management systems (ISO/IEC 42001)."
           },
           {
             "code": "sandbox",
@@ -7997,7 +8063,7 @@
               "ie-digital-ireland-2030"
             ],
             "note": "The national digital and AI strategy says Ireland's AI Office will establish an AI regulatory sandbox.",
-            "searched": "The Regulation of Artificial Intelligence Act 2026; the national digital and AI strategy; searches for a national AI regulatory sandbox."
+            "searched": "The Regulation of Artificial Intelligence Act 2026; the national digital and AI strategy; the AI Office's page on its sandbox programme; searches for a national AI regulatory sandbox."
           }
         ]
       }
@@ -172368,6 +172434,287 @@
         "text_scheme": 1
       },
       "excerpts": []
+    },
+    {
+      "id": "ie-research-ireland-us-partnership-2026",
+      "url": "https://www.researchireland.ie/news/us-ireland-research-partnership/",
+      "title": "Spotlight on US-Ireland R&D Partnership funding",
+      "publisher": "Research Ireland",
+      "type": "primary",
+      "published": "2026-04-29",
+      "language": "en",
+      "origin": "IE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:56Z",
+        "sha256": "8329f282d9af9f3d5560a28875f0abdbafbf4d4568771f918c0136c59a60b4de",
+        "text_sha256": "c1aeac31e1ee5bdbbb9c5d848443a0b0cd4193858393a9cb498bac3d27b1c4fd",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Value of Award: RoI: €326,843 NI: £267,125 US: $500,000 Partner Institutions: Queen’s University Belfast and University of California Riverside Lay abstract: This project will investigate hidden security and privacy risks in modern machine learning (ML) systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a0c1f1badb35530080974efc77e4d35b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "The funding agencies involved in this latest round are Research Ireland and the Health Research Board (HRB) in RoI",
+              "kind": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ie-dete-ai-act-organisation",
+      "url": "https://enterprise.gov.ie/en/what-we-do/innovation-research-development/artificial-intelligence/eu-ai-act/eu-ai-act-and-my-organisation.html",
+      "title": "The EU AI Act and my organisation",
+      "publisher": "Department of Enterprise, Tourism and Employment",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:57Z",
+        "sha256": "0d138bb18ae689a9dab156a8fc3445494597e3e424dcdd60b3b27ed8b6b36a17",
+        "text_sha256": "1d21a72162cfbd6a539b6fa9167d3c21ed55cb41e23fe8051d9941973a107140",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Create internal policies for responsible AI use. This may include assigning responsibility for AI oversight, maintaining documentation, and establishing procedures for monitoring AI systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-8a00611b6261546baf7eda571d1883d9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ie-wrc-ai-act-role",
+      "url": "https://www.workplacerelations.ie/en/what_you_should_know/ai-act/wrc-role-under-eu-ai-act/",
+      "title": "WRC Role under EU AI Act",
+      "publisher": "Workplace Relations Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:57Z",
+        "sha256": "67cb3a6d63ca0e3495a8b14cbb9a55ddcc607c2c91e672cdd7412edffb260e28",
+        "text_sha256": "fd0a4c5c27bdaf0aa168b3c11c926c1a87636c2b0b37c1af1dccc9b879ed169c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Map where AI tools are used in recruitment, HR, workforce management and employee monitoring.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-03db95bd415d52ef93cc1fa6c63955bf"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "What should employers do now?",
+              "kind": "heading"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ie-esri-finance-ai-income-2026",
+      "url": "https://www.esri.ie/publications/artificial-intelligence-and-income-inequality-in-ireland",
+      "title": "Artificial intelligence and income inequality in Ireland",
+      "publisher": "ESRI and Department of Finance",
+      "type": "primary",
+      "published": "2026-04-09",
+      "language": "en",
+      "origin": "IE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:57Z",
+        "sha256": "b960e6e5fac7c2b62e017cd95a4d70cb1da8bce66379e82f0f12748b9ea1e58e",
+        "text_sha256": "93f61a91f4fa62ea3267582e6efd631ba00541307555954fb55a696c87f722a3",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Using evidence from international research, we simulate a range of plausible scenarios for AI adoption and its effect on employment, wages and capital income.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-fd087e5b41d254d38e0bad98516a3cfc"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Publisher ESRI and Department of Finance",
+              "kind": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ie-nesc-ai-report-2026",
+      "url": "https://www.nesc.ie/council-reports-accessible-versions/artificial-intelligence-in-service-of-society-navigating-our-way-forward-accessible-version-2/",
+      "title": "Artificial Intelligence in Service of Society: Navigating Our Way Forward – Accessible Version",
+      "publisher": "National Economic and Social Council",
+      "type": "primary",
+      "published": "2026-04",
+      "language": "en",
+      "origin": "IE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:58Z",
+        "sha256": "cd4a82192124150cfcb72d1b5a5b3351a89fd36b41557370b405558206be37c3",
+        "text_sha256": "4c9d1547f5b1fc121e8179c1d30aa1c79069aaaeef5d192a6249257eacc2f0c1",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "From these reflections, a set of priority actions is derived to guide policy, governance and implementation in pursuit of responsible and inclusive AI in Ireland.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-b814cae3b4a5500a9425ea7eda32983a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "We are the national advisory body to the Taoiseach and the Irish Government, providing research, dialogue and advice",
+              "kind": "definition",
+              "source_id": "ie-nesc-home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ie-nesc-home",
+      "url": "https://www.nesc.ie/",
+      "title": "National Economic and Social Council",
+      "publisher": "National Economic and Social Council",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:59Z",
+        "sha256": "fa19f3131ace4113007aa0c9bd7e44b1c2f6765ac8e7c276d0e075de2bf06976",
+        "text_sha256": "685559453892b1aaaeb3ed2bb74c16fcc56856228407710f487dd1894f6fdd3c",
+        "text_scheme": 1
+      },
+      "excerpts": []
+    },
+    {
+      "id": "ie-nsai-iso-42001",
+      "url": "https://www.nsai.ie/certification/management-systems/iso-iec42001-ai-management-system-certification-services/",
+      "title": "ISO/IEC 42001 Artificial Intelligence Management System",
+      "publisher": "National Standards Authority of Ireland",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T05:39:59Z",
+        "sha256": "771143faefca3bb5a4689a9b8b3cdfd4067cc5e9347c2207e647b521d78ab029",
+        "text_sha256": "6a9d1c793102f7ecbbeb9275f778bc381c1cee97524e9a0de9814c5e03ed4fb5",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "To begin the ISO/IEC 42001 certification process with NSAI, organisations typically: 1. Familiarise themselves with the ISO/IEC 42001:2023 standard. 2. Conduct a self-assessment or gap analysis against the requirements. 3. Implement or update their AI Management System to address identified gaps.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
     }
   ],
   "changelog": [
