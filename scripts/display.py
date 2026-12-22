@@ -1152,13 +1152,16 @@ def publication_works(data):
     """Every credited work once, by lineage, with all the institutes it credits; newest first.
 
     One credit leads: the earliest, then a credit as the work's author or publisher before one as a named contributor, then
-    publication_rows' order. It gives the work its date, title, link, kind and permanent feed id; the other credits
-    add their institute only. A work named for its publisher (publication_rows) keeps it: "OpenAI, with UK AISI (United Kingdom)".
+    the institute's id, which no renaming moves. It gives the work its date, title, link, kind and feed id; the other credits
+    add their institute only. The link opens the document whose title the entry shows, else the work's own first document,
+    else the first source (publication_rows links the first source, which may be an index or a notice); `language` is that of
+    the linked source, `title_language` that of the title where a source records it. A work named for its publisher (publication_rows) keeps it: "OpenAI, with UK AISI (United Kingdom)".
     """
     institutes = {i["id"]: i for i in data.get("institutes", [])}
     states = {j["id"]: j for j in data.get("jurisdictions", [])}
     outputs = {(i["id"], o["lineage"]): o for i in data.get("institutes", []) for o in i.get("outputs", [])}
-    offline = {s["url"]: s["archive_url"] for s in data.get("sources", [])  # as sourceHref in site/index.html
+    sources = {s["id"]: s for s in data.get("sources", [])}
+    offline = {s["url"]: s["archive_url"] for s in sources.values()  # as sourceHref in site/index.html
                if s.get("archive_url") and any(e.get("reread", {}).get("state") == "source_gone" for e in s.get("excerpts", []))}
     credits_of = {}
     for row in publication_rows(data):
@@ -1166,13 +1169,18 @@ def publication_works(data):
     works = []
     for lineage, rows in credits_of.items():
         contributed = lambda row: outputs[row["institute_id"], row["lineage"]].get("attribution") == "named_contributor"  # noqa: E731
-        lead, *others = sorted(rows, key=lambda row: (row["date"], contributed(row)))  # stable: ties keep publication_rows' order
+        lead, *others = sorted(rows, key=lambda row: (row["date"], contributed(row), row["institute_id"]))
         credited = [{"id": row["institute_id"], "name": institute_place(institutes[row["institute_id"]], states[institutes[row["institute_id"]]["jurisdiction_id"]])}
                     for row in (lead, *others)]
         credited[1:] = sorted(credited[1:], key=lambda c: (c["name"].casefold(), c["id"]))
         names = ", ".join(c["name"] for c in credited)
         publisher, contribution, _ = lead["name"].rpartition(", with ")
-        works.append({**lead, "url": offline.get(lead["url"], lead["url"]), "type": outputs[lead["institute_id"], lineage]["type"], "institutes": credited,
+        output = outputs[lead["institute_id"], lineage]
+        cited = [sources[sid] for sid in output["source_ids"]]
+        own = [s for s in cited if s.get("output_role") == "document" and s.get("output_lineage") == lineage]
+        linked = ([s for s in own if s.get("title") == output["title"]] or own or cited)[0]
+        works.append({**lead, "url": offline.get(linked["url"], linked["url"]), "language": linked.get("language"), "title_language": lead["language"],
+                      "type": output["type"], "institutes": credited,
                       "name": f"{publisher}, with {names}" if contribution else names})
     works.sort(key=lambda work: (work["title_en"] or work["title"], work["lineage"]))
     works.sort(key=lambda work: work["date"], reverse=True)

@@ -101,7 +101,7 @@ def day_name(date: str) -> str:
 def entry(work: dict) -> str:
     english, original = work["title_en"], work["title"]
     language = (work["language"] or "en").split("-")[0]
-    lang = f' lang="{e(work["language"])}"' if language != "en" else ""
+    lang = f' lang="{e(work["title_language"])}"' if (work["title_language"] or "en").split("-")[0] != "en" else ""
     link = f'<a class="standalone source-title ext" data-title href="{e(work["url"])}"{"" if english else lang}>{outside_text(english or original)}</a>'
     facts = [work["name"], KINDS[work["type"]], *([f"in {LANGUAGE_NAMES[language]}"] if language != "en" else [])]
     return (f'<li class="publication-row" data-lineage="{e(work["lineage"])}" data-institutes="{e(" ".join(i["id"] for i in work["institutes"]))}" data-kind="{e(work["type"])}">'
@@ -140,7 +140,7 @@ def publications_page(published: dict, site_source: str) -> str:
         f'<section aria-labelledby="month-{month}"><h2 id="month-{month}">{month_name(month)}</h2>'
         f'<ol class="development-list quiet-links">{"".join(entry(work) for work in group)}</ol></section>' for month, group in months.items())
     head = (
-        '<p class="running-text">Reports, evaluations, guidance and tools from the AI security institutes and the EU AI Office, newest first. Joint work is listed once.</p>'
+        '<p class="running-text">Reports, evaluations, guidance and tools that this tracker credits to the AI security institutes and the EU AI Office, newest first. Joint work is listed once. A new edition keeps the date of the first.</p>'
         f'<div class="list-links"><span class="small">{e(version_line(dataset))}</span>'
         f'<a class="feed-link ico i-feed" href="{PUBLICATIONS_FEED_PATH}">Feed</a>'
         '<a class="section-dl dl-text" href="data/outputs.csv" download="outputs.csv"><span class="vh">Download publications (CSV)</span><span class="dl-format" aria-hidden="true">CSV</span></a></div>'

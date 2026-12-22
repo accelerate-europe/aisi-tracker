@@ -483,6 +483,29 @@ def test_publications_page_and_feed_pass_the_gate_and_mutations_fail(tmp_path):
         (tmp_path / name).write_text(text, encoding="utf-8")
 
 
+def test_a_work_links_the_document_it_names(tmp_path):
+    """Not an index or a notice that the record happens to cite first; the entry names the language of what it opens."""
+    data = joint_sample()
+    output = data["institutes"][1]["outputs"][0]
+    first = data["sources"][0]
+    own = {"output_role": "document", "output_lineage": "joint", "publisher": "B", "type": "primary"}
+    data["sources"] += [own | {"id": "notice", "url": "https://example.org/notice", "title": "A notice", "language": "ko"},
+                        own | {"id": "work", "url": "https://example.org/work.pdf", "title": output["title"], "language": "en"}]
+    first["title"], first["output_role"] = "Our publications", "context"
+    lead = lambda: next(w for w in display.publication_works(data) if w["lineage"] == "joint")  # noqa: E731
+    output["source_ids"] = [first["id"], "notice", "work"]
+    assert (lead()["url"], lead()["language"]) == ("https://example.org/work.pdf", "en")
+    write_publications(data, tmp_path)
+    assert check_page.check_publications_page(tmp_path, data) == []
+    output["source_ids"] = [first["id"], "notice"]
+    assert (lead()["url"], lead()["language"]) == ("https://example.org/notice", "ko")
+    write_publications(data, tmp_path)
+    assert " · in Korean" in (tmp_path / "publications.html").read_text()
+    assert check_page.check_publications_page(tmp_path, data) == []
+    output["source_ids"] = [first["id"]]
+    assert lead()["url"] == first["url"]
+
+
 def test_publications_gate_accepts_edge_records(tmp_path):
     """The lead alone gives the kind, also where two credits share a date and a link; one work is "1 publication"."""
     data = joint_sample()

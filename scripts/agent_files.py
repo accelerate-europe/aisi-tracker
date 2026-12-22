@@ -477,7 +477,7 @@ def feed_publication_id(publication: dict) -> str:
 
 
 def publication_entry(row: dict) -> dict:
-    """A publication's feed entry, the same in every feed that lists it."""
+    """A publication's feed entry, in one form for both feeds. Its id is the same in both; name and link are the row's own."""
     esc = lambda text: html.escape(text, quote=True)  # noqa: E731
     title = row["title_en"] or row["title"]  # the English title as the page shows it; the original follows in the content
     original = f'<p>Original title: {esc(row["title"])}</p>' if row["title_en"] else ""
@@ -551,7 +551,7 @@ def feed_xml(published: dict) -> str:
 
 def publications_feed_xml(published: dict) -> str:
     """The Publications page's own feed: every work once, under its lead credit's id (display.publication_works), which is its id in
-    feed.xml too. It holds the whole list, so a work found late still reaches a reader who follows the feed."""
+    feed.xml too. It holds the whole list, so a work found late is in it, though dated by its publication, not by when it was found."""
     if __package__:
         from .display import publication_works
     else:

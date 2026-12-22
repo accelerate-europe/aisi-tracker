@@ -4551,14 +4551,19 @@ def check_publications_page(dist: Path, data: dict) -> list[str]:
     for row in expected_publications(data, window=False):
         credits[row["lineage"]].append(row)
     outputs = {(i["id"], o["lineage"]): o for i in data["institutes"] for o in i.get("outputs", [])}
+    sources = {source["id"]: source for source in data["sources"]}
     rows = Keyed(soup, "main .publication-row", "data-lineage")
     listed = [str(row.get("data-lineage")) for row in soup.select("main .publication-row")]
     if sorted(listed) != sorted(credits):
         errors.append(f"publications.html: must list each credited work once: {len(listed)} entries, {len(set(listed))} works, {len(credits)} expected")
     leads = {}
     for lineage, credited in credits.items():
-        # The earliest credit leads, on one date the author or publisher; min keeps the rows' own order beyond that.
-        leads[lineage] = min(credited, key=lambda c: (c["date"], outputs[c["institute_id"], c["lineage"]].get("attribution") == "named_contributor"))
+        # The earliest credit leads, on one date the author or publisher, then the institute's id.
+        lead = min(credited, key=lambda c: (c["date"], outputs[c["institute_id"], c["lineage"]].get("attribution") == "named_contributor", c["institute_id"]))
+        # Its link opens the work itself: its own document of the title shown, else its first own document, else the first source.
+        cited = [sources[sid] for sid in outputs[lead["institute_id"], lineage]["source_ids"]]
+        linked = min(cited, key=lambda s: (not (own := (s.get("output_role"), s.get("output_lineage")) == ("document", lineage)), not (own and s.get("title") == lead["title"])))
+        leads[lineage] = {**lead, "url": source_href(linked), "language": linked.get("language")}
     for lineage, credited in credits.items():
         row = rows.one(lineage)
         if row is None:
@@ -4568,6 +4573,8 @@ def check_publications_page(dist: Path, data: dict) -> list[str]:
             errors.append(f"publications.html: {lineage} must give the date, link and title of its leading credit")
         if lead["title_en"] and lead["title"] not in [p.get_text(strip=True) for p in row.select("p[data-title]")]:
             errors.append(f"publications.html: {lineage} lacks its original title")
+        if (" · in " in row.select_one(".publication-facts").get_text()) != ((lead["language"] or "en").split("-")[0] != "en"):
+            errors.append(f"publications.html: {lineage} must name the language of the document it links where that is not English")
         if sorted(str(row.get("data-institutes")).split()) != sorted(c["institute_id"] for c in credited) or row.get("data-kind") != outputs[lead["institute_id"], lineage]["type"]:
             errors.append(f"publications.html: {lineage} must name every institute it credits and its kind")
     dates = [str(t.get("datetime")) for t in soup.select("main .publication-row time")]
