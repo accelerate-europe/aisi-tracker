@@ -8754,6 +8754,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English, Finnish and Swedish, with the transport and communications ministry's front page (newest 2 November). Left for review: the government bill of 22 October for an AI regulatory sandbox run by Traficom, the leaders' meeting convened by Finland and Norway on 28 October with an expert process on frontier AI risks, and Finland's signing on 9 November of the Paris Call for AI Safety and Security, announced by the Finnish presidency on 10 November. The sandbox is still a proposal, and the corrected Finnish release gives 29 countries for the meeting where the initial text said 31. A ministerial call of 29 October for European independent evaluation capacity named no Finnish evaluator and was not taken as a candidate, and no institute or Network membership was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -8802,6 +8806,22 @@
             "fields": [
               "functions"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "fi",
+              "en"
+            ],
+            "places": [
+              "the statute database",
+              "the ministries' and agencies' sites",
+              "the government's publication archive",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -8813,7 +8833,13 @@
         "fi-president-frontier-ai-meeting-2026",
         "fi-he-270-2026",
         "fi-traficom-ai-agents-2026",
-        "fi-traficom-cyber-year-2025"
+        "fi-traficom-cyber-year-2025",
+        "fi-dvv-safe-ai-guide",
+        "fi-yvv-ai-recommendation-2025",
+        "fi-vtt-ai-security-2025",
+        "fi-tane-ai-equality-2025",
+        "fi-src-aidemoc-2024",
+        "fi-dpo-ai-guidance"
       ],
       "region": {
         "id": "150",
@@ -8833,25 +8859,53 @@
         "wikidata-jurisdiction-identifiers"
       ],
       "function_coverage": {
-        "date": "2026-12-15",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
             "bodies": [],
-            "searched": "Act 1377/2025 and bill HE 270/2026; the government's and the agencies' AI pages; searches for national AI model testing.",
+            "searched": "Act 1377/2025 and bill HE 270/2026; the agencies' AI pages; publications of the technical research centre VTT; searches for national AI model testing.",
             "source_ids": []
           },
           {
             "code": "evaluation_methods",
-            "bodies": [],
-            "searched": "Act 1377/2025; the agencies' AI pages and publications; searches for national AI test methods and benchmarks.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-1fc13b26a84b595992c16199099f4e1d",
+                "name": "Teknologian tutkimuskeskus VTT",
+                "name_en": "VTT Technical Research Centre of Finland",
+                "short": "VTT",
+                "website": "https://www.vttresearch.com/",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "fi-vtt-ai-security-2025"
+            ]
           },
           {
             "code": "research",
-            "bodies": [],
-            "searched": "The government's AI programmes; searches for national AI risk research.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-f59a9d6737745226899827eb88507d8b",
+                "name": "Strategisen tutkimuksen neuvosto",
+                "name_en": "Strategic Research Council",
+                "website": "https://www.aka.fi/en/strategic-research/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-b3dc64e80a245e398f41408d98e2bcb4",
+                "name": "Tasa-arvoasiain neuvottelukunta",
+                "name_en": "Council for Gender Equality",
+                "short": "TANE",
+                "website": "https://tane.fi/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "fi-src-aidemoc-2024",
+              "fi-tane-ai-equality-2025"
+            ]
           },
           {
             "code": "standards_guidance",
@@ -8868,10 +8922,27 @@
                 "name_en": "National Emergency Supply Agency",
                 "website": "https://www.huoltovarmuuskeskus.fi/en",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-8568d596508c577685db609f080f6ef0",
+                "body_id": "related_bodies-9ec8b098ed3656c5826ed643db278854",
+                "name": "Tietosuojavaltuutettu",
+                "name_en": "Data Protection Ombudsman",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-c520f654c71e534a86dba1f75b92ce4d",
+                "name": "Digi- ja väestötietovirasto",
+                "name_en": "Digital and Population Data Services Agency",
+                "short": "DVV",
+                "website": "https://dvv.fi/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "fi-traficom-ai-agents-2026"
+              "fi-traficom-ai-agents-2026",
+              "fi-dpo-ai-guidance",
+              "fi-dvv-safe-ai-guide"
             ]
           },
           {
@@ -8931,6 +9002,12 @@
                 "name": "Finanssivalvonta",
                 "name_en": "Financial Supervisory Authority",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-345f851fdcc25edea5788669a5235a67",
+                "name": "Tekoälyjärjestelmien valvonnan seuraamusmaksulautakunta",
+                "name_en": "Sanctions Board for the Supervision of AI Systems",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -8966,6 +9043,13 @@
                 "name": "Lääkealan turvallisuus- ja kehittämiskeskus (Fimea)",
                 "name_en": "Finnish Medicines Agency (Fimea)",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-2c59962e0a995643a452185f487c0a50",
+                "body_id": "related_bodies-eb6cf2c4cb3d5d8cbb4f6fd8030df070",
+                "name": "Turvallisuus- ja kemikaalivirasto (Tukes)",
+                "name_en": "Safety and Chemicals Agency (Tukes)",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -8975,7 +9059,7 @@
           {
             "code": "risk_monitoring",
             "bodies": [],
-            "searched": "Act 1377/2025; Traficom's cyber security reviews; searches for national AI risk or capability monitoring.",
+            "searched": "Act 1377/2025; Traficom's cyber security reviews, including its cyber security scenarios to 2035; searches for national AI risk or capability monitoring.",
             "source_ids": []
           },
           {
@@ -8994,9 +9078,18 @@
           },
           {
             "code": "policy_advice",
-            "bodies": [],
-            "searched": "The government's AI decisions and press releases; searches for national AI advisory bodies.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-1c3df9a4348f598a8d372c67e027c239",
+                "name": "Yhdenvertaisuusvaltuutettu",
+                "name_en": "Non-Discrimination Ombudsman",
+                "website": "https://yhdenvertaisuusvaltuutettu.fi/",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "fi-yvv-ai-recommendation-2025"
+            ]
           },
           {
             "code": "incident_response",
@@ -102875,6 +102968,59 @@
               "name"
             ]
           ]
+        },
+        {
+          "text": "jonka tehtävänä on määrätä tämän lain mukainen seuraamusmaksu toimivaltaisen markkinavalvontaviranomaisen esityksestä.",
+          "gloss": "whose task is to impose the penalty payment under this Act on the proposal of the competent market surveillance authority.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-345f851fdcc25edea5788669a5235a67"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "toimii tekoälyjärjestelmien valvonnan seuraamusmaksulautakunta (seuraamusmaksulautakunta)",
+              "kind": "definition",
+              "gloss": "a sanctions board for the supervision of AI systems ('the sanctions board') operates"
+            }
+          ]
+        },
+        {
+          "text": "Turvallisuus- ja kemikaaliviraston akkreditointiyksikön akkreditointipalvelu antaa akkreditointitodistuksen siitä, että vaatimustenmukaisuuden arviointilaitos täyttää tekoälyasetuksen 31 artiklassa säädetyt vaatimukset.",
+          "gloss": "The accreditation service of the Safety and Chemicals Agency's accreditation unit issues an accreditation certificate showing that a conformity assessment body meets the requirements of Article 31 of the AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-2c59962e0a995643a452185f487c0a50"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "FI",
@@ -173434,6 +173580,307 @@
               "text": "legistische Empfehlungen und der Austausch mit den zuständigen Ministerien",
               "kind": "definition",
               "gloss": "legislative recommendations and exchange with the ministries responsible"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi-vtt-ai-security-2025",
+      "url": "https://www.vttresearch.com/en/news-and-ideas/addressing-ai-security-risks-strategies-secure-solutions",
+      "title": "Addressing AI security risks: strategies for secure solutions",
+      "publisher": "VTT Technical Research Centre of Finland",
+      "type": "primary",
+      "published": "2025-04-03",
+      "language": "en",
+      "origin": "FI",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:02Z",
+        "sha256": "9b2f04de36e72b0a8b4e57e7df5f8511ebbbb3fbd409adf1297d54019374524a",
+        "text_sha256": "cd78ba62c35a117835836f60929346220756e0b4d73f9d45bc2fea4ff4312cf3",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "We develop comprehensive testing solutions and protocols tailored to evaluate the security and integrity of AI models",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-1fc13b26a84b595992c16199099f4e1d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "VTT offers valuable expertise for organisations looking to enhance the security and reliability of their AI systems.",
+              "kind": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi-src-aidemoc-2024",
+      "url": "https://tiedejatutkimus.fi/fi/results/funding/81894",
+      "title": "AI demokratian tukemisessa",
+      "title_en": "AI for reinforcing democracy",
+      "publisher": "Tiedejatutkimus.fi",
+      "type": "primary",
+      "published": "2024-11-18",
+      "language": "fi",
+      "origin": "FI",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:02Z",
+        "sha256": "e1f6f08f1d0cfec61b2b0a9108e4b7c8a7fcca6080b1fd8f1744dd5ef54f7794",
+        "text_sha256": "51999ffca020b1e7bd02dcbbd5e42553c912873feb3f28fd61adfc58f8f252db",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Hanke tutkii lisäksi tekoälystä seuraavia riskejä, kuten digitaalisia haavoittuvuuksia, disinformaation vaikutuksia sekä generatiivisen tekoälyn väärinkäyttöä.",
+          "gloss": "The project also studies risks arising from AI, such as digital vulnerabilities, the effects of disinformation and the misuse of generative AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-f59a9d6737745226899827eb88507d8b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Myönnetty rahoitus",
+              "kind": "heading",
+              "gloss": "Funding granted"
+            },
+            {
+              "text": "Päättäjä Strategisen tutkimuksen neuvosto",
+              "kind": "definition",
+              "gloss": "Decision-maker: Strategic Research Council"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi-tane-ai-equality-2025",
+      "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/8d79892c-fed0-4bf1-8577-e084ab104d2a/content",
+      "title": "Tekoäly ja sukupuolten tasa-arvo",
+      "title_en": "Artificial intelligence and gender equality",
+      "publisher": "Tasa-arvoasiain neuvottelukunta",
+      "type": "primary",
+      "published": "2025-04-22",
+      "language": "fi",
+      "origin": "FI",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:02Z",
+        "sha256": "708b882ef36cf53cc5a19c915740e2b46fc01f462a89926765d76763ceece475",
+        "text_sha256": "cf03139ec59c06a0b5796f92b34afcd185759a2f34228cfd6c65c4c7c164cba9",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Selvityksessä keskitytään tekoälyn käytön tuottamiin ja ylläpitämiin sukupuolisen syrjinnän muotoihin",
+          "gloss": "The study focuses on the forms of gender discrimination that the use of AI produces and maintains",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-b3dc64e80a245e398f41408d98e2bcb4"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Selvityksen ovat kirjoittaneet tasa-arvoasiain neuvottelukunnan toimeksiannosta",
+              "kind": "definition",
+              "gloss": "The study was written on behalf of the Council for Gender Equality by"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi-dpo-ai-guidance",
+      "url": "https://www.tietosuoja.fi/tietoa-ja-ohjeita/tekoalyjarjestelmat-ja-tietosuoja/",
+      "title": "Tietosuoja tekoälyjärjestelmien kehittämisessä ja käytössä",
+      "title_en": "Data protection in the development and use of AI systems",
+      "publisher": "Tietosuojavaltuutetun toimisto",
+      "type": "primary",
+      "language": "fi",
+      "origin": "FI",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:02Z",
+        "sha256": "ec08d49a89e8fa882f538b504203e503c74d35798281bea9048e414761cb3878",
+        "text_sha256": "55c7eb595e16629b7fe7904466e207db08a22c7b13d6b04be0de5a05dfca8180",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Ohjeet eivät ole tyhjentäviä, vaan tekoälyjärjestelmää kehittävän tai käyttöön ottavan organisaation on arvioitava lainsäädännöstä tulevat vaatimukset aina tapauskohtaisesti.",
+          "gloss": "The guidance is not exhaustive; an organisation developing or deploying an AI system must always assess the legal requirements case by case.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-8568d596508c577685db609f080f6ef0"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "jotka tekoälyjärjestelmien kehittämisessä ja käytössä on huomioitava",
+              "kind": "definition",
+              "gloss": "[This page describes the data protection requirements] to be taken into account when developing and using AI systems"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi-dvv-safe-ai-guide",
+      "url": "https://kehittajille.suomi.fi/palvelut/digiturva/tietoturva/tekoaly/turvallisen-tekoalykehittamisen-opas",
+      "title": "Turvallisen tekoälykehittämisen opas",
+      "title_en": "Guide to safe AI development",
+      "publisher": "Digi- ja väestötietovirasto",
+      "type": "primary",
+      "published": "2023-06",
+      "language": "fi",
+      "origin": "FI",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:04Z",
+        "sha256": "fe77adcf6cc5a62de94045626bbeca684f162fd380bb8547373930e3a100d809",
+        "text_sha256": "ea14009c0771aad1064253bfde3edd2ae80e8cb014b5a74079673edc69756bc6",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Opas on tarkoitettu kaikille tekoälystä kiinnostuneille, mutta erityisesti tekoälyhankkeiden vastuuhenkilöille, toteuttajille ja hankinnoista vastaaville.",
+          "gloss": "The guide is meant for everyone interested in AI, but especially for those who are responsible for AI projects, carry them out or are in charge of procurement.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c520f654c71e534a86dba1f75b92ce4d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Tekoälyhankkeita suunniteltaessa ja toteutettaessa tulee huomioida etukäteen kaikki tarpeelliset turvallisuusnäkökulmat",
+              "kind": "definition",
+              "gloss": "When AI projects are planned and carried out, all necessary safety aspects must be considered in advance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi-yvv-ai-recommendation-2025",
+      "url": "https://www.yhdenvertaisuusvaltuutettu.fi/app/uploads/sites/24/2026/10/Suositus-yhdenvertaisuuden-edistamisvelvoitteen-huomioimiseksi-tekoalyn-kayttoa-koskevassa-viranomaisohjauksessa-ja-tekoalystrategioissa-PDF.pdf",
+      "title": "Suositus yhdenvertaisuuden edistämisvelvoitteen huomioimiseksi tekoälyn käyttöä koskevassa viranomaisohjauksessa ja tekoälystrategioissa",
+      "title_en": "Recommendation on taking the duty to promote equality into account in official guidance on the use of AI and in AI strategies",
+      "publisher": "Yhdenvertaisuusvaltuutettu",
+      "type": "primary",
+      "published": "2025-12-11",
+      "language": "fi",
+      "origin": "FI",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:04Z",
+        "sha256": "adbca148cd3ba977248cefae1d80ad60e373b9705a426dd342e6c12ceb0639a0",
+        "text_sha256": "4f0ab6f2f5d96927d0eed15c021bdb3ed0edbc6b1a6c5bc58453394ecf925864",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Valtuutettu suosittaa, että yhdenvertaisuuden ja syrjimättömyyden turvaaminen otetaan keskeiseksi lähtökohdaksi kansallisissa tekoälystrategioissa ja toimintaohjelmissa.",
+          "gloss": "The Ombudsman recommends that safeguarding equality and non-discrimination be made a central starting point in national AI strategies and action plans.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1c3df9a4348f598a8d372c67e027c239"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Valtiovarainministeriö Liikenne- ja viestintäministeriö Opetus- ja kulttuuriministeriö",
+              "kind": "definition",
+              "gloss": "[The letter is addressed to:] Ministry of Finance, Ministry of Transport and Communications, Ministry of Education and Culture"
             }
           ]
         }
