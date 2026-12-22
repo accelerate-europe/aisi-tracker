@@ -82,8 +82,8 @@ function el(tag,className,text){return {tag,className:className||'',text:text||'
   appendChild(n){this.children.push(n);return n;},insertBefore(n,before){this.children.splice(this.children.indexOf(before),0,n);},
   get firstChild(){return this.children[0];},get lastChild(){return this.children[this.children.length-1];}};}
 let STATE_PAGES=false;
-const document={createTextNode:text=>el('text','',text)}, S={}, m={repository:'r'}, j={id:'XX',name:'Example'};
-const correctionLink=()=>el('a','correction','Suggest a correction'), anchor=id=>'#c-'+id.toLowerCase(), FUND_DETAIL={budget:'Budget records',staff:'Staff records'};
+const document={createTextNode:text=>el('text','',text)}, S={}, m={repository:'r'}, j={id:'XX',name:'Example',page_path:'state/xx.html'};
+const correctionLink=()=>el('a','correction','Suggest a correction'), PAGES_LISTED=true, pageLink=(j,cls)=>{const a=el('a',cls,j.name+' page');a.href=j.page_path;return a;}, FUND_DETAIL={budget:'Budget records',staff:'Staff records'};
 const funding=[
   {id:'own',coverage:'whole_institute',commitment:'adopted',amount:100},
   {id:'component',coverage:'component',commitment:'adopted',amount:50,description:'Shared computing programme'},
@@ -123,12 +123,12 @@ assert.equal(componentLine(stateOwn.children.find(n=>n.dataset.recordId==='compo
 const all=node=>[node,...node.children.flatMap(all)];
 assert.ok(!all(budget).some(n=>/staffing-note|fund-staff-summary/.test(n.className)));
 assert.equal(staffBody.children.find(n=>n.className.split(' ').includes('staffing-note')).text,'Staff are seconded.');
-// Each ends with its own sources, the correction link and the link to the state's card.
+// Each ends with its own sources, the correction link and the link to the state's page.
 for (const [body,order] of [[budget,'own-source'],[staffBody,'staff-source']]) {
   assert.deepEqual(body.children.slice(-3).map(n=>n.className.split(' ')[0]),['srcs','correction','fund-all-records']);
   assert.equal(body.children.find(n=>n.className==='srcs').text,order);
   const links=body.children[body.children.length-1].children.filter(n=>n.tag==='a').map(n=>[n.text,n.href]);
-  assert.deepEqual(links,[[body===budget?'Staff records':'Budget records',(body===budget?'#fund-staff-detail-':'#fund-budget-detail-')+'inst'],['Example card','#c-xx']]);
+  assert.deepEqual(links,[[body===budget?'Staff records':'Budget records',(body===budget?'#fund-staff-detail-':'#fund-budget-detail-')+'inst'],['Example page','state/xx.html']]);
 }
 assert.ok(all(staffBody).some(n=>n.text.trim()==='Staffing qualification'));  // notes open with a space that collapses at the block's start
 assert.ok(all(staffBody).some(n=>n.text==='target 50'));

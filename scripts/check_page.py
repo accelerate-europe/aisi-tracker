@@ -1091,10 +1091,8 @@ def mapless_controls(page, failed: bool) -> list[str]:
     except Exception:  # noqa: BLE001 - the Playwright timeout
         errors.append("the saved map drawing is gone")
     page.locator("#map-search").fill("ger")
-    page.locator("#map-search").press("Enter")
-    if page.locator("#record-name .head-state").text_content() != "Germany":
-        errors.append("search does not open Germany's record")
-    page.locator("#record .record-close").click()
+    if wrong := leads_to(page, lambda: page.locator("#map-search").press("Enter"), "DE"):
+        errors.append(f"search for Germany {wrong}")
     page.locator('#worldmap svg.map-wide .tgt[data-j="FR"]').dispatch_event("click")
     if not page.locator("#record").is_visible() or page.locator("#record-name .head-state").text_content() != "France":
         errors.append("a dot on the saved map does not open France's record")
@@ -2874,6 +2872,53 @@ LIST_REGIONS = ("Europe", "Americas", "Asia", "Oceania", "Africa")
 MOVING_STATUSES = ("planned", "proposed", "exploring")
 
 
+def state_href(jid: str) -> str:
+    """Where a state's name leads on the main page (principle State names; owner, 22 Dec 2026): its own page, or, while the
+    state pages are unlisted, its row in the table of all states."""
+    return state_page(jid) if state_pages_listed() else f"#w-{jid.lower()}"
+
+
+def leads_to(page, act, jid: str) -> str | None:
+    """Do act(), which should follow a state's name, and say what went wrong, if anything. The page's own answer to the
+    navigation is held back (204), so the tested page stays as it is."""
+    want = state_href(jid)
+    if want.startswith("#"):
+        from playwright.sync_api import TimeoutError as PlaywrightTimeout
+
+        # Choosing the address in force again must arrive too; an earlier arrival's mark goes first, so only a new one counts.
+        page.evaluate("""want => { history.replaceState(null, '', want); document.querySelectorAll('tr.arrived').forEach(r => r.classList.remove('arrived')); }""", want)
+        act()
+        try:  # a click on the same address arrives in a later task
+            page.wait_for_function("id => document.activeElement?.id === id && document.activeElement.classList.contains('arrived')", arg=want[1:], timeout=2000)
+        except PlaywrightTimeout:
+            return f"does not arrive at {want}"
+        got = page.evaluate("location.hash")
+        page.evaluate("history.replaceState(null, '', location.pathname)")
+        return None if got == want else f"leads to {got!r}, expected {want!r}"
+    asked = []
+
+    def held(route):
+        asked.append(urlsplit(route.request.url).path)
+        route.fulfill(status=204)
+
+    page.route("**/state/*.html", held)
+    try:
+        act()
+        for _ in range(40):
+            if asked:
+                break
+            page.wait_for_timeout(50)
+    finally:
+        page.unroute("**/state/*.html", held)
+    return None if len(asked) == 1 and asked[0].endswith("/" + want) else f"leads to {asked}, expected {want!r}"
+
+
+def open_record(page, jid: str) -> None:
+    """Open a state's record as a click on its dot in the map in view does."""
+    page.evaluate("""j => [...document.querySelectorAll('#worldmap svg')].find(n => n.getClientRects().length)
+      .querySelector('.tgt[data-j="' + j + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))""", jid)
+
+
 def region_map_pool(data: dict, region: str) -> list[dict]:
     """States on a region's map: the counted pool, plus for Europe the European states (UN M49) outside the 32, listed apart and never counted (owner, 5 Nov 2026)."""
     extra = [j for j in data["jurisdictions"] if region == "Europe" and j["kind"] != "supranational" and not j["europe_scope"] and (j.get("region") or {}).get("name") == "Europe"]
@@ -3098,7 +3143,7 @@ def check_funding_focus(soup, data: dict) -> list[str]:
         ordered = len(classes) == 3 and "srcs" in classes[0] and "correction" in classes[1] and "fund-all-records" in classes[2]
         other_chart = "staff" if chart == "budget" else "budget"
         links = [(a.get("href"), a.get_text(strip=True)) for a in kids[-1].select("a")] if kids else []
-        wanted = [(f"#fund-{other_chart}-detail-{institute['id']}", FOLD_LABELS[other_chart]), ("#c-" + jid.lower(), jurisdictions[jid]["name"] + " card")]
+        wanted = [(f"#fund-{other_chart}-detail-{institute['id']}", FOLD_LABELS[other_chart]), *([(state_page(jid), jurisdictions[jid]["name"] + " page")] if state_pages_listed() else [])]
         if not ordered or links != wanted:
             errors.append(f"{jid}: {chart} records fold must end with its sources, the correction link and the links {wanted}, got {links}")
     return errors
@@ -3692,7 +3737,6 @@ def check_access_groups(soup, data: dict) -> list[str]:
     """Testing and access: group membership, order, marks, links and counterpart or testing text, each from aisi.json here."""
     errors, status_order = [], ("established", "planned", "proposed", "exploring", "none_identified")
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
-    ids = {str(node["id"]) for node in soup.select("[id]")}
     blocks = soup.select("#access .group-block")
     wanted = [key for key in ACCESS_GROUPS if any(access_group(i) == key for i in data["institutes"])]
     if [b.get("data-group") for b in blocks] != wanted:
@@ -3730,8 +3774,8 @@ def check_access_groups(soup, data: dict) -> list[str]:
         for li, institute in zip(rows, members):
             jid = institute["jurisdiction_id"]
             link = li.select_one("a")
-            if not link or link.get_text(strip=True) != jurisdictions[jid]["name"] or link.get("href") != f"#c-{jid.lower()}" or link["href"][1:] not in ids:
-                errors.append(f"access group {key}: {jid} is not a link to its card")
+            if not link or link.get_text(strip=True) != jurisdictions[jid]["name"] or link.get("href") != state_href(jid):
+                errors.append(f"access group {key}: {jid} is not a link to its state page")
             note = copy.copy(li.select_one(".group-note"))
             if note is None:
                 errors.append(f"access group {key}: {jid} has no note")
@@ -3921,7 +3965,6 @@ def check_setup_groups(soup, data: dict) -> list[str]:
     if [b.get("data-form") for b in blocks] != order[1:] + order[:1] or len(soup.select("#setup .group-block")) != len(order):
         return errors + [f"set-up groups {[b.get('data-form') for b in blocks]} (short column, then long), expected {order[1:] + order[:1]}"]
     blocks = [blocks[-1]] + blocks[:-1]  # back to size order
-    by_id = Keyed(soup, "[id]", "id")
     leadership = expected_leadership(data) if any(i.get("national_partners") for i in data["institutes"]) else {}
     for block, form in zip(blocks, order):
         # Squares and list alike by status on the ladder, then name (principle: Groups).
@@ -3935,8 +3978,8 @@ def check_setup_groups(soup, data: dict) -> list[str]:
         for li, inst in zip(rows, members):
             jid = inst["jurisdiction_id"]
             link = li.select_one("a")
-            if not link or link.get("href") != f"#c-{jid.lower()}" or not by_id.one(f"c-{jid.lower()}"):
-                errors.append(f"set-up group {form}: {jid} is not a link to its card")
+            if not link or link.get("href") != state_href(jid):
+                errors.append(f"set-up group {form}: {jid} is not a link to its state page")
             note = copy.copy(li.select_one(".group-note"))
             cites = [{a.get("data-source-id") for a in c.select("a.cn")} for c in note.select(".cites")] if note else []
             for c in note.select(".cites") if note else []:
@@ -5582,20 +5625,13 @@ def check_source_footers(page) -> list[str]:
       const folds = [...document.querySelectorAll('.card details.srcs')];
       if (!folds.length) errors.push('source footers missing');
       if (!document.querySelector('.card details.srcs > .source-after .correction')) errors.push('no correction link after a source list');
-      const isMapReturn = (n, control) => n.matches('a.back-map[href="#map"]') && n.textContent.trim() === '↑ Back to map'
-        && n.closest('.card').matches('.arrived[data-from-panel="1"]') && n.parentElement === control.parentElement
-        && n === n.parentElement.firstElementChild && n.nextElementSibling === control;
-      document.querySelectorAll('.card .back-map').forEach(a => {
-        const card = a.closest('.card'), control = card.querySelector('.foot > details.srcs, .foot > .source-footer-line');
-        if (!control || !isMapReturn(a, control) || card.querySelectorAll('.back-map').length !== 1) errors.push('Back to map is not the single return link before Sources');
-      });
       folds.forEach(fold => {
         const summary = fold.querySelector(':scope > summary'), foot = fold.closest('.foot');
         const count = summary?.querySelector('.source-count'), list = fold.querySelector(':scope > ol');
         if (!foot || !summary || !list || !count || count.textContent !== `${list.children.length} ${list.children.length === 1 ? 'source' : 'sources'} on this card`) {
           errors.push('source footer lost its count or list'); return;
         }
-        if ([...foot.children].some(n => n !== fold && !isMapReturn(n, fold) && !n.matches('.state-dl'))) errors.push('collapsed source footer holds more than Sources, its map return and the record download');
+        if ([...foot.children].some(n => n !== fold && !n.matches('.state-dl'))) errors.push('collapsed source footer holds more than Sources and the record download');
         if (!visible(summary)) return; // A mini card may itself be closed.
         const r = summary.getBoundingClientRect();
         if (summary.scrollWidth > summary.clientWidth + 1 || r.right > foot.getBoundingClientRect().right + 1) errors.push('source footer overflows');
@@ -6500,11 +6536,8 @@ def check_arrival_tint_width(browser, base_url: str) -> list[str]:
                 if abs(got["box"] - got["text"]) > 2:
                     errors.append(f"arrival {width}: the tint on {got['tag'].lower()}#{got['id']} is {got['box']:.0f}px wide, its text {got['text']:.0f}px (the tint hugs the text)")
             # The map record's name takes focus when a record opens (the same tint): the United Kingdom's, by its record ID.
-            picks = page.locator('.pick[data-pick="GB"]')
-            if picks.count() != 1:
-                errors.append(f"arrival {width}: expected one map list entry for GB, found {picks.count()}")
-                continue
-            picks.click()
+            map_ready(page)
+            open_record(page, "GB")
             settle(page, "document.activeElement && document.activeElement.id === 'record-name'")
             got = page.evaluate(ARRIVAL_BOX_JS)
             if got:
@@ -7915,13 +7948,16 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
         box = page.locator("#map-search")
         box.fill("ger")
         page.locator("#map-search-0").dispatch_event("mousedown")
-        if not page.evaluate("document.getElementById('record').hidden"):
+        if not page.locator("#map-search-0").is_visible():
             errors.append(f"{width}px: pressing a search suggestion opens it before the click")
             box.fill("ger")
-        page.locator("#map-search-0").click()
+        if wrong := leads_to(page, lambda: page.locator("#map-search-0").click(), "DE"):
+            errors.append(f"{width}px: the search suggestion for Germany {wrong}")
+        map_ready(page)
+        open_record(page, "DE")
         got = page.evaluate("() => { const a = document.activeElement, r = a.getBoundingClientRect(), nav = document.querySelector('.secnav').getBoundingClientRect(); return [a.id, a.querySelector('.head-state')?.textContent, r.top >= nav.bottom - 1 && r.bottom <= innerHeight]; }")
         if got != ["record-name", "Germany", True]:
-            errors.append(f"{width}px: a search pick does not focus the record heading in view below the bar ({got})")
+            errors.append(f"{width}px: a click on the map does not focus the record heading in view below the bar ({got})")
         if width == 390:  # the list below the map: a control partly under the sticky bar comes out from under it when focused
             page.locator("#record .record-close").click()
             for selector in ('#regions .region-head[data-region="Asia"]', "#region-rows-europe .pick"):
@@ -8741,7 +8777,7 @@ def check_map_highlights(browser, base_url: str, data: dict) -> list[str]:
     """Principle Map, highlight (owner, 4 Dec 2026): every state's hover and selection highlight in every view, in the wide
     drawing (1280px) and the phone drawing (390px), meets map_highlight_errors. The geometry does not depend on the theme."""
     errors, states = [], {j["id"]: j for j in data["jurisdictions"]}
-    # A state without a dot in the World view (None identified), chosen through the map's search: outline and caption.
+    # A state without a dot in the World view (None identified), chosen by a click on its country: outline and caption.
     dotless = next(j for j in sorted(data["jurisdictions"], key=lambda j: j["id"]) if j["kind"] == "state" and j["status"] == "none_identified")
     for width in (1280, 390):
         page = themed_page(browser, "light", viewport={"width": width, "height": 1000})
@@ -8756,9 +8792,8 @@ def check_map_highlights(browser, base_url: str, data: dict) -> list[str]:
                 if region == "Europe":
                     errors.extend(steady_moved_name(page, f"{region} at {width}px"))
                 if region == "World":
-                    page.locator("#map-search").fill(dotless["name"])
-                    page.locator("#map-search").press("ArrowDown")
-                    page.locator("#map-search").press("Enter")
+                    page.evaluate("""j => [...document.querySelectorAll('#worldmap svg')].find(n => n.getClientRects().length)
+                      .querySelector('.land-in[data-j="' + j + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))""", dotless["id"])
                     page.wait_for_timeout(50)
                     case = page.evaluate(HIGHLIGHT_CASES_JS, "read")["cases"][0][1]
                     where = f"map highlight World at {width}px select {dotless['id']} (no dot)"
@@ -8769,7 +8804,7 @@ def check_map_highlights(browser, base_url: str, data: dict) -> list[str]:
                         page.locator("#record .record-close").click()
                     if view_region := page.locator('#region-chips button[aria-pressed="true"]').get_attribute("data-region"):
                         if view_region != "World":
-                            errors.append(f"{where}: the search left the World view for {view_region}")
+                            errors.append(f"{where}: the click left the World view for {view_region}")
         finally:
             page.close()
     return errors
@@ -8807,7 +8842,7 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     """The first screen against an independent oracle from aisi.json: per region the headline, the open accordion
     group and its institute rows, the others' name lines, one dot per state on or near its own country with its
     status mark; World by default; region chips move to their view; the list's World view row shows only outside World; the EU's merged border; search by keyboard; the record
-    beside the map with its one link down (card or table row). Without theme_invariant (the dark passes) only the
+    beside the map, opened only there, with its one link to the state's page; names in the list, search and palette lead to that page. Without theme_invariant (the dark passes) only the
     World view on load and its dots: the rest (region switches, dot clicks, the EU border, search, records, other
     widths) reads text, classes, focus and geometry, which do not depend on the theme; it ends where the full run
     ends (Europe selected, at the top) for the steps that follow."""
@@ -9007,33 +9042,31 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
         page.set_viewport_size(size)
         page.evaluate("scrollTo(0, 0)")
 
-    # The EU: listed under Europe; selecting it draws the merged outer border of the member states.
+    # The EU: listed under Europe, without a dot; pointing at its row draws the merged outer border of the member states.
     eu = next(j for j in data["jurisdictions"] if j["kind"] == "supranational")
     eu_row = page.locator(f'#regions .region-rows .pick[data-pick="{eu["id"]}"]')
     if not eu_row.count():
         return errors + ["first screen: the EU AI Office is not listed under Europe"]
-    eu_row.click()
+    eu_row.hover()
     members = [j["id"] for j in data["jurisdictions"] if j.get("eu_member")]
     # One outline: as wide as the union, with fewer rings than the member countries drawn separately (inner borders dropped).
     border = page.evaluate("""ids => { const svg = [...document.querySelectorAll('#worldmap svg')].find(n => n.getClientRects().length), rings = p => (p.getAttribute('d').match(/M/g) || []).length;
-      const p = svg.querySelector('.hl-sel .hl-shape'); if (!p) return null;
+      const p = svg.querySelector('.hl-temp .hl-shape'); if (!p) return null;
       return [p.getBBox().width / svg.viewBox.baseVal.width, rings(p), ids.reduce((n, id) => n + rings(svg.querySelector('.land-in[data-j="' + id + '"]')), 0)]; }""", members)
     if not border or border[0] < 0.3 or border[1] >= border[2]:
-        errors.append(f"first screen: selecting the EU does not draw the merged EU border ({border})")
-    if page.locator("#record-name .head-state").text_content() != eu["name"] or page.evaluate("document.activeElement && document.activeElement.id") != "record-name":
-        errors.append("first screen: the EU row does not open its record with focus on it")
-    page.keyboard.press("Escape")
-    if page.locator("#record").is_visible():
-        errors.append("first screen: Escape does not close the record")
-    elif page.evaluate("document.activeElement && document.activeElement.dataset.pick") != eu["id"]:
-        errors.append("first screen: closing the record does not return focus to the row that opened it")
-    # A record opened from another region's names line: that region opens, so focus falls back to the state's row.
+        errors.append(f"first screen: pointing at the EU row does not draw the merged EU border ({border})")
+    page.mouse.move(0, 0)
+    # Principle State names (owner, 22 Dec 2026): a name in the list leads to the state's page; only the map opens the record.
+    links = page.evaluate("() => [...document.querySelectorAll('#regions [data-pick]')].map(a => [a.dataset.pick, a.tagName, a.getAttribute('href')])")
+    if wrong := [link for link in links if link[1:] != ["A", state_href(link[0])]]:
+        errors.append(f"first screen: names in the list beside the map do not lead to their state's page: {wrong[:5]}")
     far = expected_region_rows(data, "Asia")[0]
-    page.locator(f'#regions .region[data-region="Asia"] .region-brief [data-pick="{far}"]').click()
-    page.keyboard.press("Escape")
-    if page.evaluate("document.activeElement.dataset.pick || document.activeElement.tagName") != far:
-        errors.append("first screen: closing a record opened from another region's names line leaves focus nowhere")
-    head("Europe")
+    for pick, jid in ((eu_row, eu["id"]), (page.locator(f'#regions .region[data-region="Asia"] .region-brief [data-pick="{far}"]'), far)):
+        if wrong := leads_to(page, pick.click, jid):
+            errors.append(f"first screen: {jid} in the list {wrong}")
+    if page.locator("#record").is_visible():
+        errors.append("first screen: a name in the list opens the record")
+    page.mouse.move(0, 0)
 
     # Search: own listbox, keyboard, status mark and region per option, empty state.
     box = page.locator("#map-search")
@@ -9056,18 +9089,33 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     box.press("ArrowUp")
     if box.get_attribute("aria-activedescendant") != "map-search-0":
         errors.append("search: ArrowUp does not move the active option back")
-    box.press("Enter")
-    if page.locator("#record-name .head-state").text_content() != "Germany" or page.locator("#map-search-list").is_visible() or box.get_attribute("aria-expanded") != "false":
-        errors.append("search: Enter does not open the active option's record and close the list")
+    de = next(j for j in data["jurisdictions"] if j["name"] == "Germany")
+    if wrong := leads_to(page, lambda: box.press("Enter"), de["id"]):
+        errors.append(f"search: Enter on Germany {wrong}")
+    if page.locator("#map-search-list").is_visible() or box.get_attribute("aria-expanded") != "false" or page.locator("#record").is_visible():
+        errors.append("search: Enter does not close the list, or opens the record")
+    page.keyboard.press("Control+k")
+    page.locator("#palette-q").fill("germany")
+    if wrong := leads_to(page, lambda: page.locator("#palette-q").press("Enter"), de["id"]):
+        errors.append(f"palette: Enter on Germany {wrong}")
+    if page.evaluate("document.getElementById('palette').open"):
+        page.keyboard.press("Escape")
+    # By keyboard: Enter on a dot opens its record, Escape closes it and gives the dot its focus back.
+    page.evaluate("""j => [...document.querySelectorAll('#worldmap svg')].find(n => n.getClientRects().length).querySelector('.tgt[data-j="' + j + '"]').focus()""", de["id"])
+    page.keyboard.press("Enter")
+    if not page.locator("#record").is_visible():
+        errors.append("record: Enter on Germany's dot does not open its record")
+    page.keyboard.press("Escape")
+    if page.locator("#record").is_visible():
+        errors.append("record: Escape does not close the record")
+    elif page.evaluate("document.activeElement?.matches('.tgt') ? document.activeElement.dataset.j : null") != de["id"]:
+        errors.append("record: closing the record does not return focus to the dot that opened it")
+    open_record(page, de["id"])
     if page.locator("#record-name .head-state").text_content() != "Germany":
         # The record steps below assume Germany's record; with another one open they would fail on something else
-        # (a citation that is not there) and hide the search errors above, so the search errors are the result.
-        return errors + [f"search: 'ger' then Enter opened {page.locator('#record-name').text_content()!r}, not Germany; later first-screen steps skipped"]
-    de = next(j for j in data["jurisdictions"] if j["name"] == "Germany")
-    link = page.locator("#record .record-more")
-    if (link.text_content() or "").strip() != "Card below ↓" or link.get_attribute("href") != f"#c-{de['id'].lower()}":
-        errors.append(f"record: Germany's link down reads {link.text_content()!r} to {link.get_attribute('href')!r}")
-    own = page.locator("#record .record-links > a.record-page")
+        # (a citation that is not there) and hide the errors above, so those are the result.
+        return errors + [f"record: Germany's dot opened {page.locator('#record-name').text_content()!r}; later first-screen steps skipped"]
+    own = page.locator("#record .record-links > a")
     public = state_pages_listed()
     if not public and own.count():
         errors.append("record: Germany's record links to its state page while the state pages are unlisted")
@@ -9095,28 +9143,24 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
         errors.append("search: Escape does not close the suggestions")
     box.fill("")
 
-    # A state without a card: its link goes to its row in the table, filtered to it.
+    # A shared #w- address goes to the state's row in the table, filtered to it.
     nocard = sorted((j for j in data["jurisdictions"] if j["kind"] != "supranational" and not j["europe_scope"] and j["status"] == "none_identified"), key=lambda j: j["name"])[0]
-    box.fill(nocard["name"])
-    box.press("Enter")
-    more = page.locator("#record .record-more")
-    own = page.locator("#record .record-links > a.record-page")
-    if (more.text_content() or "").strip() != "Table row below ↓" or (own.count() != 0 if not public else (own.text_content() or "").strip() != f"{nocard['name']} page"):
-        errors.append(f"record: {nocard['id']} (no card) offers {more.text_content()!r}, not 'Table row below ↓' and {'its page link' if public else 'no page link'}")
-    more.click()
+    page.evaluate("j => { location.hash = 'w-' + j.toLowerCase(); }", nocard["id"])
     page.wait_for_timeout(100)
     if not page.locator(f'#world-rows tr[data-j="{nocard["id"]}"]').is_visible() or not page.evaluate("() => { const r = document.querySelector('#world-scroll').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }"):
-        errors.append(f"record: the table link does not bring {nocard['id']}'s row into view")
+        errors.append(f"table: #w-{nocard['id'].lower()} does not bring its row into view")
     # Arrival (sweep finding 25): the row itself takes focus and the tint, not a link inside it.
     got = page.evaluate("() => { const a = document.activeElement; return [a.tagName, a.dataset.j || '', a.classList.contains('arrived')]; }")
     if got != ["TR", nocard["id"], True]:
-        errors.append(f"record: the table link does not move focus to {nocard['id']}'s row (focus: {got})")
+        errors.append(f"table: #w-{nocard['id'].lower()} does not move focus to its row (focus: {got})")
     page.fill("#world-filter", "")
     # The tint lasts while the row is the target: a redrawn table (here the cleared filter) leaves no row tinted.
     if page.evaluate("() => document.querySelectorAll('#world-rows tr.arrived').length"):
-        errors.append("record: the arrived row keeps its tint after the table is drawn again")
+        errors.append("table: the arrived row keeps its tint after the table is drawn again")
     page.select_option("#world-status", "pos")
+    page.evaluate("history.replaceState(null, '', location.pathname)")
     page.evaluate("scrollTo(0, 0)")
+    open_record(page, de["id"])
     page.locator("#record .record-close").click()
     if page.locator("#record").is_visible():
         errors.append("record: the close button does not close it")
@@ -12066,8 +12110,8 @@ def check_budget_output(html, data, expected=None):
                 errors.append(f"{jid}: funding Budget comparison loses its selected amount or qualifiers")
         else:
             link = inline.select_one(":scope > a") if inline else None
-            if inline is None or inline.get("data-j") != jid or link is None or link.get("href") != "#c-" + jid.lower():
-                errors.append(f"{jid}: funding Budget names line must link to its state card")
+            if inline is None or inline.get("data-j") != jid or link is None or link.get("href") != state_href(jid):
+                errors.append(f"{jid}: funding Budget names line must link to its state page")
             if wanted is not None and inline and not inline.find_parent(class_="fund-other-line"):
                 errors.append(f"{jid}: funding Budget with an unscaled amount must be Not compared")
             if wanted is None and inline and not inline.find_parent(class_="fund-missing-line"):
@@ -12180,9 +12224,9 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
                 state = next((j["name"] for j in data["jurisdictions"] if inst and j["id"] == inst["jurisdiction_id"]), None)
                 links = name.select(":scope > a[href]")
                 if (not inst or name.get("data-j") != inst["jurisdiction_id"] or not state or len(links) != 1
-                        or len(name.find_all(True)) != 1 or links[0].get("href") != "#c-" + inst["jurisdiction_id"].lower()
+                        or len(name.find_all(True)) != 1 or links[0].get("href") != state_href(inst["jurisdiction_id"])
                         or links[0].get_text() != state or name.contents[0] is not links[0]):
-                    errors.append(f"funding {kind}: linked name must retain its institute identity and state name and target its card")
+                    errors.append(f"funding {kind}: linked name must retain its institute identity and state name and target its state page")
                     continue
                 suffix = name.get_text()[len(state):]
                 if suffix and (label == "Not published: " or not re.fullmatch(r" \([^()]+\)", suffix)):
@@ -12769,11 +12813,11 @@ def check_funding_layout_states(page) -> list[str]:
                 page.keyboard.press("Escape")
         errors += check_hit_targets(page, '#fund-rows')
         errors += funding_coverage_errors(closed["coverage"], checked_page_data(page))
-        link_errors = page.locator('.fund-name').evaluate_all("""names => names.flatMap(name => {
-          const links=name.querySelectorAll(':scope > a[href]'), expected='#c-'+name.dataset.j.toLowerCase();
-          return links.length===1 && links[0].getAttribute('href')===expected && document.querySelector(expected)
-            && links[0].getClientRects().length && !name.closest('[hidden]') ? [] : ['funding: each inline name needs a visible link to its existing state card'];
-        })""")
+        link_errors = page.locator('.fund-name').evaluate_all("""(names, expected) => names.flatMap(name => {
+          const links=name.querySelectorAll(':scope > a[href]');
+          return links.length===1 && links[0].getAttribute('href')===expected[name.dataset.j]
+            && links[0].getClientRects().length && !name.closest('[hidden]') ? [] : ['funding: each inline name needs a visible link to its state page'];
+        })""", {j["id"]: state_href(j["id"]) for j in checked_page_data(page)["jurisdictions"]})
         errors += link_errors
         selectors = [f'.fund-list[data-kind="{kind}"] .fund-row' for kind in ("budget", "staff")]
         for selector in selectors:
@@ -12932,15 +12976,19 @@ def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
     try:
         hydrated(page, base_url)
         news_rows = BeautifulSoup(page.locator("#development-list").inner_html(), "html.parser").select(".development-row")
-        for state in data["jurisdictions"]:
+        map_ready(page)
+        shown_region = {j["id"]: region for region in LIST_REGIONS for j in region_map_pool(data, region)}  # the EU has no dot, so no record
+        for state in sorted((j for j in data["jurisdictions"] if j["id"] in shown_region), key=lambda j: LIST_REGIONS.index(shown_region[j["id"]])):
             group = state.get("display", {}).get("latest_development")
             if not group:
                 continue
-            search = page.locator("#map-search")
-            search.fill(state["name"])
-            search.press("Enter")
+            region = shown_region[state["id"]]
+            if page.locator("#headline").get_attribute("data-region") != region:
+                page.locator(f'#region-chips button[data-region="{region}"]').click()
+                map_ready(page)
+            open_record(page, state["id"])
             if page.locator("#record").get_attribute("data-j") != state["id"]:
-                errors.append(f"Latest/Developments {state['id']}: search opened a different record")
+                errors.append(f"Latest/Developments {state['id']}: its dot opened a different record")
                 continue
             record = BeautifulSoup(page.locator("#record").inner_html(), "html.parser")
             latest = next((dt.find_next_sibling("dd") for dt in record.select(".record-rows dt") if dt.get_text() == "Latest"), None)
@@ -14616,8 +14664,9 @@ def functions_structure(html: str, data: dict) -> list[str]:
     for row, institute in zip(rows, institutes):
         place = states[institute["jurisdiction_id"]]["name"]
         header = row.select_one('th[scope="row"]')
-        heading = header.select_one('abbr.g[tabindex="0"]') if header else None
+        heading = header.select_one('a.g[href]') if header else None
         need(header and header.get_text() == place and heading and tip_of(heading) == function_display_name(institute), f"{institute['id']}: row name/institute tip or count differs")
+        need(heading and heading["href"] == state_href(institute["jurisdiction_id"]), f"{institute['id']}: row name does not lead to its state page")
         need(not heading or not FN_STATUS_WORD.search(tip_of(heading)), f"{institute['id']}: status word in row tip")
         preceding = row.find_previous_sibling("tr", class_="fn-group")
         block_name = FN_BLOCKS[states[institute["jurisdiction_id"]]["status"]]

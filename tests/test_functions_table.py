@@ -66,14 +66,14 @@ def functions():
     <th scope="col" data-code="incidents"><abbr class="g" tabindex="0" aria-description="Incidents: Responds.">Incidents</abbr></th><td class="fn-pad" aria-hidden="true"></td>
     </tr></thead>
     <tbody><tr class="fn-group"><th scope="rowgroup">Established</th><td class="fn-column fn-group-first" data-code="testing" aria-hidden="true"></td><td class="fn-column" data-code="research" aria-hidden="true"></td><td class="fn-column fn-group-start" data-code="advice" aria-hidden="true"></td><td class="fn-column" data-code="foresight" aria-hidden="true"></td><td class="fn-column" data-code="incidents" aria-hidden="true"></td><td class="fn-pad" aria-hidden="true"></td></tr>
-    <tr data-institute="z"><th scope="row"><abbr class="g" tabindex="0" aria-description="Zulu Institute">Zulu</abbr></th>
+    <tr data-institute="z"><th scope="row"><a class="g" tabindex="0" aria-description="Zulu Institute" href="{Z}">Zulu</a></th>
     <td data-code="testing" data-value="activity"><button type="button" class="fn-cell" aria-label="Zulu, Testing: Active" aria-expanded="false" aria-controls="detail-z"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
     <td data-code="research" data-value="not_found"><span class="vh">not found</span></td>
     <td data-code="advice" data-value="mandate" class="fn-group-start"><button type="button" class="fn-cell" aria-label="Zulu, Advice: Assigned" aria-expanded="false" aria-controls="detail-z"><span class="fn-mark fn-mandate" aria-hidden="true"></span></button></td>
     <td data-code="foresight" data-value="not_found"><span class="vh">not found</span></td>
     <td data-code="incidents" data-value="not_found"><span class="vh">not found</span></td><td class="fn-pad" aria-hidden="true"></td></tr>
     </tbody><tbody><tr class="fn-group"><th scope="rowgroup">Proposed</th><td class="fn-column fn-group-first" data-code="testing" aria-hidden="true"></td><td class="fn-column" data-code="research" aria-hidden="true"></td><td class="fn-column fn-group-start" data-code="advice" aria-hidden="true"></td><td class="fn-column" data-code="foresight" aria-hidden="true"></td><td class="fn-column" data-code="incidents" aria-hidden="true"></td><td class="fn-pad" aria-hidden="true"></td></tr>
-    <tr data-institute="a"><th scope="row"><abbr class="g" tabindex="0" aria-description="Alpha Institute">Alpha</abbr></th>
+    <tr data-institute="a"><th scope="row"><a class="g" tabindex="0" aria-description="Alpha Institute" href="{A}">Alpha</a></th>
     <td data-code="testing" data-value="both"><button type="button" class="fn-cell" aria-label="Alpha, Testing: Active" aria-expanded="false" aria-controls="detail-a"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
     <td data-code="research" data-value="activity"><button type="button" class="fn-cell" aria-label="Alpha, Research: Active" aria-expanded="false" aria-controls="detail-a"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
     <td data-code="advice" data-value="not_coded" class="fn-group-start"><span class="vh">not yet coded</span></td>
@@ -87,7 +87,7 @@ def functions():
     <p class="small">We record quoted public texts.</p>
     <p class="small fn-order">Rows: by the year the institute's current status began, oldest first.</p>
     <p class="small fn-provisional">The list of functions is provisional.</p></details><span class="section-foot-actions"><a class="standalone section-dl dl-text" href="data/functions.csv" download="functions.csv"><span class="vh">Download functions (CSV)</span><span class="dl-format" aria-hidden="true">CSV</span></a></span></div>
-    </div></section></div>'''
+    </div></section></div>'''.replace('{Z}', check_page.state_href("ZZ")).replace('{A}', check_page.state_href("AA"))
     return data, html
 
 
@@ -194,7 +194,8 @@ def test_function_rows_order_by_year_then_name_then_id(functions):
     ('aria-description="Zulu Institute"', 'aria-description="Zulu Institute (planned)"', "status word in row tip"),
     ('<th scope="rowgroup">', '<th scope="rowgroup" colspan="5">', "group scope/span"),
     ('<td class="fn-column" data-code="research" aria-hidden="true"></td>', '', "block band columns/order"),
-    ('>Zulu</abbr>', '>Zulu (2 of 5)</abbr>', "row name/institute tip"),
+    ('>Zulu</a>', '>Zulu (2 of 5)</a>', "row name/institute tip"),
+    (f'href="{check_page.state_href("ZZ")}">Zulu', 'href="#c-zz">Zulu', "row name does not lead to its state page"),
     ('Proposed</th>', 'Pending</th>', "status blocks"),
     ('Proposed</th>', 'Planned</th>', "status blocks"),
     ('<table class="fn-table">', '<h3>Proposed</h3><table class="fn-table">', "labels contain a status word"),

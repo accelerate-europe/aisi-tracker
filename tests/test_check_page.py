@@ -527,7 +527,7 @@ def test_budget_oracle_rejects_wrong_id_and_missing_value_structure():
     line = ('<span class="small budget-qualifiers qualifiers budget-sum"><span class="meta-item"><span class="budget-amount">~EUR 52m (JPY 8.8bn)</span></span>'
             f'{gap}<span class="meta-item">supplementary budget</span>{gap}<span class="meta-item">FY2025</span></span>')
     value = f'<span class="budget-value" data-funding-id="{identity}"><span class="value-line budget-one-off">No yearly figure</span> {line}</span>'
-    html = f'<article class="card" data-j="JP"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="JP"><td data-col="budget">{value}</td></tr></tbody></table><div id="fund-rows"><div class="fund-list" data-kind="budget"><div class="fund-other-line">Not compared: <span class="fund-name" data-institute="jp-aisi" data-j="JP"><a href="#c-jp">Japan</a> (one-off amount)</span></div></div></div>'
+    html = f'<article class="card" data-j="JP"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="JP"><td data-col="budget">{value}</td></tr></tbody></table><div id="fund-rows"><div class="fund-list" data-kind="budget"><div class="fund-other-line">Not compared: <span class="fund-name" data-institute="jp-aisi" data-j="JP"><a href="{check_page.state_href("JP")}">Japan</a> (one-off amount)</span></div></div></div>'
     html = check_page.page_currency(html)
     assert check_page.check_budget_output(html, data) == []
     assert any("wrong funding ID" in error for error in check_page.check_budget_output(html.replace(identity, "older-record"), data))
@@ -629,7 +629,7 @@ def funding_rows_case():
 
     def missing_line(ids):
         names = {"xx": "Example", "yy": "Another"}
-        entries = [f'<span class="fund-name" data-institute="{iid}" data-j="{iid.upper()}"><a href="#c-{iid}">{names[iid]}</a></span>' for iid in ids]
+        entries = [f'<span class="fund-name" data-institute="{iid}" data-j="{iid.upper()}"><a href="{check_page.state_href(iid.upper())}">{names[iid]}</a></span>' for iid in ids]
         return '<div class="fund-missing-line inline-links">Not published: ' + ", ".join(entries) + '</div>'
 
     html = ('<p id="fund-chart-h">Established institutes only; planned and proposed ones remain in their records. Reference year 2026</p><div id="fund-rows">'
@@ -755,8 +755,8 @@ def test_technical_counts_targets_and_ranges_keep_words_without_a_staff_bar(fund
     ("wrong-label", "Not published label"),
     ("wrong-state", "institute identity and state name"),
     ("wrong-name", "institute identity and state name"),
-    ("wrong-target", "target its card"),
-    ("missing-link", "target its card"),
+    ("wrong-target", "target its state page"),
+    ("missing-link", "target its state page"),
     ("nested-button", "without a disclosure"),
     ("hidden", "without a disclosure"),
     ("expanded", "without a disclosure"),
@@ -779,7 +779,7 @@ def test_funding_names_line_mutants_reject_broken_structure_and_links(funding_ro
     elif mutation == 'wrong-name':
         link.string = "Wrong name"
     elif mutation == 'wrong-target':
-        link["href"] = "#c-yy"
+        link["href"] = check_page.state_href("YY")
     elif mutation == 'missing-link':
         link.unwrap()
     elif mutation == 'nested-button':
@@ -804,7 +804,7 @@ def test_setup_groups_cover_institutes_before_establishment():
     }
     def page(states):
         marks = "".join(f'<i class="sw st-{status}"></i>' for _, status in states)
-        items = "".join(f'<li data-state="{jid}"><a href="#c-{jid.lower()}">x</a><span class="group-note"><span class="missing">Not published</span></span></li>' for jid, _ in states)
+        items = "".join(f'<li data-state="{jid}"><a href="{check_page.state_href(jid)}">x</a><span class="group-note"><span class="missing">Not published</span></span></li>' for jid, _ in states)
         cards = "".join(f'<article id="c-{jid.lower()}"></article>' for jid, _ in states)
         return BeautifulSoup(f'<h2 id="set-up">Set-up</h2><div id="setup"><div class="groups-short"></div><div class="groups-long"><div class="group-block" data-form="new_body"><div class="marks">{marks}</div><ul class="group-list">{items}</ul></div></div></div>{cards}', "html.parser")
     assert check_page.check_setup_groups(page([("GB", "established"), ("NO", "proposed")]), data) == []
@@ -2990,7 +2990,7 @@ def focus_case():
         body = "".join(f'<div class="fund-record-group" data-group="{g}"><h4>{g}</h4>'
                        + "".join(f'<div data-record="{k}" data-record-id="{r}"></div>' for k, r in records) + "</div>" for g, records in groups)
         tail = (f'<div class="srcs"></div><p class="correction"></p><p class="fund-all-records"><a href="#fund-{other}-detail-aa">'
-                f'{check_page.FOLD_LABELS[other]}</a> · <a href="#c-aa">Alpha card</a></p>')
+                f'{check_page.FOLD_LABELS[other]}</a>' + (f' · <a href="{check_page.state_page("AA")}">Alpha page</a>' if check_page.state_pages_listed() else "") + "</p>")
         return f'<details class="fund-detail" data-institute="aa" data-chart="{chart}"><summary></summary><div class="fund-detail-body">{body}{tail}</div></details>'
 
     budget = fold("budget", [("Own funding", [("funding", "own")]), ("Proposals", [("funding", "prop")])], "staff")
