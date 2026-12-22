@@ -36998,6 +36998,16 @@
           ]
         },
         {
+          "id": "claims-277b6b023bab536990404df491d568cf",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "mandate",
+          "text": "Under a partnership announced in February 2024, it is to work with the French research institute Inria to advance AI safety research.",
+          "source_ids": [
+            "depth-uk-france-2024"
+          ]
+        },
+        {
           "id": "claims-ab919cf85a8a4e988b93d35f76dcc556",
           "kind": "function",
           "code": "international_cooperation",
@@ -42539,6 +42549,16 @@
           "text": "It built an AI transcript analysis tool to search its past evaluation transcripts for cheating, to improve its evaluations.",
           "source_ids": [
             "us-blog-cheating-2025"
+          ]
+        },
+        {
+          "id": "claims-06ea4a1945285fab845cc2fd6bcf383a",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "mandate",
+          "text": "Under its former name, it committed with the EU AI Office to set up a dialogue to deepen their collaboration.",
+          "source_ids": [
+            "eu-us-ttc-dialogue-2024"
           ]
         },
         {
@@ -93962,6 +93982,7 @@
       "title": "Announcing the UK and France AI Research Institutes’ collaboration",
       "publisher": "AI Security Institute",
       "type": "primary",
+      "published": "2024-02-29",
       "language": "en",
       "accessed": "2026-10-17",
       "excerpts": [
@@ -94011,6 +94032,17 @@
                 "id": "agreements-64a40d91d5b255529091684bbf20a65d"
               },
               "participation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-277b6b023bab536990404df491d568cf"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -102973,6 +103005,29 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "These institutions today committed to establishing a Dialogue to deepen their collaboration",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "claims",
+              {
+                "id": "claims-06ea4a1945285fab845cc2fd6bcf383a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "leaders from the European AI Office and the U.S. AI Safety Institute",
+              "kind": "definition"
+            }
+          ]
         },
         {
           "text": "particularly to foster scientific information exchange among their respective scientific entities and affiliates on topics such as, benchmarks, potential risks, and future technological trends.",
