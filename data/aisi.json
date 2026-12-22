@@ -4252,11 +4252,11 @@
           "date": "2026-06-08",
           "event": "commitment",
           "instrument": "decision",
-          "description": "National Security Council decides to found an AI security institute to pool capacity for analysing advanced AI models and their risks.",
+          "description": "National Security Council decides to found an AI safety and security institute to pool capacity for analysing advanced AI models and their risks.",
           "source_ids": [
             "de-nsr-2026"
           ],
-          "short": "National Security Council decides to found an AI security institute.",
+          "short": "National Security Council decides to found an AI safety and security institute.",
           "by": "National Security Council"
         },
         {
@@ -4878,6 +4878,18 @@
           "kind": "ai_act_authority",
           "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3",
           "designation_note": "The designation is not final: the European Commission's list marks it as pending, and the bill that would have made it lapsed on 6 October 2026."
+        },
+        {
+          "name": "Barcelona Supercomputing Center",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "es-boe-bsc-legal-assistance-2026",
+            "es-bsc-esbbq"
+          ],
+          "kind": "other",
+          "id": "related_bodies-893dd1ecab635dc6916c878d8aa328fb",
+          "setup_kind": "research_institute",
+          "website": "https://www.bsc.es/"
         }
       ],
       "next_check": {
@@ -5090,10 +5102,12 @@
               },
               {
                 "id": "bodies-81333f583a9c5464a51d5ac067799180",
+                "body_id": "related_bodies-893dd1ecab635dc6916c878d8aa328fb",
                 "name": "Barcelona Supercomputing Center",
                 "short": "BSC",
                 "basis": "activity",
-                "note": "With the University of the Basque Country, its language technology unit published benchmarks that test language models for social bias in Spanish and Catalan."
+                "note": "With the University of the Basque Country, its language technology unit published benchmarks that test language models for social bias in Spanish and Catalan.",
+                "claim_id": "claims-9ff4c433e1bf5a62ba39cbb4e7613fdb"
               }
             ],
             "source_ids": [
@@ -5288,7 +5302,20 @@
             ]
           }
         ]
-      }
+      },
+      "claims": [
+        {
+          "id": "claims-9ff4c433e1bf5a62ba39cbb4e7613fdb",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "body_id": "related_bodies-893dd1ecab635dc6916c878d8aa328fb",
+          "text": "Its language technology unit published a social bias benchmark for question answering, adapted to the Spanish language and Spain's social context.",
+          "source_ids": [
+            "es-bsc-esbbq"
+          ]
+        }
+      ]
     },
     {
       "id": "NO",
@@ -5326,7 +5353,8 @@
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-b4d2d434bb295ee0bb53655409c68c01"
+          "id": "related_bodies-b4d2d434bb295ee0bb53655409c68c01",
+          "setup_kind": "ai_supervisor"
         },
         {
           "name": "Norsk akkreditering",
@@ -6114,7 +6142,8 @@
           "designation_step": {
             "text": "draft law put out to consultation",
             "date": "2026-04-20"
-          }
+          },
+          "setup_kind": "ai_supervisor"
         },
         {
           "name": "Minister van Economische Zaken en Klimaat",
@@ -6165,7 +6194,8 @@
           "designation_step": {
             "text": "draft law put out to consultation",
             "date": "2026-04-20"
-          }
+          },
+          "setup_kind": "ai_supervisor"
         },
         {
           "name": "Autoriteit Financiële Markten (AFM)",
@@ -6404,6 +6434,19 @@
             "text": "draft law put out to consultation",
             "date": "2026-04-20"
           }
+        },
+        {
+          "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
+          "name_en": "Netherlands Organisation for Applied Scientific Research",
+          "website": "https://www.tno.nl/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "nl-tno-organisation",
+            "nl-tno-cybersecure"
+          ],
+          "kind": "other",
+          "id": "related_bodies-8f49bb48c6f15070ac25f424a9815f5b",
+          "setup_kind": "research_institute"
         }
       ],
       "next_check": {
@@ -6773,7 +6816,19 @@
         "wikidata-nl-identifier"
       ],
       "identifier_notes": "Q55 is the constituent Netherlands, matching tracker population and European country scope. Q29999 is Kingdom of the Netherlands and holds current Wikidata ISO-code statements. ISO3/M49 are independently verified in the UN table; do not equate both entities.",
-      "claims": [],
+      "claims": [
+        {
+          "id": "claims-7816a31c1852545e86e24b01c9199875",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "body_id": "related_bodies-8f49bb48c6f15070ac25f424a9815f5b",
+          "text": "It studies the growing ability of advanced AI to carry out cyberattacks.",
+          "source_ids": [
+            "nl-tno-cybersecure"
+          ]
+        }
+      ],
       "status_note": "On 10 December 2026 parliament's lower house adopted a budget amendment with funding for an institute; the Senate has yet to vote and the cabinet still calls the institute possible.",
       "status_note_source_ids": [
         "nl-amendment-37020-xiii-82",
@@ -6815,10 +6870,10 @@
               },
               {
                 "id": "bodies-738c4850aae454bd82a60ffd9e6a09f4",
+                "body_id": "related_bodies-8f49bb48c6f15070ac25f424a9815f5b",
                 "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
                 "name_en": "Netherlands Organisation for Applied Scientific Research",
                 "short": "TNO",
-                "website": "https://www.tno.nl/",
                 "basis": "mandate",
                 "note": "It exposes weaknesses in AI systems by red teaming, for example with adversarial prompts meant to bypass the safety mechanisms of large language models."
               }
@@ -6851,10 +6906,10 @@
               },
               {
                 "id": "bodies-9612f1f7ec3f56a6ac2a4f0bcb603cbc",
+                "body_id": "related_bodies-8f49bb48c6f15070ac25f424a9815f5b",
                 "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
                 "name_en": "Netherlands Organisation for Applied Scientific Research",
                 "short": "TNO",
-                "website": "https://www.tno.nl/",
                 "basis": "activity",
                 "note": "With partners, it developed ProViLE, an open-source method and tool that helps organisations red-team their own applications built on large language models."
               }
@@ -6878,12 +6933,13 @@
               },
               {
                 "id": "bodies-1fc5e1b2345b501282c99b5fce568b8d",
+                "body_id": "related_bodies-8f49bb48c6f15070ac25f424a9815f5b",
                 "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
                 "name_en": "Netherlands Organisation for Applied Scientific Research",
                 "short": "TNO",
-                "website": "https://www.tno.nl/",
                 "basis": "mandate",
-                "note": "It studies the growing ability of advanced AI to carry out cyberattacks."
+                "note": "It studies the growing ability of advanced AI to carry out cyberattacks.",
+                "claim_id": "claims-7816a31c1852545e86e24b01c9199875"
               },
               {
                 "id": "bodies-f6391cf7bc29584cbd74e49a7880b48c",
@@ -6949,10 +7005,10 @@
               },
               {
                 "id": "bodies-3fcdf7096911502bb519eea5d013e7af",
+                "body_id": "related_bodies-8f49bb48c6f15070ac25f424a9815f5b",
                 "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
                 "name_en": "Netherlands Organisation for Applied Scientific Research",
                 "short": "TNO",
-                "website": "https://www.tno.nl/",
                 "basis": "activity",
                 "note": "Its self-assessment tool uses an AI application's model, data and context to show organisations which security measures they need and where the greatest risks lie."
               }
@@ -7136,10 +7192,10 @@
               },
               {
                 "id": "bodies-1113c4b058f65ba1a192a8b6e46fa412",
+                "body_id": "related_bodies-8f49bb48c6f15070ac25f424a9815f5b",
                 "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
                 "name_en": "Netherlands Organisation for Applied Scientific Research",
                 "short": "TNO",
-                "website": "https://www.tno.nl/",
                 "basis": "activity",
                 "note": "Its June 2026 study for the economy ministry analyses scenarios for AI safety."
               }
@@ -7208,10 +7264,10 @@
               },
               {
                 "id": "bodies-86c05d4e83b5520c9b55349c512a608e",
+                "body_id": "related_bodies-8f49bb48c6f15070ac25f424a9815f5b",
                 "name": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek",
                 "name_en": "Netherlands Organisation for Applied Scientific Research",
                 "short": "TNO",
-                "website": "https://www.tno.nl/",
                 "basis": "activity",
                 "note": "Its June 2026 study for the Ministry of Economic Affairs and Climate Policy led to advice to look further into creating a Dutch AI Security Institute."
               },
@@ -7490,6 +7546,19 @@
           "designation_basis": "government_decision",
           "kind": "ai_act_authority",
           "id": "related_bodies-c7f5891b540f58518a65815f90820dc7"
+        },
+        {
+          "name": "Totalförsvarets forskningsinstitut",
+          "name_en": "Swedish Defence Research Agency",
+          "website": "https://www.foi.se/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "se-foi-about",
+            "se-foi-ai-model-evaluation-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-1f52650173ae5d75b0c31550171414fa",
+          "setup_kind": "research_institute"
         }
       ],
       "next_check": {
@@ -7693,6 +7762,17 @@
           "source_ids": [
             "se-government-ai-authorities-decision-2026"
           ]
+        },
+        {
+          "id": "claims-16fff6aa5a0a53709677bcc237529c16",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "body_id": "related_bodies-1f52650173ae5d75b0c31550171414fa",
+          "text": "It examined Chinese DeepSeek language models for signs of a hidden agenda, undue influence or other security risks in their answers.",
+          "source_ids": [
+            "se-foi-ai-model-evaluation-2026"
+          ]
         }
       ],
       "function_coverage": {
@@ -7703,12 +7783,13 @@
             "bodies": [
               {
                 "id": "bodies-e6c521ac4e165c72957c4e545d9f8106",
+                "body_id": "related_bodies-1f52650173ae5d75b0c31550171414fa",
                 "name": "Totalförsvarets forskningsinstitut",
                 "name_en": "Swedish Defence Research Agency",
                 "short": "FOI",
-                "website": "https://www.foi.se/",
                 "basis": "activity",
-                "note": "Its March 2026 report compared Chinese DeepSeek models' answers to 60 questions with Western models' and found no technical backdoors, but stock answers on some topics."
+                "note": "Its March 2026 report compared Chinese DeepSeek models' answers to 60 questions with Western models' and found no technical backdoors, but stock answers on some topics.",
+                "claim_id": "claims-16fff6aa5a0a53709677bcc237529c16"
               }
             ],
             "source_ids": [
@@ -11105,6 +11186,18 @@
             "text": "draft law sent to consultation",
             "date": "2026-12-16"
           }
+        },
+        {
+          "name": "AIT Austrian Institute of Technology",
+          "website": "https://www.ait.ac.at/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "at-ait-home",
+            "at-ait-robustifai-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-bbc2add9067e5466a4419058dff62ae6",
+          "setup_kind": "research_institute"
         }
       ],
       "next_check": {
@@ -11260,6 +11353,17 @@
           "source_ids": [
             "at-dsb-ai-faq"
           ]
+        },
+        {
+          "id": "claims-8144321a95345faeb6206c9f07924e4c",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "body_id": "related_bodies-bbc2add9067e5466a4419058dff62ae6",
+          "text": "With the university TU Wien, it is developing a methodology for trustworthy generative AI in RobustifAI, an EU-funded project.",
+          "source_ids": [
+            "at-ait-robustifai-2025"
+          ]
         }
       ],
       "function_coverage": {
@@ -11276,9 +11380,9 @@
             "bodies": [
               {
                 "id": "bodies-6443184813175467b5be3fe0074ecc6f",
+                "body_id": "related_bodies-bbc2add9067e5466a4419058dff62ae6",
                 "name": "AIT Austrian Institute of Technology",
                 "short": "AIT",
-                "website": "https://www.ait.ac.at/",
                 "basis": "activity",
                 "note": "It is developing tools with the South Korean company TALPIOT until June 2029 to assess AI systems for accuracy, bias, robustness and safety."
               }
@@ -11292,11 +11396,12 @@
             "bodies": [
               {
                 "id": "bodies-0e4ec7cd583e56ad91ca8b69be1b499a",
+                "body_id": "related_bodies-bbc2add9067e5466a4419058dff62ae6",
                 "name": "AIT Austrian Institute of Technology",
                 "short": "AIT",
-                "website": "https://www.ait.ac.at/",
                 "basis": "activity",
-                "note": "With the university TU Wien, it develops a methodology for trustworthy generative AI in RobustifAI, an EU-funded project of eighteen partners begun in June 2025."
+                "note": "With the university TU Wien, it develops a methodology for trustworthy generative AI in RobustifAI, an EU-funded project of eighteen partners begun in June 2025.",
+                "claim_id": "claims-8144321a95345faeb6206c9f07924e4c"
               },
               {
                 "id": "bodies-7d634fdb1744551d9eb81b38cf22da22",
@@ -11826,6 +11931,18 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-26df67295a9b5ae5ba47949989b2d0ef"
+        },
+        {
+          "name": "Teknologian tutkimuskeskus VTT",
+          "name_en": "VTT Technical Research Centre of Finland",
+          "website": "https://www.vttresearch.com/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "fi-vtt-ai-security-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-58bfdc1cbc385c62a7915cde743662a3",
+          "setup_kind": "research_institute"
         }
       ],
       "next_check": {
@@ -11969,12 +12086,13 @@
             "bodies": [
               {
                 "id": "bodies-1fc13b26a84b595992c16199099f4e1d",
+                "body_id": "related_bodies-58bfdc1cbc385c62a7915cde743662a3",
                 "name": "Teknologian tutkimuskeskus VTT",
                 "name_en": "VTT Technical Research Centre of Finland",
                 "short": "VTT",
-                "website": "https://www.vttresearch.com/",
                 "basis": "mandate",
-                "note": "It develops testing solutions and protocols for evaluating the security and integrity of AI models."
+                "note": "It develops testing solutions and protocols for evaluating the security and integrity of AI models.",
+                "claim_id": "claims-7ce8102224c15c33b89cbf6a375249de"
               }
             ],
             "source_ids": [
@@ -12334,7 +12452,20 @@
             ]
           }
         ]
-      }
+      },
+      "claims": [
+        {
+          "id": "claims-7ce8102224c15c33b89cbf6a375249de",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "mandate",
+          "body_id": "related_bodies-58bfdc1cbc385c62a7915cde743662a3",
+          "text": "It develops testing solutions and protocols for evaluating the security and integrity of AI models.",
+          "source_ids": [
+            "fi-vtt-ai-security-2025"
+          ]
+        }
+      ]
     },
     {
       "id": "DK",
@@ -12403,6 +12534,18 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-e070cd5a05a05d84a3299044ee9d8314"
+        },
+        {
+          "name": "Det Nationale Center for Kunstig Intelligens i Samfundet",
+          "name_en": "National Centre for AI in Society",
+          "website": "https://www.caisa.dk/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "dk-caisa-research-tracks"
+          ],
+          "kind": "other",
+          "id": "related_bodies-a463b464e5ca57e5af5a6936a7e4bf28",
+          "setup_kind": "research_institute"
         }
       ],
       "next_check": {
@@ -12554,12 +12697,13 @@
             "bodies": [
               {
                 "id": "bodies-2facf8fa223f58c5b1e327fe4e1b9b6c",
+                "body_id": "related_bodies-a463b464e5ca57e5af5a6936a7e4bf28",
                 "name": "Det Nationale Center for Kunstig Intelligens i Samfundet",
                 "name_en": "National Centre for AI in Society",
                 "short": "CAISA",
-                "website": "https://www.caisa.dk/",
                 "basis": "mandate",
-                "note": "Its research track on responsibility covers new methods to ensure fairness, transparency and privacy in next-generation AI, including autonomous agents and advanced robots."
+                "note": "Its research track on responsibility covers new methods to ensure fairness, transparency and privacy in next-generation AI, including autonomous agents and advanced robots.",
+                "claim_id": "claims-437a46c0838255a9a4dbecb86d0d0c19"
               },
               {
                 "id": "bodies-f712a122e74a5cda840262ebac570438",
@@ -12661,10 +12805,10 @@
             "bodies": [
               {
                 "id": "bodies-497651c7accb5f418f70f1b1c4873d5e",
+                "body_id": "related_bodies-a463b464e5ca57e5af5a6936a7e4bf28",
                 "name": "Det Nationale Center for Kunstig Intelligens i Samfundet",
                 "name_en": "National Centre for AI in Society",
                 "short": "CAISA",
-                "website": "https://www.caisa.dk/",
                 "basis": "mandate",
                 "note": "It contributes to evaluating and monitoring generative AI, in order to provide public authorities with impartial advice."
               }
@@ -12731,7 +12875,20 @@
             ]
           }
         ]
-      }
+      },
+      "claims": [
+        {
+          "id": "claims-437a46c0838255a9a4dbecb86d0d0c19",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "body_id": "related_bodies-a463b464e5ca57e5af5a6936a7e4bf28",
+          "text": "Its research track on responsibility covers new methods to ensure fairness, transparency and privacy in next-generation AI.",
+          "source_ids": [
+            "dk-caisa-research-tracks"
+          ]
+        }
+      ]
     },
     {
       "id": "BE",
@@ -29685,10 +29842,12 @@
           "role": "One of its laboratories researches security and privacy in AI applications.",
           "counts_as_aisi": false,
           "source_ids": [
-            "br-lncc-lisp-2026"
+            "br-lncc-lisp-2026",
+            "br-lncc-internal-rules-2023"
           ],
           "kind": "other",
-          "id": "related_bodies-c25155651e35482eae1d65b1e4360b7e"
+          "id": "related_bodies-c25155651e35482eae1d65b1e4360b7e",
+          "setup_kind": "research_institute"
         },
         {
           "name": "Instituto Nacional de Metrologia, Qualidade e Tecnologia",
@@ -50595,7 +50754,8 @@
             "how": "Is to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.",
             "source_ids": [
               "es-plan"
-            ]
+            ],
+            "website": "https://www.bsc.es/"
           },
           {
             "id": "np-es-aepd",
@@ -55070,7 +55230,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "It initiated 13 projects, including on developing benchmarks and evaluations for AI models.",
+          "text": "It initiated 13 government-directed projects with the National Research Council, including on developing benchmarks and evaluations for AI models.",
           "source_ids": [
             "ca-qp-caisi-2025"
           ]
@@ -55100,7 +55260,7 @@
           "kind": "function",
           "code": "research",
           "basis": "activity",
-          "text": "It has initiated 13 AI safety projects, including work exploring the risks of autonomous AI agents.",
+          "text": "It has initiated 13 government-directed AI safety projects with the National Research Council, including work exploring the risks of autonomous AI agents.",
           "source_ids": [
             "ca-qp-caisi-2025"
           ]
@@ -55236,7 +55396,7 @@
           "id": "staff-e6a1c96602e6553b83decec5ffc934ba"
         }
       ],
-      "staffing_profile": "A Cabinet Office draft envisages about 13 secondments from ministries, at assistant or section-chief level, for around 1-2 years; the number is still being arranged. A governing-party (LDP) recommendation asks that the institute be allowed to pay above civil-service scales.",
+      "staffing_profile": "A Cabinet Office draft envisages 13 secondments from ministries, at assistant-director or unit-chief level, for around 1-2 years; the number is still being arranged. A governing-party (LDP) recommendation asks that the institute be allowed to pay above civil-service scales.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -58508,7 +58668,7 @@
           "kind": "function",
           "code": "talent",
           "basis": "activity",
-          "text": "It says it has conducted workshops and red teaming challenges \"for knowledge sharing and capacity building in technical testing capabilities\".",
+          "text": "It says it has held workshops and red teaming challenges to build capacity in testing with partners in ASEAN and Asia-Pacific.",
           "source_ids": [
             "sg-site"
           ]
@@ -59304,9 +59464,9 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "It says, through its general manager at a Senate hearing on 29 October 2026, that it tested frontier models with technical partners in June 2026.",
+          "text": "It was testing frontier AI models with technical partners in its first month of operations, the assistant minister said on 7 July 2026.",
           "source_ids": [
-            "au-senate-estimates-eco-2026-10-29"
+            "depth-au-forum"
           ]
         },
         {
@@ -62437,7 +62597,7 @@
               "notes"
             ]
           ],
-          "gloss": "The Federal Office for Information Security (BSI) and the Federal Network Agency (BNetzA) form, in a first phase, the “virtual” nucleus of the AI security institute",
+          "gloss": "The Federal Office for Information Security (BSI) and the Federal Network Agency (BNetzA) form, in a first phase, the “virtual” nucleus of the AI safety and security institute",
           "accessed": "2026-10-19"
         },
         {
@@ -62506,7 +62666,7 @@
             ]
           ],
           "accessed": "2026-10-24",
-          "gloss": "In a second phase the AI security institute will be expanded further in scope and capacity."
+          "gloss": "In a second phase the AI safety and security institute will be expanded further in scope and capacity."
         },
         {
           "text": "Das Institut ist von Beginn an international anschlussfähig und wird eng mit vergleichbaren Einrichtungen anderer Staaten sowie mit multilateralen Strukturen zusammenarbeiten.",
@@ -62548,7 +62708,7 @@
               "description"
             ]
           ],
-          "gloss": "German AI security institute \"AISI Deutschland\" starts work",
+          "gloss": "German AI safety and security institute \"AISI Deutschland\" starts work",
           "accessed": "2026-10-17"
         },
         {
@@ -62584,7 +62744,7 @@
               "description"
             ]
           ],
-          "gloss": "In a first phase the Federal Office for Information Security (BSI) and the Federal Network Agency (BNetzA) form the \"virtual\" nucleus of the AI safety institute",
+          "gloss": "In a first phase the Federal Office for Information Security (BSI) and the Federal Network Agency (BNetzA) form the \"virtual\" nucleus of the AI safety and security institute",
           "accessed": "2026-10-17"
         },
         {
@@ -62598,7 +62758,7 @@
               "notes"
             ]
           ],
-          "gloss": "The German AI security institute will take an active part in the international network of AI safety institutes.",
+          "gloss": "The German AI safety and security institute will take an active part in the international network of AI safety institutes.",
           "accessed": "2026-10-17"
         },
         {
@@ -62661,7 +62821,7 @@
               "text"
             ]
           ],
-          "gloss": "The Federal Office for Information Security (BSI) and the Federal Network Agency (BNetzA) form the “virtual” core of the AI security institute in a first phase and were entrusted with the tasks by the BMI and the BMDS.",
+          "gloss": "The Federal Office for Information Security (BSI) and the Federal Network Agency (BNetzA) form the “virtual” core of the AI safety and security institute in a first phase and were entrusted with the tasks by the BMI and the BMDS.",
           "accessed": "2026-12-15"
         },
         {
@@ -62743,7 +62903,7 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "gloss": "Rapid progress in artificial intelligence offers many opportunities but also brings new security risks: the newly opened AI security institute AISI Deutschland is in future to act as the central hub for analysing and countering these dangers."
+          "gloss": "Rapid progress in artificial intelligence offers many opportunities but also brings new security risks: the newly opened AI safety and security institute AISI Deutschland is in future to act as the central hub for analysing and countering these dangers."
         }
       ]
     },
@@ -66533,7 +66693,7 @@
         },
         {
           "text": "補佐又は係長級を想定（合計13名（調整中））",
-          "gloss": "assistant or section-chief level is envisaged (13 in total, being arranged)",
+          "gloss": "assistant-director or unit-chief level is envisaged (13 in total, being arranged)",
           "supports": [
             [
               "institutes",
@@ -67478,7 +67638,13 @@
               "text"
             ]
           ],
-          "accessed": "2026-10-17"
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "Regionally, we work closely with partners in ASEAN and Asia-Pacific to build capacity in testing",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "origin": "SG",
@@ -79239,7 +79405,7 @@
               "text"
             ]
           ],
-          "gloss": "In a first phase, BSI and BNetzA form a “virtual” nucleus of the AI security institute and were entrusted with the corresponding tasks by BMI and BMDS.",
+          "gloss": "In a first phase, BSI and BNetzA form a “virtual” nucleus of the AI safety and security institute and were entrusted with the corresponding tasks by BMI and BMDS.",
           "accessed": "2026-10-19"
         },
         {
@@ -92661,7 +92827,13 @@
               "text"
             ]
           ],
-          "accessed": "2026-10-17"
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "The second stream, of government-directed projects, has been implemented through a Memorandum of Understanding (MOU) with the National Research Council (NRC)",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "origin": "CA",
@@ -94870,7 +95042,7 @@
               "event"
             ]
           ],
-          "gloss": "decided to establish an AI security institute.",
+          "gloss": "decided to establish an AI safety and security institute.",
           "accessed": "2026-10-17"
         },
         {
@@ -94894,7 +95066,7 @@
         {
           "text": "Des Weiteren hat der Nationale Sicherheitsrat die Folgen fortgeschrittener KI-Modelle für die Cybersicherheit in Deutschland bewertet und beschlossen, ein KI-Sicherheitsinstitut zu gründen.",
           "accessed": "2026-10-17",
-          "gloss": "Furthermore, the National Security Council assessed the consequences of advanced AI models for cybersecurity in Germany and decided to establish an AI safety institute.",
+          "gloss": "Furthermore, the National Security Council assessed the consequences of advanced AI models for cybersecurity in Germany and decided to establish an AI safety and security institute.",
           "supports": [
             [
               "jurisdictions",
@@ -99949,6 +100121,17 @@
                 "code": "in_house"
               },
               "code"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-6ff7aac22b205dcc9a2f1d073082098a"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-21"
@@ -113489,6 +113672,17 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "setup_kind"
             ]
           ],
           "accessed": "2026-12-15",
@@ -117888,63 +118082,6 @@
           ]
         },
         {
-          "text": "2) Tulli tekoälyasetuksen liitteen I jakson A kohdassa 2 mainitun säädöksen osalta markkinavalvontalain 4 §:n 2 momentin",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "FI"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ceae8a0ee8735d3fbb89bf2956f45b65"
-              },
-              "designation_basis"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "FI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-6117e9252edf4c0ab25197692fe1393a"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "FI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-ccf3232f4a5048bfbfc339a6abd4e1b0"
-              },
-              "name"
-            ]
-          ],
-          "gloss": "2) Customs in respect of the act mentioned in point 2 of Section A of Annex I of the AI Act, of section 4, subsection 2 of the Market Surveillance Act",
-          "accessed": "2026-10-17",
-          "anchors": [
-            {
-              "text": "Suuririskisten tekoälyjärjestelmien markkinavalvontaviranomaiset",
-              "kind": "heading",
-              "gloss": "Market surveillance authorities for high-risk AI systems"
-            }
-          ]
-        },
-        {
           "text": "4) Lupa- ja valvontavirasto työsuojeluviranomaisena tekoälyasetuksen liitteen I jakson A kohdassa 8 mainitun säädöksen osalta",
           "supports": [
             [
@@ -118270,36 +118407,6 @@
               "text": "8 § Ilmoittamisesta vastaavat viranomaiset",
               "kind": "heading",
               "gloss": "Section 8: Notifying authorities"
-            }
-          ]
-        },
-        {
-          "text": "Tietosuojavaltuutettu toimii ilmoitettuna laitoksena, jos lainvalvonta-, maahanmuutto- tai turvapaikkaviranomaisten on tarkoitus ottaa käyttöön tekoälyasetuksen liitteen III",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "FI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "certification"
-              },
-              "bodies",
-              {
-                "id": "bodies-d0c6831bee6c4ff6a3f894c0a683f3b5"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-15",
-          "gloss": "The Data Protection Ombudsman acts as notified body where law enforcement, immigration or asylum authorities intend to put into service a system under Annex III of the AI Regulation",
-          "anchors": [
-            {
-              "text": "11 § Ilmoitettu laitos eräiden suuririskisten tekoälyjärjestelmien osalta",
-              "kind": "heading",
-              "gloss": "Section 11: Notified body for certain high-risk AI systems"
             }
           ]
         },
@@ -118782,9 +118889,59 @@
                 "id": "bodies-ccf3232f4a5048bfbfc339a6abd4e1b0"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ceae8a0ee8735d3fbb89bf2956f45b65"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-6117e9252edf4c0ab25197692fe1393a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-ccf3232f4a5048bfbfc339a6abd4e1b0"
+              },
+              "name"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Suuririskisten tekoälyjärjestelmien markkinavalvontaviranomaiset",
+              "kind": "heading",
+              "gloss": "Market surveillance authorities for high-risk AI systems"
+            }
+          ]
         },
         {
           "text": "Suuririskisen tekoälyjärjestelmän tarjoajaan ja käyttöönottajaan kohdistuvien tekoälyasetuksen 50 artiklan mukaisten avoimuusvelvoitteiden noudattamista valvoo kuitenkin 3 §:n mukainen toimivaltainen markkinavalvontaviranomainen.",
@@ -119315,9 +119472,32 @@
                 "id": "bodies-d0c6831bee6c4ff6a3f894c0a683f3b5"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-d0c6831bee6c4ff6a3f894c0a683f3b5"
+              },
+              "name"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "11 § Ilmoitettu laitos eräiden suuririskisten tekoälyjärjestelmien osalta",
+              "kind": "heading",
+              "gloss": "Section 11: Notified body for certain high-risk AI systems"
+            }
+          ]
         }
       ],
       "origin": "FI",
@@ -131662,7 +131842,7 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "gloss": "The AI security institutes of the United Kingdom and Germany intend to cooperate closely on evaluation of frontier models."
+          "gloss": "The AI safety and security institutes of the United Kingdom and Germany intend to cooperate closely on evaluation of frontier models."
         }
       ],
       "title_en": "Germany and the United Kingdom agree to cooperate on AI security",
@@ -143937,23 +144117,18 @@
               {
                 "id": "bodies-1fc5e1b2345b501282c99b5fce568b8d"
               },
-              "name"
+              "note"
             ],
             [
               "jurisdictions",
               {
                 "id": "NL"
               },
-              "function_coverage",
-              "cells",
+              "claims",
               {
-                "code": "research"
+                "id": "claims-7816a31c1852545e86e24b01c9199875"
               },
-              "bodies",
-              {
-                "id": "bodies-1fc5e1b2345b501282c99b5fce568b8d"
-              },
-              "note"
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -145107,7 +145282,7 @@
         },
         {
           "text": "I et fellesoppdrag med Nasjonal kommunikasjonsmyndighet (Nkom) og Datatilsynet skal KI Norge etablere og drive Norges regulatoriske sandkasse for kunstig intelligens, etter KI-loven.",
-          "gloss": "In a joint assignment with the National Communications Authority (Nkom) and the Data Protection Authority, KI Norge is to establish and run Norway's regulatory sandbox for artificial intelligence, under the AI Act.",
+          "gloss": "In a joint assignment with the National Communications Authority (Nkom) and the Data Protection Authority, KI Norge is to establish and run Norway's regulatory sandbox for artificial intelligence, under Norway's AI Act.",
           "supports": [
             [
               "institutes",
@@ -157877,7 +158052,7 @@
               "news"
             ]
           ],
-          "gloss": "From 2027, an increase of NOK 30 million is proposed to strengthen KI Norge's capacity to evaluate AI models and obtain knowledge about the consequences and risks of advanced artificial intelligence.",
+          "gloss": "From 2027, an increase of NOK 30 million is proposed to strengthen KI Norge with capacity to evaluate AI models and to obtain knowledge about the consequences and risks of advanced artificial intelligence.",
           "accessed": "2026-10-24"
         },
         {
@@ -175064,17 +175239,6 @@
               },
               "model_access",
               "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "au-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-6ff7aac22b205dcc9a2f1d073082098a"
-              },
-              "text"
             ]
           ],
           "accessed": "2026-11-20"
@@ -183191,7 +183355,7 @@
         },
         {
           "text": "３．資金の流れ移替え 内閣府 運営費交付金 経産省 委託・共同研究 IPA 民間企業 産業技術総合研究所",
-          "gloss": "3. Flow of funds: transfer, Cabinet Office; operating grant, METI; commission or joint research; IPA; private companies; National Institute of Advanced Industrial Science and Technology (AIST). Diagram labels: METI pays operating grants to IPA and to AIST in parallel.",
+          "gloss": "3. Flow of funds: transfer, Cabinet Office; operating grant, METI; commission or joint research; IPA; private companies; National Institute of Advanced Industrial Science and Technology (AIST).",
           "supports": [
             [
               "institutes",
@@ -183232,7 +183396,8 @@
         "sha256": "a3e1106d4048d5b75e99030dbf72105dfcabd2ea4b10ac1964b6bcac2a5d2e1b",
         "text_sha256": "d958f8cbd2f612eb1a9bb2606c35f24bc013711a29a8e2448ae12edeae584398",
         "text_scheme": 1
-      }
+      },
+      "access_note": "The diagram under the heading on the flow of funds shows METI paying operating grants to IPA and to AIST in parallel; the text copy holds only its labels."
     },
     {
       "id": "jp-cao-aisi-liaison-2-material-3-1",
@@ -193009,7 +193174,7 @@
         },
         {
           "text": "Sie bezieht sich dabei auf die spezifischen datenschutzrechtlichen Fragen, die im Zusammenhang mit LLMs aufgeworfen werden. Die Handreichung soll dabei helfen, zentrale Fragestellungen zu identifizieren und eine strukturierte Herangehensweise an KI-Projekte zu entwickeln.",
-          "gloss": "It addresses the specific data protection questions raised by LLMs. The handout is meant to help identify the central questions and develop a structured approach to AI projects.",
+          "gloss": "It addresses the specific data protection questions raised by LLMs. The guide is meant to help identify the central questions and develop a structured approach to AI projects.",
           "supports": [
             [
               "jurisdictions",
@@ -201564,7 +201729,7 @@
             ]
           ],
           "accessed": "2026-12-22",
-          "gloss": "On this evaluation platform we systematically evaluate commercial and open-source LLMs from many angles, including safety, robustness, privacy and fairness."
+          "gloss": "On this evaluation platform we grasp the whole picture of the threats AI may face and systematically evaluate commercial and open-source LLMs from many angles, including safety, robustness, privacy and fairness."
         },
         {
           "text": "CREATEでは、AIそのものの安全性と信頼性を確保する研究を行っています。",
@@ -214748,6 +214913,17 @@
                 "code": "regulatory_enforcement"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b4d2d434bb295ee0bb53655409c68c01"
+              },
+              "setup_kind"
             ]
           ],
           "accessed": "2026-12-22",
@@ -220525,40 +220701,6 @@
         "text_scheme": 1
       },
       "excerpts": [
-        {
-          "text": "this paper introduces the Spanish and the Catalan Bias Benchmarks for Question Answering (EsBBQ and CaBBQ).",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "evaluation_methods"
-              },
-              "bodies",
-              {
-                "id": "bodies-81333f583a9c5464a51d5ac067799180"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "anchors": [
-            {
-              "text": "Barcelona Supercomputing Center (BSC-CNS)",
-              "kind": "definition"
-            },
-            {
-              "text": "La naturaleza jurídica del BSC-CNS es la de un consorcio del sector público institucional estatal",
-              "kind": "definition",
-              "gloss": "The legal nature of BSC-CNS is that of a consortium of the state institutional public sector",
-              "source_id": "es-tcu-bsc-2025"
-            }
-          ]
-        },
         {
           "text": "Given the notable lack of resources for social bias evaluation in languages other than English, and for social contexts outside of the United States, this paper introduces the Spanish and the Catalan Bias Benchmarks for Question Answering (EsBBQ and CaBBQ).",
           "supports": [
@@ -229828,23 +229970,18 @@
               {
                 "id": "bodies-e6c521ac4e165c72957c4e545d9f8106"
               },
-              "name"
+              "note"
             ],
             [
               "jurisdictions",
               {
                 "id": "SE"
               },
-              "function_coverage",
-              "cells",
+              "claims",
               {
-                "code": "model_testing"
+                "id": "claims-16fff6aa5a0a53709677bcc237529c16"
               },
-              "bodies",
-              {
-                "id": "bodies-e6c521ac4e165c72957c4e545d9f8106"
-              },
-              "note"
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -230233,23 +230370,18 @@
               {
                 "id": "bodies-0e4ec7cd583e56ad91ca8b69be1b499a"
               },
-              "name"
+              "note"
             ],
             [
               "jurisdictions",
               {
                 "id": "AT"
               },
-              "function_coverage",
-              "cells",
+              "claims",
               {
-                "code": "research"
+                "id": "claims-8144321a95345faeb6206c9f07924e4c"
               },
-              "bodies",
-              {
-                "id": "bodies-0e4ec7cd583e56ad91ca8b69be1b499a"
-              },
-              "note"
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -231282,23 +231414,18 @@
               {
                 "id": "bodies-1fc13b26a84b595992c16199099f4e1d"
               },
-              "name"
+              "note"
             ],
             [
               "jurisdictions",
               {
                 "id": "FI"
               },
-              "function_coverage",
-              "cells",
+              "claims",
               {
-                "code": "evaluation_methods"
+                "id": "claims-7ce8102224c15c33b89cbf6a375249de"
               },
-              "bodies",
-              {
-                "id": "bodies-1fc13b26a84b595992c16199099f4e1d"
-              },
-              "note"
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -231307,6 +231434,23 @@
               "text": "VTT offers valuable expertise for organisations looking to enhance the security and reliability of their AI systems.",
               "kind": "definition"
             }
+          ]
+        },
+        {
+          "text": "VTT is a forerunner in research, development and innovation, and one of Europe’s leading research organisations.",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-58bfdc1cbc385c62a7915cde743662a3"
+              },
+              "setup_kind"
+            ]
           ]
         }
       ]
@@ -231876,42 +232020,6 @@
       },
       "excerpts": [
         {
-          "text": "Nye metoder til at sikre fairness, transparens og privatlivsbeskyttelse i næste generations AI-systemer, herunder autonome agenter og avancerede robotter.",
-          "gloss": "New methods to ensure fairness, transparency and privacy protection in the next generation of AI systems, including autonomous agents and advanced robots.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "DK"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "research"
-              },
-              "bodies",
-              {
-                "id": "bodies-2facf8fa223f58c5b1e327fe4e1b9b6c"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "anchors": [
-            {
-              "text": "CAISA's tre tværdisciplinære forskningsspor",
-              "kind": "definition",
-              "gloss": "CAISA's three interdisciplinary research tracks"
-            },
-            {
-              "text": "Centeret skal blandt andet forske i, hvordan vi kan skabe mere værdi og sikre mere transparens og færre fejl og misinformation, når vi bruger generativ kunstig intelligens.",
-              "kind": "definition",
-              "gloss": "The centre is to research, among other things, how to create more value and ensure more transparency and fewer errors and less misinformation when we use generative AI.",
-              "source_id": "dk-ai-strategy-2024"
-            }
-          ]
-        },
-        {
           "text": "CAISA's tre tværdisciplinære forskningsspor",
           "gloss": "CAISA's three interdisciplinary research tracks",
           "supports": [
@@ -231953,9 +232061,51 @@
                 "id": "bodies-2facf8fa223f58c5b1e327fe4e1b9b6c"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "claims",
+              {
+                "id": "claims-437a46c0838255a9a4dbecb86d0d0c19"
+              },
+              "text"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "CAISA's tre tværdisciplinære forskningsspor",
+              "kind": "definition",
+              "gloss": "CAISA's three interdisciplinary research tracks"
+            },
+            {
+              "text": "Centeret skal blandt andet forske i, hvordan vi kan skabe mere værdi og sikre mere transparens og færre fejl og misinformation, når vi bruger generativ kunstig intelligens.",
+              "kind": "definition",
+              "gloss": "The centre is to research, among other things, how to create more value and ensure more transparency and fewer errors and less misinformation when we use generative AI.",
+              "source_id": "dk-ai-strategy-2024"
+            }
+          ]
+        },
+        {
+          "text": "CAISA er et nationalt forskningscenter",
+          "gloss": "CAISA is a national research centre",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a463b464e5ca57e5af5a6936a7e4bf28"
+              },
+              "setup_kind"
+            ]
+          ]
         }
       ]
     },
@@ -234999,7 +235149,7 @@
             ]
           ],
           "accessed": "2026-12-22",
-          "gloss": "That CGI.br has spoken and taken part in the debate on artificial intelligence in a qualified way, producing recommendations and strategic guidelines on the subject"
+          "gloss": "That CGI.br has spoken and taken part in the debate on artificial intelligence in an expert way, producing recommendations and strategic guidelines on the subject"
         }
       ],
       "snapshot": {
@@ -243226,6 +243376,45 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Spanish Bias Benchmark for Question Answering (EsBBQ) is an adaptation of the original BBQ to the Spanish language and the social context of Spain.",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-81333f583a9c5464a51d5ac067799180"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "claims",
+              {
+                "id": "claims-9ff4c433e1bf5a62ba39cbb4e7613fdb"
+              },
+              "text"
+            ]
+          ],
+          "anchors": [
+            {
+              "text": "Language Technologies Unit (langtech@bsc.es) at the Barcelona Supercomputing Center (BSC).",
+              "kind": "membership"
+            }
+          ]
         }
       ]
     },
@@ -251120,6 +251309,17 @@
                 "id": "related_bodies-88c94229d9d359b39401c860242deda6"
               },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-88c94229d9d359b39401c860242deda6"
+              },
+              "setup_kind"
             ]
           ]
         }
@@ -251130,6 +251330,219 @@
         "text_sha256": "10920743e62eecebd59625f3c27058a0a31b156efa6ec86d3fe4f9fb6669bdca",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "nl-tno-organisation",
+      "url": "https://www.tno.nl/nl/over-tno/organisatie/",
+      "title": "Organisatie",
+      "publisher": "Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek (TNO)",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "nl",
+      "origin": "NL",
+      "excerpts": [
+        {
+          "text": "Wij zijn een onafhankelijke not-for-profit onderzoeksorganisatie",
+          "gloss": "We are an independent not-for-profit research organisation",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8f49bb48c6f15070ac25f424a9815f5b"
+              },
+              "setup_kind"
+            ]
+          ],
+          "anchors": [
+            {
+              "text": "TNO is bij wet opgericht in 1932 als de Nederlandse Organisatie voor toegepast-natuurwetenschappelijk onderzoek.",
+              "kind": "definition",
+              "gloss": "TNO was founded by law in 1932 as the Netherlands Organisation for Applied Scientific Research."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T22:35:59Z",
+        "sha256": "26bfe1010c0e59e6eb932ba656db517fbcdf2d8c7cca567a192f2391fa257553",
+        "text_sha256": "90113c4901d053061d07f8cd55731b7f33e1d782246a2360efa0594e66e33943",
+        "text_scheme": 1
+      },
+      "title_en": "Organisation"
+    },
+    {
+      "id": "se-foi-about",
+      "url": "https://www.foi.se/om-foi.html",
+      "title": "Om FOI",
+      "publisher": "Totalförsvarets forskningsinstitut (FOI)",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "sv",
+      "origin": "SE",
+      "excerpts": [
+        {
+          "text": "Totalförsvarets forskningsinstitut (FOI) är en statlig myndighet. Vi bedriver världsledande forskning inom försvar och säkerhet",
+          "gloss": "The Swedish Defence Research Agency (FOI) is a government agency. We carry out world-leading research in defence and security",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1f52650173ae5d75b0c31550171414fa"
+              },
+              "setup_kind"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T22:35:59Z",
+        "sha256": "b7373b61fb33df28fa7038495eabb7831bbc3ed1a55b3d4df7f61404a73c2352",
+        "text_sha256": "e36ca06c0b407ae0e294af10afdbf4d3eb9ca4f58df3b562e47883f50cc0453e",
+        "text_scheme": 1
+      },
+      "title_en": "About FOI"
+    },
+    {
+      "id": "at-ait-home",
+      "url": "https://www.ait.ac.at/",
+      "title": "AIT Austrian Institute of Technology",
+      "publisher": "AIT Austrian Institute of Technology",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "de",
+      "origin": "AT",
+      "excerpts": [
+        {
+          "text": "Wir sind Österreichs größte Research and Technology Organisation",
+          "gloss": "We are Austria's largest research and technology organisation",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bbc2add9067e5466a4419058dff62ae6"
+              },
+              "setup_kind"
+            ]
+          ],
+          "anchors": [
+            {
+              "text": "AIT AUSTRIAN INSTITUTE OF TECHNOLOGY",
+              "kind": "heading",
+              "gloss": "AIT Austrian Institute of Technology"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T22:35:59Z",
+        "sha256": "45f047b4503abeb2a7a3281438b29af2d7e76c495e7f2c156a5828af8956f629",
+        "text_sha256": "13ece22d5ca7b649da726b2b04d3ae6dae702c333b75f44b0b584be1df921d02",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-boe-bsc-legal-assistance-2026",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23873",
+      "title": "Convenio de asistencia jurídica entre la Abogacía General del Estado y el Consorcio Barcelona Supercomputing Center-Centro Nacional de Supercomputación",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "es",
+      "origin": "ES",
+      "published": "2026-11-14",
+      "excerpts": [
+        {
+          "text": "que tiene por objeto investigar, desarrollar y gestionar tecnología de la información con el fin de facilitar el progreso científico",
+          "gloss": "whose purpose is to research, develop and manage information technology in order to facilitate scientific progress",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-893dd1ecab635dc6916c878d8aa328fb"
+              },
+              "setup_kind"
+            ]
+          ],
+          "anchors": [
+            {
+              "text": "Centro Nacional de Supercomputación (BSC-CNS), en adelante, el Consorcio, es un consorcio del sector público institucional estatal",
+              "kind": "definition",
+              "gloss": "Centro Nacional de Supercomputación (BSC-CNS), hereinafter the Consortium, is a consortium of the state institutional public sector"
+            },
+            {
+              "text": "La naturaleza jurídica del BSC-CNS es la de un consorcio del sector público institucional estatal",
+              "kind": "definition",
+              "gloss": "The legal nature of BSC-CNS is that of a consortium of the state institutional public sector",
+              "source_id": "es-tcu-bsc-2025"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T22:35:59Z",
+        "sha256": "c0c64cb1164b742664e3eb6a4b5e2f36f953355413db8fa273e4962e4cb6319f",
+        "text_sha256": "1c0b39558082687984be2faf0f4ecc0cdbfd030957cbc460d0e043361ac55436",
+        "text_scheme": 1
+      },
+      "title_en": "Agreement on legal assistance between the State Legal Service and the consortium Barcelona Supercomputing Center-Centro Nacional de Supercomputación"
+    },
+    {
+      "id": "br-lncc-internal-rules-2023",
+      "url": "https://www.gov.br/lncc/pt-br/acesso-a-informacao/institucional/regimento-interno_2023.pdf/@@display-file/file",
+      "title": "Regimento Interno do Laboratório Nacional de Computação Científica",
+      "publisher": "Ministério da Ciência, Tecnologia e Inovação",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2023-05-25",
+      "excerpts": [
+        {
+          "text": "O Laboratório Nacional de Computação Científica - LNCC é unidade de pesquisa integrante da estrutura do Ministério da Ciência, Tecnologia e Inovação",
+          "gloss": "The National Laboratory for Scientific Computing (LNCC) is a research unit within the structure of the Ministry of Science, Technology and Innovation",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c25155651e35482eae1d65b1e4360b7e"
+              },
+              "setup_kind"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T22:35:59Z",
+        "sha256": "890accbd7e1c334d099d6736b13df1fe7a8ba478df57ae99d663e78f5d2350a6",
+        "text_sha256": "c800c0329aaffc597d21c92583e57aa21c2455d4e25a49173b8ae4b785ffef25",
+        "text_scheme": 1
+      },
+      "title_en": "Internal rules of the National Laboratory for Scientific Computing"
     }
   ],
   "changelog": [
