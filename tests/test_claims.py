@@ -457,6 +457,16 @@ def test_older_credited_output_withholds_since(kind, code):
     assert held_row(code, newer)["since"] == "2025-06"
 
 
+def test_an_entry_on_an_agreement_takes_the_agreements_day():
+    """One act, one date (hub, 22 Dec 2026): not the day its source was published; two agreements in one text give no single day."""
+    institute = {"claims": [{"id": "entry", "kind": "function", "code": "international_cooperation", "basis": "mandate"}],
+                 "agreements": [{"id": "mou", "date": "2024-04-05"}, {"id": "other", "date": "2024-05-01"}]}
+    quoted = {("claims", "entry", "text"): {"s"}, ("agreements", "mou", "state"): {"s"}, ("agreements", "other", "scope"): {"s"}}
+    assert claim_checks.agreement_days(institute, lambda *field: quoted.get(field, set())) == {"entry": "2024-04-05"}
+    quoted["agreements", "other", "state"] = {"s"}
+    assert claim_checks.agreement_days(institute, lambda *field: quoted.get(field, set())) == {}
+
+
 def test_older_signed_agreement_withholds_cooperation_since():
     def agreement(state="signed", party="government", day="2024-04-01"):
         return {"agreements": [{"state": state, "counterparty_type": party, "date": day}]}

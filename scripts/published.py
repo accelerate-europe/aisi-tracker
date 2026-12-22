@@ -14,13 +14,13 @@ from urllib.parse import urlsplit
 if __package__:
     from .agent_files import PUBLIC_URL, state_page, state_pages_listed
     from . import summaries
-    from .claim_checks import entered_agreements, function_rows
+    from .claim_checks import agreement_days, entered_agreements, function_rows
     from .flag_checks import access_summary
     from .versioning import dated_data, effective_date
 else:
     from agent_files import PUBLIC_URL, state_page, state_pages_listed
     import summaries  # type: ignore[import-not-found, no-redef]
-    from claim_checks import entered_agreements, function_rows  # type: ignore[import-not-found, no-redef]
+    from claim_checks import agreement_days, entered_agreements, function_rows  # type: ignore[import-not-found, no-redef]
     from flag_checks import access_summary  # type: ignore[import-not-found, no-redef]
     from versioning import dated_data, effective_date
 
@@ -618,6 +618,9 @@ def assign_function_rows(data: dict) -> None:
             pointer = support_pointer(data, ["institutes", {"id": owner}, collection, {"id": record_id}, field])
             return {source["id"] for source in bindings.get(pointer, [])}
 
+        for claim_id, day in agreement_days(institute, sources_of).items():
+            if claim_id in sources:
+                sources[claim_id] = {**sources[claim_id], "published": day}
         rows = function_rows(institute, data.get("dataset", {}).get("vocabularies", {}), sources, entered_agreements(institute, sources_of))
         if rows is not None:
             institute["functions"] = rows

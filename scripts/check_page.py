@@ -14542,7 +14542,10 @@ def function_quotes(data: dict) -> dict:
                 bound = pointers[f"/institutes/{n}/claims/{k}/text"]
                 if len(bound) != 1:
                     raise ValueError(f"function claim {claim['id']}: expected one bound quote, got {len(bound)}")
-                result[claim["id"]] = {"claim": claim, **bound[0]}
+                # Dated by its source; a cooperation entry whose source also shows one dated agreement's state, by that agreement's day.
+                days = {a["date"] for m, a in enumerate(institute.get("agreements", [])) if a.get("date") and claim["code"] == "international_cooperation"
+                        and any(b["source"]["id"] == bound[0]["source"]["id"] for b in pointers[f"/institutes/{n}/agreements/{m}/state"])}
+                result[claim["id"]] = {"claim": claim, **bound[0], "day": days.pop() if len(days) == 1 else bound[0]["source"].get("published")}
     return result
 
 
@@ -14875,7 +14878,7 @@ const checkEntry = (item, q, key, preview, panelOrder, only) => {
   const lineKey = item?.closest('.ev-line')?.querySelector(':scope > .ev-key'), day = lineKey?.textContent ? lineKey : null;
   need(text?.textContent.replace(/\u00a0/g, ' ') === q.claim.text, key + ': claim text differs');
   need(!assigned, key + ': an entry repeats its status label; the function heading says assigned or active (owner, 16 Dec 2026)');
-  need(q.source.published && !only ? day?.textContent.replace(/\u00a0/g, ' ') === entryDate(q.source.published) : !day, key + ': entry date differs from its bound source, or repeats the status line\'s');
+  need(q.day && !only ? day?.textContent.replace(/\u00a0/g, ' ') === entryDate(q.day) : !day, key + ': entry date differs from its bound source, or repeats the status line\'s');
   const parts = [...item?.querySelectorAll(':scope > .meta-item') || []].map(n => n.firstElementChild);
   need(JSON.stringify(parts.map(n => n?.className)) === JSON.stringify([sentence?.className]) && !item?.querySelector('.fn-entry-date'), key + ': entry must read its cited sentence, with its date as the line\'s key');
   const links = [...cites?.querySelectorAll('a.cn') || []], institute = item?.closest('[data-institute]')?.dataset.institute;
@@ -14911,7 +14914,7 @@ const statusText = node => { const copy = node?.cloneNode(true); copy?.querySele
 const checkClaims = async (detail, cell, key) => {
   const items = [...detail.querySelectorAll('.fn-claim')];
   // One list, newest first (owner, 21 Dec 2026): a less precise date after the fuller ones, undated last, ties in the row's own order.
-  const newest = id => Number((quotes[id]?.source.published || '').replaceAll('-', '').padEnd(8, '0'));
+  const newest = id => Number((quotes[id]?.day || '').replaceAll('-', '').padEnd(8, '0'));
   const order = [...cell.claim_ids].sort((a, b) => newest(b) - newest(a));
   need(JSON.stringify(items.map(n => n.dataset.claim)) === JSON.stringify(order), key + ': claims are not in one list, newest first');
   const earlierIds = order.length - 3 >= 2 ? order.slice(3) : []; // a fold hides two or more (item 60)
@@ -16461,7 +16464,7 @@ def expected_evidence_status(row: dict, quotes: dict) -> str:
         return {"not_found": "Not found", "not_coded": "\u2013 Not yet coded"}[row["value"]]  # a dash where the mark would be
     word = EV_WORDS[row["value"]]
     claims = {cid: quotes[cid]["claim"] for cid in row["claim_ids"]}
-    day = {cid: quotes[cid]["source"].get("published") for cid in row["claim_ids"]}
+    day = {cid: quotes[cid]["day"] for cid in row["claim_ids"]}
     live = [cid for cid, c in claims.items() if c["basis"] == "activity" and not c.get("expired")]
     given = [cid for cid, c in claims.items() if c["basis"] == "mandate"]
     only = day[row["claim_ids"][0]] if len(row["claim_ids"]) == 1 and (live or given) else None
@@ -16482,7 +16485,7 @@ def expected_short_date(row: dict, quotes: dict) -> str:
         return ""
     ids = row["claim_ids"]  # the lead, worked here: the assigning text, else the newest live work, else the newest
     lead = next((c for c in ids if quotes[c]["claim"]["basis"] == "mandate"), next((c for c in ids if not quotes[c]["claim"].get("expired")), ids[0]))
-    day = quotes[lead]["source"].get("published")
+    day = quotes[lead]["day"]
     date = expected_date(day) if day else ""
     said = re.split(r" ?(?:since|assigned|Assigned|Active) ", expected_evidence_status(row, quotes))
     return "" if date in said else date

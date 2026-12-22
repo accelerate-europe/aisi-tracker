@@ -25,13 +25,13 @@ else:
 
 if __package__:
     from .agent_files import credits, state_page, state_pages_listed
-    from .claim_checks import state_reported
+    from .claim_checks import agreement_days, state_reported
     from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from .row_checks import row_display
     from . import summaries
 else:
     from agent_files import credits, state_page, state_pages_listed
-    from claim_checks import state_reported
+    from claim_checks import agreement_days, state_reported
     from published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from row_checks import row_display
     import summaries  # type: ignore[no-redef]
@@ -1356,6 +1356,19 @@ def agreement_partners(institute, pairs, published=None):
     return out
 
 
+def entry_dates(data):
+    """The days of the function entries that their source does not date: claim_checks.agreement_days, where the agreement's day is not
+    the day its source was published. Every view dates an entry by this map, else by its source."""
+    published = {source["id"]: source.get("published") for source in data.get("sources", [])}
+    days = {}
+    for institute in data.get("institutes", []):
+        cited = {(collection, record["id"]): record.get("citations", {}) for collection in ("claims", "agreements") for record in institute.get(collection, []) if "id" in record}
+        of = lambda collection, record_id, field: cited[collection, record_id].get(field, [])  # noqa: B023, E731
+        days |= {claim_id: day for claim_id, day in agreement_days(institute, of).items()
+                 if [day] != [published.get(sid) for sid in of("claims", claim_id, "text")]}
+    return dict(sorted(days.items()))
+
+
 def state_page_lists(published):
     """What a state's page lists in full and the long page only in part, by jurisdiction id: every Developments group
     (recent_developments without its row limit; a line shared by two states is a group under each) and every credited
@@ -1863,6 +1876,7 @@ def derive_display(published_data):
         "authority_roles": dict(ROLE_WORDS),  # one set of AI Act role words: summary pattern 4 and the page's AI Act lines
         "designation_bases": dict(BASIS_WORDS),  # and one set of words for how an authority was designated
         "lead_ins": lead_in_anchors(data.get("sources", [])),
+        "entry_dates": entry_dates(data),
         "generic_sources": union(
             [
                 sid

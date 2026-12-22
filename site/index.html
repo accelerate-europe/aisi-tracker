@@ -2786,7 +2786,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     return index;
   }
-  var CLAIM_INDEX = {}, SOURCE_INDEX = {}, LEAD_INS = {};
+  var CLAIM_INDEX = {}, SOURCE_INDEX = {}, LEAD_INS = {}, ENTRY_DAYS = {};
   // A function entry's quote names its source beneath it (owner, 17 Dec 2026, answers 70 to 73): the title in English and the
   // publisher; the date only for a quote from another source than the entry's own, whose date the entry's line already gives.
   function quoteSourceLine(s, dated) {
@@ -3745,13 +3745,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // A date once (owner, 16 Dec 2026, item 36; every view since 18 Dec): a function with one entry gives that entry's date in its status
   // line, as the source dates it ("Assigned 2 Nov 2026"), and the entry none; with several, the line gives the start and each entry its own.
+  // An entry is dated by its source, or by the day of the agreement it reports (display.entry_dates).
+  function entryDay(id) { return ENTRY_DAYS[id] || CLAIM_INDEX[id].excerpts[0].source.published || ""; }
   function evOnlyDate(row) {
     if (row.claim_ids.length !== 1 || !fnCoded(row.value)) return "";
-    var only = CLAIM_INDEX[row.claim_ids[0]], c = only.claim;
-    return c.basis === "mandate" || c.basis === "activity" && !c.expired ? only.excerpts[0].source.published || "" : ""; // a heading that names its part
+    var c = CLAIM_INDEX[row.claim_ids[0]].claim;
+    return c.basis === "mandate" || c.basis === "activity" && !c.expired ? entryDay(row.claim_ids[0]) : ""; // a heading that names its part
   }
   function fnEntry(id, cite, preview, undated) {
-    var entry = CLAIM_INDEX[id], bound = entry.excerpts[0], day = !undated && bound.source.published; // A function claim has exactly one text binding.
+    var entry = CLAIM_INDEX[id], bound = entry.excerpts[0], day = !undated && entryDay(id); // A function claim has exactly one text binding.
     // A source's other quotations must not change this entry's re-read notice.
     var source = Object.assign({}, bound.source, { excerpts: [bound.excerpt] });
     // An entry's date as its source gives it, on every view (owner, 15 Dec 2026, state pages; round 6, one date form).
@@ -3760,7 +3762,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The main grid's cell card (evCard): its parts from the data, in the same renderer as a state page's rows.
   function fnTipCard(country, i, fn, row, cite, access) {
     var found = fnCoded(row.value), lead = found && row.lead;
-    var status = evStatus(row), day = lead && CLAIM_INDEX[lead].excerpts[0].source.published;
+    var status = evStatus(row), day = lead && entryDay(lead);
     var entry = lead ? fnEntry(lead, cite, true, !day || row.claim_ids.length === 1 || !evShortDate(status, fmtDate(day))) : null;
     return evCard({ country: country, body: i.short_name || i.name_en || i.name, fn: fn.label, status: status, entry: entry, definition: found ? null : fn.definition,
       access: fn.code === "model_testing" || row.code === "model_testing" ? access() : null, count: found ? row.claim_ids.length : null });
@@ -3778,7 +3780,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return value === "access_agreed" ? (agreedOn(i, "access").length ? "agreed" : "evaluation") : { recent_access: "privileged", earlier_access: "privileged", by_law: "law", none_found: "none" }[value];
   }
   var ACCESS_LINE = { privileged: ["The institute has had privileged access to models from ", "."], law: ["The institute can require access by law (", ")."], agreed: ["The institute agreed access with ", "."], evaluation: ["We found no privileged model access. Joint evaluations were announced alongside the agreement with ", "; the agreement does not mention access to models."] }; // the same as a sentence (owner, 21 Dec 2026); evaluation: true where we have read the agreement itself, as in its one case (Australia); known from an announcement alone, it must say "the announcement"
-  var ACCESS_TITLE = { privileged: "Privileged access on record", law: "Can require access by law", agreed: "Access agreed", evaluation: "Evaluations agreed", none: "No privileged access found" };
+  var ACCESS_TITLE = { privileged: "Privileged access on record", law: "Can require access by law", agreed: "Access agreed", evaluation: "Evaluations announced", none: "No privileged access found" };
   function accessWords(m, cite) {
     var TV = m.vocabularies.testing_capacity;
     var ACT_SHORT = { "Regulation (EU) 2024/1689": "AI Act" }; // presentation short form; the downloads keep the act's full name
@@ -3982,7 +3984,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var m = d.dataset;
     useRates(m.exchange_rates); STATUS_DEFS = m.status_definitions || {}; PAGES_LISTED = !!d.state_pages_listed; usePublisherTerms(m.glossary, d.sources.map(function (s) { return s.publisher; }), d.jurisdictions.reduce(function (names, j) { names[j.id] = j.name; return names; }, {}));
     var S = {}, SOURCE_BY_URL = {}; d.sources.forEach(function (s) { S[s.id] = s; SOURCE_BY_URL[s.url] = s; });
-    SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d); LEAD_INS = d.dataset.display.lead_ins;
+    SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d); LEAD_INS = d.dataset.display.lead_ins; ENTRY_DAYS = d.dataset.display.entry_dates;
     var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
     var J = {}; d.jurisdictions.forEach(function (j) { J[j.id] = j; });
     nameInstitutes(d.dataset.display.institute_names); nameAisiPlaces(d.jurisdictions); nameWholes(d, d.dataset.glossary);
@@ -4086,13 +4088,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // order holds. The three newest show, the earlier ones behind a counted fold. Each entry's date is its key.
   // One entry as a line, its date the key; a preview (the grouped view's closed row) has no Quote control.
   function evEntryLine(row, id, cite, preview) {
-    var day = !evOnlyDate(row) && CLAIM_INDEX[id].excerpts[0].source.published, item = fnEntry(id, cite, preview, true), date = day ? fmtDate(day) : "";
+    var day = !evOnlyDate(row) && entryDay(id), item = fnEntry(id, cite, preview, true), date = day ? fmtDate(day) : "";
     if (preview) date = evShortDate(evStatus(row), date);
     if (!preview) { item.classList.add("fn-claim"); item.dataset.claim = id; }
     return evLine(date, item, "ev-entry" + (id === row.lead ? " ev-lead" : "") + (preview ? " fn-preview" : "")); /* the lead is the one a hover shows */
   }
   function evEntries(row, cite) {
-    var day = function (id) { return (CLAIM_INDEX[id].excerpts[0].source.published || "").padEnd(10); }, out = [], earlier = null;
+    var day = function (id) { return entryDay(id).padEnd(10); }, out = [], earlier = null;
     var ids = row.claim_ids.slice().sort(function (a, b) { return day(a) < day(b) ? 1 : day(a) > day(b) ? -1 : 0; }), open = foldOpen(ids.length, 3);
     ids.forEach(function (id, n) {
       var line = evEntryLine(row, id, cite, false);
