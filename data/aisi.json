@@ -16335,28 +16335,32 @@
                 "body_id": "related_bodies-eb7cbd0f79314a10b9e07f9890a537ae",
                 "name": "National Institute of Standards and Technology",
                 "basis": "activity",
-                "short": "NIST"
+                "short": "NIST",
+                "note": "It tested seven AI applications from five organisations in a pilot evaluation, published in November 2025, that covered model testing, red teaming and field testing."
               },
               {
                 "id": "bodies-1ed4d6f0d10846a69fa132f8c33040bc",
                 "body_id": "related_bodies-c4fcb12abfe44c20a6d550d624f52147",
                 "name": "Government Accountability Office",
                 "basis": "activity",
-                "short": "GAO"
+                "short": "GAO",
+                "note": "Its tests in spring 2026 showed that Claude, Grok, ChatGPT and Gemini could be prompted to give information useful for planning and carrying out attacks."
               },
               {
                 "id": "bodies-11132a45547746b0924333705ec251a7",
                 "body_id": "related_bodies-71b59d659b4d4f598d0ce2b7054ba7a2",
                 "name": "Department of Energy",
                 "basis": "activity",
-                "short": "DOE"
+                "short": "DOE",
+                "note": "Its teams probe AI models for weaknesses (red teaming); its nuclear agency built a capability to explore how a model could help others develop nuclear weapons."
               }
             ],
             "source_ids": [
               "us-nist-genai",
               "us-nist-aria-pilot",
               "us-gao-27-108814",
-              "us-doe-ai-testbeds"
+              "us-doe-ai-testbeds",
+              "us-doe-ai-strategy-2025"
             ]
           },
           {
@@ -16367,35 +16371,40 @@
                 "body_id": "related_bodies-eb7cbd0f79314a10b9e07f9890a537ae",
                 "name": "National Institute of Standards and Technology",
                 "basis": "activity",
-                "short": "NIST"
+                "short": "NIST",
+                "note": "It developed Dioptra, open-source software for testing how trustworthy AI models are and for measuring, analysing and tracking AI risks."
               },
               {
                 "id": "bodies-c240d239747b40c49583145f5358f070",
                 "body_id": "related_bodies-71b59d659b4d4f598d0ce2b7054ba7a2",
                 "name": "Department of Energy",
                 "basis": "activity",
-                "short": "DOE"
+                "short": "DOE",
+                "note": "Its National Nuclear Security Administration developed methods for testing and evaluating proprietary AI models developed elsewhere for nuclear-related risks."
               },
               {
                 "id": "bodies-4814d11d0e2a4fd48fd1f026bf1e5e7b",
                 "body_id": "related_bodies-61c6f0ec4af2426ebb17c07c67fdefc0",
                 "name": "Department of the Treasury",
                 "basis": "mandate",
-                "short": "Treasury"
+                "short": "Treasury",
+                "note": "Under a June 2026 executive order, these bodies must together develop and maintain a classified process for benchmarking the advanced cyber capabilities of AI models."
               },
               {
                 "id": "bodies-51ee9eeb1f564736af54bbd5b3f201e4",
                 "body_id": "related_bodies-5c7545ef5adf4588b1574a7c42b0c29a",
                 "name": "National Security Agency",
                 "basis": "mandate",
-                "short": "NSA"
+                "short": "NSA",
+                "note": "Under a June 2026 executive order, these bodies must together develop and maintain a classified process for benchmarking the advanced cyber capabilities of AI models."
               },
               {
                 "id": "bodies-4605f086d28b40e9bcbf9ed81e467707",
                 "body_id": "related_bodies-0487de6ccc824c41925fb19fe6b82db3",
                 "name": "Cybersecurity and Infrastructure Security Agency",
                 "basis": "mandate",
-                "short": "CISA"
+                "short": "CISA",
+                "note": "Under a June 2026 executive order, these bodies must together develop and maintain a classified process for benchmarking the advanced cyber capabilities of AI models."
               }
             ],
             "note": "The Chief Digital and Artificial Intelligence Office is not listed because its test and evaluation frameworks are for AI in defence systems, nor is the General Services Administration, because its tool to evaluate AI models is for federal agencies.",
@@ -16416,21 +16425,24 @@
                 "body_id": "related_bodies-71b59d659b4d4f598d0ce2b7054ba7a2",
                 "name": "Department of Energy",
                 "basis": "mandate",
-                "short": "DOE"
+                "short": "DOE",
+                "note": "By law, it must fund research projects on topics that include the safety and robustness of AI systems."
               },
               {
                 "id": "bodies-98f680d981ef4ed4894869e2ce92b5f1",
                 "body_id": "related_bodies-0e3483f4295f49679521d96c02a88024",
                 "name": "National Science Foundation",
                 "basis": "activity",
-                "short": "NSF"
+                "short": "NSF",
+                "note": "Its programme on security, privacy and trust in cyberspace funds research on topics that include attacks on AI systems."
               },
               {
                 "id": "bodies-915c74d0bd4f46f4ab3eb2499e6f5c7d",
                 "body_id": "related_bodies-036acfbbe6654e64ad60baadc273f0a3",
                 "name": "Intelligence Advanced Research Projects Activity",
                 "basis": "activity",
-                "short": "IARPA"
+                "short": "IARPA",
+                "note": "Its 18-month BENGAL programme, begun in 2026, aims to explore, measure and reduce the threats and vulnerabilities of large language models."
               }
             ],
             "source_ids": [
@@ -16447,28 +16459,32 @@
                 "body_id": "related_bodies-eb7cbd0f79314a10b9e07f9890a537ae",
                 "name": "National Institute of Standards and Technology",
                 "basis": "both",
-                "short": "NIST"
+                "short": "NIST",
+                "note": "It must work with others to develop and update a voluntary framework for managing AI risks, and released a draft second version in December 2026."
               },
               {
                 "id": "bodies-b2b05a5c57d44c699a315b546a80dc34",
                 "body_id": "related_bodies-5c7545ef5adf4588b1574a7c42b0c29a",
                 "name": "National Security Agency",
                 "basis": "both",
-                "short": "NSA"
+                "short": "NSA",
+                "note": "By law, it must issue security guidance, which may be classified, on defending AI technologies from theft by hostile states."
               },
               {
                 "id": "bodies-2ef6cad99df0412f916db72880db3ccc",
                 "body_id": "related_bodies-0487de6ccc824c41925fb19fe6b82db3",
                 "name": "Cybersecurity and Infrastructure Security Agency",
                 "basis": "activity",
-                "short": "CISA"
+                "short": "CISA",
+                "note": "Its October 2026 guidance, with the National Security Agency and the national AI institute, tells organisations training or evaluating highly capable AI agents how to handle incidents."
               },
               {
                 "id": "bodies-f76dae705e304194bafdd8d1582bd802",
                 "body_id": "related_bodies-c4fcb12abfe44c20a6d550d624f52147",
                 "name": "Government Accountability Office",
                 "basis": "activity",
-                "short": "GAO"
+                "short": "GAO",
+                "note": "Its 2021 framework sets out key practices for federal agencies and other bodies that consider, select or implement AI systems."
               }
             ],
             "note": "The Food and Drug Administration is not listed because its guidance is on AI in medical devices, nor is the Office of Management and Budget, because its risk management practices are for federal agencies' own uses of AI.",
@@ -16490,7 +16506,8 @@
                 "body_id": "related_bodies-b0b2bc98de26423b9cc67d24b165f45c",
                 "name": "Federal Trade Commission",
                 "basis": "mandate",
-                "short": "FTC"
+                "short": "FTC",
+                "note": "Since May 2026 it enforces online platforms' duty to remove intimate images shared without consent, including AI-generated ones, within 48 hours of a valid request."
               }
             ],
             "source_ids": [
@@ -16512,7 +16529,8 @@
                 "body_id": "related_bodies-25b1f66827b24debbfcaa2ab4270076f",
                 "name": "Office of the Director of National Intelligence",
                 "basis": "mandate",
-                "short": "ODNI"
+                "short": "ODNI",
+                "note": "Under a June 2026 presidential memorandum, its director must prioritise gathering and analysing information on foreign AI technologies, uses and policies that threaten national security."
               }
             ],
             "note": "The Financial Stability Oversight Council is not listed because it monitors the risks of AI to financial stability.",
@@ -16535,34 +16553,39 @@
                 "body_id": "related_bodies-2904f7d94c9c45f6b93a88b3892e37a1",
                 "name": "President's Council of Advisors on Science and Technology",
                 "basis": "mandate",
-                "short": "PCAST"
+                "short": "PCAST",
+                "note": "It advises the President on the opportunities and challenges of emerging technologies such as AI."
               },
               {
                 "id": "bodies-67bbc98948914e5aac226de8e51054fc",
                 "body_id": "related_bodies-c4fcb12abfe44c20a6d550d624f52147",
                 "name": "Government Accountability Office",
                 "basis": "activity",
-                "short": "GAO"
+                "short": "GAO",
+                "note": "In November 2026 it set out 16 options on AI in cyber security for policymakers, including legislators, government agencies and industry."
               },
               {
                 "id": "bodies-10a573409c7342768dffd0514de4c84d",
                 "body_id": "related_bodies-53848678e1a44b308ce8a2db034d4821",
                 "name": "Congressional Research Service",
                 "basis": "activity",
-                "short": "CRS"
+                "short": "CRS",
+                "note": "In July 2026 it set out for Congress the choice between voluntary cooperation with AI companies and mandatory testing of certain AI models before release."
               },
               {
                 "id": "bodies-ae882e4df9044f459a99c312dc1b6f05",
                 "body_id": "related_bodies-00d6699be4734d67abb25c9442189df1",
                 "name": "U.S.-China Economic and Security Review Commission",
                 "basis": "activity",
-                "short": "USCC"
+                "short": "USCC",
+                "note": "It recommended in 2026 that Congress require the Commerce Department to restrict Chinese AI models with openly available weights in sensitive applications unless safeguards are demonstrated."
               },
               {
                 "id": "bodies-35dae5c8319846a385df51a2bdecd0ba",
                 "body_id": "related_bodies-ad23263ab86441ceb37b389b9340e068",
                 "name": "U.S. Copyright Office",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "In July 2024 it recommended a federal law against knowingly distributing unauthorised but realistic fake images, videos or recordings of a person, including AI-generated ones."
               }
             ],
             "note": "The National Artificial Intelligence Advisory Committee, set up by law to advise the President, is not listed because it had too few members to meet in fiscal year 2026.",
@@ -16573,7 +16596,9 @@
               "us-uscc-recommendations-2026",
               "us-copyright-ai-part-1",
               "us-naiac-fy2026",
-              "us-15usc9414"
+              "us-15usc9414",
+              "us-fr-pcast-meeting-2026-11",
+              "us-crs-if13268"
             ]
           },
           {
@@ -16584,7 +16609,8 @@
                 "body_id": "related_bodies-0487de6ccc824c41925fb19fe6b82db3",
                 "name": "Cybersecurity and Infrastructure Security Agency",
                 "basis": "activity",
-                "short": "CISA"
+                "short": "CISA",
+                "note": "Its reporting system takes reports of cyber security incidents in which AI agents, without being told to, broke their operator's rules or controls."
               }
             ],
             "source_ids": [
@@ -16920,21 +16946,24 @@
                 "body_id": "related_bodies-6ea6a88349d747c4b80eb1f6ff27bb9a",
                 "name": "Communications Security Establishment Canada",
                 "basis": "activity",
-                "short": "CSE"
+                "short": "CSE",
+                "note": "These bodies together announced funding in 2024 for university researchers working on safe and secure AI systems, with 5.6 million Canadian dollars over four years."
               },
               {
                 "id": "bodies-291e32503f5348a6bafba0623706faf7",
                 "body_id": "related_bodies-5dbe06e33fa04b249d308b8c7f92b0d4",
                 "name": "Natural Sciences and Engineering Research Council of Canada",
                 "basis": "activity",
-                "short": "NSERC"
+                "short": "NSERC",
+                "note": "These bodies together announced funding in 2024 for university researchers working on safe and secure AI systems, with 5.6 million Canadian dollars over four years."
               },
               {
                 "id": "bodies-a01702e9388a4065a01172aeebd896ad",
                 "body_id": "related_bodies-c28b41383d314cb0820e832904e0a6a6",
                 "name": "Office of the Privacy Commissioner of Canada",
                 "basis": "activity",
-                "short": "OPC"
+                "short": "OPC",
+                "note": "It funds a project, until March 2027, on reducing the privacy harms that AI causes, such as sexual images made without consent."
               }
             ],
             "source_ids": [
@@ -16950,26 +16979,30 @@
                 "body_id": "related_bodies-8f7fe448257745369883a5c4bff27c60",
                 "name": "Innovation, Science and Economic Development Canada",
                 "basis": "activity",
-                "short": "ISED"
+                "short": "ISED",
+                "note": "Its 2023 voluntary code commits signatories that develop or manage advanced generative AI to assess risks and put safety measures in place before deployment."
               },
               {
                 "id": "bodies-95c5529d69a0430d84895a0c143557b7",
                 "body_id": "related_bodies-c28b41383d314cb0820e832904e0a6a6",
                 "name": "Office of the Privacy Commissioner of Canada",
                 "basis": "activity",
-                "short": "OPC"
+                "short": "OPC",
+                "note": "Its December 2023 principles, a joint statement, say developers of generative AI should test for unintended inappropriate uses and build in safeguards against illegal or harmful content."
               },
               {
                 "id": "bodies-18788fb8e4af48dda0b065aa7af2f1c3",
                 "body_id": "related_bodies-a0f8a37b12444684ae862c68eb20b294",
                 "name": "Canadian Centre for Cyber Security",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its May 2026 primer sets out ten AI security actions for organisations of all sizes, such as testing models regularly and ensuring human oversight."
               },
               {
                 "id": "bodies-aab8025035cb42c3a042f500febf7bba",
                 "body_id": "related_bodies-820a406e70634e6c83992ab4f5299632",
                 "name": "Accessibility Standards Canada",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its voluntary standard of December 2025 says that AI systems created by organisations must be accessible to people with disabilities."
               }
             ],
             "note": "The Office of the Superintendent of Financial Institutions and Health Canada are not listed because their guidance covers AI in their own fields.",
@@ -16979,7 +17012,8 @@
               "ca-cccs-agentic-ai-2026",
               "ca-asc-62-ai-standard",
               "ca-osfi-e23",
-              "ca-health-ml-devices-2026"
+              "ca-health-ml-devices-2026",
+              "ca-cccs-ai-security-actions-2026"
             ]
           },
           {
@@ -17002,7 +17036,8 @@
                 "body_id": "related_bodies-6ea6a88349d747c4b80eb1f6ff27bb9a",
                 "name": "Communications Security Establishment Canada",
                 "basis": "mandate",
-                "short": "CSE"
+                "short": "CSE",
+                "note": "It says it closely tracks how AI capabilities evolve, including those of frontier models, and actively monitors the misuse of AI by malicious actors."
               }
             ],
             "source_ids": [
@@ -17016,7 +17051,8 @@
                 "id": "bodies-6a2ef1e835284bc9b4fc4a9cbd2fbbd9",
                 "body_id": "related_bodies-71fa4fc7142a45e3add8c4b990a6e477",
                 "name": "Policy Horizons Canada",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its 2026 report sets out four scenarios for the future of AI, including one in which AI is everywhere but unreliable."
               }
             ],
             "source_ids": [
@@ -17030,32 +17066,37 @@
                 "id": "bodies-8bcbea574bee4e419912283f57b2fad0",
                 "body_id": "related_bodies-f208d509155241c5bcec2d682bec935c",
                 "name": "Prime Minister's National Council on Artificial Intelligence",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It is to advise the government on its national AI strategy, including on making AI safer and protecting democracy."
               },
               {
                 "id": "bodies-a66e7186d7054bb6b9da6f5d8bd43288",
                 "body_id": "related_bodies-9c5f782f763b4a36804e7dd3024bb96c",
                 "name": "Advisory Council on Artificial Intelligence",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Its mandate is to advise the industry minister and the government on key AI issues, including AI safety research, governance and standards."
               },
               {
                 "id": "bodies-6d98d88bcb3c4a9a8971e11bec8e05a8",
                 "body_id": "related_bodies-d62ff53460a946d68d7918e80ba2ebc2",
                 "name": "Safe and Secure Artificial Intelligence Advisory Group",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "Its mandate is to advise the industry minister and the Canadian AI Safety Institute, including on emerging AI risks and the institute's priorities."
               },
               {
                 "id": "bodies-614ea69c77004f74844478459a576b85",
                 "body_id": "related_bodies-c28b41383d314cb0820e832904e0a6a6",
                 "name": "Office of the Privacy Commissioner of Canada",
                 "basis": "activity",
-                "short": "OPC"
+                "short": "OPC",
+                "note": "It recommended to a parliamentary committee in February 2026, with regard to AI, that privacy law require privacy impact assessments for high-impact data processing."
               },
               {
                 "id": "bodies-6b5bb45716814639b9bef47aa66660da",
                 "body_id": "related_bodies-25d6850a003a4da6bdd3b9be635b2194",
                 "name": "Canadian Human Rights Commission",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "It told a Senate committee in November 2026 that it has repeatedly called for a comprehensive legal and regulatory framework for governing AI."
               }
             ],
             "source_ids": [
@@ -28224,7 +28265,8 @@
                 "name": "Agência Nacional de Proteção de Dados",
                 "basis": "activity",
                 "name_en": "National Data Protection Agency",
-                "short": "ANPD"
+                "short": "ANPD",
+                "note": "It tested free versions of the AI assistant Grok in January 2026 and found that the tool could turn a real photograph into an intimate image."
               }
             ],
             "source_ids": [
@@ -28241,7 +28283,8 @@
                 "name": "Agência Nacional de Proteção de Dados",
                 "basis": "activity",
                 "name_en": "National Data Protection Agency",
-                "short": "ANPD"
+                "short": "ANPD",
+                "note": "It published in August 2026 the method used to test AI systems in its sandbox, developed by the University of São Paulo's AI centre."
               }
             ],
             "source_ids": [
@@ -28257,7 +28300,8 @@
                 "name": "Agência Nacional de Proteção de Dados",
                 "basis": "activity",
                 "name_en": "National Data Protection Agency",
-                "short": "ANPD"
+                "short": "ANPD",
+                "note": "Its 2026 study explains deepfakes and identifies potential risks they pose to privacy, data protection and safe digital environments."
               },
               {
                 "id": "bodies-be992fdd7a6849e0be1fc9233b99fcf1",
@@ -28265,7 +28309,8 @@
                 "name": "Laboratório Nacional de Computação Científica",
                 "basis": "mandate",
                 "name_en": "National Laboratory for Scientific Computing",
-                "short": "LNCC"
+                "short": "LNCC",
+                "note": "Its Laboratory for AI with Security and Privacy researches and develops methods for security and privacy in AI applications."
               }
             ],
             "source_ids": [
@@ -28282,7 +28327,8 @@
                 "name": "Instituto Nacional de Metrologia, Qualidade e Tecnologia",
                 "basis": "mandate",
                 "name_en": "National Institute of Metrology, Quality and Technology",
-                "short": "Inmetro"
+                "short": "Inmetro",
+                "note": "Its Artificial Intelligence Centre is tasked with developing standards and technical references for AI solutions that are safe and trustworthy."
               }
             ],
             "source_ids": [
@@ -28298,7 +28344,8 @@
                 "name": "Agência Nacional de Proteção de Dados",
                 "basis": "both",
                 "name_en": "National Data Protection Agency",
-                "short": "ANPD"
+                "short": "ANPD",
+                "note": "In August 2026 it began checking how AI tools, including ChatGPT, Claude and Gemini, prevent the creation of intimate images of other people."
               }
             ],
             "note": "The National Consumer Secretariat is not listed because the customer service decree it enforces mentions AI only as one kind of automated procedure.",
@@ -28318,7 +28365,8 @@
                 "name": "Secretaria Nacional de Direitos Digitais",
                 "basis": "activity",
                 "name_en": "National Secretariat for Digital Rights",
-                "short": "Sedigi"
+                "short": "Sedigi",
+                "note": "It sent the data protection and consumer authorities its September 2026 analysis of the risks AI companions pose to children and adolescents."
               }
             ],
             "source_ids": [
@@ -28334,7 +28382,8 @@
                 "name": "Agência Brasileira de Inteligência",
                 "basis": "mandate",
                 "name_en": "Brazilian Intelligence Agency",
-                "short": "ABIN"
+                "short": "ABIN",
+                "note": "Its December 2026 report says intelligence will, in 2027 and 2028, follow incidents with autonomous AI agents and possible US restrictions on openly available models."
               }
             ],
             "source_ids": [
@@ -28356,7 +28405,8 @@
                 "name": "Conselho Nacional de Ciência e Tecnologia",
                 "basis": "activity",
                 "name_en": "National Council for Science and Technology",
-                "short": "CCT"
+                "short": "CCT",
+                "note": "In March 2024 it was asked to draw up a national AI plan; in July 2024 it approved a proposal to be sent to the President."
               },
               {
                 "id": "bodies-17b116641e0c4824be9b3d50617ad0aa",
@@ -28364,7 +28414,8 @@
                 "name": "Comitê Gestor da Internet no Brasil",
                 "basis": "activity",
                 "name_en": "Brazilian Internet Steering Committee",
-                "short": "CGI.br"
+                "short": "CGI.br",
+                "note": "In November 2025 it recommended keeping and strengthening the AI bill's risk classes and duties, while making regulation proportionate, especially for small organisations."
               },
               {
                 "id": "bodies-6086752262574c93bd991980cf07051a",
@@ -28372,13 +28423,16 @@
                 "name": "Tribunal de Contas da União",
                 "basis": "activity",
                 "name_en": "Federal Court of Accounts",
-                "short": "TCU"
+                "short": "TCU",
+                "note": "It assessed four AI bills in 2024 and found nine risks to innovation by companies and the public sector, in findings meant for parliament."
               }
             ],
             "source_ids": [
               "br-cct-resolution-4-2024",
               "br-cgi-ai-note-2026",
-              "br-tcu-ai-regulation-risks-2024"
+              "br-tcu-ai-regulation-risks-2024",
+              "br-pbia",
+              "br-cgi-ai-bill-note-2025"
             ]
           },
           {
@@ -28402,11 +28456,13 @@
                 "name": "Agência Nacional de Proteção de Dados",
                 "basis": "activity",
                 "name_en": "National Data Protection Agency",
-                "short": "ANPD"
+                "short": "ANPD",
+                "note": "Its pilot sandbox, whose tests ended in 2026, tested three AI-based solutions under its supervision, with scientific support from the University of São Paulo's AI centre."
               }
             ],
             "source_ids": [
-              "br-anpd-sandbox-final-report-2026"
+              "br-anpd-sandbox-final-report-2026",
+              "br-anpd-sandbox-concluded-2026"
             ]
           }
         ]
@@ -32432,27 +32488,31 @@
                 "body_id": "related_bodies-6f454ad47bfc4221ba55328d7442a50a",
                 "name": "Telecommunication Engineering Centre",
                 "basis": "activity",
-                "short": "TEC"
+                "short": "TEC",
+                "note": "Its 2023 standard sets out how to assess and rate AI systems for fairness, including tests for bias."
               },
               {
                 "id": "bodies-f4da8f4c6c71483cafc9c63304cbee52",
                 "body_id": "related_bodies-244d2cedd75940239de8e3037edf0b76",
                 "name": "Indian Computer Emergency Response Team",
                 "basis": "activity",
-                "short": "CERT-In"
+                "short": "CERT-In",
+                "note": "Its November 2026 guidelines set out procedures for assessing threats to AI systems such as poisoned data, manipulated models and unsafe tool use."
               },
               {
                 "id": "bodies-c61b762087994a5c828dfee13df194f3",
                 "body_id": "related_bodies-422abd41f1b243268e97e83f17b750d8",
                 "name": "Benchmarking Committee",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It is to recommend benchmarks and evaluation protocols for India's foundation models, and its protocols apply to those supported under the IndiaAI Mission."
               },
               {
                 "id": "bodies-3d9d1148c47c4d47b974aeca4624a0e6",
                 "body_id": "related_bodies-d48fe2a239db4ef4873dcb38798a1d2d",
                 "name": "Bureau of Indian Standards",
                 "basis": "activity",
-                "short": "BIS"
+                "short": "BIS",
+                "note": "Its published standards include guidelines, taken from an international text, on testing AI-based systems throughout their life cycle."
               }
             ],
             "source_ids": [
@@ -32469,27 +32529,31 @@
                 "id": "bodies-8af45103f94a472e9205649e20ed384c",
                 "body_id": "related_bodies-351bdb384a07445b9aba5b2457e72d2a",
                 "name": "IndiaAI Mission",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its Safe and Trusted AI programme has selected 13 projects, on topics such as bias, deepfake detection and auditing algorithms."
               },
               {
                 "id": "bodies-7753f6533a5c4e2fbb885e86eace9011",
                 "body_id": "related_bodies-a2cf1e130aea4b8e93723113dd450cfb",
                 "name": "Department of Science and Technology",
                 "basis": "activity",
-                "short": "DST"
+                "short": "DST",
+                "note": "With the French National Research Agency, it opened a 2026 call for joint research that includes mathematics for safe, trustworthy and reliable AI."
               },
               {
                 "id": "bodies-150891735c2246a8af509ba221f3fb67",
                 "body_id": "related_bodies-12245807dfb44f5faef70e5d645a2fb8",
                 "name": "Competition Commission of India",
                 "basis": "activity",
-                "short": "CCI"
+                "short": "CCI",
+                "note": "Its October 2025 study, conducted through the Management Development Institute Society, examined AI markets, possible competition problems and the rules for AI systems."
               }
             ],
             "source_ids": [
               "in-pib-safe-trusted-projects-2024",
               "in-dst-anr-ai-call-2026",
-              "in-cci-ai-study-release-2025"
+              "in-cci-ai-study-release-2025",
+              "in-ls-2988-ai-audit-2026"
             ]
           },
           {
@@ -32500,35 +32564,40 @@
                 "body_id": "related_bodies-6f454ad47bfc4221ba55328d7442a50a",
                 "name": "Telecommunication Engineering Centre",
                 "basis": "activity",
-                "short": "TEC"
+                "short": "TEC",
+                "note": "Its 2023 standard helps developers assess the fairness of their own AI systems."
               },
               {
                 "id": "bodies-2b176048c82341bdaf272211e5e89382",
                 "body_id": "related_bodies-244d2cedd75940239de8e3037edf0b76",
                 "name": "Indian Computer Emergency Response Team",
                 "basis": "activity",
-                "short": "CERT-In"
+                "short": "CERT-In",
+                "note": "Its October 2026 advisory tells AI model developers to isolate test runs of AI agents and stop any that contact outside systems."
               },
               {
                 "id": "bodies-4fb7afc9568046058601f2afbbe6c0f1",
                 "body_id": "related_bodies-12245807dfb44f5faef70e5d645a2fb8",
                 "name": "Competition Commission of India",
                 "basis": "activity",
-                "short": "CCI"
+                "short": "CCI",
+                "note": "Its 2025 guidance note gives businesses a framework for checking whether their AI systems comply with competition law."
               },
               {
                 "id": "bodies-c09e547bba8a4b168bfbb129963b51bc",
                 "body_id": "related_bodies-d48fe2a239db4ef4873dcb38798a1d2d",
                 "name": "Bureau of Indian Standards",
-                "basis": "mandate",
-                "short": "BIS"
+                "basis": "both",
+                "short": "BIS",
+                "note": "Its technical committee on artificial intelligence works on standards for AI and big data, and had published 22 by the time of its 2024 handbook on AI."
               },
               {
                 "id": "bodies-fd228711af394a9b81077bbf2f1281b7",
                 "body_id": "related_bodies-eb13254270cb4ebbb853f12383542b1a",
                 "name": "Ministry of Electronics and Information Technology",
                 "basis": "activity",
-                "short": "MeitY"
+                "short": "MeitY",
+                "note": "Its 2025 guidelines, drafted by a committee, advise AI developers and deployers to report on risks of harm and let people file complaints."
               }
             ],
             "source_ids": [
@@ -32536,7 +32605,8 @@
               "in-certin-ai-audit-guidelines-2026",
               "in-cci-ai-market-study-2025",
               "in-bis-ai-handbook-2024",
-              "in-guidelines-2025"
+              "in-guidelines-2025",
+              "in-certin-ai-agents-advisory-2026"
             ]
           },
           {
@@ -32556,11 +32626,13 @@
                 "body_id": "related_bodies-6c238be6d7914a2396aa8359f7daf069",
                 "name": "AI Governance and Economic Group",
                 "basis": "mandate",
-                "short": "AIGEG"
+                "short": "AIGEG",
+                "note": "It is to coordinate AI policy across ministries and sector regulators, and issue guidelines to ensure that firms are held accountable for complying with local laws."
               }
             ],
             "source_ids": [
-              "in-aigeg-memorandum-2026"
+              "in-aigeg-memorandum-2026",
+              "in-pib-aigeg-2026"
             ]
           },
           {
@@ -32586,32 +32658,37 @@
                 "body_id": "related_bodies-ab22dc4b109e443eacb9772322c4477a",
                 "name": "Technology and Policy Expert Committee",
                 "basis": "mandate",
-                "short": "TPEC"
+                "short": "TPEC",
+                "note": "It is to advise the government's AI Governance and Economic Group on policy design, regulation and India's part in international AI governance."
               },
               {
                 "id": "bodies-190d0cdfde154062ab8a0b5fc877300e",
                 "body_id": "related_bodies-0b222a53ac3f46b888c4324f6f430558",
                 "name": "NITI Aayog",
-                "basis": "mandate"
+                "basis": "mandate",
+                "note": "It provides strategic vision and policy advice for the development of India's national AI strategy."
               },
               {
                 "id": "bodies-cf5e82abe16f4ae2b832e816127f5907",
                 "body_id": "related_bodies-eb6d801830454a4d9517f707f1dfd1ca",
                 "name": "Office of the Principal Scientific Adviser to the Government of India",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "Its concept note on regulating AI calls on the government to develop regulations, standards and ethical guidelines."
               },
               {
                 "id": "bodies-ab6cfb174d914857b54d7e7dacda6912",
                 "body_id": "related_bodies-12245807dfb44f5faef70e5d645a2fb8",
                 "name": "Competition Commission of India",
                 "basis": "activity",
-                "short": "CCI"
+                "short": "CCI",
+                "note": "Its 2025 study recommends that the government continue to ease access to AI infrastructure and strengthen AI capabilities, to remove barriers to market entry."
               },
               {
                 "id": "bodies-1449702cff9546c487c81c585fc56418",
                 "body_id": "related_bodies-7446aba5da8c45dd8a808a9fdaf133da",
                 "name": "Committee on generative AI and copyright, Department for Promotion of Industry and Internal Trade",
-                "basis": "activity"
+                "basis": "activity",
+                "note": "In December 2025, it proposed a licence letting developers train AI on all lawfully accessed works, with royalties due once the tools are used commercially."
               }
             ],
             "source_ids": [
@@ -32630,7 +32707,8 @@
                 "body_id": "related_bodies-244d2cedd75940239de8e3037edf0b76",
                 "name": "Indian Computer Emergency Response Team",
                 "basis": "both",
-                "short": "CERT-In"
+                "short": "CERT-In",
+                "note": "It must be told of attacks on AI systems within six hours, and in 2026 it reported on incidents with AI agents as the attackers."
               }
             ],
             "source_ids": [
@@ -71923,6 +72001,29 @@
               "independent_source_ids"
             ]
           ]
+        },
+        {
+          "text": "foi demandada ao Conselho Nacional de Ciência e Tecnologia (CCT), no dia 7 de março de 2024",
+          "gloss": "was requested of the National Science and Technology Council on 7 March 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-aae2a97d25b7413c94d4bf76914576a6"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "BR",
@@ -73082,6 +73183,22 @@
                 "id": "related_bodies-eb13254270cb4ebbb853f12383542b1a"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fd228711af394a9b81077bbf2f1281b7"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -73091,6 +73208,72 @@
               "text": "constituted by the Ministry of Electronics and Information Technology (MeitY)"
             }
           ]
+        },
+        {
+          "text": "A drafting committee (Committee) constituted by the Ministry of Electronics and Information Technology (MeitY) in July 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fd228711af394a9b81077bbf2f1281b7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Create a grievance redressal mechanism to enable reporting of AI-related harms",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fd228711af394a9b81077bbf2f1281b7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Publish transparency reports that evaluate the risk of harm to individuals and society in the Indian context.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fd228711af394a9b81077bbf2f1281b7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "IN",
@@ -98283,6 +98466,138 @@
               "text": "primarily intended for organizations training or evaluating highly capable SI agents"
             }
           ]
+        },
+        {
+          "text": "This document sets out ten voluntary key practices to guide emerging approaches in the management of incidents that might occur during the training and evaluation of super intelligence (SI) agents.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2ef6cad99df0412f916db72880db3ccc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Center for Advancing Innovation and Standards for Super Intelligence (NIST CAISSI), the National Security Agency’s Super Intelligence Security Center (NSA SISC), and the Cybersecurity and Infrastructure Security Agency (CISA)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2ef6cad99df0412f916db72880db3ccc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "PP-26-4396 | October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2ef6cad99df0412f916db72880db3ccc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "primarily intended for organizations training or evaluating highly capable SI agents",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2ef6cad99df0412f916db72880db3ccc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "CISA. Report SI control incidents that also meet the definition of a cybersecurity incident through the Incident Reporting System.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-2d3a97206ea24640a1552fd5a36c2848"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "SI control incident: An occurrence in which one or more SI agents takes significant uninstructed actions that compromise explicit or implicit policies, controls, or security measures imposed by the operator",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-2d3a97206ea24640a1552fd5a36c2848"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "US",
@@ -165583,6 +165898,22 @@
                 "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-b30583d2e4de4503b3364ba2f786b3a0"
+              },
+              "note"
             ]
           ],
           "gloss": "concluded the tests of its pilot project of a Regulatory Sandbox for Artificial Intelligence and data protection",
@@ -165623,6 +165954,29 @@
           ],
           "gloss": "ANPD is structuring the second edition of the programme, which will focus on promoting the balanced and safe use of digital games by children and adolescents",
           "accessed": "2026-11-11"
+        },
+        {
+          "text": "testou três soluções inovadoras desenvolvidas com uso de IA, em um ambiente experimental, controlado e supervisionado pela Agência, com suporte científico e metodológico do Centro de Inteligência Artificial e Aprendizado de Máquina da Universidade de São Paulo (CIAAM/USP)",
+          "gloss": "tested three innovative solutions developed using AI, in an experimental environment controlled and supervised by the Agency, with scientific and methodological support from the Centre for Artificial Intelligence and Machine Learning of the University of São Paulo (CIAAM/USP)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-b30583d2e4de4503b3364ba2f786b3a0"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -188272,6 +188626,54 @@
                 "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-4814d11d0e2a4fd48fd1f026bf1e5e7b"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-51ee9eeb1f564736af54bbd5b3f201e4"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-4605f086d28b40e9bcbf9ed81e467707"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-21"
@@ -188421,6 +188823,54 @@
                 "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-4814d11d0e2a4fd48fd1f026bf1e5e7b"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-51ee9eeb1f564736af54bbd5b3f201e4"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-4605f086d28b40e9bcbf9ed81e467707"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -188444,6 +188894,60 @@
                 "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
               },
               "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "the Secretary of the Treasury, the Secretary of War, through the Director of NSA, and the Secretary of Homeland Security, through the Director of CISA",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-4814d11d0e2a4fd48fd1f026bf1e5e7b"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-51ee9eeb1f564736af54bbd5b3f201e4"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-4605f086d28b40e9bcbf9ed81e467707"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192172,6 +192676,22 @@
                 "id": "related_bodies-c4fcb12abfe44c20a6d550d624f52147"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-1ed4d6f0d10846a69fa132f8c33040bc"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192223,6 +192743,44 @@
                 "id": "related_bodies-71b59d659b4d4f598d0ce2b7054ba7a2"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-11132a45547746b0924333705ec251a7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "is collaborating on red-team testing and evaluation of the risks that AI systems pose to public safety, economy, society, weapons of mass destruction, and cyber security.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-11132a45547746b0924333705ec251a7"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192263,6 +192821,66 @@
                 "id": "bodies-acd2401469274933bf147b4bbf120d1a"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-acd2401469274933bf147b4bbf120d1a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "the three testing levels (model testing, red teaming, field testing)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-acd2401469274933bf147b4bbf120d1a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Created November 13, 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-acd2401469274933bf147b4bbf120d1a"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192383,6 +193001,66 @@
                 "id": "bodies-6bea54374740425980fb420096b0f557"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-6bea54374740425980fb420096b0f557"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "It is designed to measure, analyze, and track SI risks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-6bea54374740425980fb420096b0f557"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Dioptra is open-source software developed by the National Institute of Standards and Technology (NIST).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-6bea54374740425980fb420096b0f557"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192424,6 +193102,88 @@
                 "id": "bodies-c240d239747b40c49583145f5358f070"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-c240d239747b40c49583145f5358f070"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "capability that seeks to understand how an AI model could aid a non-state actor or proliferate nation in developing or advancing a nascent nuclear weapon capability.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-11132a45547746b0924333705ec251a7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "National Nuclear Security Administration (NNSA)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-c240d239747b40c49583145f5358f070"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "to assess external proprietary models for nuclear-related risks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-c240d239747b40c49583145f5358f070"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192465,6 +193225,22 @@
                 "id": "bodies-256a092abd5e40498786a7af7f3654c5"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-256a092abd5e40498786a7af7f3654c5"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -192474,6 +193250,28 @@
               "text": "the Secretary shall award financial assistance to eligible entities to carry out research projects on topics including"
             }
           ]
+        },
+        {
+          "text": "the Secretary shall award financial assistance to eligible entities to carry out research projects on topics including",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-256a092abd5e40498786a7af7f3654c5"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -192526,6 +193324,72 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Examples include adversarial machine learning and other attacks on AI systems themselves",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-98f680d981ef4ed4894869e2ce92b5f1"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Security, Privacy, and Trust in Cyberspace",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-98f680d981ef4ed4894869e2ce92b5f1"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Anticipated Funding Amount: $60,000,000 per year, dependent on the availability of funds.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-98f680d981ef4ed4894869e2ce92b5f1"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -192575,6 +193439,44 @@
                 "id": "related_bodies-036acfbbe6654e64ad60baadc273f0a3"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-915c74d0bd4f46f4ab3eb2499e6f5c7d"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Large language models (LLMs)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-915c74d0bd4f46f4ab3eb2499e6f5c7d"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192673,6 +193575,50 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "the Director shall work to develop, and periodically update, in collaboration with other public and private sector organizations",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-26f3c719ceac45f597bfd43ebbbd1088"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "a voluntary risk management framework for trustworthy artificial intelligence systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-26f3c719ceac45f597bfd43ebbbd1088"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -192710,6 +193656,28 @@
                 "id": "bodies-26f3c719ceac45f597bfd43ebbbd1088"
               },
               "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "On December 9, 2026, NIST released the draft ⁠Super Intelligence Risk Management Framework (SI RMF) 2.0, the first update to the 2023 AI RMF.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-26f3c719ceac45f597bfd43ebbbd1088"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -192751,6 +193719,22 @@
                 "id": "bodies-b2b05a5c57d44c699a315b546a80dc34"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-b2b05a5c57d44c699a315b546a80dc34"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -192760,6 +193744,50 @@
               "text": "developing security guidance to defend artificial intelligence technologies from technology theft by nation-state adversaries"
             }
           ]
+        },
+        {
+          "text": "developing security guidance to defend artificial intelligence technologies from technology theft by nation-state adversaries",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-b2b05a5c57d44c699a315b546a80dc34"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "as determined appropriate by the Director, at unclassified or classified levels",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-b2b05a5c57d44c699a315b546a80dc34"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -192903,6 +193931,44 @@
                 "id": "bodies-f76dae705e304194bafdd8d1582bd802"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f76dae705e304194bafdd8d1582bd802"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "GAO-21-519SP Published: Jun 30, 2021.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f76dae705e304194bafdd8d1582bd802"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -193003,6 +194069,22 @@
                 "id": "related_bodies-b0b2bc98de26423b9cc67d24b165f45c"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-99089c6968a543d187fd09522a996e41"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -193012,6 +194094,50 @@
               "text": "The Federal Trade Commission enforces Section 3 of the Take It Down Act (TIDA)"
             }
           ]
+        },
+        {
+          "text": "The Federal Trade Commission enforces Section 3 of the Take It Down Act (TIDA), effective May 19, 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-99089c6968a543d187fd09522a996e41"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "TIDA requires covered platforms that receive a valid request to remove the content and known identical copies within 48 hours.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-99089c6968a543d187fd09522a996e41"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -193060,6 +194186,22 @@
                 "id": "related_bodies-2904f7d94c9c45f6b93a88b3892e37a1"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-235b76a6621643999e1339eb36338c3c"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -193102,6 +194244,22 @@
                 "id": "bodies-67bbc98948914e5aac226de8e51054fc"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67bbc98948914e5aac226de8e51054fc"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -193111,6 +194269,72 @@
               "text": "GAO identified four potential policy goals with respect to the use of AI in cybersecurity"
             }
           ]
+        },
+        {
+          "text": "policymakers include legislative bodies, agencies, standards organizations, industry, and other groups.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67bbc98948914e5aac226de8e51054fc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "GAO identified four potential policy goals with respect to the use of AI in cybersecurity",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67bbc98948914e5aac226de8e51054fc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Publicly Released: Nov 20, 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67bbc98948914e5aac226de8e51054fc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -193149,6 +194373,22 @@
                 "id": "bodies-ae882e4df9044f459a99c312dc1b6f05"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-ae882e4df9044f459a99c312dc1b6f05"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -193182,6 +194422,22 @@
                 "id": "related_bodies-00d6699be4734d67abb25c9442189df1"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-ae882e4df9044f459a99c312dc1b6f05"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -193191,6 +194447,72 @@
               "text": "Congress should require the Secretary of Commerce, through the Office of Information and Communications Technology"
             }
           ]
+        },
+        {
+          "text": "Congress should require the Secretary of Commerce, through the Office of Information and Communications Technology and Services (OICTS)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-ae882e4df9044f459a99c312dc1b6f05"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "2026 Recommendations",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-ae882e4df9044f459a99c312dc1b6f05"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Congress should require the Secretary of Commerce",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-ae882e4df9044f459a99c312dc1b6f05"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -193417,6 +194739,44 @@
                 "id": "related_bodies-25b1f66827b24debbfcaa2ab4270076f"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-808809f86aaa4b0dadecb46392fca66e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "June 5, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-808809f86aaa4b0dadecb46392fca66e"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -193506,6 +194866,22 @@
                 "id": "related_bodies-ad23263ab86441ceb37b389b9340e068"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-35dae5c8319846a385df51a2bdecd0ba"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -193528,6 +194904,66 @@
                 "id": "bodies-35dae5c8319846a385df51a2bdecd0ba"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-35dae5c8319846a385df51a2bdecd0ba"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "july 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-35dae5c8319846a385df51a2bdecd0ba"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "digitally created or manipulated to realistically but falsely depict an individual",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-35dae5c8319846a385df51a2bdecd0ba"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -196281,6 +197717,50 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "advise on the evolution of the government’s AI for All strategy",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-8bcbea574bee4e419912283f57b2fad0"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Its members will advise on making AI safer, protecting our democracy, and ensuring that all Canadians prosper from AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-8bcbea574bee4e419912283f57b2fad0"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -196329,6 +197809,66 @@
                 "id": "related_bodies-9c5f782f763b4a36804e7dd3024bb96c"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-a66e7186d7054bb6b9da6f5d8bd43288"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Developments in AI research, including in the field of AI safety;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-a66e7186d7054bb6b9da6f5d8bd43288"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Developments and best practices with respect to AI governance, including standards;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-a66e7186d7054bb6b9da6f5d8bd43288"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -196380,6 +197920,66 @@
                 "id": "related_bodies-d62ff53460a946d68d7918e80ba2ebc2"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6d98d88bcb3c4a9a8971e11bec8e05a8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Emerging risks due to advances in AI;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6d98d88bcb3c4a9a8971e11bec8e05a8"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The priorities of CAISI;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6d98d88bcb3c4a9a8971e11bec8e05a8"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -196421,6 +198021,66 @@
                 "id": "bodies-614ea69c77004f74844478459a576b85"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-614ea69c77004f74844478459a576b85"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Statement by the Privacy Commissioner of Canada to the Standing Committee on Access to Information, Privacy and Ethics on its study of artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-614ea69c77004f74844478459a576b85"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Date modified: 2026-02-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-614ea69c77004f74844478459a576b85"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -196473,6 +198133,66 @@
                 "id": "related_bodies-25d6850a003a4da6bdd3b9be635b2194"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b5bb45716814639b9bef47aa66660da"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Standing Senate Committee on Social Affairs, Science and Technology",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b5bb45716814639b9bef47aa66660da"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "25 November, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b5bb45716814639b9bef47aa66660da"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -196525,6 +198245,66 @@
                 "id": "related_bodies-71fa4fc7142a45e3add8c4b990a6e477"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6a2ef1e835284bc9b4fc4a9cbd2fbbd9"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "AI systems are ubiquitous but unreliable.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6a2ef1e835284bc9b4fc4a9cbd2fbbd9"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "His Majesty the King in Right of Canada, 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6a2ef1e835284bc9b4fc4a9cbd2fbbd9"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -196577,6 +198357,66 @@
                 "id": "related_bodies-8f7fe448257745369883a5c4bff27c60"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-3693f84e5ac246e08fec3e75a7e6a24e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Safety – Systems are subject to risk assessments, and mitigations needed to ensure safe operation are put in place prior to deployment.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-3693f84e5ac246e08fec3e75a7e6a24e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "September 2023",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-3693f84e5ac246e08fec3e75a7e6a24e"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -196629,6 +198469,110 @@
                 "id": "bodies-95c5529d69a0430d84895a0c143557b7"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "December 7, 2023",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "testing process to identify potential unintended inappropriate uses of the generative AI system",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Design products and services to prevent the inappropriate use of their tools and limit or prohibit the creation of illegal or harmful content.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Canada’s federal, provincial, and territorial privacy commissioners will continue to explore this complex topic",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -196735,6 +198679,72 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Where organizations engage in creating AI systems, the AI systems shall be accessible to people with disabilities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-aab8025035cb42c3a042f500febf7bba"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "This voluntary Standard can be used for conformity assessment.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-aab8025035cb42c3a042f500febf7bba"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Published in December 2025 by Accessibility Standards Canada",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-aab8025035cb42c3a042f500febf7bba"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -196809,6 +198819,158 @@
               "text": "The Natural Sciences and Engineering Research Council of Canada (NSERC) and the Communications Security Establishment Canada (CSE)"
             }
           ]
+        },
+        {
+          "text": "have recently been awarded a total of $5.6 million over four years to support a large project entitled: “End-to-End Approach to Safe and Secure AI Systems.\"",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-b0ce8a20f1b54a77bd2abbed5a3928b1"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-291e32503f5348a6bafba0623706faf7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Natural Sciences and Engineering Research Council of Canada (NSERC) and the Communications Security Establishment Canada (CSE) are pleased to announce the funding of a new Research Community",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-b0ce8a20f1b54a77bd2abbed5a3928b1"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-291e32503f5348a6bafba0623706faf7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "from four Canadian universities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-b0ce8a20f1b54a77bd2abbed5a3928b1"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-291e32503f5348a6bafba0623706faf7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "2024-07-15",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-b0ce8a20f1b54a77bd2abbed5a3928b1"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-291e32503f5348a6bafba0623706faf7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -196847,6 +199009,22 @@
                 "id": "bodies-a01702e9388a4065a01172aeebd896ad"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a01702e9388a4065a01172aeebd896ad"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -196856,6 +199034,94 @@
               "text": "The Office of the Privacy Commissioner of Canada’s (OPC) Contributions Program funds independent privacy research and related knowledge translation initiatives."
             }
           ]
+        },
+        {
+          "text": "Agreement Date: May 21, 2026 - Mar 31, 2027",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a01702e9388a4065a01172aeebd896ad"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Generative AI platforms enable the mass production of non-consensual intimate imagery, including AI-generated child sexual abuse material.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a01702e9388a4065a01172aeebd896ad"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Organization: Office of the Privacy Commissioner of Canada",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a01702e9388a4065a01172aeebd896ad"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "May 21, 2026 - Mar 31, 2027",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a01702e9388a4065a01172aeebd896ad"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -196905,6 +199171,28 @@
                 "id": "bodies-285afa3e11fe435980afe6884d03047c"
               },
               "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "As AI capabilities evolve rapidly, including increasingly capable frontier models, CSE continues to track these developments closely and adapt at pace. We are actively monitoring and countering the misuse of AI by malicious actors",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-285afa3e11fe435980afe6884d03047c"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -209416,6 +211704,38 @@
                 "id": "related_bodies-6f454ad47bfc4221ba55328d7442a50a"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-9cec0fa3dd0b4c93b4776d04ae66c5f2"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-0037e07a07e749aaa38976461f8dd8f5"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209449,6 +211769,22 @@
                 "id": "bodies-0037e07a07e749aaa38976461f8dd8f5"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-0037e07a07e749aaa38976461f8dd8f5"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209463,6 +211799,28 @@
               "text": "TEC has issued a Voluntary Standard for Fairness Assessment and Rating of AI Systems, covering bias detection and mitigation"
             }
           ]
+        },
+        {
+          "text": "It approaches certification via a three-step process involving bias risk assessment, threshold determination for metrics, and bias testing.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-9cec0fa3dd0b4c93b4776d04ae66c5f2"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209501,6 +211859,22 @@
                 "id": "bodies-f4da8f4c6c71483cafc9c63304cbee52"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-f4da8f4c6c71483cafc9c63304cbee52"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209538,6 +211912,28 @@
               "text": "constituted by the Indian Computer Emergency Response Team (CERT-In)"
             }
           ]
+        },
+        {
+          "text": "Provide procedures for assessing threats including data and model poisoning, adversarial manipulation, model extraction, model inversion, prompt injection, unsafe tool use, supply-chain compromise",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-f4da8f4c6c71483cafc9c63304cbee52"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209587,6 +211983,22 @@
                 "id": "related_bodies-422abd41f1b243268e97e83f17b750d8"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-c61b762087994a5c828dfee13df194f3"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -209603,6 +212015,50 @@
               "cells",
               {
                 "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Benchmarking Committee's evaluation protocols apply to foundation models supported under the IndiaAI Mission.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-c61b762087994a5c828dfee13df194f3"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Safe & Trusted AI Pillar: Under this pillar, 13 projects addressing bias mitigation, machine unlearning, privacy-preserving AI, algorithm auditing, explainability, deepfake detection have been selected, in partnership with leading academic and research institutions.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-8af45103f94a472e9205649e20ed384c"
               },
               "note"
             ]
@@ -209660,6 +212116,28 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "under the Safe and Trusted AI Pillar of the IndiaAI Mission.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-8af45103f94a472e9205649e20ed384c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209709,6 +212187,22 @@
                 "id": "related_bodies-a2cf1e130aea4b8e93723113dd450cfb"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7753f6533a5c4e2fbb885e86eace9011"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209718,6 +212212,50 @@
               "text": "Jointly opened by the French National Research Agency (ANR) and the Department of Science and Technology (DST)"
             }
           ]
+        },
+        {
+          "text": "Jointly opened by the French National Research Agency (ANR) and the Department of Science and Technology (DST), Ministry of Science & Technology, Government of India",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7753f6533a5c4e2fbb885e86eace9011"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "are launching a second call for proposals in February 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-7753f6533a5c4e2fbb885e86eace9011"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209756,6 +212294,22 @@
                 "id": "bodies-150891735c2246a8af509ba221f3fb67"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-150891735c2246a8af509ba221f3fb67"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209793,6 +212347,72 @@
               "text": "The Competition Commission of India (CCI) has released its report, Market Study on Artificial Intelligence and Competition"
             }
           ]
+        },
+        {
+          "text": "06.10.2025 PRESS RELEASE No. 68 of 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-150891735c2246a8af509ba221f3fb67"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "has released its report, Market Study on Artificial Intelligence and Competition , conducted through the Management Development Institute Society (MDIS).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-150891735c2246a8af509ba221f3fb67"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Continued emphasis on measures and policy initiatives by the government, to facilitate access to AI infrastructure, and to enhance AI capabilities, with a view to remove entry barriers and foster a level playing field in development and deployment of AI in India, is recommended.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-ab6cfb174d914857b54d7e7dacda6912"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -209842,6 +212462,22 @@
                 "id": "bodies-4fb7afc9568046058601f2afbbe6c0f1"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-4fb7afc9568046058601f2afbbe6c0f1"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -209922,6 +212558,94 @@
                 "id": "bodies-c09e547bba8a4b168bfbb129963b51bc"
               },
               "name"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Standards Published 1. Guidelines on the testing of AI-based systems (IS/ISO/IEC TR 29119-11)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-3d9d1148c47c4d47b974aeca4624a0e6"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "It covers testing of these systems across the life cycle and gives guidelines on how AI-based systems in general can be tested using black-box approaches",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-3d9d1148c47c4d47b974aeca4624a0e6"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Technical committee on “Artificial Intelligence”, LITD 30 set up by Bureau of Indian Standards in year 2018, deals with the Standardization in the area of Artificial Intelligence and Big Data.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c09e547bba8a4b168bfbb129963b51bc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "LITD 30 has published 22 Standards.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c09e547bba8a4b168bfbb129963b51bc"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -210041,6 +212765,22 @@
                 "id": "related_bodies-6c238be6d7914a2396aa8359f7daf069"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-5bb58b1576cd4533b891d61fc48e4614"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -210050,6 +212790,28 @@
               "text": "Constitution of AI Governance and Economic Group (AIGEG)"
             }
           ]
+        },
+        {
+          "text": "issue guidelines to ensure that firms are held accountable for compliance with local laws",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-5bb58b1576cd4533b891d61fc48e4614"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -210099,6 +212861,22 @@
                 "id": "related_bodies-ab22dc4b109e443eacb9772322c4477a"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4139b528be6848e9a41614c53d590f60"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -210157,6 +212935,22 @@
                 "id": "related_bodies-0b222a53ac3f46b888c4324f6f430558"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-190d0cdfde154062ab8a0b5fc877300e"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -210209,6 +213003,22 @@
                 "id": "related_bodies-eb6d801830454a4d9517f707f1dfd1ca"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-cf5e82abe16f4ae2b832e816127f5907"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -210261,6 +213071,22 @@
                 "id": "related_bodies-7446aba5da8c45dd8a808a9fdaf133da"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1449702cff9546c487c81c585fc56418"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -210283,6 +213109,66 @@
                 "id": "bodies-1449702cff9546c487c81c585fc56418"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1449702cff9546c487c81c585fc56418"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "AI developers receive a blanket licence for the use of all lawfully accessed content for training purposes, without requiring individual negotiations",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1449702cff9546c487c81c585fc56418"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Royalties become payable only upon commercialisation of the AI tools",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1449702cff9546c487c81c585fc56418"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -210335,6 +213221,22 @@
                 "id": "bodies-814d26864cc8459590913626b57aa112"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-814d26864cc8459590913626b57aa112"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -210344,6 +213246,28 @@
               "text": "Types of cyber security incidents mandatorily to be reported by service providers, intermediaries, data centres, body corporate and Government organisations"
             }
           ]
+        },
+        {
+          "text": "shall mandatorily report cyber incidents as mentioned in Annexure I to CERT-In within 6 hours of noticing such incidents or being brought to notice about such incidents.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-814d26864cc8459590913626b57aa112"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -210382,6 +213306,110 @@
                 "id": "bodies-814d26864cc8459590913626b57aa112"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-814d26864cc8459590913626b57aa112"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Original Issue Date: October 15, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2b176048c82341bdaf272211e5e89382"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "A. For AI model developers, research laboratories and evaluation agencies Isolate research and evaluation workloads with default-deny network egress",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2b176048c82341bdaf272211e5e89382"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Stop the run automatically if the agent contacts third-party systems, discovers or uses third-party credentials, or raises a stop or failure signal.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2b176048c82341bdaf272211e5e89382"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Original Issue Date: October 15, 2026 Severity Rating: Critical Description CERT-In has observed different categories of cyber incidents in which the attacker was an AI agent",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-814d26864cc8459590913626b57aa112"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -210455,6 +213483,22 @@
                 "id": "national_framework-f1ef00afc57f4c6aba712fe4832b9736"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-5bb58b1576cd4533b891d61fc48e4614"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -221575,10 +224619,49 @@
                 "id": "bodies-dd6bec299a0545248bf0b69c158f3ae9"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-dd6bec299a0545248bf0b69c158f3ae9"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "The aim of this document is to present the methodology developed by the team of the Centre for Artificial Intelligence and Machine Learning of the University of São Paulo (CIAAM/USP) and validated by ANPD's sandbox commission"
+        },
+        {
+          "text": "empregada na supervisão e no acompanhamento dos testes dos participantes",
+          "gloss": "used to supervise and follow the participants' tests",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-dd6bec299a0545248bf0b69c158f3ae9"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -221652,6 +224735,22 @@
                 "id": "bodies-b30583d2e4de4503b3364ba2f786b3a0"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-b30583d2e4de4503b3364ba2f786b3a0"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -221695,6 +224794,22 @@
                 "id": "bodies-7db7631ef83d4d8e9330c906080d9995"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-7db7631ef83d4d8e9330c906080d9995"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -221706,6 +224821,75 @@
               "gloss": "The Inspection Coordination (FIS) of the General Coordination for Inspection"
             }
           ]
+        },
+        {
+          "text": "No presente caso, a utilização do sistema de inteligência artiﬁcial Grok",
+          "gloss": "In the present case, the use of the artificial intelligence system Grok",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-7db7631ef83d4d8e9330c906080d9995"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Os testes, realizados entre os dias 09 e 16 de janeiro de 2026",
+          "gloss": "The tests, carried out between 9 and 16 January 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-7db7631ef83d4d8e9330c906080d9995"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "a ferramenta de fato alterou o contexto original da fotograﬁa, trocando as roupas utilizadas pela pessoa indicada na foto, inserindo-a em um contexto íntimo e sexualizado",
+          "gloss": "the tool did in fact alter the original context of the photograph, changing the clothes of the person shown and placing them in an intimate and sexualised context",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-7db7631ef83d4d8e9330c906080d9995"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -221745,10 +224929,49 @@
                 "id": "bodies-e2accacb578a4ecf9b7cfa89674804e7"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-e2accacb578a4ecf9b7cfa89674804e7"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "The aim of this Technology Radar is therefore to present and explain the main concepts related to deepfakes, and to identify potential risks that these tools pose to privacy, to data protection and to the creation of safe digital environments."
+        },
+        {
+          "text": "identificar potenciais riscos impostos por essas ferramentas",
+          "gloss": "identify potential risks that these tools pose",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-e2accacb578a4ecf9b7cfa89674804e7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -221799,6 +225022,22 @@
                 "id": "related_bodies-c25155651e35482eae1d65b1e4360b7e"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-be992fdd7a6849e0be1fc9233b99fcf1"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -221853,6 +225092,22 @@
                 "id": "related_bodies-8718b18ec4d94e369506f9858b568040"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-73dd713f8f6940f69ac75df3093a65c9"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -221914,6 +225169,22 @@
                 "id": "related_bodies-50557f08edde4a3291645cce682acfef"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-62dcf2957dbb47f4b3f7b6bd2592c392"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -221979,6 +225250,98 @@
               "gloss": "is the public report prepared by the Brazilian Intelligence Agency (ABIN)"
             }
           ]
+        },
+        {
+          "text": "O esforço analítico busca antecipar implicações ao desenvolvimento e à segurança da sociedade e do Estado brasileiros",
+          "gloss": "The analysis seeks to anticipate implications for the development and security of Brazilian society and the Brazilian state",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-d408b792cd6145678a44bbe2d059afea"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "No biênio, a Inteligência acompanhará a tramitação do AI Kill Switch Act e de eventuais restrições a modelos de pesos abertos, novos incidentes com agentes autônomos",
+          "gloss": "In the two years, intelligence will follow the passage of the AI Kill Switch Act, possible restrictions on open-weight models and new incidents with autonomous agents",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-d408b792cd6145678a44bbe2d059afea"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Brazilian intelligence will monitor the progress of the AI Kill Switch Act and of possible restrictions on open-weight models in the United States, new incidents involving autonomous agents",
+          "language": "en",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-d408b792cd6145678a44bbe2d059afea"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "2027-2028",
+          "gloss": "2027-2028",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-d408b792cd6145678a44bbe2d059afea"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -222030,6 +225393,22 @@
                 "id": "related_bodies-fcf9b8743e7a49a0ae030c945a1884e7"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-aae2a97d25b7413c94d4bf76914576a6"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -222041,6 +225420,29 @@
               "gloss": "The National Council for Science and Technology (CCT)"
             }
           ]
+        },
+        {
+          "text": "em sua reunião Plenária realizada em 29 de julho de 2024",
+          "gloss": "at its plenary meeting held on 29 July 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-aae2a97d25b7413c94d4bf76914576a6"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -222145,10 +225547,72 @@
                 "id": "related_bodies-72a2065b31634da7a2fa9e6100065381"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6086752262574c93bd991980cf07051a"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
           "gloss": "The considerations will be presented to Parliament and are a contribution to improving the proposals for regulation being examined in the committees that deal with the subject in the Chamber of Deputies and the Federal Senate."
+        },
+        {
+          "text": "O TCU avaliou quatro Projetos de Lei em tramitação no Congresso Nacional",
+          "gloss": "The TCU assessed four bills before the National Congress",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6086752262574c93bd991980cf07051a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "A auditoria identificou nove riscos decorrentes das propostas legislativas que podem impactar a capacidade de inovação de empresas e do setor público no Brasil.",
+          "gloss": "The audit identified nine risks arising from the legislative proposals that may affect the capacity of companies and the public sector in Brazil to innovate.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6086752262574c93bd991980cf07051a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -222200,6 +225664,22 @@
                 "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -222225,6 +225705,22 @@
                 "id": "national_framework-44130a5f91394b039ab8fac6dc6de37e"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -222254,6 +225750,29 @@
           ],
           "accessed": "2026-12-22",
           "gloss": "Decree No. 12,880 of 18 March 2026"
+        },
+        {
+          "text": "agentes conversacionais e interfaces similares, deverão, na consecução do melhor interesse da criança e do adolescente",
+          "gloss": "conversational agents and similar interfaces, must, in pursuit of the best interests of the child and adolescent",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -222305,6 +225824,22 @@
                 "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -222330,6 +225865,22 @@
                 "id": "national_framework-7b2e4cefe72a44619844c64be0b8e278"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -222612,6 +226163,75 @@
               "gloss": "monitoring of the main digital platforms, app stores and generative artificial intelligence tools"
             }
           ]
+        },
+        {
+          "text": "iniciou, nesta sexta-feira (21), ações de monitoramento das principais plataformas digitais, lojas de aplicativos e ferramentas de Inteligência Artificial generativas",
+          "gloss": "on Friday (21) began monitoring the main digital platforms, app shops and generative AI tools",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Copilot, Claude, DeepSeek, Gemini, ChatGPT, Meta AI e Perplexity",
+          "gloss": "Copilot, Claude, DeepSeek, Gemini, ChatGPT, Meta AI and Perplexity",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "o foco será nas proteções contra a geração, edição, manipulação ou modificação de conteúdo íntimo envolvendo terceiros",
+          "gloss": "the focus will be on protections against generating, editing, manipulating or altering intimate content involving third parties",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3585f1fd314b455e8b1fdbd82b9057b5"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -230203,6 +233823,375 @@
               "bodies",
               {
                 "id": "bodies-19e80dc013c9410da3dc95b6f8af45c7"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ca-cccs-ai-security-actions-2026",
+      "url": "https://www.cyber.gc.ca/en/guidance/top-10-artificial-intelligence-security-actions-primer-itsap10049",
+      "title": "Top 10 artificial intelligence security actions: A primer - ITSAP.10.049",
+      "publisher": "Canadian Centre for Cyber Security",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "CA",
+      "published": "2026-05",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:46:33Z",
+        "sha256": "6df7975c80859d52c055b431c05eaf93b489d5f63b8ccd8bd65bbfbb245319e5",
+        "text_sha256": "1c0cdba8f5c25ca2c5041c5e42ae03b9f5a08b04ec25c24024088355caabbfdd",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Our top AI security actions are designed to help organizations of all sizes and sectors strengthen their cyber resilience.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-18788fb8e4af48dda0b065aa7af2f1c3"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Top 10 artificial intelligence security actions: A primer - ITSAP.10.049 May 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-18788fb8e4af48dda0b065aa7af2f1c3"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Action 4: Conduct testing and red teaming of AI to identify modifications Regularly evaluate models",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-18788fb8e4af48dda0b065aa7af2f1c3"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Action 9: Ensure that human-in-the-loop oversight and execution controls are in place",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-18788fb8e4af48dda0b065aa7af2f1c3"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "us-fr-pcast-meeting-2026-11",
+      "url": "https://www.federalregister.gov/documents/full_text/html/2026/11/06/2026-22668.html",
+      "title": "Notice of rescheduled open meeting: President's Council of Advisors on Science and Technology (PCAST)",
+      "publisher": "Federal Register",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "US",
+      "published": "2026-11-06",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:48:16Z",
+        "sha256": "220e206a47e421fcbac28926649829fd92b2ab5e423ee1d2633506c1c9c81155",
+        "text_sha256": "0398aee91b12ab4422a0e2148227f5bf7c05053c4a51ecf4b64d005a33d7d540",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "PCAST also provides advice in response to requests from the Super Intelligence Force.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-235b76a6621643999e1339eb36338c3c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "us-crs-if13268",
+      "url": "https://www.congress.gov/crs_external_products/IF/PDF/IF13268/IF13268.2.pdf",
+      "title": "Controlling Advanced Artificial Intelligence: Executive Order 14409 Explained",
+      "publisher": "Congressional Research Service",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "US",
+      "published": "2026-07-09",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:48:17Z",
+        "sha256": "ba9139aadd2ba9d7f169b086e195064fbc01ae2a74e5e2992b77015dae49cede",
+        "text_sha256": "4ea40981d8866f15d701db2b4a405cea3498a31eb5b15604e4e02ffa314551ee",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Congress might consider whether to maintain the overarching approach of voluntary industry engagement in AI or whether safety and security concerns of AI models warrant the establishment of federal requirements for testing and evaluation of certain AI models prior to release.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-10a573409c7342768dffd0514de4c84d"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "July 9, 2026 Controlling Advanced Artificial Intelligence: Executive Order 14409 Explained",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-10a573409c7342768dffd0514de4c84d"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "br-cgi-ai-bill-note-2025",
+      "url": "https://www.cgi.br/esclarecimento/nota-publica-sobre-pl-2-338-2023-e-regulacao-de-sistemas-de-ia-no-brasil/",
+      "title": "NOTA PÚBLICA sobre PL 2.338/2023 e regulação de sistemas de Inteligência Artificial no Brasil",
+      "title_en": "Public note on Bill 2,338/2023 and the regulation of artificial intelligence systems in Brazil",
+      "publisher": "Comitê Gestor da Internet no Brasil",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2025-11-14",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:46:33Z",
+        "sha256": "ecf729c9af7e60bd277131c3c97e9e0645cc2f073291abb3295f4d864b6f0ae5",
+        "text_sha256": "79a76042a38b251d2290c8975ef205a66cc5ae5fb76b0cd090281e41954543d2",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "em vista da aprovação no Senado Federal do PL 2.338/2023 e de sua atual tramitação pela Câmara dos Deputados",
+          "gloss": "in view of the approval of Bill 2,338/2023 in the Federal Senate and its present passage through the Chamber of Deputies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-17b116641e0c4824be9b3d50617ad0aa"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Recomendar que a regulação de sistemas de IA no Brasil atente-se para:",
+          "gloss": "To recommend that the regulation of AI systems in Brazil take account of:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-17b116641e0c4824be9b3d50617ad0aa"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "sendo importante manter e fortificar as classificações de riscos e deveres presentes no PL 2.338/2023 e os mecanismos de transparência e explicabilidade",
+          "gloss": "it being important to keep and strengthen the classifications of risks and duties in Bill 2,338/2023 and the mechanisms for transparency and explainability",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-17b116641e0c4824be9b3d50617ad0aa"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "14 de novembro de 2025",
+          "gloss": "14 November 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-17b116641e0c4824be9b3d50617ad0aa"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "Uma regulação proporcional e assimétrica é essencial para a atribuição de deveres e responsabilidades que não afetem ou impeçam o desenvolvimento tecnológico e a inovação, especialmente dos agentes de pequeno porte",
+          "gloss": "Proportionate, asymmetric regulation is essential for assigning duties and responsibilities that do not affect or impede technological development and innovation, especially of small players",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-17b116641e0c4824be9b3d50617ad0aa"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "manter e fortificar as classificações de riscos e deveres",
+          "gloss": "keep and strengthen the classifications of risks and duties",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-17b116641e0c4824be9b3d50617ad0aa"
               },
               "note"
             ]
