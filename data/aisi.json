@@ -13925,7 +13925,22 @@
             "scope": "Attempted preservation of cited source copies and checked saved-copy hashes; failures remain in source access notes. This source-evidence work is not a full factual recheck of the record."
           }
         ],
-        "last_checked_basis": "historical_upper_bound"
+        "last_checked_basis": "historical_upper_bound",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en",
+              "ja"
+            ],
+            "places": [
+              "JP"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "jp-cao-2604",
@@ -13936,7 +13951,36 @@
         "catalogue-jp-index",
         "catalogue-jp-29-1",
         "fix-output-jp-entry-29",
-        "jp-cao-aisi-20240214"
+        "jp-cao-aisi-20240214",
+        "jp-nict-create",
+        "jp-nii-safety-wg",
+        "jp-nii-llm-jp-31",
+        "jp-aist-ai-safety",
+        "jp-nict-evaluation-2026",
+        "jp-riken-aip-safety",
+        "jp-jst-crest-trusted-ai",
+        "jp-ipa-ai-threat-survey-2024",
+        "jp-cao-ai-guideline-list",
+        "jp-ai-hq-guideline-2025",
+        "jp-ppc-ai-faq",
+        "jp-bunka-ai-checklist-2024",
+        "jp-mic-ai-security-guideline-2026",
+        "jp-ai-business-guidelines-2026",
+        "jp-mext-genai-schools",
+        "jp-aist-genai-quality-pdf",
+        "jp-mic-ai-network-conference",
+        "jp-nistep-2050-scenarios",
+        "jp-ppc-openai-2023",
+        "jp-ipa-ai-bulletin",
+        "jp-ai-expert-panel-2025",
+        "jp-consumer-ai-panel",
+        "jp-ai-digital-panel",
+        "jp-scj-genai-2025",
+        "jp-digital-genai-guideline-2026",
+        "jp-cas-sandbox",
+        "jp-pmda-ap01-2026",
+        "jp-ai-act-page",
+        "jp-ai-working-group-2026"
       ],
       "region": {
         "id": "142",
@@ -14011,6 +14055,487 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "related_bodies": [
+        {
+          "name": "情報通信研究機構",
+          "name_en": "National Institute of Information and Communications Technology",
+          "website": "https://www.nict.go.jp/",
+          "role": "It evaluates commercial and open-source language models for safety, robustness, privacy and fairness.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-nict-create",
+            "jp-nict-evaluation-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-5d69160a56c040da8c25034b9bf285b8"
+        },
+        {
+          "name": "国立情報学研究所",
+          "name_en": "National Institute of Informatics",
+          "website": "https://www.nii.ac.jp/",
+          "role": "Its safety working group evaluates the safety of language models.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-nii-safety-wg",
+            "jp-nii-llm-jp-31"
+          ],
+          "kind": "other",
+          "id": "related_bodies-1b99d5153f284851b14da83ac633956f"
+        },
+        {
+          "name": "産業技術総合研究所",
+          "name_en": "National Institute of Advanced Industrial Science and Technology",
+          "website": "https://www.aist.go.jp/",
+          "role": "It develops test data, environments and methods for evaluating AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-aist-ai-safety",
+            "jp-aist-genai-quality-pdf"
+          ],
+          "kind": "other",
+          "id": "related_bodies-e9662389ba8f43c88fc7810132fc57b1"
+        },
+        {
+          "name": "理化学研究所",
+          "name_en": "RIKEN",
+          "website": "https://www.riken.jp/",
+          "role": "One of its units works on the safety and reliability of AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-riken-aip-safety"
+          ],
+          "kind": "other",
+          "id": "related_bodies-50062491737245b9be5c47dc5cf6a99b"
+        },
+        {
+          "name": "科学技術振興機構",
+          "name_en": "Japan Science and Technology Agency",
+          "website": "https://www.jst.go.jp/",
+          "role": "One of its research areas works on core technologies for trusted, high-quality AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-jst-crest-trusted-ai"
+          ],
+          "kind": "other",
+          "id": "related_bodies-b2c1e302212342b9bf31a41e3bbf7fc4"
+        },
+        {
+          "name": "情報処理推進機構",
+          "name_en": "Innovation Platform Agency",
+          "website": "https://www.ipa.go.jp/",
+          "role": "It surveyed companies and organisations on security risks and rules when using AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-ipa-ai-threat-survey-2024",
+            "jp-ipa-ai-bulletin"
+          ],
+          "kind": "other",
+          "id": "related_bodies-107e73b7c8fa43e59cef7cf9ed2a2e81"
+        },
+        {
+          "name": "総務省",
+          "name_en": "Ministry of Internal Affairs and Communications",
+          "website": "https://www.soumu.go.jp/",
+          "role": "It issued guidance on technical measures for AI security.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-mic-ai-security-guideline-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-628c97eaa57540e5a2592f02a595a5a1"
+        },
+        {
+          "name": "経済産業省",
+          "name_en": "Ministry of Economy, Trade and Industry",
+          "website": "https://www.meti.go.jp/",
+          "role": "With the communications ministry, it issued AI guidelines for everyone who develops, provides or uses AI in business.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-ai-business-guidelines-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-d15dabc97c3b43f4a9bde635c0afbb14"
+        },
+        {
+          "name": "人工知能戦略本部",
+          "name_en": "Artificial Intelligence Strategic Headquarters",
+          "website": "https://www8.cao.go.jp/cstp/ai/ai_hq/ai_hq.html",
+          "role": "Its guideline tells operators and providers of AI systems to prepare continuity plans.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-ai-hq-guideline-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-9a2ac1dc48354016bb3213c91b2ee657"
+        },
+        {
+          "name": "デジタル庁",
+          "name_en": "Digital Agency",
+          "website": "https://www.digital.go.jp/",
+          "role": "Its guideline has ministries write requirements for developers of generative AI into their contracts.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-digital-genai-guideline-2026",
+            "jp-cao-ai-guideline-list"
+          ],
+          "kind": "other",
+          "id": "related_bodies-d37a76355f544cd1982d73f0c0a64d1e"
+        },
+        {
+          "name": "ＡＩネットワーク社会推進会議",
+          "name_en": "Conference toward AI Network Society",
+          "website": "https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/index.html",
+          "role": "It examines the AI guidelines for business and policy proposals on putting AI to use in society.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-mic-ai-network-conference"
+          ],
+          "kind": "other",
+          "id": "related_bodies-088bb8c1419f451eaa35b6b9b8ad5165"
+        },
+        {
+          "name": "人工知能戦略専門調査会",
+          "name_en": "Artificial Intelligence Strategy Expert Panel",
+          "website": "https://www8.cao.go.jp/cstp/ai/ai_expert_panel/ai_expert_panel.html",
+          "role": "It examines specialised matters under the AI act.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-ai-expert-panel-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-fefc619581bb47fa8a17b38fb90e4a3b"
+        },
+        {
+          "name": "AI・デジタル改革推進専門調査会",
+          "name_en": "AI and Digital Transformation Expert Panel",
+          "website": "https://www.digital.go.jp/councils/ai-digital-expert",
+          "role": "It examines specialised matters such as rules and systems that take AI as a given.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-ai-digital-panel"
+          ],
+          "kind": "other",
+          "id": "related_bodies-8841552ef54a4478acaed8ea4e8304a2"
+        },
+        {
+          "name": "日本学術会議",
+          "name_en": "Science Council of Japan",
+          "website": "https://www.scj.go.jp/",
+          "role": "It recommended AI rules and redress arrangements to the government.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "jp-scj-genai-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-fb46c9a2dc9a460b87f1344e8da7849c"
+        }
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-8f84a5002c2b4984acd7aa2a300df9f7",
+                "body_id": "related_bodies-5d69160a56c040da8c25034b9bf285b8",
+                "name": "情報通信研究機構",
+                "basis": "mandate",
+                "name_en": "National Institute of Information and Communications Technology",
+                "short": "NICT"
+              },
+              {
+                "id": "bodies-da76dcf32c584acba792503bad9814e7",
+                "body_id": "related_bodies-1b99d5153f284851b14da83ac633956f",
+                "name": "国立情報学研究所",
+                "basis": "both",
+                "name_en": "National Institute of Informatics",
+                "short": "NII"
+              }
+            ],
+            "source_ids": [
+              "jp-nict-create",
+              "jp-nii-safety-wg",
+              "jp-nii-llm-jp-31"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-08032c4dc81b466aa90e1a44fc1c438e",
+                "body_id": "related_bodies-e9662389ba8f43c88fc7810132fc57b1",
+                "name": "産業技術総合研究所",
+                "basis": "mandate",
+                "name_en": "National Institute of Advanced Industrial Science and Technology",
+                "short": "AIST"
+              },
+              {
+                "id": "bodies-733ac1e05080414bbb383264aed26d07",
+                "body_id": "related_bodies-5d69160a56c040da8c25034b9bf285b8",
+                "name": "情報通信研究機構",
+                "basis": "activity",
+                "name_en": "National Institute of Information and Communications Technology",
+                "short": "NICT"
+              },
+              {
+                "id": "bodies-13f5eab465c54a2faf680ae930b6a75d",
+                "body_id": "related_bodies-1b99d5153f284851b14da83ac633956f",
+                "name": "国立情報学研究所",
+                "basis": "mandate",
+                "name_en": "National Institute of Informatics",
+                "short": "NII"
+              }
+            ],
+            "source_ids": [
+              "jp-aist-ai-safety",
+              "jp-nict-evaluation-2026",
+              "jp-nii-safety-wg"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-71b4cb0cc31e465fa219aca3cf188497",
+                "body_id": "related_bodies-5d69160a56c040da8c25034b9bf285b8",
+                "name": "情報通信研究機構",
+                "basis": "mandate",
+                "name_en": "National Institute of Information and Communications Technology",
+                "short": "NICT"
+              },
+              {
+                "id": "bodies-0347f74cc60247b6848b71e55ffc79d8",
+                "body_id": "related_bodies-1b99d5153f284851b14da83ac633956f",
+                "name": "国立情報学研究所",
+                "basis": "mandate",
+                "name_en": "National Institute of Informatics",
+                "short": "NII"
+              },
+              {
+                "id": "bodies-035ee75b17a44739a90c07072905934b",
+                "body_id": "related_bodies-50062491737245b9be5c47dc5cf6a99b",
+                "name": "理化学研究所",
+                "basis": "mandate",
+                "name_en": "RIKEN",
+                "short": "RIKEN"
+              },
+              {
+                "id": "bodies-8b4ba46ceb2e489f8bd7f99b6c9f6c8c",
+                "body_id": "related_bodies-b2c1e302212342b9bf31a41e3bbf7fc4",
+                "name": "科学技術振興機構",
+                "basis": "activity",
+                "name_en": "Japan Science and Technology Agency",
+                "short": "JST"
+              },
+              {
+                "id": "bodies-f74defb2ca86484bb9a331d0142e041b",
+                "body_id": "related_bodies-107e73b7c8fa43e59cef7cf9ed2a2e81",
+                "name": "情報処理推進機構",
+                "basis": "activity",
+                "name_en": "Innovation Platform Agency",
+                "short": "IPA"
+              }
+            ],
+            "source_ids": [
+              "jp-nict-create",
+              "jp-nii-safety-wg",
+              "jp-riken-aip-safety",
+              "jp-jst-crest-trusted-ai",
+              "jp-ipa-ai-threat-survey-2024"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-0669fc3578144bb1bcfb4dfb41af3560",
+                "body_id": "related_bodies-628c97eaa57540e5a2592f02a595a5a1",
+                "name": "総務省",
+                "basis": "activity",
+                "name_en": "Ministry of Internal Affairs and Communications",
+                "short": "MIC"
+              },
+              {
+                "id": "bodies-ee9fe03d87cf4c75bff0460bbe557ade",
+                "body_id": "related_bodies-d15dabc97c3b43f4a9bde635c0afbb14",
+                "name": "経済産業省",
+                "basis": "activity",
+                "name_en": "Ministry of Economy, Trade and Industry",
+                "short": "METI"
+              },
+              {
+                "id": "bodies-5cf2f2f054944303be9ca784cc18d803",
+                "body_id": "related_bodies-9a2ac1dc48354016bb3213c91b2ee657",
+                "name": "人工知能戦略本部",
+                "basis": "activity",
+                "name_en": "Artificial Intelligence Strategic Headquarters"
+              },
+              {
+                "id": "bodies-e6a9478f51e74e8ca58832495f02f38d",
+                "body_id": "related_bodies-d37a76355f544cd1982d73f0c0a64d1e",
+                "name": "デジタル庁",
+                "basis": "activity",
+                "name_en": "Digital Agency"
+              },
+              {
+                "id": "bodies-82cea00b6b004e448a6ebb1bffedc8b8",
+                "body_id": "related_bodies-e9662389ba8f43c88fc7810132fc57b1",
+                "name": "産業技術総合研究所",
+                "basis": "activity",
+                "name_en": "National Institute of Advanced Industrial Science and Technology",
+                "short": "AIST"
+              }
+            ],
+            "note": "The Personal Information Protection Commission, the education ministry and the Agency for Cultural Affairs are among the bodies that also publish guidance on AI in their fields.",
+            "source_ids": [
+              "jp-mic-ai-security-guideline-2026",
+              "jp-ai-business-guidelines-2026",
+              "jp-ai-hq-guideline-2025",
+              "jp-digital-genai-guideline-2026",
+              "jp-cao-ai-guideline-list",
+              "jp-aist-genai-quality-pdf",
+              "jp-ppc-ai-faq",
+              "jp-mext-genai-schools",
+              "jp-bunka-ai-checklist-2024"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "note": "The Personal Information Protection Commission issued an alert to OpenAI under the data protection act in June 2023.",
+            "searched": "The AI promotion act and the data protection commission's pages; searches for measures or powers under rules on AI.",
+            "source_ids": [
+              "jp-ppc-openai-2023"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [],
+            "searched": "The AI promotion act, the government's generative AI guideline and the pages of the Cabinet Office and the Digital Agency; searches for support to AI regulators.",
+            "source_ids": []
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-9853f57d0da34994b79e72ecf18c4684",
+                "body_id": "related_bodies-107e73b7c8fa43e59cef7cf9ed2a2e81",
+                "name": "情報処理推進機構",
+                "basis": "activity",
+                "name_en": "Innovation Platform Agency",
+                "short": "IPA"
+              }
+            ],
+            "source_ids": [
+              "jp-ipa-ai-bulletin"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "note": "The National Institute of Science and Technology Policy describes a future of living alongside AI and robots among its 2050 scenarios.",
+            "searched": "The science policy institute's foresight surveys and scenarios; searches for official scenarios on the future of AI.",
+            "source_ids": [
+              "jp-nistep-2050-scenarios"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-24b5bcd122fc45659f7ac386908ead67",
+                "body_id": "related_bodies-088bb8c1419f451eaa35b6b9b8ad5165",
+                "name": "ＡＩネットワーク社会推進会議",
+                "basis": "mandate",
+                "name_en": "Conference toward AI Network Society"
+              },
+              {
+                "id": "bodies-9736fbad36564e4b9cd470f11048dc5b",
+                "body_id": "related_bodies-fefc619581bb47fa8a17b38fb90e4a3b",
+                "name": "人工知能戦略専門調査会",
+                "basis": "mandate",
+                "name_en": "Artificial Intelligence Strategy Expert Panel"
+              },
+              {
+                "id": "bodies-aeebeb71577f4ec5bb1d4d0425b6d6d3",
+                "body_id": "related_bodies-8841552ef54a4478acaed8ea4e8304a2",
+                "name": "AI・デジタル改革推進専門調査会",
+                "basis": "mandate",
+                "name_en": "AI and Digital Transformation Expert Panel"
+              },
+              {
+                "id": "bodies-171854b2243d420295c2186033b534b8",
+                "body_id": "related_bodies-fb46c9a2dc9a460b87f1344e8da7849c",
+                "name": "日本学術会議",
+                "basis": "activity",
+                "name_en": "Science Council of Japan"
+              }
+            ],
+            "note": "The Consumer Commission's expert panel on AI examines consumer problems that exist now or may arise as the use of AI spreads.",
+            "source_ids": [
+              "jp-mic-ai-network-conference",
+              "jp-ai-expert-panel-2025",
+              "jp-ai-digital-panel",
+              "jp-scj-genai-2025",
+              "jp-consumer-ai-panel"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "note": "The Advanced AI Utilisation Advisory Board tracks risk cases specific to generative AI in ministries' own systems.",
+            "searched": "The government's generative AI guideline and the computer emergency response centre's pages; searches for a national body that collects AI incidents.",
+            "source_ids": [
+              "jp-digital-genai-guideline-2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "note": "The Pharmaceuticals and Medical Devices Agency reviewed software that supports endoscopy diagnosis and is built on an earlier product to improve its AI performance.",
+            "searched": "The accreditation bodies' pages on the AI management system standard and the device agency's reviews; searches for national certification of AI systems.",
+            "source_ids": [
+              "jp-pmda-ap01-2026"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The regulatory sandbox scheme lets new technologies such as AI be tried out for a limited period without regulations applying.",
+            "searched": "The government's regulatory reform portal and the industry ministry's page on the sandbox scheme; searches for the body responsible for running it.",
+            "source_ids": [
+              "jp-cas-sandbox"
+            ]
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-7c4ec5f978084f21880de436284c3193",
+          "date": "2025-09-01",
+          "text": "The AI promotion act took full effect on 1 September 2025, including the provisions that set up the AI Strategic Headquarters.",
+          "source_ids": [
+            "jp-ai-act-page"
+          ]
+        },
+        {
+          "id": "national_framework-84ec27340b9f4ef8ad9d151e2b44f343",
+          "date": "2026-11-27",
+          "text": "The guideline under the act is not legally binding and rests on encouraging businesses to act voluntarily, says the draft report of a government working group.",
+          "source_ids": [
+            "jp-ai-working-group-2026"
+          ]
+        },
+        {
+          "id": "national_framework-efe5b026aaa746af926b94898fe130a2",
+          "date": "2026-07-14",
+          "text": "The government adopted a second AI basic plan under the act and is to carry it out steadily.",
+          "source_ids": [
+            "jp-ai-basic-plan-2026"
+          ]
+        }
       ]
     },
     {
@@ -130116,6 +130641,42 @@
               "gloss": "AI Safety Institute"
             }
           ]
+        },
+        {
+          "text": "ＡＩ法第18条第１項の規定に基づく 「人工知能基本計画」 の第Ⅱ期計画を策定し、政府は、本計画に盛り込まれた内容を着実に推進していくこと",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-efe5b026aaa746af926b94898fe130a2"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Adopting the second-phase AI basic plan under Article 18(1) of the AI act, with the government to carry out its contents steadily."
+        },
+        {
+          "text": "令和８年７月 14 日 閣議決定",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-efe5b026aaa746af926b94898fe130a2"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Cabinet decision of 14 July 2026"
         }
       ],
       "snapshot": {
@@ -168840,6 +169401,1561 @@
         "retrieved": "2026-12-22T00:18:05Z",
         "sha256": "ca972fa94640fcccc46ef6379aab9536de0023f8e0c55bbb0391995fffb4e80f",
         "text_sha256": "294d8f1e2f34200b8e3345db618ba63b06aac269f3ed95197caf508053428b11",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-nict-create",
+      "url": "https://create.nict.go.jp/activities.html",
+      "title": "研究活動紹介 | AIセキュリティ研究センター | NICT",
+      "publisher": "情報通信研究機構",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Research activities, AI Security Research Center",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "この評価基盤では、AIが直面し得る脅威の全体像を把握し、安全性・ロバスト性・プライバシー・公平性など多角的な観点から商用およびOSSのLLMを体系的に評価します。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-8f84a5002c2b4984acd7aa2a300df9f7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5d69160a56c040da8c25034b9bf285b8"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "On this evaluation platform we systematically evaluate commercial and open-source LLMs from many angles, including safety, robustness, privacy and fairness."
+        },
+        {
+          "text": "CREATEでは、AIそのものの安全性と信頼性を確保する研究を行っています。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-71b4cb0cc31e465fa219aca3cf188497"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "CREATE conducts research to ensure the safety and reliability of AI itself."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:10Z",
+        "sha256": "2fe313d1ae1f4941070e51409f5d64434e248665ff6b09e6cb87d948e957d2cb",
+        "text_sha256": "ddf483e1124c0524e6508fd02d1643440ce26d916fd07f48d0d64dae8d8c46d3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-nii-safety-wg",
+      "url": "https://llmc.nii.ac.jp/llm-jp/wg/safety/",
+      "title": "安全性WG ｜ 国立情報学研究所 大規模言語モデル研究開発センター",
+      "publisher": "国立情報学研究所",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Safety working group, Research and Development Center for Large Language Models",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "大規模な人手評価やベンチマークにより、モデルの安全性を多角的に評価します。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-da76dcf32c584acba792503bad9814e7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1b99d5153f284851b14da83ac633956f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "We evaluate the safety of models from many angles through large-scale human evaluation and benchmarks."
+        },
+        {
+          "text": "安全性WGでは、有害・不適切な出力、偏見、誤情報などのリスクを評価するためのデータセットやベンチマークを構築し、日本語の大規模言語モデルの安全性を測る仕組みを整えます。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-13f5eab465c54a2faf680ae930b6a75d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The safety working group builds datasets and benchmarks to assess risks such as harmful output, bias and misinformation, and a system to measure the safety of Japanese LLMs."
+        },
+        {
+          "text": "社会的バイアスや誤情報に関するデータを整備し、その低減手法を研究します。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-0347f74cc60247b6848b71e55ffc79d8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "We build data on social bias and misinformation and research methods to reduce them."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:07Z",
+        "sha256": "dc607788140c8677aeb6b6a00de6c98aa3d2fca02159efb81a868f02e243a37d",
+        "text_sha256": "877618fce1a13b503cbbe82052551bdd2321daa73010ec805bad12a30ff3d0b9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-nii-llm-jp-31",
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/blog-887/",
+      "title": "LLM-jp-3.1 シリーズ instruct4 の公開",
+      "publisher": "国立情報学研究所",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Release of the LLM-jp-3.1 instruct4 series",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "モデルの有用性の評価を 日本語 MT Benchで，安全性の評価を AnswerCarefully-Eval で行いました．",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-da76dcf32c584acba792503bad9814e7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "We evaluated the models' usefulness with Japanese MT Bench and their safety with AnswerCarefully-Eval."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:03Z",
+        "sha256": "1f817d67827014ffd5eadce4186149324164feb2cfa923d5efd3048913b23e82",
+        "text_sha256": "70e28b2bf15c2a94223f47ab1386a684bca8079815ea040b5f8f4d2a90d78bd0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-aist-ai-safety",
+      "url": "https://qai.pj.aist.go.jp/index.html",
+      "title": "AIセーフティ・品質マネジメント",
+      "publisher": "産業技術総合研究所",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "AI safety and quality management",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "AIのさまざまな評価観点に対応した評価基盤として、テスト用データセット、評価環境、評価手法を開発し、広く利用可能な形で提供する。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-08032c4dc81b466aa90e1a44fc1c438e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e9662389ba8f43c88fc7810132fc57b1"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "As an evaluation platform for the various aspects of AI, we develop test datasets, evaluation environments and evaluation methods and provide them in a widely usable form."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:11Z",
+        "sha256": "eed51abe481c1be7302b8588bb8dc1cae135dcb3c5147631b8601e4fc29dd7e7",
+        "text_sha256": "bdeb6a1bce10881118e3bf020fbd02cc2543072580b6c4547dd7d133b9d2c224",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-nict-evaluation-2026",
+      "url": "https://www.nict.go.jp/press/2026/10/14-1.html",
+      "title": "さくらインターネット、Preferred Networks、情報通信研究機構、生成AIを継続的に評価・改善する「能動的評価基盤」の社会実装に向けた取り組みを開始",
+      "publisher": "情報通信研究機構",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2026-10-14",
+      "title_en": "Joint start of work to deploy the active evaluation platform",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "能動的評価基盤は、差別的・攻撃的な表現、犯罪や迷惑行為を助長する回答、誤情報、日本の文化・法令との不整合、ハルシネーションやバランスに欠けた出力などを多面的に確認することを目指してNICTが開発しているLLMの評価用システムです。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-733ac1e05080414bbb383264aed26d07"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The active evaluation platform is an LLM evaluation platform NICT is developing with the aim of checking outputs from many angles, such as discriminatory expressions, misinformation and hallucination."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:07Z",
+        "sha256": "86a014d83c7e8fa0411343876ba26a0327de285cf7345c6231b41f66eda90b15",
+        "text_sha256": "c592a41fe4c05de3cf00ba238a2dd77ba21fad2998d5dd15ccfcdb60fb82c0f6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-riken-aip-safety",
+      "url": "https://aip.riken.jp/labs/math_intel/ai_saf_rely/?lang=ja",
+      "title": "人工知能安全性・信頼性ユニット",
+      "publisher": "理化学研究所",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "AI Security and Reliability Unit",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "我々のユニットでは、プライバシー保護や公平性など、AIの安全性・信頼性に関わる課題に取り組み、機械学習、コンピュータセキュリティ、ヒューマンコンピュータインタラクションなどの分野の手法を用いて研究を行っています。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-035ee75b17a44739a90c07072905934b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-50062491737245b9be5c47dc5cf6a99b"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Our unit conducts research on issues of AI safety and reliability, such as privacy protection and fairness, with methods from machine learning, computer security and human-computer interaction."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:06Z",
+        "sha256": "bf66fca924a5c9e88e98f5c74bb09877c0df5c0eead98933a730872710dcb1c3",
+        "text_sha256": "f4f508c98651499cddaf0c01f0656a88e27ed09c2354cb3d15ba445d7a740cb3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-jst-crest-trusted-ai",
+      "url": "https://www.jst.go.jp/kisoken/crest/research_area/ongoing/bunya2020-4.html",
+      "title": "信頼されるAIシステムを支える基盤技術",
+      "publisher": "科学技術振興機構",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Core technologies for trusted quality AI systems",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "そこで本研究領域は、人間が社会の中で幅広く安心して利用できる「信頼される高品質なAI」の実現につながる基盤技術の創出やそれらを活用したAIシステムの構築を行います。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-8b4ba46ceb2e489f8bd7f99b6c9f6c8c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b2c1e302212342b9bf31a41e3bbf7fc4"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This research area creates core technologies for trusted, high-quality AI that people can use with confidence, and builds AI systems that use them."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:12Z",
+        "sha256": "19df6d9153e9ea8a7f96215a09e2914605d66fa115796fa98c7a623c981c5e40",
+        "text_sha256": "c2616601d250e1b84e22b049d002d10fea6db8b3d6187004771abf47e7bc0a39",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ipa-ai-threat-survey-2024",
+      "url": "https://www.ipa.go.jp/security/reports/technicalwatch/20240704.html",
+      "title": "IPAテクニカルウォッチ「AI利用時のセキュリティ脅威・リスク調査報告書」",
+      "publisher": "情報処理推進機構",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2024-07-04",
+      "title_en": "IPA Technical Watch: survey of security threats and risks when using AI",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "本調査は、新しい技術としてAIが業務利用されつつある状況の中、セキュリティリスクの認識や安全な利用のための組織内の規程や体制がどこまで進んでいるのかの実態を、企業・組織の実務担当者に対してアンケートを実施し取りまとめたものです。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-f74defb2ca86484bb9a331d0142e041b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-107e73b7c8fa43e59cef7cf9ed2a2e81"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "This survey asked staff at companies and organisations how far awareness of security risks and internal rules for safe use of AI have come."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:06Z",
+        "sha256": "00c6c58b476bc02c75e6926ef0633f165db70e6ea65af0d5b4b6b8eed1227e42",
+        "text_sha256": "c516ced1201bce719ce78a001b3de9d2a38be6097a4d1b1316ce6a6d06743ea2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-cao-ai-guideline-list",
+      "url": "https://www8.cao.go.jp/cstp/ai/ai_guideline/ai_guideline.html",
+      "title": "人工知能関連技術の研究開発及び活用の適正性確保に関する指針",
+      "publisher": "内閣府",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Guideline on proper AI research, development and use, with the list of ministries' guidelines",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "デジタル庁｜行政の進化と革新のための生成ＡＩの調達・利活用に係るガイドライン",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6a9478f51e74e8ca58832495f02f38d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Digital Agency: guideline on procuring and using generative AI in government"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:13Z",
+        "sha256": "67f1516f633fb4e3f490400cb684099b8e6f21b0de01a88672a49c726e19b944",
+        "text_sha256": "4036bdda1950d052ce11671e1a3d16ba354b367edab738023b01656fe8c62989",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ai-hq-guideline-2025",
+      "url": "https://www8.cao.go.jp/cstp/ai/ai_guideline/ai_gl_2025.pdf",
+      "title": "人工知能関連技術の研究開発及び活用の適正性確保に関する指針",
+      "publisher": "内閣府",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2025-12-19",
+      "title_en": "Guideline on ensuring the appropriateness of AI research, development and use",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "ＡＩを用いたシステムの運用者やサービスの提供者は、これらに障害が生じた場合 に備え、損害を最小限にとどめ、早期復旧するために、平常時に行うべき活動や緊急 時の事業継続のための方法、手段等を定めた事業継続計画をあらかじめ策定する。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-5cf2f2f054944303be9ca784cc18d803"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9a2ac1dc48354016bb3213c91b2ee657"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Operators and providers of AI systems draw up a business continuity plan in advance, to limit damage and recover early if the systems fail.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "人工知能戦略本部決定",
+              "gloss": "Decision of the AI Strategic Headquarters"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:09Z",
+        "sha256": "29848f122e4c7ed063cad7bfde9172cbc1d3b88ee568777aeb69a207c4fa52f0",
+        "text_sha256": "88753b3e337001bc37ccb108dc4d41cd8d1ab9682a61e3a2439a213dc6a443ba",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ppc-ai-faq",
+      "url": "https://www.ppc.go.jp/all_fad_index/fad2-3-3-q1/",
+      "title": "クラウドサービスで提供されている生成AIサービスに関して個人データをプロンプトに入力するに当たり留意すべき点は何か。",
+      "publisher": "個人情報保護委員会",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Points to note when entering personal data in prompts",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "事業者は、生成AIサービスに個人情報を含むプロンプトを入力する場合には、特定された当該個人情報の利用目的を達成するために必要な範囲内であることを十分に確認すること",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "When a business enters a prompt with personal information in a generative AI service, it should make sure this stays within what the specified purpose requires."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:07Z",
+        "sha256": "3b90c6ec5a8898ca5350f26518d51dd08e2b73552f107d459c67942b960d7658",
+        "text_sha256": "a548bebd22f121f005754a2668f4ef68e720c2e1c06f86635042f9942ece4e81",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-bunka-ai-checklist-2024",
+      "url": "https://www.bunka.go.jp/seisaku/chosakuken/pdf/94097701_01.pdf",
+      "title": "AIと著作権に関するチェックリスト＆ガイダンス",
+      "publisher": "文化庁",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2024-07-31",
+      "title_en": "Checklist and guidance on AI and copyright",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "主に生成AIを含むシステム・サービスを開発・提供する 方や、AIシステム・サービスを業務で （又は業務外で）利用する方向けに 、AIの開発・提供・利用に伴うリス クを低減させる上で役立つと考えられる方策を記載しています。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Mainly for those who develop or provide systems with generative AI, or use AI at work or elsewhere, it sets out measures thought useful to lower the risks of developing, providing and using AI.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "AIと著作権に関するチェックリスト＆ガイダンス",
+              "gloss": "Checklist and guidance on AI and copyright"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:09Z",
+        "sha256": "0bfa6c8acecc705d47f91955b1f07e0f3dfb5e2e169f7ad47c002232a906ace4",
+        "text_sha256": "0ef8fc4f7740769f5c258f919b7ef77e2335feb9b58dd5cf97610674d870c1bc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-mic-ai-security-guideline-2026",
+      "url": "https://www.soumu.go.jp/main_content/001064125.pdf",
+      "title": "AI のセキュリティ確保のための技術的対策に係るガイドライン",
+      "publisher": "総務省",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2026-03",
+      "title_en": "Guideline on technical measures for the security of AI",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "想定読者は、AI 事業者ガイドラインが定義する AI 開発者及び AI 提供者である。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-0669fc3578144bb1bcfb4dfb41af3560"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-628c97eaa57540e5a2592f02a595a5a1"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It is intended for AI developers and AI providers as defined in the AI Guidelines for Business.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "AI のセキュリティ確保のための 技術的対策に係るガイドライン",
+              "gloss": "Guideline on technical measures to secure AI"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:46:28Z",
+        "sha256": "083731c5a8e96b9a64a08a89f03c435ce620ade2260ca8b8447a59a5bd106d8c",
+        "text_sha256": "5cbcb8a274671674bb6211d06f54be624b8db9d8699daea80ea5a33776be1a0c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ai-business-guidelines-2026",
+      "url": "https://www.soumu.go.jp/main_content/001064279.pdf",
+      "title": "AI 事業者ガイドライン（第 1.2 版）",
+      "publisher": "経済産業省",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2026-03-31",
+      "title_en": "AI Guidelines for Business, version 1.2",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "本ガイドラインは、様々な事業活動において AI の開発・提供・利用を担う全ての者（政府・自治体等の公 的機関を含む）を対象としている。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-ee9fe03d87cf4c75bff0460bbe557ade"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d15dabc97c3b43f4a9bde635c0afbb14"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "These guidelines are for everyone who develops, provides or uses AI in business, public bodies included.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "総務省 経済産業省",
+              "gloss": "MIC and METI"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:46:28Z",
+        "sha256": "c8cd10e1249ad7eb214a5f1dbd78052a05dfb9610c50ca6f0e029add887a30fc",
+        "text_sha256": "daf7f8c6dd1cb09e241256fc1dcf7a5c72a30a2e0388848763d4353600ca5115",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-mext-genai-schools",
+      "url": "https://www.mext.go.jp/zyoukatsu/ai/about.html",
+      "title": "生成AIの利用にあたって - 学校現場における生成AIの利用について",
+      "publisher": "文部科学省",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Use of generative AI in schools",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "ガイドラインは、教職員や教育委員会等の学校教育関係者を主たる読み手として、学校現場における生成AIの適切な利活用を実現するための参考資料となるよう、利活用に当たっての基本的な考え方や押さえるべきポイントをまとめています。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Mainly for teachers, school boards and others in education, the guideline sets out the basic ideas and points to observe for using generative AI appropriately in schools."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:46:30Z",
+        "sha256": "ef3223d1286b7739588885e2825cc3d514c7761eff6c91f264c49238fffe85dd",
+        "text_sha256": "b54a63896456ffa04ec27098ed238daf8ffb47e7dc04ab215903fc8db8ed3d40",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-aist-genai-quality-pdf",
+      "url": "https://qai.pj.aist.go.jp/downloads/generative-ai-quality-management-guideline-v1.pdf",
+      "title": "生成AI品質マネジメントガイドライン 第1版",
+      "publisher": "産業技術総合研究所",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2025-05-26",
+      "title_en": "Generative AI Quality Management Guideline, 1st edition",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "基盤モデル利用システムの開発者および提供者を主な対象としている",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-82cea00b6b004e448a6ebb1bffedc8b8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It is mainly for the developers and providers of systems that use foundation models."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:46:28Z",
+        "sha256": "0811b446cb2876de9a5a2c7afc291c795d44554db074522a1d7fbd7bb1978af8",
+        "text_sha256": "350528ff124285def89a0e8267dd4704630c094b9ee2da47511cd16bb3cffd19",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-mic-ai-network-conference",
+      "url": "https://www.soumu.go.jp/main_content/001038839.pdf",
+      "title": "ＡＩネットワーク社会推進会議 開催要綱（改）",
+      "publisher": "総務省",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Terms of reference, Conference toward AI Network Society",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "今後も、ＡＩを巡る急激な変化等に対応していくため、ＡＩに関する技術・サービス動向等を踏まえた「ＡＩ事業者ガイドライン」やＡＩの社会実装の推進に向けた政策提言等に関する検討を行っていく。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-24b5bcd122fc45659f7ac386908ead67"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-088bb8c1419f451eaa35b6b9b8ad5165"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "To respond to rapid change around AI, the conference will continue to examine the AI Guidelines for Business and policy proposals on putting AI to use in society."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:29:41Z",
+        "sha256": "e4e1d3cbe8835f8b4e5ef16a676ea77e7cc125d2e4a4928120ea9142ecf4d70b",
+        "text_sha256": "9a3306405005c13550e89348ea308b0ce1e100332e22ecc6b61785adf2de7937",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-nistep-2050-scenarios",
+      "url": "https://nistep.repo.nii.ac.jp/record/2000285/files/NISTEP-RM353-SummaryJ.pdf",
+      "title": "第12回科学技術予測調査 2050未来シナリオ報告書～融境・超境による共生：色んな「何か」と色んな自分を生きる～",
+      "publisher": "科学技術・学術政策研究所",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "archive_url": "https://web.archive.org/web/20260306093020if_/https://nistep.repo.nii.ac.jp/record/2000285/files/NISTEP-RM353-SummaryJ.pdf",
+      "title_en": "12th science and technology foresight survey: 2050 future scenarios (summary)",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "安心して AI/ロボットと共生する未来が描かれた",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "A future of living at ease alongside AI and robots was described."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:32:22Z",
+        "sha256": "0b40ad4b4370f1e4a15ee91b01fb1b43a3f761c66d8d5378753a9dac4b6690c7",
+        "text_sha256": "7e0a9e9f513ddc2ad564b00d6948fec3c255bc59d61e1dbaa9b8bc3abb3dd7df",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ppc-openai-2023",
+      "url": "https://www.ppc.go.jp/files/pdf/230602_alert_AI_utilize.pdf",
+      "title": "生成AIサービスの利用に関する注意喚起等について：OpenAIに対する注意喚起",
+      "publisher": "個人情報保護委員会",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2023-06-02",
+      "title_en": "Alert to OpenAI",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "当委員会は、令和５年６月１日付けで、OpenAI, L.L.C. 及び OpenAI OpCo, LLC に対し、個人情報の保護に関する法律（平成 15 年法律第 57 号。以下「法」とい う。）第 147 条の規定に基づき、下記概要のとおり、注意喚起を行った。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "On 1 June 2023 the Commission issued an alert to OpenAI under Article 147 of the Act on the Protection of Personal Information."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:09Z",
+        "sha256": "8cfeb45121f4ff3f4b824cad6d02c9e68c040da18141e806deefb9bf43c2892d",
+        "text_sha256": "750d378ad141038b9ace93504e2b64d2edfd4788e362491613245ab5bfa7a988",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ipa-ai-bulletin",
+      "url": "https://www.ipa.go.jp/digital/ai/security/ai-security-bulletin.html",
+      "title": "AIセキュリティ短信",
+      "publisher": "情報処理推進機構",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "AI security bulletin",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "日々発信されているAIに関する膨大な国内外の公開情報から、AIセキュリティの観点でトレンドや事例を紹介しています。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-9853f57d0da34994b79e72ecf18c4684"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "From the vast public information on AI issued daily in Japan and abroad, it presents trends and cases from the viewpoint of AI security."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:09Z",
+        "sha256": "a38591df1b2b93e0ab8171ffeb19e9051ed909c6c0802b14fc6d440fd8f6f09e",
+        "text_sha256": "ed5fddccf266d61745bf0315b54f9bf62c34ad950990a62e5fce1adbd787d049",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ai-expert-panel-2025",
+      "url": "https://www8.cao.go.jp/cstp/ai/ai_expert_panel/1kai/ai_ep_settigami.pdf",
+      "title": "人工知能戦略専門調査会の設置について",
+      "publisher": "内閣府",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2025-09-12",
+      "title_en": "Establishment of the AI Strategy Expert Panel",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "第 13 条に規定する指針の整備に係る事項、同法第 16 条に規定する調査及び研 究に係る事項、同法 18 条に規定する基本的な計画に係る事項等人工知能関連 技術の研究開発及び活用の推進に係る専門的な事項の調査のため、専門調査会 を設置する。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-9736fbad36564e4b9cd470f11048dc5b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fefc619581bb47fa8a17b38fb90e4a3b"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "An expert panel is set up to examine specialised matters in promoting AI, including the guideline, the studies and the basic plan under Articles 13, 16 and 18 of the act."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:11Z",
+        "sha256": "f999d2ca2f983dc35a6c39a769cb067844d8e1ec1afe45bbf4454b0b7712654c",
+        "text_sha256": "34f57389a3618793a529b042c36d667ba57fb6ebe45687d4bfabf704634cf297",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-consumer-ai-panel",
+      "url": "https://www.cao.go.jp/consumer/kabusoshiki/ai_technology/index.html",
+      "title": "人工知能（AI）技術の利用と消費者問題に関する専門調査会",
+      "publisher": "消費者委員会",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Expert panel on the use of AI technology and consumer issues",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "今後ＡＩ技術の利活用が拡大する見込みであることに鑑み、ＡＩ技術の健全な社会実装に向け、現在生じているまたは将来起こりうる消費者問題について検討を行い、課題の整理を行うとともに、必要な対応策を取りまとめることを目的としています。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "As the use of AI is expected to spread, and for the sound use of AI in society, its aim is to examine consumer problems that exist now or may arise, set out the issues and draw up the responses needed."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:09Z",
+        "sha256": "460a0cf967b3d4e23b187080aa72f9ef38a736551e04b0fba92e5ecc4668af6e",
+        "text_sha256": "6786a6bdeb526e7c24d973ff4848cc7e0e88ba119878ce1798e028a34f9e8e04",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ai-digital-panel",
+      "url": "https://www.digital.go.jp/councils/ai-digital-expert",
+      "title": "AI・デジタル改革推進専門調査会",
+      "publisher": "デジタル庁",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "AI and Digital Transformation expert panel",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "AIを前提とする規制・制度の整備を始めとした政府横断的な諸課題に係る専門的な事項の調査のため、AI・デジタル改革推進会議の下に、AI・デジタル改革推進専門調査会（以下「専門調査会」という。）を開催します。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-aeebeb71577f4ec5bb1d4d0425b6d6d3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8841552ef54a4478acaed8ea4e8304a2"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The panel is held under the AI and Digital Transformation Council to examine specialised matters across government, starting with rules and systems that take AI as a given."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:15Z",
+        "sha256": "9b08322ee17c599fa142cc4c2ab348a6eb10ba4253c8f0e345aa0134194a34f9",
+        "text_sha256": "cc3b64e02ca7683aa0530901191ba5fc1118c14549b568e3f3823ef178f9f718",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-scj-genai-2025",
+      "url": "https://www.scj.go.jp/ja/info/kohyo/pdf/kohyo-26-t381-abstract.pdf",
+      "title": "生成AIを受容・活用する社会の実現に向けて（要旨）",
+      "publisher": "日本学術会議",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2025-02-27",
+      "title_en": "Towards a society that accepts and uses generative AI (summary)",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "② 政府は、オープンな場でのルール形成の促進、事故調査への関係者の積極的な協 力を促す制度設計、事故被害者に対する迅速な救済制度の設計などを行う必要が ある。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-171854b2243d420295c2186033b534b8"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fb46c9a2dc9a460b87f1344e8da7849c"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The government needs to promote open rule-making, encourage those involved to cooperate in accident investigations and design prompt relief for victims.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "責任ある生成AI 実装に向けた制度設計",
+              "gloss": "Institutional design for the responsible deployment of generative AI"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:12Z",
+        "sha256": "27c0dcee33a7513ab4ce7a8d8e7f34c4d2724c47876d674e84bce534184961d5",
+        "text_sha256": "13e26cf10d5239c499ff2e73584a5447e5c41e34a6725ecd3d23670ec7264f35",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-digital-genai-guideline-2026",
+      "url": "https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/decb64eb-f26e-41cb-8d37-f3dd173108b8/59054b35/20260612_resources_standard_guidelines_guideline_01.pdf",
+      "title": "行政の進化と革新のための生成AIの調達・利活用に係るガイドライン 第2.0版",
+      "publisher": "デジタル庁",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2026-06-12",
+      "title_en": "Guideline on the procurement and use of generative AI in government, version 2.0",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "開発者に求める事項については、調達への応 募者に対し求める事項として、仕様書・契約書に盛り込むこと",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6a9478f51e74e8ca58832495f02f38d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d37a76355f544cd1982d73f0c0a64d1e"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "What is asked of developers is to be written into specifications and contracts as requirements for bidders.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "政府における生成 AI システムの開発者の対応事項",
+              "gloss": "What developers of generative AI systems in government are to do"
+            }
+          ]
+        },
+        {
+          "text": "各府省庁で発生した生成 AI システム特有のリスクケースの把握、再発防止のための助言",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Tracking risk cases specific to generative AI systems that occur in ministries, and advice to prevent them recurring.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "「先進的 AI 利活用アドバイザリーボード」は、以下の役割を担う。",
+              "gloss": "The Advanced AI Utilisation Advisory Board has the following roles."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:10Z",
+        "sha256": "dbe4497a86bbd1c9ccd9c9c0ba5483bb8cc20c0b70569f7482cfc9d08e09175f",
+        "text_sha256": "ed0df7570b6a60b875decdf56b558d751ad6bffb667e7993cbca0ec0e4f6d07b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-cas-sandbox",
+      "url": "https://www.cas.go.jp/jp/seisaku/su-portal/kiseikaikaku.html",
+      "title": "⑥ 規制改革｜スタートアップ育成ポータルサイト",
+      "publisher": "内閣官房",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Regulatory reform, startup support portal",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "期間や参加者を限定することで規制の適用を受けずに、AI・IoT・ブロックチェーン等の新技術や新しいビジネスモデルを実証できる制度。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "A scheme in which new technologies such as AI, IoT and blockchain, and new business models, can be tried out without regulations applying, by limiting the period and participants."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:16Z",
+        "sha256": "8f930688a951376ffd78aced63737258d7d5a0e45b5f5a23c3f0f09843127241",
+        "text_sha256": "260f7cb80ba8f14ce8b8d88db9095ad91fcc467402c5fcc16d8fb5b3849b15fb",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-pmda-ap01-2026",
+      "url": "https://www.pmda.go.jp/files/000281796.pdf",
+      "title": "医療機器審査結果概要：AP01",
+      "publisher": "医薬品医療機器総合機構",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2026-07-23",
+      "title_en": "Medical device review summary: AP01",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "総合機構は、提出された資料について審査した結果、本品の製造販売を承認して差し支えない と判断した。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "After reviewing the documents submitted, the agency judged that the product may be approved for manufacture and sale.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "内視鏡画像診断支援ソフトウェア ＡＰ０１",
+              "gloss": "Endoscopy image diagnosis support software AP01"
+            }
+          ]
+        },
+        {
+          "text": "「内視鏡画像診断支援ソフトウェア gastroAI」 （承認番号：30600BZX00266000）を基に、AI 性能 の向上",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Improving its AI performance on the basis of the endoscopy image diagnosis support software gastroAI (approval number 30600BZX00266000)"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:13Z",
+        "sha256": "ec6f4ab10c010d45b4979dc846606c101dab42ec19852ebd8c8264dd59f1f469",
+        "text_sha256": "912ca4716e73fb9969ef3a1a474282ab6fb4c8eb84c301506316042f01bc4e56",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ai-act-page",
+      "url": "https://www8.cao.go.jp/cstp/ai/ai_act/ai_act.html",
+      "title": "人工知能関連技術の研究開発及び活用の推進に関する法律（AI法）",
+      "publisher": "内閣府",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "title_en": "Act on the Promotion of Research, Development and Use of AI-Related Technologies",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "９月１日にはＡＩ戦略本部の設置に係る規定等も含め、全面施行されました。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-7c4ec5f978084f21880de436284c3193"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "It took full effect on 1 September, including the provisions setting up the AI Strategic Headquarters."
+        },
+        {
+          "text": "令和7年6月4日にＡＩ法が公布・一部施行され、９月１日には",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-7c4ec5f978084f21880de436284c3193"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The AI act was promulgated and partly took effect on 4 June 2025, and on 1 September ..."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:11Z",
+        "sha256": "05380a580a25a9655145873475af7710d70161ccf3f85ed8304911b896310c36",
+        "text_sha256": "099b5057219fba1e34d993611c169ef410aa4f0ca4be2ecdf24900976dd2ed0d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-ai-working-group-2026",
+      "url": "https://www8.cao.go.jp/cstp/ai/ai_expert_panel/9kai/shiryo2_2.pdf",
+      "title": "人工知能戦略専門調査会 制度の在り方検討ワーキンググループ とりまとめ（案）",
+      "publisher": "内閣府",
+      "type": "primary",
+      "language": "ja",
+      "origin": "JP",
+      "published": "2026-11-27",
+      "title_en": "Draft report of the working group on the AI legal framework",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "同指針は法的拘束力 を持たないソフトローとして位置付けられ、事業者の自主的な取組を促すことを基本として いる。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-84ec27340b9f4ef8ad9d151e2b44f343"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The guideline is soft law without legal force and is based on encouraging businesses to act voluntarily.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "ＡＩ法は、国が、人工知能関連技術の研究開発及び活用の適正性を確保するため、国 際的な規範の趣旨に即した指針を整備することを定めている（第 13 条 ）",
+              "gloss": "The AI act provides that the state draws up a guideline in line with international norms to ensure proper research, development and use of AI (Article 13)."
+            },
+            {
+              "kind": "definition",
+              "text": "人工知能戦略本部において「人工知能関連技術の研究開発及び活用の適正 性確保に関する指針」 （以下「適正性確保指針」という。 ）が決定された",
+              "gloss": "The AI Strategic Headquarters adopted the guideline on ensuring the appropriateness of AI research, development and use."
+            }
+          ]
+        },
+        {
+          "text": "令和８年 11月 27 日",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-84ec27340b9f4ef8ad9d151e2b44f343"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "27 November 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T00:18:17Z",
+        "sha256": "ec20dd3a078db9b2326f2c4f8966f5ddd673c9179a61f6190ae6aa799a74e5cf",
+        "text_sha256": "5a7e872be6a8aee1167154d7648837bcf4533a15503f6cb0df52b5968b03c300",
         "text_scheme": 1
       }
     }
