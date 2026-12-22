@@ -13451,6 +13451,48 @@ def check_quote_translations(soup) -> list[str]:
     return errors
 
 
+def claim_faults(block, c: dict, leads: bool, data: dict) -> list[str]:
+    """One claim, on a card or a state page: its sentence, sources, Quote fold with its label, and the warning of an expired role."""
+    errors = []
+    line = block.select_one(".claim-text")
+    if line is None:
+        errors.append(f"{c['id']}: missing claim sentence")
+        return errors
+    plain = copy.copy(line)
+    for extra in plain.select(".cites, .claim-date"):
+        extra.decompose()
+    # Marks compared as one kind: a lead's quoted words take curly marks on the page (owner, 16 Dec 2026).
+    text = " ".join(plain.get_text().replace("“", '"').replace("”", '"').split())
+    if c["kind"] == "development":
+        expected_text = f"On {expected_date(c['date'])} {c['act']}, which {c['text'].rstrip('.')}."
+    else:
+        expected_text = " ".join(c["text"].replace("“", '"').replace("”", '"').split())
+    expected_text = page_currency(expected_text)
+    if text != expected_text:
+        errors.append(f"{c['id']}: sentence {text!r}, expected {expected_text!r}")
+    if leads:
+        bindings = claim_bindings(data, c["id"])
+        if len(bindings) == 1 and bindings[0][2].get("gloss"):
+            quotes = line.select(".quote-text")
+            if len(quotes) != 1 or quotes[0].has_attr("aria-description") or quotes[0].has_attr("tabindex") or line.select(".quote-original"):
+                errors.append(f"{c['id']}: a translated lead's quote is summary text: its translation alone")
+    fields = ("text", "act", "date") if c["kind"] == "development" else ("text",)
+    cited = {n.get("data-source-id") for n in line.select("a.cn")}
+    want_sources = {s for leaf in fields for s in c.get("citations", {}).get(leaf, [])}
+    if not cited or cited != want_sources:
+        errors.append(f"{c['id']}: citations {cited}, expected {want_sources}")
+    folds = block.select("details.quote")
+    if len(folds) != 1 or folds[0].get("data-quote-claim") != c["id"]:
+        errors.append(f"{c['id']}: missing or mismatched quote disclosure")
+    elif (label := (folds[0].find("summary", recursive=False) or {}).get('aria-label')) != (want_label := expected_quote_label(data, c["id"])):
+        errors.append(f"{c['id']}: Quote label {label!r}, expected {want_label!r}")
+    if c["kind"] == "function" and c.get("expired") and not leads:
+        warning = block.select_one(":scope > .reread")
+        if warning is None or not warning.get_text(strip=True):
+            errors.append(f"{c['id']}: expired role lacks its re-read warning")
+    return errors
+
+
 def check_claim_cards(html: str, data: dict) -> list[str]:
     """Saved sentences and citations, empty quote disclosures, and unchanged legacy body text.
 
@@ -13481,42 +13523,7 @@ def check_claim_cards(html: str, data: dict) -> list[str]:
             block = next((b for b in blocks if b["data-claim-id"] == c["id"]), None)
             if block is None:
                 continue
-            line = block.select_one(".claim-text")
-            if line is None:
-                errors.append(f"{c['id']}: missing claim sentence")
-                continue
-            plain = copy.copy(line)
-            for extra in plain.select(".cites, .claim-date"):
-                extra.decompose()
-            # Marks compared as one kind: a lead's quoted words take curly marks on the page (owner, 16 Dec 2026).
-            text = " ".join(plain.get_text().replace("“", '"').replace("”", '"').split())
-            if c["kind"] == "development":
-                expected_text = f"On {expected_date(c['date'])} {c['act']}, which {c['text'].rstrip('.')}."
-            else:
-                expected_text = " ".join(c["text"].replace("“", '"').replace("”", '"').split())
-            expected_text = page_currency(expected_text)
-            if text != expected_text:
-                errors.append(f"{c['id']}: sentence {text!r}, expected {expected_text!r}")
-            if c is lead:
-                bindings = claim_bindings(data, c["id"])
-                if len(bindings) == 1 and bindings[0][2].get("gloss"):
-                    quotes = line.select(".quote-text")
-                    if len(quotes) != 1 or quotes[0].has_attr("aria-description") or quotes[0].has_attr("tabindex") or line.select(".quote-original"):
-                        errors.append(f"{c['id']}: a translated lead's quote is summary text: its translation alone")
-            fields = ("text", "act", "date") if c["kind"] == "development" else ("text",)
-            cited = {n.get("data-source-id") for n in line.select("a.cn")}
-            want_sources = {s for leaf in fields for s in c.get("citations", {}).get(leaf, [])}
-            if not cited or cited != want_sources:
-                errors.append(f"{c['id']}: citations {cited}, expected {want_sources}")
-            folds = block.select("details.quote")
-            if len(folds) != 1 or folds[0].get("data-quote-claim") != c["id"]:
-                errors.append(f"{c['id']}: missing or mismatched quote disclosure")
-            elif (label := (folds[0].find("summary", recursive=False) or {}).get('aria-label')) != (want_label := expected_quote_label(data, c["id"])):
-                errors.append(f"{c['id']}: Quote label {label!r}, expected {want_label!r}")
-            if c["kind"] == "function" and c.get("expired") and c is not lead:
-                warning = block.select_one(":scope > .reread")
-                if warning is None or not warning.get_text(strip=True):
-                    errors.append(f"{c['id']}: expired role lacks its re-read warning")
+            errors += claim_faults(block, c, c is lead, data)
         for fold in card.select("details.quote"):
             summary = fold.find("summary", recursive=False)
             if fold.has_attr("open") or not summary or not summary.get_text(strip=True) or len(fold.find_all(recursive=False)) != 1 or fold.get_text() != summary.get_text():
@@ -17436,6 +17443,267 @@ def state_source_faults(soup, record: dict, institute: dict | None, data: dict, 
     return errors + check_citation_ends(soup, ".authority-roles, .fn-access", tested)
 
 
+STATE_BODY_CASES = ("closest body", "closest body in the finding", "body", "body's role", "folded bodies", "lead claim", "claim", "expired claim", "stage", "reason",
+                    "check note", "check line alone")
+STATE_QUOTE_CASES = ("quote", "translated quote", "anchor line", "failed re-read")
+STATE_FUNDING_CASES = ("Own funding", "Proposals", "Related funding")
+STATE_NAME_CASES = ("text on the head", "text on does", "text on funding")
+# These two pages give a written reason and no development sentence, so the development's quotation stands nowhere on them (the owner agreed to
+# show it, 22 Dec 2026, with the pages' next layout). A page that shows it leaves this set.
+DEVELOPMENT_NOT_SHOWN = {"GR", "SI"}
+# The page leaves the closest body's lead claim to the finding, which on these pages is written by hand and does not give it: the claim
+# and its quotation stand nowhere on them. A page that shows it leaves this set.
+LEAD_NOT_SHOWN = {"AE", "CN", "ID", "KZ", "MZ", "TW"}
+CLOSEST_STAGES = {"planned": "planned", "proposed": "proposed", "under_study": "under study"}
+
+
+def body_groups_expected(record: dict) -> tuple[list[tuple[str, list[dict]]], dict]:
+    """Which groups of bodies a None identified page has, in order, with the bodies each lists by name, and the finding's own claim."""
+    from summaries import shown_lead
+
+    closest, reason, migrated = record.get("closest_body"), (record.get("check") or {}).get("why_none"), "claims" in record
+    others = [b for b in record.get("related_bodies", []) if not closest or (b["id"] != closest.get("body_id") if migrated
+              else b["name"] != closest["name"] and not b["name"].startswith(closest["name"] + " ("))]
+    lead = shown_lead(record) if migrated and closest and not reason else None  # a written reason stands in the finding's place
+    told = {c.get("body_id") for c in record.get("claims", []) if c["kind"] == "function" and c is not lead}
+    authorities = sorted((b for b in others if b["kind"] == "ai_act_authority"), key=authority_key)
+    rest = [b for b in others if b["kind"] != "ai_act_authority"]
+    groups = [("closest", [closest])] if closest else []
+    groups += [("authorities", [b for b in authorities if (b["id"] in told if migrated else b.get("role"))])] if authorities else []
+    return groups + ([("other", rest)] if rest else []), lead
+
+
+def state_body_faults(soup, record: dict, data: dict, tested: Counter) -> list[str]:
+    """Bodies on a None identified page: the closest body in No institute, or with the related bodies where a written reason
+    stands there; the AI Act authorities by role, then the other bodies; each with its name, link, roles and sources, and more
+    than four of a kind folded after three."""
+    if record["status"] != "none_identified":
+        return ["Related bodies stand on a page with a status of its own"] if soup.select_one("main #bodies") else []
+    errors, claims, migrated = [], record.get("claims", []), "claims" in record
+    closest, reason = record.get("closest_body"), (record.get("check") or {}).get("why_none")
+    wanted, lead = body_groups_expected(record)
+    said = bool(closest and migrated and not reason and closest["name"] in record.get("summary", ""))  # the finding gives its name and stage
+    shown = [("closest" if "closest" in g.get("class", []) else "authorities" if g.select(".authority-roles") else "other", g)
+             for g in soup.select("main #why .body-group, main #bodies .body-group") if not {"state-counts", "state-done"} & set(g.get("class", []))]
+    if [key for key, _ in shown] != [key for key, _ in wanted]:
+        return [f"bodies stand in {[key for key, _ in shown]}, expected {[key for key, _ in wanted]}"]
+    if closest and (shown[0][1].find_parent("section").get("id") != ("bodies" if reason else "why")):
+        errors.append("the closest body does not stand in No institute, or with the related bodies beside a written reason")
+    expected_claims = [c for c in claims if c is lead and record["id"] not in LEAD_NOT_SHOWN or c is not lead and c["kind"] == "function" and c.get("body_id") in {b.get("body_id", b.get("id")) for _, group in wanted for b in group}]
+    if record["id"] not in DEVELOPMENT_NOT_SHOWN:
+        expected_claims += [c for c in claims if c["kind"] == "development" and not c.get("expired")]
+    blocks = {node["data-claim-id"]: node for node in soup.select("main #why .claim[data-claim-id], main #bodies .claim[data-claim-id]")}
+    if sorted(blocks) != sorted(c["id"] for c in expected_claims) or len(blocks) != len(soup.select("main #why .claim, main #bodies .claim")):
+        errors.append(f"claims {sorted(blocks)}, expected {sorted(c['id'] for c in expected_claims)} once each")
+    for c in expected_claims:
+        tested["lead claim" if c is lead else "claim"] += 1
+        tested["expired claim"] += bool(c.get("expired") and c is not lead)
+        errors += claim_faults(blocks[c["id"]], c, c is lead, data) if c["id"] in blocks else []
+        if c is lead and c["id"] in blocks and blocks[c["id"]].find_parent(class_="body-group"):
+            errors.append(f"{c['id']}: the finding's own claim stands among the bodies")
+    alone = [key for key, _ in wanted if key != "closest"] == ["other"]
+    for (key, group), (_, members) in zip(shown, wanted):
+        heading = group.find(class_="gl", recursive=False)
+        # A group alone under the section's heading, and a closest body the finding names, need no label of their own.
+        if (heading is None or not heading.get_text(strip=True)) != bool(key == "other" and alone or key == "closest" and said):
+            errors.append(f"the {key} group's label is missing or one too many")
+        items = [li for li in group.select("li") if not li.find_parent(class_="authority-roles")]
+        if key == "authorities":
+            errors += authority_role_faults(group, [b for b in record["related_bodies"] if b["kind"] == "ai_act_authority" and b["id"] != (closest or {}).get("body_id")])
+        if key == "closest":
+            tested["closest body in the finding" if said else "closest body"] += 1
+            errors += closest_body_faults(soup, group, closest, said, data["dataset"], tested)
+            roles = [c for c in claims if c["kind"] == "function" and c.get("body_id") == closest.get("body_id") and c is not lead]
+            members = members if not said or roles or closest.get("active_in") else []
+        hidden = len(members) - SHOWN_AUTHORITIES if key != "closest" and len(members) > SHOWN_AUTHORITIES + 1 else 0
+        fold = group.select_one("details.more")
+        tested["folded bodies"] += bool(hidden)
+        if len(items) != len(members) or [li for li in items if li.find_parent("details", class_="more")] != items[len(items) - hidden:] or hidden and re.findall(r"\d+", fold.summary.get_text()) != [str(hidden)]:
+            errors.append(f"the {key} group lists {len(items)} bodies, {len(fold.select('li')) if fold else 0} of them folded, expected {len(members)} and {hidden}")
+            continue
+        for li, body in zip(items, members):
+            tested["body"] += 1
+            errors += body_item_faults(li, body, record, lead, key, said, tested)
+    return errors
+
+
+def closest_body_faults(soup, group, closest: dict, said: bool, dataset: dict, tested: Counter) -> list[str]:
+    """Why the closest body is no institute, from its recorded gap; and its sources beside its name where the finding gives that."""
+    errors, reason = [], group.select_one(":scope > .closest-reason")
+    if bool(reason) != bool(closest.get("gap")):
+        errors.append("the closest body's reason does not follow its recorded gap")
+    elif reason:
+        tested["reason"] += 1
+        if CLOSEST_GAPS[closest["gap"]] not in plain_text(reason):
+            errors.append(f"the closest body's reason does not say {CLOSEST_GAPS[closest['gap']]!r}")
+        if {a["data-source-id"] for a in reason.select("a.cn")} != set(citation_fields(closest, ["gap"])):
+            errors.append("the closest body's reason does not cite the sources of its gap")
+    if said:
+        naming = next((p for p in soup.select("main #why p.running-text") if closest["name"] in plain_text(p)), None)
+        marked = {a["data-source-id"] for a in naming.select("a.cn")} if naming else set()
+        if missing := set(closest["display"]["source_links"]) - marked:
+            errors.append(f"the finding that names the closest body lacks citation marks for {sorted(missing)}")
+    return errors
+
+
+def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, said: bool, tested: Counter) -> list[str]:
+    """One listed body: its English name, link, what it does in the data's words, and its sources."""
+    errors, migrated, want = [], "claims" in record, body.get("name_en") or body["name"]
+    body_id = body.get("body_id") if key == "closest" else body["id"]
+    named = li.select_one(".body-name")
+    if key == "closest" and said:
+        if named:
+            errors.append(f"{want!r}: the finding gives the closest body's name already")
+    else:
+        name = copy.copy(named) if named else None
+        for extra in name.select(".cites, .activity-line") if name else []:
+            extra.decompose()
+        if name is None or " ".join(name.get_text().split()) != want or not english_only(name, want):
+            errors.append(f"a body is named {' '.join(name.get_text().split()) if name else None!r}, expected {want!r} in English alone")
+        site = next((b.get("website") for b in record.get("related_bodies", []) if b["id"] == body_id), None)
+        if [a.get("href") for a in name.select("a[href]")] != ([site] if site else []) if name else False:
+            errors.append(f"{want!r} does not link to its recorded site")
+    straight = lambda text: text.replace("\u201c", '"').replace("\u201d", '"')  # noqa: E731 - a quoted word takes curly marks on the page
+    texts = []
+    for det in li.select(".det"):
+        det = copy.copy(det)
+        for extra in det.select(".cites, details.quote, .reread"):
+            extra.decompose()
+        texts.append(straight(" ".join(det.get_text().split())))
+    stage = CLOSEST_STAGES.get(body.get("stage")) if key == "closest" and not said else None
+    stage_line = [f"It is {stage} and not yet set up."] if stage else []
+    tested["stage"] += bool(stage)
+    if migrated:
+        roles = [straight(" ".join(page_currency(c["text"]).split())) for c in record["claims"] if c["kind"] == "function" and c.get("body_id") == body_id and c is not lead]
+        due = stage_line + roles if body.get("active_in") else roles + stage_line
+        if [n["data-claim-id"] for n in li.select(".claim")] != [c["id"] for c in record["claims"] if c["kind"] == "function" and c.get("body_id") == body_id and c is not lead]:
+            errors.append(f"{want!r}: its claims are out of the data's order")
+    elif key == "closest":
+        note = " ".join((body.get("note") or "").split())
+        due = ([note] if note and note != f"{body['name']}." else []) + stage_line
+    else:
+        due = [" ".join(body["role"].split())] if body.get("role") else []
+    tested["body's role"] += bool(due)
+    if texts != due:
+        errors.append(f"{want!r} reads {texts}, expected {due}")
+    # Authorities have their sources in the lines by role; a claim has its own.
+    if not (key == "authorities" or key == "closest" and said):
+        cited = {a["data-source-id"] for a in li.select("a.cn") if not a.find_parent(class_=["claim", "activity-line"])}
+        if cited != set(body["display"]["source_links"]):
+            errors.append(f"{want!r} cites {sorted(cited)}, its record {sorted(body['display']['source_links'])}")
+    return errors
+
+
+CLOSEST_GAPS = {"designation": "no government text about it is on record", "remit": "A government text names it but gives it no qualifying role"}
+
+
+STATE_CASES = (*STATE_RECORD_CASES, *STATE_INSTITUTE_CASES, *STATE_BODY_CASES, *STATE_QUOTE_CASES, *STATE_FUNDING_CASES, *STATE_NAME_CASES)
+
+
+def check_note_faults(soup, record: dict, tested: Counter) -> list[str]:
+    """How we checked: the record's own notes, paragraph by paragraph; a record without notes gives its last check in one line."""
+    blocks, check = soup.select("#how"), record.get("check") or {}
+    if len(blocks) != 1:
+        return [f"{len(blocks)} notes on how we checked, expected 1"]
+    paragraphs = blocks[0].select(":scope > p:not(.gl)")
+    shown, notes = [plain_text(p) for p in paragraphs], [" ".join(page_currency(p).split()) for p in re.split(r"\n\s*\n", record.get("notes") or "") if p.strip()]
+    tested["check note" if notes else "check line alone"] += 1
+    errors, own_line = [], bool(notes) and notes[0].startswith(expected_check(check))
+    line = re.escape(expected_check(check)) + r"(?:, searching in .+)?\."
+    if not shown or not re.fullmatch(line, shown[0]) or (shown if own_line else shown[1:]) != notes:
+        errors.append(f"How we checked reads {[text[:60] for text in shown]}, not the record's notes or its check line")
+    if fault := check_label_fault(paragraphs[0] if paragraphs else None, check):
+        errors.append(f"How we checked: {fault}")
+    if any(text.startswith("Next check") for text in shown):
+        errors.append("How we checked: the next check is never said to the reader")
+    # Notes written for the reader before the claims carry their sources; generated ones have none to carry.
+    due = set() if "claims" in record or own_line else set(citation_fields(record, ["notes"]))
+    if {a["data-source-id"] for a in blocks[0].select("a.cn")} != due or blocks[0].select("details"):
+        errors.append("How we checked has a fold, or not the sources of its notes")
+    if re.search(r"\b(?:were|was) read\b|\d{4}-\d{2}-\d{2}-[a-z]", blocks[0].get_text(" "), re.I):
+        errors.append("How we checked names a document read or a research pass id")
+    return errors
+
+
+def state_quote_faults(soup, institute: dict | None, data: dict, tested: Counter) -> list[str]:
+    """Every function claim of the institute has its Quote in its own entry (claim_faults has the bodies' claims), and every Quote fold
+    holds its claim's bound excerpts word for word: the English, the original after a translation, the lines that place it in its
+    source, and a re-read line exactly where the last re-read failed."""
+    errors = check_quote_translations(soup)
+    held = [fold.get("data-quote-claim") for fold in soup.select("main #does details.quote")]
+    due = [c["id"] for c in (institute or {}).get("claims", []) if c["kind"] == "function"]
+    if sorted(held) != sorted(due):
+        errors.append(f"Functions holds the quotes of {len(held)} claims, not of the institute's {len(due)}: {sorted(set(held) ^ set(due))}")
+    if any((fold.find_parent(attrs={"data-claim-id": True}) or {}).get("data-claim-id") != fold.get("data-quote-claim") for fold in soup.select("main details.quote")):
+        errors.append("a Quote stands in another claim's entry")
+    for fold in soup.select("main details.quote"):
+        claim, bound = fold.get("data-quote-claim"), claim_bindings(data, fold.get("data-quote-claim"))
+        tested["quote"] += 1
+        label = (fold.find("summary", recursive=False) or {}).get("aria-label")
+        if label != (want := expected_quote_label(data, claim)):
+            errors.append(f"{claim}: Quote label {label!r}, expected {want!r}")
+        blocks = {(b.get("data-source-id"), b.get("data-excerpt-index")): b for b in fold.select(".quote-excerpt")}
+        if not bound or sorted(blocks) != sorted((source["id"], str(index)) for source, index, _ in bound) or len(blocks) != len(fold.select(".quote-excerpt")):
+            errors.append(f"{claim}: its Quote holds {sorted(blocks)}, not the excerpts the claim rests on")
+            continue
+        for source, index, excerpt in bound:
+            block, (spans, anchors) = blocks[source["id"], str(index)], quoted_spans(data, source, index, excerpt)
+            failed = (excerpt.get("reread") or {}).get("state") in {"blocked_or_failed", "source_gone", "quote_gone"}
+            tested["translated quote"] += any(span.get("gloss") for span in spans)
+            tested["anchor line"] += len(anchors)
+            tested["failed re-read"] += failed
+            marks = [("", "")] + [("\u201c", "\u201d")] * len(anchors)
+            texts, originals = [], []
+            for node in block.select(".quote-text"):
+                after = node.find_next_sibling()
+                texts.append(" ".join(node.get_text().split()))
+                originals.append(" ".join(after.get_text().split()) if after is not None and "quote-original" in after.get("class", []) else None)
+            if texts != [" ".join((o + (span.get("gloss") or span["text"]) + c).split()) for span, (o, c) in zip(spans, marks, strict=True)]:
+                errors.append(f"{claim}: a quoted text differs from its excerpt")
+            elif originals != [" ".join((o + span["text"] + c).split()) if span.get("gloss") else None for span, (o, c) in zip(spans, marks, strict=True)]:
+                errors.append(f"{claim}: a quote's original differs from its excerpt")
+            if len(block.select(".quote-anchor")) != len(anchors) or bool(block.select(".reread")) != failed:
+                errors.append(f"{claim}: an anchor line is missing, or its re-read line does not follow the last re-read")
+    return errors
+
+
+def state_funding_faults(soup, institute: dict | None, data: dict, tested: Counter) -> list[str]:
+    """Funding and staff: each funding record of the institute once, in the group its record belongs to, with its amount in
+    euros and the sources of the amount and the exchange rate."""
+    if institute is None:
+        return []
+    # A record that says no figure was disclosed has none to show: the head's last row says so.
+    errors, records = [], {r["id"]: r for r in institute.get("funding", []) or [] if r["kind"] != "none_disclosed"}
+    shown = soup.select('main #funding .funding-record[data-record="funding"]')
+    if sorted(node.get("data-record-id") for node in shown) != sorted(records):
+        return [f"Funding shows {len(shown)} records, not the institute's {len(records)} once each"]
+    for group in soup.select("main #funding [data-group]"):
+        if plain_text(group.h3 or group) != group["data-group"]:
+            errors.append(f"the group {group['data-group']!r} is headed otherwise")
+    for node in shown:
+        record = records[node["data-record-id"]]
+        want = fold_group("funding", record)
+        tested[want] += 1
+        if (group := (node.find_parent(attrs={"data-group": True}) or {}).get("data-group")) != want:
+            errors.append(f"{record['id']} stands under {group!r}, expected {want!r}")
+        if not node.select_one(".budget-amount") or not node.select_one(".cn"):
+            errors.append(f"{record['id']} has no amount or no source")
+    return errors + check_euro_amounts(str(soup.select_one("main #funding") or ""), {**data, "institutes": [institute]})
+
+
+def state_former_name_faults(soup, record: dict, data: dict, tested: Counter) -> list[str]:
+    """A former name is marked as former in what the page says of the institute now: its head, functions and funding. Titles, quotations
+    and dated steps keep the name of their day."""
+    parts = []
+    for part in soup.select(".state-head, main #does, main #funding"):
+        tested["text on " + ("the head" if "state-head" in part.get("class", []) else part["id"])] += 1
+        part = copy.copy(part)
+        for quoted in part.select("details.quote, .quote-source, .fn-entry"):
+            quoted.decompose()
+        parts.append(f'<div data-j="{record["id"]}">{part}</div>')
+    return check_former_names("".join(parts), data)
+
+
 def check_state_records(dist: Path, data: dict) -> list[str]:
     """What every state page says about its state, against the data; check_state_pages has the frame around it, and reports a
     page that is missing."""
@@ -17448,8 +17716,11 @@ def check_state_records(dist: Path, data: dict) -> list[str]:
         soup, institute = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser"), institutes.get(record.get("institute_id"))
         faults = page_text_faults(soup) + state_source_faults(soup, record, institute, data, tested)
         faults += state_key_faults(soup, record, institute, leadership, data, tested)
+        faults += state_body_faults(soup, record, data, tested) + check_note_faults(soup, record, tested)
+        faults += state_quote_faults(soup, institute, data, tested) + state_funding_faults(soup, institute, data, tested)
+        faults += state_former_name_faults(soup, record, data, tested) if institute else []
         errors += [f"{state_page(record['id'])}: {fault}" for fault in faults]
-    return errors + [f"state pages: no {case} was tested on any page" for case in (*STATE_RECORD_CASES, *STATE_INSTITUTE_CASES) if not tested[case]]
+    return errors + [f"state pages: no {case} was tested on any page" for case in STATE_CASES if not tested[case]]
 
 
 def check_state_pages(dist: Path, data: dict) -> list[str]:

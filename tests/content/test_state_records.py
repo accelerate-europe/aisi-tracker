@@ -134,9 +134,9 @@ def test_record_checks_with_nothing_to_test_are_faults(tmp_path, published):
     page.parent.mkdir(parents=True)
     page.write_text('<div class="state-head"></div>', encoding="utf-8")
     faults = check_page.check_state_records(tmp_path, published)
-    untested = [case for case in (*check_page.STATE_RECORD_CASES, *check_page.STATE_INSTITUTE_CASES) if f"state pages: no {case} was tested on any page" in faults]
-    # Two cases are counted from the data, before the page is read: there the page's own fault stands.
-    assert {*check_page.STATE_RECORD_CASES, *check_page.STATE_INSTITUTE_CASES} - {*untested} <= {"status qualifier", "status interval"}
+    untested = [case for case in check_page.STATE_CASES if f"state pages: no {case} was tested on any page" in faults]
+    # Two cases are counted from the data, before the page is read: there the page's own fault stands. The page's head is there, if empty.
+    assert {*check_page.STATE_CASES} - {*untested} <= {"status qualifier", "status interval", "text on the head"}
 
 
 def test_a_generic_source_in_a_state_pages_list_is_seen(pages, published):
@@ -282,3 +282,135 @@ def test_a_row_for_what_does_not_apply_is_seen(pages, published):
     assert key_faults(soup, "KE", published) == []
     soup.select_one(".state-key").append(BeautifulSoup('<div class="row" data-row="Head"><div class="k">Head</div><div class="v">Not applicable</div></div>', "html.parser"))
     assert any("the head's rows are" in fault for fault in key_faults(soup, "KE", published))
+
+
+def body_faults(soup, jid, data):
+    record = next(j for j in data["jurisdictions"] if j["id"] == jid)
+    institute = next((i for i in data["institutes"] if i["id"] == record.get("institute_id")), None)
+    tested = Counter()
+    faults = check_page.state_body_faults(soup, record, data, tested) + check_page.check_note_faults(soup, record, tested)
+    faults += check_page.state_quote_faults(soup, institute, data, tested) + check_page.state_funding_faults(soup, institute, data, tested)
+    return faults + (check_page.state_former_name_faults(soup, record, data, tested) if institute else [])
+
+
+def rewords(selector, text="Something else."):
+    def change(soup):
+        node = soup.select_one(selector)
+        max((t for t in node.find_all(string=True) if not t.find_parent(class_="cites")), key=len).replace_with(text)
+    return change
+
+
+def relabels(selector, name, value):
+    def change(soup):
+        soup.select_one(selector)[name] = value
+    return change
+
+
+def adds(selector, markup):
+    def change(soup):
+        soup.select_one(selector).append(BeautifulSoup(markup, "html.parser"))
+    return change
+
+
+def closest_moved(soup):
+    soup.select_one("#bodies .card").insert(0, soup.select_one("#why .body-group.closest").extract())
+
+
+def groups_swapped(soup):
+    first, second = soup.select("#bodies .body-group")[:2]
+    first.insert_before(second.extract())
+
+
+def unfolded(soup):
+    fold = soup.select_one("#bodies details.more")
+    fold.replace_with(fold.select_one("ul").extract())
+
+
+def first_bodies_folded(soup):
+    """As many bodies in the fold, but the first ones."""
+    fold = soup.select_one("#bodies details.more")
+    shown = fold.find_previous_sibling("ul")
+    for li in shown.select(":scope > li")[::-1]:
+        fold.ul.insert(0, li.extract())
+    for li in fold.ul.select(":scope > li")[3:]:
+        shown.append(li.extract())
+    shown.insert_before(fold.extract())
+
+
+def quotes_swapped(soup):
+    first, second = soup.select("#does details.quote")[:2]
+    place = first.parent
+    second.parent.append(first.extract())
+    place.append(second.extract())
+
+
+def lead_among_the_bodies(soup):
+    lead = next(c for c in soup.select("#why .claim") if not c.find_parent(class_="body-group"))
+    soup.select_one("#why .body-group.closest").append(lead.extract())
+
+
+def record_elsewhere(soup):
+    record = soup.select_one('#funding [data-group="Related funding"] .funding-record')
+    soup.select_one('#funding [data-group="Own funding"]').append(record.extract())
+
+
+
+BODY_FAULTS = [
+    ("KZ", "closest body gone", drops("#why .body-group.closest"), "bodies stand in"),
+    ("KZ", "closest body elsewhere", closest_moved, "does not stand in No institute"),
+    ("CY", "groups in another order", groups_swapped, "bodies stand in"),
+    ("KZ", "another reason", rewords(".closest-reason"), "reason does not say"),
+    ("KZ", "reason gone", drops(".closest-reason"), "does not follow its recorded gap"),
+    ("PL", "source of a named body gone", drops("#why p.running-text .cites"), "lacks citation marks"),
+    ("KZ", "label gone", drops("#why .closest > .gl"), "label is missing"),
+    ("KZ", "label too many", adds("#bodies .body-group", '<p class="gl">Other bodies</p>'), "one too many"),
+    ("AT", "an authority gone", drops("#bodies .authority-roles .authority"), "names"),
+    ("KZ", "another body", rewords("#bodies .body-name"), "a body is named"),
+    ("IT", "another link", relabels("#bodies .body-name a", "href", "https://example.org/"), "does not link to its recorded site"),
+    ("VN", "another role", rewords("#bodies .det"), "Something else."),
+    ("VN", "a body without sources", drops("#bodies .cites"), "its record"),
+    ("CH", "bodies not folded", unfolded, "of them folded, expected"),
+    ("ZA", "the first bodies folded", first_bodies_folded, "of them folded, expected"),
+    ("SI", "a body gone", drops("#bodies .body-group > ul:not(.authority-roles) > li"), "group lists"),
+    ("MZ", "stage gone", drops(".status-phrase"), "not yet set up"),
+    ("PL", "a claim gone", drops("#why .closest .claim"), "once each"),
+    ("PL", "the finding's claim among the bodies", lead_among_the_bodies, "among the bodies"),
+    ("CH", "another claim", rewords("#bodies .claim-text"), "sentence"),
+    ("CH", "a claim without sources", drops("#bodies .claim-text .cites"), "citations"),
+    ("CH", "a claim without its quote", drops("#bodies .claim details.quote"), "missing or mismatched quote disclosure"),
+    ("KZ", "no warning on an expired claim", drops("#why .claim > .reread"), "expired role lacks its re-read warning"),
+    ("AT", "another check note", rewords("#how > p:last-of-type"), "not the record's notes"),
+    ("KR", "another check date", rewords("#how > p"), "How we checked: the check line must open"),
+    ("ZM", "a check note without sources", drops("#how .cites"), "not the sources of its notes"),
+    ("CH", "another quotation", rewords("#bodies .quote-text"), "a quoted text differs"),
+    ("CH", "another original", rewords("#bodies .quote-original"), "original differs"),
+    ("PL", "anchor line gone", drops(".quote-anchor"), "a quoted text differs"),
+    ("KZ", "no re-read line in a quote", drops(".quote-excerpt .reread"), "re-read line does not follow"),
+    ("GB", "another quotation in functions", rewords("#does .quote-text"), "a quoted text differs"),
+    ("GB", "a quotation in functions gone", drops("#does details.quote"), "Functions holds the quotes of"),
+    ("GB", "quotations in each other's entries", quotes_swapped, "stands in another claim's entry"),
+    ("NO", "a group of funding under another heading", rewords('#funding [data-group="Related funding"] > h3', "Own funding"), "is headed otherwise"),
+    ("GB", "a funding record gone", drops("#funding .funding-record"), "records, not the institute's"),
+    ("NO", "a record in another group", record_elsewhere, "stands under 'Own funding'"),
+    ("NO", "another amount", rewords('#funding [data-group="Related funding"] .budget-amount', "€1m"), "amount shown as"),
+    ("NO", "an amount without its rate", drops('#funding [data-group="Related funding"] .funding-native .cites'), "does not cite the amount and exchange-rate sources"),
+    ("US", "a former name as if current", rewords('.state-key > .row[data-row="Mandate"] .v', "CAISI leads the work."), "former name used without marking it"),
+]
+
+
+@pytest.mark.parametrize("jid, change, message", [case[:1] + case[2:] for case in BODY_FAULTS], ids=[case[1] for case in BODY_FAULTS])
+def test_a_fault_in_bodies_claims_or_funding_is_seen(jid, change, message, pages, published):
+    soup = pages(jid)
+    assert body_faults(soup, jid, published) == []
+    change(soup)
+    found = body_faults(soup, jid, published)
+    assert any(message in fault for fault in found), found[:5]
+
+
+@pytest.mark.parametrize("jid", sorted(check_page.DEVELOPMENT_NOT_SHOWN | check_page.LEAD_NOT_SHOWN))
+def test_a_page_listed_as_not_showing_a_claim_has_one_to_show(jid, pages, published):
+    """The two lists name pages whose claim stands nowhere: one that shows it, or has none any more, leaves its list."""
+    record = next(j for j in published["jurisdictions"] if j["id"] == jid)
+    kind = "development" if jid in check_page.DEVELOPMENT_NOT_SHOWN else "lead"
+    claims = [c for c in record["claims"] if (c["kind"] == kind if kind == "development" else c.get("lead"))]
+    assert claims and not pages(jid).select(f'[data-claim-id="{claims[0]["id"]}"]')
