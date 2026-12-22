@@ -654,6 +654,7 @@
       "vocabularies.development",
       "institutes[].funding[].announced_in",
       "institutes[].agreements[].date_basis",
+      "institutes[].outputs[].date_basis",
       "institutes[].outputs[].co_authors",
       "jurisdictions[].timeline[].date_basis",
       "institutes[].function_notes",
@@ -45766,6 +45767,7 @@
         {
           "title": "International AI Safety Report 2025",
           "date": "2024-05-17",
+          "date_basis": "first_published",
           "type": "report",
           "source_ids": [
             "fix-output-international-safety-report-about",
@@ -46043,6 +46045,7 @@
         {
           "title": "Improving Methodologies for LLM Evaluations Across Global Languages",
           "date": "2025-02-10",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "source_ids": [
             "network-multilingual-2025",
@@ -46296,6 +46299,7 @@
         },
         {
           "date": "2025-07-17",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for Agentic Evaluations Across Domains: Leakage of Sensitive Information, Fraud and Cybersecurity Threats",
           "source_ids": [
@@ -46451,6 +46455,7 @@
         },
         {
           "date": "2025-10-23",
+          "date_basis": "first_published",
           "type": "report",
           "title": "Understanding AI Trajectories: Mapping the Limitations of Current AI Systems",
           "source_ids": [
@@ -46475,6 +46480,7 @@
         },
         {
           "date": "2025-11-26",
+          "date_basis": "first_published",
           "type": "report",
           "title": "UK AISI Alignment Evaluation Case-Study",
           "source_ids": [
@@ -47065,6 +47071,7 @@
         },
         {
           "date": "2026-02-21",
+          "date_basis": "first_published",
           "type": "report",
           "title": "When Do LLM Preferences Predict Downstream Behavior?",
           "source_ids": [
@@ -48594,6 +48601,7 @@
       "outputs": [
         {
           "date": "2025-02-10",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for LLM Evaluations Across Global Languages",
           "source_ids": [
@@ -48625,6 +48633,7 @@
         },
         {
           "date": "2025-07-17",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for Agentic Evaluations Across Domains: Leakage of Sensitive Information, Fraud and Cybersecurity Threats",
           "source_ids": [
@@ -51158,6 +51167,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
+          "date": "2025-06-27",
           "text": "The government assigned the agency on 27 June 2025 to establish KI Norge as a national arena for responsible innovation, development and use of AI.",
           "source_ids": [
             "no-digdir-ki-norge-report-2025"
@@ -51441,6 +51451,7 @@
       "outputs": [
         {
           "date": "2025-07-17",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for Agentic Evaluations Across Domains: Leakage of Sensitive Information, Fraud and Cybersecurity Threats",
           "source_ids": [
@@ -52686,6 +52697,7 @@
         },
         {
           "date": "2024-07",
+          "date_basis": "first_published",
           "type": "guidance",
           "title": "Managing Misuse Risk for Dual-Use Foundation Models",
           "source_ids": [
@@ -54402,6 +54414,7 @@
       "outputs": [
         {
           "date": "2025-02-10",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for LLM Evaluations Across Global Languages",
           "source_ids": [
@@ -54460,6 +54473,7 @@
         },
         {
           "date": "2025-07-17",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for Agentic Evaluations Across Domains: Leakage of Sensitive Information, Fraud and Cybersecurity Threats",
           "source_ids": [
@@ -55376,6 +55390,7 @@
         },
         {
           "date": "2024-09-18",
+          "date_basis": "first_published",
           "type": "guidance",
           "title": "AIセーフティに関する評価観点ガイド（第1.20版）",
           "source_ids": [
@@ -55405,6 +55420,7 @@
         },
         {
           "date": "2024-09-25",
+          "date_basis": "first_published",
           "type": "guidance",
           "title": "Guide to Red Teaming Methodology on AI Safety, version 1.10",
           "source_ids": [
@@ -55456,6 +55472,7 @@
         },
         {
           "date": "2025-02-07",
+          "date_basis": "first_published",
           "type": "guidance",
           "title": "Data Quality Management Guidebook (Version 1.03)",
           "source_ids": [
@@ -55512,6 +55529,7 @@
         },
         {
           "date": "2025-02-10",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for LLM Evaluations Across Global Languages",
           "source_ids": [
@@ -55546,6 +55564,7 @@
         },
         {
           "date": "2025-03",
+          "date_basis": "first_published",
           "type": "guidance",
           "title": "Known Attacks and Their Impacts on AI Systems, second edition",
           "source_ids": [
@@ -55625,6 +55644,7 @@
         },
         {
           "date": "2025-06-30",
+          "date_basis": "first_published",
           "type": "guidance",
           "title": "ビジョンペーパー AI利活用促進に向けたAIセーフティ評価に関する事業実証 ～信頼とイノベーションが両立するAI社会の実現に向けて～",
           "source_ids": [
@@ -55650,6 +55670,7 @@
         },
         {
           "date": "2025-07-17",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for Agentic Evaluations Across Domains: Leakage of Sensitive Information, Fraud and Cybersecurity Threats",
           "source_ids": [
@@ -55731,6 +55752,7 @@
         },
         {
           "date": "2026-02-05",
+          "date_basis": "first_published",
           "type": "guidance",
           "title": "Chief AI Officer Guidebook, version 1.00",
           "source_ids": [
@@ -55756,6 +55778,7 @@
         },
         {
           "date": "2026-02-05",
+          "date_basis": "first_published",
           "type": "guidance",
           "title": "Practical Manual for Establishing a Chief AI Officer and Implementing AI Governance, version 1.00",
           "source_ids": [
@@ -56978,6 +57001,7 @@
       "outputs": [
         {
           "date": "2025-02-10",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for LLM Evaluations Across Global Languages",
           "source_ids": [
@@ -57009,6 +57033,7 @@
         },
         {
           "date": "2025-07-17",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for Agentic Evaluations Across Domains: Leakage of Sensitive Information, Fraud and Cybersecurity Threats",
           "source_ids": [
@@ -57042,6 +57067,7 @@
         },
         {
           "date": "2026-01-19",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "An Evaluation of Data Leakage Risks in Tool-Using LLM Agents in Realistic Scenarios",
           "source_ids": [
@@ -57890,6 +57916,7 @@
         },
         {
           "date": "2025-02-10",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for LLM Evaluations Across Global Languages",
           "source_ids": [
@@ -57923,6 +57950,7 @@
         },
         {
           "date": "2025-07-17",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for Agentic Evaluations Across Domains: Leakage of Sensitive Information, Fraud and Cybersecurity Threats",
           "source_ids": [
@@ -57957,6 +57985,7 @@
         },
         {
           "date": "2026-01-19",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "An Evaluation of Data Leakage Risks in Tool-Using LLM Agents in Realistic Scenarios",
           "source_ids": [
@@ -58680,6 +58709,7 @@
         },
         {
           "date": "2026-11-10",
+          "date_basis": "first_published",
           "type": "report",
           "title": "Rapid Review into Australian Government arrangements for an AI-driven cyber incident",
           "source_ids": [
@@ -60031,6 +60061,7 @@
       "outputs": [
         {
           "date": "2025-02-10",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for LLM Evaluations Across Global Languages",
           "source_ids": [
@@ -60062,6 +60093,7 @@
         },
         {
           "date": "2025-07-17",
+          "date_basis": "first_published",
           "type": "joint_testing",
           "title": "Improving Methodologies for Agentic Evaluations Across Domains: Leakage of Sensitive Information, Fraud and Cybersecurity Threats",
           "source_ids": [
@@ -63217,7 +63249,8 @@
         "text_sha256": "2d0f8b5b54f05329b58ac67f3e8d4b4a37e3c1e6e93ee2622f2611c9a6965f13",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20261005174229if_/https://www.lamoncloa.gob.es/presidente/actividades/Documents/2026/20260920%20Plan%20IA360.pdf"
+      "archive_url": "https://web.archive.org/web/20261005174229if_/https://www.lamoncloa.gob.es/presidente/actividades/Documents/2026/20260920%20Plan%20IA360.pdf",
+      "access_note": "The plan gives no publication date. Its PDF file was created on 21 September 2026, the day the government's website reported the presentation; only the file name says 20 September."
     },
     {
       "id": "es-moncloa",
@@ -78356,11 +78389,11 @@
     {
       "id": "sg-kr-agent-2026",
       "url": "https://sgaisi.sg/wp-api/wp-content/uploads/2026/06/SG_KR_AISI_Agent_Evaluation_Data_Leakage_2026.pdf",
-      "title": "Testing AI agents for data leakage risks in realistic tasks (Singapore and Korea AI Safety Institutes)",
+      "title": "An Evaluation of Data Leakage Risks in Tool-Using LLM Agents in Realistic Scenarios",
       "publisher": "Singapore AI Safety Institute",
       "type": "primary",
       "accessed": "2026-10-17",
-      "published": "2026",
+      "published": "2026-06-16",
       "language": "en",
       "excerpts": [
         {
@@ -173023,6 +173056,17 @@
                 "id": "claims-4a54b14b493840d6bb3a6c280e221021"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "claims",
+              {
+                "id": "claims-4a54b14b493840d6bb3a6c280e221021"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-12-22",
