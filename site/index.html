@@ -471,6 +471,7 @@ details[open] > summary::after, .list-more[aria-expanded="true"]::after { backgr
 .qualifiers { color: var(--ink); }
 .cite-glue, .cites { white-space: nowrap; }
 .cite-glue a:not(.cn) { white-space: normal; } /* a linked name wraps between its words; its last word and the citation stay together */
+.cites::before { content: "\2060"; } /* a word joiner: a browser may otherwise break the line after a link's drawn arrow, inside the glue */
 .cites { margin-inline-start: .12em; display: inline; font-family: var(--body); font-weight: var(--weight-meta); font-size: min(.75em, var(--size-meta)); line-height: 0; position: relative; top: -.4em; } /* relative to the text it annotates, never above meta size (beside a big figure) */
 .cite-group, .cn { font: inherit; line-height: 0; display: inline-block; position: relative; color: var(--link); text-decoration-line: none; margin-inline: 0; }
 .cite-group { padding: 0; border: 0; background: none; cursor: pointer; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); }
