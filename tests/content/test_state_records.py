@@ -1,4 +1,4 @@
-"""The state pages' records against the data: the checks run in the gate over every page (check_page.check_state_pages);
+"""The state pages' records against the data: the checks run in the gate over every page (check_page.check_state_records);
 here each rule is shown to see its fault, on a built page changed in one place."""
 
 import copy
@@ -30,6 +30,12 @@ def source_faults(soup, jid, data):
 
 def entry(soup, having=""):
     return next(li for li in soup.select(".state-sources li[data-source-id]") if not having or li.select_one(having))
+
+
+def key_faults(soup, jid, data):
+    record = next(j for j in data["jurisdictions"] if j["id"] == jid)
+    institute = next((i for i in data["institutes"] if i["id"] == record.get("institute_id")), None)
+    return check_page.state_key_faults(soup, record, institute, check_page.expected_leadership(data), data, Counter())
 
 
 def renumber(soup):
@@ -122,6 +128,17 @@ def test_an_empty_citation_group_does_not_count_as_tested(pages, published):
     assert not tested["citation end"]
 
 
+def test_record_checks_with_nothing_to_test_are_faults(tmp_path, published):
+    """A site whose state pages lost the markup the checks read."""
+    page = tmp_path / check_page.state_page("GB")
+    page.parent.mkdir(parents=True)
+    page.write_text('<div class="state-head"></div>', encoding="utf-8")
+    faults = check_page.check_state_records(tmp_path, published)
+    untested = [case for case in (*check_page.STATE_RECORD_CASES, *check_page.STATE_INSTITUTE_CASES) if f"state pages: no {case} was tested on any page" in faults]
+    # Two cases are counted from the data, before the page is read: there the page's own fault stands.
+    assert {*check_page.STATE_RECORD_CASES, *check_page.STATE_INSTITUTE_CASES} - {*untested} <= {"status qualifier", "status interval"}
+
+
 def test_a_generic_source_in_a_state_pages_list_is_seen(pages, published):
     soup, own = pages("GB"), next(j for j in published["jurisdictions"] if j["id"] == "GB")
     institute = next(i for i in published["institutes"] if i["id"] == own["institute_id"])
@@ -137,3 +154,131 @@ def test_text_no_page_may_show_is_seen(pages):
     assert check_page.page_text_faults(soup) == []
     soup.h1.insert_after(BeautifulSoup("<p>undefined</p>", "html.parser"))
     assert check_page.page_text_faults(soup) == ["invalid rendered text: undefined"]
+
+
+def key_value(soup, label):
+    return soup.select_one(f'.state-key > .row[data-row="{label}"] > .v')
+
+
+def says(label, text):
+    def change(soup):
+        key_value(soup, label).string = text
+    return change
+
+
+def drops(selector):
+    def change(soup):
+        soup.select_one(selector).decompose()
+    return change
+
+
+def swap_rows(soup):
+    first, second = soup.select(".state-key > .row")[:2]
+    first.insert_before(second.extract())
+
+
+def unmarked_confidence(soup):
+    mark = soup.select_one(".state-status abbr.conf")
+    mark["class"] = ["g"]
+
+
+def confidence_in_the_value(soup):
+    soup.select_one(".state-status .value-line").append(" · medium confidence")
+
+
+def text_after_qualifiers(soup):
+    soup.select_one(".state-status .qualified").insert_after(" and more")
+
+
+def other_partner(soup):
+    soup.select_one(".partner-line .partner-name").string = "Another body, something else"
+
+
+def another_form(soup):
+    value = key_value(soup, "Form")
+    text = next(t for t in value.find_all(string=True) if "Unit in a government agency" in t)
+    text.replace_with(text.replace("Unit in a government agency", "University centre"))
+
+
+def another_mandate(soup):
+    value = key_value(soup, "Mandate")
+    max((t for t in value.find_all(string=True) if not t.find_parent(class_="cites")), key=len).replace_with("Advising on procurement.")
+
+
+def unexpected_qualifier(soup):
+    line = BeautifulSoup('<span class="small qualifiers"><span class="meta-item"><abbr class="conf" aria-description="x">low confidence</abbr></span></span>', "html.parser")
+    soup.select_one(".state-status .qualified").append(line)
+
+
+def unwrapped_qualifier(soup):
+    line = BeautifulSoup('<span class="small qualifiers"><abbr class="conf" aria-description="x">low confidence</abbr></span>', "html.parser")
+    soup.select_one(".state-status .qualified").append(line)
+
+
+def text_inside_after_qualifiers(soup):
+    soup.select_one(".state-status .qualifiers").insert_after(" and more")
+
+
+def one_partner_source_fewer(soup):
+    group = next(line for line in soup.select("#partners .partner-line") if len({a["data-source-id"] for a in line.select("a.cn")}) > 1)
+    gone = group.select_one("a.cn")["data-source-id"]
+    for mark in group.select(f'a.cn[data-source-id="{gone}"]'):
+        mark.decompose()
+
+
+def partner_source(soup):
+    soup.select_one("#partners .partner-line a.cn")["data-source-id"] = "gb-cabinet-office"
+
+
+KEY_FAULTS = [
+    ("GB", "institute name", says("Institute", "AI Security Institute"), "card names its institute"),
+    ("GB", "row gone", drops('.state-key > .row[data-row="Head"]'), "the head's rows are"),
+    ("GB", "rows in another order", swap_rows, "the head's rows are"),
+    ("KR", "form without its legal basis", says("Form", "Unit in a ministry"), "Form reads"),
+    ("NO", "form without its host's name", says("Form", "Unit in a government agency"), "expected 'Unit in a government agency (Digdir)'"),
+    ("JP", "another legal form", another_form, "Form reads"),
+    ("GB", "another mandate", another_mandate, "Mandate reads"),
+    ("IN", "a qualifier the data does not give", unexpected_qualifier, "the status is qualified by"),
+    ("IN", "a qualifier outside the list", unwrapped_qualifier, "text outside its qualifiers"),
+    ("NO", "text after the qualifiers, inside", text_inside_after_qualifiers, "text follows a qualifier line"),
+    ("GB", "how a partner works gone", drops("#partners .partner-line .running-text"), "a partner line reads"),
+    ("US", "how partners work gone", drops("#partners .partner-line .running-text"), "a partner line reads"),
+    ("GB", "one source of a partner gone", one_partner_source_fewer, "its record"),
+    ("GB", "another head", says("Head", "Somebody Else, Director"), "Head: shows"),
+    ("GB", "another superior", says("Reports to", "Another ministry"), "Reports to: shows"),
+    ("GB", "another board", says("Board", "Another board"), "Board reads"),
+    ("NO", "other partners", drops(".state-key .partners .meta-item, .state-key .partners li, .state-key .partners > *"), "Partners: shows"),
+    ("ES", "a fact not published left out", says("Not published", "Staff"), "the Not published row names"),
+    ("ES", "no row for facts not published", drops('.state-key > .row[data-row="Not published"]'), "the head's rows are"),
+    ("GB", "a value without a source", drops('.state-key > .row[data-row="Mandate"] .cites'), "Mandate has no source"),
+    ("GB", "an empty value", says("Mandate", ""), "a label or its value is empty"),
+    ("FR", "members gone", drops(".state-key .members"), "members stand in Form"),
+    ("DE", "a member gone", drops(".state-key .members > li"), "member lines, expected"),
+    ("GB", "status interval gone", drops(".state-status .qualifiers"), "Status interval"),
+    ("NO", "confidence gone", drops(".state-status .qualifiers"), "the status is qualified by"),
+    ("NO", "confidence without its definition", unmarked_confidence, "without its definition: 'medium confidence'"),
+    ("NO", "confidence inside the value", confidence_in_the_value, "a value holds its own qualifier"),
+    ("NO", "text after the qualifiers", text_after_qualifiers, "text follows a qualifier line"),
+    ("ES", "status source gone", drops(".state-status .cites"), "not the sources of its date"),
+    ("GB", "another partner", other_partner, "a partner line reads"),
+    ("GB", "a partner's source", partner_source, "its record"),
+    ("GB", "a partner gone", drops("#partners .partner-line"), "domestic partners, expected"),
+    ("JP", "no word on a cyber agency", drops("#partners [data-part=partners] > p.small"), "stands 0 times, expected 1"),
+]
+
+
+@pytest.mark.parametrize("jid, change, message", [case[:1] + case[2:] for case in KEY_FAULTS], ids=[case[1] for case in KEY_FAULTS])
+def test_a_fault_in_a_state_pages_head_is_seen(jid, change, message, pages, published):
+    soup = pages(jid)
+    assert key_faults(soup, jid, published) == []
+    change(soup)
+    found = key_faults(soup, jid, published)
+    assert any(message in fault for fault in found), found[:5]
+
+
+def test_a_row_for_what_does_not_apply_is_seen(pages, published):
+    """Kenya's Head, Reports to and Partners do not apply; its page leaves the rows out."""
+    soup = pages("KE")
+    assert key_faults(soup, "KE", published) == []
+    soup.select_one(".state-key").append(BeautifulSoup('<div class="row" data-row="Head"><div class="k">Head</div><div class="v">Not applicable</div></div>', "html.parser"))
+    assert any("the head's rows are" in fault for fault in key_faults(soup, "KE", published))

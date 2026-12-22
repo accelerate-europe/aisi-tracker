@@ -2631,6 +2631,39 @@ def expected_intervals(jurisdiction: dict, institute: dict | None, as_of: str | 
     return since, line, counted
 
 
+def status_interval_faults(status, j: dict, since: str | None, counted: list[int]) -> list[str]:
+    """A status value, on a card or a state page: the announcement before the establishment as a muted qualifier, its interval
+    with the caveat, and the sources of both dates. since and counted come from expected_intervals."""
+    errors = []
+    shown = status.select(".interval") if status else []
+    # The qualifier names the announcement and its date; the amount is the caveated term, the other words plain text on the same muted line.
+    text = []
+    for holder in status.select(".qualifiers") if status else []:
+        holder = copy.copy(holder)
+        for cites in holder.select(".cites"):
+            cites.decompose()
+        for gap in holder.select(".sep-gap"):
+            gap.replace_with(";")
+        # Any announcement or proposal wording counts, so a month-only or year-only date ("Announced Mar 2025") cannot slip through.
+        text += re.findall(r"\b(?:Announced|Proposed|Decided) [^;]+", " ".join(holder.get_text().split()))
+    text = [t.strip() for t in text]
+    for node in shown:
+        if not node.find_parent(class_="qualifiers") or STATUS_INTERVAL_CAVEAT not in tip_of(node):
+            errors.append("Status interval is not a muted qualifier with its caveat")
+    if len(shown) != (1 if since and ", " in since else 0):
+        errors.append(f"Status shows {len(shown)} caveated intervals for {since!r}")
+    if text != ([since] if since else []):
+        errors.append(f"Status interval {text!r} differs from {since!r}")
+    if since and status is not None:
+        # The qualifier counts from the announcement, so its date's sources join the row's citations (numeral order: check_citations).
+        wanted = set(j.get("citations", {}).get("since", [])) | {
+            sid for n in counted for sid in j["timeline"][n].get("citations", {}).get("date", [])
+        }
+        if {a.get("data-source-id") for a in status.select(".cn") if not a.find_parent(class_=["activity-line", "status-note"])} != wanted:
+            errors.append("Status citations do not cover the announcement and establishment")
+    return errors
+
+
 def check_interval_output(html: str, data: dict, hand_worked: dict | None = None) -> list[str]:
     """Cards show only exact intervals, as muted qualifiers with the caveat; the table never shows them."""
     soup = BeautifulSoup(html, "html.parser")
@@ -2652,32 +2685,7 @@ def check_interval_output(html: str, data: dict, hand_worked: dict | None = None
         rows = {r.get("data-track"): r for r in card.select(".row")}
         status = rows.get(CARD_TRACKS["Status"])
         errors.extend(zero_match_errors("interval_output", f'{j["id"]} .row[data-track="{CARD_TRACKS["Status"]}"]', int(status is not None)))
-        shown = status.select(".interval") if status else []
-        # The qualifier names the announcement and its date; the amount is the caveated term, the other words plain text on the same muted line.
-        text = []
-        for holder in status.select(".qualifiers") if status else []:
-            holder = copy.copy(holder)
-            for cites in holder.select(".cites"):
-                cites.decompose()
-            for gap in holder.select(".sep-gap"):
-                gap.replace_with(";")
-            # Any announcement or proposal wording counts, so a month-only or year-only date ("Announced Mar 2025") cannot slip through.
-            text += re.findall(r"\b(?:Announced|Proposed|Decided) [^;]+", " ".join(holder.get_text().split()))
-        text = [t.strip() for t in text]
-        for node in shown:
-            if not node.find_parent(class_="qualifiers") or STATUS_INTERVAL_CAVEAT not in tip_of(node):
-                errors.append(f"{j['id']}: Status interval is not a muted qualifier with its caveat")
-        if len(shown) != (1 if since and ", " in since else 0):
-            errors.append(f"{j['id']}: Status shows {len(shown)} caveated intervals for {since!r}")
-        if text != ([since] if since else []):
-            errors.append(f"{j['id']}: Status interval {text!r} differs from {since!r}")
-        if since and status is not None:
-            # The qualifier counts from the announcement, so its date's sources join the row's citations (numeral order: check_citations).
-            wanted = set(j.get("citations", {}).get("since", [])) | {
-                sid for n in counted for sid in j["timeline"][n].get("citations", {}).get("date", [])
-            }
-            if {a.get("data-source-id") for a in status.select(".cn") if not a.find_parent(class_=["activity-line", "status-note"])} != wanted:
-                errors.append(f"{j['id']}: Status citations do not cover the announcement and establishment")
+        errors += [f"{j['id']}: {fault}" for fault in status_interval_faults(status, j, since, counted)]
         activity = rows.get(CARD_TRACKS["Evaluation work"])
         errors.extend(zero_match_errors("interval_output", f'{j["id"]} .row[data-track="{CARD_TRACKS["Evaluation work"]}"]', int(activity is not None), institute is not None and j["status"] == "established"))
         lines = activity.select(".activity-interval") if activity else []
@@ -3284,6 +3292,13 @@ DASH_COLUMNS = ("inst", "since", "op", "eur", "staff")
 WORLD_LEGEND = 'A dash means no institute yet. Under Evaluation work, "since" is the date of the earliest technical work or joint testing we found.'
 
 
+def expected_status_qualifiers(j: dict) -> list[str]:
+    """The qualifiers of a state's status, wherever it shows: the advice it rests on, and a confidence below high."""
+    by = next((e["by"] for e in j.get("timeline", []) if e["date"] == j.get("status_since") and e.get("instrument") == "advisory_report" and e.get("by")), None)
+    return ([f"Recommended by the {by}" if by else "On an advisory recommendation"] if j.get("display", {}).get("advisory") else []) + (
+        [f'{j["status_confidence"]} confidence'] if j["status"] != "none_identified" and j.get("status_confidence") not in (None, "high") else [])
+
+
 def check_status_qualifiers(soup, data: dict) -> list[str]:
     """Sweep finding 7 (principle: Values and qualifiers): a status's qualifiers are one list wherever it shows. From the data,
     independently of the page's helper: the advice a status rests on (naming who gave it, where the record does) and a confidence below high (never on None identified).
@@ -3291,9 +3306,7 @@ def check_status_qualifiers(soup, data: dict) -> list[str]:
     note is a term reachable by keyboard."""
     errors = []
     for j in data["jurisdictions"]:
-        by = next((e["by"] for e in j.get("timeline", []) if e["date"] == j.get("status_since") and e.get("instrument") == "advisory_report" and e.get("by")), None)
-        want = ([f"Recommended by the {by}" if by else "On an advisory recommendation"] if j["display"].get("advisory") else []) + (
-            [f'{j["status_confidence"]} confidence'] if j["status"] != "none_identified" and j.get("status_confidence") not in (None, "high") else [])
+        want = expected_status_qualifiers(j)
         row = soup.select_one(f'#world-rows tr[data-j="{j["id"]}"]')
         if row is None:
             continue
@@ -3425,6 +3438,22 @@ def figure_grade(record: dict) -> str | None:
     return None
 
 
+GRADE_LINES = ".qualifiers, .fund-context, .funding-metadata"
+
+
+def grade_term_faults(root) -> list[str]:
+    """Every word on source type or confidence in a qualifier line under root is a marked term."""
+    errors = []
+    for line in root.select(GRADE_LINES):  # whole lines: a label may be split across a wrap span
+        text = " ".join(line.get_text().split())
+        for label in (*FIGURE_LABELS, "high confidence", "medium confidence", "low confidence"):
+            shown = len(re.findall(rf"(?<![A-Za-z]){label}(?![A-Za-z])", text))
+            marked = sum("".join(t for t in a.find_all(string=True) if not t.find_parent(class_="cites")).split() == label.split() for a in line.select("abbr.conf"))
+            if shown != marked:
+                errors.append(f"a source-type or confidence marker without its definition: {label!r} in {text[:60]!r}")
+    return errors
+
+
 def check_figure_grades(soup, data: dict) -> list[str]:
     """Two plain scales: every displayed figure is graded; a primary figure is unmarked, any other names its source type.
 
@@ -3434,16 +3463,8 @@ def check_figure_grades(soup, data: dict) -> list[str]:
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
     # No legend line: each source-type and confidence marker carries its own definition, wherever it shows.
     for root in soup.select("#entries, #world-cards, #world-eu, #world-rows, #fund-rows"):
-        for line in root.select(".qualifiers, .fund-context, .funding-metadata"):  # whole lines: a label may be split across a wrap span
-            text = " ".join(line.get_text().split())
-            for label in (*FIGURE_LABELS, "high confidence", "medium confidence", "low confidence"):
-                shown = len(re.findall(rf"(?<![A-Za-z]){label}(?![A-Za-z])", text))
-                marked = sum("".join(t for t in a.find_all(string=True) if not t.find_parent(class_="cites")).split() == label.split() for a in line.select("abbr.conf"))
-                if shown != marked:
-                    errors.append(f"a source-type or confidence marker without its definition: {label!r} in {text[:60]!r}")
-    for mark in soup.select("abbr.conf"):
-        if not tip_of(mark):
-            errors.append(f"marker {mark.get_text()!r} has no definition")
+        errors += grade_term_faults(root)
+    errors += [f"marker {mark.get_text()!r} has no definition" for mark in soup.select("abbr.conf") if not tip_of(mark)]
     # Current source-type grades still qualify every non-primary figure.
     words = list(FIGURE_LABELS)
     checked = expected_places = 0
@@ -9627,6 +9648,17 @@ def head_status(institute: dict) -> str:
     return f" ({word})" if word else ""
 
 
+def institute_name_faults(value, name: str, local: str | None) -> list[str]:
+    """One Institute value, on a card or a state page: the display name in full and in English alone."""
+    errors = []
+    text = " ".join("".join(t for t in value.find_all(string=True) if not t.find_parent(class_=("vh", "cites"))).split())  # no qualifier: the EU's 'supranational' is said by its heading
+    if text != name:
+        errors.append(f"card names its institute {text!r}, expected {name!r}")
+    if local and local != name and (local in text.replace(name, "") or value.select("[aria-description]:not(abbr.g, h4.name), [tabindex]:not(abbr.g, a, button, h4.name)")):
+        errors.append("Institute: summary text shows the English name alone, with no original on hover")
+    return errors
+
+
 def check_institute_names(html, data: dict) -> list[str]:
     """One display name per body, one recorded short form for tight places, never a bare generic acronym.
 
@@ -9653,12 +9685,8 @@ def check_institute_names(html, data: dict) -> list[str]:
         if card is None:
             errors.append(f"{jid} card has no Institute row")
             continue
-        text = " ".join("".join(t for t in card.find_all(string=True) if not t.find_parent(class_=("vh", "cites"))).split())  # no qualifier: the EU's 'supranational' is said by its heading
-        if text != names[iid]:
-            errors.append(f"{jid} card names its institute {text!r}, expected {names[iid]!r}")
         local = next(i.get("name_local") for i in data["institutes"] if i["id"] == iid)
-        if local and local != names[iid] and (local in text.replace(names[iid], "") or card.select("[aria-description]:not(abbr.g, h4.name), [tabindex]:not(abbr.g, a, button, h4.name)")):
-            errors.append(f"{jid} Institute: summary text shows the English name alone, with no original on hover")
+        errors += [f"{jid} {fault}" for fault in institute_name_faults(card, names[iid], local)]
     # Tight places show the recorded short form; hovering gives the full name.
     rows = {str(r["data-j"]): r for r in soup.select("table.world tbody tr[data-j]")}
     kinds = {j["id"]: j["kind"] for j in data["jurisdictions"]}
@@ -10012,6 +10040,120 @@ def inline_member_faults(jid: str, value, items: list, hows: list, data: dict, i
     return errors
 
 
+def leadership_value_faults(jid: str, label: str, value, wanted: tuple, institute: dict, data: dict) -> list[str]:
+    """One value of Members, Head, Reports to or Partners, on a card or a state page, against expected_leadership's row."""
+    errors = []
+    text, items, cites, hows, *cut = wanted
+    partner_lines = cut[1] if len(cut) > 1 else []
+    if label == "Members":
+        value = value.select_one('.members')
+        if value is None:
+            errors.append(f"{jid}: members must be in Form")
+            return errors
+        if len(items) <= CARD_MEMBERS_INLINE:
+            errors.extend(inline_member_faults(jid, value, items, hows, data, institute, partner_lines))
+            return errors
+        names = copy.copy(value.select_one('.member-names'))
+        if names:
+            for mark in names.select('.cites'):
+                mark.decompose()
+        hidden = cut[0] if cut else 0  # the line shows three, then "and N more" (principle: Folds)
+        line_names = [name for name, _, _ in hows][:len(hows) - hidden] + ([f"and {hidden} more"] if hidden else [])
+        if not names or [" ".join(item.get_text().split()) for item in names.select(':scope > .meta-item')] != line_names:
+            errors.append(f"{jid} Members: short names differ")
+    reports = institute.get("reports_to") or {}
+    if label == "Reports to" and reports.get("state") == "stated" and reports.get("name_en"):
+        if reports["name"] in value.get_text().replace(reports["name_en"], "") or value.select("[aria-description]:not(abbr.g, .cites *), [tabindex]:not(abbr.g, a, .cites *)"):
+            errors.append(f"{jid} Reports to: summary text shows the English name alone, with no original on hover")
+    if label in ("Members", "Partners") and not text:
+        # Citation glue can split a name into spans, so retain text within each item and the gaps between items.
+        clone = copy.copy(value.select_one('.member-list') if label == "Members" else value)
+        if clone is None:
+            errors.append(f"{jid} {label}: itemised list missing")
+            return errors
+        for mark in clone.select(".cites, .partner-how"):
+            mark.decompose()
+        got = " ".join(" ".join(li.get_text().split()) for li in clone.select('li')) if label == "Members" else " ".join(clone.get_text().split())
+        if got != " ".join(items):
+            errors.append(f"{jid} {label}: shows {got!r}, expected {' '.join(items)!r}")
+        tail = " ".join("".join(n.get_text() for n in value.select(".partners-none")).split())
+        has_cyber = any(e.get("cyber_agency") for e in partners_entries(data, institute))
+        want_tail = data["dataset"]["vocabularies"]["partner_cyber_none_published"] if label == "Partners" and not has_cyber else ""
+        if tail != want_tail:
+            errors.append(f"{jid} {label}: the muted tail reads {tail!r}, expected {want_tail or 'none'!r}")
+        ids = sorted({a.get("data-source-id") for a in value.select('.member-names .cn' if label == "Members" else '.cn') if a.find_parent(class_="partner-how") is None})
+        if ids != cites:
+            errors.append(f"{jid} {label}: citations {ids}, expected {cites}")
+        if label == "Members":
+            entries = sorted(enumerate(partners_entries(data, institute)), key=lambda pair: (not pair[1].get('cyber_agency'), PARTNER_RELATIONS.index(pair[1]['relation'])))
+            members = [(index, entry) for index, entry in entries if entry['relation'] == 'member']
+            wanted = [row_sources(data, data['institutes'].index(institute), [f'national_partners/entries/{index}/{field}' for field in ('name', 'what')]) for index, _ in members]
+            actual = [sorted({a.get('data-source-id') for a in li.select('.cn')}) for li in value.select('.member-list > li')]
+            if actual != wanted:
+                errors.append(f"{jid} Members: gloss citations {actual}, expected {wanted}")
+        # Groups and names follow first occurrence in priority order; every name keeps its own sources.
+        folded = []
+        fold_cites = []
+        for li in value.select(".partner-how li"):
+            names = []
+            # Citation glue is nested inside the name, so remove only citation text.
+            clone = copy.copy(li)
+            for name in clone.select(".pname"):
+                fold_cites.append(sorted({a.get("data-source-id") for a in name.select(".cn")}))
+                for mark in name.select(".cites"):
+                    mark.decompose()
+                names.append(" ".join(name.get_text().split()).removesuffix(","))  # a list comma sits before the citation
+            # A sentence that carries its own citation is split by the citation glue, which keeps its last word with the marker.
+            folded.append((names, " ".join("".join(how.get_text() for how in clone.select(".phow")).split())))
+        want_fold, want_cites = [], []
+        for line in partner_lines:  # partner_lines_oracle: a group's sentence once, a generic how not at all
+            want_fold.append((line["names"], line["sentence"][:1].lower() + line["sentence"][1:]))
+            want_cites.extend(sorted(set(ids)) for ids in line["ids"])
+        if folded != want_fold:
+            errors.append(f"{jid} {label}: fold-out shows {folded}, expected {want_fold}")
+        if fold_cites != want_cites:
+            errors.append(f"{jid} {label}: fold-out citations {fold_cites}, expected {want_cites}")
+        fold_selector = '.member-details' if label == "Members" else 'details.partner-how'
+        if len(value.select(fold_selector)) != int(bool(hows)):
+            errors.append(f"{jid} {label}: expected {'one fold-out' if hows else 'no fold-out'}")
+        fold = value.select_one(fold_selector)
+        if fold is not None:
+            if label == "Members":
+                if fold.name != 'details' or not fold.select_one(':scope > summary'):
+                    errors.append(f"{jid} Members: card needs one fold with a summary")
+                if fold.select('details'):
+                    errors.append(f"{jid} Members: nested fold")
+                if value.select_one('.member-list').parent != fold or value.select_one('.partner-how') is None or value.select_one('.partner-how').parent != fold:
+                    errors.append(f"{jid} Members: list and how must share one fold")
+            # Both folds share one label that says what is inside (Folds, part 2; owner, 14 Dec 2026): "The N members/partners", or "About <name>" for one.
+            summary = fold.select_one(":scope > summary")
+            count = len(value.select(".member-list > li")) if label == "Members" else len(fold.select(".pname"))
+            want_label = f"About {hows[0][0]}" if count < 2 else f"The {count} {label.lower()}"
+            got_label = " ".join(summary.get_text().split()) if summary else ""
+            if got_label != want_label:
+                errors.append(f"{jid} {label}: fold label reads {got_label!r}, expected {want_label!r}")
+            if any(a.find_parent("li") is None for a in fold.select(".cn")):
+                errors.append(f"{jid} {label}: fold-out citation outside a partner item")
+            if fold.has_attr("open"):  # arrival opens only the fold that holds its target (Folds, part 4)
+                errors.append(f"{jid} {label}: the fold-out must start closed")
+        return errors
+    clone = copy.copy(value)
+    for mark in clone.select(".cites, .vh"):
+        mark.decompose()
+    for aside in clone.select(".value-aside"):  # a block under the value (a head's note line) reads as a separate line
+        aside.insert_before(" ")
+    got = " ".join(clone.get_text().split())
+    ids = sorted(a.get("data-source-id") for a in value.select(".cn"))
+    if text == "NA":
+        if not value.select_one(".missing.na") or got != "\u2013" or "Not applicable" not in value.get_text():
+            errors.append(f"{jid} {label}: not applicable must be the muted dash with Not applicable for screen readers, got {got!r}")
+    elif got != text:
+        errors.append(f"{jid} {label}: shows {got!r}, expected {text!r}")
+    if ids != cites:
+        errors.append(f"{jid} {label}: citations {ids}, expected {cites}")
+    return errors
+
+
 def check_leadership_rows(html, data: dict) -> list[str]:
     """Members, Head, Reports to and Partners: match the data, in order after Form, with the stated words and citations.
 
@@ -10047,8 +10189,6 @@ def check_leadership_rows(html, data: dict) -> list[str]:
         if len(members) != int("Members" in rows) or any(node.find_parent(class_="row") != card.select_one('.row[data-track="4"]') for node in members):
             errors.append(f"{jid}: members must be in Form, with no separate Members row")
         for label in (["Members"] if "Members" in rows else []) + want:
-            text, items, cites, hows, *cut = rows[label]
-            partner_lines = cut[1] if len(cut) > 1 else []
             row = card.select_one(f':scope > .row[data-track="{CARD_TRACKS["Form" if label == "Members" else label]}"]')
             heading = row.select_one(".k")
             if not heading or not heading.get_text(strip=True):
@@ -10056,112 +10196,7 @@ def check_leadership_rows(html, data: dict) -> list[str]:
             value = row.select_one(".v")
             if value is None:
                 continue
-            if label == "Members":
-                value = value.select_one('.members')
-                if value is None:
-                    errors.append(f"{jid}: members must be in Form")
-                    continue
-                if len(items) <= CARD_MEMBERS_INLINE:
-                    errors.extend(inline_member_faults(jid, value, items, hows, data, institute, partner_lines))
-                    continue
-                names = copy.copy(value.select_one('.member-names'))
-                if names:
-                    for mark in names.select('.cites'):
-                        mark.decompose()
-                hidden = cut[0] if cut else 0  # the line shows three, then "and N more" (principle: Folds)
-                line_names = [name for name, _, _ in hows][:len(hows) - hidden] + ([f"and {hidden} more"] if hidden else [])
-                if not names or [" ".join(item.get_text().split()) for item in names.select(':scope > .meta-item')] != line_names:
-                    errors.append(f"{jid} Members: short names differ")
-            reports = institute.get("reports_to") or {}
-            if label == "Reports to" and reports.get("state") == "stated" and reports.get("name_en"):
-                if reports["name"] in value.get_text().replace(reports["name_en"], "") or value.select("[aria-description]:not(abbr.g, .cites *), [tabindex]:not(abbr.g, a, .cites *)"):
-                    errors.append(f"{jid} Reports to: summary text shows the English name alone, with no original on hover")
-            if label in ("Members", "Partners") and not text:
-                # Citation glue can split a name into spans, so retain text within each item and the gaps between items.
-                clone = copy.copy(value.select_one('.member-list') if label == "Members" else value)
-                if clone is None:
-                    errors.append(f"{jid} {label}: itemised list missing")
-                    continue
-                for mark in clone.select(".cites, .partner-how"):
-                    mark.decompose()
-                got = " ".join(" ".join(li.get_text().split()) for li in clone.select('li')) if label == "Members" else " ".join(clone.get_text().split())
-                if got != " ".join(items):
-                    errors.append(f"{jid} {label}: shows {got!r}, expected {' '.join(items)!r}")
-                tail = " ".join("".join(n.get_text() for n in value.select(".partners-none")).split())
-                has_cyber = any(e.get("cyber_agency") for e in partners_entries(data, institute))
-                want_tail = data["dataset"]["vocabularies"]["partner_cyber_none_published"] if label == "Partners" and not has_cyber else ""
-                if tail != want_tail:
-                    errors.append(f"{jid} {label}: the muted tail reads {tail!r}, expected {want_tail or 'none'!r}")
-                ids = sorted({a.get("data-source-id") for a in value.select('.member-names .cn' if label == "Members" else '.cn') if a.find_parent(class_="partner-how") is None})
-                if ids != cites:
-                    errors.append(f"{jid} {label}: citations {ids}, expected {cites}")
-                if label == "Members":
-                    entries = sorted(enumerate(partners_entries(data, institute)), key=lambda pair: (not pair[1].get('cyber_agency'), PARTNER_RELATIONS.index(pair[1]['relation'])))
-                    members = [(index, entry) for index, entry in entries if entry['relation'] == 'member']
-                    wanted = [row_sources(data, data['institutes'].index(institute), [f'national_partners/entries/{index}/{field}' for field in ('name', 'what')]) for index, _ in members]
-                    actual = [sorted({a.get('data-source-id') for a in li.select('.cn')}) for li in value.select('.member-list > li')]
-                    if actual != wanted:
-                        errors.append(f"{jid} Members: gloss citations {actual}, expected {wanted}")
-                # Groups and names follow first occurrence in priority order; every name keeps its own sources.
-                folded = []
-                fold_cites = []
-                for li in value.select(".partner-how li"):
-                    names = []
-                    # Citation glue is nested inside the name, so remove only citation text.
-                    clone = copy.copy(li)
-                    for name in clone.select(".pname"):
-                        fold_cites.append(sorted({a.get("data-source-id") for a in name.select(".cn")}))
-                        for mark in name.select(".cites"):
-                            mark.decompose()
-                        names.append(" ".join(name.get_text().split()).removesuffix(","))  # a list comma sits before the citation
-                    # A sentence that carries its own citation is split by the citation glue, which keeps its last word with the marker.
-                    folded.append((names, " ".join("".join(how.get_text() for how in clone.select(".phow")).split())))
-                want_fold, want_cites = [], []
-                for line in partner_lines:  # partner_lines_oracle: a group's sentence once, a generic how not at all
-                    want_fold.append((line["names"], line["sentence"][:1].lower() + line["sentence"][1:]))
-                    want_cites.extend(sorted(set(ids)) for ids in line["ids"])
-                if folded != want_fold:
-                    errors.append(f"{jid} {label}: fold-out shows {folded}, expected {want_fold}")
-                if fold_cites != want_cites:
-                    errors.append(f"{jid} {label}: fold-out citations {fold_cites}, expected {want_cites}")
-                fold_selector = '.member-details' if label == "Members" else 'details.partner-how'
-                if len(value.select(fold_selector)) != int(bool(hows)):
-                    errors.append(f"{jid} {label}: expected {'one fold-out' if hows else 'no fold-out'}")
-                fold = value.select_one(fold_selector)
-                if fold is not None:
-                    if label == "Members":
-                        if fold.name != 'details' or not fold.select_one(':scope > summary'):
-                            errors.append(f"{jid} Members: card needs one fold with a summary")
-                        if fold.select('details'):
-                            errors.append(f"{jid} Members: nested fold")
-                        if value.select_one('.member-list').parent != fold or value.select_one('.partner-how') is None or value.select_one('.partner-how').parent != fold:
-                            errors.append(f"{jid} Members: list and how must share one fold")
-                    # Both folds share one label that says what is inside (Folds, part 2; owner, 14 Dec 2026): "The N members/partners", or "About <name>" for one.
-                    summary = fold.select_one(":scope > summary")
-                    count = len(value.select(".member-list > li")) if label == "Members" else len(fold.select(".pname"))
-                    want_label = f"About {hows[0][0]}" if count < 2 else f"The {count} {label.lower()}"
-                    got_label = " ".join(summary.get_text().split()) if summary else ""
-                    if got_label != want_label:
-                        errors.append(f"{jid} {label}: fold label reads {got_label!r}, expected {want_label!r}")
-                    if any(a.find_parent("li") is None for a in fold.select(".cn")):
-                        errors.append(f"{jid} {label}: fold-out citation outside a partner item")
-                    if fold.has_attr("open"):  # arrival opens only the fold that holds its target (Folds, part 4)
-                        errors.append(f"{jid} {label}: the fold-out must start closed")
-                continue
-            clone = copy.copy(value)
-            for mark in clone.select(".cites, .vh"):
-                mark.decompose()
-            for aside in clone.select(".value-aside"):  # a block under the value (a head's note line) reads as a separate line
-                aside.insert_before(" ")
-            got = " ".join(clone.get_text().split())
-            ids = sorted(a.get("data-source-id") for a in value.select(".cn"))
-            if text == "NA":
-                if not value.select_one(".missing.na") or got != "\u2013" or "Not applicable" not in value.get_text():
-                    errors.append(f"{jid} {label}: not applicable must be the muted dash with Not applicable for screen readers, got {got!r}")
-            elif got != text:
-                errors.append(f"{jid} {label}: shows {got!r}, expected {text!r}")
-            if ids != cites:
-                errors.append(f"{jid} {label}: citations {ids}, expected {cites}")
+            errors += leadership_value_faults(jid, label, value, rows[label], institute, data)
     return errors
 
 
@@ -17150,6 +17185,210 @@ def body_link_faults(soup, institute: dict | None) -> list[str]:
 # What the state pages' record checks have to test at least once over all pages. A check that finds nothing to test is a
 # fault: a changed class name would otherwise turn it green for good.
 STATE_RECORD_CASES = ("source entry", "folded sources", "citation", "citation end", "archived copy", "source without an archived copy", "re-read line")
+STATE_INSTITUTE_CASES = ("Institute", "Form", "Reports to", "Board", "Partners", "Mandate", "Head", "Not published", "Members", "status qualifier", "status interval",
+                         "not applicable", "partner line", "no cyber agency partner", "qualifier line")
+STATE_KEY_LABELS = ("Institute", "Form", "Reports to", "Board", "Partners", "Mandate", "Head")  # the head's rows in their order; unpublished facts share a last row
+
+
+def expected_state_gaps(institute: dict) -> list[str]:
+    """The facts on an institute that the data holds as not published, in the order a reader gets them (dataset.method/missing-values)."""
+    placed = (institute.get("placement") or {}).get("host_type")
+    unknown = {
+        "Form": institute.get("legal_form") in (None, "unknown") and placed in (None, "unknown") and not institute.get("legal_basis"),
+        "Head": institute["head"]["state"] == "not_published",
+        "Reports to": institute["reports_to"]["state"] == "not_published",
+        "Partners": institute["national_partners"]["state"] == "not_published",
+        "Mandate": not institute.get("mandate"),
+        "Annual budget": not institute["display"].get("budget"),
+        "Staff": not institute["display"].get("staff"),
+    }
+    return [label for label, gap in unknown.items() if gap]
+
+
+HOST_PLACES = {"ministry": "in a ministry", "government_agency": "in a government agency", "public_research_body": "in a public research body",
+               "university": "at a university", "supranational": "in an EU institution"}
+FOUNDING_ACTS = {"law": "law", "decree": "decree", "cabinet_decision": "cabinet decision", "ministerial_act": "ministerial act", "administrative": "administrative act"}
+
+
+def expected_form(institute: dict) -> str:
+    """The Form value from the data: the legal form with its host, then the act that founded the institute or gives its mandate."""
+    form, place = institute.get("legal_form"), HOST_PLACES.get((institute.get("placement") or {}).get("host_type"))
+    kind = FORM_LABELS.get(form, "")
+    if place and form != "university_centre":
+        kind = f"Unit {place}" if form == "unit_in_existing_body" else f"{kind} {place}".strip()
+    if kind and host_short(institute):
+        kind += f" ({host_short(institute)})"
+    parts, basis = [kind or MISSING_TEXT], institute.get("legal_basis")
+    if basis:
+        foreseen, act = basis.get("state") == "foreseen", FOUNDING_ACTS.get(basis["type"])
+        # A law can give the mandate to a body that already exists, so it is not said to have founded the institute.
+        if basis["type"] == "law":
+            parts.append("mandate to be set by law" if foreseen else "mandate set by law")
+        elif act:
+            parts.append(f"{'to be ' if foreseen else ''}set up by {act}")
+        else:
+            parts.append("founding act not yet specified" if foreseen else "no founding act found")
+    text = "; ".join(parts)
+    return text[0].upper() + text[1:]
+
+
+def plain_text(node) -> str:
+    """What a node says without its citation numbers."""
+    return " ".join("".join(t for t in node.find_all(string=True) if not t.find_parent(class_="cites")).split())
+
+
+def qualifier_line_faults(root, tested: Counter) -> list[str]:
+    """Values and qualifiers (principle): a qualifier line ends its value, and no confidence or date is written into the value."""
+    def said(node):
+        node = copy.copy(node)
+        for part in node.select(".cites, .qualifiers, .vh, .small"):
+            part.decompose()
+        return " ".join(node.get_text().split())
+
+    errors = []
+    for line in root.select(".qualifiers"):
+        tested["qualifier line"] += 1
+        holder = line.find_parent(class_=["qualified", "budget-value"]) or line
+        for node in [*line.next_siblings, *(holder.next_siblings if holder is not line else [])]:
+            kept = getattr(node, "attrs", None) is not None and {"cites", "cite-glue", "record-notes", "qualifiers", "activity-kind", "value-aside", "status-note"} & set(node.get("class", []))
+            if not kept and node.get_text().strip():
+                errors.append(f"text follows a qualifier line: {node.get_text().strip()[:40]!r}")
+    for mark in root.select(".conf"):
+        if not mark.find_parent(class_=["qualifiers", "funding-metadata", "fund-context"]):
+            errors.append(f"confidence {mark.get_text()!r} is written into a value")
+    for value in root.select(".value-line, .budget-amount"):
+        if re.search(r"\u00b7|\bconfidence\b|\badvisory\b|\bas of\b", text := said(value)):
+            errors.append(f"a value holds its own qualifier: {text[:60]!r}")
+    return errors
+
+
+def state_partner_faults(soup, institute: dict, rows: dict, planned: bool, data: dict, tested: Counter) -> list[str]:
+    """Domestic partners on a state page: a planned institute's stand in the head, any other's in Partners, one line each with
+    name, what it is, how it works with the institute (partners a source names together share its sentence), and the sources of
+    exactly these; one line where none is a cyber agency."""
+    errors, partners = [], institute["national_partners"]
+    none_found = data["dataset"]["vocabularies"]["partner_cyber_none_published"]
+    due = partners["state"] == "stated" and not any(e.get("cyber_agency") for e in partners["entries"])
+    tested["no cyber agency partner"] += due
+    if (shown := " ".join(soup.get_text().split()).count(none_found)) != int(due):
+        errors.append(f"{none_found!r} stands {shown} times, expected {int(due)}")
+    n = data["institutes"].index(institute)
+    entries = sorted(enumerate(partners_entries(data, institute)), key=lambda pair: (not pair[1].get("cyber_agency"), PARTNER_RELATIONS.index(pair[1]["relation"])))
+    wanted = [] if planned else [(k, e) for k, e in entries if e["relation"] != "member"]
+    lines = soup.select('#partners .partner-line[id^="partner-domestic-"]')
+    if len(lines) != len(wanted):
+        return errors + [f"Partners has {len(lines)} domestic partners, expected {len(wanted)}"]
+    label = lambda e: e.get("acronym") or e.get("name_en") or e["name"]  # noqa: E731
+    shared = {eid: group for group in partners.get("groups", []) for eid in group["entry_ids"]}
+    pointers = lambda k, fields: [f"national_partners/entries/{k}/{field}" for field in fields]  # noqa: E731
+    for line, (k, entry) in zip(lines, wanted):
+        tested["partner line"] += 1
+        full, group = entry.get("name_en") or entry["name"], shared.get(entry["id"])
+        want = [full + (f" ({label(entry)})" if label(entry) != full else "") + f", {entry['what']}"]
+        fields, planned_entry = pointers(k, ("name", "what", "relation")), entry["relation"] == "planned"
+        if group:
+            peers = [(n_, e) for n_, e in wanted if e["id"] in group["entry_ids"]]
+            names = [label(e) for _, e in peers]
+            want.append((", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]) + f" {group['how'][0].lower()}{group['how'][1:]}")
+            fields += [pointer for n_, _ in peers for pointer in pointers(n_, ("how",))]
+        else:
+            fields += pointers(k, ("how",))
+            want += [] if entry.get("how_generic") else [entry["how"]]
+        want[-1] += " Planned" if planned_entry and len(want) > 1 else " planned" if planned_entry else ""
+        # An agreement with the same body joins its line, after the data's own sentence (checked with the agreements).
+        said = line.find_all("p", recursive=False)
+        own, later = said[:len(want)], said[len(want):]
+        if (got := [plain_text(p) for p in own]) != want:
+            errors.append(f"a partner line reads {got}, expected {want}")
+        agreed = [a["scope"] for a in institute.get("agreements", []) if a.get("scope")]
+        errors += [f"partner {full!r} has a line the data does not: {plain_text(p)[:60]!r}" for p in later if not any(text in plain_text(p) for text in agreed)]
+        cited = {a["data-source-id"] for p in own for a in p.select("a.cn")}
+        if cited != (due_sources := set(row_sources(data, n, fields))):
+            errors.append(f"partner {full!r} cites {sorted(cited)}, its record {sorted(due_sources)}")
+    return errors
+
+
+def state_key_faults(soup, record: dict, institute: dict | None, leadership: dict, data: dict, tested: Counter) -> list[str]:
+    """A state page's head against the data: which facts stand there and in which order, each with its text and sources; what is
+    not published shares the last row, what does not apply is left out (owner, 13 and 18 Dec 2026)."""
+    rows = soup.select(".state-head .state-key > .row")
+    status = soup.select_one(".state-head > .state-status")
+    errors = qualifier_line_faults(soup.select_one(".state-head"), tested) + grade_term_faults(soup)
+    errors += [f"marker {mark.get_text()!r} has no definition" for mark in soup.select("abbr.conf") if not tip_of(mark)]
+    wanted_status = expected_status_qualifiers(record)
+    tested["status qualifier"] += len(wanted_status)
+    since, _, counted = expected_intervals(record, institute, data["dataset"]["as_of"])
+    said = [plain_text(item) for item in status.select(".qualifiers .meta-item")] if status else []
+    if said != (due := [*wanted_status, *([since] if since else [])]):
+        errors.append(f"the status is qualified by {said}, expected {due}")
+    bare = lambda text: re.sub(r"[\s\u00b7;]+", "", text)  # noqa: E731
+    if status and bare("".join(plain_text(line) for line in status.select(".qualifiers"))) != bare("".join(said)):
+        errors.append("the status is qualified by text outside its qualifiers")
+    tested["status interval"] += bool(since and ", " in since)
+    errors += status_interval_faults(status, record, since, counted)
+    if record["status"] != "none_identified" and status:
+        cited = {a["data-source-id"] for a in status.select("a.cn")}
+        if not since and cited != set(citation_fields(record, ["since"])):
+            errors.append(f"the status cites {sorted(cited)}, not the sources of its date")
+    if institute is None:
+        return errors + (["key facts without an institute"] if rows else [])
+    planned, gaps, expected = record["status"] != "established", expected_state_gaps(institute), leadership[institute["id"]]
+    present = {"Institute", *(label for label, field in (("Mandate", "mandate"), ("Board", "board")) if institute.get(field)), *([] if "Form" in gaps else ["Form"])}
+    present |= {label for label in ("Reports to", "Head") if institute[{"Reports to": "reports_to", "Head": "head"}[label]]["state"] == "stated"}
+    if planned and "Partners" in expected and institute["national_partners"]["state"] == "stated":
+        present.add("Partners")
+    want = [label for label in STATE_KEY_LABELS if label in present] + (["Not published"] if gaps else [])
+    if (got := [row.get("data-row") for row in rows]) != want:
+        errors.append(f"the head's rows are {got}, expected {want}")
+    tested["not applicable"] += any(institute[field]["state"] == "not_applicable" for field in ("head", "reports_to", "national_partners"))
+    for row in rows:
+        label, heading, value = row.get("data-row"), row.select_one(":scope > .k"), row.select_one(":scope > .v")
+        if not heading or not heading.get_text(strip=True) or not value or not value.get_text(strip=True):
+            errors.append(f"{label}: a label or its value is empty")
+            continue
+        tested[label] += 1
+        if label == "Not published":
+            if (said := value.get_text().split("; ")) != gaps:
+                errors.append(f"the Not published row names {said}, the data {gaps}")
+            continue
+        if value.get_text().strip() == MISSING_TEXT:
+            errors.append(f"{label} reads Not published in a row of its own")
+        if not value.select_one(".cites a.cn") and not (label == "Institute" and value.select_one("a[href^='http']")):
+            errors.append(f"{label} has no source")
+        if label == "Institute":
+            # A state's own page has no country to add; it gives the short form that the other pages use (principle: Naming).
+            short = institute["short_name"]
+            errors += institute_name_faults(value, institute["name"] + (f" ({short})" if short != institute["name"] else ""), institute.get("name_local"))
+        elif label == "Board":
+            board = institute["board"]
+            if (text := plain_text(value)) != ("" if board["name"] in board["text"] else board["name"] + ": ") + board["text"]:
+                errors.append(f"Board reads {text[:60]!r}, not the data's text")
+            if {a["data-source-id"] for a in value.select("a.cn")} != set(citation_fields(board, ["name", "text"])):
+                errors.append("Board does not cite the sources of its name and text")
+        elif label == "Form":
+            said = copy.copy(value)
+            for node in said.select(".members"):  # checked with the members
+                node.decompose()
+            if (text := plain_text(said)) != (due := expected_form(institute)):
+                errors.append(f"Form reads {text!r}, expected {due!r}")
+            if {a["data-source-id"] for a in said.select("a.cn")} != set(citation_fields(institute, ["form"])):
+                errors.append("Form does not cite the sources of the form")
+        elif label == "Mandate":
+            field = "mandate_short" if institute.get("mandate_short") else "mandate"
+            word = "" if not planned else " " + STATUS_LABELS[record["status"]].lower()
+            if (text := plain_text(value)) != institute[field] + word:
+                errors.append(f"Mandate reads {text[:60]!r}, not the data's text")
+            if {a["data-source-id"] for a in value.select("a.cn")} != set(citation_fields(institute, [field])):
+                errors.append("Mandate does not cite the sources of its text")
+        elif label in expected:
+            errors += leadership_value_faults(record["id"], label, value, expected[label], institute, data)
+    members = soup.select(".state-key .members")
+    if len(members) != int("Members" in expected) or any(node.find_parent(class_="row").get("data-row") != "Form" for node in members):
+        errors.append("members stand in Form, exactly where the data has them")
+    elif members:
+        tested["Members"] += 1
+        errors += leadership_value_faults(record["id"], "Members", members[0].find_parent(class_="v"), expected["Members"], institute, data)
+    return errors + state_partner_faults(soup, institute, expected, planned, data, tested)
 
 
 def state_source_faults(soup, record: dict, institute: dict | None, data: dict, tested: Counter) -> list[str]:
@@ -17197,6 +17436,22 @@ def state_source_faults(soup, record: dict, institute: dict | None, data: dict, 
     return errors + check_citation_ends(soup, ".authority-roles, .fn-access", tested)
 
 
+def check_state_records(dist: Path, data: dict) -> list[str]:
+    """What every state page says about its state, against the data; check_state_pages has the frame around it, and reports a
+    page that is missing."""
+    errors, tested = [], Counter()
+    leadership, institutes = expected_leadership(data), {i["id"]: i for i in data["institutes"]}
+    for record in data["jurisdictions"]:
+        path = dist / state_page(record["id"])
+        if not path.is_file():
+            continue
+        soup, institute = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser"), institutes.get(record.get("institute_id"))
+        faults = page_text_faults(soup) + state_source_faults(soup, record, institute, data, tested)
+        faults += state_key_faults(soup, record, institute, leadership, data, tested)
+        errors += [f"{state_page(record['id'])}: {fault}" for fault in faults]
+    return errors + [f"state pages: no {case} was tested on any page" for case in (*STATE_RECORD_CASES, *STATE_INSTITUTE_CASES) if not tested[case]]
+
+
 def check_state_pages(dist: Path, data: dict) -> list[str]:
     """Every published jurisdiction has a complete, linked static page, within its byte budget."""
     dist = dist.resolve()
@@ -17241,7 +17496,6 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         ElementTree.parse(dist / "sitemap.xml")  # which pages it names: state_page_listing_errors
     except (OSError, ElementTree.ParseError):
         errors.append("sitemap.xml: missing or invalid sitemap")
-    tested: Counter = Counter()
     for name, record in expected.items():
         path = dist / name
         if not path.is_file():
@@ -17259,8 +17513,6 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         # The Functions table (owner, 16 and 17 Dec 2026, item 37): the institute's column head names it with its derived status; every row has one cell per head, each naming its column for screen readers, and a
         # row's line holds nothing interactive.
         institute = next((i for i in data.get("institutes", []) if i["id"] == record.get("institute_id")), None)
-        for fault in page_text_faults(soup) + state_source_faults(soup, record, institute, data, tested):
-            problem(fault)
         office = next((i for i in data.get("institutes", []) if i["jurisdiction_id"] == "EU"), None)
         if institute:
             short = institute.get("short_name") or institute["name"]
@@ -17383,6 +17635,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         else:
             # The status closes the name: its mark as the full stop, its word for a screen reader.
             said, marks = headings[0].select(":scope > .vh"), headings[0].select(":scope > .sw")
+            if len(marks) == 1 and f"st-{record['status']}" not in marks[0].get("class", []):
+                problem(f"the h1's mark is not the status {record['status']}'s")
             if len(marks) != 1 or [node.get_text(strip=True) for node in said] != [": " + label] or headings[0].get_text(strip=True) != record["name"] + ": " + label:
                 problem(f"expected the h1 to end with the status mark and say {label!r}")
             lines = soup.select("header .state-head > .state-status")
@@ -17507,7 +17761,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if gzip_size(path) > STATE_PAGE_GZIP_BUDGET:
             problem(f"{gzip_size(path)} bytes gzip, over its budget of {STATE_PAGE_GZIP_BUDGET}")
         errors.extend(page_errors[:5])
-    return errors + [f"state pages: no {case} was tested on any page" for case in STATE_RECORD_CASES if data["sources"] and not tested[case]]
+    return errors
 
 
 def check_launch_assets(dist: Path) -> list[str]:
@@ -17656,7 +17910,7 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
             return write_shard(chrome, dist, data, shard, results, jobs, quarantine)
         skip_static = skip_static or merge_only
         html, base_url = ("", None) if skip_static else render(chrome, dist)
-        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_finding_repeats(html, data) + check_parliament_steps(html, data) + check_launch_assets(dist) + check_publications_page(dist, data) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
+        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_finding_repeats(html, data) + check_parliament_steps(html, data) + check_launch_assets(dist) + check_publications_page(dist, data) + check_state_pages(dist, data) + check_state_records(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
         if not errors and not static_only:
             errors.extend(check_merged(dist, data, merge, timings) if merge else check_browser(chrome, dist, data, screenshots, jobs, timings, only, quarantine, job_limit(deadline)))
     except JobsNotRun:
