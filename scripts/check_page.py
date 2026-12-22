@@ -16722,6 +16722,9 @@ def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
         return faults + (["coverage lead missing above the coverage table"] if not record.get("institute_id") else [])
     working = [c for c in cells if any(b["basis"] != "mandate" for b in c["bodies"])]  # reported work reads and counts as active, assigned too or not
     want_assigned = sum(bool(c["bodies"]) for c in cells) - len(working)
+    # In the table's order: the groups as the vocabulary first names them, its own order within each.
+    groups = list(dict.fromkeys(v.get("group") for v in vocab.values()))
+    working.sort(key=lambda c: groups.index(vocab[c["code"]].get("group")) if c["code"] in vocab else len(groups))
     want_active = [vocab.get(c["code"], {}).get("label", c["code"]) for c in working]
     want_none = sum(not c["bodies"] for c in cells)
     text = " ".join(lead.get_text().split())
