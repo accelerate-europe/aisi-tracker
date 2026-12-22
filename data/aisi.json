@@ -9617,6 +9617,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English, French, Dutch and German, with the economy ministry's press release listing (newest 4 November). No qualifying item was found. The undated implementation timetable of the telecoms regulator BIPT was read and not taken as a new national designation. The final Belgian designation remains to be followed up. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-22",
+            "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -9670,6 +9674,22 @@
             "fields": [
               "functions"
             ]
+          },
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "fr",
+              "nl",
+              "en"
+            ],
+            "places": [
+              "the federal and regional authorities' sites",
+              "the advisory councils' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -9684,7 +9704,11 @@
         "be-bosa-ai-page",
         "be-apd-ai-brochure-2024",
         "be-fpseco-ai-act-guide-2026",
-        "be-vl-media-decree-2026"
+        "be-vl-media-decree-2026",
+        "be-cse-ai-labour-2026",
+        "be-cce-ai-opinion-2026",
+        "be-iefh-ai-recruitment-2026",
+        "be-hrw-ai-report-2026"
       ],
       "region": {
         "id": "150",
@@ -9741,7 +9765,7 @@
         }
       ],
       "function_coverage": {
-        "date": "2026-12-15",
+        "date": "2026-12-22",
         "cells": [
           {
             "code": "model_testing",
@@ -9752,13 +9776,13 @@
           {
             "code": "evaluation_methods",
             "bodies": [],
-            "searched": "The national AI strategy and convergence plan; the agencies' AI pages; searches for national AI test methods and benchmarks.",
+            "searched": "The national AI strategy and convergence plan; the AI4Belgium assessment tool's page and a European Commission factsheet on it; the agencies' AI pages; searches for national AI test methods and benchmarks.",
             "source_ids": []
           },
           {
             "code": "research",
             "bodies": [],
-            "searched": "The national AI strategy and convergence plan; searches for national AI risk research.",
+            "searched": "The national AI strategy and convergence plan; the Belgian Science Policy Office's project list; the equality institute's 2026 recommendations on AI in recruitment; searches for national AI risk research.",
             "source_ids": []
           },
           {
@@ -9778,11 +9802,20 @@
                 "name_en": "FPS Economy, SMEs, Self-employed and Energy",
                 "short": "FPS Economy",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-7782237d568f5ebebcc5de397d0c9c47",
+                "name": "Institut pour l'égalité des femmes et des hommes",
+                "name_en": "Institute for the Equality of Women and Men",
+                "short": "IEFH",
+                "website": "https://igvm-iefh.belgium.be/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
               "be-apd-ai-brochure-2024",
-              "be-fpseco-ai-act-guide-2026"
+              "be-fpseco-ai-act-guide-2026",
+              "be-iefh-ai-recruitment-2026"
             ]
           },
           {
@@ -9829,13 +9862,13 @@
           {
             "code": "risk_monitoring",
             "bodies": [],
-            "searched": "The national AI strategy; the agencies' AI pages and reports; searches for national AI risk or capability monitoring.",
+            "searched": "The national AI strategy; the agencies' AI pages and reports; the Central Economic Council's reports; searches for national AI risk or capability monitoring.",
             "source_ids": []
           },
           {
             "code": "foresight",
             "bodies": [],
-            "searched": "The national AI strategy; searches for national AI forecasts and scenarios.",
+            "searched": "The national AI strategy; the High Council for Employment's 2026 report on AI; searches for national AI forecasts and scenarios.",
             "source_ids": []
           },
           {
@@ -9853,11 +9886,39 @@
                 "name_en": "FPS Policy and Support",
                 "short": "FPS BOSA",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-307aad44a2a958008d56819be86093d4",
+                "name": "Institut pour l'égalité des femmes et des hommes",
+                "name_en": "Institute for the Equality of Women and Men",
+                "short": "IEFH",
+                "website": "https://igvm-iefh.belgium.be/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-c22821ddac8a5fac837d14aa4d378953",
+                "name": "Conseil supérieur de l'emploi",
+                "name_en": "High Council for Employment",
+                "short": "CSE",
+                "website": "https://cse-hrw.be/",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-a704619e9ecd536e9e8694d86d5093fb",
+                "name": "Conseil central de l'économie",
+                "name_en": "Central Economic Council",
+                "short": "CCE",
+                "website": "https://www.ccecrb.fgov.be/",
+                "basis": "activity"
               }
             ],
             "source_ids": [
               "be-rd-ai-steering-committee-2024",
-              "be-bosa-ai-page"
+              "be-bosa-ai-page",
+              "be-iefh-ai-recruitment-2026",
+              "be-cse-ai-labour-2026",
+              "be-hrw-ai-report-2026",
+              "be-cce-ai-opinion-2026"
             ]
           },
           {
@@ -174142,6 +174203,206 @@
               "text": "der er behov for politisk handling for at øge udbredelsen af kunstig intelligens",
               "kind": "definition",
               "gloss": "political action is needed to increase the uptake of artificial intelligence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "be-iefh-ai-recruitment-2026",
+      "url": "https://orbi.uliege.be/bitstream/2268/340902/2/IEFH%20ULiege%20UHasselt%20-%20Recrutement%20et%20s%c3%a9lection%20%c3%a0%20l%27%c3%a8re%20de%20l%27IA%20-%20Recommandations.pdf",
+      "title": "Recrutement et sélection à l'ère de l'IA: recommandations",
+      "title_en": "Recruitment and selection in the age of AI: recommendations",
+      "publisher": "Institut pour l'égalité des femmes et des hommes",
+      "type": "primary",
+      "published": "2026-02",
+      "language": "fr",
+      "origin": "BE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:18Z",
+        "sha256": "b1f7047c50ae922000a36a9edd038b812acd5e7e44f27c5af1f6885a0e1774d4",
+        "text_sha256": "4240df7c32eeb6d3460a33b6a521c7eea894ef45dbba6a0c3ebea3dc02a11abf",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "En ce qui concerne les organisations qui développent des systèmes d’IA, une politique en matière d’IA devrait consister à toujours appliquer le principe « Equality by Design »",
+          "gloss": "For organisations that develop AI systems, an AI policy should consist of always applying the principle of 'Equality by Design'",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-7782237d568f5ebebcc5de397d0c9c47"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Le présent document rassemble les recommandations prioritaires pour l’Institut",
+              "kind": "definition",
+              "gloss": "This document brings together the Institute's priority recommendations"
+            }
+          ]
+        },
+        {
+          "text": "Les recommandations s’adressent à différents groupes-cibles : les décideur·se·s politiques, les partenaires sociaux",
+          "gloss": "The recommendations are addressed to different target groups: policymakers, the social partners",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-307aad44a2a958008d56819be86093d4"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Évaluer le cadre réglementaire belge",
+              "kind": "definition",
+              "gloss": "[Recommendation:] Assess the Belgian regulatory framework"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "be-cse-ai-labour-2026",
+      "url": "https://cse-hrw.be/sites/default/files/content/download/files/2026_cse_ia_communique_presse.pdf",
+      "title": "Les entreprises belges parmi les leaders de l’IA, mais le manque de compétences freine une adoption plus large",
+      "title_en": "Belgian companies among the leaders in AI, but a lack of skills slows wider adoption",
+      "publisher": "Conseil supérieur de l'emploi",
+      "type": "primary",
+      "published": "2026-02-11",
+      "language": "fr",
+      "origin": "BE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:20Z",
+        "sha256": "9f9ad19663b330364118fe8779dc142b01cc5bb6c01b974a8a419df8651b42d2",
+        "text_sha256": "95fe5a23ae5c9b45a5ef79800130b61a007324229083b0324f8155a84a8743f2",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Le Conseil formule des recommandations concrètes pour utiliser l’IA de manière ciblée afin d’améliorer l’efficacité du marché du travail, développer une stratégie de compétences en IA et ancrer un usage responsable de l’IA dans l’ensemble de l’économie.",
+          "gloss": "The Council makes concrete recommendations for using AI in a targeted way to make the labour market more efficient, developing a strategy for AI skills and anchoring responsible use of AI in the whole economy.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-c22821ddac8a5fac837d14aa4d378953"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "verstrekt informatie en advies aan de federale regering",
+              "kind": "definition",
+              "gloss": "provides information and advice to the federal government",
+              "source_id": "be-hrw-ai-report-2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "be-hrw-ai-report-2026",
+      "url": "https://hrw.belgie.be/sites/default/files/content/download/files/2026_hrw_ai_verslag.pdf",
+      "title": "Artificiële intelligentie op de Belgische arbeidsmarkt",
+      "title_en": "Artificial intelligence on the Belgian labour market",
+      "publisher": "Hoge Raad voor de Werkgelegenheid",
+      "type": "primary",
+      "published": "2026-02",
+      "language": "nl",
+      "origin": "BE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:22Z",
+        "sha256": "e07ed50932c90e7324fd6eeecf49fa652dfbd7c6506b89f620d29845147d93e6",
+        "text_sha256": "78b97a4af878a589acbb68d858cee6c49613eb3a111c80f33e3e562ca415fab5",
+        "text_scheme": 1
+      },
+      "excerpts": []
+    },
+    {
+      "id": "be-cce-ai-opinion-2026",
+      "url": "https://www.ccecrb.fgov.be/dpics/fichiers/2026-07-27-02-12-50_doc262000fr.pdf",
+      "title": "Contribution du CCE à la consultation Building block « Économie des données »",
+      "title_en": "Contribution of the Central Economic Council to the consultation on the 'data economy' building block",
+      "publisher": "Conseil central de l'économie",
+      "type": "primary",
+      "published": "2026-07-27",
+      "language": "fr",
+      "origin": "BE",
+      "accessed": "2026-12-22",
+      "snapshot": {
+        "retrieved": "2026-12-22T06:10:23Z",
+        "sha256": "649c99e31a81e9d867e974a84cac8decfbcfeb6d6f60ef94fe09cb1ef2742cf2",
+        "text_sha256": "c4f2727562ed2dbb5660bacdd68f9d93786f2e7313c69ce1964cf38254b6774c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "les membres du CCE formulent une série de recommandations visant à encourager une adoption responsable et inclusive de l'IA.",
+          "gloss": "the members of the Central Economic Council make a series of recommendations to encourage a responsible and inclusive adoption of AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-a704619e9ecd536e9e8694d86d5093fb"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Les membres saluent la consultation lancée par le SPF Économie",
+              "kind": "definition",
+              "gloss": "[The opinion answers a government consultation:] The members welcome the consultation launched by the Federal Public Service Economy"
             }
           ]
         }
