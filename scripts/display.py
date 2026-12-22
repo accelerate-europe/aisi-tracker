@@ -18,18 +18,20 @@ else:
 
 if __package__:  # one home for the rule heading: method.html headings and the page's "Full rules on" links
     from .method_copy import rule_label
-    from .summaries import BASIS_WORDS, ROLE_WORDS, card_date
+    from .summaries import BASIS_WORDS, ROLE_WORDS, card_date, language_words
 else:
     from method_copy import rule_label
-    from summaries import BASIS_WORDS, ROLE_WORDS, card_date
+    from summaries import BASIS_WORDS, ROLE_WORDS, card_date, language_words
 
 if __package__:
     from .agent_files import credits, state_page, state_pages_listed
+    from .claim_checks import state_reported
     from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from .row_checks import row_display
     from . import summaries
 else:
     from agent_files import credits, state_page, state_pages_listed
+    from claim_checks import state_reported
     from published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from row_checks import row_display
     import summaries  # type: ignore[no-redef]
@@ -1279,10 +1281,11 @@ def dated_lines(lines, union, *, newest_first=False):
 AGREEMENT_GROUPS = {"government": "countries", "institute": "countries", "developer": "developers"}  # any other counterparty: "others"
 
 
-def agreement_partners(institute, pairs):
+def agreement_partners(institute, pairs, published=None):
     """An institute's agreements by partner, in the groups of its state's page: a state (named through the registered pair of
     both sides' records), an AI developer or another organisation. Partners and their lines run newest first, undated
-    last; ties by name, then record ID."""
+    last; ties by name, then record ID. An agreement whose own date no source gives has `latest`, the date by which its
+    state was reached (state_reported; published: source ID to date)."""
     groups = {}
     for record in institute.get("agreements", []):
         group = AGREEMENT_GROUPS.get(record["counterparty_type"], "others")
@@ -1294,7 +1297,8 @@ def agreement_partners(institute, pairs):
         # under Countries; a developer or organisation is the group's name already.
         groups.setdefault(group, {}).setdefault(name, []).append(
             {"id": record["id"], "with": record["counterparty"] if record["counterparty"] != name else "",
-             "text": record.get("scope") or record.get("news") or "", "state": record["state"], "date": record.get("date") or "", "cited": cited})
+             "text": record.get("scope") or record.get("news") or "", "state": record["state"], "date": record.get("date") or "",
+             **({} if record.get("date") else {"latest": state_reported(record, published or {}) or ""}), "cited": cited})
     out = {}
     for group, partners in groups.items():
         rows = [{"name": name, "lines": sorted(sorted(lines, key=lambda line: line["id"]), key=lambda line: line["date"], reverse=True)} for name, lines in partners.items()]
@@ -1307,7 +1311,8 @@ def state_page_lists(published):
     (recent_developments without its row limit; a line shared by two states is a group under each) and every credited
     output (publication_rows without the Publications fold), each newest first, in the shapes the page's own lists use;
     the institute's agreements by partner; the state's set-up steps and the next dated step; its national framework
-    lines outside the EU; and the institute's dated links with the EU AI Office, newest first. An agreement stands under Partners and networks only, so the
+    lines outside the EU; the institute's dated links with the EU AI Office, newest first; and the
+    languages searched for a state without an institute (Method, None identified entries). An agreement stands under Partners and networks only, so the
     Developments groups leave it out (owner, 15 Dec 2026).
     The build hands them to the state-page render (scripts/prerender.py); they are no part of the downloads."""
     dataset = published.get("dataset", {})
@@ -1320,6 +1325,8 @@ def state_page_lists(published):
         return lists.setdefault(jurisdiction, {"developments": [], "publications": [], "partners": {}, "steps": []})
 
     for jurisdiction in published.get("jurisdictions", []):
+        if not jurisdiction.get("institute_id") and (searches := jurisdiction.get("check", {}).get("searches")):
+            of(jurisdiction["id"])["search_languages"] = language_words([s["language"] for s in searches])
         if steps := setup_steps(jurisdiction, union, [i for i in published.get("institutes", []) if i["jurisdiction_id"] == jurisdiction["id"]]):
             of(jurisdiction["id"])["steps"] = steps
         if "next_step" in jurisdiction:
@@ -1362,8 +1369,9 @@ def state_page_lists(published):
                 other = next((iid for iid, _ in parties if iid != party[0]), None)
                 if other in institutes:
                     pairs[party] = names[institutes[other]]
+    dates = {source["id"]: source.get("published") for source in published.get("sources", [])}
     for institute in published.get("institutes", []):
-        if partners := agreement_partners(institute, pairs):
+        if partners := agreement_partners(institute, pairs, dates):
             of(institute["jurisdiction_id"])["partners"] = partners
     return lists
 

@@ -199,8 +199,10 @@ def language_words(codes: list[str]) -> str:
 
 
 def notes_text(record: dict) -> str:
-    """How we checked: the full check, then searches newest first (ties in authored order), every date in the card format.
-    The next check is never said to the reader. The page shows the first three paragraphs and folds only the earlier searches."""
+    """How we checked: the full check, then every search since in one sentence under one date, the latest.
+    Each part keeps its own places, languages and topics, so no place reads as searched for more than it was; searches in the
+    same languages for the same topics share a part. Parts run newest search first, ties in authored order. The next check is never said to the reader;
+    each search keeps its own entry in check.passes."""
     check_language_names(record)
     check = record.get("check", {})
     paragraphs = []
@@ -213,10 +215,15 @@ def notes_text(record: dict) -> str:
         paragraphs.append(line + ".")
     elif check.get("method") == "broad_search":
         paragraphs.append(f"Multi-state search: by {card_date(last)}.")
-    for entry in sorted(check.get("passes", []), key=lambda entry: entry["date"], reverse=True):
-        if entry["date"] > last:
-            paragraphs.append(f"On {card_date(entry['date'])} we searched {words(entry['places'])} in "
-                              f"{language_words(entry['languages'])}, for information on {words([CHECK_TOPICS[key] for key in entry['fields']])}.")
+    if later := sorted((entry for entry in check.get("passes", []) if entry["date"] > last), key=lambda entry: entry["date"], reverse=True):
+        parts: dict[tuple, list[str]] = {}
+        for entry in later:
+            parts.setdefault((tuple(entry["languages"]), tuple(entry["fields"])), []).extend(entry["places"])
+        dates = list(dict.fromkeys(entry["date"] for entry in later))
+        when = f"On {card_date(dates[0])} we" if len(dates) == 1 else f"By {card_date(dates[0])} we had"
+        said = [f"{words(list(dict.fromkeys(places)))} in {language_words(list(languages))}, for information on "
+                f"{words(list(dict.fromkeys(CHECK_TOPICS[key] for key in fields)))}" for (languages, fields), places in parts.items()]
+        paragraphs.append(f"{when} searched {'; '.join(said)}.")
     return "\n\n".join(paragraphs)
 
 

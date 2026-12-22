@@ -111,6 +111,7 @@ def flagged(dataset):
         "developer_agreements": [
             {
                 "id": "agreement-x",
+                "provides": "access",
                 "agreement_id": "test-agreement",
                 "epoch_model": "Model X",
                 "epoch_source_id": "gb-epoch",
@@ -141,6 +142,7 @@ def flagged(dataset):
         "gb-source",
         "Under the agreement Dev A gives the Synthetic institute access to its models.",
         f"{MA}/developer_agreements/0/agreement_id",
+        f"{MA}/developer_agreements/0/provides",
     )
     bind(
         d,

@@ -60,13 +60,14 @@ STATE_STYLE = """
 .state-section :is(p, li, h3, blockquote, .original, .small, .running-text, .development-label, .quote-text, .body-name, .fn-row, .partner-lines, .publication-rule), .state-section .row > .v { max-width: none; }
 .state-section > :not(h2, .state-part), .state-part > :not(table, .partner-chips, .state-functions), .state-functions > :not(.fn-fold-table) { max-width: var(--text-edge); } /* after the fill rule, which it outranks or ties */
 /* The Functions fold table (owner, 16 and 17 Dec 2026, item 37): one grid per group, the function's name then one fixed track per
-   column and the fold mark's; a row's evidence opens full width under it. Phones show marks only, with the column key above. */
+   column and the fold mark's; a row's evidence opens full width under it. Every width shows each mark with its word under its column's
+   head; on phones a table of several columns gives the function's name a line of its own, so the words keep their room. */
 .fn-fold-table { --fn-cell: 8rem; margin-bottom: var(--sp-5); }
 .fn-fold-head, .fn-fold-line { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--fn-cols), var(--fn-cell)) var(--fold-box); column-gap: var(--sp-3); align-items: first baseline; }
 .fn-fold-head { font: var(--type-meta); color: var(--muted); padding-bottom: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
 /* Its head row stays under the section row while the group is in view and leaves with it, so a mark never loses its column's name
    (owner, 16 Dec 2026, item 23); a jump or focus inside lands below it. */
-.fn-fold-head { position: sticky; top: var(--reading-top); z-index: 3; background: var(--ground); box-shadow: calc(-1 * var(--sp-2)) 0 var(--ground), var(--sp-2) 0 var(--ground); } /* as wide as an opened row, which passes under it */
+.fn-fold-head { position: sticky; top: var(--reading-top); z-index: 3; background: var(--ground); }
 :root[data-js] .state-page { --reading-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height))); } /* under the section row too, which sticks only with the script */
 .fn-fold-table { --fn-heads: var(--reading-head-height, calc(var(--size-meta) * var(--leading-meta) + var(--sp-2))); }
 .fn-fold-body :is([id], a, button, summary, [tabindex]) { scroll-margin-top: calc(var(--reading-top) + var(--fn-heads) + var(--reading-head-height, var(--control)) + var(--sp-2)); }
@@ -79,27 +80,25 @@ STATE_STYLE = """
 @media (hover: hover) { .fn-fold > summary > .fn-fold-name:hover { text-decoration: underline dotted; text-underline-offset: .2em; } .fn-definition { display: none; } }
 .fn-definition { margin: 0 0 var(--sp-3); }
 .fn-fold-cell .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
-/* An opened row is its panel's head (Disclosure): one ground and one bar, reaching a step past the text on both sides so the row's
-   words keep their place; it sticks under the column heads until its panel ends. */
-.fn-fold[open] > * { margin-inline: calc(-1 * var(--sp-2)); padding-inline: var(--sp-2); }
+/* An opened row is its panel's head (Disclosure): one ground and one bar, as wide as the table's rules. Every row keeps the panel's
+   inset, open or closed, so its words keep their place; it sticks under the column heads until its panel ends. */
+.fn-fold-head, .fn-fold-line, .fn-fold-body { padding-inline: var(--sp-2); }
 .fn-fold[open] > summary { position: sticky; top: calc(var(--reading-top) + var(--fn-heads, 0px)); z-index: 2; border-bottom: 0; padding-bottom: calc(var(--sp-2) + var(--rule)); }
 .fn-fold-body { padding-bottom: var(--sp-2); }
-.fn-col-key, .fn-fold-cell > .fn-uncoded { display: none; }
+.fn-fold-cell > .fn-uncoded { display: none; } /* the cell's word says it */
 .fn-uncoded { display: inline-block; width: var(--sp-3); margin-inline-end: var(--sp-1); color: var(--muted); } /* an uncoded cell's dash, the width of a mark */
 .fn-body-line { display: grid; grid-template-columns: var(--fn-mark) minmax(0, 1fr); column-gap: var(--sp-1); align-items: first baseline; } /* the mark hangs: a wrapped name lines up past it */
 .fn-body-tail { white-space: nowrap; } /* its space cannot break, so the qualifier and its dot stay with the name's last word and its citations: the dot never starts a line */
 @media (width <= 640px) {
   .state-page .card .row:has(> .v > ul) { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-1); } /* a list takes the full width under its label */
-  .fn-multi { --fn-cell: var(--sp-5); }
-  .fn-multi > .fn-fold-head { display: none; }
-  .fn-multi .fn-fold-cell > .fn-uncoded { display: inline-block; }
-  .fn-multi .fn-fold-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* the word stays for screen readers */
-  .fn-col-key { display: block; margin: 0 0 var(--sp-3); }
-  .fn-key-item { white-space: nowrap; margin-inline-end: var(--sp-3); }
-  .fn-key-item .fn-mark { margin-inline-end: var(--sp-1); }
+  .fn-multi :is(.fn-fold-head, .fn-fold-line) { grid-template-columns: repeat(var(--fn-cols), minmax(0, 1fr)) var(--fold-box); }
+  .fn-multi > .fn-fold-head > :first-child { display: none; } /* the name's empty head */
+  .fn-multi .fn-fold-name { grid-column: 1 / -2; }
+  .fn-multi .fn-fold-cell { grid-row: 2; }
+  .fn-multi > .fn-fold > summary::after { grid-area: 1 / -2; }
 }
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
-.state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop: its bottom on the baseline, a period's gap after the last letter */
+.state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: .09em; } /* the status mark follows the name by a period's gap, its centre at half the x-height, so it reads as the name's mark and not as a full stop */
 .state-page .state-name > .sw :is(.status-fill, .status-ring, .status-none, .status-level) { stroke-width: .05em; } /* the stroke scales with the heading; radius 42 of 50 keeps the outer edge inside the box at every width */
 .state-page .state-name > .sw .status-none-ground { stroke-width: .12em; }
 .state-page .funding-native, .state-page .funding-caption { margin-bottom: 0; }
@@ -337,7 +336,6 @@ def page_frame(site_source: str, *, title: str, description: str, share: str, pa
         f'<meta property="og:description" content="{description}"><meta name="twitter:description" content="{description}">'
         + share
         + ("" if state_pages_listed() else '<meta name="robots" content="noindex">')  # unlisted: live at its address, kept out of search
-        + f'<link rel="canonical" href="{html.escape(PUBLIC_URL + path, quote=True)}">'
         + links
         + f'<link rel="icon" href="{DEPTH}favicon.svg" type="image/svg+xml">'
         + (theme.group() if theme else "")

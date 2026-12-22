@@ -14,13 +14,13 @@ from urllib.parse import urlsplit
 if __package__:
     from .agent_files import PUBLIC_URL, state_page, state_pages_listed
     from . import summaries
-    from .claim_checks import function_rows
+    from .claim_checks import entered_agreements, function_rows
     from .flag_checks import access_summary
     from .versioning import dated_data, effective_date
 else:
     from agent_files import PUBLIC_URL, state_page, state_pages_listed
     import summaries  # type: ignore[import-not-found, no-redef]
-    from claim_checks import function_rows  # type: ignore[import-not-found, no-redef]
+    from claim_checks import entered_agreements, function_rows  # type: ignore[import-not-found, no-redef]
     from flag_checks import access_summary  # type: ignore[import-not-found, no-redef]
     from versioning import dated_data, effective_date
 
@@ -613,7 +613,12 @@ def assign_function_rows(data: dict) -> None:
             bound = bindings.get(pointer, [])
             if len(bound) == 1:  # Validation rejects missing or ambiguous text bindings.
                 sources[claim["id"]] = bound[0]
-        rows = function_rows(institute, data.get("dataset", {}).get("vocabularies", {}), sources)
+
+        def sources_of(collection, record_id, field, owner=institute["id"]):
+            pointer = support_pointer(data, ["institutes", {"id": owner}, collection, {"id": record_id}, field])
+            return {source["id"] for source in bindings.get(pointer, [])}
+
+        rows = function_rows(institute, data.get("dataset", {}).get("vocabularies", {}), sources, entered_agreements(institute, sources_of))
         if rows is not None:
             institute["functions"] = rows
 

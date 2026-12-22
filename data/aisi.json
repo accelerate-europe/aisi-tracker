@@ -452,7 +452,7 @@
           "definition": "The text is in the future tense or sets a mandate, and no current joint work is quoted."
         }
       },
-      "partner_cyber_none_published": "cyber agency not published",
+      "partner_cyber_none_published": "No cyber agency partner found",
       "function": {
         "model_testing": {
           "label": "Model testing",
@@ -36785,6 +36785,7 @@
           {
             "id": "gb-access-agreement-taskforce-google-deepmind",
             "agreement_id": "agreements-f02ce8c4fd6a5e758c916762da66d059",
+            "provides": "access",
             "epoch_model": "Gemini 1.5 Pro",
             "epoch_source_id": "epoch-frontier-models",
             "source_ids": [
@@ -36796,6 +36797,7 @@
           {
             "id": "gb-access-agreement-taskforce-openai",
             "agreement_id": "agreements-e3cffa20f04b555bbd71b8ef6483639e",
+            "provides": "access",
             "epoch_model": "GPT-4 (Mar 2023)",
             "epoch_source_id": "epoch-frontier-models",
             "source_ids": [
@@ -36807,6 +36809,7 @@
           {
             "id": "gb-access-agreement-taskforce-anthropic",
             "agreement_id": "agreements-eb5a6f3daab05a76ad2d7197b1474354",
+            "provides": "access",
             "epoch_model": "Claude 3.5 Sonnet",
             "epoch_source_id": "epoch-frontier-models",
             "source_ids": [
@@ -37805,7 +37808,7 @@
           "counterparty": "Mistral AI",
           "state": "announced",
           "date": "2026-12-07",
-          "scope": "The Secretary-General for Defence and National Security announced a cooperation between INESIA and Mistral AI, to grow in steps: joint work on independent third-party evaluation, earlier access to the models, then evaluation within their development cycle. No signed text was found.",
+          "scope": "The Secretary-General for Defence and National Security announced a cooperation between INESIA and Mistral AI, to grow in steps: joint work on independent third-party evaluation, earlier access to the models, then evaluation within their development cycle.",
           "source_ids": [
             "fr-sgdsn-inesia-press-release-2026-12",
             "fr-sgdsn-inesia-press-release-en-2026-12"
@@ -42278,6 +42281,7 @@
           {
             "id": "us-access-agreement-anthropic-2024",
             "agreement_id": "agreements-5d68b31140595300aa24396dab1e842e",
+            "provides": "access",
             "epoch_model": "Claude 3.5 Sonnet",
             "epoch_source_id": "epoch-frontier-models",
             "source_ids": [
@@ -42289,6 +42293,7 @@
           {
             "id": "us-access-agreement-openai-2024",
             "agreement_id": "agreements-679dafab45e1537f85d1d4493896012a",
+            "provides": "access",
             "epoch_model": "GPT-4 (Mar 2023)",
             "epoch_source_id": "epoch-frontier-models",
             "source_ids": [
@@ -42300,6 +42305,7 @@
           {
             "id": "us-access-agreement-google-deepmind-2026",
             "agreement_id": "agreements-12216134026751a0b6a0c71674913e14",
+            "provides": "evaluation",
             "epoch_model": "Gemini 1.5 Pro",
             "epoch_source_id": "epoch-frontier-models",
             "source_ids": [
@@ -42310,6 +42316,7 @@
           {
             "id": "us-access-agreement-microsoft-2026",
             "agreement_id": "agreements-20ea71e4c2d059b7bece2116017a8c7f",
+            "provides": "evaluation",
             "epoch_model": "Megatron-Turing NLG 530B",
             "epoch_source_id": "epoch-frontier-models",
             "source_ids": [
@@ -42320,6 +42327,7 @@
           {
             "id": "us-access-agreement-xai-2026",
             "agreement_id": "agreements-94208975dcce57bca6f414b559e17cfc",
+            "provides": "evaluation",
             "epoch_model": "Grok 4",
             "epoch_source_id": "epoch-frontier-models",
             "source_ids": [
@@ -47347,6 +47355,7 @@
           {
             "id": "au-access-agreement-anthropic-2026",
             "agreement_id": "agreements-314d5b57479a5fc7a2c40bfdb76b1da4",
+            "provides": "evaluation",
             "epoch_model": "Claude 3.5 Sonnet",
             "epoch_source_id": "epoch-frontier-models",
             "source_ids": [
@@ -47529,6 +47538,16 @@
           "text": "It is to support global efforts to address AI risks and harms in collaboration with partners including the International Network of AI Safety Institutes.",
           "source_ids": [
             "au-minister"
+          ]
+        },
+        {
+          "id": "claims-c8738e0928754f68b54378e6ff42fd51",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "mandate",
+          "text": "It is to work with the Canadian AI Safety Institute on AI safety, under an agreement between the two governments.",
+          "source_ids": [
+            "r3-au-ca-mou-domestic"
           ]
         },
         {
@@ -56180,7 +56199,43 @@
               "model_access",
               "developer_agreements",
               {
+                "id": "gb-access-agreement-taskforce-google-deepmind"
+              },
+              "provides"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "developer_agreements",
+              {
                 "id": "gb-access-agreement-taskforce-openai"
+              },
+              "agreement_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "developer_agreements",
+              {
+                "id": "gb-access-agreement-taskforce-openai"
+              },
+              "provides"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "developer_agreements",
+              {
+                "id": "gb-access-agreement-taskforce-anthropic"
               },
               "agreement_id"
             ],
@@ -56194,7 +56249,7 @@
               {
                 "id": "gb-access-agreement-taskforce-anthropic"
               },
-              "agreement_id"
+              "provides"
             ],
             [
               "institutes",
@@ -76935,9 +76990,33 @@
               "model_access",
               "developer_agreements",
               {
+                "id": "us-access-agreement-anthropic-2024"
+              },
+              "provides"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "developer_agreements",
+              {
                 "id": "us-access-agreement-openai-2024"
               },
               "agreement_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "developer_agreements",
+              {
+                "id": "us-access-agreement-openai-2024"
+              },
+              "provides"
             ]
           ]
         },
@@ -77509,7 +77588,43 @@
               "model_access",
               "developer_agreements",
               {
+                "id": "us-access-agreement-google-deepmind-2026"
+              },
+              "provides"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "developer_agreements",
+              {
                 "id": "us-access-agreement-microsoft-2026"
+              },
+              "agreement_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "developer_agreements",
+              {
+                "id": "us-access-agreement-microsoft-2026"
+              },
+              "provides"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "developer_agreements",
+              {
+                "id": "us-access-agreement-xai-2026"
               },
               "agreement_id"
             ],
@@ -77523,7 +77638,7 @@
               {
                 "id": "us-access-agreement-xai-2026"
               },
-              "agreement_id"
+              "provides"
             ]
           ]
         },
@@ -79661,6 +79776,18 @@
                 "id": "au-access-agreement-anthropic-2026"
               },
               "agreement_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "model_access",
+              "developer_agreements",
+              {
+                "id": "au-access-agreement-anthropic-2026"
+              },
+              "provides"
             ]
           ]
         },
@@ -111355,10 +111482,45 @@
       "publisher": "Department of Industry, Science and Resources",
       "origin": "AU",
       "type": "primary",
+      "published": "2026-03-05",
       "language": "en",
       "accessed": "2026-10-17",
       "access_note": "Substantive publisher content was retrieved through the web research tool on 17 October 2026. Direct raw retrieval failed (request timeout). Full original response bytes are not preserved for this source. Review of excerpts in a text copy on 17 October 2026: The paragraph explicitly states that the governments will collaborate through their AI safety institutes. The immediately following sentence says Australia will establish its institute in the first half of 2026; the quotation supports participation in the agreement, not operation at the time of signing. The direct cached response was unavailable (unreachable). The quoted passages were checked in the retained text copy; no obvious spoken accessibility expansion was observed. Original displayed typography was not independently verified, so it remains flagged as evidence checked only in a text copy. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.industry.gov.au/news/australia-and-canada-agree-strengthen-cooperation-ai-safety.",
       "excerpts": [
+        {
+          "text": "The Australian and Canadian governments will collaborate through their AI safety institutes.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-c8738e0928754f68b54378e6ff42fd51"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "The 2 countries have signed a memorandum of understanding (MoU) to advance our insight and cooperation on AI safety.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-c8fe6157fbee589e8787f97c552539f8"
+              },
+              "state"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
         {
           "text": "governments will collaborate through their AI safety institutes",
           "supports": [

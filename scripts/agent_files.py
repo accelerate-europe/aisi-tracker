@@ -338,13 +338,14 @@ def llms_txt(published: dict) -> str:
 
 
 def share_tags(title: str, path: str, image_alt: str) -> str:
-    """The Open Graph and Twitter tags every page shares (the pages add their own descriptions): title, site name,
+    """The canonical address and the Open Graph and Twitter tags every page shares (the pages add their own descriptions): title, site name,
     address and the preview image, for the page at PUBLIC_URL + path."""
     def e(text: str) -> str:
         return html.escape(text, quote=True)
 
     url, image = e(PUBLIC_URL + path), e(PUBLIC_URL + SOCIAL_IMAGE)
-    return (f'<meta property="og:title" content="{e(title)}">\n'
+    return (f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:title" content="{e(title)}">\n'
             '<meta property="og:type" content="website">\n'
             f'<meta property="og:site_name" content="{e(SITE_NAME)}">\n'
             f'<meta property="og:url" content="{url}">\n'
@@ -368,9 +369,7 @@ def head_links(published: dict, page_title: str, image_title: str | None = None)
     """The index page's head insertions: canonical address, share tags (titled page_title; the preview image shows
     image_title, the page's heading) and the alternate links."""
     api = api_root(published)
-    url = html.escape(PUBLIC_URL, quote=True)
-    return (f'<link rel="canonical" href="{url}">\n'
-            + share_tags(page_title, "", image_alt_text(published, image_title or page_title)) + "\n"
+    return (share_tags(page_title, "", image_alt_text(published, image_title or page_title)) + "\n"
             f'<link rel="alternate" type="application/json" href="{api}/index.json" title="Per-record API">\n'
             '<link rel="alternate" type="application/json" href="data/datapackage.json" title="Data package">\n'
             f'<link rel="alternate" type="application/atom+xml" href="{FEED_PATH}" title="Developments, publications and releases (Atom feed)">')

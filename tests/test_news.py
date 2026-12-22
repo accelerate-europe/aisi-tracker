@@ -1074,11 +1074,13 @@ def test_agreement_partners_take_the_state_of_the_registered_pair():
     gb = data["institutes"][0]
     gb["agreements"][0].update(counterparty_type="government", scope="Joint work.")
     gb["agreements"] += [agreement("older", date="2025-01", counterparty="Canadian institute", counterparty_type="institute", scope="Earlier work."),
-                         agreement("undated", date=None, counterparty="Developer", counterparty_type="developer", scope="Access."),
+                         agreement("undated", date=None, source_ids=["announced", "signed"], citations={"state": ["signed"]}, counterparty="Developer", counterparty_type="developer", scope="Access."),
                          agreement("other", counterparty="A foundation", counterparty_type="other", scope="Research.")]
-    groups = display.agreement_partners(gb, {("gb-test", "agreement"): "Canada", ("gb-test", "older"): "Canada"})
+    groups = display.agreement_partners(gb, {("gb-test", "agreement"): "Canada", ("gb-test", "older"): "Canada"}, {"announced": "2025-01-01", "signed": "2025-03-04"})
     assert [(p["name"], [line["id"] for line in p["lines"]]) for p in groups["countries"]] == [("Canada", ["agreement", "older"])]
-    assert groups["developers"][0]["lines"][0]["date"] == ""
+    undated = groups["developers"][0]["lines"][0]
+    assert (undated["date"], undated["latest"]) == ("", "2025-03-04")  # the date of the source for its state, not of an earlier one
+    assert "latest" not in groups["countries"][0]["lines"][0]
     assert groups["countries"][0]["lines"][1]["date"] == "2025-01"  # the page shows the date at the source's precision
     assert groups["others"][0]["name"] == "A foundation"
     # A line names its counterpart where the group's name does not (item 42): the state's body, never a developer twice.

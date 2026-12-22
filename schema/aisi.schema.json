@@ -4584,6 +4584,7 @@
       "required": [
         "id",
         "agreement_id",
+        "provides",
         "epoch_model",
         "epoch_source_id",
         "source_ids"
@@ -4593,6 +4594,13 @@
           "type": "string",
           "minLength": 1,
           "description": "Permanent record identity within this collection."
+        },
+        "provides": {
+          "enum": [
+            "access",
+            "evaluation"
+          ],
+          "description": "What the agreement's text, or the announcement of it, provides for, bound to an excerpt that states it. access: access to the developer's models. evaluation: evaluations of the developer's models, before or after release, with access not named; it does not mean that the institute has none. Only access is reported as agreed access on the page."
         },
         "agreement_id": {
           "type": "string",
@@ -5331,7 +5339,7 @@
         "since": {
           "type": ["string", "null"],
           "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
-          "description": "Generated for activity or both: the earliest published date of the source bound to a live activity claim's text, at its recorded precision. The page reads it as \"active since\". Null when no live activity is dated, or when the institute holds older credited work of the same kind (an output whose reviewed functions list this function, an unreviewed output of a type mapped to it, or a signed agreement with a non-developer for international_cooperation; scripts/claim_checks.py held_work_dates) that has no entry yet."
+          "description": "Generated for activity or both: the earliest published date of the source bound to a live activity claim's text, at its recorded precision. The page reads it as \"active since\". Null when no live activity is dated, or when the institute holds older credited work of the same kind (an output whose reviewed functions list this function, an unreviewed output of a type mapped to it, or a signed agreement with a non-developer for international_cooperation that no live entry's source reports; scripts/claim_checks.py held_work_dates) that has no entry yet; validation then asks for the entry."
         },
         "newest": {
           "type": ["string", "null"],

@@ -8,11 +8,11 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .claim_checks import OUTPUT_FUNCTIONS, earlier, held_work_dates
+    from .claim_checks import OUTPUT_FUNCTIONS, earlier, entered_agreements, held_work_dates
     from .published import publish
     from .references import support_pointer
 else:
-    from claim_checks import OUTPUT_FUNCTIONS, earlier, held_work_dates
+    from claim_checks import OUTPUT_FUNCTIONS, earlier, entered_agreements, held_work_dates
     from published import publish
     from references import support_pointer
 
@@ -108,7 +108,11 @@ def function_gaps(published_or_authored_data: dict) -> dict:
                     "source_id": source_id, "outputs": disagreeing,
                 })
         # The same comparison withholds `since` (claim_checks.function_rows): the cell then shows no start date.
-        for code, days in sorted(held_work_dates(institute).items()):
+
+        def sources_of(collection, record_id, field, owner=institute["id"]):
+            return bindings.get(support_pointer(data, ["institutes", {"id": owner}, collection, {"id": record_id}, field]), set())
+
+        for code, days in sorted(held_work_dates(institute, entered_agreements(institute, sources_of)).items()):
             if code not in live_codes:
                 continue
             entry = min(entry_dates.get(code, []), key=lambda day: day.ljust(10), default=None)

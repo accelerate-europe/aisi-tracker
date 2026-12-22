@@ -69,7 +69,7 @@ def check_activity_lines(html, data, case=None):
             if previous is not None:
                 errors.append(f"{j['id']}: activity must open the closest body's item when the summary names the body")
             continue
-        stage ={"planned": "Planned.", "proposed": "Proposed.", "under_study": "Under study."}.get(j["closest_body"]["stage"])
+        stage ={stage: f"It is {stage.replace('_', ' ')} and not yet set up." for stage in ("planned", "proposed", "under_study")}.get(j["closest_body"]["stage"])
         if stage:
             if previous is None or line_text(previous) != stage:
                 errors.append(f"{j['id']}: activity must follow the stage")

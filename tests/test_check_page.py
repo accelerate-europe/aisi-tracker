@@ -1074,7 +1074,7 @@ def test_authorities_with_sentences_of_their_own_fold_after_three():
 @pytest.mark.parametrize("stage, note, dets, ok", [
     ("exists", "It says it tests models.", ["It says it tests models."], True),
     ("exists", "It says it tests models.", ["It says it tests models.", "Exists."], False),  # no stage line for an existing body
-    ("planned", "It says it tests models.", ["It says it tests models.", "Planned."], True),
+    ("planned", "It says it tests models.", ["It says it tests models.", "It is planned and not yet set up."], True),
     ("planned", "It says it tests models.", ["It says it tests models."], False),
     ("exists", "INSAIT (Sofia University).", [], True),  # a note that is only the name is not said again
     ("exists", "INSAIT (Sofia University).", ["INSAIT (Sofia University)."], False),
@@ -1108,7 +1108,7 @@ def _closest_fold_fixture(*, named=True, stage="planned", claims=(), finding_sou
     lines = "".join(f'<div class="claim det" data-claim-id="{c["id"]}">{c["text"]}{cites(body_sources)}</div>' for c in claims if not c.get("lead"))
     in_summary = named and migrated  # the summary gives name and stage, so the group leaves both out
     if stage != "exists" and not in_summary:
-        lines += f'<span class="det">{stage.replace("_", " ").capitalize()}.</span>'
+        lines += f'<span class="det">It is {stage.replace("_", " ")} and not yet set up.</span>'
     name_line = "" if in_summary else f'<span class="body-name">{name}{cites(body_sources)}</span>'
     group = (f'<div class="body-group closest"><p class="gl">Closest body</p><ul><li data-body-id="lab">'
              f'{name_line}{lines}</li></ul></div>')
@@ -1134,7 +1134,7 @@ def test_closest_group_name_only_when_summary_does_not_name_it(stage):
     extra = page.replace("</li>", '<span class="det">An extra note.</span></li>')
     assert any("role sentences" in e for e in check_page.check_nonidentified_folds(extra, data))
     if stage != "exists":
-        missing_stage = page.replace(f'<span class="det">{stage.replace("_", " ").capitalize()}.</span>', "")
+        missing_stage = page.replace(f'<span class="det">It is {stage.replace("_", " ")} and not yet set up.</span>', "")
         assert any("role sentences" in e for e in check_page.check_nonidentified_folds(missing_stage, data))
 
 
@@ -2858,7 +2858,7 @@ def test_authority_line_states_the_recorded_designation(space):
     assert any("designated by law" in e for e in check_page.check_nonidentified_folds(_fold_html(status="designated by decree"), data))
     assert any("designated by law" in e for e in check_page.check_nonidentified_folds(_fold_html(status="not designated by law"), data))
     body.update(designation_state=None, designation_basis=None)
-    assert check_page.check_nonidentified_folds(_fold_html(status="designation not yet identified"), data) == []
+    assert check_page.check_nonidentified_folds(_fold_html(status="designation not found"), data) == []
     assert any("does not record" in e for e in check_page.check_nonidentified_folds(_fold_html(status="designated"), data))
 
 
@@ -2874,8 +2874,8 @@ def test_closest_body_stage_line_says_its_stage():
         a, rest = html.split('<div class="body-group closest">', 1)
         closest, after = rest.split("</div>", 1)
         return a.replace('<div class="body-group"><p class="gl">AI Act authorities</p>', '<div class="body-group closest">' + closest + '</div><div class="body-group"><p class="gl">AI Act authorities</p>', 1) + after
-    assert check_page.check_nonidentified_folds(closest_first(page(["It tests.", "Planned."])), data) == []
-    assert any("closest body shows" in e for e in check_page.check_nonidentified_folds(closest_first(page(["It tests.", "Proposed."])), data))
+    assert check_page.check_nonidentified_folds(closest_first(page(["It tests.", "It is planned and not yet set up."])), data) == []
+    assert any("closest body shows" in e for e in check_page.check_nonidentified_folds(closest_first(page(["It tests.", "It is proposed and not yet set up."])), data))
     assert any("closest body shows" in e for e in check_page.check_nonidentified_folds(closest_first(page(["It tests.", "Planned; its government role does not qualify."])), data))
 
 

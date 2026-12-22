@@ -40,6 +40,7 @@ if __package__:
     from .method_checks import check_method_rules, UNQUOTED_REPORT, primary_source_warnings, unquoted_claims, unquoted_report, unquoted_warnings, search_log_notes, reader_text_warnings, reader_text_report  # type: ignore[import-not-found]
     from .reader_text import READER_TEXT_REPORT  # type: ignore[import-not-found]
     from .source_origins import source_origin_report, write_source_origin_report
+    from .claim_checks import undated_faults
     from .function_gaps import function_gaps, report_lines as function_gap_lines
     from . import rereads
     from .versioning import dated_data, effective_date, parse_version, require_release
@@ -57,6 +58,7 @@ else:  # Direct script execution.
     from method_checks import check_method_rules, UNQUOTED_REPORT, primary_source_warnings, unquoted_claims, unquoted_report, unquoted_warnings, search_log_notes, reader_text_warnings, reader_text_report
     from reader_text import READER_TEXT_REPORT  # type: ignore[import-not-found, no-redef]
     from source_origins import source_origin_report, write_source_origin_report
+    from claim_checks import undated_faults
     from function_gaps import function_gaps, report_lines as function_gap_lines
     import rereads  # type: ignore[no-redef]
     from versioning import dated_data, effective_date, parse_version, require_release
@@ -1228,6 +1230,7 @@ def main() -> None:
         try:
             published = export_dataset(d, strict=fact_pipeline.AUTHORING_STRICT, as_of=as_of, rereads=raw_rereads)
             errors += [f"published {'/'.join(map(str, e.absolute_path))}: {e.message}" for e in Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER).iter_errors(published)]
+            errors += undated_faults(published)
         except (ValueError, KeyError, IndexError, TypeError, ArithmeticError) as exc:
             errors.append(f"materialisation: {exc}")
     if errors:

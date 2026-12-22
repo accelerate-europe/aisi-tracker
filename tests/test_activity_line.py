@@ -31,6 +31,7 @@ function el(tag, cls, text) {
     appendChild(n){if(n.parent)n.parent.children.splice(n.parent.children.indexOf(n),1);this.children.push(n);n.parent=this;return n;},
     get firstChild(){return this.children[0];},
     get childNodes(){return this.children;},
+    get firstElementChild(){return this.children.find(n=>n.tag);},
     get classList(){return {add: c => {this.className += ' '+c;}};}};
 }
 const document={createTextNode:text=>({text})};
@@ -180,7 +181,7 @@ def test_content_check_rejects_extra_lines_and_wrong_body_or_stage_order():
     data = fixture("closest with activity")
     html = render_cards(data)
     assert check_activity_lines(html.replace('data-body-id="body"', 'data-body-id="other"'), data)
-    assert check_activity_lines(html.replace("Planned.", "Proposed."), data)
+    assert check_activity_lines(html.replace("It is planned and", "It is proposed and"), data)
     soup = BeautifulSoup(html, "html.parser")
     line = soup.select_one(".activity-line")
     line.insert_after(copy.copy(line))

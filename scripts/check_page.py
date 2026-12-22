@@ -2125,7 +2125,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
         shown = "".join(t for t in link.find_all(string=True) if not t.find_parent(class_="vh"))
         if (title := src.get("title_en") or src.get("title")) and shown != title:
             errors.append(f"source list {sid}: title {shown!r}, expected {title!r}")
-        if src.get("title_en") and not original_follows(link, src["title"], src.get("language")):
+        if src.get("title_en") and not original_follows(link, src["title"].replace(f" / {src['title_en']}", ""), src.get("language")):
             errors.append(f"source list {sid}: the English title must be followed by the original, muted, in its language")
         language = None if src.get("title_en") or src.get("language") == "en" else src.get("language") or None  # the page is lang="en"
         if link.get("lang") != language:
@@ -3602,13 +3602,24 @@ def check_section_bar(soup) -> list[str]:
     return errors
 
 
-# Testing and access: four groups from the published model access value; both access values form the first group.
-ACCESS_GROUPS = (
-    ("privileged", ("recent_access", "earlier_access")),
-    ("law", ("by_law",)),
-    ("agreed", ("access_agreed",)),
-    ("none", ("none_found",)),
-)
+# Testing and access: the groups from the published model access value; both access values form the first group, and agreements
+# whose text provides for evaluation and names no access are a group of their own.
+ACCESS_GROUPS = ("privileged", "law", "agreed", "evaluation", "none")
+
+
+def access_group(institute: dict) -> str:
+    access = institute["model_access"]
+    if access["value"] == "access_agreed":
+        return "agreed" if any(a["provides"] == "access" for a in access["developer_agreements"]) else "evaluation"
+    return {"recent_access": "privileged", "earlier_access": "privileged", "by_law": "law", "none_found": "none"}[access["value"]]
+
+
+def agreements_shown(institute: dict) -> list[dict]:
+    """The developer agreements an institute's note names: those that give access, or where none does, those on evaluation."""
+    provides = "access" if access_group(institute) == "agreed" else "evaluation"
+    return [a for a in institute["model_access"]["developer_agreements"] if a["provides"] == provides]
+
+
 ACT_SHORT = {"Regulation (EU) 2024/1689": "AI Act"}  # the page's short form for a cited act, held here independently
 EVENT_KIND = {"pre_release": "access before public release", "deeper_than_public": "deeper access (fewer safeguards, or weights or internals)"}
 
@@ -3636,7 +3647,7 @@ def expected_access_tips(institute: dict) -> list[tuple[str, str | None]]:
         return [(f"{ACT_SHORT.get(power['act'], power['act'])} {re.sub(r'^Article ', 'Art. ', power['provision'])}", None)]
     if value == "access_agreed":
         agreements = {a["id"]: a for a in institute["agreements"]}
-        return [("MOU", None) for item in access["developer_agreements"] if re.search("memorandum of understanding", agreements[item["agreement_id"]]["scope"], re.I)]
+        return [("MOU", None) for item in agreements_shown(institute) if re.search("memorandum of understanding", agreements[item["agreement_id"]]["scope"], re.I)]
     return []
 
 
@@ -3660,7 +3671,7 @@ def expected_access_note(institute: dict, data: dict) -> tuple[str, list[set]]:
     if value == "access_agreed":
         agreements = {a["id"]: a for a in institute["agreements"]}
         parts, cites = [], []
-        for item in access["developer_agreements"]:
+        for item in agreements_shown(institute):
             agreement = agreements[item["agreement_id"]]
             mou = re.search("memorandum of understanding", agreement["scope"], re.I)
             parts.append(f"{agreement['counterparty']}{' MOU' if mou else ''}, {expected_date(agreement['date'][:7])}")
@@ -3680,10 +3691,10 @@ def check_access_groups(soup, data: dict) -> list[str]:
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
     ids = {str(node["id"]) for node in soup.select("[id]")}
     blocks = soup.select("#access .group-block")
-    wanted = [key for key, values in ACCESS_GROUPS if any(i["model_access"]["value"] in values for i in data["institutes"])]
+    wanted = [key for key in ACCESS_GROUPS if any(access_group(i) == key for i in data["institutes"])]
     if [b.get("data-group") for b in blocks] != wanted:
         errors.append(f"access groups {[b.get('data-group') for b in blocks]}, expected {wanted}")
-    for key, values in ACCESS_GROUPS:
+    for key in ACCESS_GROUPS:
         block = soup.select_one(f'#access .group-block[data-group="{key}"]')
         if block is None:
             continue
@@ -3696,7 +3707,7 @@ def check_access_groups(soup, data: dict) -> list[str]:
             if not heading or heading.get_text(" ", strip=True) != "Privileged access on record" or heading.select(".g, abbr") or not info or not tip_of(info).startswith("Privileged access means"):
                 errors.append("privileged access heading lacks its definition in an (i) after it, or still marks a term")
         members = sorted(
-            (i for i in data["institutes"] if i["model_access"]["value"] in values),
+            (i for i in data["institutes"] if access_group(i) == key),
             key=lambda i: (access_test_rank(i), status_order.index(jurisdictions[i["jurisdiction_id"]]["status"]), jurisdictions[i["jurisdiction_id"]]["name"], i["jurisdiction_id"]),
         )
         rows = block.select(".group-list > li")
@@ -9912,7 +9923,7 @@ def authority_role_faults(scope, bodies: list[dict]) -> list[str]:
         head = re.fullmatch(r" \((.+)\): ", plain.select_one(".authority-role").next_sibling or "")
         texts, said, status = [" ".join(body.get_text().split()) for body in plain.select(".authority")], {}, head and head[1]
         for body, text in reversed(list(zip(named, texts, strict=True))):  # a status after a body holds for the bodies before it up to the one before
-            own = re.search(r" \((designated by [^()]+|proposed[^()]*|designation not yet identified)\)[;,]?$", text)
+            own = re.search(r" \((designated by [^()]+|proposed[^()]*|designation not found)\)[;,]?$", text)
             status = own[1] if own else status  # beside a status after the role it is one too many, or a contradiction
             said[body["data-authority"]] = (status or "").replace("\xa0", " ")
             name = held[body["data-authority"]].get("name_en") or held[body["data-authority"]]["name"]
@@ -10115,18 +10126,8 @@ def check_how_we_checked(html: str, data: dict) -> list[str]:
             if not heading or not heading.get_text(strip=True):
                 errors.append(f"{j['id']}: How we checked heading is empty")
             shown = [" ".join(p.get_text().split()) for p in block.select(":scope > p:not(.gl)")]
-            folds = block.select("details")
-            folded = [" ".join(p.get_text().split()) for fold in folds for p in fold.select("p")]
-            open_n = 3 if len(expected) - 3 >= 2 else len(expected)  # a fold hides two searches or more, never one (owner, 17 Dec 2026)
-            if shown != expected[:open_n] or folded != expected[open_n:]:
-                errors.append(f"{j['id']}: How we checked paragraphs differ from notes or the three-paragraph limit")
-            hidden = len(expected) - open_n
-            if len(folds) != bool(hidden) or any(fold.has_attr("open") for fold in folds):
-                errors.append(f"{j['id']}: How we checked needs one closed fold only for extra paragraphs")
-            elif hidden:
-                summary = folds[0].find("summary", recursive=False)
-                if summary is None or re.findall(r"\d+", summary.get_text()) != [str(hidden)]:
-                    errors.append(f"{j['id']}: How we checked fold count differs from its hidden paragraphs")
+            if shown != expected or block.select("details"):  # the full check and one sentence on every later search
+                errors.append(f"{j['id']}: How we checked paragraphs differ from notes")
             if check.get("method") in ("individual", "broad_search") and (fault := check_label_fault(block.select_one(":scope > p:not(.gl)"), check)):
                 errors.append(f"{j['id']}: {fault}")
             if block.select(".cn, .cites"):
@@ -10266,7 +10267,7 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
                     want_dets = [" ".join(page_currency(c["text"]).split()) for c in j["claims"] if c["kind"] == "function"
                                  and c.get("body_id") == body_id and c is not lead]
                     if key == "closest" and b.get("stage", "exists") != "exists" and not in_summary:
-                        stage = b["stage"].replace("_", " ").capitalize() + "."
+                        stage = f"It is {b['stage'].replace('_', ' ')} and not yet set up."
                         # An activity line follows the stage directly under the name; without it the existing order stays.
                         if b.get("active_in"):
                             want_dets.insert(0, stage)
@@ -10282,7 +10283,7 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
                     if stage != "exists":
                         want_dets.append(stage)
                     got = [d for d in dets]
-                    if len(got) != len(want_dets) or (shown_note and got[0] != shown_note) or (stage != "exists" and got[-1].rstrip(".").lower() != stage):
+                    if len(got) != len(want_dets) or (shown_note and got[0] != shown_note) or (stage != "exists" and got[-1] != f"It is {stage} and not yet set up."):
                         errors.append(f"{j['id']} closest body shows {dets!r}: its note (unless only its name), then its stage ({stage!r}) only where it does not exist yet, and no reason")
                 elif (role := " ".join((b.get("role") or "").split())) and role not in dets:
                     errors.append(f"{j['id']} body {want!r}: its role text is nowhere in the entry")
@@ -14324,13 +14325,13 @@ def function_summary_parts(vocab: dict, counts: dict, total: int) -> tuple[list[
         return [], []
     top = max(buckets)
     if len(buckets[top]) > 3:
-        return buckets[top], [f" ({top} of {total} institutes each)"]
+        return buckets[top], [f" (each {top} of the {total} institutes listed)"]
     names, figures = [], []
     for count in sorted(buckets, reverse=True):
         if len(names) + len(buckets[count]) > 3:
             break
         for name in buckets[count]:
-            figures.append(f" ({count}" + (f" of {total} institutes)" if not names else ")"))
+            figures.append(f" ({count}" + (f" of the {total} institutes listed)" if not names else ")"))
             names.append(name)
     return names, figures
 
@@ -16289,8 +16290,8 @@ def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]
 
 
 # The fold labels a state's page may use, each in one form; a new one is added here, never by a variant spelling.
-STATE_FOLD_LABELS = re.compile(r"Quote|Source statement|Note on this record|\d+ more sources? on record|Other (?:AI Act )?bodies \(\d+\)"
-                               r"|\d+ earlier search(?:es)?|Show earlier (?:entries|publications) \(\d+\)|Earlier and other (?:funding|staff) records \(\d+\)|Show earlier steps \(\d+\)")
+STATE_FOLD_LABELS = re.compile(r"Quote|Source statement|Note on this record|\d+ more sources?|Other (?:AI Act )?bodies \(\d+\)"
+                               r"|Show earlier (?:entries|publications) \(\d+\)|Earlier and other (?:funding|staff) records \(\d+\)|Show earlier steps \(\d+\)")
 # An amount as the pages write it: a currency sign or code, a number and its unit.
 STATE_AMOUNT = re.compile(r"(?:US\$|S\$|A\$|C\$|CA\$|€|£|¥|₩|(?:EUR|USD|GBP|NOK|SEK|DKK|CHF|JPY|KRW|SGD|CAD|AUD|INR|MYR|KES|PLN|CZK|HUF) ?)\d[\d.,]*(?: ?(?:m|bn|k|million|billion))?")
 # A date in the form of its precision: day "7 Jul 2026", month "Jul 2026", year "2026".
@@ -16558,7 +16559,7 @@ def coverage_scope_faults(soup, record: dict) -> list[str]:
 
 
 def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
-    """The coverage lead's three counts (assigned, active work only, no body named) are the cells' own and add up, and each searched
+    """The coverage lead's three counts (assigned only, reported work, no body named) are the cells' own and add up, and each searched
     function's mark in the table is its cell's (owner, 17 Dec 2026): read from the record's cells and the drawn marks, independently
     of the page's wording function."""
     if not record.get("function_coverage"):
@@ -16568,8 +16569,9 @@ def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
     lead = soup.select_one("main .coverage-count")
     if lead is None:  # the lead opens a state's coverage block where it has no institute; an institute's table has the gap lines instead
         return faults + (["coverage lead missing above the coverage table"] if not record.get("institute_id") else [])
-    want_assigned = sum(any(b["basis"] != "activity" for b in c["bodies"]) for c in cells)
-    want_active = [vocab.get(c["code"], {}).get("label", c["code"]) for c in cells if c["bodies"] and all(b["basis"] == "activity" for b in c["bodies"])]
+    working = [c for c in cells if any(b["basis"] != "mandate" for b in c["bodies"])]  # reported work reads and counts as active, assigned too or not
+    want_assigned = sum(bool(c["bodies"]) for c in cells) - len(working)
+    want_active = [vocab.get(c["code"], {}).get("label", c["code"]) for c in working]
     want_none = sum(not c["bodies"] for c in cells)
     text = " ".join(lead.get_text().split())
     total = int((re.search(r"(?:these|All) (\d+)", text) or [0, 0])[1])
@@ -16580,9 +16582,9 @@ def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
         counts = (0, 0, total)
     else:
         assigned = re.search(r", (\d+) of these \d+ functions (?:is|are) assigned", text)
-        active = re.search(r"(\d+)(?: more)?(?: of these \d+ functions)? ha(?:s|ve) active national work \((.*)\)\.", text)
-        other = re.search(r"For the other (\d+),", text)
-        counts = (int(assigned[1]) if assigned else 0, int(active[1]) if active else 0, int(other[1]) if other else 0)
+        active = re.search(r"(\d+)(?: more)?(?: of these \d+ functions)? ha(?:s|ve) active national work \((.*?)\)\.", text)
+        other = re.search(r"For the other (one|\d+),", text)
+        counts = (int(assigned[1]) if assigned else 0, int(active[1]) if active else 0, (1 if other[1] == "one" else int(other[1])) if other else 0)
         names_said = active[2] if active else None
     if (total, *counts) != (len(cells), want_assigned, len(want_active), want_none):
         faults.append(f"coverage lead reads total {total}, assigned/active/none {counts}; the cells give {len(cells)}, "

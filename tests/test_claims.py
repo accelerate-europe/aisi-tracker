@@ -435,9 +435,9 @@ HELD_VOCABULARY = {code: {**VOCABULARY["research"], "label": code} for code in
                    ("model_testing", "evaluation_methods", "standards_guidance", "international_cooperation", "research", "risk_monitoring")}
 
 
-def held_row(code: str, held: dict, entry_day: str = "2025-06") -> dict:
+def held_row(code: str, held: dict, entry_day: str = "2025-06", entered=frozenset()) -> dict:
     institute = {"claims": [{"id": "entry", "kind": "function", "code": code, "basis": "activity"}], **held}
-    rows = claim_checks.function_rows(institute, {"function": HELD_VOCABULARY}, {"entry": {"published": entry_day}})
+    rows = claim_checks.function_rows(institute, {"function": HELD_VOCABULARY}, {"entry": {"published": entry_day}}, entered)
     return next(r for r in rows if r["code"] == code)
 
 
@@ -462,6 +462,15 @@ def test_older_signed_agreement_withholds_cooperation_since():
         return {"agreements": [{"state": state, "counterparty_type": party, "date": day}]}
     assert held_row("international_cooperation", agreement())["since"] is None
     assert held_row("international_cooperation", agreement(party="institute"))["since"] is None
+    # An agreement that the entry's own source reports is not older work without an entry.
+    reported = {"agreements": [{"state": "signed", "counterparty_type": "government", "date": "2024-04-01", "id": "mou"}]}
+    institute = {"claims": [{"id": "entry", "kind": "function", "code": "international_cooperation", "basis": "activity"}], **reported}
+    quoted = {("claims", "entry", "text"): {"s"}, ("agreements", "mou", "state"): {"s"}}
+    entered = claim_checks.entered_agreements(institute, lambda *field: quoted.get(field, set()))
+    assert held_row("international_cooperation", reported, entered=entered)["since"] == "2025-06"
+    quoted = {("claims", "entry", "text"): {"s"}, ("agreements", "mou", "counterparty"): {"s"}}  # the source reports no signing
+    assert claim_checks.entered_agreements(institute, lambda *field: quoted.get(field, set())) == set()
+    assert held_row("international_cooperation", reported)["since"] is None
     assert held_row("international_cooperation", agreement(state="announced"))["since"] == "2025-06"
     assert held_row("international_cooperation", agreement(state="pledged"))["since"] == "2025-06"
     assert held_row("international_cooperation", agreement(day="2025"))["since"] == "2025-06"  # same year, coarser: not older
