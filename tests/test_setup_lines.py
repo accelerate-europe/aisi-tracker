@@ -6,7 +6,7 @@ import json
 import pytest
 from jsonschema import Draft202012Validator
 
-from scripts import build, display
+from scripts import build, display, row_checks
 from scripts.published import publish
 from scripts.references import authored_schema
 
@@ -141,6 +141,18 @@ def test_a_source_cited_only_by_a_line_is_cited_and_an_unknown_one_fails(lined):
     assert not any("never cited" in e for e in build.check_consistency(lined, require_roster=False, complete=True))
     lined["jurisdictions"][0]["national_framework"][0]["source_ids"].append("nowhere")
     assert any("national_framework[0]: unknown source id 'nowhere'" in e for e in build.check_consistency(lined, require_roster=False, complete=True))
+
+
+def test_a_function_note_needs_a_known_code_its_own_id_and_an_excerpt(lined):
+    note = {"id": "function_notes-" + "6" * 32, "code": "sandbox", "text": "The institute may set up a sandbox.", "source_ids": ["gb-source"]}
+    lined["institutes"][0]["function_notes"] = [note]
+    lined["dataset"].setdefault("vocabularies", {})["function"] = {"sandbox": {}}
+    assert "/institutes/0/function_notes/0/text" in row_checks.line_pointers(lined)
+    assert row_checks.check_lines(lined) == []
+    lined["institutes"][0]["function_notes"] = [note, note]
+    assert any("one note at most" in e for e in row_checks.check_lines(lined))
+    lined["institutes"][0]["function_notes"] = [note | {"code": "other", "id": "sandbox-" + "6" * 32}]
+    assert [part in " ".join(row_checks.check_lines(lined)) for part in ("must have the id", "function of the vocabulary")] == [True, True]
 
 
 def test_actor_once():

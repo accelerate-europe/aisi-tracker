@@ -101,7 +101,9 @@ Provisional fields (`dataset.provisional`) for the state pages of 1.7.0 (owner, 
 - `institutes[].publication_rule` (`{text, source_ids}`): what decides what the institute publishes of its work. One line above Outputs.
 - `institutes[].ai_act_role`, `institutes[].eu_position` (`{text, source_ids}`) and `institutes[].ai_office_links[]` (`{id, date, text, source_ids}`, direct links only, newest first): an EU institute's own role under the AI Act, where it sits relative to the state's authorities, and its dated links with the European AI Office. Shown under Place in the EU framework, after the state's EU status and its AI Act authorities.
 - `date_basis`: on a `timeline` event, `latest` where the act happened on or before the date ("By 30 Sep 2026"); on a signed agreement, `announced` where no source gives the day of signing: the date is the announcement's ("Signed by 5 May 2026").
-- `institutes[].outputs[].co_authors`: names, for a `named_contributor` output whose first source is the institute's own page; the pages name them before the institute.
+- `institutes[].function_notes[]` (`{id, code, text, source_ids}`): what a source says that bears on a function but is no entry for it, such as a power the institute may use later.
+- `institutes[].outputs[].co_authors`: names, for a `named_contributor` output whose first source's publisher is not the name of its other authors; the pages name them before the institute.
+- `institutes[].outputs[].date_basis`: `first_published`, where the title names a later version than the date does ("First published Mar 2025").
 
 Evidence: every `text`, every dated line's `date`, the board's `name` and every `by` need a bound excerpt. Checks in `scripts/row_checks.py` (`check_lines`): `next_step` only while no institute is set up, `national_framework` only outside the EU, the three EU lines only for an institute in an EU member state, one or two sentences each (`line_text`), and ids `<field>-<32 hex>`. No CSV columns while the fields are provisional. Tests: `tests/test_setup_lines.py`.
 
@@ -110,6 +112,17 @@ Evidence: every `text`, every dated line's `date`, the board's `name` and every 
 Added in 1.1.0: `claims[]` on jurisdictions and institutes, `check.log`, `check.functions` and the generated `institutes[].functions[]`, exported as `claims.csv` and `functions.csv`; the development claim (`act`, `date`) with `dataset.vocabularies.development`, the `lead` mark, `closest_body.body_id` and `related_bodies[].designation_step`, exported as columns of `claims.csv`, `closest_bodies.csv` and `related_bodies.csv`. The design is [claims-1.1](claims-1.1.md); field meanings are in the schema; checks in `scripts/claim_checks.py`, tests in `tests/test_claims.py` and `tests/test_claims_development.py`.
 
 Added in 1.7.0, provisional: `jurisdictions[].function_coverage`, the bodies the public record names for each function outside the Ecosystem group, other than the state's own institute, whose functions are its own claims. It holds one cell per current code in vocabulary order; a body's name and a note each need a bound excerpt, and a cell with no body says what was read (`searched`). A note on one body (`bodies[].note`) gives that body's part in the task, its source among the cell's `source_ids`; the cell's own note stays for facts about the cell as a whole. Where a role claim on a related body already quotes the same function with the quotation the cell would use, the cell's body links it (`bodies[].claim_id`) instead of binding that excerpt again, so the quotation has one home; code, `body_id` and basis must match and the cell lists the claim's sources. It is otherwise separate from the role claims on related bodies and from `check.functions`, which stays for institutes only. It is in the JSON download and the API; it gets no CSV table while it is provisional. `check.passes[].fields` names its search `functions`, and its `date` equals that pass's; `searched` names what was read and searched for and states nothing about it, since a search note carries no citation.
+
+For the state page's table of who does what (1.7.0, provisional), one line each:
+
+- `cells[].sector_bodies[]`: regulators whose part concerns their own field alone, each with a sentence; they count in no status and no number.
+- `cells[].pending_law` (`{note, named_bodies[]}`): what only a law not yet passed would give; it counts as holding nothing.
+- `cells[].bodies[].member_id`: the same body in the institute's `national_partners`, where it is a member of the institute's network.
+- `national_framework[].opening`: the line opens the table as text; on the EU's record, on every member state's page.
+- `related_bodies[].setup_kind`, `institutes[].host_kind`: the body, or the institute's host, is a research institute or an AI supervisor.
+- `lead` on an institute's function claim, at most one per function: the example the state's page shows first.
+
+Checks in `scripts/claim_checks.py`: every note and every sector regulator's name has its excerpt (the pending law's note stands for the names in it), no body stands twice in a cell, and every id names the same body in a record of the same state.
 
 Added in 1.7.0: `website` on related bodies, coverage bodies, partner entries and `reports_to`, the body's own official homepage or its own page on its parent's site. As for `institutes[].website`, the link is the evidence, so it has no excerpt and no source record. It is authored once per place that names the body, except on a coverage body with `body_id`, which takes it from the related body; `check_websites` in `scripts/row_checks.py` refuses two homepages for one body in one state's record. Also `check.last_searched` on jurisdictions, generated: the one search date a state's page gives.
 

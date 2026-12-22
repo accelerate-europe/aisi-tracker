@@ -760,7 +760,7 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
         # A coverage body that is one of the related bodies takes its homepage from there, so the address has one home.
         websites = {body["id"]: body.get("website") for body in jurisdiction.get("related_bodies", []) if "id" in body}
         for cell in jurisdiction.get("function_coverage", {}).get("cells", []):
-            for body in cell["bodies"]:
+            for body in [*cell["bodies"], *cell.get("sector_bodies", [])]:
                 if body.get("body_id") in websites:
                     derived(body, "website", websites[body["body_id"]], f"{where}/function_coverage/{cell['code']}/{body['name']}", optional=True)
         derived(jurisdiction, "page", PUBLIC_URL + state_page(jurisdiction["id"]) if state_pages_listed() else None, where, optional=True)

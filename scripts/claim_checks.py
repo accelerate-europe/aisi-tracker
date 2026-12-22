@@ -21,6 +21,7 @@ institute was coded against: a listed code with no claim is not_found, an unlist
 not_coded. The code list and the functions rows are provisional (dataset.provisional).
 """
 
+import itertools
 import json
 import re
 from datetime import date
@@ -80,8 +81,13 @@ def coverage_codes(vocabularies: dict) -> list[str]:
 NOTE_SUBJECTS = ("Market surveillance authorities",)
 
 
+def body_names(body: dict, keys: tuple[str, ...] = ("name", "name_en")) -> set[str]:
+    """A body's names without capitals and with one kind of apostrophe, which two sources write differently. Two entries that share one are one body."""
+    return {body[key].replace("\u2019", "'").casefold() for key in keys if body.get(key)}
+
+
 def check_coverage(record: dict, vocabularies: dict, institutes: dict[str, dict]) -> list[str]:
-    """One cell per code, no body twice in a cell, never the state's own institute, the related body's own names where a
+    """One cell per code, no body twice in a cell across its bodies, sector_bodies and pending_law, never the state's own institute, the related body's own names where a
     cell points to one, and a linked claim that matches the body."""
     coverage = record.get("function_coverage")
     if coverage is None:
@@ -90,8 +96,9 @@ def check_coverage(record: dict, vocabularies: dict, institutes: dict[str, dict]
     errors = []
     # The institute's functions are its own claims; a cell names the other bodies (owner, 16 Dec 2026).
     institute = institutes.get(record.get("institute_id") or "", {})
-    own = {institute.get(key) for key in ("name", "name_en", "short_name")} - {None, ""}
+    own = body_names(institute, ("name", "name_en", "short_name"))
     claims = {c["id"]: c for c in record.get("claims", []) if "id" in c}
+    members = {entry["id"]: entry for entry in institute.get("national_partners", {}).get("entries", []) if entry.get("relation") == "member"}
     codes, expected = [cell["code"] for cell in coverage["cells"]], coverage_codes(vocabularies)
     if codes != expected:
         errors.append(f"{where}: cells are one per current function code outside {UNCOVERED_GROUP}, in vocabulary order: {expected}, not {codes}")
@@ -104,11 +111,13 @@ def check_coverage(record: dict, vocabularies: dict, institutes: dict[str, dict]
                 *(body.get(key, "") for body in related.values() for key in ("name", "name_en", "short"))]
     for cell in coverage["cells"]:
         at = f"{where} {cell['code']}"
-        names = [body["name"] for body in cell["bodies"]]
-        if len(set(names)) != len(names):
+        sector, pending = cell.get("sector_bodies", []), cell.get("pending_law")
+        # A body stands once in a cell: what a law not yet passed would add to it is no second entry.
+        named = [*cell["bodies"], *sector, *(pending["named_bodies"] if pending else [])]
+        if any(body_names(one) & body_names(other) or "body_id" in one and one["body_id"] == other.get("body_id") for one, other in itertools.combinations(named, 2)):
             errors.append(f"{at}: a body is named twice")
-        for body in cell["bodies"]:
-            if own & {body.get(key) for key in ("name", "name_en", "short")}:
+        for body in named:
+            if own & body_names(body, ("name", "name_en", "short")):
                 errors.append(f"{at}: {body['name']!r} is the state's own institute, whose functions are its own claims")
             if "claim_id" in body:
                 claim = claims.get(body["claim_id"], {})
@@ -130,13 +139,15 @@ def check_coverage(record: dict, vocabularies: dict, institutes: dict[str, dict]
             errors.append(f"{at}: note is one sentence, ending with its full stop")
         if note and not opens_with_subject(note, subjects):
             errors.append(f"{at}: note opens with {note.split()[:1]}, not with its subject")
-        for body in cell["bodies"]:
+        for body in [*cell["bodies"], *sector, *([{"name": "pending_law", **pending}] if pending else [])]:
             told = body.get("note", "").strip()
             if told and (not told.rstrip(CLOSERS).endswith(SENTENCE_END) or SENTENCE_BREAK.search(told)):
                 errors.append(f"{at}: {body['name']!r} note is one sentence, ending with its full stop")
             if told and not opens_with_subject(told, subjects):
                 errors.append(f"{at}: {body['name']!r} note opens with {told.split()[:1]}, not with its subject")
-        if not cell["source_ids"] and (cell["bodies"] or note):
+        errors += [f"{at}: {body['name']!r} member_id does not name it as a member of the institute's network" for body in cell["bodies"]
+                   if "member_id" in body and not body_names(body) & body_names(members.get(body["member_id"], {}))]
+        if not cell["source_ids"] and (cell["bodies"] or sector or pending or note):
             errors.append(f"{at}: a cell that names a body or has a note cites its sources")
     return errors
 
@@ -314,6 +325,9 @@ def required_claim_pointers(d: dict, authored: dict | None = None) -> set[str]:
             # A body linked to a claim is quoted by that claim's text, which is required above.
             required.update(f"{prefix}/bodies/{b}/name" for b, body in enumerate(cell["bodies"]) if "claim_id" not in body)
             required.update(f"{prefix}/bodies/{b}/note" for b, body in enumerate(cell["bodies"]) if "note" in body)
+            required.update(f"{prefix}/sector_bodies/{b}/{field}" for b in range(len(cell.get("sector_bodies", []))) for field in ("name", "note"))
+            if "pending_law" in cell:
+                required.add(f"{prefix}/pending_law/note")
             if "note" in cell:
                 required.add(f"{prefix}/note")
     return required
@@ -499,7 +513,10 @@ def check_claims(d: dict) -> list[str]:
                 errors.append(f"{record['id']}: a jurisdiction has at most one development claim")
             roles = [c for c in claims if c["kind"] == "function" and closest_id is not None and c.get("body_id") == closest_id]
             leads = sum(bool(c.get("lead")) for c in claims)
-            if leads > 1:
+            if collection == "institutes":  # the strongest example of a function, which the state's page shows first
+                marked = [c.get("code") for c in claims if c.get("lead")]
+                errors += [f"{record['id']}: at most one claim on {code} is marked lead" for code in sorted({str(c) for c in marked if marked.count(c) > 1})]
+            elif leads > 1:
                 errors.append(f"{record['id']}: at most one claim is marked lead")
             elif roles and not leads:
                 errors.append(f"{record['id']}: the closest body has role claims, so one of them is marked lead")
@@ -550,7 +567,7 @@ def check_claims(d: dict) -> list[str]:
                         errors.append(f"{where}: text is one sentence, ending with its full stop")
                     if not opens_with_subject(text, own_names + [publishers.get(sid, "") for sid in claim.get("source_ids", [])]):
                         errors.append(f"{where}: text opens with {text.split()[:1]}, not with its subject (\"It is to ...\", \"It published ...\")")
-                if claim.get("lead"):
+                if claim.get("lead") and collection == "jurisdictions":
                     if not any(role is claim for role in roles):
                         errors.append(f"{where}: lead marks a role claim of the closest body (closest_body.body_id)")
                     errors += check_lead(where, claim, leaves)

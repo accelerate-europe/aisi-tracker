@@ -1329,7 +1329,7 @@ def actor_once(step, union):
 def dated_lines(lines, union, *, newest_first=False):
     """Dated lines (next_step, national_framework, ai_office_links) as the page draws them; newest first where asked, authored order breaking a tie."""
     ordered = sorted(lines, key=lambda line: line["date"], reverse=newest_first)
-    return [{"id": line["id"], "date": line["date"], "text": line["text"],
+    return [{"id": line["id"], "date": line["date"], "text": line["text"], **({"opening": True} if line.get("opening") else {}),
              "cited": union(*(line.get("citations", {}).get(field, []) for field in ("date", "text")))} for line in ordered]
 
 
@@ -1508,8 +1508,10 @@ def derive_display(published_data):
     for n, jurisdiction in enumerate(data.get("jurisdictions", [])):
         claim_at = {c.get("id"): m for m, c in enumerate(jurisdiction.get("claims", []))}
         for k, cell in enumerate(jurisdiction.get("function_coverage", {}).get("cells", [])):
-            for b, body in enumerate(cell["bodies"]):
-                body["citations"] = {field: cited(f"/jurisdictions/{n}/function_coverage/cells/{k}/bodies/{b}/{field}") for field in ("name", "note") if field in body}
+            if "pending_law" in cell:
+                cell["pending_law"]["citations"] = {"note": cited(f"/jurisdictions/{n}/function_coverage/cells/{k}/pending_law/note")}
+            for group, b, body in [(group, b, body) for group in ("bodies", "sector_bodies") for b, body in enumerate(cell.get(group, []))]:
+                body["citations"] = {field: cited(f"/jurisdictions/{n}/function_coverage/cells/{k}/{group}/{b}/{field}") for field in ("name", "note") if field in body}
                 if "claim_id" in body:
                     body["citations"]["name"] = cited(f"/jurisdictions/{n}/claims/{claim_at[body['claim_id']]}/text")
 
@@ -1910,7 +1912,7 @@ def derive_display(published_data):
 PAGE_DATA_DROPPED = {"check": ("last_checked", "last_searched", "last_checked_basis", "method", "functions", "why_none", "governance_source_ids"), "sources": ("snapshot", "access_note"), "records": (),
                      "top": ("changelog",), "changelog": ("changes",),
                      "state_only": {"jurisdictions": ("function_coverage", "national_framework", "next_step"),
-                                    "institutes": ("ai_act_role", "ai_office_links", "board", "eu_position", "publication_rule"),
+                                    "institutes": ("ai_act_role", "ai_office_links", "board", "eu_position", "function_notes", "publication_rule"),
                                     "timeline": ("by",), "without_card": ("notes",), "without_bodies": ("related_bodies",), "bodies": ("designation_note", "website")}}
 BODY_FIELDS = ("related_bodies", "national_partners", "reports_to")
 

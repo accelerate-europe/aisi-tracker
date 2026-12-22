@@ -98,11 +98,15 @@ def line_pointers(d: dict) -> set[str]:
         required.update(f"{prefix}/timeline/{k}/by" for k, event in enumerate(record.get("timeline", [])) if "by" in event)
         if "next_step" in record:
             required.update(f"{prefix}/next_step/{key}" for key in ("date", "text"))
+        required.update(f"{prefix}/related_bodies/{k}/setup_kind" for k, body in enumerate(record.get("related_bodies", [])) if "setup_kind" in body)
         required.update(f"{prefix}/national_framework/{k}/{key}" for k in range(len(record.get("national_framework", []))) for key in ("date", "text"))
     for n, institute in enumerate(d["institutes"]):
         prefix = f"/institutes/{n}"
         required.update(f"{prefix}/{field}/{key}" for field, keys in INSTITUTE_LINES.items() if field in institute for key in keys)
         required.update(f"{prefix}/ai_office_links/{k}/{key}" for k in range(len(institute.get("ai_office_links", []))) for key in ("date", "text"))
+        if "host_kind" in institute:
+            required.add(f"{prefix}/host_kind")
+        required.update(f"{prefix}/function_notes/{k}/text" for k in range(len(institute.get("function_notes", []))))
     return required
 
 
@@ -115,6 +119,8 @@ def check_lines(d: dict) -> list[str]:
             errors.append(f"{record['id']}: next_step is for a state where no institute is set up yet (status {record.get('status')})")
         if record.get("national_framework") and record.get("eu_member"):
             errors.append(f"{record['id']}: national_framework is for a state outside the EU; an EU state's lines are its institute's ai_act_role, eu_position and ai_office_links")
+        if sum(bool(line.get("opening")) for line in record.get("national_framework", [])) > 2:
+            errors.append(f"{record['id']}: national_framework marks at most two lines as opening")
         lines = [("next_step", record["next_step"])] if "next_step" in record else []
         lines += [("national_framework", line) for line in record.get("national_framework", [])]
         errors += [f"{record['id']}: {field} {line['id']} must have the id {field}-<32 hex>" for field, line in lines if not line["id"].startswith(field + "-")]
@@ -123,8 +129,12 @@ def check_lines(d: dict) -> list[str]:
         iid, state = institute["id"], states.get(institute["jurisdiction_id"], {})
         if not state.get("eu_member") and (have := [f for f in EU_ONLY if f in institute]):
             errors.append(f"{iid}: {', '.join(have)} only for an institute in an EU member state")
-        lines = [(f, institute[f]) for f in INSTITUTE_LINES if f in institute] + [("ai_office_links", line) for line in institute.get("ai_office_links", [])]
-        errors += [f"{iid}: ai_office_links {line['id']} must have the id ai_office_links-<32 hex>" for f, line in lines if f == "ai_office_links" and not line["id"].startswith("ai_office_links-")]
+        lists = [(f, line) for f in ("ai_office_links", "function_notes") for line in institute.get(f, [])]
+        lines = [(f, institute[f]) for f in INSTITUTE_LINES if f in institute] + lists
+        errors += [f"{iid}: {f} {line['id']} must have the id {f}-<32 hex>" for f, line in lists if not line["id"].startswith(f + "-")]
+        noted = [line["code"] for line in institute.get("function_notes", [])]
+        errors += [f"{iid}: function_notes {code}: one note at most, on a function of the vocabulary"
+                   for code in sorted(set(noted)) if noted.count(code) > 1 or code not in d["dataset"].get("vocabularies", {}).get("function", {})]
         errors += [f"{iid}: {f}: {line['text']!r} {LINE_RULE}" for f, line in lines if not line_text(line["text"])]
     return errors
 
@@ -133,7 +143,7 @@ def named_bodies(d: dict) -> list[tuple[str, dict]]:
     """Every body a state's page names beside its institute, with the record that holds it: related bodies, the bodies in
     function cells, and the institute's partners and reporting line."""
     found = [(j["id"], body) for j in d.get("jurisdictions", []) for body in
-             [*j.get("related_bodies", []), *(b for cell in j.get("function_coverage", {}).get("cells", []) for b in cell["bodies"])]]
+             [*j.get("related_bodies", []), *(b for cell in j.get("function_coverage", {}).get("cells", []) for group in ("bodies", "sector_bodies") for b in cell.get(group, []))]]
     for institute in d.get("institutes", []):
         found += [(institute["id"], entry) for entry in institute.get("national_partners", {}).get("entries", [])]
         found += [(institute["id"], institute["reports_to"])] if "name" in institute.get("reports_to", {}) else []

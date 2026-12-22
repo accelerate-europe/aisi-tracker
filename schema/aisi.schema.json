@@ -1163,6 +1163,7 @@
                     "none_yet"
                   ]
                 },
+                "setup_kind": {"$ref": "#/$defs/setup_kind", "description": "The kind of body institutes elsewhere were set up in, where this body is one; an excerpt supports it. In an EU member state an AI Act authority is an AI supervisor by its kind, so it is not authored there. Provisional (dataset.provisional)."},
                 "designation_note": {
                   "type": "string",
                   "minLength": 1
@@ -1320,9 +1321,47 @@
                           "body_id": {"type": "string", "minLength": 1, "description": "The related_bodies id of the same body, where the state's record lists it."},
                           "website": {"type": "string", "format": "uri", "description": "The body's own official homepage, as in related_bodies. Authored only where body_id is not set; elsewhere generated from the related body."},
                           "claim_id": {"type": "string", "pattern": "^claims-[0-9a-f]{32}$", "description": "The state's function claim on the same related body and function, required where the body would rest on that claim's quotation: the claim's quoted text gives the body the task in place of an excerpt on the name, so the quotation has one home. Its code, body_id and basis equal the cell's and the body's, and the cell lists its sources."},
+                          "note": {"type": "string", "pattern": "\\S", "description": "One sentence in the source's terms on this body's part in the task; an excerpt binds it, and its source is among the cell's source_ids. A fact about the whole cell goes in the cell's note. Beside claim_id it is the sentence the state's page shows in place of the claim's text."},
+                          "citations": {"$ref": "#/$defs/citations"},
+                          "member_id": {"type": "string", "minLength": 1, "description": "The id of the same body in the institute's national_partners entries, where it is a member of the institute's network (relation member): the page then marks it as one. Provisional (dataset.provisional)."}
+                        }
+                      }
+                    },
+                    "sector_bodies": {"type": "array", "minItems": 1, "description": "Regulators whose part in this function concerns their own field alone, such as medicines or finance, each with its sentence. They stand under their own label and count neither in the cell's status nor in any number. Provisional (dataset.provisional).", "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["id", "name", "basis", "note"],
+                        "properties": {
+                          "id": {"type": "string", "pattern": "^bodies-[0-9a-f]{32}$", "description": "Permanent ID: 'bodies-' plus a new UUID hex value; never reused."},
+                          "basis": {"enum": ["mandate", "activity", "both"], "description": "Why the body is named, as dataset.method (function-coverage) sets out: mandate when a bound text gives it the task or describes the task as its remit or standing work, activity when only a report of a named piece of its work shows it, both when bound texts of each kind exist. The values are those of institutes[].functions[].value, with this field's own rule."},
+                          "name": {"type": "string", "pattern": "\\S", "description": "The body's name, bound by an excerpt, which may be the note's; equal to the related body's name where body_id is set."},
+                          "name_en": {"type": "string", "pattern": "\\S", "description": "English translation of a name that is not in English, as in related_bodies."},
+                          "short": {"type": "string", "pattern": "\\S", "description": "Short name or acronym the page shows ('AgID')."},
+                          "body_id": {"type": "string", "minLength": 1, "description": "The related_bodies id of the same body, where the state's record lists it."},
+                          "website": {"type": "string", "format": "uri", "description": "The body's own official homepage, as in related_bodies. Authored only where body_id is not set; elsewhere generated from the related body."},
                           "note": {"type": "string", "pattern": "\\S", "description": "One sentence in the source's terms on this body's part in the task; an excerpt binds it, and its source is among the cell's source_ids. A fact about the whole cell goes in the cell's note."},
                           "citations": {"$ref": "#/$defs/citations"}
                         }
+                      }},
+                    "pending_law": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["note", "named_bodies"],
+                      "description": "What only a law not yet passed would give for this function: the bodies it names, and one sentence that names the draft. It counts as holding nothing; a plan, budget proposal or policy draft is no such law. What each body would do stands in its designation_note. Provisional (dataset.provisional).",
+                      "properties": {
+                        "note": {"type": "string", "pattern": "\\S", "description": "One sentence on what the draft would do; an excerpt binds it, the excerpts on it name every body in named_bodies, and its source is among the cell's source_ids."},
+                        "named_bodies": {"type": "array", "minItems": 1, "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": ["name"],
+                          "properties": {
+                            "name": {"type": "string", "pattern": "\\S", "description": "The body's name."},
+                            "name_en": {"type": "string", "pattern": "\\S", "description": "English translation of a name that is not in English, as in related_bodies."},
+                            "short": {"type": "string", "pattern": "\\S", "description": "Short name or acronym the page shows ('AgID')."},
+                            "body_id": {"type": "string", "minLength": 1, "description": "The related_bodies id of the same body, where the state's record lists it; the page links its homepage from there."}
+                          }
+                        }},
+                        "citations": {"$ref": "#/$defs/citations"}
                       }
                     },
                     "note": {"type": "string", "pattern": "\\S", "description": "One sentence in the source's terms on what the task covers; an excerpt binds it."},
@@ -1448,8 +1487,8 @@
           "national_framework": {
             "type": "array",
             "minItems": 1,
-            "description": "Outside the EU: how the state governs AI and where the institute sits in that, one line each in our words, each quoted. Shown as Place in the national AI framework. Provisional (dataset.provisional).",
-            "items": {"$ref": "#/$defs/dated_line"}
+            "description": "Outside the EU: how the state governs AI and where the institute sits in that, one line each in our words, each quoted. Shown as Place in the national AI framework. On the EU's own record: the lines every member state's page opens its table of functions with. Provisional (dataset.provisional).",
+            "items": {"$ref": "#/$defs/framework_line"}
           },
           "timeline": {
             "type": "array",
@@ -1814,6 +1853,7 @@
             "type": "string",
             "description": "Where it sits: ministry, agency, university, or a federation of bodies."
           },
+          "host_kind": {"$ref": "#/$defs/setup_kind", "description": "What kind of body the host is, where it is one of the two kinds a state without an institute may already have; an excerpt supports it. An institute that links several bodies has it in legal_form. Provisional (dataset.provisional)."},
           "legal_form": {
             "enum": [
               "new_body",
@@ -2310,12 +2350,16 @@
                   "type": "string",
                   "minLength": 1
                 },
+                "date_basis": {
+                  "const": "first_published",
+                  "description": "Given where the title names a later version than date does: date is then the day the first version was published, and the pages read First published and the date. Provisional (dataset.provisional)."
+                },
                 "co_authors": {
                   "type": "array",
                   "minItems": 1,
                   "uniqueItems": true,
                   "items": {"type": "string", "pattern": "^\\S(.*\\S)?$"},
-                  "description": "For a named_contributor output whose first source is the institute's own page: the organisations credited beside the institute, as the sources name them. The pages name them before the institute; without the field they name the first source's publisher. Provisional (dataset.provisional)."
+                  "description": "For a named_contributor output: the organisations credited beside the institute, as the sources name them, where the first source's publisher is not their name (the institute's own page, say, or a joint report). The pages name them before the institute; without the field they name the first source's publisher. Provisional (dataset.provisional)."
                 },
                 "credited_from": {
                   "$ref": "#/$defs/date_or_partial",
@@ -2869,6 +2913,23 @@
             "minItems": 1,
             "description": "Direct links between the institute and the European AI Office that a source dates, in our words; links only through the International Network are not listed. Shown under Place in the EU framework, newest first. Provisional (dataset.provisional).",
             "items": {"$ref": "#/$defs/dated_line"}
+          },
+          "function_notes": {
+            "type": "array",
+            "minItems": 1,
+            "description": "What a source says that bears on a function but is no entry for it, such as a power the institute may use later, in our words; an excerpt supports the text. Shown with the institute's functions and, where the EU AI Office has no entry, beside that function on the pages of EU member states. Provisional (dataset.provisional).",
+            "items": {
+              "type": "object",
+              "required": ["id", "code", "text", "source_ids"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type": "string", "pattern": "^function_notes-[0-9a-f]{32}$"},
+                "code": {"type": "string", "description": "A code of dataset.vocabularies.function."},
+                "text": {"type": "string", "pattern": "^\\S(.*\\S)?$"},
+                "source_ids": {"$ref": "#/$defs/source_ids_required"},
+                "citations": {"$ref": "#/$defs/citations"}
+              }
+            }
           },
           "national_partners": {
             "type": "object",
@@ -4936,6 +4997,21 @@
         "citations": {"$ref": "#/$defs/citations"}
       }
     },
+    "setup_kind": {"enum": ["research_institute", "ai_supervisor"]},
+    "framework_line": {
+      "type": "object",
+      "required": ["id", "date", "text", "source_ids"],
+      "additionalProperties": false,
+      "description": "A dated line in our words, one or two sentences as in sourced_line; excerpts support its date and its text. Provisional (dataset.provisional).",
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z_]+-[0-9a-f]{32}$"},
+        "date": {"$ref": "#/$defs/date_or_partial"},
+        "text": {"type": "string", "pattern": "^\\S(.*\\S)?$"},
+        "source_ids": {"$ref": "#/$defs/source_ids_required"},
+        "citations": {"$ref": "#/$defs/citations"},
+        "opening": {"const": true, "description": "On one or two lines of a record: they open the page's table of functions as text, without their dates, and are not listed again below it."}
+      }
+    },
     "event_short": {
       "type": "string",
       "minLength": 1,
@@ -5272,7 +5348,7 @@
         },
         "lead": {
           "const": true,
-          "description": "On one role claim of the closest body (body_id is closest_body.body_id): the claim its summary line quotes, the role claim closest to model testing. Its text names the speaker and carries the English of its quote in quotation marks."
+          "description": "On one role claim of the closest body (body_id is closest_body.body_id): the claim its summary line quotes, the role claim closest to model testing. Its text names the speaker and carries the English of its quote in quotation marks. On an institute's function claim, at most one per function: the strongest example, which the state's page shows first in place of the newest."
         },
         "text": {
           "type": "string",

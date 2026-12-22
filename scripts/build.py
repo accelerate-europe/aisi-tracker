@@ -592,6 +592,8 @@ def check_consistency(d: dict, require_roster: bool = False, complete: bool = Fa
                 refs(f"institute {i['id']} {k}", i[k]["source_ids"])
         for n, line in enumerate(i.get("ai_office_links", [])):
             refs(f"institute {i['id']} ai_office_links[{n}]", line["source_ids"])
+        for n, line in enumerate(i.get("function_notes", [])):
+            refs(f"institute {i['id']} function_notes[{n}]", line["source_ids"])
         for key, span in (i.get("intervals") or {}).items():
             if span is not None and span["days_min"] > span["days_max"]:
                 errors.append(f"institute {i['id']}: intervals.{key} days_min exceeds days_max")

@@ -6,8 +6,8 @@ import json
 import pytest
 from jsonschema import Draft202012Validator
 
-from scripts import build
-from scripts.claim_checks import check_claims, coverage_codes
+from scripts import build, published
+from scripts.claim_checks import body_names, check_claims, check_coverage, coverage_codes
 from scripts.references import authored_schema, stable_selector, support_pointer
 from scripts.row_checks import check_websites
 
@@ -239,3 +239,53 @@ def test_a_body_has_one_homepage(covered):
     assert any("elsewhere in the same state's record" in e for e in check_websites(covered))
     twin.update(name="Synthetic Council; Synthetic Office")
     assert any("names several bodies" in e for e in check_websites(covered))
+
+
+@pytest.fixture
+def separate(covered):
+    """A cell with a sector regulator and a law not yet passed beside its bodies."""
+    cells(covered)[1].update(sector_bodies=[{"id": "bodies-" + "3" * 32, "name": "Medicines Agency", "basis": "mandate", "note": "It advises on medicines."}],
+                             pending_law={"note": "Under a draft law the ministry would advise.", "named_bodies": [{"name": "Synthetic Ministry"}]})
+    covered["sources"][0]["excerpts"] += [{"text": "The agency advises on medicines.", "supports": [f"{CELL}/1/sector_bodies/0/name", f"{CELL}/1/sector_bodies/0/note"]},
+                                          {"text": "The ministry would advise.", "supports": [f"{CELL}/1/pending_law/note"]}]
+    return covered
+
+
+def test_sector_regulators_and_a_pending_law_stand_apart_with_their_sources(separate):
+    assert shape_errors(separate) == [] and check_claims(separate) == []
+    shown = published.publish(separate)["jurisdictions"][1]["function_coverage"]["cells"][1]
+    assert shown["sector_bodies"][0]["citations"]["note"] == ["gb-source"] and shown["pending_law"]["citations"]["note"] == ["gb-source"]
+    assert [body["name"] for body in shown["bodies"]] == [body["name"] for body in cells(separate)[1]["bodies"]]
+
+
+@pytest.mark.parametrize(("change", "fault"), [
+    (lambda d: cells(d)[1]["pending_law"]["named_bodies"].append({"name": "Medicines agency"}), "is named twice"),
+    (lambda d: cells(d)[1]["pending_law"]["named_bodies"][0].update(body_id="test-regulator"), "is named twice"),  # one body under two names
+    (lambda d: cells(d)[1]["pending_law"]["named_bodies"].append({"name": "Another name", "body_id": "test-regulator"}), "differs from the name"),
+    (lambda d: cells(d)[1]["pending_law"]["named_bodies"][0].update(body_id="nobody"), "is not a related body"),
+    (lambda d: cells(d)[1]["bodies"][1].update(member_id="nobody"), "does not name it as a member"),
+    (lambda d: unbind(d, f"{CELL}/1/sector_bodies/0/name"), "sector_bodies/0/name"),
+    (lambda d: unbind(d, f"{CELL}/1/sector_bodies/0/note"), "sector_bodies/0/note"),
+    (lambda d: unbind(d, f"{CELL}/1/pending_law/note"), "pending_law/note"),
+])
+def test_a_fault_in_the_separate_entries_is_seen(separate, change, fault):
+    change(separate)
+    assert any(fault in e for e in build.check_consistency(separate, require_roster=False, complete=True))
+
+
+def test_a_body_is_known_by_either_name_however_it_is_spelt():
+    lab = {"name": "Laboratoire national d'essais", "name_en": "National Testing Laboratory"}
+    assert body_names(lab) & body_names({"name": "Laboratoire National d\u2019Essais"})
+    assert body_names(lab) & body_names({"name": "LNE", "name_en": "National Testing Laboratory"})
+    assert not body_names(lab) & body_names({"name": "Another laboratory", "name_en": "Another Laboratory"})
+
+
+@pytest.mark.parametrize("entries", [lambda cell: cell["sector_bodies"], lambda cell: cell["pending_law"]["named_bodies"]])
+def test_an_alias_and_the_own_institute_are_seen_in_both_new_lists(separate, entries):
+    entry = entries(cells(separate)[1])[0]
+    entry["name_en"] = "SYNTHETIC COUNCIL"  # a counted body's name, in other capitals
+    assert any("is named twice" in e for e in build.check_consistency(separate, require_roster=False, complete=True))
+    institute = copy.deepcopy(separate["institutes"][0]) | {"id": "own", "name": "Synthetic Own Institute"}
+    entry["name_en"] = "Synthetic own institute"
+    faults = check_coverage(separate["jurisdictions"][1] | {"institute_id": "own"}, separate["dataset"]["vocabularies"], {"own": institute})
+    assert any("is the state's own institute" in e for e in faults)
