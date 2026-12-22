@@ -19303,6 +19303,72 @@
           "source_ids": [
             "my-digital-2026-07"
           ]
+        },
+        {
+          "name": "National Cyber Security Agency",
+          "website": "https://www.nacsa.gov.my/",
+          "role": "It published a framework for the cyber security of AI systems.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "my-nacsa-aiscf-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-12b9fa56ceef4d39a146170ca934e943"
+        },
+        {
+          "name": "Ministry of Science, Technology and Innovation",
+          "website": "https://www.mosti.gov.my/",
+          "role": "It published the national guidelines on AI governance and ethics.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "my-mosti-aige-2024"
+          ],
+          "kind": "other",
+          "id": "related_bodies-cbd84efefed342eaabc4c207c5acddc2"
+        },
+        {
+          "name": "Department of Personal Data Protection",
+          "website": "https://www.pdp.gov.my/",
+          "role": "Its guideline on automated decisions includes good practice for using AI.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "my-jpdp-admp-guideline-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-912f4e5800ea45948cde86708427c7df"
+        },
+        {
+          "name": "Department of Standards Malaysia",
+          "website": "https://www.jsm.gov.my/",
+          "role": "It says that it is committed to developing national standards on AI and adopting international ones.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "my-jsm-ai-standards"
+          ],
+          "kind": "other",
+          "id": "related_bodies-56af1e95dff5484d80d90567b24a9107"
+        },
+        {
+          "name": "MIMOS Berhad",
+          "website": "https://www.mimos.my/",
+          "role": "The national applied research centre under the science ministry developed technology to detect deepfakes.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "my-mimos-deepfake-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-013990e14be941f29c3cbf7a925446d1"
+        },
+        {
+          "name": "Khazanah Research Institute",
+          "website": "https://www.krinstitute.org/",
+          "role": "Its report recommends six ways to strengthen AI governance in Malaysia.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "my-kri-ai-governance-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-54ecdbf1a22943b6ad6e990b53d88a79"
         }
       ],
       "next_check": {
@@ -19330,7 +19396,26 @@
             "scope": "Status confidence raised to high: the Ministry of Digital release states the establishment. Partial check, not a full record re-check."
           }
         ],
-        "last_checked_basis": "historical_upper_bound"
+        "last_checked_basis": "historical_upper_bound",
+        "passes": [
+          {
+            "date": "2026-12-22",
+            "languages": [
+              "en",
+              "ms"
+            ],
+            "places": [
+              "Parliament's Hansard",
+              "the ministries' and agencies' sites",
+              "AI Malaysia's site",
+              "the regulators' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "my-digital-2026-07",
@@ -19339,7 +19424,18 @@
         "my-bernama-2026-07",
         "my-scoop-2026-09",
         "eap-asean-ai-safe-2025",
-        "my-bernama-asean-2026"
+        "my-bernama-asean-2026",
+        "my-nacsa-aiscf-2026",
+        "my-mosti-aige-2024",
+        "my-jpdp-admp-guideline-2026",
+        "my-jsm-ai-standards",
+        "my-mimos-deepfake-2026",
+        "my-kri-ai-governance-2025",
+        "my-kri-about",
+        "my-sirim-ai-management-2025",
+        "my-hansard-2026-10-29",
+        "my-mcmc-risk-code-faq-2026",
+        "my-mcmc-risk-code-2026"
       ],
       "notes": "Aireen Omar, the chair of AI Malaysia Berhad, said on 12 September 2026 that the institute and an AI Governance Bill are the agency's priorities. The Minister of Digital announced in January 2026 that the secretariat of the ASEAN AI Safety Network will be based in Kuala Lumpur.",
       "region": {
@@ -19382,6 +19478,175 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "function_coverage": {
+        "date": "2026-12-22",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "CyberSecurity Malaysia's annual report for 2025; searches for a body other than the institute that tests AI models.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The sites of AI Malaysia, MIMOS, CyberSecurity Malaysia and the standards department; searches for published test methods and benchmarks.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-d8a077b8b0e240e88015983d859d5cf9",
+                "body_id": "related_bodies-013990e14be941f29c3cbf7a925446d1",
+                "name": "MIMOS Berhad",
+                "basis": "activity",
+                "short": "MIMOS"
+              }
+            ],
+            "source_ids": [
+              "my-mimos-deepfake-2026"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-74db0d9e413e463bb5c1fc9891f65d54",
+                "body_id": "related_bodies-82a98300434f584c997273949537a132",
+                "name": "AI Malaysia Berhad",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-ef88877d136549ae909d4fda787e56bc",
+                "body_id": "related_bodies-56af1e95dff5484d80d90567b24a9107",
+                "name": "Department of Standards Malaysia",
+                "basis": "mandate",
+                "short": "JSM"
+              },
+              {
+                "id": "bodies-bd817464705348c08a5a68d24eb9066d",
+                "body_id": "related_bodies-12b9fa56ceef4d39a146170ca934e943",
+                "name": "National Cyber Security Agency",
+                "basis": "activity",
+                "short": "NACSA"
+              },
+              {
+                "id": "bodies-fcc1591e00c040a8af9218fe0d83abdd",
+                "body_id": "related_bodies-cbd84efefed342eaabc4c207c5acddc2",
+                "name": "Ministry of Science, Technology and Innovation",
+                "basis": "activity",
+                "short": "MOSTI"
+              },
+              {
+                "id": "bodies-60bbaff019934635a2f8876bf85f03a2",
+                "body_id": "related_bodies-912f4e5800ea45948cde86708427c7df",
+                "name": "Department of Personal Data Protection",
+                "basis": "activity",
+                "short": "JPDP"
+              }
+            ],
+            "source_ids": [
+              "my-digital-2026-07",
+              "my-jsm-ai-standards",
+              "my-nacsa-aiscf-2026",
+              "my-mosti-aige-2024",
+              "my-jpdp-admp-guideline-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "note": "The Malaysian Communications and Multimedia Commission is not listed because the code that it issues and supervises, which has platforms label generated or manipulated content that looks real, covers only licensed online communication and content services.",
+            "searched": "The Online Safety Act's risk mitigation code, the communications regulator's statement on Grok and the parliamentary record of October 2026; searches for a body that enforces rules on AI across fields.",
+            "source_ids": [
+              "my-mcmc-risk-code-faq-2026",
+              "my-mcmc-risk-code-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-e88d39d3e1e647eeafb0136c9432ce40",
+                "body_id": "related_bodies-013990e14be941f29c3cbf7a925446d1",
+                "name": "MIMOS Berhad",
+                "basis": "mandate",
+                "short": "MIMOS"
+              }
+            ],
+            "source_ids": [
+              "my-mimos-deepfake-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The parliamentary record of October 2026 and CyberSecurity Malaysia's pages; searches for a body that tracks AI risks over time.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "AI Malaysia's account of its purpose and the publications of the Malaysian Foresight Institute; searches for scenarios about the future of AI.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-f97c3a627230491cb8a5cee2b5020b8f",
+                "body_id": "related_bodies-54ecdbf1a22943b6ad6e990b53d88a79",
+                "name": "Khazanah Research Institute",
+                "basis": "activity",
+                "short": "KRI"
+              }
+            ],
+            "source_ids": [
+              "my-kri-ai-governance-2025"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "CyberSecurity Malaysia's incident service and the parliamentary record of November 2026; searches for a body other than the institute that collects AI incidents.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "note": "SIRIM Berhad is not listed because the certification it introduced in November 2025 covers how an organisation manages AI, not AI systems.",
+            "searched": "The pages of SIRIM and the standards department; searches for certification of AI systems.",
+            "source_ids": [
+              "my-sirim-ai-management-2025"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "searched": "The national technology sandbox, MyDIGITAL's request for a study and the central bank's sandbox; searches for a regulatory sandbox for AI run by a body other than the institute.",
+            "source_ids": []
+          }
+        ]
+      },
+      "national_framework": [
+        {
+          "id": "national_framework-1d68e354c8e94bdabf53e79f88d4d7b0",
+          "date": "2026-10-29",
+          "text": "The Minister of Digital told parliament that a bill on AI governance should be tabled in early 2027.",
+          "source_ids": [
+            "my-hansard-2026-10-29"
+          ]
+        },
+        {
+          "id": "national_framework-4686df46c9e34aa38ec08e56ca5e990b",
+          "date": "2026-06-01",
+          "text": "A code took effect that has licensed online platforms label generated or manipulated content that could pass as real.",
+          "source_ids": [
+            "my-mcmc-risk-code-2026"
+          ]
+        }
       ]
     },
     {
@@ -66570,6 +66835,34 @@
             }
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Trusted AI Governance: Developing governance frameworks, codes of ethics, standards, and trust mechanisms, as well as coordinating AI-related policies;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-74db0d9e413e463bb5c1fc9891f65d54"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "AI Malaysia will spearhead the following core responsibilities:"
+            }
+          ]
         }
       ],
       "origin": "MY",
@@ -191944,6 +192237,641 @@
         "retrieved": "2026-12-22T07:03:00Z",
         "sha256": "3f72638b1c827a1bbc8c0a3217edd263b8e3191025a7edf9ede3c3869482990d",
         "text_sha256": "261fe52f864a9dc41eb73d9bda77a67d9acbc65f912893eaaf363b8bd61bd32d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "my-nacsa-aiscf-2026",
+      "url": "https://www.nacsa.gov.my/doc/AISCF.pdf",
+      "title": "AI Systems Cyber Security Framework (AISCF)",
+      "publisher": "National Cyber Security Agency",
+      "type": "primary",
+      "language": "en",
+      "origin": "MY",
+      "published": "2026",
+      "archive_url": "https://web.archive.org/web/20261129113050if_/https://www.nacsa.gov.my/doc/AISCF.pdf",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "This framework is intended for all organisations involved in the development, deployment, integration, operation, procurement, and use of AI Systems across both the public and private sectors.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-bd817464705348c08a5a68d24eb9066d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-12b9fa56ceef4d39a146170ca934e943"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "the National Cyber Security Agency (NACSA) has developed the Artificial Intelligence Systems Cyber Security Framework (AISCF)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:10:59Z",
+        "sha256": "672dbfc47ed2e03426d4b99e62a7a207f16b7f027e52f9c994ccab0a1b9acb46",
+        "text_sha256": "75971603e4c041c5a33a2d07062ff5adc01807a6f4fb8c696a3e7a13c8087b96",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "my-mosti-aige-2024",
+      "url": "https://www.mosti.gov.my/wp-content/uploads/2024/09/NATIONAL-GUIDELINES-OF-AIGE-20241118.pdf",
+      "title": "The National Guidelines on AI Governance & Ethics",
+      "publisher": "Ministry of Science, Technology and Innovation",
+      "type": "primary",
+      "language": "en",
+      "origin": "MY",
+      "published": "2024-09",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "These national guidelines are intended to cater to Designer, Developers, Technology Providers, and Suppliers",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fcc1591e00c040a8af9218fe0d83abdd"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cbd84efefed342eaabc4c207c5acddc2"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Published by: Ministry of Science, Technology and Innovation"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:00Z",
+        "sha256": "53ad6738d33e80f2692319a8e48dbc170e54b363d4104680ba37c24c5ae20a93",
+        "text_sha256": "bb00dfb46fd3cf6922eac70f17846553bcf8e392f25f348ad4a5236e24e9ded0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "my-jpdp-admp-guideline-2026",
+      "url": "https://www.pdp.gov.my/wp-content/uploads/2026/04/Automated-Decision-Making-And-Profiling-Guideline-ADMP.pdf",
+      "title": "Personal Data Protection Guideline: Automated Decision-Making and Profiling (ADMP)",
+      "publisher": "Department of Personal Data Protection",
+      "type": "primary",
+      "language": "en",
+      "origin": "MY",
+      "published": "2026-04",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "on AI systems or services when developing, providing, or using AI for ADMP",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-60bbaff019934635a2f8876bf85f03a2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-912f4e5800ea45948cde86708427c7df"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "INTRODUCTION TO AUTOMATED DECISION-MAKING AND PROFILING"
+            },
+            {
+              "kind": "definition",
+              "text": "This Guideline is issued by the Personal Data Protection Commissioner"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:02Z",
+        "sha256": "c666c73ca9d084f5b940e9ae44e992be471150b8c774fef0e1e6ed2a298c5bab",
+        "text_sha256": "a386f4a4cb615651914de6375e0f48e7d1200ecde953e6baef5b3c98867e180e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "my-jsm-ai-standards",
+      "url": "https://aistandards.my/",
+      "title": "MY-AI Standards",
+      "publisher": "Department of Standards Malaysia",
+      "type": "primary",
+      "language": "en",
+      "origin": "MY",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "The Department of Standards Malaysia (JSM) is committed to advancing responsible AI governance through the development of Malaysian Standards (MS) and the adoption of international standards, such as ISO/IEC 42001 and the ISO/IEC AI series.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-ef88877d136549ae909d4fda787e56bc"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-56af1e95dff5484d80d90567b24a9107"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:02Z",
+        "sha256": "8f20ee6081d7631d127072bc9d91a64ee40e5eea007023dbdfae5a323bccb5a9",
+        "text_sha256": "a63cbf31a015eeae537db9aa2096b84ae7ea50ad615d8c8d53feb900674139b2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "my-mimos-deepfake-2026",
+      "url": "https://www.mimos.my/you-cannot-trust-what-you-see-anymore-malaysias-deepfake-crisis-and-the-technology-fighting-back/",
+      "title": "You Cannot Trust What You See Anymore: Malaysia's Deepfake Crisis and the Technology Fighting Back",
+      "publisher": "MIMOS Berhad",
+      "type": "primary",
+      "language": "en",
+      "origin": "MY",
+      "published": "2026-07-21",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "MIMOS, the national applied R&D centre under the Ministry of Science, Technology and Innovation (MOSTI), has developed multi-vector deepfake detection technology",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-d8a077b8b0e240e88015983d859d5cf9"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-013990e14be941f29c3cbf7a925446d1"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "These are complementary roles: NAIO defines the regulations, while MIMOS builds the tools to implement and enforce them.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-e88d39d3e1e647eeafb0136c9432ce40"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "MIMOS builds the technical infrastructure that makes AI policy enforceable in practice."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:01Z",
+        "sha256": "7234f356bd6ad8daf2f13684094007749f2bac7225b7d749641cff37d5e6765b",
+        "text_sha256": "8125813372a4fadda8f0aeeb7ef213d3f6c8059499801878e6e03d51858cc615",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "my-kri-ai-governance-2025",
+      "url": "https://www.krinstitute.org/publications/AI_Governance_in_Malaysia-_Risks_Challenges_and_Pathways_Forward",
+      "title": "AI Governance in Malaysia: Risks, Challenges and Pathways Forward",
+      "publisher": "Khazanah Research Institute",
+      "type": "primary",
+      "language": "en",
+      "origin": "MY",
+      "published": "2025-01-28",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Chapter 5: Policy Recommendations outlines six actionable pathways to strengthen Malaysia’s AI governance, focusing on improving national coordination, engaging in global AI governance and developing an agile regulatory framework.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-f97c3a627230491cb8a5cee2b5020b8f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-54ecdbf1a22943b6ad6e990b53d88a79"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "source_id": "my-kri-about",
+              "text": "was formed in 2014 as a company limited by guarantee with Khazanah Nasional Berhad (“Khazanah”) as its sole member."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:03Z",
+        "sha256": "fd3b90a6cb1512e08dbe0dd8acdee1c129e4f47c0987a883f643efa1b1f46757",
+        "text_sha256": "22c20ea04454be147fe8503d8a1380fa1d677ad7b832163a8435b96250130467",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "my-kri-about",
+      "url": "https://www.krinstitute.org/about-us",
+      "title": "About us",
+      "publisher": "Khazanah Research Institute",
+      "type": "primary",
+      "language": "en",
+      "origin": "MY",
+      "accessed": "2026-12-22",
+      "excerpts": [],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:41:02Z",
+        "sha256": "f7df252d630b2269d918002ddbb29b7a0c21323ece67a19b32f815db2a19e0a3",
+        "text_sha256": "16627d45aeba0c79e5ed1e1e181cb589029e1cfa23e1f7b4366ada12a71de2ce",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "my-sirim-ai-management-2025",
+      "url": "https://www.sirim.my/Pages/AI-InnoCert2025.aspx",
+      "title": "SIRIM Introduces New AI and Innovation Management Certifications",
+      "publisher": "SIRIM Berhad",
+      "type": "primary",
+      "language": "en",
+      "origin": "MY",
+      "published": "2025-11-19",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "SIRIM Berhad today announced the introduction of the AI Management System Certification (ISO/IEC 42001)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "offers organisations a structured framework to manage artificial intelligence ethically and accountably.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:03Z",
+        "sha256": "b36e47d94ec03b9c095c2cf340ce05777acd395d98f5d7bc488fbc87e7bfaf7b",
+        "text_sha256": "5791198ab311c0c04c943c4c8a4b8171866387371156cb3ee5e7de09fd3c7f68",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "my-hansard-2026-10-29",
+      "url": "https://hansard.parlimen.gov.my/en-GB/hansard/dewan-rakyat/2026-10-29",
+      "title": "Dewan Rakyat Hansard, 29 October 2026 (draft)",
+      "publisher": "Parliament of Malaysia",
+      "type": "primary",
+      "language": "ms",
+      "origin": "MY",
+      "published": "2026-10-29",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Rang Undang-undang Tadbir Urus Kecerdasan Buatan AI yang dijangkakan untuk dibentangkan di Dewan Rakyat pada awal tahun 2027.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-1d68e354c8e94bdabf53e79f88d4d7b0"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "The AI Governance Bill, which is expected to be tabled in the Dewan Rakyat in early 2027.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Menteri Digital - Tuan Gobind Singh Deo",
+              "gloss": "Minister of Digital - Tuan Gobind Singh Deo"
+            }
+          ]
+        },
+        {
+          "text": "Oct292026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-1d68e354c8e94bdabf53e79f88d4d7b0"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "29 October 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:02Z",
+        "sha256": "8d51edc8715b7f1bba147bbc86709c3a59f72ec955a98646787f6842510b3dd5",
+        "text_sha256": "ffbe9971cf7c9bcf69e6767aa92748538ee5d2e50d844a5c3b0d02b0f7168d8c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "my-mcmc-risk-code-faq-2026",
+      "url": "https://www.mcmc.gov.my/skmmgovmy/media/General/pdf2/FREQUENTLY-ASKED-QUESTIONS-ON-THE-RISK-MITIGATION-CODE-UNDER-THE-ONLINE-SAFETY-ACT-2025.pdf",
+      "title": "Frequently Asked Questions on the Risk Mitigation Code under the Online Safety Act 2025",
+      "publisher": "Malaysian Communications and Multimedia Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "MY",
+      "published": "2026-05-22",
+      "archive_url": "https://web.archive.org/web/20260717020933if_/https://www.mcmc.gov.my/skmmgovmy/media/General/pdf2/FREQUENTLY-ASKED-QUESTIONS-ON-THE-RISK-MITIGATION-CODE-UNDER-THE-ONLINE-SAFETY-ACT-2025.pdf",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "must ensure that generated or manipulated content that closely resemble real people or events are clearly labelled.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "applications service providers and content applications service providers, which utilise Internet access service to enable communication between users or to provide content"
+            },
+            {
+              "kind": "definition",
+              "text": "manipulated content (e.g., deepfakes) from real content."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:03:10Z",
+        "sha256": "0b92b30c705e16613af9634e3d99f0c029081258edca621f7bfec05b4a814885",
+        "text_sha256": "fbc9f81d244b5ac7ffb567c4980148d12ac6f137d3205af9044511fc06df04bc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "my-mcmc-risk-code-2026",
+      "url": "https://www.mcmc.gov.my/skmmgovmy/media/General/pdf2/ONSA-Risk-Mitigation-Code_1.pdf",
+      "title": "Risk Mitigation Code under the Online Safety Act 2025",
+      "publisher": "Malaysian Communications and Multimedia Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "MY",
+      "published": "2026-05-22",
+      "archive_url": "https://web.archive.org/web/20260523075731if_/https://www.mcmc.gov.my/skmmgovmy/media/General/pdf2/ONSA-Risk-Mitigation-Code_1.pdf",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "the Licensed Service Providers prove to the satisfaction of the Commission that the alternative measures will better mitigate the risk of users being exposed to harmful content.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "This Code is issued by the Commission under section 80 of the ONSA 2025"
+            }
+          ]
+        },
+        {
+          "text": "Ensure that generated or manipulated images, audio or video that closely resemble real persons, objects, places, entities or events and are likely to falsely appear authentic or truthful to a person, are clearly distinguishable through prominent labels or markings",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-4686df46c9e34aa38ec08e56ca5e990b"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "a licensed applications service provider or a licensed content applications service provider"
+            }
+          ]
+        },
+        {
+          "text": "Date of Enforcement: 1 June 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-4686df46c9e34aa38ec08e56ca5e990b"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T07:19:03Z",
+        "sha256": "bbe9ea1d8558375004f6e887b75d0e03b0c7f329b65052d002ce48c746989aa5",
+        "text_sha256": "cba40ae6e6645afa257e252c1aea6102401c95dd47229da076fcda4a3bfb306e",
         "text_scheme": 1
       }
     }
