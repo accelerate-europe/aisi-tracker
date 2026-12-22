@@ -2886,11 +2886,91 @@ def check_state_counts(soup, data: dict) -> list[str]:
         errors.append("the EU level entry is not first in Europe, state by state")
     if soup.select_one('#world-cards .card[data-j="EU"]'):
         errors.append("the EU appears under Worldwide")
-    # Principle Supporting text: the note is the (i) after the heading, never a line under it.
-    note = first.select_one(".eu-head > button.info#eu-scope") if first else None
-    if not note or not tip_of(note).strip():
-        errors.append("EU level heading lacks its (i) with a non-empty scope tooltip")
+    # Principles Supporting text and Worldwide table: the (i) after "EU level" in the EU's row, never a line under it.
+    notes = soup.select("#eu-scope")
+    if len(notes) != 1 or notes[0].find_parent("tr", attrs={"data-j": "EU"}) is None or not notes[0].find_parent("tr").select_one("td .qualifiers > button.info#eu-scope") or not tip_of(notes[0]).strip():
+        errors.append("the EU's row in the table lacks its (i) with a non-empty scope tooltip")
     return errors
+
+
+TABLE_SOURCE_COLUMNS = ("inst", "since", "budget", "staff")  # Evaluation work: check_operating_output; Network: the memberships
+
+
+def expected_table_sources(jurisdiction: dict, institute: dict | None, data: dict) -> dict[str, set]:
+    """The sources each value cell of a row in the table of all states cites, from the records."""
+    want = {column: set() for column in TABLE_SOURCE_COLUMNS}
+    if jurisdiction["status"] != "none_identified" and jurisdiction.get("status_since"):
+        want["since"] = set(citation_fields(jurisdiction, ["since"]))
+    if institute:
+        display = institute["display"]
+        want["inst"] = set() if institute.get("website") else set(citation_fields(institute, ["inst"]))
+        if record := display["funding_records"].get(display.get("budget") or ""):
+            compared = display.get("comparison_funding") == record["id"]
+            figure = ["eur_per_year_est", "annual_basis_code"] if compared else ["amount", "currency"]  # an estimate a year where one is compared, else the amount as stated
+            want["budget"] = set(citation_fields(record, [*figure, "amount_qualifier", "period", "commitment", "kind", "confidence"])) | set(rate_sources(record, data))
+        if record := display["staff_records"].get(display.get("staff") or ""):
+            fields = ["total", "total_qualifier", "technical", "technical_qualifier"] if record.get("total") is not None else ["technical", "technical_qualifier"] if record.get("technical") is not None else ["description"]
+            want["staff"] = set(citation_fields(record, [*fields, "as_of"]))
+    return want
+
+
+def expected_table_words(jurisdiction: dict, institute: dict | None) -> dict[str, str | None]:
+    """The words of a row's date and staff cells, from the records; None for the dash of a field that cannot apply."""
+    since = expected_date(jurisdiction["status_since"]) if jurisdiction["status"] != "none_identified" and jurisdiction.get("status_since") else None
+    if not institute:
+        return {"since": since, "staff": None}
+    record = institute["display"]["staff_records"].get(institute["display"].get("staff") or "")
+    if not record:
+        return {"since": since, "staff": "Not published"}
+    technical = expected_staff_total({"total": record["technical"], "total_qualifier": record.get("technical_qualifier")}) if record.get("technical") is not None else None
+    if record.get("total") is not None:
+        words = expected_staff_total(record)
+        if technical:
+            words += f" {'person' if record['total'] == 1 else 'people'}, {technical} of them in technical roles"
+    else:
+        words = f"{technical} in technical roles" if technical else record["description"]
+    words += f" ({expected_date(record['as_of'])})" if record.get("as_of") else ""
+    return {"since": since, "staff": " ".join(filter(None, (words, figure_grade(record))))}
+
+
+def check_table_records(soup, data: dict) -> list[str]:
+    """Every row of the table of all states, the EU's included: its date and staff read as the record gives them, and its institute,
+    date, budget and staff cite exactly the sources of the record shown, the numbers of each mark ascending. The other cells'
+    words: check_budget_output, check_operating_output and the institute-name check."""
+    errors, tested = [], Counter()
+    worked = {entry["institute_id"]: entry for entry in json.loads(STAFF_FIGURES.read_text(encoding="utf-8"))["staff"]}
+    institutes, rows = {i["jurisdiction_id"]: i for i in data["institutes"]}, Keyed(soup, "#world-eu > tr[data-j], #world-rows > tr[data-j], #world-rest > tr[data-j]")
+    for jurisdiction in data["jurisdictions"]:
+        row = rows.one(jurisdiction["id"])
+        if row is None:
+            errors.append(f"table of all states: {jurisdiction['id']} has no row")
+            continue
+        institute = institutes.get(jurisdiction["id"])
+        if institute and (entry := worked.get(institute["id"])):  # which record is shown: the hand-worked latest total, not the export's own choice
+            shown = institute["display"]["staff_records"].get(institute["display"].get("staff") or "", {})
+            if (shown.get("total"), shown.get("as_of")) != (entry["total"], entry["as_of"]):
+                errors.append(f"table of all states, {jurisdiction['id']}: staff shows {shown.get('total')} of {shown.get('as_of')}, the hand-worked latest total is {entry['total']} of {entry['as_of']}")
+        if institute and institute.get("website"):
+            links = [a["href"] for a in row.select('td[data-col="inst"] a[href]:not(.cn)')]
+            if links != [institute["website"]]:
+                errors.append(f"table of all states, {jurisdiction['id']}: the institute links to {links}, not to its site")
+        for column, words in expected_table_words(jurisdiction, institutes.get(jurisdiction["id"])).items():
+            cell = copy.copy(row.select_one(f'td[data-col="{column}"]'))
+            for cites in cell.select(".cites") if cell else []:
+                cites.decompose()
+            shown = " ".join(cell.get_text().split()) if cell else ""
+            if cell is None or (not is_structural_absence(cell) if words is None else shown != words):
+                errors.append(f"table of all states, {jurisdiction['id']}: {column} reads {shown!r}, its record gives {words!r}")
+        for group in row.select(".cites"):
+            numbers = [int(a.get_text()) for a in group.select("a.cn")]
+            if numbers != sorted(set(numbers)):
+                errors.append(f"table of all states, {jurisdiction['id']}: a mark's sources are numbered {numbers}, not ascending")
+        for column, want in expected_table_sources(jurisdiction, institutes.get(jurisdiction["id"]), data).items():
+            tested[column] += bool(want)
+            cell = row.select_one(f'td[data-col="{column}"]')
+            if cell is None or (cited := {a["data-source-id"] for a in cell.select("a.cn")}) != want:
+                errors.append(f"table of all states, {jurisdiction['id']}: {column} cites {sorted(cited) if cell else None}, its record {sorted(want)}")
+    return errors + [f"table of all states: no {column} with a source was tested" for column in ("since", "budget", "staff") if not tested[column]]
 
 
 # Headline (decision D5, wording 4 Nov 2026): "N of M [European] states have an AI Security Institute. K more are planning, proposing or exploring one."
@@ -3412,9 +3492,11 @@ def check_absence_wording(soup) -> list[str]:
     box = scroll.find_parent(class_="table-scroll") if scroll else None
     if not legend or " ".join(legend.get_text().split()) != WORLD_LEGEND or box is None or box.find_next_sibling() is not legend:
         errors.append(f"the world table lacks its legend line {WORLD_LEGEND!r} directly under it")
-    for node in soup.select("#entries .card .missing.na, #world-cards .card .missing.na"):
+    if not soup.select("#world-rows .missing.na"):
+        errors.append("the table of all states has no dash to check its tooltip")
+    for node in soup.select("#entries .card .missing.na, #world-cards .card .missing.na, #world-eu .missing.na, #world-rows .missing.na"):
         if tip_of(node).strip() or node.has_attr("title") or node.has_attr("tabindex"):  # Method defines the dash
-            errors.append("a card dash has a tip with no visible cue (Method defines it)")
+            errors.append("a dash has a tip with no visible cue (Method defines it)")
     visible = BeautifulSoup(str(soup), "html.parser")
     for node in visible.select("#method-details, #rules, #limits, #changes, template, script, style, .srcs, .card.mini, #tip"):
         node.decompose()
@@ -3496,8 +3578,6 @@ def check_figure_grades(soup, data: dict) -> list[str]:
             kind = place.split()[1]
             record = shown.get(kind)
             if record is None:
-                continue
-            if place.startswith("table") and jurisdictions[jid]["kind"] == "supranational":
                 continue
             expected_places += 1
             if node is None:
@@ -4966,6 +5046,7 @@ def check_summary_data(html: str, data: dict) -> list[str]:
     ):
         errors.append("map definitions remain separate or hidden from accessibility")
     errors.extend(check_state_counts(soup, data))
+    errors.extend(check_table_records(soup, data))
     errors.extend(check_supporting_text(soup, data))
     errors.extend(check_figure_grades(soup, data))
     errors.extend(check_glyphs(soup))
@@ -9544,9 +9625,10 @@ def check_wrapped_rows(page) -> list[str]:
     page.evaluate("""() => {
       window.rowFixtures = [];
       const targets = '.meta > span:first-child, .card .top .name, .fund-identity h4, .dlist .dl-title, .dlist .d, .card.mini > summary .find, .card:not(.mini) .row .v, .legend-definition, .fund-staff .fund-value, .fund-budget .fund-value, #world-rows td[data-col="inst"], .development-text';
+      window.rowTypesAbsent = [];
       for (const selector of targets.split(', ')) {
         const node = document.querySelector(selector);
-        if (!node) continue;
+        if (!node) { window.rowTypesAbsent.push(selector); continue; }
         const saved = [...node.childNodes];
         const fixture = document.createElement('span');
         fixture.textContent = 'First line'; fixture.appendChild(document.createElement('br'));
@@ -9557,7 +9639,9 @@ def check_wrapped_rows(page) -> list[str]:
       }
     }""")
     try:
-        return check_baselines_and_rhythm(page)
+        # A row type that left the page would otherwise pass untested: its selector goes with it.
+        absent = [f"wrapped rows: no {selector} on the page to test" for selector in page.evaluate("window.rowTypesAbsent")]
+        return absent + check_baselines_and_rhythm(page)
     finally:
         page.evaluate("""() => {
           window.rowFixtures.forEach(({node, saved}) => node.replaceChildren(...saved));
@@ -12276,8 +12360,6 @@ def check_budget_output(html, data, expected=None):
         budget = card.select_one(f'.row[data-track="{CARD_TRACKS["Budget"]}"] .v') if card else None
         table = world_rows.one(jid, '[data-col="budget"]')
         for view, node in (("card", budget), ("table", table)):
-            if view == "table" and jurisdictions[jid].get("kind") == "supranational":
-                continue
             selected = node.select_one(".budget-value") if node else None
             actual = selected.get("data-funding-id") if selected else None
             if node is None or actual != wanted:
@@ -13084,7 +13166,8 @@ def check_published_amount_fallback(browser, base_url: str, data: dict) -> list[
     """Related funding records without a description show their amounts as display.money writes them: a
     single-digit multiple keeps its second figure ("CHF 7.0m", "CHF 8.0k", never "CHF 7m"), thousands as k."""
     fixture = copy.deepcopy(data)
-    records = [i["display"]["funding_records"][k] for i in fixture["institutes"] for k in i["display"].get("related_funding_ids", [])]
+    # Established institutes: only their records open in Funding (a planned one's stand on its state page).
+    records = [i["display"]["funding_records"][k] for i in fixture["institutes"] if i["status"] == "established" for k in i["display"].get("related_funding_ids", [])]
     cases = [(7000000, "CHF 7.0m", "CHF 7m"), (640000, "CHF 640k", "CHF 640,000"), (8000, "CHF 8.0k", "CHF 8,000")][:len(records)]
     if len(cases) < 3:
         return [f"related funding: {len(records)} records, three needed for the amount fixture"]
@@ -13175,12 +13258,94 @@ def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict
     return errors
 
 
+# A panel value as a reader sees it, [words, source ids]: only text and marks whose own element shows (display, visibility and
+# opacity up to the root), without the marks' numbers. Several sources share one .cite-group button.
+SEEN_VALUE = """root => {
+  const shows = n => n.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && n.getClientRects().length > 0;
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), words = [];
+  while (walk.nextNode()) { const at = walk.currentNode.parentElement; if (!at.closest('.cites') && shows(at)) words.push(walk.currentNode.data); }
+  const marks = [...root.querySelectorAll('a.cn, .cite-group')].filter(shows);
+  return [words.join('').replace(/\\s+/g, ' ').trim(), [...new Set(marks.flatMap(a => a.dataset.sourceId || a.dataset.sourceIds.split(' ')))].sort()]; }"""
+
+
+def finding_development(state: dict) -> dict | None:
+    """The development that is a state's finding: a live one, where no closest body is recorded (summaries pattern 3)."""
+    live = [c for c in state.get("claims", []) if c["kind"] == "development" and not c.get("expired")]
+    if len(live) > 1:
+        raise AssertionError(f"{state['id']}: several live developments; which one is the finding needs a rule here")
+    return live[0] if live and state["status"] == "none_identified" and not state.get("closest_body") else None
+
+
+def check_record_work(browser, base_url: str, data: dict) -> list[str]:
+    """Evaluation work in the map panel of every state with an established institute: the interval's sentence where the data gives
+    one, uncited, after the kinds; and the label is a term whose explanation opens by pointer and by keyboard and closes on Escape."""
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    errors, read, institutes = [], Counter(), {i["id"]: i for i in data["institutes"]}
+    tip = "() => { const t = document.getElementById('tip'); return t && !t.hidden && t.getClientRects().length && t.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ? t.textContent : ''; }"
+    try:
+        hydrated(page, base_url)
+        for region in LIST_REGIONS:
+            states = [state for state in region_map_pool(data, region) if state["status"] == "established"]
+            if not states:
+                continue
+            map_ready(page)
+            page.locator(f'#region-chips button[data-region="{region}"]').click()
+            map_ready(page)
+            for state in states:
+                open_record(page, state["id"])
+                record = BeautifulSoup(page.locator("#record").inner_html(), "html.parser")
+                label = next((dt for dt in record.select(".record-rows dt") if dt.get_text() == "Evaluation work"), None)
+                due = bool(expected_activity(institutes[state["institute_id"]]))  # an institute with no known work has no such row
+                if (label is not None) != due:
+                    errors.append(f"map panel {state['id']}: the Evaluation work row is {'missing' if due else 'shown without known work'}")
+                if label is None:
+                    continue
+                line = expected_intervals(state, institutes[state["institute_id"]], data["dataset"]["as_of"])[1]
+                read["interval" if line else "no interval"] += 1
+                value, term = label.find_next_sibling("dd"), label.select_one("abbr.g")
+                shown = value.select(".activity-interval")
+                seen = [node.evaluate(SEEN_VALUE) for node in page.locator("#record .activity-interval").all()]
+                if seen != ([[first_work_line(line), []]] if line else []):
+                    errors.append(f"map panel {state['id']}: the evaluation work interval and its sources read {seen}, expected {line} and none")
+                if len(shown) != len(seen) or any("qualifiers" not in node.get("class", []) or node.find_next_sibling(class_="activity-kind") for node in shown):
+                    errors.append(f"map panel {state['id']}: the interval is not a muted line after the kinds in the Evaluation work row")
+                said = tip_of(term) if term else ""
+                if "Absence is not evidence of inactivity" not in said or (INTERVAL_CAVEAT in said) != bool(line):
+                    errors.append(f"map panel {state['id']}: the Evaluation work label is explained by {said[:80]!r}")
+                    continue
+                if read["interval" if line else "no interval"] > 1:
+                    continue  # one rule draws every tip: one label of each kind is worked by hand
+                mark = page.locator("#record .record-rows dt abbr.g", has_text="Evaluation work")
+                mark.focus()
+                page.wait_for_function(tip, timeout=3000)
+                by_key = page.evaluate(tip)
+                page.keyboard.press("Escape")
+                page.wait_for_function(f"!({tip})()", timeout=3000)
+                if page.locator("#record").is_hidden():
+                    errors.append(f"map panel {state['id']}: Escape closed the panel, not the explanation")
+                    continue
+                mark.hover()
+                page.wait_for_function(tip, timeout=3000)
+                if by_key != said or page.evaluate(tip) != said:
+                    errors.append(f"map panel {state['id']}: the label's explanation is not what opens on focus and on hover")
+                page.mouse.move(0, 0)
+                page.wait_for_function(f"!({tip})()", timeout=3000)
+    finally:
+        page.close()
+    # Both explanations where the data has both; a region's list that lost a state would otherwise drop its case unseen.
+    due = sum(1 for state in data["jurisdictions"] if state["status"] == "established" and state["kind"] != "supranational" and expected_activity(institutes[state["institute_id"]]))
+    if not read["interval"] or read.total() != due:
+        errors.append(f"map panel: evaluation work was read for {dict(read)}, of {due} institutes with known work")
+    return errors
+
+
 def check_record_findings(browser, base_url: str, data: dict) -> list[str]:
     """The map panel of a state without an institute record says its Finding in words, never a citation alone: with a status,
-    the line of the step that set it where the summary is the status alone (owner, 18 Dec 2026, answer 76). Every state with
-    a status is opened, and two of each region without one, which all share one rule."""
+    the line of the step that set it where the summary is the status alone (owner, 18 Dec 2026, answer 76); it never opens with
+    the status above it; and a development that is the finding is said in full, with the sources of its text, act and date.
+    Every state with a status or such a development is opened, and two of each region without one, which all share one rule."""
     page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
-    errors, read = [], Counter()
+    errors, read, developed = [], Counter(), set()
     try:
         hydrated(page, base_url)
         for region in LIST_REGIONS:
@@ -13189,20 +13354,30 @@ def check_record_findings(browser, base_url: str, data: dict) -> list[str]:
             map_ready(page)
             pool = [state for state in region_map_pool(data, region) if not state.get("institute_id")]
             none = [state for state in pool if state["status"] == "none_identified"]
-            for state in [state for state in pool if state not in none] + none[:2]:
+            led = [state for state in none if finding_development(state)]
+            for state in [state for state in pool if state not in none] + led + [state for state in none if state not in led][:2]:
                 open_record(page, state["id"])
                 said = page.evaluate("""() => { const r = document.getElementById('record'), dt = [...r.querySelectorAll('.record-rows dt')].find(n => n.textContent === 'Finding');
-                  if (!dt || !dt.nextElementSibling.getClientRects().length) return [r.dataset.j, null]; // absent or hidden
-                  const dd = dt.nextElementSibling.cloneNode(true); dd.querySelectorAll('.cites').forEach(n => n.remove()); return [r.dataset.j, dd.textContent.replace(/\\s+/g, ' ').trim()]; }""")
+                  return [r.dataset.j, ...(dt ? (%s)(dt.nextElementSibling) : [null, []])]; }""" % SEEN_VALUE)
                 read[state["status"]] += 1
                 bare = re.fullmatch(r"\w+ since [^.]+\.", state["summary"])
                 wanted = status_step_line(state) if bare else []
+                if (development := finding_development(state)):
+                    developed.add(state["id"])
+                    day = date.fromisoformat(development["date"])  # the summary, which the panel gives, writes the month in full
+                    wanted = [page_currency(f"On {day.day} {day:%B %Y} {development['act']}, which {development['text'].rstrip('.')}.")]
+                    if said[1] and set(said[2]) != set(citation_fields(development, ["text", "act", "date"])):
+                        errors.append(f"map panel {state['id']}: the development cites {said[2]}, not the sources of its text, act and date")
+                if said[1] and (said[1].startswith(STATUS_LABELS[state["status"]] + " ") or re.match(r"No qualifying[^.;]*[.;]\s*\S", said[1])):
+                    errors.append(f"map panel {state['id']}: the Finding repeats the status above it: {said[1][:60]!r}")
                 if said[0] != state["id"] or not said[1] or (wanted and said[1] != wanted[0]):
                     errors.append(f"map panel {state['id']}: the Finding reads {said}, expected {wanted or 'the finding in words'}")
     finally:
         page.close()
-    if not read["none_identified"] or not sum(n for status, n in read.items() if status != "none_identified"):
+    if not read["none_identified"] or not sum(read[status] for status in MOVING_STATUSES):
         errors.append(f"map panel: the Finding was not read for states with and without a status: {dict(read)}")
+    if not developed or developed != (due := {state["id"] for state in data["jurisdictions"] if finding_development(state)}):
+        errors.append(f"map panel: a development that is the finding was read for {sorted(developed)}, due for {sorted(due) if developed else 'at least one state'}")
     return errors
 
 
@@ -15801,6 +15976,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", shared_links, (dist,)),
         ("interactions", check_development_edges, (data,)),
         ("interactions", check_record_findings, (data,)),
+        ("interactions", check_record_work, (data,)),
         ("interactions", check_latest_news, (data,)),
         ("interactions", check_publications_browser, (data,)),
         ("interactions", check_publications_filters, (data,)),

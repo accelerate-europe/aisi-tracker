@@ -111,7 +111,7 @@
  * Inline controls: inherit the line's type role; extend hit areas invisibly without adding visual gaps.
  * Toolbar: full-width search, one action row, one scrolling status row; the table's Download disclosure (this view or the full data) sits in its foot row (Downloads).
  * Wide screens: at 1100px and wider, with default settings, nothing needs sideways scroll; phones may scroll the table and the status row sideways.
- * Worldwide table: the EU has a row like a state's, marked EU level: always first, outside the sort and every count, and shown when the filters match it (Europe as its region; owner, 22 Dec 2026). at 1100px and wider its default columns fit (Budget wraps); its head follows Sticky reading heads, including while scrolling sideways on phones.
+ * Worldwide table: the EU has a row like a state's, marked EU level: always first, outside the sort and every count, and shown when the filters match it (Europe as its region; owner, 22 Dec 2026); an (i) after "EU level" says what the EU AI Office does beside the national institutes and that no count includes the EU. at 1100px and wider its default columns fit (Budget wraps); its head follows Sticky reading heads, including while scrolling sideways on phones.
  * Phone: Region and Columns keep their visible labels; icon-only controls follow Symbols at every width; the theme toggle sits in the header, not in the section bar.
  * Filters: the table's Status select defaults to Has or considers one (every status except none identified); the count line reads "N of M states", or "N of M states and territories" while a territory is tracked; All includes every tracked state and territory. A search looks at every state, whatever the Status: while the field holds text the select stands off at All, and the reader's choice returns when the field is cleared; a link to a row (State names; #w-) searches for its state in the same way (hub, 22 Dec 2026; check_page check_status_filter). The Region select stays in force.
  * Hero: the wordmark row, section bar and title block share one full-width --surface band, with content in the page measure; the sticky section bar keeps that colour. The band ends after the title block, and the first section sits on --ground. Method shares the head and footer bands. Title and quiet update date with the linked version ("Updated 4 Nov 2026 · v1.0.2"); the Atom feed of developments, publications and releases (feed.xml) is a head alternate link and linked from Developments, Publications, the footer and Data; no lede line; the first screen follows: Headline (only the counts bold, with their "of" and "more": "11 of 193", "5 more", as the owner's mock), Region chips beside the search, then Map and Region list (legend names only, their short definitions on hover, focus or tap); one map view, no population view.
@@ -3576,7 +3576,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function row(label, value, ids) {
       if (value == null || !(typeof value === "string" ? value : value.textContent).trim()) return null;
       var r = el("div", "row"), k = el("div", "k"); if (STATE_PAGES) r.dataset.row = label; else r.dataset.track = TRACK[label]; r.appendChild(k);
-      if (label === "Evaluation work") k.appendChild(term(label, value.matches && (value.matches("[data-interval]") || value.querySelector("[data-interval]")) ? OPHELP_INTERVAL : OPHELP)); else k.textContent = SHOWN_LABEL[label] || label; // the value carries no tip; its label defines it (Tooltip cues)
+      if (label === "Evaluation work") k.appendChild(workLabel(value)); else k.textContent = SHOWN_LABEL[label] || label; // the value carries no tip; its label defines it (Tooltip cues)
       var v = el("div", "v"); if (typeof value === "string") v.appendChild(document.createTextNode(prose(value))); else v.appendChild(value);
       if (ids && ids.length) citeTarget(v).appendChild(cite(ids));
       r.appendChild(v); card.appendChild(r);
@@ -4802,7 +4802,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // Display caveat; the qualification policy lives in dataset.method and decisions in outputs.
   // Two sentences: what counts, then the caveat; the full rule (what does not count, how 'since' and 'after establishment' are dated) is in dataset.method.
-  var OPHELP = "Evaluations, test results, benchmarks and technical reports credited to the institute by name, and named participation in joint testing; 'since' gives the date of the earliest known item of that kind. Absence is not evidence of inactivity, since some institutes test models without publishing.", FIRST_WORK = "First published evaluation work", OPHELP_INTERVAL = OPHELP.replace("of that kind.", "of that kind, and '" + FIRST_WORK + "' counts from establishment to the earliest item of either kind, which is not a measure of speed or quality.");
+  var OPHELP = "Evaluations, test results, benchmarks and technical reports credited to the institute by name, and named participation in joint testing; 'since' gives the date of the earliest known item of that kind. Absence is not evidence of inactivity, since some institutes test models without publishing.", FIRST_WORK = "First published evaluation work", /* one explanation, on a card's label and the map record's */ OPHELP_INTERVAL = OPHELP.replace("of that kind.", "of that kind, and '" + FIRST_WORK + "' counts from establishment to the earliest item of either kind, which is not a measure of speed or quality.");
+  function workLabel(value) { return term("Evaluation work", value.matches && (value.matches("[data-interval]") || value.querySelector("[data-interval]")) ? OPHELP_INTERVAL : OPHELP); }
   // The amount carries the caveat; the other words stay plain text, so a narrow card wraps them and the citation follows the last word. A qualifier with no exact interval is plain text.
   function intervalQualifier(text) {
     var m = /^(.*?)(about \d+ months|\d+ days?|the same day)(.*)$/.exec(text), box = document.createDocumentFragment();
@@ -5446,7 +5447,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       function row(label, value, ids) {
         var dd = el("dd"); dd.appendChild(typeof value === "string" ? document.createTextNode(prose(value)) : value);
         if (ids && ids.length) citeTarget(dd).appendChild(cite(ids));
-        rows.appendChild(el("dt", null, SHOWN_LABEL[label] || label)); rows.appendChild(dd);
+        rows.appendChild(el("dt")).appendChild(label === "Evaluation work" ? workLabel(value) : document.createTextNode(SHOWN_LABEL[label] || label)); rows.appendChild(dd);
         return dd;
       }
       if (inst) { // the first three of the card's fields with a known value; unknowns stay on the card (principle: Record)
@@ -5715,7 +5716,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // The EU is not a state: its own entry leads Europe, state by state and is in no status group or count.
     d.jurisdictions.filter(function (j) { return j.kind === "supranational"; }).forEach(function (j) {
       var group = el("div", "eu-level"), head = el("div", "eu-head"), heading = el("h3", null, "EU level"); head.appendChild(heading); group.appendChild(head);
-      head.appendChild(info("The EU AI Office tests the most capable general-purpose models for all EU members, alongside the national institutes. State counts do not include the EU.", "eu-scope"));
       var cards = el("div", "cards"); cards.appendChild(recordCard(j, I, S, m, true));
       group.appendChild(cards); $("entries").appendChild(group);
     });
@@ -6228,7 +6228,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var b = c0.appendChild(el("strong"));
       if (PAGES_LISTED) { var a = el("a", "standalone", j.name); a.href = stateHref(j); b.appendChild(a); } else b.textContent = j.name; // the row is where a name leads while the pages are unlisted
       // No tip on the name: the link leads to the page, which shows the finding (Tooltip cues, owner, 4 Dec 2026).
-      if (j.kind !== "state") c0.appendChild(el("div", "small qualifiers", j.kind === "supranational" ? "EU level" : "territory"));
+      if (j.kind !== "state") {
+        var level = c0.appendChild(el("div", "small qualifiers", j.kind === "supranational" ? "EU level" : "territory"));
+        if (j.kind === "supranational") { level.classList.add("info-glue"); level.appendChild(info("The EU AI Office tests the most capable general-purpose models for all EU members, alongside the national institutes. State counts do not include the EU.", "eu-scope")); }
+      }
       tr.appendChild(c0);
       cell(regionOf(j) || missing(j.kind === "supranational"));
       var statusCell = el("td"), statusCellMark = statusMark(j.status); statusCellMark.replaceChild(statusWordRef(j.status), statusCellMark.lastChild); statusCell.appendChild(statusCellMark);
