@@ -1535,6 +1535,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var id = location.hash.slice(1); try { id = decodeURIComponent(id); } catch (err) {} // a malformed escape: the fragment as written
     var code = /^c-([a-z]{2})$/i.exec(id); return code && code[1].toUpperCase();
   }
+  // At once, on the saved page: whether the table of all states runs on sideways depends on the reader's width, and its hint
+  // takes a line, so shown only with the data it would push the table down.
+  if (document.getElementById("world-scroll")) updateScroller(document.getElementById("world-scroll"), document.getElementById("world-scroll-hint"));
   (function () { // at once, on the saved page: the browser found nothing to scroll to, and hydration keeps the scroll position it finds
     var state = formerCard(), page = state && document.querySelector("#w-" + state.toLowerCase() + ' > td:first-child a[href]');
     if (page) { location.replace(page.href); return; } // its own page, as the saved table links it (principle: Anchors)

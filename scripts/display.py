@@ -1961,12 +1961,14 @@ def state_only_selector(selector: list | str) -> bool:
 
 
 def left_out_sources(record: dict, kept: dict) -> set[str]:
-    """The sources of a record that only the parts its main-page form leaves out cite: neither a kept part's nor an entry of
-    the record's own list that no part cites."""
+    """The sources of a record that only the parts its main-page form leaves out cite: neither a kept part's, nor those of a
+    generated citation list without a field of its own (the finding, which the map record cites), nor an entry of the
+    record's own list that no part cites."""
     whole = ("source_ids", "citations", "display")
     cited = lambda r, fields: {sid for f in fields if f in r for sid in [*record_sources({f: r[f]}, ()), *r.get("citations", {}).get(f, [])]}  # noqa: E731
     fields = [f for f in record if f not in whole]
-    return cited(record, fields) - cited(kept, [f for f in kept if f not in whole])
+    generated = {sid for f, ids in record.get("citations", {}).items() if f not in record for sid in ids}
+    return cited(record, fields) - cited(kept, [f for f in kept if f not in whole]) - generated
 
 
 def reason_sources(published: dict) -> dict[str, list[str]]:

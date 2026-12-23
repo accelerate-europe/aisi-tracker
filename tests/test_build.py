@@ -922,6 +922,19 @@ def test_the_page_data_leaves_out_the_fields_only_the_state_pages_draw():
     assert published == before
 
 
+def test_the_page_data_keeps_the_sources_of_a_finding_that_rests_on_a_left_out_claim():
+    """The map record cites the finding, whose sources can be cited otherwise only by claims, which the state pages alone draw."""
+    state = {"id": "XX", "kind": "state", "status": "none_identified", "name": "X", "summary": "The strategy plans tests.",
+             "source_ids": ["strategy", "law"], "claims": [{"kind": "development", "source_ids": ["strategy", "law"]}],
+             "citations": {"claims": ["strategy", "law"], "finding": ["strategy"]}}
+    published = {"dataset": {"version": "1.2.3"}, "jurisdictions": [state], "institutes": [],
+                 "sources": [{"id": sid, "excerpts": [{"text": "Tests.", "supports": ["/jurisdictions/0/claims/0/text"]}]} for sid in state["source_ids"]]}
+    page = json.loads(build.page_data(published))
+    assert page["jurisdictions"][0]["citations"]["finding"] == ["strategy"]
+    assert page["jurisdictions"][0]["source_ids"] == ["strategy"]
+    assert [s["id"] for s in page["sources"]] == ["strategy"]
+
+
 def test_the_page_data_leaves_out_the_websites_only_a_state_page_links():
     """A named body's website stands on its state's page; the main page links the institute's own."""
     institute = {"id": "i", "jurisdiction_id": "EE", "website": "https://institute.example/", "reports_to": {"name": "Ministry", "website": "https://ministry.example/"},

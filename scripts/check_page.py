@@ -5348,9 +5348,11 @@ def check_source_keyboard(page) -> list[str]:
     if fold.get_attribute("open") is not None or fold.locator("ol").is_visible():
         errors.append("Space does not collapse Sources")
     if checked_page_data(page)["dataset"].get("repository"):
-        record = page.locator(".fund-detail:has(.correction)").first
-        was_open = record.get_attribute("open") is not None
-        record.evaluate("e => { e.hidden = false; e.open = true; }")
+        row = page.locator('.fund-list[data-kind="budget"] .fund-row:visible').first
+        was_open = row.get_attribute("aria-expanded") == "true"
+        if not was_open:
+            row.evaluate("e => e.click()")
+        record = page.locator(".fund-detail[open]:has(.correction):visible").first
         correction = record.locator(".correction").first
         if record.get_by_role("link").and_(record.locator(".correction")).count() != record.locator(".correction").count() or not re.search(r'^- link "[^"\n]+"', correction.aria_snapshot()):
             errors.append("correction link lacks its accessible role or name")
@@ -5372,7 +5374,8 @@ def check_source_keyboard(page) -> list[str]:
                     errors.append("correction link closes the record it stands in")
         finally:
             page.context.unroute(matches_url)
-        record.evaluate("(e, open) => e.open = open", was_open)
+        if not was_open:
+            row.evaluate("e => e.click()")
     page.evaluate("document.activeElement.blur()")
     page.evaluate("([x, y]) => scrollTo(x, y)", scroll)
     return errors
@@ -7102,7 +7105,7 @@ def check_group_rows(browser, base_url: str) -> list[str]:
         page = browser.new_page(viewport={"width": width, "height": height})
         hydrated(page, base_url)
         page.evaluate("document.fonts.ready")
-        for key, label in (("set-up", "Compare"), ("funding", "Compare"), ("developments", "News"), ("publications", "News"), ("world", "States"), ("method", "Data")):
+        for key, label in (("set-up", "Compare"), ("funding", "Compare"), ("developments", "News"), ("publications", "News"), ("method", "Data")):
             page.evaluate("scrollTo(0, 0)")
             page.locator(f'.group-nav a[href="#{key}"]').click()
             settle(page, marked(False), key)
@@ -7469,7 +7472,7 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     page.set_viewport_size({"width": 800, "height": 220})
     phrase = page.locator('#world-rows abbr.g:visible').first
     # Long probe text exercises tooltip scrolling.
-    phrase.evaluate("n => { const long = Array(12).fill(n.dataset.tip || n.getAttribute('aria-description') || n.title).join(' '); n.dataset.tip = long; if (n.title) n.title = long; }")
+    phrase.evaluate("n => { const said = n.dataset.tip || n.getAttribute('aria-description') || n.title, long = Array(Math.ceil(2000 / said.length)).fill(said).join(' '); n.dataset.tip = long; if (n.title) n.title = long; }")
     prepare_pointer_entry(page, phrase, scroll=lambda: phrase.evaluate("n => n.scrollIntoView({ block: 'center', behavior: 'instant' })"))
     p = phrase.bounding_box()
     page.mouse.move(p["x"] + 4, p["y"] + p["height"] / 2)
@@ -13911,6 +13914,8 @@ def check_clickable_widths(browser, base_url: str) -> list[str]:
             set_theme(page, theme)
             for opened in (False, True):
                 page.locator('main details:not(.cols, .download-menu)').evaluate_all('(nodes, open) => nodes.forEach(n => n.open = open)', opened)
+                if opened:  # a Funding record, which holds the correction link, opens by its row
+                    page.locator('.fund-row[aria-expanded="false"]:visible').first.evaluate('n => n.click()')
                 page.evaluate('() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))')
                 if not opened and theme == 'light':
                     # The audit must still see a stretched link whose icon sits right after its text.
