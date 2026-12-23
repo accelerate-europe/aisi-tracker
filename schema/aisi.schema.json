@@ -1612,6 +1612,13 @@
               ]
             }
           },
+          "former_names": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1},
+            "description": "Optional: earlier English names of the state that readers may still search for; the searches find the state by them."
+          },
           "iso3": {
             "type": [
               "string",
@@ -2927,6 +2934,7 @@
                 "id": {"type": "string", "pattern": "^function_notes-[0-9a-f]{32}$"},
                 "code": {"type": "string", "description": "A code of dataset.vocabularies.function."},
                 "text": {"type": "string", "pattern": "^\\S(.*\\S)?$"},
+                "tells_access": {"const": true, "description": "On a note on model_testing, where no access to models is on record: the note tells what sources say about access, and the state page shows it in place of the line that none was found. model_access.value does not change."},
                 "source_ids": {"$ref": "#/$defs/source_ids_required"},
                 "citations": {"$ref": "#/$defs/citations"}
               }
@@ -4681,6 +4689,11 @@
           "minLength": 1,
           "description": "Optional: the words a bound excerpt uses for the institute (or for a body explicitly acting for it) when they are none of its recorded names, for example an informal short name. Never the host, the reporting-line body or a partner."
         },
+        "said_by": {
+          "type": "string",
+          "pattern": "^(?:a|an|the) \\S(.*\\S)?$",
+          "description": "Optional: who said it, with its article, where the access rests on a spoken statement alone (\"a Commission spokesperson\"); date is then the day of the statement. The pages name the speaker and that day beside the access."
+        },
         "source_ids": {
           "$ref": "#/$defs/source_ids_required"
         },
@@ -5351,6 +5364,10 @@
           "const": true,
           "description": "On one role claim of the closest body (body_id is closest_body.body_id): the claim its summary line quotes, the role claim closest to model testing. Its text names the speaker and carries the English of its quote in quotation marks. On an institute's function claim, at most one per function: the strongest example, which the state's page shows first in place of the newest."
         },
+        "proposed": {
+          "const": true,
+          "description": "On an institute's function claim with the basis mandate: the text that gives the task is itself only a proposal or draft."
+        },
         "text": {
           "type": "string",
           "minLength": 1,
@@ -5382,6 +5399,24 @@
         }
       },
       "allOf": [
+        {
+          "if": {
+            "required": [
+              "proposed"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "function"
+              },
+              "basis": {
+                "const": "mandate"
+              },
+              "body_id": false
+            }
+          }
+        },
         {
           "if": {
             "properties": {
@@ -5512,7 +5547,11 @@
             "string",
             "null"
           ],
-          "description": "Generated: the one claim a short view (a hover) shows for this function: the first assigning claim, which says what the function is, else newest, else the first claim in claim_ids; null when claim_ids is empty."
+          "description": "Generated: the one claim a short view (a hover) shows for this function: the first assigning claim, which says what the function is (one that is not marked proposed, where there is one), else newest, else the first claim in claim_ids; null when claim_ids is empty."
+        },
+        "proposed": {
+          "const": true,
+          "description": "Generated: every assigning claim of this function is marked proposed, so the task stands only in a proposal or draft; assigned is then the date of the earliest of them. The pages read mandate with this mark as \"Proposed\"."
         }
       }
     }

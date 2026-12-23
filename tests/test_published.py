@@ -324,7 +324,7 @@ def test_first_output_includes_exclusions_and_credit_date_ties():
 def test_first_output_single_work(kind, attribution, relation):
     data = primary(outputs=[output("a", "2025", attribution=attribution, qualifies_as=kind)])
     event = materialise_facts(data)["jurisdictions"][0]["timeline"][0]
-    assert event["description"] == f'First known work {relation}: "Report a".'
+    assert event["description"] == f'{"Work" if attribution == "named_contributor" else "First known work"} {relation}: "Report a".'
     assert event["short"] == event["description"].split(": ", 1)[0] + "."  # the 12-word short names no work
 
 
@@ -356,7 +356,7 @@ def test_first_output_plural(size, ending, all_contributors):
     data = primary(outputs=list(reversed(works)))
     event = materialise_facts(data)["jurisdictions"][0]["timeline"][0]
     relation = "with Test as a contributor" if all_contributors else "of Test"
-    assert event["description"] == f"First known works {relation}: {ending}"
+    assert event["description"] == f"{'Works' if all_contributors else 'First known works'} {relation}: {ending}"
     assert event["short"] == event["description"].split(": ", 1)[0] + "."  # the 12-word short names no work
     assert event["output_lineage"] == "a"
 
@@ -379,9 +379,10 @@ def test_output_wording_shares_lead_attribution_english_title_and_punctuation(le
     work = output("a", "2025", title="Original", attribution=attribution)
     sources = {"source": {"output_lineage": "a", "output_role": "document", "title": "Original", "title_en": title}}
     short, text = output_work_text({"short_name": "Test", "name": "Full name"}, [work], sources, lead)
-    assert short == f"{lead} work {relation}."
+    head = "Work" if (lead, attribution) == ("First known", "named_contributor") else f"{lead} work"  # one of many contributors: no first of the institute's
+    assert short == f"{head} {relation}."
     ending = "" if title.endswith((".", "?", "!")) else "."
-    assert text == f'{lead} work {relation}: "{title}"{ending}'
+    assert text == f'{head} {relation}: "{title}"{ending}'
 
 
 HISTORY = {"name": "Now Institute", "short_name": "NI", "names": [

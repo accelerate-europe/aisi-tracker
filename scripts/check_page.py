@@ -3786,17 +3786,32 @@ def check_section_bar(soup) -> list[str]:
 ACCESS_GROUPS = ("privileged", "law", "agreed", "evaluation", "none")
 
 
-def access_group(institute: dict) -> str:
+def access_groups(institute: dict) -> list[str]:
+    """Every group the record supports, in the groups' order: an access event never hides a legal power or an agreement (23 Dec 2026)."""
     access = institute["model_access"]
-    if access["value"] == "access_agreed":
-        return "agreed" if any(a["provides"] == "access" for a in access["developer_agreements"]) else "evaluation"
-    return {"recent_access": "privileged", "earlier_access": "privileged", "by_law": "law", "none_found": "none"}[access["value"]]
+    given = {a["provides"] for a in access.get("developer_agreements", [])}
+    held = {"privileged": access.get("access_events"), "law": access.get("legal_power"), "agreed": "access" in given, "evaluation": "evaluation" in given}
+    return [key for key in ACCESS_GROUPS if held.get(key)] or ["none"]
 
 
-def agreements_shown(institute: dict) -> list[dict]:
-    """The developer agreements an institute's note names: those that give access, or where none does, those on evaluation."""
-    provides = "access" if access_group(institute) == "agreed" else "evaluation"
-    return [a for a in institute["model_access"]["developer_agreements"] if a["provides"] == provides]
+def agreements_shown(institute: dict, group: str) -> list[dict]:
+    """The developer agreements an institute's note names in a group: those that give access, or those on evaluation."""
+    return [a for a in institute["model_access"].get("developer_agreements", []) if a["provides"] == ("access" if group == "agreed" else "evaluation")]
+
+
+def latest_access(institute: dict) -> dict:
+    """Each developer's latest access event, latest first, ties by name."""
+    latest = {}
+    for event in institute["model_access"]["access_events"]:
+        if event["developer"] not in latest or event["date"] > latest[event["developer"]]["date"]:
+            latest[event["developer"]] = event
+    return {d: latest[d] for d in sorted(sorted(latest), key=lambda d: latest[d]["date"], reverse=True)}
+
+
+def spoken_access(institute: dict, developer: str) -> str:
+    """What stands beside a developer whose latest access rests on a statement alone: the model, who said it and when."""
+    event = latest_access(institute)[developer]
+    return "" if not event.get("said_by") else f" ({event['model']}, according to {event['said_by']}, {expected_date(event['date'])})"
 
 
 ACT_SHORT = {"Regulation (EU) 2024/1689": "AI Act"}  # the page's short form for a cited act, held here independently
@@ -3812,50 +3827,45 @@ def access_test_rank(institute: dict) -> int:
     return 3 if testing["state"] == "planned" else 4
 
 
-def expected_access_tips(institute: dict) -> list[tuple[str, str | None]]:
+def expected_access_tips(institute: dict, group: str) -> list[tuple[str, str | None]]:
     """The tooltip terms in an institute's note, in order: developer names, the provision, MOU."""
-    access, value = institute["model_access"], institute["model_access"]["value"]
-    if value in ("recent_access", "earlier_access"):
-        latest = {}
-        for event in access["access_events"]:
-            if event["developer"] not in latest or event["date"] > latest[event["developer"]]["date"]:
-                latest[event["developer"]] = event
-        return [(d, f"{EVENT_KIND[latest[d]['kind']][0].upper()}{EVENT_KIND[latest[d]['kind']][1:]} to {latest[d]['model']} is the latest on record, on or before {expected_date(latest[d]['date'])}.") for d in sorted(sorted(latest), key=lambda d: latest[d]["date"], reverse=True)]
-    if value == "by_law":
+    access = institute["model_access"]
+    if group == "privileged":
+        return [(d, f"{EVENT_KIND[e['kind']][0].upper()}{EVENT_KIND[e['kind']][1:]} to {e['model']} is the latest on record, on or before {expected_date(e['date'])}.") for d, e in latest_access(institute).items()]
+    if group == "law":
         power = access["legal_power"]
         return [(f"{ACT_SHORT.get(power['act'], power['act'])} {re.sub(r'^Article ', 'Art. ', power['provision'])}", None)]
-    if value == "access_agreed":
+    if group in ("agreed", "evaluation"):
         agreements = {a["id"]: a for a in institute["agreements"]}
-        return [("MOU", None) for item in agreements_shown(institute) if re.search("memorandum of understanding", agreements[item["agreement_id"]]["scope"], re.I)]
+        return [("MOU", None) for item in agreements_shown(institute, group) if re.search("memorandum of understanding", agreements[item["agreement_id"]]["scope"], re.I)]
     return []
 
 
-def expected_access_note(institute: dict, data: dict) -> tuple[str, list[set]]:
-    """The muted text beside an institute and the sources of each citation group in it, worked out from the record."""
-    access, value = institute["model_access"], institute["model_access"]["value"]
-    if value in ("recent_access", "earlier_access"):
-        latest = {}
-        for event in access["access_events"]:
-            if event["developer"] not in latest or event["date"] > latest[event["developer"]]["date"]:
-                latest[event["developer"]] = event
-        developers = sorted(sorted(latest), key=lambda d: latest[d]["date"], reverse=True)  # latest first, ties by name
-        cites = [set().union(*(latest[d]["citations"][f] for f in ("developer", "kind", "model", "date"))) for d in developers]
-        if value == "earlier_access":  # the year of the latest event, cited from that event's date
+def expected_access_note(institute: dict, data: dict, group: str) -> tuple[str, list[set]]:
+    """The muted text beside an institute in a group and the sources of each citation group in it, worked out from the record."""
+    access = institute["model_access"]
+    if group == "privileged":
+        latest = latest_access(institute)
+        cites = [set().union(*(e["citations"][f] for f in ("developer", "kind", "model", "date"))) for e in latest.values()]
+        earlier = access["value"] == "earlier_access"
+        if earlier:  # the year of the latest event, cited from that event's date
             last = next(e for e in access["access_events"] if e["date"] == access["latest_event"])
             cites.append(set(last["citations"]["date"]))
-        return ", ".join(developers) + (f", evidence from {access['latest_event'][:4]}" if value == "earlier_access" else ""), [c for c in cites if c]
-    if value == "by_law":
+        return ", ".join(d + spoken_access(institute, d) for d in latest) + (f", evidence from {access['latest_event'][:4]}" if earlier else ""), [c for c in cites if c]
+    if group == "law":
         power = access["legal_power"]
         return f"{ACT_SHORT.get(power['act'], power['act'])} {re.sub(r'^Article ', 'Art. ', power['provision'])}", [set(power["citations"]["provision"]) | set(power["citations"]["conditions"])]
-    if value == "access_agreed":
+    if group in ("agreed", "evaluation"):
         agreements = {a["id"]: a for a in institute["agreements"]}
         parts, cites = [], []
-        for item in agreements_shown(institute):
+        for item in agreements_shown(institute, group):
             agreement = agreements[item["agreement_id"]]
             mou = re.search("memorandum of understanding", agreement["scope"], re.I)
-            parts.append(f"{agreement['counterparty']}{' MOU' if mou else ''}, {expected_date(agreement['date'][:7])}")
+            parts.append((agreement["counterparty"], f"{'MOU, ' if mou else ''}{'pledged, ' if agreement.get('state') == 'pledged' else ''}{expected_date(agreement['date'][:7])}"))
             cites.append(set(item["citations"]["agreement_id"]) | set(agreement["citations"]["counterparty"]) | set(agreement["citations"]["date"]) | (set(agreement["citations"]["scope"]) if mou else set()))
-        return ", ".join(parts), cites
+        if len(parts) > 1 and len({said for _, said in parts}) == 1:  # what all of them share stands once
+            return ", ".join(name for name, _ in parts) + f" ({'both' if len(parts) == 2 else 'all'} {parts[0][1]})", cites
+        return ", ".join(f"{name} ({said})" for name, said in parts), cites
     testing, labels = institute["testing_capacity"], data["dataset"]["vocabularies"]["testing_capacity"]
     if testing.get("modes"):
         names = [labels[mode["code"]]["label"] for mode in testing["modes"]]
@@ -3869,7 +3879,7 @@ def check_access_groups(soup, data: dict) -> list[str]:
     errors, status_order = [], ("established", "planned", "proposed", "exploring", "none_identified")
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
     blocks = soup.select("#access .group-block")
-    wanted = [key for key in ACCESS_GROUPS if any(access_group(i) == key for i in data["institutes"])]
+    wanted = [key for key in ACCESS_GROUPS if any(key in access_groups(i) for i in data["institutes"])]
     if [b.get("data-group") for b in blocks] != wanted:
         errors.append(f"access groups {[b.get('data-group') for b in blocks]}, expected {wanted}")
     for key in ACCESS_GROUPS:
@@ -3885,7 +3895,7 @@ def check_access_groups(soup, data: dict) -> list[str]:
             if not heading or heading.get_text(" ", strip=True) != "Privileged access on record" or heading.select(".g, abbr") or not info or not tip_of(info).startswith("Privileged access means"):
                 errors.append("privileged access heading lacks its definition in an (i) after it, or still marks a term")
         members = sorted(
-            (i for i in data["institutes"] if access_group(i) == key),
+            (i for i in data["institutes"] if key in access_groups(i)),
             key=lambda i: (access_test_rank(i), status_order.index(jurisdictions[i["jurisdiction_id"]]["status"]), jurisdictions[i["jurisdiction_id"]]["name"], i["jurisdiction_id"]),
         )
         rows = block.select(".group-list > li")
@@ -3913,12 +3923,12 @@ def check_access_groups(soup, data: dict) -> list[str]:
                 continue
             groups = [{a.get("data-source-id") for a in c.select("a.cn")} for c in note.select(".cites")]
             tips = [(t.get_text(), tip_of(t)) for t in note.select("abbr.g")]
-            expected_tips = expected_access_tips(institute)
+            expected_tips = expected_access_tips(institute, key)
             if len(tips) != len(expected_tips) or any(term != expected_term or not (tip or "").strip() or (expected_tip is not None and tip != expected_tip) for (term, tip), (expected_term, expected_tip) in zip(tips, expected_tips)) or any(t.get("tabindex") != "0" for t in note.select("abbr.g")):
-                errors.append(f"access group {key}: {jid} tooltips {tips}, expected {expected_access_tips(institute)}")
+                errors.append(f"access group {key}: {jid} tooltips {tips}, expected {expected_tips}")
             for cites in note.select(".cites"):
                 cites.decompose()
-            text, expected_cites = expected_access_note(institute, data)
+            text, expected_cites = expected_access_note(institute, data, key)
             if note.get_text() != text:
                 errors.append(f"access group {key}: {jid} note {note.get_text()!r}, expected {text!r}")
             if groups != expected_cites:
@@ -4359,13 +4369,14 @@ def expected_first_output_line(data: dict, jurisdiction_id: str, event: dict) ->
     relation = f"of {name}"
     if all(work["attribution"] == "named_contributor" for work in works):
         relation = f"with {name} as a contributor"
+    first = "Work" if relation.startswith("with ") else "First known work"  # the institute may be one of many contributors (owner, 23 Dec 2026)
     if len(works) > 2:
         others = len(works) - 1
         number = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")[others - 1] if others < 10 else str(others)
-        return f'First known works {relation}: "{titles[0]}" and {number} more.'
+        return f'{first}s {relation}: "{titles[0]}" and {number} more.'
     quoted = " and ".join(f'"{title}"' for title in titles)
     stop = "" if titles[-1].endswith((".", "?", "!")) else "."
-    return f'First known {"work" if len(works) == 1 else "works"} {relation}: {quoted}{stop}'
+    return f'{first}{"" if len(works) == 1 else "s"} {relation}: {quoted}{stop}'
 
 
 def first_output_data_errors(data: dict) -> list[str]:
@@ -13253,7 +13264,13 @@ def check_access_edges(browser, base_url: str, data: dict) -> list[str]:
     """Earlier access (no institute has it today) joins the privileged group and says the year of its latest event."""
     fixture = copy.deepcopy(data)
     institute = next(i for i in fixture["institutes"] if i["model_access"]["value"] == "recent_access")
-    institute["model_access"]["value"] = "earlier_access"
+    access = institute["model_access"]
+    access["value"] = "earlier_access"
+    # The same institute with a legal power, and one developer's access known from a spoken statement alone: each stands (23 Dec 2026).
+    access["legal_power"] = copy.deepcopy(next(i["model_access"]["legal_power"] for i in fixture["institutes"] if i["model_access"].get("legal_power")))
+    for event in access["access_events"]:
+        if event["developer"] == access["access_events"][-1]["developer"]:
+            event["said_by"] = "a test spokesperson"
     errors = []
     for width in (390, 1440):
         page = browser.new_page(viewport={"width": width, "height": 1000})
@@ -13266,6 +13283,8 @@ def check_access_edges(browser, base_url: str, data: dict) -> list[str]:
         note = soup.select_one(f'#access .group-block[data-group="privileged"] li[data-state="{institute["jurisdiction_id"]}"] .group-note')
         if not note or f"evidence from {institute['model_access']['latest_event'][:4]}" not in note.get_text():
             errors.append("earlier access is not in the privileged group with its evidence year")
+        elif "according to a test spokesperson, " not in note.get_text() or not soup.select_one(f'#access .group-block[data-group="law"] li[data-state="{institute["jurisdiction_id"]}"]'):
+            errors.append("an access event hides the legal power, or a spoken source is not named")
         errors.extend(check_access_groups(soup, fixture))
         errors.extend(check_source_alignment(page.content(), fixture))
         errors.extend(page_errors)
@@ -14985,7 +15004,7 @@ def chrome_session(chrome: str, dist: Path):
 
 
 # Functions table (Compare): independent oracles use the complete published data, never page claims' indices.
-FN_NAMES = {"activity": "Active", "mandate": "Assigned", "both": "Active",
+FN_NAMES = {"activity": "Active", "mandate": "Assigned", "proposed": "Proposed", "both": "Active",
             "not_found": "not found", "not_coded": "not yet coded"}
 FN_BLOCKS = {"established": "Established", "planned": "Planned", "proposed": "Proposed", "exploring": "Exploring", "none_identified": "None identified"}  # the status ladder
 FN_STATUS_WORD = re.compile(r"\b(?:planned|proposed|exploring|announced)\b", re.I)
@@ -15056,11 +15075,16 @@ def function_columns(data: dict) -> list[dict]:
             for group in dict.fromkeys(v["group"] for v in vocab.values())]
 
 
+def shown_value(row: dict) -> str:
+    """A function's value as the pages read it: a task that only a proposal or draft gives is proposed, not assigned (owner, 23 Dec 2026)."""
+    return "proposed" if row.get("proposed") and row["value"] == "mandate" else row["value"]
+
+
 def function_values(institutes: list[dict], codes) -> dict:
     """A missing row is not yet coded, never an implicit not-found result."""
     result = {}
     for institute in institutes:
-        rows = {row["code"]: row for row in institute.get("functions", [])}
+        rows = {row["code"]: {**row, "value": shown_value(row)} for row in institute.get("functions", [])}
         result[institute["id"]] = {code: rows.get(code, {"code": code, "value": "not_coded", "claim_ids": []}) for code in codes}
     return result
 
@@ -15122,7 +15146,7 @@ def functions_structure(html: str, data: dict) -> list[str]:
     vocab = {c: v for c, v in data["dataset"]["vocabularies"]["function"].items() if not v.get("deprecated")}
     lookup = function_values(institutes, vocab)
     quotes = function_quotes(data)
-    counts = {code: sum(lookup[i["id"]][code]["value"] in ("mandate", "activity", "both") for i in institutes) for code in vocab}
+    counts = {code: sum(lookup[i["id"]][code]["value"] in EV_WORDS for i in institutes) for code in vocab}
     grouped = function_columns(data)
     groups = [group["name"] for group in grouped]
     columns = [code for group in grouped for code in group["codes"]]
@@ -15185,13 +15209,13 @@ def functions_structure(html: str, data: dict) -> list[str]:
             need(td.get("data-value") == value, key + ": value differs")
             need(("fn-group-start" in td.get("class", [])) == (n > 0 and vocab[code]["group"] != vocab[columns[n - 1]]["group"]), key + ": body group gap differs")
             button = td.select_one("button.fn-cell")
-            if value in ("mandate", "activity", "both"):
+            if value in EV_WORDS:
                 status = expected_evidence_status(expected, quotes)  # spoken with commas between its parts; compared without them
                 need(button and button.get("type") == "button" and (button.get("aria-label") or "").replace(",", "") == f"{place} {vocab[code]['label']}: {status}".replace(",", "")
                      and button.get("aria-expanded") == "false" and bool(button.get("aria-controls")), key + ": coded control/name differs")
             else:
                 need(not td.select("button") and td.get_text() == FN_NAMES[value] and td.select_one('.vh'), key + ": absent value must be unbuttoned and named")
-            if value in ("mandate", "activity", "both"):
+            if value in EV_WORDS:
                 mark = "activity" if value == "both" else value
                 need(td.select_one(f'.fn-mark.fn-{mark}[aria-hidden="true"]'), key + ": mark differs")
             else:
@@ -15213,7 +15237,7 @@ def functions_structure(html: str, data: dict) -> list[str]:
              and [c.get_text() for c in summary.select(":scope > .fn-count")] == want_figures,
              "Functions summary must mark each function name (.fn-name) and its count (.fn-count)")
     legend = section.select_one('ul.fn-legend.fn-desktop-only[role="list"]')
-    legend_values = ["activity", "mandate", "not_found"] + (["not_coded"] if wanted_counts["not_coded"] else [])
+    legend_values = ["activity", "mandate", *(["proposed"] if wanted_counts["proposed"] else []), "not_found"] + (["not_coded"] if wanted_counts["not_coded"] else [])
     need(legend and [(li.get("data-value"), li.get_text()) for li in legend.select("li[data-value]")] == [(v, "Blank: not found in public texts, which may not cover all of an institute's work" if v == "not_found" else FN_NAMES[v]) for v in legend_values], "Functions legend differs from its two marks and absent values")
     need(not section.select('.fn-intro, .fn-blank'), "Functions obsolete lede or blank sentence is present")
     provisional = section.select_one('.fn-provisional')
@@ -15461,7 +15485,7 @@ const checkEntry = (item, q, key, preview, panelOrder, only) => {
   return {sentence, cites, fold, summary};
 };
 // One entry gives its date in the status line, not as its own key (item 36): an assigning text, or live work.
-const onlyEntry = cell => cell.claim_ids.length === 1 && ['mandate', 'activity', 'both'].includes(cell.value) &&
+const onlyEntry = cell => cell.claim_ids.length === 1 && ['mandate', 'proposed', 'activity', 'both'].includes(cell.value) &&
   (quotes[cell.claim_ids[0]]?.claim.basis === 'mandate' || !quotes[cell.claim_ids[0]]?.claim.expired);
 const statusText = node => { const copy = node?.cloneNode(true); copy?.querySelector('.fn-uncoded')?.remove(); return copy ? copy.textContent.replace(/\s+/g, ' ').trim() : null; };
 const checkClaims = async (detail, cell, key) => {
@@ -15625,7 +15649,7 @@ def functions_phone_structure(html: str, data: dict) -> list[str]:
     need(len(set(controls)) == len(controls), "Functions phone detail controls are not unique")
     need(not phone.select('.fn-phone-detail, .fn-phone-claims, .fn-claim'), "Functions phone detail is present before opening a row")
     legend = box.select('.fn-legend.fn-phone-only > li')
-    wanted_values = ["activity", "mandate", "not_found"]
+    wanted_values = ["activity", "mandate", *(["proposed"] if any(row["value"] == "proposed" for i in expected_rows for row in i["functions"]) else []), "not_found"]
     if any(row["value"] == "not_coded" for institute in expected_rows for row in institute["functions"]):
         wanted_values.append("not_coded")
     need([li.get("data-value") for li in legend] == wanted_values, "Functions phone legend values/order differ")
@@ -15671,7 +15695,7 @@ FN_FORCED_MARKS = r"""() => {
     // Computed colours are reported before forcing, so the opt-out itself is what keeps the drawn shapes.
     if (style.forcedColorAdjust !== 'none') errors.push(name + ': mark does not keep its own colours (forced-color-adjust: none)');
     if (node.classList.contains('fn-activity') && clear(style.backgroundColor)) errors.push(name + ': Active mark is not filled');
-    if (node.classList.contains('fn-mandate') && !(parseFloat(style.borderLeftWidth) >= 1 && clear(style.backgroundColor))) errors.push(name + ': Assigned mark is not a ring');
+    if (node.matches('.fn-mandate, .fn-proposed') && !(parseFloat(style.borderLeftWidth) >= 1 && clear(style.backgroundColor))) errors.push(name + ': Assigned or Proposed mark is not a ring');
     if (node.classList.contains('fn-not_found') && !/radial-gradient/.test(style.backgroundImage)) errors.push(name + ': not-found mark is not a small dot');
   }
   return [...new Set(errors)];
@@ -15851,12 +15875,12 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                       const f = found[k]; if (!f) continue;
                       const label = item.querySelector(':scope > .ev-actor > .ev-head > .ev-name > .fn-function-label');
                       const name = label?.querySelector(':scope > .fn-name'), status = item.querySelector(':scope > .ev-actor > .ev-head > .ev-status');
-                      const marked = ['activity', 'mandate', 'both'].includes(f.value), labelKey = key + '/' + f.code;
+                      const marked = ['activity', 'mandate', 'proposed', 'both'].includes(f.value), labelKey = key + '/' + f.code;
                       need(label && name && label.textContent === f.label && (label.tagName === 'BUTTON') === marked && !label.querySelector('.fn-mark'), labelKey + ': function label/control differs');
                       need(statusText(status) === f.status_line, labelKey + ': status line reads ' + JSON.stringify(statusText(status)) + ', not ' + JSON.stringify(f.status_line));
                       need(!marked || (!!status?.id && label.getAttribute('aria-describedby') === status.id), labelKey + ': function button is not described by its status line');
                       // The closed block shows the entry its hover shows: the assigning text, else the newest live work, else the newest.
-                      const leadId = marked ? f.claim_ids.find(id => quotes[id].claim.basis === 'mandate') || f.claim_ids.find(id => !quotes[id].claim.expired) || f.claim_ids[0] : null;
+                      const leadId = marked ? f.claim_ids.find(id => quotes[id].claim.basis === 'mandate' && !quotes[id].claim.proposed) || f.claim_ids.find(id => quotes[id].claim.basis === 'mandate') || f.claim_ids.find(id => !quotes[id].claim.expired) || f.claim_ids[0] : null;
                       const lines = item.querySelector(':scope > .ev-actor > .ev-lines'), preview = lines?.querySelector(':scope > .ev-entry.fn-preview');
                       const access = lines?.querySelector(':scope > .ev-access'); // Model testing's access line, as in its hover and on a state's page
                       need(!!preview === !!leadId && lines?.children.length === Number(!!leadId) + Number(!!access) && !item.querySelector('.fn-task, .fn-basis'), labelKey + ': lead entry presence, extra lines or obsolete task/basis label');
@@ -17008,6 +17032,8 @@ DATE_FORMS = {10: re.compile(r"[1-9]\d? [A-Z][a-z]{2} \d{4}"), 7: re.compile(r"[
 
 NO_INSTITUTE = re.compile(r"[A-Z].* does not currently have an AI security institute")  # the heading of a page without an institute
 ACCESS_NONE_LINE = "We found no privileged model access."  # site/index.html STATE_WORDS.access_none (owner, 21 Dec 2026)
+ACCESS_SAYS = {"privileged": "has had privileged access to models from ", "law": "can require access by law (", "agreed": re.compile(r"agreed access with |Access was pledged by "),
+               "evaluation": re.compile(r"Joint evaluations were announced alongside the agreement with |Evaluations of their models were announced with ")}  # ACCESS_LINE there
 
 
 def functions_vocabulary_faults(soup, record: dict, data: dict) -> list[str]:
@@ -17024,14 +17050,22 @@ def functions_vocabulary_faults(soup, record: dict, data: dict) -> list[str]:
         return faults + (["a model access line on a page without an institute"] if lines else [])
     if len(lines) != 1 or lines[0].find_parent(attrs={"data-code": "model_testing"}) is None:
         faults.append(f"model access must read once, under Model testing ({len(lines)} lines)")
-    elif institute["model_access"]["value"] == "none_found":
-        said = " ".join("".join(t for t in lines[0].find_all(string=True) if not t.find_parent("button")).split())  # the term's (i) is not the line's text
-        if said != ACCESS_NONE_LINE:
-            faults.append(f"model access reads {said!r}, expected {ACCESS_NONE_LINE!r}")
+    else:
+        said, groups = " ".join("".join(t for t in lines[0].find_all(string=True) if not t.find_parent("button")).split()), access_groups(institute)  # the term's (i) is not the line's text
+        # Without access on record, a note that tells the access stands for the fixed sentence (owner, 23 Dec 2026).
+        note = next((n for n in institute.get("function_notes", []) if n["code"] == "model_testing" and n.get("tells_access")), None)
+        opens = " ".join(page_currency(note["text"]).split()) if note else ACCESS_NONE_LINE
+        lacking = groups[0] in ("none", "evaluation")
+        written = said.replace(opens, "", 1 if lacking else 0)  # the page's own sentences, without the one that opens a line on no access
+        told = [key for key, form in ACCESS_SAYS.items() if (form in written if isinstance(form, str) else form.search(written))]
+        if told != [g for g in groups if g != "none"]:
+            faults.append(f"model access tells {told}, the record holds {groups}")
+        if lacking and not plain_text(lines[0]).startswith(opens) or ACCESS_NONE_LINE in written:
+            faults.append(f"model access reads {said!r}, expected {(opens if lacking else 'no line on access not found')!r}")
     return faults
 
 
-EV_WORDS = {"activity": "Active", "both": "Active", "mandate": "Assigned"}  # site/index.html EU_ROLE, the status line's word
+EV_WORDS = {"activity": "Active", "both": "Active", "mandate": "Assigned", "proposed": "Proposed"}  # site/index.html EU_ROLE, the status line's word
 
 
 def expected_evidence_status(row: dict, quotes: dict) -> str:
@@ -17040,11 +17074,11 @@ def expected_evidence_status(row: dict, quotes: dict) -> str:
     it; with one entry, that entry's date (item 36)."""
     if row["value"] not in EV_WORDS:
         return {"not_found": "Not found", "not_coded": "\u2013 Not yet coded"}[row["value"]]  # a dash where the mark would be
-    word = EV_WORDS[row["value"]]
+    word, given_word = EV_WORDS[shown_value(row)], "proposed " if row.get("proposed") else "assigned "
     claims = {cid: quotes[cid]["claim"] for cid in row["claim_ids"]}
     day = {cid: quotes[cid]["day"] for cid in row["claim_ids"]}
     live = [cid for cid, c in claims.items() if c["basis"] == "activity" and not c.get("expired")]
-    given = [cid for cid, c in claims.items() if c["basis"] == "mandate"]
+    given = [cid for cid, c in claims.items() if c["basis"] == "mandate" and bool(c.get("proposed")) == bool(row.get("proposed"))]
     only = day[row["claim_ids"][0]] if len(row["claim_ids"]) == 1 and (live or given) else None
     # The earliest dated live work, worked here; only the generator's choice to give none (older credited work that has no entry
     # yet, scripts/claim_checks.py held_work_dates) is taken from the row.
@@ -17052,7 +17086,7 @@ def expected_evidence_status(row: dict, quotes: dict) -> str:
     since = (only or (earliest if row.get("since") is not None else None)) if live else None
     dated = sorted((day[cid] for cid in given if day[cid]), key=lambda d: d.ljust(10))
     assigned = (only or (dated[0] if dated else None)) if given else None
-    parts = ([f"since {expected_date(since)}"] if since else []) + ([("assigned " if live else "") + expected_date(assigned)] if assigned else [])
+    parts = ([f"since {expected_date(since)}"] if since else []) + ([(given_word if live else "") + expected_date(assigned)] if assigned else [])
     return " ".join([word] + parts)
 
 
@@ -17062,10 +17096,11 @@ def expected_short_date(row: dict, quotes: dict) -> str:
     if row["value"] not in EV_WORDS:
         return ""
     ids = row["claim_ids"]  # the lead, worked here: the assigning text, else the newest live work, else the newest
-    lead = next((c for c in ids if quotes[c]["claim"]["basis"] == "mandate"), next((c for c in ids if not quotes[c]["claim"].get("expired")), ids[0]))
+    firm = [c for c in ids if quotes[c]["claim"]["basis"] == "mandate"]
+    lead = next((c for c in firm if not quotes[c]["claim"].get("proposed")), firm[0]) if firm else next((c for c in ids if not quotes[c]["claim"].get("expired")), ids[0])
     day = quotes[lead]["day"]
     date = expected_date(day) if day else ""
-    said = re.split(r" ?(?:since|assigned|Assigned|Active) ", expected_evidence_status(row, quotes))
+    said = re.split(r" ?(?:since|assigned|proposed|Assigned|Proposed|Active) ", expected_evidence_status(row, quotes))
     return "" if date in said else date
 
 
@@ -17278,7 +17313,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
 
     def mark(node):
         found = node.select_one(".fn-mark") if node is not None else None
-        return next((c[3:] for c in found.get("class", []) if c in ("fn-activity", "fn-mandate")), None) if found else None
+        return next((c[3:] for c in found.get("class", []) if c in ("fn-activity", "fn-mandate", "fn-proposed")), None) if found else None
 
     def sentence(at, node, text, cited):
         """One sentence of the record as it is drawn, with its sources."""
@@ -17295,8 +17330,8 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
         return []
     faults, table = [], table[0]
     members = {e["id"] for e in ((institute or {}).get("national_partners") or {}).get("entries", []) if e["relation"] == "member"}
-    own = {row["code"]: row["value"] for row in (institute or {}).get("functions", [])}
-    roles = {row["code"]: row["value"] for row in (office or {}).get("functions", [])} if record.get("eu_member") else {}
+    own = {row["code"]: shown_value(row) for row in (institute or {}).get("functions", [])}
+    roles = {row["code"]: shown_value(row) for row in (office or {}).get("functions", [])} if record.get("eu_member") else {}
     columns = [c for c, drawn in (("institute", institute), ("other", True), ("office", roles), ("peer", True)) if drawn]
     rows = table.select("tr[data-code]")
     country = record["name"]
@@ -17307,7 +17342,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
     if len(soup.select("main #coverage .who-box button.who-toggle")) != 1:
         faults.append("the table has no one button for its peer column")
     legend = " ".join(words(n) for n in soup.select("main #coverage > .who-legend, main #coverage .state-part > .who-legend"))
-    if any(word not in legend for word in ("Active", "Assigned", "Not found", *(["Pending law"] if any("pending_law" in c for c in cells.values()) else []), *(["\u2013: another body"] if table.select("td.who-institute > .who-none:not(.who-status)") else []))):
+    if any(word not in legend for word in ("Active", "Assigned", "Not found", *(["Proposed"] if "proposed" in [*(own[c] for c in cells if c in own), *(roles[c] for c in cells if c in roles)] else []), *(["Pending law"] if any("pending_law" in c for c in cells.values()) else []), *(["\u2013: another body"] if table.select("td.who-institute > .who-none:not(.who-status)") else []))):
         faults.append(f"the legend reads {legend!r}")
     groups = list(dict.fromkeys(v.get("group") for v in vocab.values()))
     want_rows = sorted(cells, key=lambda code: (groups.index(vocab[code].get("group")), list(vocab).index(code)))
@@ -17404,15 +17439,15 @@ def peer_count_faults(soup, data: dict, record: dict) -> list[str]:
     institute, planned or at work, has not the role and another one is active in it, it names one of those as an example."""
     states = {j["id"]: j for j in data["jurisdictions"]}
     peers = {i["id"]: i for i in data["institutes"] if states[i["jurisdiction_id"]]["status"] == "established" and states[i["jurisdiction_id"]].get("kind") != "supranational"}
-    held = lambda code, values: {iid for iid, i in peers.items() for row in i.get("functions", []) if row["code"] == code and row["value"] in values}  # noqa: E731
+    held = lambda code, values: {iid for iid, i in peers.items() for row in i.get("functions", []) if row["code"] == code and shown_value(row) in values}  # noqa: E731
     faults, own = [], {row["code"] for i in data["institutes"] if i["id"] == record.get("institute_id") for row in i.get("functions", []) if row["value"] in EV_WORDS}
     if soup.select_one("main #coverage .who-box") and not re.match(rf"The {len(peers)} national institutes ", plain_text(count) if (count := soup.select_one("main #coverage .who-count")) else ""):
         faults.append(f"the note under the table does not count {len(peers)} institutes")
     for row in soup.select("main #coverage .who-box tr[data-code]"):
         code, cell = row["data-code"], row.select_one(":scope > td.who-peer")
         said = " ".join(cell.get_text().split())
-        if not said.startswith(f"{len(held(code, EV_WORDS))} of {len(peers)}"):
-            faults.append(f"{code}: the peer cell reads {said[:40]!r}, the records give {len(held(code, EV_WORDS))} of {len(peers)}")
+        if not said.startswith(f"{len(held(code, BASIS_WORDS))} of {len(peers)}"):
+            faults.append(f"{code}: the peer cell reads {said[:40]!r}, the records give {len(held(code, BASIS_WORDS))} of {len(peers)}")
         pages = {state_page(peers[iid]["jurisdiction_id"]).rsplit("/", 1)[-1] for iid in held(code, ("activity", "both")) if peers[iid]["jurisdiction_id"] != record["id"]}
         link = cell.select_one("a[href]")
         if bool(link) != bool(pages and code not in own):
@@ -17973,7 +18008,7 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
     return errors
 
 
-CLOSEST_GAPS = {"designation": "no government text about it is on record", "remit": "A government text names it but gives it no qualifying role"}
+CLOSEST_GAPS = {"designation": "we found no government text that designates it or gives it the task", "remit": "A government text names it but gives it no qualifying role"}
 
 
 STATE_CASES = (*STATE_RECORD_CASES, *STATE_INSTITUTE_CASES, *STATE_BODY_CASES, *STATE_QUOTE_CASES, *STATE_FUNDING_CASES, *STATE_NAME_CASES)

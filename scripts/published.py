@@ -129,8 +129,12 @@ def output_work_text(institute: dict, works: list[dict], sources: dict, lead: st
     """
     titles = [work_title(work, sources) for work in works]
     name = name_on(institute, credit_date(works[0]))
-    relation = f"with {name} as a contributor" if all(work["attribution"] == "named_contributor" for work in works) else f"of {name}"
-    short = f'{lead} {"work" if len(works) == 1 else "works"} {relation}.'
+    contributed = all(work["attribution"] == "named_contributor" for work in works)
+    relation = f"with {name} as a contributor" if contributed else f"of {name}"
+    head = f'{lead} {"work" if len(works) == 1 else "works"}'
+    if contributed and lead == "First known":  # one of many contributors: the event is the work, not a first of the institute's (owner, 23 Dec 2026)
+        head = head.removeprefix("First known ").capitalize()
+    short = f'{head} {relation}.'
     line = f'{short[:-1]}: "{titles[0]}"'
     if len(works) == 2:
         line += f' and "{titles[1]}"'

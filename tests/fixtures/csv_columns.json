@@ -216,7 +216,8 @@
   "since",
   "newest",
   "assigned",
-  "lead"
+  "lead",
+  "proposed"
  ],
  "claims": [
   "id",
@@ -233,7 +234,8 @@
   "source_ids",
   "source_urls",
   "reread_state",
-  "last_found"
+  "last_found",
+  "proposed"
  ],
  "timeline": [
   "id",

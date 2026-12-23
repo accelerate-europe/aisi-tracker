@@ -416,6 +416,21 @@ def test_functions_vocabulary_one_access_line_and_no_evaluation_work_row():
         assert any(message in fault for fault in check_page.functions_vocabulary_faults(BeautifulSoup(broken, "html.parser"), record, data)), message
 
 
+def test_access_line_tells_everything_on_record():
+    """Owner, 23 Dec 2026: a legal power stands beside an access event, and a note that tells the access replaces the fixed sentence."""
+    def faults(access, said, notes=()):
+        data = {"institutes": [{"id": "i", "model_access": access, "function_notes": list(notes)}]}
+        page = f'<main><ul><li data-code="model_testing"><p class="fn-access">{said}</p></li></ul></main>'
+        return check_page.functions_vocabulary_faults(BeautifulSoup(page, "html.parser"), {"id": "XX", "institute_id": "i"}, data)
+    both = {"value": "recent_access", "access_events": [{"developer": "A"}], "legal_power": {"act": "B"}}
+    event, law = "The institute has had privileged access to models from A.", " It can require access by law (B)."
+    assert faults(both, event + law) == []
+    assert faults(both, event) and faults(both, "We found no privileged model access. " + event + law)
+    note = {"code": "model_testing", "text": "Officials described arrangements.", "tells_access": True}
+    assert faults({"value": "none_found"}, "Officials described arrangements.", [note]) == []
+    assert faults({"value": "none_found"}, "We found no privileged model access.", [note])
+
+
 def test_link_style_faults_follow_the_one_link_rule():
     """Owner, 16 Dec 2026 (item 28): quiet in lists, underlined in sentences; the arrow on outside links only."""
 

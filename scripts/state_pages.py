@@ -406,8 +406,11 @@ def render_state_index(published: dict, rendered: dict[str, dict], site_source: 
     folder = posixpath.dirname(INDEX)
     sections = []
 
+    def former(j: dict) -> str:  # a reader who looks for the earlier name on this page finds the state
+        return f' <span class="small">formerly {html.escape(", ".join(j["former_names"]))}</span>' if j.get("former_names") else ""
+
     def rows(group: list) -> str:
-        return "".join(f'<li><span class="smark">{rendered[j["id"]]["stop"]}<a href="{html.escape(posixpath.relpath(state_page(j["id"]), folder), quote=True)}">{html.escape(j["name"])}</a></span></li>' for j in group)
+        return "".join(f'<li><span class="smark">{rendered[j["id"]]["stop"]}<a href="{html.escape(posixpath.relpath(state_page(j["id"]), folder), quote=True)}">{html.escape(j["name"])}</a>{former(j)}</span></li>' for j in group)
 
     # The EU is not a state: as on the tracker's page, it stands apart under EU level, so the status groups count states only.
     union = [j for j in states if j["kind"] == "supranational"]
