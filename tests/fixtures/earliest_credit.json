@@ -156,14 +156,6 @@
       ]
     },
     {
-      "institute_id": "ke-ai-safety-institute",
-      "lineage": "network-multilingual-2025",
-      "source_ids": [
-        "network-multilingual-2025",
-        "r5-sg-multilingual-full-report-page"
-      ]
-    },
-    {
       "institute_id": "kr-aisi",
       "lineage": "rok-fortress",
       "source_ids": [

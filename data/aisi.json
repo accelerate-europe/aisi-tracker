@@ -172,7 +172,7 @@
       },
       {
         "id": "institute-functions",
-        "text": "Institutes' functions: For each function we track, we searched government texts about the institute and, where they exist, its founding texts, website and publications. Active: a source reports a named piece of work the institute did. Assigned: a founding text, law, plan or announcement gives it the task, or the institute describes it as its role. Proposed: the task stands only in a proposal or draft. A function can be both. 'Active since' is the date of the oldest work we have on record; the work may have started earlier. Where we found neither, the function is listed as not found; the institute may still have the role. Work and agreements count as active only from the day the body exists; an agreement signed earlier, or only announced, shows an assigned task."
+        "text": "Institutes' functions: For each function we track, we searched government texts about the institute and, where they exist, its founding texts, website and publications. Active: a source reports a named piece of work the institute did. Assigned: a founding text, law, plan or announcement gives it the task, or the institute describes it as its role. Proposed: the task stands only in a proposal or draft. A function can be both. 'Active since' is the date of the oldest text in which we found the work; the work itself may have started earlier. Where we found neither, the function is listed as not found; the institute may still have the role. Work and agreements count as active only from the day the body exists; an agreement signed earlier, or only announced, shows an assigned task."
       },
       {
         "id": "function-coverage",
@@ -877,7 +877,7 @@
       {
         "id": "network-multilingual-full-release-credit",
         "kind": "date",
-        "subject": "gb-aisi + fr-inesia + ca-caisi + jp-aisi + kr-aisi + ke-ai-safety-institute",
+        "subject": "gb-aisi + fr-inesia + ca-caisi + jp-aisi + kr-aisi",
         "metric": "institutional-credit",
         "unit": "ISO8601",
         "period": "2025",
@@ -927,18 +927,6 @@
             "institutes",
             {
               "id": "kr-aisi"
-            },
-            "outputs",
-            {
-              "lineage": "network-multilingual-2025"
-            },
-            "credit",
-            "date"
-          ],
-          [
-            "institutes",
-            {
-              "id": "ke-ai-safety-institute"
             },
             "outputs",
             {
@@ -6594,6 +6582,10 @@
           {
             "date": "2026-12-22",
             "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The date of the TNO study and the wording on the regulators' appraisals. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -6809,14 +6801,14 @@
           "date": "2026-06-10",
           "event": "exploration_started",
           "instrument": "publication",
-          "description": "Study by TNO for the economy ministry, advising exploration of a Dutch AI safety institute, published, with the government's exploration under way",
+          "description": "Study by TNO for the economy ministry, advising exploration of a Dutch AI safety institute, dated 10 June 2026 on its cover, with the government's exploration under way",
           "source_ids": [
             "nl-tno",
             "nl-tno-cybersecure",
             "nl-tno-cybersecure-en",
             "nl-ah-2093-2026"
           ],
-          "short": "Ministry-commissioned TNO study of an AI safety institute option is published."
+          "short": "Ministry-commissioned TNO study of an AI safety institute, dated 10 June 2026."
         },
         {
           "id": "nl-4",
@@ -7237,7 +7229,7 @@
                 "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
                 "short": "RDI",
                 "basis": "both",
-                "note": "Its AI Safety & Security Lab monitors AI safety risks and studies new capabilities, for example by assessing Anthropic's frontier model Mythos."
+                "note": "Its AI Safety & Security Lab monitors AI safety risks and studies new capabilities, for example in appraisals of Anthropic's frontier model Mythos and of the Hugging Face incident."
               },
               {
                 "id": "bodies-c9e815c86174579990e83fe86cef1d25",
@@ -10182,7 +10174,8 @@
           "designation_state": "designated",
           "designation_basis": "law",
           "kind": "ai_act_authority",
-          "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
+          "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
+          "designation_note": "The Regulation of Artificial Intelligence Act 2026 set it up as an independent statutory body, and it is the single point of contact; its market surveillance role rests on S.I. 405 of 2026."
         },
         {
           "name": "Minister for Enterprise, Tourism and Employment",
@@ -10451,6 +10444,10 @@
           {
             "date": "2026-12-22",
             "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The basis of the AI Office of Ireland's two roles under the EU AI Act. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -10483,7 +10480,7 @@
           "ie-ai-office-established-2026"
         ],
         "governance_note": "The government describes the AI Office of Ireland and a distributed system of sectoral regulators, rather than an institute to evaluate advanced models.",
-        "why_none": "We found no Irish law or government decision that gives a body the task of testing advanced AI models. What we did find: a government decision to implement the EU AI Act through sectoral regulators, and an independent AI Office of Ireland (established in August 2026 under the Regulation of Artificial Intelligence Act 2026).",
+        "why_none": "We found no Irish law or government decision that gives a body the task of testing advanced AI models. What we did find: a government decision to implement the EU AI Act through sectoral regulators, and an independent AI Office of Ireland (established under the Regulation of Artificial Intelligence Act 2026).",
         "log": [],
         "passes": [
           {
@@ -16253,6 +16250,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The state of bill B597/2026 in Parliament. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -16910,7 +16911,7 @@
       ],
       "next_check": {
         "date": "2026-12-31",
-        "reason": "Check for a published mandate or technical programme to evaluate advanced models at the AI Centre beyond applied testing, risk advice and regulatory-sandbox coordination."
+        "reason": "Check whether a published mandate or technical programme has the AI Centre evaluate advanced models itself; the closest tasks we found are identifying security risks and providing the regulatory sandbox."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -16947,6 +16948,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The reason for the next check and the quotation for the Ministry of Economics. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -24707,7 +24712,7 @@
       ],
       "next_check": {
         "date": "2027-04-30",
-        "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
+        "reason": "Check whether Brunei's Data and Artificial Intelligence Strategy or another act gives a national body the task of evaluating AI."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -24732,6 +24737,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The reason for the next check. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -30193,6 +30202,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Who presented the vision and the principles in June 2026. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -30227,7 +30240,7 @@
           "bo-senado-pl-178-texto-2025"
         ],
         "governance_note": "AGETIC's bulletin describes public-sector AI work and national policy development, and the Senate's text of the AI bill would make AGETIC the supervisor of AI use; the material reviewed does not establish a qualifying evaluation institute.",
-        "why_none": "We found no Bolivian law or government decision that gives a body the task of testing advanced AI models. What we did find: a bill on AI that the Senate passed in October 2025 and sent to the Chamber of Deputies, which would make the e-government agency AGETIC the supervisor of AI use, and a Digital Nation vision and principles of ethical sovereignty in AI (both presented by the Ministry of the Presidency and AGETIC at the Third Ministerial Summit on AI Ethics, June 2026).",
+        "why_none": "We found no Bolivian law or government decision that gives a body the task of testing advanced AI models. What we did find: a bill on AI that the Senate passed in October 2025 and sent to the Chamber of Deputies, which would make the e-government agency AGETIC the supervisor of AI use, and a Digital Nation vision and principles of ethical sovereignty in AI (the principles, and progress on the vision, were presented at the Third Ministerial Summit on AI Ethics in June 2026 by a delegation that the Ministry of the Presidency and AGETIC coordinated).",
         "passes": [
           {
             "date": "2026-12-01",
@@ -36699,7 +36712,7 @@
       "name": "Tunisia",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. A national AI strategy for 2026-2030 has been presented; press accounts of it name no evaluation body.",
+      "summary": "No qualifying institute identified. The main lines of a national AI strategy for 2026-2030 were presented to a ministerial council, and national radio reported in November 2026 that, according to the minister for communication technologies, the strategy had been approved. We found no evaluation body named in the reports on it.",
       "next_check": {
         "date": "2028-04-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -36727,6 +36740,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Whether the national AI strategy was approved. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36789,13 +36806,14 @@
           "negative-second-tn-2026",
           "tn-loi-16-2026"
         ],
-        "governance_note": "The state news agency's July 2026 account of the draft 2026-2030 development plan says Tunisia intends to adopt a national AI strategy with a governance system for responsible and ethical use. It names no body to evaluate advanced models. The plan was approved by Law No. 16 of 20 July 2026. This is thin evidence of a set-up still being planned.",
-        "why_none": "We found no Tunisian law or government decision that gives a body the task of testing advanced AI models. What we did find: a national development plan for 2026 to 2030 (approved by Law No. 16 of 20 July 2026), whose draft provided for adopting a national AI strategy with a governance system to ensure the responsible and ethical use of AI, and the main lines of that strategy (presented to a ministerial council, reported in August 2026)."
+        "governance_note": "The state news agency's July 2026 account of the draft 2026-2030 development plan says Tunisia intends to adopt a national AI strategy with a governance system for responsible and ethical use. It names no body to evaluate advanced models. The plan was approved by Law No. 16 of 20 July 2026. In November 2026 national radio reported the minister for communication technologies as saying that the strategy had been approved; we have not read its text.",
+        "why_none": "We found no Tunisian law or government decision that gives a body the task of testing advanced AI models. What we did find: a national development plan for 2026 to 2030 (approved by Law No. 16 of 20 July 2026), whose draft provided for adopting a national AI strategy with a governance system to ensure the responsible and ethical use of AI, and that strategy, whose main lines were presented to a ministerial council (reported in August 2026) and which the minister for communication technologies said in November 2026 had been approved."
       },
       "source_ids": [
         "negative-second-tn-2026",
         "tn-lapresse-2026",
-        "tn-loi-16-2026"
+        "tn-loi-16-2026",
+        "tn-radio-strategy-approved-2026"
       ],
       "region": {
         "id": "002",
@@ -38721,6 +38739,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The wording on the cabinet decision of October 2024. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38771,7 +38793,7 @@
         },
         {
           "name": "Ministry of Homeland Security, Labour and Technology",
-          "role": "In October 2024 the President decided that, once the masterplan was drawn up, this ministry (then the Ministry of Homeland Security and Technology) and the Ministry of Economic Development and Trade would present it to the cabinet.",
+          "role": "In October 2024 the President decided that, once the masterplan was drawn up, this ministry (then the Ministry of Homeland Security and Technology) and the Ministry of Economic Development and Trade would present the relevant documents to the cabinet.",
           "counts_as_aisi": false,
           "source_ids": [
             "mv-presidency-2024",
@@ -39597,7 +39619,7 @@
     {
       "id": "BF",
       "name": "Burkina Faso",
-      "summary": "No qualifying institute identified. A national AI roadmap to 2030 was validated at a ministry workshop in June 2026; no dedicated AI body exists.",
+      "summary": "No qualifying institute identified. A national AI roadmap to 2030 was validated at a ministry workshop in June 2026; we found no dedicated AI governance body.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -39629,6 +39651,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Summary, the authority for communication and personal data, and the reason for the next check. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39699,7 +39725,7 @@
         {
           "name": "Autorité de régulation de la communication et du traitement des données à caractère personnel (ARCOD)",
           "name_en": "Authority for the Regulation of Communication and the Processing of Personal Data (ARCOD)",
-          "role": "It is the data protection and media regulator, formed by merging the Commission de l'Informatique et des Libertés and the Conseil supérieur de la communication under a law passed in August 2026. Its president and members were sworn in on 4 December 2026.",
+          "role": "It is the data protection and media regulator, formed by merging the Commission de l'Informatique et des Libertés and the Conseil supérieur de la communication under a law passed in August 2026. Its president and members were sworn in on 4 December 2026. In December 2026 it was still being made operational.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-e07c9a8fabaa529b957996df5ce685c1",
@@ -39712,7 +39738,7 @@
       "notes": "The Ministry of Digital Transition held a workshop on 17 June 2026 to validate a national AI roadmap to 2030.",
       "next_check": {
         "date": "2027-03-31",
-        "reason": "Check whether the national AI action plan is adopted and whether it creates an evaluation body."
+        "reason": "Check whether the national AI roadmap to 2030 is adopted and whether it creates an evaluation body."
       },
       "region": {
         "id": "002",
@@ -43623,6 +43649,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The name of the closest body. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -43761,7 +43791,7 @@
         "wikidata-jurisdiction-identifiers"
       ],
       "closest_body": {
-        "name": "National Centre for AI Testing, Evaluation and Auditing / National AI Regulatory Sandbox",
+        "name": "National Centre for AI Testing, Evaluation and Auditing",
         "stage": "proposed",
         "gap": "remit",
         "note": "Draft 6, linked from the public consultation, proposes a centre and a regulatory sandbox that would evaluate and certify AI models before they are released to the public or adopted by institutions. It covers imported and domestic models. The draft does not say that the centre would test advanced AI models for their risks.",
@@ -44232,22 +44262,24 @@
       "id": "RW",
       "name": "Rwanda",
       "kind": "state",
-      "summary": "No qualifying institute identified. Cabinet approved a National AI Agency on 8 June 2026 with a development, adoption, investment and governance remit.",
+      "summary": "No qualifying institute identified. The Cabinet approved a national AI agency on 8 June 2026, for AI development, adoption, investment and governance. The Rwanda AI Agency says it tests AI systems before they are used, but we found no government text that has it test advanced AI models.",
       "related_bodies": [
         {
-          "name": "National Artificial Intelligence Agency (approved June 2026)",
-          "role": "It is a general AI development and governance agency. The New Times reported in October 2026 that its mandate includes AI ethics and safety and that the President had appointed three of its senior officials. We found no text that gives it the task of testing advanced AI models.",
+          "name": "Rwanda AI Agency (RAIA)",
+          "role": "The Cabinet approved it on 8 June 2026 as the National Artificial Intelligence Agency, for AI development, adoption, investment and governance; the Rwanda Centre for the Fourth Industrial Revolution (C4IR) is now part of it. The New Times reported in October 2026 that its mandate includes AI ethics and safety and that the President had appointed three of its senior officials. Its website says it tests AI systems before they are used and after launch. We found no government text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "rw-ktpress-2026",
-            "rw-newtimes-agency-2026"
+            "rw-newtimes-agency-2026",
+            "rw-raia-about",
+            "rw-raia-responsible-ai"
           ],
           "kind": "other",
           "id": "related_bodies-e65dc17458fa5707a37b69926095cd86"
         },
         {
           "name": "Responsible AI Office, MINICT",
-          "role": "The 2023 National AI Policy recommended setting up this office within the ministry during the policy's first year, with the mandate to implement the policy by coordinating stakeholders across institutions. We found no confirmation that it was set up. In June 2026 the Cabinet approved a National Artificial Intelligence Agency.",
+          "role": "The 2023 National AI Policy recommended setting up this office within the ministry during the policy's first year, with the mandate to implement the policy by coordinating stakeholders across institutions. We found no confirmation that it was set up. In June 2026 the Cabinet approved a national AI agency, now the Rwanda AI Agency.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-50857d7dc2f350648992a21a0fd76d9a",
@@ -44259,7 +44291,7 @@
       ],
       "next_check": {
         "date": "2027-01-15",
-        "reason": "Check the mandate of the National AI Agency once established."
+        "reason": "Check whether a law, order or other government text sets out the Rwanda AI Agency's tasks, and whether testing advanced AI models is among them."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -44280,6 +44312,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The agency's name, its own statements on testing, the closest body, and a search for a founding act that gives it the testing of AI models. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -44311,11 +44347,13 @@
           "rw-ai-policy-2023"
         ],
         "governance_note": "The ministry-authored National AI Policy recommends a Responsible AI Office within MINICT to coordinate policy implementation and stakeholders; the recommendation is not proof that the office was established. The policy was retrieved from WHO's repository, not a Rwandan government host, and no byte-for-byte comparison with a government-hosted copy was made.",
-        "why_none": "We found no Rwandan law or government decision that gives a body the task of testing advanced AI models. What we did find: a National AI Policy (developed by the Ministry of ICT and Innovation and the Rwanda Utilities Regulatory Authority, 2023), which recommends a Responsible AI Office within the ministry to lead its implementation, and a National AI Agency (approved by cabinet, June 2026) for AI development, adoption, investment and governance."
+        "why_none": "We found no Rwandan law or government decision that gives a body the task of testing advanced AI models. What we did find: a National AI Policy (developed by the Ministry of ICT and Innovation and the Rwanda Utilities Regulatory Authority, 2023), which recommends a Responsible AI Office within the ministry to lead its implementation, and the Rwanda AI Agency (approved by the Cabinet in June 2026), for AI development, adoption, investment and governance, which says it tests AI systems before they are used."
       },
       "source_ids": [
         "rw-ai-policy-2023",
-        "rw-ktpress-2026"
+        "rw-ktpress-2026",
+        "rw-raia-about",
+        "rw-raia-responsible-ai"
       ],
       "region": {
         "id": "002",
@@ -44341,7 +44379,21 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "closest_body": {
+        "name": "Rwanda AI Agency (RAIA)",
+        "stage": "exists",
+        "gap": "remit",
+        "note": "Its website says it tests AI systems before anyone relies on them and keeps testing after launch. A job advert of December 2026 has the postholder coordinate independent testing and red-teaming of high-risk systems, including generative AI and language models, among the systems the agency supports, procures or deploys. These are the agency's own texts; the Cabinet decision of June 2026, as reported, does not mention testing. KT Press reported in September 2026 that the Prime Minister called the agency ready to host shared AI testing for the region; we found no official text of the speech.",
+        "source_ids": [
+          "rw-raia-about",
+          "rw-raia-responsible-ai",
+          "rw-raia-assurance-job-2026",
+          "rw-ktpress-2026",
+          "rw-ktpress-hosting-2026"
+        ],
+        "body_id": "related_bodies-e65dc17458fa5707a37b69926095cd86"
+      }
     },
     {
       "id": "SC",
@@ -44887,7 +44939,7 @@
     {
       "id": "SO",
       "name": "Somalia",
-      "summary": "No qualifying institute identified. The Somali National AI Centre (SNAIC), re-launched at Somali National University in July 2026 after sitting under the communications ministry and the National Communications Authority, is for research, training and innovation. We found no text that gives it the task of testing advanced AI models. No national AI strategy or AI law adopted.",
+      "summary": "No qualifying institute identified. Somali National University's AI centre (SNUAIC), launched there in July 2026 as the Somali National AI Centre after sitting under the communications ministry and the National Communications Authority, is for research, training and innovation. We found no text that gives it the task of testing advanced AI models. No national AI strategy or AI law adopted.",
       "next_check": {
         "date": "2028-02-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -44915,6 +44967,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The new name of the university's AI centre. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -44942,7 +44998,7 @@
           "r3-so-snu-ai-centre"
         ],
         "governance_note": "The communications authority describes the Somali National AI Centre's research, training and innovation role, not evaluation of the safety of advanced models.",
-        "why_none": "We found no Somali law or government decision that gives a body the task of testing advanced AI models. What we did find: the Somali National AI Centre, launched at Somali National University in July 2026 after sitting under the communications ministry, for research, education, innovation and policy. The page of the National Communications Authority still describes the centre as an initiative of that authority."
+        "why_none": "We found no Somali law or government decision that gives a body the task of testing advanced AI models. What we did find: Somali National University's AI centre, launched there in July 2026 as the Somali National AI Centre after sitting under the communications ministry, for research, education, innovation and policy. The page of the National Communications Authority still describes the centre as an initiative of that authority."
       },
       "source_ids": [
         "so-nca-ai-center",
@@ -44951,9 +45007,9 @@
       ],
       "related_bodies": [
         {
-          "name": "Somali National Artificial Intelligence Centre (SNAIC)",
+          "name": "Somali National University Artificial Intelligence Center (SNUAIC)",
           "website": "https://snu.edu.so/centers/somali-national-artificial-intelligence-centre/",
-          "role": "It is Somali National University's centre for AI research, education, innovation and policy. We found no text that gives it the task of testing advanced AI models.",
+          "role": "It is Somali National University's centre for AI research, education, innovation and policy, which the university's page still called the Somali National Artificial Intelligence Center (SNAIC) in October 2026. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-so-snu-ai-centre",
@@ -52327,7 +52383,17 @@
           "es-rd-806-2026"
         ]
       },
-      "host_kind": "ai_supervisor"
+      "host_kind": "ai_supervisor",
+      "function_notes": [
+        {
+          "id": "function_notes-464f7be48ce65a60b6bab001efd097b2",
+          "code": "incident_response",
+          "text": "The IA360 plan has it define protocols for responding to incidents caused by advanced models or agents. We count only a standing national role in collecting, reporting or responding to incidents.",
+          "source_ids": [
+            "es-plan"
+          ]
+        }
+      ]
     },
     {
       "id": "no-ki-norge",
@@ -61003,9 +61069,10 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "It was testing frontier AI models with technical partners in its first month of operations, the assistant minister said on 7 July 2026.",
+          "text": "It was testing frontier AI models with technical partners in its first month of operations, the assistant minister said on 7 July 2026; its General Manager later dated this to June 2026.",
           "source_ids": [
-            "depth-au-forum"
+            "depth-au-forum",
+            "au-senate-estimates-eco-2026-10-29"
           ]
         },
         {
@@ -61333,7 +61400,7 @@
         "my-aisafe-overview",
         "my-hansard-dr-2026-11-24"
       ],
-      "notes": "AI Malaysia Berhad was itself created the same day from the National AI Office. The 2026-2030 National AI Action Plan does not mention the institute; it calls instead for a national 'AI Trust Function' to evaluate, monitor and respond to AI risks. In September 2026 AI Malaysia's chair still described setting up the institute as a priority in the works. On 24 November 2026 the Minister of Digital told the Dewan Rakyat that the government is developing the institute under AI Malaysia. This is the weakest 'established' record in the dataset: designation and mandate are stated in a primary government release, but no head, staff, budget or launch is published.\n\nThe ministry identifies AI Malaysia Berhad as a national AI entity under the Ministry of Digital and assigns it the national AI Safety Institute role. The institute's separate legal form and host classification are not specified in this announcement.",
+      "notes": "AI Malaysia Berhad was itself created the same day from the National AI Office. The 2026-2030 National AI Action Plan does not mention the institute; it calls instead for a national 'AI Trust Function' to evaluate, monitor and respond to AI risks. In September 2026 AI Malaysia's chair still described setting up the institute as a priority in the works. On 24 November 2026 the Minister of Digital told the Dewan Rakyat that the government is developing the institute under AI Malaysia. Designation and mandate are stated in a primary government release, but no head, staff, budget or launch is published.\n\nThe ministry identifies AI Malaysia Berhad as a national AI entity under the Ministry of Digital and assigns it the national AI Safety Institute role. The institute's separate legal form and host classification are not specified in this announcement.",
       "website": "https://ai.gov.my/my-aisafe/",
       "mandate_short": "Evaluating, testing and red-teaming AI systems, and supporting standards and regulation.",
       "legal_basis": {
@@ -61539,6 +61606,32 @@
           "code": "evaluation_methods",
           "basis": "mandate",
           "text": "The Minister of Digital, Gobind Singh Deo, told the Dewan Rakyat that it will focus on developing evaluation methods, alongside research, testing and assessment of AI safety risks.",
+          "source_ids": [
+            "my-hansard-dr-2026-11-24"
+          ]
+        }
+      ],
+      "function_notes": [
+        {
+          "id": "function_notes-54aa2197d5525e8bb3053f750a5d1abe",
+          "code": "research",
+          "text": "The Minister of Digital named research on AI safety risks in general. We count research only when a text names a specific AI risk or a research programme.",
+          "source_ids": [
+            "my-hansard-dr-2026-11-24"
+          ]
+        },
+        {
+          "id": "function_notes-94b42449ff0b5c0f9d0a1c45ded34e13",
+          "code": "standards_guidance",
+          "text": "The institute's overview says it develops standards and technical guidance for safer AI deployment. It offers developers and deployers test methods and benchmarks, but does not say that the standards or guidance are addressed to them, which is what we count.",
+          "source_ids": [
+            "my-aisafe-overview"
+          ]
+        },
+        {
+          "id": "function_notes-84b3e8d153615c8f98153abd551c46a6",
+          "code": "sandbox",
+          "text": "The Minister of Digital said it is to create an 'AI Sandbox'. We count a sandbox only when a text puts it under a regulator's supervision, and this one names no regulator.",
           "source_ids": [
             "my-hansard-dr-2026-11-24"
           ]
@@ -61913,6 +62006,25 @@
             "in-ls-q1645-2026"
           ]
         }
+      ],
+      "function_notes": [
+        {
+          "id": "function_notes-d5c8a9c29a0e50428a634b94fa73f6f1",
+          "code": "research",
+          "text": "The call for partners says it was set up to advance research on AI governance and to pioneer approaches to AI safety. We count research only when a text names a specific AI risk or a research programme.",
+          "source_ids": [
+            "in-indiaai-partners-2025"
+          ]
+        },
+        {
+          "id": "function_notes-2b3fea2f7a955a64bf2a3a9beab51284",
+          "code": "standards_guidance",
+          "text": "The ministry told parliament in July 2026 that it is to develop standards, but not for whom, and we count standards only when they are for developers, providers or users of AI. The government's guidelines of November 2025 recommend that it provide guidance notes and model codes on AI development and deployment, but a recommendation does not assign a task.",
+          "source_ids": [
+            "in-ls-q1645-2026",
+            "in-guidelines-2025"
+          ]
+        }
       ]
     },
     {
@@ -62054,7 +62166,7 @@
         "catalogue-agentic-report",
         "gb-joint-testing"
       ],
-      "notes": "The 2025 strategy and July 2026 consultation draft plan a national institute. Section 8.5 of the June 2025 multilingual testing report explicitly credits 'Kenya AISI', rather than only Kenya. No government designation of that institute was located; the credit may identify the participating delegation. The planned status and the named contribution are recorded separately. The sources do not specify a legal form for the planned institute. The July 2026 draft policy names the State Department responsible for Science, Research, Technology and Innovation as lead for establishing the institute, with the ICT ministry (MICDE) among the supporting bodies; the draft is not adopted, so the host entry is unchanged (noted 24 October 2026).",
+      "notes": "The 2025 strategy and July 2026 consultation draft plan a national institute. Section 8.5 of the June 2025 multilingual testing report explicitly credits 'Kenya AISI', rather than only Kenya. No government designation of that institute was located; the credit may identify the participating delegation, so neither network report is recorded as the institute's work. The sources do not specify a legal form for the planned institute. The July 2026 draft policy names the State Department responsible for Science, Research, Technology and Innovation as lead for establishing the institute, with the ICT ministry (MICDE) among the supporting bodies; the draft is not adopted, so the host entry is unchanged (noted 24 October 2026).",
       "mandate_short": "Conducting AI safety research, testing, evaluation and red-teaming, and supporting regulators.",
       "placement": {
         "host_type": "unknown",
@@ -62066,71 +62178,7 @@
       "short_name": "Kenya AI Safety Institute",
       "wikidata": null,
       "identifier_notes": "No matching Wikidata institute item verified in label and official-name searches on 17 October 2026; null does not establish that no item exists.",
-      "outputs": [
-        {
-          "date": "2025-02-10",
-          "date_basis": "first_published",
-          "type": "joint_testing",
-          "title": "Improving Methodologies for LLM Evaluations Across Global Languages",
-          "source_ids": [
-            "network-multilingual-2025",
-            "fix-output-network-multilingual-arxiv",
-            "r3-jp-activity-index",
-            "fix-output-sg-multilingual-summary",
-            "r3-jp-multilingual-full-report-notice",
-            "r5-sg-multilingual-full-report-page"
-          ],
-          "lineage": "network-multilingual-2025",
-          "attribution": "named_contributor",
-          "co_authors": [
-            "International Network of AI Safety Institutes"
-          ],
-          "attribution_note": "The February summary and June full report are one lineage, dated from the summary. The full report names this institute as a contributor; Singapore AISI dates its full-report page 26 June 2025. Credit begins with that dated version, rather than the later Japanese publication notice. The full report credits 'Kenya AISI' and does not say which Kenyan body made the contribution; it may mean Kenya's delegation to the network, and no source read links it to the planned institute.",
-          "qualifies_as": "joint_testing",
-          "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report. Use the recorded credit date, not an earlier version without established institute credit.",
-          "credit": {
-            "institute_id": "ke-ai-safety-institute",
-            "date": "2025-06-26"
-          },
-          "topics": [
-            "safeguards"
-          ],
-          "functions": [],
-          "functions_note": "Not function evidence: the report names 'Kenya AISI', but we found no act setting up such a body by then, and it does not say which Kenyan body did the work."
-        },
-        {
-          "date": "2025-07-17",
-          "date_basis": "first_published",
-          "type": "joint_testing",
-          "title": "Improving Methodologies for Agentic Evaluations Across Domains: Leakage of Sensitive Information, Fraud and Cybersecurity Threats",
-          "source_ids": [
-            "catalogue-agentic-report",
-            "gb-joint-testing",
-            "fix-output-network-agentic-arxiv",
-            "eu-joint-testing-2025"
-          ],
-          "lineage": "network-agentic-2025",
-          "attribution": "named_contributor",
-          "co_authors": [
-            "International Network of AI Safety Institutes"
-          ],
-          "attribution_note": "The original report names the institute as a contributing organisation or, for the EU AI Office, as a participant running cybersecurity evaluations. Documented in the international network report. For Kenya, the report credits Kenya and 'Kenya AISI' and does not say which Kenyan body made the contribution; it may mean Kenya's delegation to the network, and no source read links it to the planned institute.",
-          "qualifies_as": "joint_testing",
-          "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
-          "credit": {
-            "institute_id": "ke-ai-safety-institute",
-            "date": "2025-07-17"
-          },
-          "topics": [
-            "cyber",
-            "crime_fakes",
-            "privacy_security"
-          ],
-          "topics_note": "The joint test has separate parts on leaks of sensitive information, on fraud and on cybersecurity.",
-          "functions": [],
-          "functions_note": "Not function evidence: the report names 'Kenya AISI', but we found no act setting up such a body by then, and it does not say which Kenyan body did the work."
-        }
-      ],
+      "outputs": [],
       "agreements": [],
       "head": {
         "state": "not_applicable"
@@ -62356,6 +62404,28 @@
             "ke-draft-policy-2026"
           ],
           "proposed": true
+        },
+        {
+          "id": "claims-88946a9731bd51bf979eeebdda3aebeb",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "mandate",
+          "text": "Under the draft policy, it would lead the development of national AI testing and evaluation protocols and of Kenyan and African AI benchmarks.",
+          "source_ids": [
+            "ke-draft-policy-2026"
+          ],
+          "proposed": true
+        },
+        {
+          "id": "claims-b0071e43d37c5656b5e927e68b1c4e3b",
+          "kind": "function",
+          "code": "incident_response",
+          "basis": "mandate",
+          "text": "Under the draft policy, it would be the national technical institution responsible for incident analysis, among other tasks.",
+          "source_ids": [
+            "ke-draft-policy-2026"
+          ],
+          "proposed": true
         }
       ],
       "function_notes": [
@@ -62375,6 +62445,14 @@
           "source_ids": [
             "catalogue-agentic-report",
             "gb-joint-testing"
+          ]
+        },
+        {
+          "id": "function_notes-5df44ac8378357979838d6860cb2754d",
+          "code": "research",
+          "text": "The draft policy names AI safety research in general among its tasks. We count research only when a text names a specific AI risk or a research programme.",
+          "source_ids": [
+            "ke-draft-policy-2026"
           ]
         }
       ]
@@ -65026,6 +65104,17 @@
                 "id": "es-isia"
               },
               "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "es-isia"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-464f7be48ce65a60b6bab001efd097b2"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-24",
@@ -78015,6 +78104,23 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Institutions such as the AI Safety Institute, referenced in the next section of this report, should provide guidance notes, model codes, or master circulars clarifying how existing laws apply to AI development and deployment.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-2b3fea2f7a955a64bf2a3a9beab51284"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "origin": "IN",
@@ -79026,6 +79132,17 @@
                 "id": "in-2025-designated"
               },
               "by"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-d5c8a9c29a0e50428a634b94fa73f6f1"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -79788,6 +79905,28 @@
                 "id": "national_framework-a0f99034b06f55b2996e7fd048817db6"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-5df44ac8378357979838d6860cb2754d"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "claims",
+              {
+                "id": "claims-b0071e43d37c5656b5e927e68b1c4e3b"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -80044,6 +80183,23 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Develop national AI testing and evaluation protocols National AI testing framework operational Number of protocols developed; number of systems tested annually 1–3 years 200 Exchequer Develop Kenyan and African AI benchmarks National benchmark suite established",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "claims",
+              {
+                "id": "claims-88946a9731bd51bf979eeebdda3aebeb"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "origin": "KE",
@@ -80053,7 +80209,8 @@
         "text_sha256": "3691b7025a0b42a46e81cf5d70f84b4fc1f14e720599ac491164c65539425073",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20260805060746if_/https://ict.go.ke/sites/default/files/AI%20Policy%20Doc/draft-kenya-ai-and-emerging-technologies-policy-2026.pdf"
+      "archive_url": "https://web.archive.org/web/20260805060746if_/https://ict.go.ke/sites/default/files/AI%20Policy%20Doc/draft-kenya-ai-and-emerging-technologies-policy-2026.pdf",
+      "access_note": "The implementation matrix is a table. In text extracted from the PDF, the names in its lead column stand before the rows they belong to; the page itself shows the Kenya AI Safety Institute as lead for the rows on testing and evaluation protocols and on benchmarks."
     },
     {
       "id": "ke-ict-policy-commended-2026-08",
@@ -80319,6 +80476,29 @@
               },
               "check",
               "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "closest_body",
+              "gap"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "closest_body",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-17"
@@ -80344,6 +80524,24 @@
               },
               "check",
               "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e65dc17458fa5707a37b69926095cd86"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-12-23"
@@ -80371,6 +80569,39 @@
         "retrieved": "2026-10-17T14:20:50Z",
         "sha256": "1a50dc6c3a20d4e88097755efd1e5e970209207e7eb4b852accae0825e62a68f",
         "text_sha256": "19bfa404c377b4f1f7ceb3d724b603088d1ff5fb7fe15c2c5d73db06289d5e86",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "rw-ktpress-hosting-2026",
+      "url": "https://www.ktpress.rw/2026/09/nsengiyumva-ai-governance-cannot-be-inclusive-without-countries-that-do-not-build-ai/",
+      "title": "Nsengiyumva: AI Governance Cannot Be Inclusive Without Countries That Do Not Build AI",
+      "publisher": "KT Press",
+      "type": "secondary",
+      "published": "2026-09-25",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "RW",
+      "excerpts": [
+        {
+          "text": "Nsengiyumva said Rwanda’s National AI Agency is ready to serve as a regional host for shared AI testing",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "closest_body",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T21:38:17Z",
+        "sha256": "96f575bb64290fbb68d24e9ee174fe6d97daad32bbf0926294c68eb5aee026f5",
+        "text_sha256": "c937cfed08b7d2fa1efae3f02d96af1b9552918fb934f625d5ff3c0262240e37",
         "text_scheme": 1
       }
     },
@@ -82746,17 +82977,6 @@
             [
               "institutes",
               {
-                "id": "ke-ai-safety-institute"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
                 "id": "gb-aisi"
               },
               "outputs",
@@ -82818,18 +83038,6 @@
               "institutes",
               {
                 "id": "sg-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "credit",
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
               },
               "outputs",
               {
@@ -96519,18 +96727,6 @@
               {
                 "id": "ke-ai-safety-institute"
               },
-              "outputs",
-              {
-                "lineage": "network-multilingual-2025"
-              },
-              "credit",
-              "institute_id"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
               "function_notes",
               {
                 "id": "function_notes-778352327db45e35ac6e64c0a69d2dbe"
@@ -96619,17 +96815,6 @@
               "institutes",
               {
                 "id": "sg-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-multilingual-2025"
-              },
-              "title"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
               },
               "outputs",
               {
@@ -96737,22 +96922,6 @@
               },
               "credit",
               "institute_id"
-            ]
-          ]
-        },
-        {
-          "text": "Contributed by Kenya AISI",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "outputs",
-              {
-                "lineage": "network-multilingual-2025"
-              },
-              "attribution_note"
             ]
           ]
         },
@@ -114028,29 +114197,6 @@
               {
                 "id": "ke-ai-safety-institute"
               },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "attribution_note"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "credit",
-              "institute_id"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
               "function_notes",
               {
                 "id": "function_notes-778352327db45e35ac6e64c0a69d2dbe"
@@ -117232,17 +117378,6 @@
                 "id": "related_bodies-0ac057d6004e5ebba0c33e2542dab524"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-b6417ce54fe5574a92f19a8f2f110b25"
-              },
-              "designation_state"
             ]
           ],
           "accessed": "2026-11-14"
@@ -118909,6 +119044,17 @@
                 "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-10-17"
@@ -119513,13 +119659,14 @@
       ],
       "origin": "DK",
       "title_en": "FAQ on the AI Regulation",
-      "access_note": "Review of excerpts in a text copy on 17 October 2026: The FAQ answer on supervision explicitly names Digitaliseringsstyrelsen as central contact point and discusses coordination and sector-based supervision. The short name quotation is read with that full answer rather than treated as independent designation evidence. The direct cached response was unavailable (unreachable). The quoted passages were checked in the retained text copy; no obvious spoken accessibility expansion was observed. Original displayed typography was not independently verified, so it remains flagged as evidence checked only in a text copy. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://digst.dk/tilsyn/ai-forordningen/faq-om-ai-forordningen/.",
+      "access_note": "Review of excerpts in a text copy on 17 October 2026: The FAQ answer on supervision explicitly names Digitaliseringsstyrelsen as central contact point and discusses coordination and sector-based supervision. The short name quotation is read with that full answer rather than treated as independent designation evidence. The direct cached response was unavailable (unreachable). The quoted passages were checked in the retained text copy; no obvious spoken accessibility expansion was observed. Original displayed typography was not independently verified, so it remains flagged as evidence checked only in a text copy. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://digst.dk/tilsyn/ai-forordningen/faq-om-ai-forordningen/. On 23 December 2026 the page answered that it no longer exists (404); the archived copy of 17 July 2026 contains the quoted sentence on the contact point.",
       "snapshot": {
         "retrieved": "2026-10-17T14:26:29Z",
         "sha256": "b6ff3dd944a6c98af60fa9583a142fb32ffcf40a2b6ba268953a7834017d5641",
         "text_sha256": "4272ead6efcf6abd98be7082056cf914c87fe84f8e0d8b0799e672dd891bc03e",
         "text_scheme": 1
-      }
+      },
+      "archive_url": "https://web.archive.org/web/20260717174620/https://digst.dk/tilsyn/ai-forordningen/faq-om-ai-forordningen/"
     },
     {
       "id": "fr-dgccrf-ai-governance-2025",
@@ -122340,6 +122487,17 @@
                 "id": "related_bodies-b6417ce54fe5574a92f19a8f2f110b25"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b6417ce54fe5574a92f19a8f2f110b25"
+              },
+              "designation_state"
             ]
           ],
           "gloss": "The Ministry of Economics performs the functions and tasks of the notifying authority laid down in the AI Act.",
@@ -128421,14 +128579,14 @@
       "title": "How Belarus is improving the quality of AI services",
       "publisher": "United Nations Development Programme",
       "type": "primary",
-      "accessed": "2026-10-17",
+      "accessed": "2026-12-23",
       "language": "en",
       "origin": "UNDP",
-      "access_note": "Review of excerpts in a text copy on 17 October 2026: The UNDP article describes development of a comprehensive regulatory framework with UNDP support. It is policy-development context, not evidence of an operating safety institute. The direct cached response was unavailable (http_error). The quoted passages were checked in the retained text copy; no obvious spoken accessibility expansion was observed. Original displayed typography was not independently verified, so it remains flagged as evidence checked only in a text copy. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.undp.org/belarus/news/how-belarus-improving-quality-ai-services.",
+      "access_note": "The live page could not be retrieved directly on 17 October 2026. The saved copy is the Internet Archive's capture of 16 July 2026, retrieved on 23 December 2026; the quotations were checked in it. The article describes a regulatory framework being developed with UNDP support, not an operating safety institute.",
       "snapshot": {
-        "retrieved": "2026-10-17T14:27:30Z",
-        "sha256": "5bbd66c961113cd41048d396bed28ca1b626ca052e4c8716aa1cc98b456f3032",
-        "text_sha256": "1f4e78071c4d573fa44b4906edd073e97e1bc18174f3849796a56a826259dc6f",
+        "retrieved": "2026-12-23T20:08:55Z",
+        "sha256": "c0c26745def6627a751aba48834e3c05167fd57ae83398155106b9cf1c560ade",
+        "text_sha256": "3eaef57069c373d1a6a9b877b298e52e773914c3c92098f8c6436041d3d7bb59",
         "text_scheme": 1
       },
       "published": "2025-07-02",
@@ -134221,17 +134379,6 @@
                 "lineage": "network-agentic-2025"
               },
               "title"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "title"
             ]
           ],
           "accessed": "2026-10-17"
@@ -136435,17 +136582,6 @@
               "institutes",
               {
                 "id": "kr-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-multilingual-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
               },
               "outputs",
               {
@@ -139429,12 +139565,12 @@
     {
       "id": "r3-so-snu-ai-centre",
       "url": "https://snu.edu.so/centers/somali-national-artificial-intelligence-centre/",
-      "title": "Somali National Artificial Intelligence Center (SNAIC)",
+      "title": "Somali National University Artificial Intelligence Center (SNUAIC)",
       "publisher": "Somali National University",
       "origin": "SO",
       "type": "primary",
       "language": "en",
-      "accessed": "2026-10-17",
+      "accessed": "2026-12-23",
       "excerpts": [
         {
           "text": "focal point for AI research, education, innovation, policy, capacity building and technology transfer",
@@ -139459,10 +139595,10 @@
               "why_none"
             ]
           ],
-          "accessed": "2026-10-17"
+          "accessed": "2026-12-23"
         },
         {
-          "text": "The Somali National Artificial Intelligence Center serves as the University’s focal point",
+          "text": "The Somali National University Artificial Intelligence Center serves as the University’s focal point",
           "supports": [
             [
               "jurisdictions",
@@ -139480,9 +139616,9 @@
         }
       ],
       "snapshot": {
-        "retrieved": "2026-10-17T14:19:27.225191+00:00",
-        "sha256": "6bedbcd5a288182b959318ef9a4ec1a10a5d6444b29d32aaa6aac60a56ee7522",
-        "text_sha256": "c6506c817d58995fd3be50ad88217339bbe0c4d1257a9682e5fafa0652e2c8e6",
+        "retrieved": "2026-12-23T20:07:26Z",
+        "sha256": "a58bdb502d214a5581d85c4d71dbd995312708c41d06d95b1125b4397cbe00e1",
+        "text_sha256": "ec083303336363eef4d3b5929975551f34bb3f859831aa61852e57819dcaba6d",
         "text_scheme": 1
       }
     },
@@ -143151,18 +143287,6 @@
               "date"
             ],
             [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "outputs",
-              {
-                "lineage": "network-multilingual-2025"
-              },
-              "credit",
-              "date"
-            ],
-            [
               "dataset",
               "network_milestones",
               {
@@ -143253,18 +143377,6 @@
               "institutes",
               {
                 "id": "kr-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-multilingual-2025"
-              },
-              "credit",
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
               },
               "outputs",
               {
@@ -154630,6 +154742,40 @@
             ]
           ],
           "accessed": "2026-10-19"
+        },
+        {
+          "text": "developing the standards and technical guidance needed for safer AI deployment",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "my-aisafe"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-94b42449ff0b5c0f9d0a1c45ded34e13"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "Clear test methods and benchmarks to build towards",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "my-aisafe"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-94b42449ff0b5c0f9d0a1c45ded34e13"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "snapshot": {
@@ -167130,6 +167276,17 @@
                 "id": "national_framework-60c00a6ebcc75bd5a65aa144879d99ac"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-2b3fea2f7a955a64bf2a3a9beab51284"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-09"
@@ -179009,13 +179166,13 @@
       "title_en": "B597/2026 Legislative proposal on the safe development of frontier artificial intelligence systems and the prevention of catastrophic risks for Romanian citizens",
       "publisher": "Senatul României",
       "type": "primary",
-      "accessed": "2026-11-10",
+      "accessed": "2026-12-23",
       "language": "ro",
       "origin": "RO",
       "snapshot": {
-        "retrieved": "2026-11-10T22:13:09Z",
-        "sha256": "3c649ead62356b71cbf178e19d4b86a28675cfcd8eba597b272a76887c73a437",
-        "text_sha256": "ccb4a2d7a45f566d38cd9b553b523ff8ccd5413acfcae4365d5fe985e0c5fe5c",
+        "retrieved": "2026-12-23T20:42:46Z",
+        "sha256": "6cd74083c89940be881b34d9319a4cbe0052608240f7bb464538ca878ba6dcc8",
+        "text_sha256": "2bc7eb20756ee301f4f7677534a63d65b47b38f0e67787b3124fc83869fc03b4",
         "text_scheme": 1
       },
       "excerpts": [
@@ -179035,8 +179192,8 @@
           ]
         },
         {
-          "text": "înregistrat la Senat pt. dezbatere",
-          "gloss": "registered at the Senate for debate",
+          "text": "plenul Senatului a aprobat trimiterea inițiativei legislative la Camera Deputaţilor, ca primă Cameră sesizată",
+          "gloss": "the Senate's plenary approved sending the legislative initiative to the Chamber of Deputies, as the first chamber to consider it",
           "accessed": "2026-12-23",
           "supports": [
             [
@@ -185847,6 +186004,17 @@
                 "id": "claims-c34782f2ad204c7bb807217b511c32a0"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "my-aisafe"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-54aa2197d5525e8bb3053f750a5d1abe"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-11-25",
@@ -185886,6 +186054,17 @@
                 "code": "incident_response"
               },
               "note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "my-aisafe"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-84b3e8d153615c8f98153abd551c46a6"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-22",
@@ -196979,6 +197158,17 @@
                 "id": "bodies-81ebf52817314e72b9d85a6fd4ae5d7f"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -262725,6 +262915,24 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "constitue une étape vers l’opérationnalisation de l’ARCOD",
+          "gloss": "is a step towards making ARCOD operational",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BF"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e07c9a8fabaa529b957996df5ce685c1"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "snapshot": {
@@ -264293,6 +264501,173 @@
       }
     },
     {
+      "id": "rw-raia-assurance-job-2026",
+      "url": "https://raia.rw/opportunities/lead-data-governance-ai-assurance/",
+      "title": "Lead, Data Governance & AI Assurance",
+      "publisher": "Rwanda AI Agency",
+      "type": "primary",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "RW",
+      "excerpts": [
+        {
+          "text": "Coordinate independent testing, red-teaming and evaluation of high-risk systems, including generative AI and language models, with locally relevant datasets and languages where appropriate.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "closest_body",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "datasets and AI systems supported, procured or deployed by RAIA",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "closest_body",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "published": "2026-12-02",
+      "snapshot": {
+        "retrieved": "2026-12-23T21:28:20Z",
+        "sha256": "54dbc394286bff2b1580b52c12ef00f744b005fe20d3231bd5eeee8c4dc5151b",
+        "text_sha256": "1174e8fc340565582bd9936a64180ed661f72d2d97e0710a393b13828db18702",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "rw-raia-responsible-ai",
+      "url": "https://raia.rw/responsible-ai",
+      "title": "Responsible AI",
+      "publisher": "Rwanda AI Agency",
+      "type": "primary",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "RW",
+      "excerpts": [
+        {
+          "text": "We test AI systems before anyone relies on them and keep testing after launch.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e65dc17458fa5707a37b69926095cd86"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "closest_body",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T21:28:19Z",
+        "sha256": "e7c7304a85e2267c5efa175b389b868dff325c75903ca7c487a13682a1bada19",
+        "text_sha256": "3e05381c4410837552794b4fa720e57ae87e3cf2e09533e58570b86382507851",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "rw-raia-about",
+      "url": "https://raia.rw/about",
+      "title": "About the Rwanda AI Agency",
+      "publisher": "Rwanda AI Agency",
+      "type": "primary",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "RW",
+      "excerpts": [
+        {
+          "text": "The Rwanda AI Agency is established, with Rwanda C4IR as part of it.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e65dc17458fa5707a37b69926095cd86"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "closest_body",
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "closest_body",
+              "stage"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e65dc17458fa5707a37b69926095cd86"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T21:28:21Z",
+        "sha256": "40ec2446578b0a5f739d85e9f7dae9a657ec71cddc7f405e4109ceaf01636c65",
+        "text_sha256": "cc0c5248126e9a3574f4989035222d8227af87fe9afd6fd2535c7166d9538ea5",
+        "text_scheme": 1
+      }
+    },
+    {
       "id": "sc-cabinet-digital-ai-strategy-2026",
       "url": "https://statehouse.gov.sc/cabinet-decisions/7318/cabinet-business-wednesday-28-october-2026",
       "title": "Cabinet Business - Wednesday 28 October, 2026",
@@ -264891,6 +265266,56 @@
         "retrieved": "2026-12-23T10:55:46Z",
         "sha256": "d2bce161340f846fef486d56d922544d8c0eb8e1ecd81715acfdc052f545d13e",
         "text_sha256": "5f17ee241d0d732be37b5cfa05d701867ccc09e22283a830c97f2aa411f65806",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "tn-radio-strategy-approved-2026",
+      "url": "https://www.radionationale.tn/article/6afea23424f658fa46ec7d75/%D9%88%D8%B2%D9%8A%D8%B1-%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-%D8%AA%D9%88%D9%81%D9%8A%D8%B1-%D8%A2%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%A3%D8%A8%D9%88%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D8%A7-%D9%88%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A",
+      "title": "وزير تكنولوجيات الاتصال: توفير آليات الرقابة الأبوية مجانا وتعزيز حماية الأطفال في الفضاء الرقمي",
+      "title_en": "Minister for communication technologies: parental control tools to be free, and better protection of children online",
+      "publisher": "الإذاعة الوطنية",
+      "type": "secondary",
+      "published": "2026-11-19",
+      "accessed": "2026-12-23",
+      "language": "ar",
+      "origin": "TN",
+      "excerpts": [
+        {
+          "text": "أفاد الهميسي بأن الاستراتيجية الوطنية في هذا المجال تمت المصادقة عليها، وأن تونس شرعت في تنفيذها",
+          "gloss": "Hemissi said that the national strategy in this field had been approved and that Tunisia had begun to implement it",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TN"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TN"
+              },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TN"
+              },
+              "check",
+              "governance_note"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T21:28:19Z",
+        "sha256": "35d6db263a6818d9d7a466f62b7481d168399d14ea4e82c7ebc283388bd061b9",
+        "text_sha256": "921e4c99f98a5ab7aecc931e92c99f4d4d7064461d6e29a5da52081ec02f847b",
         "text_scheme": 1
       }
     },
