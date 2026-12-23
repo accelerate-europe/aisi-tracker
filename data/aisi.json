@@ -21652,7 +21652,7 @@
           "website": "https://cnaisi.cn/",
           "kind": "other",
           "counts_as_aisi": false,
-          "role": "Tsinghua describes the association's frontier AI safety evaluation research and representation of China in international dialogue. It is a research network jointly created by Chinese universities, institutes and think tanks, with reported government support. No national government designation act was identified.",
+          "role": "Tsinghua describes the association's frontier AI safety evaluation research and representation of China in international dialogue. It is a research network jointly created by Chinese universities, institutes and think tanks, with reported government support. We found no government text that names it China's AI safety institute.",
           "source_ids": [
             "cn-ciss-fuying-2025",
             "cn-ciss-frontier-dialogue-2026",
@@ -22197,7 +22197,7 @@
         "name": "China AI Safety and Development Association (CnAISDA)",
         "stage": "exists",
         "gap": "designation",
-        "note": "Tsinghua's English account names CnAISDA as the China AI Safety and Development Association; the Chinese account calls it a research network. A reproduced magazine piece on a government site, with an unidentified speaker and date, reports government support for its formation, and Tsinghua describes frontier AI safety evaluation research and international representation. No national assignment was identified. The support account's chronology remains unclear.",
+        "note": "Tsinghua's English account names CnAISDA as the China AI Safety and Development Association; the Chinese account calls it a research network. A reproduced magazine piece on a government site, with an unidentified speaker and date, reports government support for its formation, and Tsinghua describes frontier AI safety evaluation research and international representation. We found no government text that names it China's AI safety institute.",
         "source_ids": [
           "cn-zhejiang-government-support-2026",
           "cn-ciss-frontier-dialogue-2026",
@@ -22856,7 +22856,7 @@
         {
           "name": "National Institute of Cyber Security (NICS)",
           "website": "https://www.nics.nat.gov.tw/",
-          "role": "It has tested DeepSeek model safeguards and jailbreak resistance, and OpenClaw and NemoClaw agent security. It is an institute under the Ministry of Digital Affairs. These tests do not by themselves establish designation as the national advanced-AI safety institute.",
+          "role": "It has tested DeepSeek model safeguards and jailbreak resistance, and OpenClaw and NemoClaw agent security. It is an institute under the Ministry of Digital Affairs. We found no government text that names it the national AI safety institute.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -23011,7 +23011,7 @@
         "name": "AI Product and System Evaluation Center (AIEC)",
         "stage": "exists",
         "gap": "remit",
-        "note": "The ministry created AIEC and describes language-model trustworthiness criteria. A ministerial transcript also discusses checking whether frontier models regress or progress. These published tasks do not establish an assigned capability or behaviour-risk remit under the qualifying-body rule. Its methods site lists accuracy, reliability, fairness, privacy and security as its main evaluation items.",
+        "note": "The ministry created AIEC and describes language-model trustworthiness criteria. A ministerial transcript also discusses checking whether frontier models regress or progress. None of these texts gives AIEC the task of testing advanced AI models for their risks. Its methods site lists accuracy, reliability, fairness, privacy and security as its main evaluation items.",
         "source_ids": [
           "tw-moda-aiec-2023",
           "tw-moda-aiec-2026",
@@ -23849,7 +23849,7 @@
         {
           "name": "AI Safety Institute Indonesia (AISII)",
           "website": "https://aisii.id/",
-          "role": "It is an initiative of KORIKA, an independent membership association (perkumpulan); no government mandate was found.",
+          "role": "It is an initiative of KORIKA, an independent membership association (perkumpulan). We found no government text that gives it a task.",
           "counts_as_aisi": false,
           "source_ids": [
             "id-aisii",
@@ -23990,7 +23990,7 @@
         "name": "AI Safety Institute Indonesia (AISII)",
         "stage": "exists",
         "gap": "designation",
-        "note": "AISII presents itself as one of KORIKA's strategic initiatives, focused on AI safety, assurance and governance in Indonesia. Its website lists research on AI risks and the development of test methods, benchmarks and safety evaluations of AI systems, and attention to the risks, bias and behaviour of AI systems used in Indonesian and regional languages. Government assignment remains unverified.",
+        "note": "AISII presents itself as one of KORIKA's strategic initiatives, focused on AI safety, assurance and governance in Indonesia. Its website lists research on AI risks and the development of test methods, benchmarks and safety evaluations of AI systems, and attention to the risks, bias and behaviour of AI systems used in Indonesian and regional languages. We found no government text that gives it this task.",
         "source_ids": [
           "id-aisii"
         ],
@@ -24019,7 +24019,7 @@
       "related_bodies": [
         {
           "name": "AI Governance Practice Center (AIGPC), ETDA",
-          "role": "It is the AI governance centre of the Electronic Transactions Development Agency (ETDA). The agency's page credits ETDA itself with developing governance guidelines and toolkits and with testing an 'Ethical LLM' with the banking sector, and says that ETDA and the centre will link knowledge, experts and the agencies concerned. A governance sandbox is planned for 2027. We found no mandate for the centre to evaluate advanced models.",
+          "role": "It is the AI governance centre of the Electronic Transactions Development Agency (ETDA). The agency's page credits ETDA itself with developing governance guidelines and toolkits and with testing an 'Ethical LLM' with the banking sector, and says that ETDA and the centre will link knowledge, experts and the agencies concerned. A governance sandbox is planned for 2027. We found no text that gives the centre the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "th-etda-aigpc-2027"
@@ -25020,7 +25020,7 @@
     {
       "id": "MM",
       "name": "Myanmar",
-      "summary": "No qualifying institute identified. State sources report a National Artificial Intelligence Development Department and work on a draft National AI Strategy and Policy, but no body with a mandate to evaluate advanced models and no commitment to a safety institute.",
+      "summary": "No qualifying institute identified. State sources report a National Artificial Intelligence Development Department and work on a draft National AI Strategy and Policy, but no body with the task of testing advanced AI models and no commitment to a safety institute.",
       "next_check": {
         "date": "2027-04-30",
         "reason": "Check the National Artificial Intelligence Development Department mandate and a readable full or adopted AI strategy for responsibilities for evaluating advanced models."
@@ -25108,7 +25108,7 @@
         },
         {
           "name": "National Artificial Intelligence Development Department",
-          "role": "It is reported as established under the Ministry of Digital Development and Communications by July 2026 to accelerate AI technology development; no mandate to evaluate advanced models was found.",
+          "role": "It is reported as established under the Ministry of Digital Development and Communications by July 2026 to accelerate AI technology development. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "mm-recheck2-ai-development-department-2026"
@@ -25484,7 +25484,7 @@
       "related_bodies": [
         {
           "name": "Digital FSM project",
-          "role": "It is a government programme for digital connectivity, government services and enabling legal and regulatory arrangements; no advanced AI model-evaluation mandate was identified.",
+          "role": "It is a government programme for digital connectivity, government services and enabling legal and regulatory arrangements. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "fm-recheck2-digital-fsm"
@@ -25903,7 +25903,7 @@
       "related_bodies": [
         {
           "name": "Department of ICT",
-          "role": "It has a central technical and implementation role in the 2025-2030 digital transformation strategy, including digital government services and cybersecurity; no mandate to evaluate advanced models was identified.",
+          "role": "It has a central technical and implementation role in the 2025-2030 digital transformation strategy, including digital government services and cybersecurity. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "nr-recheck2-digital-strategy-2025"
@@ -26049,7 +26049,7 @@
       "related_bodies": [
         {
           "name": "Standing Committee on Cybersecurity, Telecommunications and Technology, Olbiil Era Kelulau",
-          "role": "It is the Senate committee that handled the cybersecurity bill, enacted in July 2026; no national mandate for an institute to evaluate advanced models was identified.",
+          "role": "It is the Senate committee that handled the cybersecurity bill, enacted in July 2026. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "pw-recheck2-cybersecurity-act-2026"
@@ -27099,12 +27099,12 @@
       "name": "Armenia",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The Virtual Institute of AI of the Ministry of High-Tech Industry and Artificial Intelligence is a platform for researchers, start-ups and companies, with no evaluation mandate described.",
+      "summary": "No qualifying institute identified. The Virtual Institute of AI of the Ministry of High-Tech Industry and Artificial Intelligence is a platform for researchers, start-ups and companies. We found no text that gives it the task of testing advanced AI models.",
       "related_bodies": [
         {
           "name": "Virtual Institute of AI",
           "website": "https://hightech.gov.am/en/artificial-intelligence-virtual-institute",
-          "role": "It links researchers and start-ups to mentoring, high-performance computing and shared data storage as a platform of the Ministry of High-Tech Industry and Artificial Intelligence. No model-evaluation mandate was described.",
+          "role": "It links researchers and start-ups to mentoring, high-performance computing and shared data storage as a platform of the Ministry of High-Tech Industry and Artificial Intelligence. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "am-eu4digital-primary-proposal",
@@ -27232,7 +27232,7 @@
       "related_bodies": [
         {
           "name": "State Service for Special Communications and Information Security",
-          "role": "The presidential order approving the 2025-2028 AI strategy tasks it with analysing the information-security risks of AI in state bodies and with taking the measures needed for AI-related information security there; this is not model evaluation.",
+          "role": "The presidential order approving the 2025-2028 AI strategy tasks it with analysing the information-security risks of AI in state bodies and with taking the measures needed for AI-related information security there. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "az-techaz-primary-proposal",
@@ -27355,7 +27355,7 @@
       "id": "BA",
       "name": "Bosnia and Herzegovina",
       "institute_id": null,
-      "summary": "No qualifying institute or commitment identified. The Federation development strategy envisages an AI institute for application research. Sarajevo Canton also backed a feasibility study for the Blum computing, AI and robotics institute in 2024. The published mandates concern applied research and economic development, not evaluating advanced models for their capabilities or behaviour risks.",
+      "summary": "No qualifying institute or commitment identified. The Federation development strategy envisages an AI institute for application research. Sarajevo Canton also backed a feasibility study for the Blum computing, AI and robotics institute in 2024. The published mandates concern applied research and economic development, not testing advanced AI models for their risks.",
       "next_check": {
         "date": "2028-07-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -27454,7 +27454,7 @@
       "related_bodies": [
         {
           "name": "Federation of Bosnia and Herzegovina AI institute envisaged in the 2021-2027 development strategy",
-          "role": "Measure 1.1.4 envisages a federally funded institute researching AI applications with academic, business and public-sector partners; no mandate to evaluate advanced models for their capabilities or behaviour risks was identified.",
+          "role": "Measure 1.1.4 envisages a federally funded institute researching AI applications with academic, business and public-sector partners. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "ba-recheck2-federation-strategy"
@@ -27706,7 +27706,7 @@
       "related_bodies": [
         {
           "name": "Planned national AI centre",
-          "role": "It is planned as a laboratory and technology hub, announced in February 2026 by the then First Deputy Minister of Digital Development. In April 2026 a presidential decree merged the ministry into the President's Administrative Directorate. No model-evaluation mandate was described for the centre.",
+          "role": "It is planned as a laboratory and technology hub, announced in February 2026 by the then First Deputy Minister of Digital Development. In April 2026 a presidential decree merged the ministry into the President's Administrative Directorate. We found no text that gives the centre the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "kg-24kg-ai-centre",
@@ -28091,7 +28091,7 @@
         "name": "Kazakhstan AI Safety Institute (KAISI)",
         "stage": "exists",
         "gap": "designation",
-        "note": "The website archive presents KAISI as an institute researching advanced-AI capabilities and behaviour and testing risk mitigations. No government assignment was identified. Existence and function are self-described. Harvard's Health Systems Innovation Lab lists the Kazakhstan AI Safety Institute as the Astana hub of its 2026 hackathon, scheduled for 10 and 11 April 2026. Whether KAISI still operates after its domain registration expired on 1 October 2026 is unconfirmed.",
+        "note": "The website archive presents KAISI as an institute researching advanced-AI capabilities and behaviour and testing risk mitigations. Its own website is the only source for this work, and we found no government text that gives it a task. Harvard's Health Systems Innovation Lab lists the Kazakhstan AI Safety Institute as the Astana hub of its 2026 hackathon, scheduled for 10 and 11 April 2026. KAISI's domain registration expired on 1 October 2026, and we could not confirm whether the institute still operates.",
         "source_ids": [
           "kz-kaisi",
           "kz-harvard-hsil-2026",
@@ -28130,7 +28130,7 @@
       "id": "MC",
       "name": "Monaco",
       "institute_id": null,
-      "summary": "No qualifying institute or commitment identified. A January 2025 recruitment notice for the head of the Data Programme covered government AI projects from needs assessment to deployment, for the administration and for public-service users. It does not designate an institute to evaluate advanced AI models for their capabilities or behaviour risks.",
+      "summary": "No qualifying institute or commitment identified. A January 2025 recruitment notice for the head of the Data Programme covered government AI projects from needs assessment to deployment, for the administration and for public-service users. It names no institute to test advanced AI models.",
       "next_check": {
         "date": "2028-08-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -28219,7 +28219,7 @@
         {
           "name": "Direction du Développement des Services Numériques (DDSN), Data / IA",
           "name_en": "Directorate for the Development of Digital Services (DDSN), Data/AI unit",
-          "role": "The directorate designs and runs digital services for the administration and the public. It is part of the Interministerial Delegation for Digital Affairs, created in October 2026 under the Minister of State. No national mandate to evaluate advanced models for their capabilities or behaviour risks was identified.",
+          "role": "The directorate designs and runs digital services for the administration and the public. It is part of the Interministerial Delegation for Digital Affairs, created in October 2026 under the Minister of State. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "mc-ordonnance-12143-2026",
@@ -28852,7 +28852,7 @@
       "id": "SM",
       "name": "San Marino",
       "institute_id": null,
-      "summary": "No qualifying institute or commitment identified. San Marino Innovation supports practical AI training and cooperation with the Olitec Foundation on digital sovereignty, cybersecurity and AI governance. Its June 2026 account mentions possible assessment of emerging-technology risks, without a mandate to evaluate general-purpose or frontier models for their capabilities or behaviour risks.",
+      "summary": "No qualifying institute or commitment identified. San Marino Innovation supports practical AI training and cooperation with the Olitec Foundation on digital sovereignty, cybersecurity and AI governance. Its June 2026 account mentions possible assessment of emerging-technology risks. It gives no body the task of testing advanced AI models.",
       "check": {
         "last_checked": "2026-10-17",
         "method": "individual",
@@ -29016,7 +29016,7 @@
       "id": "TJ",
       "name": "Tajikistan",
       "institute_id": null,
-      "summary": "No qualifying institute or commitment identified. The AI strategy covers economic adoption, regulation and coordination. A university Institute of Digital Technologies and Artificial Intelligence was created in March 2026 for specialist education; a regional AI centre in the IT Hub Dushanbe project is planned for research, model training and infrastructure. No mandate to evaluate advanced models for their capabilities or behaviour risks was found for either.",
+      "summary": "No qualifying institute or commitment identified. The AI strategy covers economic adoption, regulation and coordination. A university Institute of Digital Technologies and Artificial Intelligence was created in March 2026 for specialist education; a regional AI centre in the IT Hub Dushanbe project is planned for research, model training and infrastructure. We found no text that gives either the task of testing advanced AI models.",
       "next_check": {
         "date": "2028-10-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -29096,7 +29096,7 @@
       "related_bodies": [
         {
           "name": "Institute of Digital Technologies and Artificial Intelligence, International University of Tourism and Entrepreneurship of Tajikistan",
-          "role": "It was established by government resolution on 10 March 2026 as a university educational institution for specialist training; no national mandate to evaluate the safety of advanced models was identified.",
+          "role": "It was established by government resolution on 10 March 2026 as a university educational institution for specialist training. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "tj-recheck2-teaching-institute"
@@ -29155,7 +29155,7 @@
       "id": "TM",
       "name": "Turkmenistan",
       "institute_id": null,
-      "summary": "No qualifying institute or commitment identified. The communications minister announced a planned AI Development/Competence Centre at TurkmenTelecom for applied research, training and digital priorities. A national AI strategy for 2026 to 2030, developed with UNDP support, was presented in November 2026. The announcements give the centre no mandate to evaluate advanced models for their capabilities or behaviour risks.",
+      "summary": "No qualifying institute or commitment identified. The communications minister announced a planned AI Development/Competence Centre at TurkmenTelecom for applied research, training and digital priorities. A national AI strategy for 2026 to 2030, developed with UNDP support, was presented in November 2026. The announcements do not give the centre the task of testing advanced AI models.",
       "next_check": {
         "date": "2028-11-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -29287,7 +29287,7 @@
     },
     {
       "id": "TR",
-      "name": "Turkey",
+      "name": "Türkiye",
       "kind": "state",
       "summary": "No qualifying institute or commitment identified. Action 16 of the government's AI Action Plan for 2026 to 2030 says that the capacity of the TÜBİTAK BİLGEM AI Institute for AI safety and performance evaluation will be strengthened and that high-impact systems will be assessed before deployment and at major updates.",
       "related_bodies": [
@@ -29315,7 +29315,7 @@
         },
         {
           "name": "National AI Ethics Board (planned in action 4)",
-          "role": "It would provide guidance, ethical assessment and referral of submissions. Binding supervision would remain with sectoral regulators. No designation to evaluate advanced models was found.",
+          "role": "It would provide guidance, ethical assessment and referral of submissions. Binding supervision would remain with sectoral regulators. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "tr-cms"
@@ -29498,7 +29498,7 @@
         "tr-r6-yze-en",
         "tr-r6-parliament-inquiry"
       ],
-      "notes": "A parliamentary inquiry commission recommended in its report of March 2026 that AI models and systems be tested for national security risks before they are used, especially in critical infrastructure. The commission also recommended an AI authority for Turkey and an independent audit mechanism run by an accredited body.",
+      "notes": "A parliamentary inquiry commission recommended in its report of March 2026 that AI models and systems be tested for national security risks before they are used, especially in critical infrastructure. The commission also recommended an AI authority for Türkiye and an independent audit mechanism run by an accredited body.",
       "status_confidence": "medium",
       "region": {
         "id": "142",
@@ -29532,7 +29532,10 @@
         "source_ids": [
           "tr-recheck2-plan-copy"
         ]
-      }
+      },
+      "former_names": [
+        "Turkey"
+      ]
     },
     {
       "id": "UA",
@@ -29652,11 +29655,11 @@
       "name": "Uzbekistan",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The AI centre under the digital ministry runs the national AI portal and monitors AI projects, with no model-evaluation mandate.",
+      "summary": "No qualifying institute identified. The AI centre under the digital ministry runs the national AI portal and monitors AI projects. We found no text that gives it the task of testing advanced AI models.",
       "related_bodies": [
         {
           "name": "Centre for the Development of AI and the Digital Economy",
-          "role": "Its main tasks include developing the legal framework for AI and introducing international standards. It also runs the national AI portal, monitors AI projects and examines whether information systems and software are built with AI. It is a state institution under the Ministry of Digital Technologies. It is not a model-evaluation institute.",
+          "role": "Its main tasks include developing the legal framework for AI and introducing international standards. It also runs the national AI portal, monitors AI projects and examines whether information systems and software are built with AI. It is a state institution under the Ministry of Digital Technologies. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "uz-up189",
@@ -30261,7 +30264,7 @@
         {
           "name": "Autoridad de Regulación de la Inteligencia Artificial (ARIA, proposed)",
           "name_en": "Artificial Intelligence Regulation Authority (ARIA, proposed)",
-          "role": "The AI bill's statement of reasons speaks of creating this authority, with powers to issue regulations and impose sanctions; the articles the Senate passed give supervision and sanctions to AGETIC. It is not an evaluation institute.",
+          "role": "The AI bill's statement of reasons speaks of creating this authority, with powers to issue regulations and impose sanctions; the articles the Senate passed give supervision and sanctions to AGETIC. We found no text that gives the proposed authority the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "bo-senado-pl-178-motivos",
@@ -30308,7 +30311,7 @@
       "id": "BR",
       "name": "Brazil",
       "kind": "state",
-      "summary": "No qualifying institute or commitment identified. PBIA action 51 provides for a national centre researching AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit; its remit to evaluate advanced models remains unresolved. The separate CEBRI and ITS Rio AISO design is a non-governmental proposal, with no government adoption found. The rapporteur of the general AI bill, PL 2338/2023, has presented a text, and the Chamber put the vote off to February 2027.",
+      "summary": "No qualifying institute or commitment identified. PBIA action 51 provides for a national centre researching AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit. We found no text that gives it the task of testing advanced AI models. The separate CEBRI and ITS Rio AISO design is a non-governmental proposal, with no government adoption found. The rapporteur of the general AI bill, PL 2338/2023, has presented a text, and the Chamber put the vote off to February 2027.",
       "check": {
         "last_checked": "2026-10-17",
         "method": "individual",
@@ -30509,7 +30512,7 @@
         },
         {
           "name": "ANPD and the regulatory system discussed under PL 2338/2023",
-          "role": "ANPD handles data protection and enforces two 2026 decrees with rules on AI; a general AI law is proposed. The rapporteur of that bill, PL 2338/2023, has presented a text, and the Chamber of Deputies put the vote off to February 2027. The government bill PL 6237/2025 joined to it proposes regulatory coordination and advisory committees. ANPD finished the tests of its first AI and data-protection sandbox, publishing the final monitoring report on 5 November 2026, and is preparing a second edition on the safe use of digital games by children and adolescents. No designation as a national institute to evaluate advanced models was established.",
+          "role": "ANPD handles data protection and enforces two 2026 decrees with rules on AI; a general AI law is proposed. The rapporteur of that bill, PL 2338/2023, has presented a text, and the Chamber of Deputies put the vote off to February 2027. The government bill PL 6237/2025 joined to it proposes regulatory coordination and advisory committees. ANPD finished the tests of its first AI and data-protection sandbox, publishing the final monitoring report on 5 November 2026, and is preparing a second edition on the safe use of digital games by children and adolescents. We found no text that gives ANPD the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -30977,7 +30980,7 @@
     {
       "id": "BS",
       "name": "The Bahamas",
-      "summary": "No qualifying institute identified. In the Speech from the Throne of May 2026 the government said it would introduce an Artificial Intelligence Governance Act providing for a National AI Commission, with no evaluation remit described. Ministers said in June 2026 that AI-specific legislation, with governance structures to regulate deployment and manage risks, is planned, and the innovation minister said it would establish a permanent Artificial Intelligence Authority. No published bill was found.",
+      "summary": "No qualifying institute identified. In the Speech from the Throne of May 2026 the government said it would introduce an Artificial Intelligence Governance Act providing for a National AI Commission. We found no text that gives the commission the task of testing advanced AI models. Ministers said in June 2026 that AI-specific legislation, with governance structures to regulate deployment and manage risks, is planned, and the innovation minister said it would establish a permanent Artificial Intelligence Authority. No published bill was found.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -31075,7 +31078,7 @@
         },
         {
           "name": "National AI Commission",
-          "role": "It is proposed in the Speech from the Throne of 20 May 2026, to be established under a planned Artificial Intelligence Governance Act; no evaluation or testing remit was described.",
+          "role": "It is proposed in the Speech from the Throne of 20 May 2026, to be established under a planned Artificial Intelligence Governance Act. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "bs-opm-throne-2026"
@@ -32281,7 +32284,7 @@
           "name": "Comisión Presidencial de Gobierno Abierto y Electrónico (GAE)",
           "name_en": "Presidential Commission on Open and Electronic Government (GAE)",
           "website": "https://gae.gob.gt",
-          "role": "With UNDP support it held a multisector dialogue on AI policy in September 2025 and launched the AI Landscape Assessment in October 2025, which is to inform a national AI strategy. No mandate for it to evaluate advanced models was found.",
+          "role": "With UNDP support it held a multisector dialogue on AI policy in September 2025 and launched the AI Landscape Assessment in October 2025, which is to inform a national AI strategy. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "gt-undp-aila-primary-proposal",
@@ -32708,7 +32711,7 @@
         {
           "name": "Banque de la Republique d'Haiti and Ministere de l'Economie et des Finances",
           "name_en": "Bank of the Republic of Haiti and Ministry of Economy and Finance",
-          "role": "They co-organised the June 2025 Ayiti AI Summit. The central bank plans research on the risks of AI for the financial system, including stress tests; no mandate to regulate AI or to evaluate AI models was found.",
+          "role": "They co-organised the June 2025 Ayiti AI Summit. The central bank plans research on the risks of AI for the financial system, including stress tests. We found no text that gives either body the task of regulating AI or testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "ht-nouvelliste-ayiti-ai",
@@ -32838,7 +32841,7 @@
       "related_bodies": [
         {
           "name": "National AI Task Force (Office of the Prime Minister)",
-          "role": "Its core mandate is to support the development of a national AI policy and to analyse Jamaica's legal and regulatory framework, recommending new legislation or amendments. No model-evaluation mandate was described.",
+          "role": "Its core mandate is to support the development of a national AI policy and to analyse Jamaica's legal and regulatory framework, recommending new legislation or amendments. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "jm-opm-task-force",
@@ -33069,7 +33072,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Education, Youth Development, Sports and Digital Transformation",
-          "role": "In January 2026, the minister said that AI policy discussions were ongoing and would eventually go to Cabinet. In October 2026, the minister spoke on limiting AI dependence in schools and said that a legal framework for the department responsible for the digital transformation of education, whose work includes AI, would soon go to Cabinet. No evaluation mandate was found.",
+          "role": "In January 2026, the minister said that AI policy discussions were ongoing and would eventually go to Cabinet. In October 2026, the minister spoke on limiting AI dependence in schools and said that a legal framework for the department responsible for the digital transformation of education, whose work includes AI, would soon go to Cabinet. We found no text that gives the ministry the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "lc-stluciatimes-dependence-2026",
@@ -33309,7 +33312,7 @@
           "name": "Agencia de Transformación Digital y Telecomunicaciones (ATDT)",
           "name_en": "Digital Transformation and Telecommunications Agency (ATDT)",
           "website": "https://www.gob.mx/atdt",
-          "role": "The agency's AI page describes training, public-service AI applications and national supercomputing plans. The page names no institute to evaluate advanced models. The agency's National AI Plan foresees functions for supervising, evaluating and certifying AI systems, with the agency in a central coordinating role, as Mobile Time reported in September 2026.",
+          "role": "The agency's AI page describes training, public-service AI applications and national supercomputing plans. The page names no institute that tests advanced AI models. The agency's National AI Plan foresees functions for supervising, evaluating and certifying AI systems, with the agency in a central coordinating role, as Mobile Time reported in September 2026.",
           "counts_as_aisi": false,
           "source_ids": [
             "mx-atdt-plan",
@@ -33321,7 +33324,7 @@
         {
           "name": "Consejo Nacional de Inteligencia Artificial and Plataforma Nacional de Auditoría Algorítmica (PNAA)",
           "name_en": "National Artificial Intelligence Council and National Algorithmic Auditing Platform (PNAA)",
-          "role": "PNAA would evaluate data, models and systems for fairness, explainability, traceability and rights protection as a technical body under the National AI Council. Both bodies are proposed in the bill presented on 30 April 2025. The bill also permits tools for detecting systemic risks. The bill's provisions on PNAA do not establish a remit to evaluate advanced models for capabilities or behaviour risks. The official legislative record lists the bill as pending in committee.",
+          "role": "PNAA would evaluate data, models and systems for fairness, explainability, traceability and rights protection as a technical body under the National AI Council. Both bodies are proposed in the bill presented on 30 April 2025. The bill also permits tools for detecting systemic risks. We found no text that gives PNAA the task of testing advanced AI models. The official legislative record lists the bill as pending in committee.",
           "counts_as_aisi": false,
           "source_ids": [
             "r4-mx-algorithmic-audit-bill-2025",
@@ -33603,7 +33606,7 @@
         {
           "name": "Comision Nacional para Tecnologias Criticas y Emergentes",
           "name_en": "National Commission for Critical and Emerging Technologies",
-          "role": "It was set up to coordinate the development of critical and emerging technologies and to present the national AI strategy to the Cabinet for approval; the Cabinet approved the strategy in August 2026. It is a cross-government commission established by Executive Decree 36 (2026). No model evaluation mandate was reported.",
+          "role": "It was set up to coordinate the development of critical and emerging technologies and to present the national AI strategy to the Cabinet for approval; the Cabinet approved the strategy in August 2026. It is a cross-government commission established by Executive Decree 36 (2026). We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "pa-gaceta-30520a",
@@ -33629,7 +33632,7 @@
         {
           "name": "Instituto Nacional de Ciberseguridad (INC, planned)",
           "name_en": "National Cybersecurity Institute (INC, planned)",
-          "role": "The adopted strategy plans a national cybersecurity institute with an AI-security specialisation, including monitoring adversarial attacks on national AI models. No remit to evaluate advanced models is stated. The strategy also has the government establish a national red team; it does not assign this to INC.",
+          "role": "The adopted strategy plans a national cybersecurity institute with an AI-security specialisation, including monitoring adversarial attacks on national AI models. We found no text that gives it the task of testing advanced AI models. The strategy also has the government establish a national red team; it does not assign this to INC.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -33784,7 +33787,7 @@
         {
           "name": "Secretaría de Gobierno y Transformación Digital (PCM)",
           "name_en": "Secretariat of Government and Digital Transformation (PCM)",
-          "role": "It is Peru's national technical and regulatory authority for AI. It supervises compliance with the AI law and administers the state AI catalogue. In monitoring improper and high-risk uses it can request information to evaluate how AI systems work and what risks they pose. No mandate to test advanced AI models was found.",
+          "role": "It is Peru's national technical and regulatory authority for AI. It supervises compliance with the AI law and administers the state AI catalogue. In monitoring improper and high-risk uses it can request information to evaluate how AI systems work and what risks they pose. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "pe-catalogo-ia",
@@ -33891,7 +33894,7 @@
         {
           "name": "MITIC",
           "website": "https://www.mitic.gov.py",
-          "role": "It has promoted the national AI readiness assessment based on UNESCO's methodology and presented the National AI Roadmap in June 2026; no model evaluation mandate was found.",
+          "role": "It has promoted the national AI readiness assessment based on UNESCO's methodology and presented the National AI Roadmap in June 2026. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "py-ip-mitic-cumbre"
@@ -34004,7 +34007,7 @@
         {
           "name": "Ministry of Economic Affairs, Entrepreneurship and Technological Innovation (EZOTI)",
           "website": "https://gov.sr/ministeries/ministerie-van-economische-zaken-ondernemerschap-technologische-innovatie/",
-          "role": "In February 2026 EZOTI announced the UNESCO AI readiness assessment, and its minister gave welcome remarks at the introductory stakeholder meeting in August 2026; no mandate to evaluate advanced models was identified.",
+          "role": "In February 2026 EZOTI announced the UNESCO AI readiness assessment, and its minister gave welcome remarks at the introductory stakeholder meeting in August 2026. We found no text that gives the ministry the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-sr-ezoti-ai-readiness",
@@ -34125,7 +34128,7 @@
           "name": "Agencia Nacional de Inteligencia Artificial (ANIA)",
           "name_en": "National Artificial Intelligence Agency (ANIA)",
           "website": "https://ania.gob.sv/",
-          "role": "It promotes AI and provides light-touch supervision through a registry, standards, a sandbox, and voluntary and mandatory registration; no mandate for it to evaluate advanced models was identified, so it is not counted.",
+          "role": "It promotes AI and provides light-touch supervision through a registry, standards, a sandbox, and voluntary and mandatory registration. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "sv-ania-resolucion-2025"
@@ -34229,7 +34232,7 @@
         {
           "name": "Ministry of Public Administration and Artificial Intelligence (MPAAI)",
           "website": "https://www.mpaai.gov.tt",
-          "role": "It coordinated the national AI readiness assessment, part of a broader assessment supported by UNESCO and the United Nations Development Programme and meant to inform national AI policy; no model evaluation mandate was found.",
+          "role": "It coordinated the national AI readiness assessment, part of a broader assessment supported by UNESCO and the United Nations Development Programme and meant to inform national AI policy. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "tt-uwi-validation",
@@ -34541,7 +34544,7 @@
     {
       "id": "VE",
       "name": "Venezuela",
-      "summary": "No qualifying institute identified. The National Assembly approved an AI bill at first reading on 19 November 2024. MINCYT said on 7 May 2026 that it was in its second discussion and envisaged a national AI institute focused on human-centred AI, bias and local data infrastructure; its remit to evaluate advanced models remains unconfirmed.",
+      "summary": "No qualifying institute identified. The National Assembly approved an AI bill at first reading on 19 November 2024. MINCYT said on 7 May 2026 that it was in its second discussion and envisaged a national AI institute focused on human-centred AI, bias and local data infrastructure. We found no text that gives the institute the task of testing advanced AI models.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -34718,7 +34721,7 @@
         {
           "name": "Ministry of Science and Technology (MINCYT)",
           "website": "https://mincyt.gob.ve",
-          "role": "The science ministry presented the National Artificial Intelligence Plan 2025-2031 in October 2026. Its May 2026 account describes a prospective national AI institute addressing bias and local data infrastructure. The plan envisages a specialised regulator, the National Institute of Artificial Intelligence and Information and Communication Technologies (Instituto Nacional de Inteligencia Artificial y Tecnologías de Información y Comunicación), to ensure good practice, prevent risks and mitigate bias, without a stated remit to evaluate advanced models. The plan says the AI bill would create this institute; the May account likewise tied its institute to the bill.",
+          "role": "The science ministry presented the National Artificial Intelligence Plan 2025-2031 in October 2026. Its May 2026 account describes a prospective national AI institute addressing bias and local data infrastructure. The plan envisages a specialised regulator, the National Institute of Artificial Intelligence and Information and Communication Technologies (Instituto Nacional de Inteligencia Artificial y Tecnologías de Información y Comunicación), to ensure good practice, prevent risks and mitigate bias. We found no text that gives either institute the task of testing advanced AI models. The plan says the AI bill would create this institute; the May account likewise tied its institute to the bill.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -34731,7 +34734,7 @@
         {
           "name": "Agencia Nacional de Inteligencia Artificial (proposed in the November 2024 draft of the AI bill)",
           "name_en": "National Artificial Intelligence Agency (proposed in the November 2024 draft of the AI bill)",
-          "role": "The 13 November 2024 draft, reproduced on an unofficial legal website, proposes a public institute under the science ministry with standards, registries, supervision and sanctions. According to the ministry's October 2026 plan, the regulator the AI bill would create is instead the National Institute of Artificial Intelligence and Information and Communication Technologies. Article 12.16 of the 2024 draft includes model-risk assessment for exceptional authorisations of otherwise unacceptable AI uses; a remit to test advanced models for capabilities or behaviour risks remains unconfirmed.",
+          "role": "The 13 November 2024 draft, reproduced on an unofficial legal website, proposes a public institute under the science ministry with standards, registries, supervision and sanctions. According to the ministry's October 2026 plan, the regulator the AI bill would create is instead the National Institute of Artificial Intelligence and Information and Communication Technologies. Article 12.16 of the 2024 draft includes model-risk assessment for exceptional authorisations of otherwise unacceptable AI uses. We found no text that gives the proposed agency the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "ve-lega-anteproyecto-ia",
@@ -35565,7 +35568,7 @@
         },
         {
           "name": "Artificial Intelligence and Data Authority",
-          "role": "Policy, legislation, standards and compliance are its announced responsibilities. The June 2026 announcement says it brings together the functions previously held by the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office; no testing mandate was found.",
+          "role": "Policy, legislation, standards and compliance are its announced responsibilities. The June 2026 announcement says it brings together the functions previously held by the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3",
@@ -36170,7 +36173,7 @@
         },
         {
           "name": "National Institute for Impact Driven AI",
-          "role": "It is described in the National AI Directorate's programme as applying AI to medicine, genomics, climate and infrastructure. The news service JNS reported its launch in November 2026. No explicit mandate to evaluate advanced models for capabilities or behaviour risks was identified.",
+          "role": "It is described in the National AI Directorate's programme as applying AI to medicine, genomics, climate and infrastructure. The news service JNS reported its launch in November 2026. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -36332,7 +36335,7 @@
         {
           "name": "المركز الوطني للذكاء الاصطناعي",
           "name_en": "National Centre for Artificial Intelligence",
-          "role": "Its remit covers the national AI strategy, AI regulatory frameworks and policies, platforms, research and adoption support. It was set up in 2026 as a communications ministry unit attached to the minister. The decision does not assign model evaluation or testing.",
+          "role": "Its tasks cover the national AI strategy, AI regulatory frameworks and policies, platforms, research and adoption support. It was set up in 2026 as a communications ministry unit attached to the minister. The decision does not assign model evaluation or testing.",
           "counts_as_aisi": false,
           "source_ids": [
             "qa-cabinet-decision-34-2026",
@@ -37128,7 +37131,7 @@
       "related_bodies": [
         {
           "name": "Independent Oversight Committee (proposed)",
-          "role": "Under Draft V1.1 of the policy its tasks would include periodic evaluation of algorithmic performance, including bias audits, error-rate analysis and red-teaming results. No mandate specifically to test the safety of advanced AI models is described.",
+          "role": "Under Draft V1.1 of the policy its tasks would include periodic evaluation of algorithmic performance, including bias audits, error-rate analysis and red-teaming results. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "bd-ictd-ai-policy-draft-v1-1-2026",
@@ -38332,7 +38335,7 @@
       "id": "LB",
       "name": "Lebanon",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The draft National AI Strategy 2032 proposes an AI Evaluation Office for sensitive-domain deployment and an AI Security and Red-Team Lab. The draft does not specify the lab's technical remit.",
+      "summary": "No qualifying institute identified. The draft National AI Strategy 2032 proposes an AI Evaluation Office for sensitive-domain deployment and an AI Security and Red-Team Lab. The draft does not say what the lab would test.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -38466,7 +38469,7 @@
         },
         {
           "name": "Lebanon AI Evaluation Office (proposed)",
-          "role": "It is proposed in the draft 2032 strategy to independently assess whether AI systems are fit for sensitive-domain deployment, reporting to the AI National Council. This deployment-assurance role does not by itself establish evaluation of advanced models for capabilities or behaviour risks.",
+          "role": "It is proposed in the draft 2032 strategy to independently assess whether AI systems are fit for sensitive-domain deployment, reporting to the AI National Council. The draft does not say that it would test advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "lb-mitai-strategy-2032"
@@ -38786,7 +38789,7 @@
       "id": "NP",
       "name": "Nepal",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The National AI Policy 2025 gives the AI Regulation Council compliance duties and the National AI Centre standards, programme evaluation and risk-management functions. These provisions do not establish evaluation of advanced models for capabilities or behaviour risks.",
+      "summary": "No qualifying institute identified. The National AI Policy 2025 gives the AI Regulation Council compliance duties and the National AI Centre standards, programme evaluation and risk-management functions. The policy does not mention testing advanced AI models.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -38911,7 +38914,7 @@
         },
         {
           "name": "National AI Centre",
-          "role": "The communications ministry set it up; The Rising Nepal reported its inauguration on 10 November 2025. Responsibility for information technology moved to the Prime Minister's Office in May 2026; we found no source saying whether the Centre moved too. Policy section 10.2 has it promote and regulate AI research, development and use, evaluate AI programmes, set product and service standards, identify and mitigate AI risks, and serve as the Council secretariat. The action plan makes it responsible, with the ministry, for benchmarking and certifying AI systems and for a regulatory sandbox. These tasks do not establish evaluation of advanced models for capabilities or behaviour risks.",
+          "role": "The communications ministry set it up; The Rising Nepal reported its inauguration on 10 November 2025. Responsibility for information technology moved to the Prime Minister's Office in May 2026; we found no source saying whether the Centre moved too. Policy section 10.2 has it promote and regulate AI research, development and use, evaluate AI programmes, set product and service standards, identify and mitigate AI risks, and serve as the Council secretariat. The action plan makes it responsible, with the ministry, for benchmarking and certifying AI systems and for a regulatory sandbox. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -39654,7 +39657,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Digital Transition",
-          "role": "The Africa AI Policy Lab's country profile of October 2026 describes it as the de facto coordinating body for AI. It is not an evaluation body.",
+          "role": "The Africa AI Policy Lab's country profile of October 2026 describes it as the de facto coordinating body for AI. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "bf-dmf-roadmap-2026",
@@ -39850,7 +39853,7 @@
         {
           "name": "Commission Nationale de l'Intelligence Artificielle (planned)",
           "name_en": "National Commission on Artificial Intelligence (planned)",
-          "role": "It is a governance body provided for in the validated strategy; Digital Business Africa, which reported this, mentions no evaluation mandate.",
+          "role": "It is a governance body provided for in the validated strategy; Digital Business Africa, which reported this, does not mention testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "bi-digitalbusiness-2026"
@@ -39978,7 +39981,7 @@
           "name": "Autorité de Protection des Données Personnelles (APDP)",
           "name_en": "Personal Data Protection Authority (APDP)",
           "website": "https://www.apdp.bj/",
-          "role": "It protects personal data and privacy as an independent authority. No national mandate to evaluate advanced models was identified in its mission statement.",
+          "role": "It protects personal data and privacy as an independent authority. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-bj-apdp-mission",
@@ -40155,7 +40158,7 @@
     {
       "id": "CD",
       "name": "Democratic Republic of the Congo",
-      "summary": "No qualifying institute identified. The digital economy ministry reported national AI strategy validation in August 2026, with cabinet adoption still to follow. The steering and monitoring arrangements the ministry plans for the strategy are not described as evaluating advanced models.",
+      "summary": "No qualifying institute identified. The digital economy ministry reported national AI strategy validation in August 2026, with cabinet adoption still to follow. The steering and monitoring arrangements the ministry plans for the strategy are not described as testing advanced AI models.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -40262,7 +40265,7 @@
         },
         {
           "name": "Congolese Academy of Artificial Intelligence (planned)",
-          "role": "In October 2025 the Ministry of the Digital Economy announced this academy for training, innovation and applied research, to be built in Kinshasa; no designation to evaluate advanced models was identified in the announcement.",
+          "role": "In October 2025 the Ministry of the Digital Economy announced this academy for training, innovation and applied research, to be built in Kinshasa. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-cd-ministry-ai-academy",
@@ -40419,7 +40422,7 @@
       "related_bodies": [
         {
           "name": "ARCEP Centrafrique",
-          "role": "It regulates electronic communications and postal services; no advanced AI model-evaluation mandate was identified in its published missions.",
+          "role": "It regulates electronic communications and postal services. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-cf-arcep-missions",
@@ -40592,7 +40595,7 @@
         {
           "name": "ARPCE",
           "website": "https://www.arpce.cg/",
-          "role": "It convened a January 2026 seminar on digital regulation, including AI. It is a telecommunications regulator. No mandate to evaluate advanced models was identified.",
+          "role": "It convened a January 2026 seminar on digital regulation, including AI. It is a telecommunications regulator. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-cg-arpce-regulation-seminar",
@@ -40603,7 +40606,7 @@
         },
         {
           "name": "African Research Centre for Artificial Intelligence (CARIA)",
-          "role": "Created by Law 14-2024 as a public research, training and development establishment, under the digital economy minister's administrative and technical supervision and the scientific research minister's scientific supervision; it is not an evaluation body.",
+          "role": "Created by Law 14-2024 as a public research, training and development establishment, under the digital economy minister's administrative and technical supervision and the scientific research minister's scientific supervision. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-315abbc04ab2562297161007b0e7d39d",
@@ -40647,7 +40650,7 @@
     },
     {
       "id": "CI",
-      "name": "Ivory Coast",
+      "name": "Côte d'Ivoire",
       "kind": "state",
       "summary": "No qualifying institute identified. The 2025 strategy plans a national AI agency, SafeAI certification and algorithmic audits, but no body to evaluate advanced models.",
       "next_check": {
@@ -40725,7 +40728,7 @@
           "ci-snia-2025"
         ],
         "governance_note": "The 2025 national AI strategy plans a National AI Agency as a single body for governance, coordination and advice, and a SafeAI certification for ethical, legal and security compliance. Certification does not qualify, and the strategy gives no body a remit to evaluate advanced models.",
-        "why_none": "We found no Ivorian law or government decision that gives a body the task of testing advanced AI models. What we did find: a National AI Strategy to 2030 (drawn up by the Ministry of Digital Transition and Digitalisation), which plans a National AI Agency and a SafeAI certificate for the ethical, legal and security compliance of AI solutions."
+        "why_none": "We found no law or government decision in Côte d'Ivoire that gives a body the task of testing advanced AI models. What we did find: a National AI Strategy to 2030 (drawn up by the Ministry of Digital Transition and Digitalisation), which plans a National AI Agency and a SafeAI certificate for the ethical, legal and security compliance of AI solutions."
       },
       "source_ids": [
         "ci-snia-2025",
@@ -40756,7 +40759,10 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "At the opening of the second national AI conference on 10 September 2026, the prime minister asked it for a list of priority uses and a costed plan."
+      "notes": "At the opening of the second national AI conference on 10 September 2026, the prime minister asked it for a list of priority uses and a costed plan.",
+      "former_names": [
+        "Ivory Coast"
+      ]
     },
     {
       "id": "CM",
@@ -40864,7 +40870,7 @@
         {
           "name": "Ministry of Posts and Telecommunications (MINPOSTEL)",
           "website": "https://www.minpostel.gov.cm/index.php/fr/",
-          "role": "It is responsible for the national consultations on AI (CONIA) and the development of a national AI strategy, whose first draft a consultancy firm prepared after a call for tenders before the ministry took it over. Its account of the 2024 consultations records recommendations for a strategy roadmap and for a body to support public and private AI initiatives, not for a model-evaluation institute.",
+          "role": "It is responsible for the national consultations on AI (CONIA) and the development of a national AI strategy, whose first draft a consultancy firm prepared after a call for tenders before the ministry took it over. Its account of the 2024 consultations records recommendations for a strategy roadmap and for a body to support public and private AI initiatives, not for an institute to test AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-cm-minpostel-conia",
@@ -40921,8 +40927,8 @@
     },
     {
       "id": "CV",
-      "name": "Cape Verde",
-      "summary": "No qualifying institute identified. The previous government announced a National AI Strategy and a Digital and AI Centre of Excellence for skills in April 2026, neither with an evaluation mandate; the new government's programme of July 2026 names neither.",
+      "name": "Cabo Verde",
+      "summary": "No qualifying institute identified. The previous government announced a National AI Strategy and a Digital and AI Centre of Excellence for skills in April 2026, neither with the task of testing AI models; the new government's programme of July 2026 names neither.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -40973,7 +40979,7 @@
           "cv-programa-governo-2026"
         ],
         "governance_note": "An April 2026 brochure of the previous government announced a national AI strategy and a Digital and AI Centre of Excellence for skills, which it does not describe as an evaluator of advanced models. The new government's programme of July 2026 names neither.",
-        "why_none": "We found no Cape Verdean law or government decision that gives a body the task of testing advanced AI models. What we did find: a National AI Strategy and a Digital and AI Centre of Excellence to train young people and attract talent, both announced by the previous government in April 2026; the new government's programme of July 2026 names neither."
+        "why_none": "We found no law or government decision in Cabo Verde that gives a body the task of testing advanced AI models. What we did find: a National AI Strategy and a Digital and AI Centre of Excellence to train young people and attract talent, both announced by the previous government in April 2026; the new government's programme of July 2026 names neither."
       },
       "source_ids": [
         "cv-governo-economiadigital-2026",
@@ -40983,7 +40989,7 @@
       "related_bodies": [
         {
           "name": "Digital and AI Centre of Excellence (announced by the previous government, April 2026)",
-          "role": "It is a skills and talent centre announced by the previous government in April 2026; the new government's programme does not name it. It was not described as an evaluation body.",
+          "role": "It is a skills and talent centre announced by the previous government in April 2026; the new government's programme does not name it. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "cv-governo-economiadigital-2026",
@@ -41033,6 +41039,9 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "former_names": [
+        "Cape Verde"
       ]
     },
     {
@@ -41650,7 +41659,7 @@
         },
         {
           "name": "National Misinformation and Disinformation Response Centre",
-          "role": "It was launched under the Ministry of Information in April 2026 to detect, verify and respond to false information; no advanced AI model-evaluation designation was found.",
+          "role": "It was launched under the Ministry of Information in April 2026 to detect, verify and respond to false information. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "gm-grts-nmdrc-2026"
@@ -41962,7 +41971,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Transport, Telecommunications and Civil Aviation",
-          "role": "It includes a Secretary of State responsible for AI Systems, according to the government's June 2026 account; no mandate to evaluate advanced models was identified.",
+          "role": "It includes a Secretary of State responsible for AI Systems, according to the government's June 2026 account. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-gq-government-ministry-2026"
@@ -42076,7 +42085,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Transport, Telecommunications and Digital Economy",
-          "role": "It proposed the national digital transformation strategy approved by decree 10/2025. No designation to evaluate advanced models was identified in the governance evidence.",
+          "role": "It proposed the national digital transformation strategy approved by decree 10/2025. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "gw-bo-10-2025",
@@ -42668,7 +42677,7 @@
       "related_bodies": [
         {
           "name": "Commission for the assessment of AI readiness",
-          "role": "It was reported by the Council of Ministers in March 2026 as assessing national institutional, technical and regulatory capacity; no advanced AI model-evaluation mandate or AISI study was identified.",
+          "role": "It was reported by the Council of Ministers in March 2026 as assessing national institutional, technical and regulatory capacity. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "km-presidency-ai-readiness-2026"
@@ -42806,7 +42815,7 @@
         {
           "name": "Office of Technology, Digitalization and Innovation (OTDI)",
           "website": "https://otdi.gov.lr/",
-          "role": "It was created within the Office of the President by Executive Order 163 of April 2026 to coordinate digital transformation. We found no AI evaluation mandate in the two reports of the order that we read.",
+          "role": "It was created within the Office of the President by Executive Order 163 of April 2026 to coordinate digital transformation. We found no text that gives it the task of testing advanced AI models; we read two reports of the order, not the order itself.",
           "counts_as_aisi": false,
           "source_ids": [
             "lr-allafrica-summit-2026",
@@ -42914,7 +42923,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Information, Communications, Science, Technology and Innovation (MICSTI)",
-          "role": "Its minister presented the national AI policy; the ministry is not an evaluation body.",
+          "role": "Its minister presented the national AI policy. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "ls-osiris-ai-framework-2026-primary-proposal",
@@ -43067,7 +43076,7 @@
     {
       "id": "ML",
       "name": "Mali",
-      "summary": "No qualifying institute identified. The state-run Centre for AI and Robotics (CIAR-Mali), created by ordinance in August 2023, has a training, research and applications mandate; no evaluation or testing role is described.",
+      "summary": "No qualifying institute identified. The state-run Centre for AI and Robotics (CIAR-Mali), created by ordinance in August 2023, has a training, research and applications mandate. We found no text that gives it the task of testing advanced AI models.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -43153,7 +43162,7 @@
         {
           "name": "Centre d'intelligence artificielle et de robotique du Mali (CIAR-Mali)",
           "name_en": "Centre for Artificial Intelligence and Robotics of Mali (CIAR-Mali)",
-          "role": "It is a public scientific and technological institution for training, research and AI/robotics solutions; no evaluation mandate was described.",
+          "role": "It is a public scientific and technological institution for training, research and AI/robotics solutions. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "ml-osiris-ciar-2026-primary-proposal"
@@ -43313,7 +43322,7 @@
       "related_bodies": [
         {
           "name": "AI Unit, Ministry of Information Technology, Communication and Innovation",
-          "role": "It led the development of the national AI strategy, coordinates AI governance, guides the implementation of the strategy and runs an AI Lab for learning; no model evaluation mandate was found.",
+          "role": "It led the development of the national AI strategy, coordinates AI governance, guides the implementation of the strategy and runs an AI Lab for learning. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "mu-ai-launch-2026",
@@ -43503,7 +43512,7 @@
       "related_bodies": [
         {
           "name": "Department of e-Government",
-          "role": "Its Principal Secretary reported in August 2026 that the national AI strategy has been drafted and is in stakeholder consultation before adoption; it is not an evaluation body.",
+          "role": "Its Principal Secretary reported in August 2026 that the national AI strategy has been drafted and is in stakeholder consultation before adoption. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-c0b8be9cb21f591aa4ca9f241de02496",
@@ -43725,7 +43734,7 @@
         "name": "Centro Nacional de Testes, Avaliação e Auditoria de IA / Sandbox Regulatório Nacional de IA",
         "stage": "proposed",
         "gap": "remit",
-        "note": "Draft 6, linked from the public consultation, proposes a centre and sandbox for model evaluation and certification before public or institutional adoption. It covers imported and domestic models. The text does not establish a qualifying model class and capability or behaviour-risk remit, and adoption remains unverified.",
+        "note": "Draft 6, linked from the public consultation, proposes a centre and sandbox for model evaluation and certification before public or institutional adoption. It covers imported and domestic models. The draft does not say that the centre would test advanced AI models for their risks, and we found no report that it has been adopted.",
         "source_ids": [
           "mz-enia-draft-2026",
           "mz-enia-consultation-2026"
@@ -43892,7 +43901,7 @@
           "name": "National Artificial Intelligence Institute",
           "kind": "other",
           "counts_as_aisi": false,
-          "role": "The National Commission on Research, Science and Technology (NCRST), where the institute is based, officially launched it on 23 September 2026. It is to work through four centres, for research and development, datasets, software development and AI innovation. The ICT ministry says the institute will give government, industry, researchers and innovators a platform to develop and test AI solutions for Namibia's needs. The announcements do not establish a mandate to evaluate the safety of advanced models.",
+          "role": "The National Commission on Research, Science and Technology (NCRST), where the institute is based, officially launched it on 23 September 2026. It is to work through four centres, for research and development, datasets, software development and AI innovation. The ICT ministry says the institute will give government, industry, researchers and innovators a platform to develop and test AI solutions for Namibia's needs. We found no text that gives it the task of testing advanced AI models.",
           "source_ids": [
             "na-ncrst-institute-launch-2026",
             "na-mict-institute-launch-2026"
@@ -44012,7 +44021,7 @@
       "related_bodies": [
         {
           "name": "National Cybersecurity Centre (CNAC)",
-          "role": "Its intended role is to coordinate information-systems and critical-infrastructure security. The Council of Ministers approved its creation and statutes in October 2025. No advanced AI model-evaluation mandate was found.",
+          "role": "Its intended role is to coordinate information-systems and critical-infrastructure security. The Council of Ministers approved its creation and statutes in October 2025. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "ne-government-cnac-2025",
@@ -44197,7 +44206,7 @@
       "related_bodies": [
         {
           "name": "National Artificial Intelligence Agency (approved June 2026)",
-          "role": "It is a general AI development and governance agency. The New Times reported in October 2026 that its mandate includes AI ethics and safety and that the President had appointed three of its senior officials. No model evaluation mandate was found in the reports read.",
+          "role": "It is a general AI development and governance agency. The New Times reported in October 2026 that its mandate includes AI ethics and safety and that the President had appointed three of its senior officials. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "rw-ktpress-2026",
@@ -44374,7 +44383,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Education and Human Resource Development",
-          "role": "It authored the AI in Education Framework 2026-2030, a sector policy framework; the ministry is not an evaluation body.",
+          "role": "It authored the AI in Education Framework 2026-2030, a sector policy framework. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "sc-nation-ai-education-2026-primary-proposal"
@@ -44385,7 +44394,7 @@
         {
           "name": "Department of Information Communications Technology (DICT)",
           "website": "https://www.ict.gov.sc/",
-          "role": "It maintains the government ICT infrastructure and is the operational lead for the Digital and AI Strategy 2026-2031, including AI initiatives; no AI evaluation mandate was found.",
+          "role": "It maintains the government ICT infrastructure and is the operational lead for the Digital and AI Strategy 2026-2031, including AI initiatives. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-b75784a4eff35f259950db335d18284c",
@@ -44848,7 +44857,7 @@
     {
       "id": "SO",
       "name": "Somalia",
-      "summary": "No qualifying institute identified. The Somali National AI Centre (SNAIC), re-launched at Somali National University in July 2026 after sitting under the communications ministry and the National Communications Authority, has a research, training and innovation remit; no evaluation or safety role is described. No national AI strategy or AI law adopted.",
+      "summary": "No qualifying institute identified. The Somali National AI Centre (SNAIC), re-launched at Somali National University in July 2026 after sitting under the communications ministry and the National Communications Authority, is for research, training and innovation. We found no text that gives it the task of testing advanced AI models. No national AI strategy or AI law adopted.",
       "next_check": {
         "date": "2028-02-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -44914,7 +44923,7 @@
         {
           "name": "Somali National Artificial Intelligence Centre (SNAIC)",
           "website": "https://snu.edu.so/centers/somali-national-artificial-intelligence-centre/",
-          "role": "It is Somali National University's centre for AI research, education, innovation and policy. No designation to evaluate advanced models was identified in its published mission.",
+          "role": "It is Somali National University's centre for AI research, education, innovation and policy. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-so-snu-ai-centre",
@@ -45178,7 +45187,7 @@
     {
       "id": "SZ",
       "name": "Eswatini",
-      "summary": "No qualifying institute identified. The Ministry of ICT said in June 2025 that it was drafting a national AI strategy; a November 2024 announcement planned one for 2024/25. In November 2026 the Eswatini Standards Authority and the company AICE Africa announced an AI Safety and Standards Center of Excellence, which is to develop AI safety testing capabilities; we found no government mandate to test advanced models.",
+      "summary": "No qualifying institute identified. The Ministry of ICT said in June 2025 that it was drafting a national AI strategy; a November 2024 announcement planned one for 2024/25. In November 2026 the Eswatini Standards Authority and the company AICE Africa announced an AI Safety and Standards Center of Excellence, which is to develop AI safety testing capabilities. We found no government text that gives the centre the task of testing advanced AI models.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -45539,7 +45548,7 @@
         {
           "name": "Togo AI Lab",
           "website": "https://datalab.gouv.tg/",
-          "role": "It applies data science to public policies, including health, agriculture and education, through a government and UC Berkeley CEGA partnership. No national designation to evaluate the safety of advanced models was identified.",
+          "role": "It applies data science to public policies, including health, agriculture and education, through a government and UC Berkeley CEGA partnership. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-tg-ai-lab",
@@ -46397,7 +46406,7 @@
         },
         {
           "name": "National Digital Regulatory Committee (under POTRAZ)",
-          "role": "The national AI strategy plans it as the independent regulatory body for AI, hosted within POTRAZ, to develop and enforce the regulatory framework; no mandate to evaluate advanced models was identified in the sources.",
+          "role": "The national AI strategy plans it as the independent regulatory body for AI, hosted within POTRAZ, to develop and enforce the regulatory framework. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "zw-businesstimes-2025",
@@ -148597,20 +148606,6 @@
           "accessed": "2026-12-22"
         },
         {
-          "text": "çalışacak, bu kurumları koordine edecek Türkiye Yapay Zekâ Kurumu’nun kurulması",
-          "gloss": "setting up a Turkey Artificial Intelligence Authority that will work with these institutions and coordinate them",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "TR"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
           "text": "akredite bir kuruluş tarafından",
           "gloss": "by an accredited body",
           "supports": [
@@ -148669,6 +148664,20 @@
         {
           "text": "RİSK YÖNETİMİ VE DENETİM ÖNERİLERİ",
           "gloss": "Recommendations on risk management and auditing",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "çalışacak, bu kurumları koordine edecek Türkiye Yapay Zekâ Kurumu’nun kurulması",
+          "gloss": "setting up a Türkiye Artificial Intelligence Authority that will work with these institutions and coordinate them",
           "supports": [
             [
               "jurisdictions",
