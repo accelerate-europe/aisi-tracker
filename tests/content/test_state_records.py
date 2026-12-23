@@ -360,6 +360,8 @@ def record_elsewhere(soup):
 
 
 FOLDED = "a state whose list of bodies folds"  # which one that is changes with the data
+TRANSLATED = "a state whose bodies have a translated quotation"
+CHOSEN = {FOLDED: "#bodies details.more > ul", TRANSLATED: "#bodies .claim .quote-original"}
 BODY_FAULTS = [
     ("KZ", "closest body gone", drops("#why .body-group.closest"), "bodies stand in"),
     ("KZ", "closest body elsewhere", closest_moved, "does not stand in No institute"),
@@ -390,7 +392,7 @@ BODY_FAULTS = [
     ("ZM", "a check note without sources", drops("#how .cites"), "not the sources of its notes"),
     ("GR", "the development's quotation gone", drops("#why details.quote"), "not of its developments"),
     ("CY", "another quotation", rewords("#bodies .quote-text"), "a quoted text differs"),
-    ("CY", "another original", rewords("#bodies .quote-original"), "original differs"),
+    (TRANSLATED, "another original", rewords("#bodies .claim .quote-original"), "original differs"),
     ("PL", "anchor line gone", drops(".quote-anchor"), "a quoted text differs"),
     ("KZ", "no re-read line in a quote", drops(".quote-excerpt .reread"), "re-read line does not follow"),
     ("GB", "another quotation in functions", rewords("#does .quote-text"), "a quoted text differs"),
@@ -407,8 +409,8 @@ BODY_FAULTS = [
 
 @pytest.mark.parametrize("jid, change, message", [case[:1] + case[2:] for case in BODY_FAULTS], ids=[case[1] for case in BODY_FAULTS])
 def test_a_fault_in_bodies_claims_or_funding_is_seen(jid, change, message, pages, published):
-    if jid == FOLDED:
-        jid = next(j["id"] for j in published["jurisdictions"] if j["status"] == "none_identified" and pages(j["id"]).select_one("#bodies details.more > ul"))
+    if jid in CHOSEN:
+        jid = next(j["id"] for j in published["jurisdictions"] if j["status"] == "none_identified" and pages(j["id"]).select_one(CHOSEN[jid]))
     soup = pages(jid)
     assert body_faults(soup, jid, published) == []
     change(soup)
