@@ -24750,7 +24750,7 @@
     {
       "id": "KH",
       "name": "Cambodia",
-      "summary": "No qualifying institute identified. The Ministry of Post and Telecommunications is drafting a national AI strategy (2025 to 2030) and no AI safety or testing body is named in the ministry's own pages.",
+      "summary": "No qualifying institute identified. The Ministry of Post and Telecommunications prepared a draft national AI strategy (2025 to 2030), dated June 2025; no AI safety or testing body is named in the ministry's own pages.",
       "related_bodies": [
         {
           "name": "Ministry of Post and Telecommunications (MPTC)",
@@ -28248,7 +28248,7 @@
       ],
       "next_check": {
         "date": "2027-07-15",
-        "reason": "Routine re-check on a two-year rotation of states with no reported plans."
+        "reason": "Check whether the national AI programme for 2027 to 2030 and the draft AI law are adopted, and whether the Cybersecurity Agency's red team is set up."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -28333,7 +28333,17 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "closest_body": {
+        "name": "Cybersecurity Agency (ASC)",
+        "stage": "exists",
+        "gap": "remit",
+        "note": "The draft national AI programme for 2027 to 2030 would have it set up a red team that tests the security of government AI systems. The programme does not mention testing advanced AI models, and it is not adopted.",
+        "source_ids": [
+          "md-draft-ai-programme-2026"
+        ],
+        "body_id": "related_bodies-b455e86a7a5359e6a101be7ebc7990fc"
+      }
     },
     {
       "id": "ME",
@@ -31846,7 +31856,7 @@
           "do-map-reglamento-ia-2026",
           "do-map-ley-administracion-digital-2026"
         ],
-        "governance_note": "The Senate describes merging proposed AI-regulation initiatives. The Ministry of Public Administration describes the code of ethics for AI in public services and the draft law on digital administration. This establishes legislative development, not an institution to evaluate advanced models.",
+        "governance_note": "The Senate describes merging proposed AI-regulation initiatives. The Ministry of Public Administration describes the code of ethics for AI in public services and the draft law on digital administration. These are rules and draft laws, not an institution to evaluate advanced models.",
         "why_none": "We found no law or government decision in the Dominican Republic that gives a body the task of testing advanced AI models. What we did find: a code of ethics for AI in public services (approved by Decree 787-26), two senators' bills setting a legal framework for the development, deployment and oversight of AI systems (which a Senate committee agreed in September 2026 to merge into a single bill), and a government draft Law on the Digital Administration of the State, with rules on AI (submitted to the Senate, December 2026)."
       },
       "source_ids": [
@@ -35350,6 +35360,10 @@
           {
             "date": "2026-12-15",
             "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies it names (8 December 2026). Applied: the news agency's own page is cited for the test lab, and the AI and data authority takes the government's English name. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The lab's task of testing AI models was entered as a claim of its own, from the press release already on record. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35584,6 +35598,17 @@
           "source_ids": [
             "ae-zawya-2026"
           ]
+        },
+        {
+          "id": "claims-118693c8767352878970bc175cf13f76",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "mandate",
+          "body_id": "related_bodies-ef587708babd5273ab213348c3f527a8",
+          "text": "The press release says the lab is to help government entities and companies \"test, validate and certify AI models, agents and applications for security, safety and trustworthiness\".",
+          "source_ids": [
+            "ae-zawya-2026"
+          ]
         }
       ],
       "function_coverage": {
@@ -35598,10 +35623,19 @@
                 "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
                 "basis": "activity",
                 "note": "In 2025, it announced a ranking of 11 large language models, based on more than 400 questions about how well they reflect Emirati culture and values."
+              },
+              {
+                "id": "bodies-3f6d0c1ab7e94d5f8a2c61e09b47d835",
+                "body_id": "related_bodies-ef587708babd5273ab213348c3f527a8",
+                "name": "National AI Test and Validation Lab",
+                "basis": "mandate",
+                "claim_id": "claims-118693c8767352878970bc175cf13f76",
+                "note": "It is to help government entities and companies test AI models, agents and applications for security, safety and trustworthiness."
               }
             ],
             "source_ids": [
-              "ae-ai-in-the-ring-2025"
+              "ae-ai-in-the-ring-2025",
+              "ae-zawya-2026"
             ]
           },
           {
@@ -36668,7 +36702,7 @@
           "tn-loi-16-2026"
         ],
         "governance_note": "The state news agency's July 2026 account of the draft 2026-2030 development plan says Tunisia intends to adopt a national AI strategy with a governance system for responsible and ethical use. It names no body to evaluate advanced models. The plan was approved by Law No. 16 of 20 July 2026. This is thin evidence of a set-up still being planned.",
-        "why_none": "We found no Tunisian law or government decision that gives a body the task of testing advanced AI models. What we did find: a national development plan for 2026 to 2030 (approved by Law No. 16 of 20 July 2026), whose draft provided for adopting a national AI strategy with a governance system to ensure the responsible and ethical use of AI."
+        "why_none": "We found no Tunisian law or government decision that gives a body the task of testing advanced AI models. What we did find: a national development plan for 2026 to 2030 (approved by Law No. 16 of 20 July 2026), whose draft provided for adopting a national AI strategy with a governance system to ensure the responsible and ethical use of AI, and the main lines of that strategy (presented to a ministerial council, reported in August 2026)."
       },
       "source_ids": [
         "negative-second-tn-2026",
@@ -38872,7 +38906,18 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "closest_body": {
+        "name": "National AI Centre",
+        "stage": "exists",
+        "gap": "remit",
+        "note": "The National AI Policy 2025 plans benchmarking and certification of AI systems for quality, safety and reliability, and its action plan names the centre among the bodies responsible. The policy does not mention testing advanced AI models.",
+        "source_ids": [
+          "np-mocit-ai-policy-2025",
+          "np-risingnepal-2025-11"
+        ],
+        "body_id": "related_bodies-51c6b62b04725a1f874c5741512d8df9"
+      }
     },
     {
       "id": "OM",
@@ -39541,7 +39586,7 @@
           "bf-voix-numerique-2026"
         ],
         "governance_note": "Ministry account describes national AI action planning and the institutional/legal/ethical framework; it is primary evidence of governance planning, not an evaluation-institute designation.",
-        "why_none": "We found no law or government decision in Burkina Faso that gives a body the task of testing advanced AI models. What we did find: a national AI roadmap to 2030 (validated at a workshop of the Ministry of Digital Transition, Posts and Electronic Communications, June 2026), which is to strengthen the institutional basis of AI governance."
+        "why_none": "We found no law or government decision in Burkina Faso that gives a body the task of testing advanced AI models. What we did find: a national AI roadmap to 2030 (validated at a workshop of the Ministry of Digital Transition, Posts and Electronic Communications, June 2026), which is to help strengthen the institutional basis of AI governance."
       },
       "source_ids": [
         "bf-aipolicy-2026",
@@ -39722,7 +39767,7 @@
           "bi-finances-aila-2025"
         ],
         "governance_note": "The finance and digital economy ministry's November 2025 account of a workshop to make a complete diagnosis of Burundi's AI ecosystem says its conclusions will feed the strategic roadmap for AI development, and that AI must be understood, anticipated and regulated. It names no body to evaluate advanced models.",
-        "why_none": "We found no Burundian law or government decision that gives a body the task of testing advanced AI models. What we did find: a National AI Strategy 2025–2030 (drawn up by the Ministry of Finance, Budget and Digital Economy with UNDP support, validated at a workshop in April 2026), which is reported to plan a national AI commission; cabinet adoption was still awaited in June 2026."
+        "why_none": "We found no Burundian law or government decision that gives a body the task of testing advanced AI models. What we did find: a National AI Strategy 2025-2030 (drawn up by the Ministry of Finance, Budget and Digital Economy with UNDP support, validated at a workshop in April 2026), which is reported to plan a national AI commission; cabinet adoption was still awaited in June 2026."
       },
       "source_ids": [
         "bi-digitalbusiness-2026",
@@ -41250,7 +41295,7 @@
         "governance_source_ids": [
           "r4-ga-government-ai-workshop-2026"
         ],
-        "governance_note": "The government's article describes the national AI strategy workshop, whose participants recommended a suitable regulatory framework and human oversight of sensitive uses. The government's article was opened directly on 23 December 2026, after earlier attempts had failed.",
+        "governance_note": "The government's article describes the national AI strategy workshop, whose participants recommended a suitable regulatory framework and human oversight of sensitive uses.",
         "why_none": "We found no Gabonese law or government decision that gives a body the task of testing advanced AI models."
       },
       "source_ids": [
@@ -41334,7 +41379,7 @@
       "summary": "No qualifying institute identified. Ghana's National AI Strategy was launched in April 2026 after Cabinet approval, and an emerging technologies framework is in development.",
       "next_check": {
         "date": "2027-05-15",
-        "reason": "Routine re-check on a two-year rotation of states with no reported plans."
+        "reason": "Check whether the National AI Centre planned in the 2027 budget is set up and what its model testing covers."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -43218,11 +43263,21 @@
           ],
           "kind": "other",
           "id": "related_bodies-a9d41d460c2353b89d3891f779f9e18a"
+        },
+        {
+          "id": "related_bodies-04a747e871c657129693f20e2267e512",
+          "name": "AI Centres of Excellence (planned)",
+          "role": "The national AI strategy plans them in priority sectors such as health and financial services, for applied research, best-practice standards, testing and evaluation facilities and training.",
+          "counts_as_aisi": false,
+          "kind": "other",
+          "source_ids": [
+            "mu-ai-strategy-2026"
+          ]
         }
       ],
       "next_check": {
         "date": "2027-10-15",
-        "reason": "Routine re-check on a two-year rotation of states with no reported plans."
+        "reason": "Check whether the planned AI Centres of Excellence are set up and what their testing facilities cover."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -43304,7 +43359,17 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "closest_body": {
+        "name": "AI Centres of Excellence",
+        "stage": "planned",
+        "gap": "remit",
+        "note": "The national AI strategy of April 2026 plans them for priority sectors and has them provide expert testing and evaluation facilities. It does not mention testing advanced AI models.",
+        "source_ids": [
+          "mu-ai-strategy-2026"
+        ],
+        "body_id": "related_bodies-04a747e871c657129693f20e2267e512"
+      }
     },
     {
       "id": "MW",
@@ -44148,7 +44213,7 @@
           "rw-ai-policy-2023"
         ],
         "governance_note": "The ministry-authored National AI Policy recommends a Responsible AI Office within MINICT to coordinate policy implementation and stakeholders; the recommendation is not proof that the office was established. The policy was retrieved from WHO's repository, not a Rwandan government host, and no byte-for-byte comparison with a government-hosted copy was made.",
-        "why_none": "We found no Rwandan law or government decision that gives a body the task of testing advanced AI models. What we did find: a National AI Policy (developed by the Ministry of ICT and Innovation and the Rwanda Utilities Regulatory Authority, 2023), which recommends a Responsible AI Office within the ministry to lead its implementation."
+        "why_none": "We found no Rwandan law or government decision that gives a body the task of testing advanced AI models. What we did find: a National AI Policy (developed by the Ministry of ICT and Innovation and the Rwanda Utilities Regulatory Authority, 2023), which recommends a Responsible AI Office within the ministry to lead its implementation, and a National AI Agency (approved by cabinet, June 2026) for AI development, adoption, investment and governance."
       },
       "source_ids": [
         "rw-ai-policy-2023",
@@ -45134,7 +45199,7 @@
       "notes": "The Royal Science and Technology Park has an AI research group, which helped to run a workshop introducing members of parliament to the basics of AI in June 2025.",
       "next_check": {
         "date": "2027-01-31",
-        "reason": "Check whether the national AI strategy is published."
+        "reason": "Check whether the national AI strategy is published and whether the AI Safety and Standards Center of Excellence has started work."
       },
       "region": {
         "id": "002",
@@ -45532,7 +45597,7 @@
           "tz-wsis-session-2026"
         ],
         "governance_note": "An April 2026 government answer in the National Assembly says a national strategy for safe AI use has been prepared and that a national digital technology institute is planned for training in emerging technologies. Neither is described as evaluating advanced models.",
-        "why_none": "We found no Tanzanian law or government decision that gives a body the task of testing advanced AI models. What we did find: a national strategy for the safe use of AI (the government told parliament in April 2026 that it had prepared one; its session at a UN forum in July 2026 still spoke of progress in developing a national AI strategy) and a National Institute of Digital Technology in Dodoma for training in emerging technologies including AI (which the government was preparing to build in April 2026)."
+        "why_none": "We found no Tanzanian law or government decision that gives a body the task of testing advanced AI models. What we did find: a national strategy for the safe use of AI (the government told parliament in April 2026 that it had prepared one; the programme of its session at a UN forum in July 2026 still announced progress in developing a national AI strategy) and a National Institute of Digital Technology in Dodoma for training in emerging technologies including AI (which the government was preparing to build in April 2026)."
       },
       "source_ids": [
         "tz-ai-strategy-draft-2025",
@@ -46194,7 +46259,7 @@
     {
       "id": "ZW",
       "name": "Zimbabwe",
-      "summary": "No qualifying institute identified. The National AI Strategy 2026-2030 was launched in March 2026; the report read names no safety or testing body, and speakers called for AI safety rules and independent oversight as future needs.",
+      "summary": "No qualifying institute identified. The National AI Strategy 2026-2030 was launched in March 2026; its planned AI Strategy Implementation Office is to commission and oversee independent audits of AI systems. We found no task of testing advanced AI models in the strategy.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -46254,7 +46319,8 @@
       "source_ids": [
         "zw-un-ai-strategy-2026",
         "zw-businesstimes-2025",
-        "zw-newziana-charter-2026"
+        "zw-newziana-charter-2026",
+        "zw-ai-strategy-text-2026"
       ],
       "related_bodies": [
         {
@@ -46281,10 +46347,11 @@
         },
         {
           "name": "AI Strategy Implementation Office (Ministry of ICT)",
-          "role": "It is a planned office to oversee the rollout of the national AI strategy; establishment is not confirmed.",
+          "role": "It is a planned office to oversee the rollout of the national AI strategy, which also has it commission and oversee independent audits of AI systems; establishment is not confirmed.",
           "counts_as_aisi": false,
           "source_ids": [
-            "zw-businesstimes-2025"
+            "zw-businesstimes-2025",
+            "zw-ai-strategy-text-2026"
           ],
           "kind": "other",
           "id": "related_bodies-920e476ea45b5dc88b7165140d8efc30"
@@ -46319,7 +46386,18 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "closest_body": {
+        "name": "AI Strategy Implementation Office",
+        "stage": "planned",
+        "gap": "remit",
+        "note": "The national AI strategy for 2026 to 2030 has it commission and oversee independent audits of AI systems for bias, fairness and performance. It does not mention testing advanced AI models, and we have not found that the office was set up.",
+        "source_ids": [
+          "zw-ai-strategy-text-2026",
+          "zw-businesstimes-2025"
+        ],
+        "body_id": "related_bodies-920e476ea45b5dc88b7165140d8efc30"
+      }
     }
   ],
   "institutes": [
@@ -51729,7 +51807,7 @@
         {
           "id": "function_notes-97aaf682323457da9af8372d26591c1d",
           "code": "model_testing",
-          "text": "In BSI's project LLM-CyScore, the Bundesdruckerei and BSI develop AI safety benchmarks for public administration and apply them to current language models.",
+          "text": "In BSI's project LLM-CyScore, done as part of BSI's tasks in setting up the institute, the Bundesdruckerei and BSI develop AI safety benchmarks for public administration and apply them to current language models.",
           "source_ids": [
             "de-bsi-digest-2026-11"
           ]
@@ -52879,6 +52957,16 @@
           "text": "With Digital Norway, it offers a course on AI in public procurement.",
           "source_ids": [
             "no-digital-norway-ki-norge-2026"
+          ]
+        },
+        {
+          "id": "claims-cea4eac825ac50c598532c2091ee3b31",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "activity",
+          "text": "In a non-binding statement signed on 12 November 2026, the UK and Norwegian governments undertook to explore closer cooperation between it and the UK AI Security Institute, by sharing best practices on AI security, testing and evaluation.",
+          "source_ids": [
+            "gb-no-ai-statement-2026"
           ]
         }
       ]
@@ -78170,7 +78258,31 @@
         "sha256": "c281ef3bab3880769e8a18f8e1c900e77ba23f6c4e46cde4fb5bce9ed682022a",
         "text_sha256": "59e2aec68c3ff60c9d2bfc800e3b452cdf23db20d132875fd847b8d1d135af1c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Les grandes lignes de la stratégie nationale dédiée à l’IA pour la période 2026-2030 ont été présentées lors d’un Conseil ministériel",
+          "gloss": "The main lines of the national AI strategy for 2026-2030 were presented at a ministerial council",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TN"
+              },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TN"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ]
     },
     {
       "id": "jo-jordannews-2026",
@@ -78870,6 +78982,33 @@
                 "id": "related_bodies-4130419392c35d04ad9188e1a10a392d"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "claims",
+              {
+                "id": "claims-118693c8767352878970bc175cf13f76"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-3f6d0c1ab7e94d5f8a2c61e09b47d835"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-10-18"
@@ -79885,6 +80024,14 @@
                 "id": "related_bodies-e65dc17458fa5707a37b69926095cd86"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-10-17"
@@ -79902,6 +80049,14 @@
                 "id": "related_bodies-50857d7dc2f350648992a21a0fd76d9a"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-23"
@@ -80251,6 +80406,97 @@
                 "id": "related_bodies-a9d41d460c2353b89d3891f779f9e18a"
               },
               "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "These will drive applied research, develop best-practice standards, provide expert testing and evaluation facilities and serve as focal points for talent development and international collaboration.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-04a747e871c657129693f20e2267e512"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MU"
+              },
+              "closest_body",
+              "gap"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MU"
+              },
+              "closest_body",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "The country wishes to establish a network of AI Centres of Excellence (CoEs) as core pillars of the AI Technology Park and its innovation network.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MU"
+              },
+              "closest_body",
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MU"
+              },
+              "closest_body",
+              "stage"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-04a747e871c657129693f20e2267e512"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "Create specialised regional AI Centres of Excellence (CoEs) that will operate under aegis of the MITCI in priority areas such as health, financial services",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-04a747e871c657129693f20e2267e512"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MU"
+              },
+              "closest_body",
+              "note"
             ]
           ],
           "accessed": "2026-12-23"
@@ -80931,6 +81177,29 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "juridique et sécuritaire des solutions IA déployées en Côte d’Ivoire",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CI"
+              },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CI"
+              },
+              "check",
+              "governance_note"
+            ]
+          ],
+          "accessed": "2026-12-23",
+          "gloss": "legal and security [compliance] of AI solutions deployed in Côte d’Ivoire"
         }
       ]
     },
@@ -91328,7 +91597,7 @@
       "published": "2025-08",
       "accessed": "2026-10-17",
       "language": "en",
-      "access_note": "A source copy was read on 17 October 2026 for the attached excerpts. Earlier access limitations: Linked from the ministry's policy page (mocit.gov.np/category/240); text extracted locally. The PDF itself carries no approval date. On 19 October 2026 the linked Wayback capture of 4 October 2026 was checked against this URL, the document title and every bound quotation.",
+      "access_note": "A source copy was read on 17 October 2026 for the attached excerpts. Earlier access limitations: Linked from the ministry's policy page (mocit.gov.np/category/240); text extracted locally. The PDF itself carries no approval date. On 19 October 2026 the linked Wayback capture of 4 October 2026 was checked against this URL, the document title and every bound quotation. The action plan is a table whose columns run into each other in the text layer, so it is not quoted; row 3, on benchmarking and certifying AI systems, names the National AI Centre in the column for the responsible agency.",
       "excerpts": [
         {
           "text": "Test and ensure compliance with approved AI policies, laws, and standards.",
@@ -91416,6 +91685,22 @@
                 "id": "related_bodies-51c6b62b04725a1f874c5741512d8df9"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NP"
+              },
+              "closest_body",
+              "gap"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NP"
+              },
+              "closest_body",
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -92291,6 +92576,22 @@
                 "id": "related_bodies-51c6b62b04725a1f874c5741512d8df9"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NP"
+              },
+              "closest_body",
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NP"
+              },
+              "closest_body",
+              "stage"
             ]
           ],
           "accessed": "2026-12-23"
@@ -95714,6 +96015,22 @@
                 "id": "related_bodies-63b209a8cfd7509eafaeb4e3952e82d1"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZW"
+              },
+              "closest_body",
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZW"
+              },
+              "closest_body",
+              "stage"
             ]
           ]
         },
@@ -119176,7 +119493,7 @@
         }
       ],
       "origin": "GR",
-      "title_en": "Law 5321/2026, Articles 3–5 and 58",
+      "title_en": "Law 5321/2026, Articles 3–6, 11, 12 and 58",
       "snapshot": {
         "retrieved": "2026-10-17T14:26:26Z",
         "sha256": "f5d3ccb03a811b872a7babd4733c523a66e2635f6e05e36fa2f8e74e1dd8e73b",
@@ -131742,31 +132059,6 @@
           "accessed": "2026-10-21"
         },
         {
-          "text": "Agencija je pristojna za nadzor nad skladnostjo visokotveganih sistemov UI, urejenih z zakonodajo Unije iz oddelka A Priloge I Uredbe 2024/1689/EU, z zahtevami Uredbe 2024/1689/EU, nad skladnostjo visokotveganih sistemov UI iz 2. in 4. točke ter pod (a) in (d) 5. točke Priloge III",
-          "gloss": "The Agency is responsible for supervising the compliance of high-risk AI systems governed by the Union legislation in Section A of Annex I to Regulation 2024/1689/EU with the requirements of that Regulation, and the compliance of high-risk AI systems in points 2 and 4 and under (a) and (d) of point 5 of Annex III",
-          "accessed": "2026-12-23",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "claims",
-              {
-                "id": "claims-eeaee010f4d94825b45e3ae458699504"
-              },
-              "text"
-            ]
-          ],
-          "anchors": [
-            {
-              "text": "Agencija je pristojna za nadzor nad skladnostjo visokotveganih sistemov UI",
-              "kind": "heading",
-              "gloss": "The agency is responsible for supervising the compliance of high-risk AI systems"
-            }
-          ]
-        },
-        {
           "text": "Informacijski pooblaščenec je pristojen za nadzor nad določbami 5. člena Uredbe 2024/1689/EU in nad skladnostjo visokotveganih sistemov UI iz 1. in 3. ter 6. do 8. točke Priloge III Uredbe 2024/1689/EU z zahtevami Uredbe 2024/1689/EU.",
           "gloss": "The Information Commissioner is responsible for supervising the provisions of Article 5 of Regulation 2024/1689/EU and the compliance of high-risk AI systems in points 1, 3 and 6 to 8 of Annex III to Regulation 2024/1689/EU with the requirements of Regulation 2024/1689/EU.",
           "accessed": "2026-12-23",
@@ -131779,6 +132071,24 @@
               "claims",
               {
                 "id": "claims-465dd443f4a942b1989a2dcd813f69b6"
+              },
+              "text"
+            ]
+          ]
+        },
+        {
+          "text": "Agencija je pristojna za nadzor nad skladnostjo visokotveganih sistemov UI, urejenih z zakonodajo Unije iz oddelka A Priloge I Uredbe 2024/1689/EU, z zahtevami Uredbe 2024/1689/EU, nad skladnostjo visokotveganih sistemov UI iz 2. in 4. točke ter pod (a) in (d) 5. točke Priloge III",
+          "gloss": "The Agency is responsible for supervising the compliance of high-risk AI systems governed by the Union legislation in Section A of Annex I to Regulation 2024/1689/EU with the requirements of that Regulation, and the compliance of high-risk AI systems in points 2 and 4 and under (a) and (d) of point 5 of Annex III",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "claims",
+              {
+                "id": "claims-eeaee010f4d94825b45e3ae458699504"
               },
               "text"
             ]
@@ -140412,11 +140722,11 @@
       "publisher": "Gouvernement du Gabon",
       "type": "primary",
       "published": "2026-09-30",
-      "accessed": "2026-10-17",
+      "accessed": "2026-12-23",
       "archive_url": null,
       "language": "fr",
       "origin": "GA",
-      "access_note": "Substantive full indexed article retrieved in web search. Direct opening timed out and one text-only fallback failed; no complete response snapshot was obtained. On 24 October 2026 gouvernement.ga timed out again after 60 seconds, the text copy service returned HTTP 422 and the Wayback Machine holds no capture; no copy was saved.",
+      "access_note": "Earlier attempts to open the page failed (October 2026); it opened directly on 23 December 2026 and a copy was saved.",
       "title_en": "Digital technology: Gabon lays the foundations for its national artificial intelligence strategy",
       "excerpts": [
         {
@@ -179729,6 +180039,17 @@
                 "id": "np-no-nsm"
               },
               "cyber_agency"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "claims",
+              {
+                "id": "claims-cea4eac825ac50c598532c2091ee3b31"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-11-13"
@@ -261005,6 +261326,14 @@
                 "id": "related_bodies-17fe6359af89519b9ba193de6ec583b5"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "closest_body",
+              "note"
             ]
           ],
           "accessed": "2026-12-23"
@@ -261023,6 +261352,14 @@
                 "id": "related_bodies-17fe6359af89519b9ba193de6ec583b5"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "closest_body",
+              "note"
             ]
           ],
           "accessed": "2026-12-23"
@@ -263990,6 +264327,46 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "Commission and oversee independent audits of AI systems for bias, fairness, and performance.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZW"
+              },
+              "closest_body",
+              "gap"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZW"
+              },
+              "closest_body",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZW"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-920e476ea45b5dc88b7165140d8efc30"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "snapshot": {
@@ -266615,6 +266992,22 @@
                 "id": "related_bodies-b455e86a7a5359e6a101be7ebc7990fc"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MD"
+              },
+              "closest_body",
+              "gap"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MD"
+              },
+              "closest_body",
+              "note"
             ]
           ],
           "accessed": "2026-12-23"
@@ -266632,6 +267025,14 @@
               {
                 "id": "related_bodies-b455e86a7a5359e6a101be7ebc7990fc"
               },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MD"
+              },
+              "closest_body",
               "name"
             ]
           ],
@@ -266651,6 +267052,21 @@
                 "id": "related_bodies-b455e86a7a5359e6a101be7ebc7990fc"
               },
               "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "în anul 2023 a fost înființată Agenția pentru Securitate Cibernetică (ASC)",
+          "gloss": "the Cybersecurity Agency (ASC) was set up in 2023",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MD"
+              },
+              "closest_body",
+              "stage"
             ]
           ],
           "accessed": "2026-12-23"
