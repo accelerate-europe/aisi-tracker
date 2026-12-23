@@ -153,6 +153,12 @@ def test_a_function_note_needs_a_known_code_its_own_id_and_an_excerpt(lined):
     assert any("one note at most" in e for e in row_checks.check_lines(lined))
     lined["institutes"][0]["function_notes"] = [note | {"code": "other", "id": "sandbox-" + "6" * 32}]
     assert [part in " ".join(row_checks.check_lines(lined)) for part in ("must have the id", "function of the vocabulary")] == [True, True]
+    # A note that stands for "none found" cannot stand beside access on record.
+    lined["dataset"]["vocabularies"]["function"] = {"model_testing": {}}
+    lined["institutes"][0]["function_notes"] = [note | {"code": "model_testing", "tells_access": True}]
+    for access, refused in (({"value": "none_found"}, False), ({"developer_agreements": [{"provides": "evaluation"}]}, False), ({"legal_power": {"act": "A"}}, True)):
+        lined["institutes"][0]["model_access"] = access
+        assert any("tells_access" in e for e in row_checks.check_lines(lined)) is refused
 
 
 def test_actor_once():

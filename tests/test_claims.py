@@ -528,3 +528,18 @@ def test_an_entrys_own_date_comes_before_its_sources():
     """An act that a later report tells is dated by the act (hub, 22 Dec 2026)."""
     institute = {"claims": [{"id": "entry", "kind": "function", "code": "convening", "basis": "mandate", "date": "2025-06-27"}, {"id": "undated", "kind": "function", "code": "convening", "basis": "mandate"}]}
     assert claim_checks.agreement_days(institute, lambda *field: set()) == {"entry": "2025-06-27"}
+
+
+def test_a_function_is_proposed_only_where_every_assigning_claim_is():
+    code = next(iter(VOCABULARY))
+    def claim(cid, basis="mandate", **more):
+        return {"id": cid, "kind": "function", "code": code, "basis": basis, **more}
+    def row(*claims):
+        days = {c["id"]: {"published": f"2026-0{n + 1}-01"} for n, c in enumerate(claims)}
+        return next(r for r in claim_checks.function_rows({"claims": list(claims)}, {"function": VOCABULARY}, days) if r["code"] == code)
+    draft, law, work = claim("draft", proposed=True), claim("law"), claim("work", "activity")
+    assert (row(draft)["value"], row(draft)["proposed"], row(draft)["assigned"]) == ("mandate", True, "2026-01-01")
+    mixed = row(draft, law)
+    assert "proposed" not in mixed and mixed["assigned"] == "2026-02-01" and mixed["lead"] == "law"  # the text in force dates and leads it
+    assert row(draft, work)["value"] == "both" and row(draft, work)["proposed"]
+    assert "proposed" not in row(work)

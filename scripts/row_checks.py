@@ -133,6 +133,10 @@ def check_lines(d: dict) -> list[str]:
         lines = [(f, institute[f]) for f in INSTITUTE_LINES if f in institute] + lists
         errors += [f"{iid}: {f} {line['id']} must have the id {f}-<32 hex>" for f, line in lists if not line["id"].startswith(f + "-")]
         noted = [line["code"] for line in institute.get("function_notes", [])]
+        access = institute.get("model_access", {})
+        on_record = access.get("access_events") or access.get("legal_power") or any(x["provides"] == "access" for x in access.get("developer_agreements", []))
+        errors += [f"{iid}: function_notes {line['code']}: tells_access stands only on model_testing, with no access on record"
+                   for line in institute.get("function_notes", []) if line.get("tells_access") and (on_record or line["code"] != "model_testing")]
         errors += [f"{iid}: function_notes {code}: one note at most, on a function of the vocabulary"
                    for code in sorted(set(noted)) if noted.count(code) > 1 or code not in d["dataset"].get("vocabularies", {}).get("function", {})]
         errors += [f"{iid}: {f}: {line['text']!r} {LINE_RULE}" for f, line in lines if not line_text(line["text"])]

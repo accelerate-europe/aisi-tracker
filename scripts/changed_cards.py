@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["playwright==1.63.0"]
 # ///
-"""Print what a reader sees of the records a commit changed: card (or map record panel), table rows and News items.
+"""Print what a reader sees of the records a commit changed: card (or, for a state without one, its own page), table rows and News items.
 
   uv run --locked scripts/changed_cards.py --dist DIR [--base origin/next] [--head REF] [--out FILE]
 
@@ -25,12 +25,12 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 if __package__:
-    from .agent_files import api_root
+    from .agent_files import api_root, state_page
     from .browser_lock import browser_slot
     from .release_scope import compare, git, resolve_base
     from .sweep_page import NOT_RUN, OPEN_ALL, QuietHandler
 else:
-    from agent_files import api_root
+    from agent_files import api_root, state_page
     from browser_lock import browser_slot
     from release_scope import compare, git, resolve_base
     from sweep_page import NOT_RUN, OPEN_ALL, QuietHandler
@@ -110,11 +110,11 @@ READ = """async records => {
     .map(el => el.dataset.j))];
   const blocks = [], byRecord = {}, seen = new Set();
   function add(section, id, text) {
-    // Only a card or a map record panel counts as found: a table row alone is not the record.
+    // Only a card counts as found: a table row alone is not the record.
     if (text.trim()) {
       blocks.push(section + ' [' + id + ']\\n' + text.trim());
       (byRecord[id] ||= []).push(text.trim());
-      if (section === 'Card' || section === 'Map record') seen.add(id);
+      if (section === 'Card') seen.add(id);
     }
   }
   const markers = ['data-j', 'data-state', 'data-institute', 'data-pick', 'data-id'];
@@ -122,19 +122,6 @@ READ = """async records => {
   for (const id of order.filter(id => records[id])) {
     const record = records[id], ids = new Set([id, ...record.institutes]);
     const card = [...document.querySelectorAll('.card[data-j]')].find(el => el.dataset.j === id);
-    if (!card) {
-      // A state without a card shows its map record panel: open it as a reader does, through Find a state.
-      const search = document.querySelector('#map-search'), panel = document.querySelector('#record');
-      for (const name of record.names) {  // old and new names: a renamed state is found by its current one
-        search.value = name;
-        search.dispatchEvent(new Event('input'));
-        [...document.querySelectorAll('#map-search-list li')]
-          .find(li => li.querySelector('.sname')?.innerText === name)?.click();
-        await pause();
-        if (panel.dataset.j === id && !panel.hidden) break;
-      }
-      if (panel.dataset.j === id && !panel.hidden) add('Map record', id, panel.innerText);
-    }
     if (card) {
       location.hash = card.id;
       await pause();
@@ -170,6 +157,29 @@ READ = """async records => {
     missing: Object.keys(records).filter(id => !seen.has(id))};
 }""".replace("OPEN_ALL", OPEN_ALL)
 
+READ_PAGE = """async () => {
+  const main = document.querySelector('main');
+  // Toggle events fill lazy quote bodies before their text is read; a fold may hold another.
+  for (let n = 0; n < 6 && main.querySelector('details:not([open])'); n++) {
+    main.querySelectorAll('details:not([open])').forEach(fold => { fold.open = true; });
+    await new Promise(resolve => requestAnimationFrame(resolve));
+  }
+  return main.innerText.trim();
+}"""
+
+
+def read_state_pages(page, site: str, dist: Path, result: dict) -> None:
+    """Add the own page of each state without a card to the reading; a state without a page either stays missing."""
+    for identity in list(result["missing"]):
+        path = state_page(identity)
+        if not (dist / path).is_file():
+            continue
+        page.goto(site + path, wait_until="networkidle")
+        text = page.evaluate(READ_PAGE)
+        result["text"] += ("\n" if result["text"] else "") + f"State page [{identity}]\n{text}\n"
+        result["by_record"].setdefault(identity, []).append(text)
+        result["missing"].remove(identity)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -204,9 +214,11 @@ def main():
                     env={**os.environ, "DBUS_SESSION_BUS_ADDRESS": "disabled:"})
                 try:
                     page = browser.new_page(viewport={"width": 1440, "height": 900}, color_scheme="light", locale="en-GB")
-                    page.goto(f"http://127.0.0.1:{server.server_address[1]}/", wait_until="networkidle")
+                    site = f"http://127.0.0.1:{server.server_address[1]}/"
+                    page.goto(site, wait_until="networkidle")
                     page.add_style_tag(content="*, *::before, *::after { content-visibility: visible !important; }")
                     result = page.evaluate(READ, records)
+                    read_state_pages(page, site, args.dist, result)
                 finally:
                     browser.close()
             finally:
@@ -222,7 +234,7 @@ def main():
     if args.out:
         args.out.write_text(text, encoding="utf-8")
     if result["missing"]:
-        print("No card or map record found: " + ", ".join(result["missing"]), file=sys.stderr)
+        print("No card or state page found: " + ", ".join(result["missing"]), file=sys.stderr)
     return 0
 
 

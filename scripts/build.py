@@ -890,14 +890,14 @@ def tables(d: dict) -> dict[str, list[dict]]:
         for group in [next((g for g in i["national_partners"].get("groups", []) if e["id"] in g["entry_ids"]), {})]]
     functions = [{
         "id": row["code"], "institute_id": i["id"], "code": row["code"], "value": row["value"], "claim_ids": join(row["claim_ids"]),
-        "since": row.get("since"), "newest": row.get("newest"), "assigned": row.get("assigned"), "lead": row.get("lead"),
+        "since": row.get("since"), "newest": row.get("newest"), "assigned": row.get("assigned"), "lead": row.get("lead"), "proposed": val(row.get("proposed")),
     } for i in d["institutes"] for row in i.get("functions", [])]
     claim_owners = [(j["id"], "", j) for j in d["jurisdictions"]] + [(i["jurisdiction_id"], i["id"], i) for i in d["institutes"]]
     claims = [{
         "id": c["id"], "jurisdiction_id": jid, "institute_id": iid, "kind": c["kind"], "code": c.get("code", ""), "basis": c.get("basis", ""),
         "body_id": c.get("body_id", ""), "lead": val(c.get("lead")), "text": c["text"], "act": c.get("act", ""), "date": c.get("date", ""),
         "source_ids": join(c["source_ids"]), "source_urls": links(c["source_ids"]),
-        "reread_state": c.get("reread", {}).get("state", ""), "last_found": c.get("reread", {}).get("last_found", ""),
+        "reread_state": c.get("reread", {}).get("state", ""), "last_found": c.get("reread", {}).get("last_found", ""), "proposed": val(c.get("proposed")),
     } for jid, iid, record in claim_owners for c in record.get("claims", [])]
     src = [{
         "id": s["id"], "url": s["url"], "title": s["title"], "title_en": s.get("title_en", ""), "publisher": s["publisher"], "type": s["type"],
@@ -1118,8 +1118,8 @@ EMPTY_COLUMNS = {
     "exchange_rates": ["id", "currency", "units_per_eur", "eur_per_unit", "basis", "period_start", "period_end", "source_ids", "source_urls", "source_accessed"],
     "timeline": ["id", "jurisdiction_id", "event_id", "date", "event", "instrument", "description", "short", "withdraws", "source_ids", "source_urls"],
     "national_partners": ["id", "institute_id", "name", "name_en", "acronym", "what", "relation", "cyber_agency", "how", "role", "how_generic", "group_id", "group_how", "source_ids", "source_urls"],
-    "functions": ["id", "institute_id", "code", "value", "claim_ids", "since", "newest", "assigned", "lead"],
-    "claims": ["id", "jurisdiction_id", "institute_id", "kind", "code", "basis", "body_id", "lead", "text", "act", "date", "source_ids", "source_urls", "reread_state", "last_found"],
+    "functions": ["id", "institute_id", "code", "value", "claim_ids", "since", "newest", "assigned", "lead", "proposed"],
+    "claims": ["id", "jurisdiction_id", "institute_id", "kind", "code", "basis", "body_id", "lead", "text", "act", "date", "source_ids", "source_urls", "reread_state", "last_found", "proposed"],
     "agreements": ["id", "institute_id", "counterparty", "counterparty_type", "state", "participation", "date", "scope", "source_ids", "source_urls"],
     "events": ["id", "jurisdiction_id", "jurisdiction", "institute_id", "institute", "type", "news_kind", "date", "description", "short", "news", "origin_kind", "origin_id", "source_pointer", "withdraws", "scheduled", "source_ids", "source_urls"],
     "news": ["date", "jurisdiction", "institute", "news_kind", "headline", "source_urls", "id"],

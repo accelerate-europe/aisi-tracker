@@ -120,6 +120,13 @@ For the state page's table of who does what (1.7.0, provisional), one line each:
 - `cells[].bodies[].member_id`: the same body in the institute's `national_partners`, where it is a member of the institute's network.
 - `national_framework[].opening`: the line opens the table as text; on the EU's record, on every member state's page.
 - `related_bodies[].setup_kind`, `institutes[].host_kind`: the body, or the institute's host, is a research institute or an AI supervisor.
+
+Optional fields added in 1.7.0, each absent where it does not apply:
+
+- `claims[].proposed`: the text that gives the task is a draft or a proposal. `institutes[].functions[].proposed` is generated, and true only where every assigning claim is proposed; `value` stays `mandate` or `both`, so older readers keep working.
+- `model_access.access_events[].said_by`: who said it, where the access rests on a statement alone.
+- `function_notes[].tells_access`: the note says what is known of the institute's access, and stands in place of the page's fixed sentence that none was found.
+- `jurisdictions[].former_names`: names the state had before, found by every search on the site; the record's id and address do not change.
 - `date` on an institute's function claim, where the act its text reports is older than its source: the entry's date in place of the source's, with its own excerpt.
 - `lead` on an institute's function claim, at most one per function: the example the state's page shows first.
 
