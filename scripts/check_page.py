@@ -3863,7 +3863,8 @@ def expected_access_note(institute: dict, data: dict, group: str) -> tuple[str, 
             mou = re.search("memorandum of understanding", agreement["scope"], re.I)
             parts.append((agreement["counterparty"], f"{'MOU, ' if mou else ''}{'pledged, ' if agreement.get('state') == 'pledged' else ''}{expected_date(agreement['date'][:7])}"))
             cites.append(set(item["citations"]["agreement_id"]) | set(agreement["citations"]["counterparty"]) | set(agreement["citations"]["date"]) | (set(agreement["citations"]["scope"]) if mou else set()))
-        if len(parts) > 1 and len({said for _, said in parts}) == 1:  # what all of them share stands once
+        if len(parts) > 1 and len({said for _, said in parts}) == 1:  # what all of them share stands once, their citations too
+            cites = cites[-1:] if all(c == cites[0] for c in cites) else cites
             return ", ".join(name for name, _ in parts) + f" ({'both' if len(parts) == 2 else 'all'} {parts[0][1]})", cites
         return ", ".join(f"{name} ({said})" for name, said in parts), cites
     testing, labels = institute["testing_capacity"], data["dataset"]["vocabularies"]["testing_capacity"]

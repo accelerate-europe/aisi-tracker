@@ -3890,14 +3890,17 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         lawBox.appendChild(help ? term(law, help, "provision val") : document.createTextNode(law)); lawBox.appendChild(cite(fieldCitations(lp, ["provision", "conditions"]))); f.appendChild(lawBox);
       } else {
         f.appendChild(joined(agreedOn(i, group === "agreed" ? "access" : "evaluation").map(function (da) {
-          return { terms: da, on: i.agreements.filter(function (x) { return x.id === da.agreement_id; })[0] };
+          var on = i.agreements.filter(function (x) { return x.id === da.agreement_id; })[0], mou = /memorandum of understanding/i.test(on.scope);
+          return { on: on, mou: mou, cites: fieldCitations(da, ["agreement_id"]).concat(fieldCitations(on, ["counterparty", "date"].concat(mou ? ["scope"] : []))) };
         }).filter(function (x) { return pledged == null || (x.on.state === "pledged") === pledged; }).map(function (x, n, all) {
           // What every one of them shares stands once, after the last ("both Aug 2024", "both MOU, Apr 2026").
-          var shared = all.length > 1 && all.every(function (y) { return /memorandum of understanding/i.test(y.on.scope) === /memorandum of understanding/i.test(x.on.scope) && y.on.state === x.on.state && y.on.date.slice(0, 7) === x.on.date.slice(0, 7); });
-          var ag = x.on, mou = /memorandum of understanding/i.test(ag.scope), box = el("span");
+          var shared = all.length > 1 && all.every(function (y) { return y.mou === x.mou && y.on.state === x.on.state && y.on.date.slice(0, 7) === x.on.date.slice(0, 7); });
+          var sources = function (y) { return y.cites.filter(function (id, k) { return y.cites.indexOf(id) === k; }).sort().join(" "); };
+          var once = shared && n < all.length - 1 && all.every(function (y) { return sources(y) === sources(x); }); // so do their citations, where they are the same
+          var ag = x.on, mou = x.mou, box = el("span");
           box.appendChild(document.createTextNode(ag.counterparty + (shared && n < all.length - 1 ? "" : " (" + (!shared ? "" : all.length === 2 ? "both " : "all ")))); if (mou && (!shared || n === all.length - 1)) { box.appendChild(term("MOU", MOU)); box.appendChild(document.createTextNode(", ")); }
           if (!shared || n === all.length - 1) box.appendChild(document.createTextNode((ag.state === "pledged" && !(inSentence && group === "agreed") ? "pledged, " : "") + fmtDate(ag.date.slice(0, 7)) + ")"));
-          box.appendChild(cite(fieldCitations(x.terms, ["agreement_id"]).concat(fieldCitations(ag, ["counterparty", "date"].concat(mou ? ["scope"] : []))))); return box;
+          if (!once) box.appendChild(cite(x.cites)); return box;
         }), inSentence));
       }
       return f;
