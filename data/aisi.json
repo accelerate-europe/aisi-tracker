@@ -12228,9 +12228,16 @@
                 "name_en": "Data Protection Ombudsman",
                 "basis": "activity",
                 "note": "Its guidance tells organisations developing or deploying AI systems to assess the risks to individuals before they start processing personal data."
+              },
+              {
+                "id": "bodies-1f940d640b2658a99594cae29981d757",
+                "name": "Digi- ja väestötietovirasto",
+                "name_en": "Digital and Population Data Services Agency",
+                "website": "https://dvv.fi/",
+                "basis": "activity",
+                "note": "Its June 2023 guide to safe AI development, on a page it updated in December 2024, is meant above all for those who lead, build or buy AI projects."
               }
             ],
-            "note": "The Digital and Population Data Services Agency's guide to safe AI is not listed because it dates from June 2023, more than three years ago.",
             "source_ids": [
               "fi-traficom-ai-agents-2026",
               "fi-dpo-ai-guidance",
@@ -21054,9 +21061,15 @@
           },
           {
             "code": "policy_advice",
-            "bodies": [],
-            "note": "The National AI Council is not listed because it sets strategic direction, nor is the Advisory Council on the Ethical Use of AI and Data, because its published membership is for the term 2022-2025.",
-            "searched": "The digital ministry's answers in parliament, the privacy commission's page on AI governance and the reports on AI by the Singapore Academy of Law's Law Reform Committee; searches for a body that advises the government on AI.",
+            "bodies": [
+              {
+                "id": "bodies-8373ee52305a5609b82d42bc25593fad",
+                "name": "Advisory Council on the Ethical Use of AI and Data",
+                "basis": "mandate",
+                "note": "It was set up in 2018 to advise the government on ethical and policy issues of data-driven technologies in the private sector; the published term of its members is 2022-2025, and no renewal was found."
+              }
+            ],
+            "note": "The National AI Council is not listed because it sets strategic direction.",
             "source_ids": [
               "sg-mddi-pq-access-2026",
               "sg-pdpc-ai-governance"
@@ -35786,9 +35799,14 @@
           },
           {
             "code": "sandbox",
-            "bodies": [],
-            "note": "The Legislation Lab, set up by a Cabinet resolution of 2019 to handle provisional licences, is not listed because no recent sign of its work on AI was found.",
-            "searched": "The Cabinet resolution of 2019 on the Legislation Lab, the government portal's page on regulatory sandboxes and news of licences; searches for a sandbox for AI at work today.",
+            "bodies": [
+              {
+                "id": "bodies-7a99c8aace0b56d49f762222108678f4",
+                "name": "Legislation Lab",
+                "basis": "mandate",
+                "note": "A Cabinet resolution of 2019 tasks it with handling provisional licences for projects that use new technologies or AI and are not yet covered by law; no recent sign of its work on AI was found."
+              }
+            ],
             "source_ids": [
               "ae-cabinet-resolution-14-2019"
             ]
@@ -217374,6 +217392,7 @@
       "excerpts": [
         {
           "text": "The Advisory Council members for the term 2022-2025 are:",
+          "accessed": "2026-12-22",
           "supports": [
             [
               "jurisdictions",
@@ -217385,10 +217404,57 @@
               {
                 "code": "policy_advice"
               },
+              "bodies",
+              {
+                "id": "bodies-8373ee52305a5609b82d42bc25593fad"
+              },
               "note"
             ]
+          ]
+        },
+        {
+          "text": "advising the Government on ethical, policy and governance issues arising from the use of data-driven technologies in the private sector",
+          "accessed": "2026-12-23",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "The Advisory Council on the Ethical Use of AI & Data was first established in 2018 for the purpose of"
+            }
           ],
-          "accessed": "2026-12-22"
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-8373ee52305a5609b82d42bc25593fad"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-8373ee52305a5609b82d42bc25593fad"
+              },
+              "note"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -240784,6 +240850,7 @@
         {
           "text": "Turvallisen tekoälykehittämisen oppaassa tuodaan kattavasti esiin tekoälyjärjestelmien toteutukseen liittyviä haasteita, jotka voivat vaarantaa kansalaisten tai käyttäjien turvallisuuden tai perusoikeudet.",
           "gloss": "The guide to safe AI development sets out comprehensively the challenges in building AI systems that can endanger the safety or fundamental rights of citizens or users.",
+          "accessed": "2026-12-22",
           "supports": [
             [
               "jurisdictions",
@@ -240795,14 +240862,18 @@
               {
                 "code": "standards_guidance"
               },
-              "note"
+              "bodies",
+              {
+                "id": "bodies-1f940d640b2658a99594cae29981d757"
+              },
+              "name"
             ]
-          ],
-          "accessed": "2026-12-22"
+          ]
         },
         {
           "text": "Opas on julkaistu 6/2023.",
           "gloss": "The guide was published in June 2023.",
+          "accessed": "2026-12-22",
           "supports": [
             [
               "jurisdictions",
@@ -240814,10 +240885,75 @@
               {
                 "code": "standards_guidance"
               },
+              "bodies",
+              {
+                "id": "bodies-1f940d640b2658a99594cae29981d757"
+              },
               "note"
             ]
-          ],
-          "accessed": "2026-12-22"
+          ]
+        },
+        {
+          "text": "Opas on tarkoitettu kaikille tekoälystä kiinnostuneille, mutta erityisesti tekoälyhankkeiden vastuuhenkilöille, toteuttajille ja hankinnoista vastaaville.",
+          "gloss": "The guide is meant for everyone interested in AI, but especially for those who are responsible for AI projects, carry them out or are in charge of procurement.",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-1f940d640b2658a99594cae29981d757"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-1f940d640b2658a99594cae29981d757"
+              },
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "Päivitetty: 18.12.2024",
+          "gloss": "Updated: 18 December 2024",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-1f940d640b2658a99594cae29981d757"
+              },
+              "note"
+            ]
+          ]
         }
       ]
     },
@@ -246183,20 +246319,6 @@
       "excerpts": [
         {
           "text": "Any project that is applied with modern technologies of a future character or using artificial intelligence tools, and for which there is no organized legislation in the state.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ]
-          ],
           "accessed": "2026-12-22",
           "anchors": [
             {
@@ -246207,10 +246329,7 @@
               "kind": "definition",
               "text": "Laboratory established under this Resolution to exercise the functions specified therein."
             }
-          ]
-        },
-        {
-          "text": "Applications for provisional licensing of innovative projects shall be submitted to the Legislation Lab in accordance with the mechanisms it specifies.",
+          ],
           "supports": [
             [
               "jurisdictions",
@@ -246222,10 +246341,51 @@
               {
                 "code": "sandbox"
               },
+              "bodies",
+              {
+                "id": "bodies-7a99c8aace0b56d49f762222108678f4"
+              },
               "note"
             ]
-          ],
-          "accessed": "2026-12-22"
+          ]
+        },
+        {
+          "text": "Applications for provisional licensing of innovative projects shall be submitted to the Legislation Lab in accordance with the mechanisms it specifies.",
+          "accessed": "2026-12-22",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-7a99c8aace0b56d49f762222108678f4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-7a99c8aace0b56d49f762222108678f4"
+              },
+              "note"
+            ]
+          ]
         }
       ],
       "snapshot": {
