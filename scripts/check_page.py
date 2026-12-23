@@ -11339,7 +11339,7 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
         errors.append(f"funding chart heading must name the reference year {year}")
     scope = " ".join(n.get_text(" ", strip=True) for n in soup.select("#fund-chart-h, #fund-how")).lower()
     if scope.count("established institutes") != 1 or "planned" not in scope or "proposed" not in scope:
-        errors.append("funding scope must say once that established institutes are compared and planned and proposed ones remain in their records")
+        errors.append("funding scope must say once that established institutes are compared and planned and proposed ones are on their state pages")
     if soup.select_one("#fund-rows .fund-block, #fund-rows [data-band]"):
         errors.append("funding charts must rank figures without status bands")
     if soup.select_one("#fund-rows .sw, #fund-rows .fund-status"):
@@ -15780,7 +15780,7 @@ def pending_names(record: dict, bodies: list[dict]) -> tuple[str, list[str]]:
 
 
 def who_table_faults(soup, record: dict, institute: dict | None, office: dict | None, vocab: dict) -> list[str]:
-    """Who does what (state pages; owner, 22 Dec 2026): on every page whose state's bodies were searched, and on no other, one table with a row for each
+    """Who does AISI work (state pages; owner, 22 Dec 2026): on every page whose state's bodies were searched, and on no other, one table with a row for each
     searched function in the vocabulary's order. Read from the record alone: every body stands in its row once, in full, with its status
     mark and word, its site, its sentence, sources and quotation; a sector regulator stands apart under its label, a law not yet passed reads
     "Pending law", and where nobody is named the cell says so and what was read. The institute's word leads to its evidence on the page, the
@@ -16430,8 +16430,9 @@ def closest_body_faults(soup, group, closest: dict, said: bool, dataset: dict, t
         errors.append("the closest body's reason does not follow its recorded gap")
     elif reason:
         tested["reason"] += 1
-        if CLOSEST_GAPS[closest["gap"]] not in plain_text(reason):
-            errors.append(f"the closest body's reason does not say {CLOSEST_GAPS[closest['gap']]!r}")
+        says = CLOSEST_GAPS[closest["gap"], closest.get("stage") in ("planned", "proposed")]
+        if says not in plain_text(reason):
+            errors.append(f"the closest body's reason does not say {says!r}")
         if {a["data-source-id"] for a in reason.select("a.cn")} != set(citation_fields(closest, ["gap"])):
             errors.append("the closest body's reason does not cite the sources of its gap")
     if said:
@@ -16491,7 +16492,10 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
     return errors
 
 
-CLOSEST_GAPS = {"designation": "we found no government text that designates it or gives it the task", "remit": "A government text names it but gives it no qualifying role"}
+CLOSEST_GAPS = {  # by gap, and whether the body is still planned or proposed
+    ("designation", False): "Published sources describe qualifying work, but we found no government text that designates it or gives it the task",
+    ("designation", True): "Published sources describe planned testing work, but we found no government text that designates the body or gives it the task",
+    **{("remit", ahead): "A government text names it but gives it no qualifying role" for ahead in (False, True)}}
 
 
 STATE_CASES = (*STATE_RECORD_CASES, *STATE_INSTITUTE_CASES, *STATE_BODY_CASES, *STATE_QUOTE_CASES, *STATE_FUNDING_CASES, *STATE_NAME_CASES)

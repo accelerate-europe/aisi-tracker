@@ -85,7 +85,7 @@ def render_records(data):
     start = source.index("      var gap = j.status_since ? inst.display.intervals.status_since", source.index("  function instituteCard("))
     status = source[start:source.index("\n      };", start)]  # the Status step's two statements
     reasons = source.index("  var CLOSEST_REASON =")
-    words += source[reasons:source.index("};\n", reasons) + 3]
+    words += source[reasons:source.index("  // One evidence renderer", reasons)]
     script = DOM + words + helpers + join + bodies + "\nconst data=" + json.dumps(data) + ";\n" + """
 const m=data.dataset,I=Object.fromEntries(data.institutes.map(i=>[i.id,i]));
 const records=data.jurisdictions.map(j=>{

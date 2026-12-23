@@ -63,7 +63,7 @@ STATE_STYLE = """
 @media (width <= 640px) {
   .state-page .card .row:has(> .v > ul) { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-1); } /* a list takes the full width under its label */
 }
-/* Who does what (owner, 22 Dec 2026): a table on wide screens, with the institute's column on a light ground; on phones each function is a block with its columns' names. */
+/* Who does AISI work (owner, 22 Dec 2026): a table on wide screens, with the institute's column on a light ground; on phones each function is a block with its columns' names. */
 .state-page .who-sub { font: var(--type-body); color: var(--muted); margin: calc(-1 * var(--sp-2)) 0 var(--sp-4); }
 .state-page .who-legend { color: var(--muted); } .state-page .who-legend > span { margin-inline-end: var(--sp-2); }
 .state-page main > .measure > .state-section:is(#coverage, #setups), .state-page .state-section > .state-part:has(> .who-box, > .who-table), .state-page .state-part > .who-box { max-width: none; } /* a table of several bodies takes the page's width; the text around it keeps the one edge */

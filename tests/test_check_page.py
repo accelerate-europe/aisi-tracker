@@ -619,7 +619,7 @@ def funding_rows_case():
         entries = [f'<span class="fund-name" data-institute="{iid}" data-j="{iid.upper()}"><a href="{check_page.state_href(iid.upper())}">{names[iid]}</a></span>' for iid in ids]
         return '<div class="fund-missing-line inline-links">Not published: ' + ", ".join(entries) + '</div>'
 
-    html = ('<p id="fund-chart-h">Established institutes only; planned and proposed ones remain in their records. Reference year 2026</p><div id="fund-rows">'
+    html = ('<p id="fund-chart-h">Established institutes only; planned and proposed ones are on their state pages. Reference year 2026</p><div id="fund-rows">'
             '<div class="fund-list" data-kind="budget"><div class="fund-budget-head"><h3>Budget</h3></div><ul class="fund-chart-rows"></ul>'
             '<div class="fund-other"></div>' + missing_line(("xx", "yy")) + '</div>'
             '<div class="fund-list" data-kind="staff"><div class="fund-staff-head"><h3>Staff</h3></div><ul class="fund-chart-rows">'
