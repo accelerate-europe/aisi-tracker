@@ -7955,7 +7955,7 @@
                 "note": "Each is responsible for checking compliance with the AI Act's bans in its assigned areas, under a government assignment that runs until 1 September 2027."
               }
             ],
-            "note": "The Medical Products Agency is not listed because the high-risk AI rules it is to supervise for medical devices apply only from 2 August 2028.",
+            "note": "The Medical Products Agency is not listed because its assignment runs only until 1 September 2027, before the high-risk AI rules it is to supervise for medical devices apply, on 2 August 2028.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "se-ai-act-assignment-extended-2026",
@@ -11072,7 +11072,7 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-eb4847beae095e15994e517c89757ed3",
-          "designation_note": "by its own account, high-risk AI in areas such as law enforcement; under the draft law, also education, employment and bans"
+          "designation_note": "by its own account, high-risk AI in areas such as law enforcement; under the draft law, also education, employment and the AI Act's bans"
         },
         {
           "name": "KI-Marktüberwachungsbehörde",
@@ -11362,7 +11362,7 @@
             ],
             "places": [
               "the federal statute database",
-              "Parliament's site",
+              "the parliament's site",
               "the Federal Chancellery's and RTR's sites",
               "web search"
             ],
@@ -17399,7 +17399,7 @@
           "basis": "mandate",
           "body_id": "related_bodies-22ce43cad11a5215b57cf4f76c7cd5bc",
           "lead": true,
-          "text": "As support for complying with the EU AI Act, the national AI strategy to 2032 has the lab offer \"pre-assessment testing of high-risk AI systems and general-purpose AI models\".",
+          "text": "As support for complying with the EU AI Act, the national AI strategy to 2032 has the lab offer \"pre-assessment testing of high-risk AI systems and general-purpose AI models\"; the strategy does not say that the lab would test for risks such as misuse.",
           "source_ids": [
             "cy-ai-strategy-2032-adopted"
           ]
@@ -21070,7 +21070,7 @@
                 "id": "bodies-8373ee52305a5609b82d42bc25593fad",
                 "name": "Advisory Council on the Ethical Use of AI and Data",
                 "basis": "mandate",
-                "note": "It was set up in 2018 to advise the government on ethical and policy issues of data-driven technologies in the private sector, and its last published term ended in 2025."
+                "note": "It was set up in 2018 to advise the government on ethical and policy issues of data-driven technologies in the private sector; its last published term ended in 2025, and we found no later term."
               }
             ],
             "note": "The National AI Council is not listed because it sets the strategic direction rather than advising the government.",
@@ -27875,7 +27875,7 @@
       "name": "Kazakhstan",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The Kazakhstan AI Safety Institute described advanced-AI safety research on its website, which is now offline, but no government designation of it was found; AI-system audits are left to independent auditors. A decree of 18 December 2026 on cybersecurity orders the Government to set up a cyber range (a closed environment for security tests) for validating and certifying AI models and AI protection tools; it names no body to run it.",
+      "summary": "No qualifying institute identified. The Kazakhstan AI Safety Institute described advanced-AI safety research on its website, which is now offline and is the only source for this work. We found no government designation of it and could not confirm that it still operates. AI-system audits are left to independent auditors. A decree of 18 December 2026 on cybersecurity orders the Government to set up a cyber range (a closed environment for security tests) for validating and certifying AI models and AI protection tools; it names no body to run it.",
       "related_bodies": [
         {
           "name": "Department of Artificial Intelligence and Data Management, Ministry of AI and Digital Development",
@@ -28126,10 +28126,9 @@
           "code": "research",
           "basis": "mandate",
           "body_id": "related_bodies-a49acea8ed815892870f572bf579dca7",
-          "text": "On its website, last archived on 8 June 2026 before its domain expired on 1 October 2026, it said it investigates how neural representations emerge and interact, applying techniques such as \"activation steering, adversarial robustness analysis, and mechanistic interpretability\".",
+          "text": "On its website, last archived on 8 June 2026, it said it investigates how neural representations emerge and interact, applying techniques such as \"activation steering, adversarial robustness analysis, and mechanistic interpretability\".",
           "source_ids": [
-            "kz-kaisi",
-            "kz-kaisi-rdap-2026"
+            "kz-kaisi"
           ]
         }
       ]
@@ -35576,7 +35575,7 @@
         },
         {
           "name": "Artificial Intelligence and Data Authority",
-          "role": "Policy, legislation, standards and compliance are its announced responsibilities. The June 2026 announcement says it brings together the functions previously held by the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office. We found no text that gives it the task of testing advanced AI models.",
+          "role": "Policy, legislation, standards and compliance are its announced responsibilities. The June 2026 announcement says it will bring together the functions previously held by the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3",
@@ -35693,7 +35692,7 @@
                 "name": "National AI Test and Validation Lab",
                 "basis": "mandate",
                 "claim_id": "claims-118693c8767352878970bc175cf13f76",
-                "note": "It helps government entities and companies test AI models, agents and applications for security, safety and trustworthiness."
+                "note": "A joint press release of May 2026 by the Cyber Security Council and two companies says it is to help government entities and companies test AI models, agents and applications for security, safety and trustworthiness."
               }
             ],
             "source_ids": [
@@ -35801,7 +35800,7 @@
                 "name": "National AI Test and Validation Lab",
                 "basis": "mandate",
                 "claim_id": "claims-0787bc8094014cfd8121768d05a9dc2a",
-                "note": "It was set up by the Cyber Security Council and two companies and tests AI models for safety; passing ones are to receive a national mark."
+                "note": "The joint press release of the Cyber Security Council and the two companies that set it up says that it tests AI models for safety and that passing ones are to receive a national mark."
               }
             ],
             "source_ids": [
@@ -79442,6 +79441,22 @@
               "bodies",
               {
                 "id": "bodies-80237c0e32a849f49a77a2f06e6f845b"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-3f6d0c1ab7e94d5f8a2c61e09b47d835"
               },
               "note"
             ]
