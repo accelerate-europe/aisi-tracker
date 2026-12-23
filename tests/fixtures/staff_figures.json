@@ -19,19 +19,19 @@
   },
   {
    "institute_id": "us-caissi",
-   "as_of": "2026-09",
-   "total": 34,
+   "as_of": "2026-12-17",
+   "total": 47,
    "total_qualifier": "exact",
-   "source_id": "kr-zdnet",
-   "quote": "의원실 자료에 따르면 미국의 관련 인력은 34명으로 향후 80명까지 확대할 계획이다."
+   "source_id": "us-nist-testimony-caissi-2026",
+   "quote": "CAISSI has grown from 23 staff at the end of FY 2025 to 47 staff today"
   },
   {
    "institute_id": "jp-aisi",
-   "as_of": "2026-04",
-   "total": 31,
+   "as_of": "2026-09",
+   "total": 61,
    "total_qualifier": "exact",
-   "source_id": "jp-cao-2604",
-   "quote": "31人（併任含む＊）"
+   "source_id": "jp-cao-caa-2026-10-22",
+   "quote": "日本AISIでもＡＩセキュリティの体制強化（令和8年9月時点：61人（専門家40人））"
   },
   {
    "institute_id": "kr-aisi",
