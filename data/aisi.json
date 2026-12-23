@@ -22587,7 +22587,7 @@
           "tw-moi-pop-2025"
         ]
       },
-      "summary": "No qualifying institute identified. The Ministry of Digital Affairs launched the AI Product and System Evaluation Center (AIEC) in 2023 to evaluate AI products and language models; it tests trustworthiness, Chinese language skills and local knowledge. NICS has tested model safeguards and studies AI safety institutes abroad. We found no government text that names either as Taiwan's AI safety or security institute, or tasks it with testing models for risks such as misuse or loss of control.",
+      "summary": "No qualifying institute identified. The ministry launched AIEC in 2023 to evaluate AI products and language models; it tests trustworthiness, Chinese language skills and local knowledge. NICS has tested model safeguards and studies AI safety institutes abroad. We found no government text that names either as Taiwan's AI safety or security institute, or tasks it with testing models for risks such as misuse or loss of control.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
