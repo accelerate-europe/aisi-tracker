@@ -56,8 +56,8 @@ def state_pages_listed() -> bool:
 
 
 def is_state_page(path: str) -> bool:
-    """A state's page or the index of the state pages, which is listed and unlisted with them; the index by its file
-    or by its folder, as a sitemap and a link name it."""
+    """A state's page or their former index, which forwards to the tracker's page; the index by its file
+    or by its folder, as a link names it."""
     folder = state_index().removesuffix("index.html")
     return path in (state_index(), folder, folder.rstrip("/")) or bool(re.fullmatch(re.escape(STATE_PAGE).replace(r"\{code\}", "[a-z]{2}"), path))
 SITE_NAME = "AI Security Institutes tracker"
@@ -72,7 +72,7 @@ def state_page(record_id: str) -> str:
 
 
 def state_index() -> str:
-    """The index of the state pages, in their folder; it follows STATE_PAGES_LISTED as the pages do."""
+    """The former index of the state pages, in their folder: it forwards to the tracker page's table (state_pages.state_index_forward)."""
     return posixpath.join(posixpath.dirname(STATE_PAGE), "index.html")
 
 
@@ -429,11 +429,11 @@ def robots_txt() -> str:
 
 def sitemap_xml(published: dict, paths: list[str]) -> str:
     """The HTML pages among the built files (the page at its directory URL, method.html, the API landing page) except
-    the noindex error page, and the state pages while they are unlisted, dated as_of, sorted. Fonts, scripts, data and
+    the noindex error page, the forward at the state pages' former index, and the state pages while they are unlisted, dated as_of, sorted. Fonts, scripts, data and
     licences are not pages."""
     as_of = published["dataset"]["as_of"]
     pages = sorted({path.removesuffix("index.html") for path in paths
-                    if (path == "" or path.endswith(".html")) and path != "404.html" and (state_pages_listed() or not is_state_page(path))})
+                    if (path == "" or path.endswith(".html")) and path not in ("404.html", state_index()) and (state_pages_listed() or not is_state_page(path))})
     entries = "".join(f"<url><loc>{html.escape(PUBLIC_URL + path)}</loc><lastmod>{as_of}</lastmod></url>\n" for path in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n'
 
@@ -509,7 +509,7 @@ def feed_entries(published: dict) -> list[dict]:
         cited = [sources[i] for i in g.get("citations", {}).get("display", []) if i in sources]
         content = f"<p>{esc(text)}</p>" + ("<p>Sources: " + "; ".join(f'<a href="{esc(x["url"])}">{esc(x["title"])}</a>' for x in cited if x.get("url")) + "</p>" if cited else "")
         entries.append({"kind": "news", "id": feed_news_id(g), "title": f"{g['name']}: {text}", "updated": feed_day(g["date"]),
-                        "link": PUBLIC_URL + "#c-" + g["jurisdiction"].lower(), "summary": text, "content": content, "key": []})
+                        "link": PUBLIC_URL + (state_page(g["jurisdiction"]) if state_pages_listed() else "#w-" + g["jurisdiction"].lower()), "summary": text, "content": content, "key": []})
     for row in recent_publications(published):  # the page's Publications selection, as developments follow the page's entries
         entries.append(publication_entry(row))
     rank = {"news": 2, "publication": 1, "release": 0}

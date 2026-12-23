@@ -1045,7 +1045,7 @@ FIELD_DOCS = {
     "staffing_model_searches": "Search log for a not_published staffing_model, as 'date (language): query' joined with '; '; the sources read are in aisi.json.",
     "national_partners_state": "State of the national partners row: stated, not_published or not_applicable; entries are in national_partners.csv.",
     "what": "What the partner is, in two to six words.",
-    "relation": "How the partner relates to the institute: member (a constituent of a federation institute), works_with or planned; card words in dataset.vocabularies.partner_relation.",
+    "relation": "How the partner relates to the institute: member (a constituent of a federation institute), works_with or planned; the shown words are in dataset.vocabularies.partner_relation.",
     "cyber_agency": "True when the partner is the national cyber security agency or the body containing it; empty otherwise.",
     "how": "One sentence, at most 25 words, written from the bound quote: how the partner works with the institute.",
     "how_generic": "True when how says only that the body is a partner; the page then shows the name alone. Empty otherwise.",

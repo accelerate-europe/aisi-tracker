@@ -3,7 +3,7 @@
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import agreement_date_faults, designation_note_faults, evidence_fold_faults, framework_order_faults, function_note_faults, key_gap_faults, shared_credit_faults, state_authority_faults
+from scripts.check_page import agreement_date_faults, designation_note_faults, evidence_fold_faults, framework_order_faults, function_note_faults, shared_credit_faults, state_authority_faults
 
 def finding_page(finding, entry, section="steps"):
     shape = {"steps": '<ol class="setup-steps"><li><div class="step-body"><p class="running-text">{}</p></div></li></ol>',
@@ -238,50 +238,6 @@ def test_a_short_view_gives_a_date_once():
     assert expected_short_date({"value": "mandate", "claim_ids": ["text"]}, quotes) == ""  # one entry
     assert expected_short_date({"value": "mandate", "claim_ids": ["undated"]}, quotes) == ""
     assert expected_short_date({"value": "not_found", "claim_ids": []}, quotes) == ""
-
-
-def test_a_card_without_an_institute_names_the_step_that_set_its_status():
-    from scripts.check_page import status_step_fault
-    record = {"status": "exploring", "status_since": "2024-11-26", "timeline": [
-        {"event": "parliament_step", "date": "2024-11-26", "short": "Another act that day."},
-        {"event": "exploration_started", "date": "2024-11-26", "short": "Commission recommends an institute."},
-        {"event": "exploration_started", "date": "2025-01-01", "short": "A later step."}]}
-
-    def card(finding):
-        return BeautifulSoup(f'<div><div class="row"><div class="k">Finding</div><div class="v">{finding}<span class="cites">1</span></div></div></div>', "html.parser")
-    assert status_step_fault(card("Commission recommends an institute."), record) is None
-    assert status_step_fault(card("A later step."), record)
-    assert status_step_fault(card("Another act that day."), record)
-    assert status_step_fault(BeautifulSoup("<div></div>", "html.parser"), record)  # no Finding at all
-    assert status_step_fault(BeautifulSoup("<div></div>", "html.parser"), {**record, "institute_id": "x"}) is None
-
-
-def facts(outer, rows):
-    drawn = "".join(f'<div class="row"><div class="k">{label}</div><div class="v">{value}</div></div>' for label, value in rows)
-    return BeautifulSoup(outer.format(drawn), "html.parser")
-
-
-GAP = '<span class="missing">Not published</span>'
-CARD = facts('<article class="card">{}</article>', [("Institute", "Example"), ("Head", GAP), ("Partners", '<span class="missing na">\u2013</span>'),
-                                                    ("Annual budget", "No yearly figure"), ("Staff", GAP)]).article
-
-
-@pytest.mark.parametrize(("rows", "finding"), [
-    ([("Institute", "Example"), ("Not published", "Head; Staff")], None),
-    ([("Institute", "Example")], "names []"),
-    ([("Institute", "Example"), ("Not published", "Staff; Head")], "names ['Staff', 'Head']"),
-    ([("Institute", "Example"), ("Not published", "Head; Annual budget; Staff")], "Annual budget"),
-    ([("Not published", "Head; Staff"), ("Institute", "Example")], "not the key facts' last"),
-    ([("Head", GAP), ("Not published", "Head; Staff")], "row of their own"),
-])
-def test_the_heads_last_row_names_what_the_card_reads_as_not_published(rows, finding):
-    faults = key_gap_faults(facts('<div class="state-head"><div class="card state-key">{}</div></div>', rows), CARD)
-    assert faults == [] if finding is None else any(finding in fault for fault in faults)
-
-
-def test_a_state_without_gaps_has_no_not_published_row():
-    page = facts('<div class="state-head"><div class="card state-key">{}</div></div>', [("Finding", "None")])
-    assert key_gap_faults(page, None) == []
 
 
 BSI = "Bundesamt für Sicherheit in der Informationstechnik (BSI), with AISI Deutschland"

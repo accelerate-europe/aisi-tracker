@@ -28,8 +28,6 @@ def content_repo(tmp_path):
     (site / "data/aisi.json").write_text(json.dumps(authored), encoding="utf-8")
     (site / "index.html").write_text(
         '<html data-prerendered><body><p id="updated"><a href="#changes">v1.2.3</a></p>'
-        '<article class="card" data-j="GB"></article>'
-        '<details class="card mini" data-j="AT"></details>'
         '<table><tbody id="world-rows"><tr data-j="GB"></tr><tr data-j="AT"></tr></tbody></table></body></html>',
         encoding="utf-8",
     )
@@ -104,11 +102,10 @@ def test_session_guard_covers_tests_that_request_no_fixtures(content_repo):
 
 @pytest.mark.parametrize("old, new", [
     ("v1.2.3", "v0.0.1"),
-    ('<details class="card mini" data-j="AT"></details>', ""),
-    ('<article class="card" data-j="GB"></article>', '<article class="card" data-j="GB"></article>' * 2),
     ('<tr data-j="AT"></tr>', ""),
+    ('<tr data-j="GB"></tr>', '<tr data-j="GB"></tr>' * 2),
 ])
-def test_saved_page_checks_authored_version_cards_and_rows(content_repo, old, new):
+def test_saved_page_checks_authored_version_and_rows(content_repo, old, new):
     root, site = content_repo
     path = site / "index.html"
     path.write_text(path.read_text().replace(old, new), encoding="utf-8")

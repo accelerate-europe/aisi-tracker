@@ -1,6 +1,7 @@
 """Activity-line rendering and content checks, without a browser or a site build."""
 
 import copy
+from collections import Counter
 import json
 from pathlib import Path
 import subprocess
@@ -23,15 +24,19 @@ SHORTS = dict(zip(
     strict=True,
 ))
 
-# Records the card's DOM construction.
+# Records the record's DOM construction.
 DOM = r"""
 function el(tag, cls, text) {
   return {tag, className:cls||'', dataset:{}, attrs:{}, children:text == null ? [] : [{text}],
     setAttribute(k,v){this.attrs[k]=v;},
     appendChild(n){if(n.parent)n.parent.children.splice(n.parent.children.indexOf(n),1);this.children.push(n);n.parent=this;return n;},
+    querySelector(selector){const want=/^\[data-authority="(.+)"\]$/.exec(selector)[1]; // the one selector the renderer uses here
+      for(const n of this.children){if(!n.tag)continue;if(n.dataset.authority===want)return n;const found=n.querySelector(selector);if(found)return found;}return null;},
+    get parentNode(){return this.parent;},
     get firstChild(){return this.children[0];},
     get childNodes(){return this.children;},
     get firstElementChild(){return this.children.find(n=>n.tag);},
+    remove(){this.parent.children.splice(this.parent.children.indexOf(this),1);},
     get classList(){return {add: c => {this.className += ' '+c;}};}};
 }
 const document={createTextNode:text=>({text})};
@@ -45,7 +50,7 @@ function cite(ids){const n=el('span','cites');[...new Set(ids)].forEach((id,i)=>
   const a=el('a','cn',String(i+1));a.dataset.sourceId=id;n.appendChild(a);});return n;}
 function bodyClaims(j,id){return (j.claims||[]).filter(c=>c.kind==='function'&&c.body_id===id&&!c.lead);}
 function coverageEntries(){return [];}
-function claimBlock(c){return el('span','claim',c.text||'Role sentence.');}
+function claimBlock(c){const n=el('span','claim det',c.text||'Role sentence.');n.dataset.claimId=c.id;n.appendChild(cite(c.source_ids));return n;}
 function rereadLine(){return null;}
 function fmtDate(s){return s;}
 function separated(parts){const n=el('span');parts.forEach(p=>n.appendChild(typeof p==='string'?{text:p}:p));return n;}
@@ -57,13 +62,13 @@ function fieldCitations(j, fields){return fields[0]==='text'?(j.citations||{}).t
 function statusSources(j){return j.status_sources||[];}
 const GLOSSARY={}; // no abbreviation explained yet
 function term(label){return el('abbr','g',label);}
-const STATE_PAGES=false; // the cards as the main page draws them
+const STATE_PAGES=true; // a state's page
 function noted(){} // the status note under the Status row has its own checks
 const LABEL={established:'Established',planned:'Planned',proposed:'Proposed',exploring:'Exploring',none_identified:'None identified'};
 """
 
 
-def render_cards(data):
+def render_records(data):
     source = (ROOT / "site/index.html").read_text()
     from page_helpers import currency_helpers
 
@@ -73,25 +78,26 @@ def render_cards(data):
     join = next(line for line in source.splitlines() if line.startswith("  function andJoin("))
     join += "\n" + next(line for line in source.splitlines() if line.startswith("  function closestBodyInSummary("))
     join += "\n" + next(line for line in source.splitlines() if line.startswith("  function reasonForSummary("))
-    join += "\n" + source[source.index("  function authorityInSummary("):source.index("  function claimSentence(")]
     helpers += source[source.index("  function bodyLink("):source.index("  function partnerEntry(")]
     bodies = source[source.index("  var ROLE_ORDER ="):source.index("  // Research notes in one muted block.")]
     qualifiers = source.index("  function statusQualifiers(")
     helpers += source[qualifiers:source.index("\n  }\n", qualifiers) + 5]
     start = source.index("      var gap = j.status_since ? inst.display.intervals.status_since", source.index("  function instituteCard("))
     status = source[start:source.index("\n      };", start)]  # the Status step's two statements
+    reasons = source.index("  var CLOSEST_REASON =")
+    words += source[reasons:source.index("};\n", reasons) + 3]
     script = DOM + words + helpers + join + bodies + "\nconst data=" + json.dumps(data) + ";\n" + """
 const m=data.dataset,I=Object.fromEntries(data.institutes.map(i=>[i.id,i]));
-const cards=data.jurisdictions.filter(j=>j.europe_scope||j.kind==='supranational'||j.status!=='none_identified').map(j=>{
+const records=data.jurisdictions.map(j=>{
  const inst=I[j.institute_id],card=el('article','card'+(inst?'':' mini'));card.id='c-'+j.id.toLowerCase();card.dataset.j=j.id;
  if(inst){
-  function row(label,value,ids){const r=el('div','row'),v=el('div','v');r.dataset.track='3';
+  function row(label,value,ids){const r=el('div','row'),v=el('div','v');r.dataset.row=label;
    v.appendChild(typeof value==='string'?{text:value}:value);
    if(ids&&ids.length)v.appendChild(cite(ids));r.appendChild(v);card.appendChild(r);return v;}
 """ + status + """
  }else{nonIdentifiedBodies(j,cite,m).forEach(g=>card.appendChild(g));}
  return html(card);
-});console.log(cards.join(''));
+});console.log(records.join(''));
 """
     result = subprocess.run(["node", "-"], input=script, text=True, capture_output=True)
     assert result.returncode == 0, result.stderr
@@ -127,7 +133,7 @@ def fixture(case, count=1, status=None):
 @pytest.mark.parametrize("case", RULE_CASES)
 def test_each_rule_case_renders_and_is_checked(case):
     data = fixture(case)
-    html = render_cards(data)
+    html = render_records(data)
     assert activity_expectation(data["jurisdictions"][0], next(iter(data["institutes"]), None), data["dataset"]["vocabularies"]["function"])[0] == case
     assert FAMILY["activity line"](html, data, case) == []
     assert check_page.check_citation_ends(BeautifulSoup(html, "html.parser")) == []
@@ -141,7 +147,7 @@ def test_each_rule_case_renders_and_is_checked(case):
 def test_lists_use_vocabulary_order_and_cite_all_activity_claims(count, work):
     data = fixture("closest with activity", count)
     data["jurisdictions"][0]["closest_body"]["active_in"].reverse()
-    html = render_cards(data)
+    html = render_records(data)
     assert "Active in " + work + "." in html
     assert check_activity_lines(html, data) == []
     line = BeautifulSoup(html, "html.parser").select_one(".activity-line")
@@ -150,23 +156,23 @@ def test_lists_use_vocabulary_order_and_cite_all_activity_claims(count, work):
 
 
 @pytest.mark.parametrize("status", ["established", "planned", "proposed", "exploring", "none_identified"])
-def test_institute_cards_have_no_line_and_reject_an_added_line(status):
+def test_institutes_have_no_line_and_reject_an_added_line(status):
     # Includes established without published work and planned with activity.
     data = fixture("institute", status=status)
-    html = render_cards(data)
+    html = render_records(data)
     soup = BeautifulSoup(html, "html.parser")
     assert soup.select(".activity-line") == []
     assert check_activity_lines(html, data) == []
     line = soup.new_tag("span", attrs={"class": "small qualifiers activity-line"})
     line.string = "Not yet established. Active in model testing."
-    soup.select_one('.row[data-track="3"] .v').append(line)
+    soup.select_one('.row[data-row="Status"] .v').append(line)
     assert check_activity_lines(str(soup), data) == ["XX: expected 0 activity lines, found 1"]
 
 
 def test_legacy_closest_body_ignores_activity():
     data = fixture("closest with activity")
     data["jurisdictions"][0].pop("claims")
-    assert "activity-line" not in render_cards(data)
+    assert "activity-line" not in render_records(data)
 
 
 @pytest.mark.parametrize("before, after", [
@@ -176,12 +182,12 @@ def test_legacy_closest_body_ignores_activity():
 ])
 def test_content_check_rejects_wrong_words_missing_line_citations_and_placement(before, after):
     data = fixture("closest with activity")
-    assert check_activity_lines(render_cards(data).replace(before, after), data)
+    assert check_activity_lines(render_records(data).replace(before, after), data)
 
 
 def test_content_check_rejects_extra_lines_and_wrong_body_or_stage_order():
     data = fixture("closest with activity")
-    html = render_cards(data)
+    html = render_records(data)
     assert check_activity_lines(html.replace('data-body-id="body"', 'data-body-id="other"'), data)
     assert check_activity_lines(html.replace("It is planned and", "It is proposed and"), data)
     soup = BeautifulSoup(html, "html.parser")
@@ -195,22 +201,27 @@ def test_content_check_rejects_extra_lines_and_wrong_body_or_stage_order():
         assert check_activity_lines(html, changed)
 
 
-def test_todays_data_and_all_rendered_cards_follow_the_rule():
-    data = published.publish(json.loads((ROOT / "data/aisi.json").read_text()))
-    # Every card's line against the rule on the current data; which records have a line changes with the data,
+def test_todays_data_and_all_rendered_records_follow_the_rule():
+    authored = json.loads((ROOT / "data/aisi.json").read_text())
+    by_hand = {j["id"] for j in authored["jurisdictions"] if "summary" in j}  # a summary written by hand has no generated line
+    data = published.publish(authored)
+    # Every record's line against the rule on the current data; which records have a line changes with the data,
     # so it is not pinned here (the content step checks the built page the same way).
-    html = render_cards(data)
-    assert check_activity_lines(html, data) == []
+    html = render_records(data)
+    assert check_activity_lines(html, data, by_hand=by_hand) == []
     assert check_page.check_citation_ends(BeautifulSoup(html, "html.parser")) == []
 
 
-def test_closest_stage_order_is_accepted_by_existing_content_check():
+def test_closest_stage_order_is_accepted_by_the_state_pages_check():
     data = fixture("closest with activity")
-    data["jurisdictions"][0]["claims"][0]["text"] = "It tests models."
-    soup = BeautifulSoup(render_cards(data), "html.parser")
-    soup.article.name = "details"
-    assert check_page.check_nonidentified_folds(str(soup), data) == []
+    record, = data["jurisdictions"]
+    record["claims"][0]["text"] = "It tests models."
+    soup = BeautifulSoup(render_records(data), "html.parser")
+
+    def faults():
+        return check_page.body_item_faults(soup.select_one(".body-group.closest li"), record["closest_body"], record, None, "closest", False, Counter())
+    assert faults() == []
     # The stage cannot drift back below the role while an activity line is shown.
     stage = soup.select_one(".det")
     stage.parent.append(stage.extract())
-    assert any("role sentences" in e for e in check_page.check_nonidentified_folds(str(soup), data))
+    assert any("reads ['It tests models.', 'It is planned and not yet set up.']" in e for e in faults())

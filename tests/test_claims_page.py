@@ -1,12 +1,12 @@
-"""Card claim bindings and saved-page checks, without starting Chromium."""
+"""Claim bindings and the claims as the pages save them, without starting Chromium."""
 
-import copy
 import json
 import re
 from pathlib import Path
 import subprocess
 
 import pytest
+from bs4 import BeautifulSoup
 
 from scripts import check_page
 
@@ -180,68 +180,55 @@ def test_closest_body_in_summary_needs_a_migrated_summary_that_names_it(named, m
 def test_a_written_reason_leaves_the_lead_claim_to_the_closest_body():
     record = {"check": {"why_none": "We found no law."}, "summary": "It tests models.", "closest_body": {"body_id": "body"},
               "claims": [{"id": "lead", "kind": "function", "text": "It tests models.", "body_id": "body", "lead": True}, {"id": "role", "kind": "function", "body_id": "body"}]}
-    for states, listed in (("true", ["lead", "role"]), ("false", ["role"])):  # a card's finding shows the lead
-        assert page_call(f"(STATE_PAGES = {states}, j = {json.dumps(record)}, bodyClaims(j, 'body').map(c => c.id))") == listed
+    assert page_call(f"(j = {json.dumps(record)}, bodyClaims(j, 'body').map(c => c.id))") == ["lead", "role"]
 
 
-def saved_claim_page():
-    # A no-institute card's role claim: since item 39 (owner, 16 Dec 2026) status cards carry no quoted claims.
+def saved_claim(kind="fact"):
+    """One claim as a state page saves it, with the published data it comes from."""
     data = bound_data()
-    record = data["jurisdictions"][0]
-    record["claims"] = [{**record["claims"][0], "kind": "function", "body_id": "body"}]
-    record.update(status="none_identified", europe_scope=True, closest_body={"body_id": "body"})
-    html = ('<article id="c-xx"><div class="claim" data-claim-id="fact"><span class="claim-text">A fact.'
+    claims = {c["id"]: c for c in data["jurisdictions"][0]["claims"]}
+    sentence = {"fact": "A fact.", "development": "On 1 Sep 2026 the government acted, which assigns tests."}[kind]
+    label = {"fact": "Quote, translated from German", "development": "Quote"}[kind]
+    html = (f'<div class="claim" data-claim-id="{kind}"><span class="claim-text">{sentence}'
             '<span class="cites"><a class="cn" data-source-id="s">1</a></span></span>'
-            '<details class="quote" data-quote-claim="fact" data-translated="Translated from German"><summary aria-label="Quote, translated from German">Quote</summary></details></div></article>')
-    return html, data
+            f'<details class="quote" data-quote-claim="{kind}"><summary aria-label="{label}">Quote</summary></details></div>')
+    return html, claims[kind], data
 
 
-def test_saved_claim_content_contract_accepts_sentences_with_citations_and_empty_disclosures():
-    html, data = saved_claim_page()
-    assert check_page.check_claim_cards(html, data) == []
+def claim_errors(html, claim, data, leads=False):
+    return check_page.claim_faults(BeautifulSoup(html, "html.parser").div, claim, leads, data)
+
+
+@pytest.mark.parametrize("kind", ["fact", "development"])
+def test_a_state_pages_claim_has_its_sentence_citations_and_quote(kind):
+    html, claim, data = saved_claim(kind)
+    assert claim_errors(html, claim, data) == []
 
 
 @pytest.mark.parametrize("before, after", [
     ("A fact.", "Something else."), ('class="cn"', 'class="lost"'),
     ('data-source-id="s"', 'data-source-id="wrong"'), ('data-quote-claim="fact"', 'data-quote-claim="other"'),
-    ("</summary>", '</summary><div class="quote-body">Leaked original</div>'),
-    ('<details class="quote"', '<details open class="quote"'), ('class="claim"', 'class="gone"'),
+    ('class="claim-text"', 'class="gone"'), ("Quote, translated from German", "Quote"),
 ])
-def test_saved_content_check_detects_missing_claims_citations_and_saved_quotes(before, after):
-    html, data = saved_claim_page()
-    assert check_page.check_claim_cards(html.replace(before, after), data)
+def test_a_claims_wrong_sentence_citation_or_quote_is_seen(before, after):
+    html, claim, data = saved_claim()
+    assert claim_errors(html.replace(before, after), claim, data)
 
 
-def test_saved_content_check_rejects_expired_facts_and_claims_added_to_legacy_cards():
-    html, data = saved_claim_page()
-    data["jurisdictions"][0]["claims"][0]["expired"] = True
-    assert check_page.check_claim_cards(html, data)
-    legacy = copy.deepcopy(data)
-    legacy["jurisdictions"][0].update(status="none_identified", europe_scope=True)
-    legacy["jurisdictions"][0].pop("claims")
-    assert any("legacy" in e for e in check_page.check_claim_cards(html, legacy))
+def test_a_development_cites_all_three_of_its_facts():
+    html, claim, data = saved_claim("development")
+    claim["citations"]["act"] = ["different-act-source"]
+    assert any("citations" in e for e in claim_errors(html, claim, data))
 
 
-def test_development_sentence_and_all_three_citations_are_checked():
-    data = bound_data()
-    record = data["jurisdictions"][0]
-    record.update(status="none_identified", europe_scope=True)
-    record["claims"] = record["claims"][1:]
-    html = ('<details id="c-xx"><div class="claim" data-claim-id="development"><span class="claim-text">'
-            'On 1 Sep 2026 the government acted, which assigns tests.<span class="cites"><a class="cn" data-source-id="s">1</a></span></span>'
-            '<details class="quote" data-quote-claim="development" data-translated="Translated from German"><summary aria-label="Quote, translated from German">Quote</summary></details></div></details>')
-    assert check_page.check_claim_cards(html, data) == []
-    record["claims"][0]["citations"]["act"] = ["different-act-source"]
-    assert any("citations" in e for e in check_page.check_claim_cards(html, data))
-
-
-def test_translated_lead_keeps_the_exact_sentence_in_the_saved_page():
-    html, data = saved_claim_page()
-    data["jurisdictions"][0]["claims"][0]["text"] = 'It says "a fact".'
+def test_a_translated_lead_shows_its_translation_alone():
+    html, claim, data = saved_claim()
+    claim["text"] = 'It says "a fact".'
     html = html.replace("A fact.", 'It says <span class="quotation"><span class="quote-text">"a fact"</span></span>.')
-    assert check_page.check_claim_cards(html, data) == []
-    tipped = html.replace('<span class="quote-text">', '<span class="quote-text" tabindex="0" aria-description="Fakt">')  # the former tip route
-    assert "a quote carries its original as a tip" in check_page.check_claim_cards(tipped, data)
+    assert claim_errors(html, claim, data, leads=True) == []
+    for broken in (html.replace('<span class="quote-text">', '<span class="quote-text" tabindex="0" aria-description="Fakt">'),  # the former tip route
+                   html.replace('"a fact"</span>', '"a fact"</span> <span class="original quote-original">Fakt</span>')):
+        assert any("its translation alone" in e for e in claim_errors(broken, claim, data, leads=True))
 
 
 def test_other_copy_anchor_shows_its_source_title_language_and_original():
@@ -279,16 +266,11 @@ def test_other_copy_anchor_title_shows_english_then_the_original_muted():
     assert original["className"].split() == ["original", "small"] and original["lang"] == "fr" and texts(original) == "Unité <membership>"
 
 
-def test_expired_body_role_stays_with_a_warning_but_not_in_the_finding():
-    html, data = saved_claim_page()
-    j = data["jurisdictions"][0]
-    j.update(status="none_identified", europe_scope=True, closest_body={"body_id": "body"}, related_bodies=[{"id": "body"}])
-    c = j["claims"][0]
-    c.update(kind="function", body_id="body", lead=True, expired=True, reread={"state": "quote_gone"})
-    assert check_page.card_claims(j, {}) == [c]
-    assert any("warning" in e for e in check_page.check_claim_cards(html, data))
-    html = html.replace('<details class="quote"', '<span class="reread">Not found in the source; under review.</span><details class="quote"')
-    assert check_page.check_claim_cards(html, data) == []
+def test_an_expired_body_role_carries_its_warning():
+    html, claim, data = saved_claim()
+    claim.update(kind="function", body_id="body", expired=True, reread={"state": "quote_gone"})
+    assert any("warning" in e for e in claim_errors(html, claim, data))
+    assert claim_errors(html.replace('<details class="quote"', '<span class="reread">Not found in the source; under review.</span><details class="quote"'), claim, data) == []
 
 
 def test_a_development_without_a_closest_body_is_the_finding():

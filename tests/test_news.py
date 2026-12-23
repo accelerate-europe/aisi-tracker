@@ -351,13 +351,13 @@ def news_html(data, *, latest=None, citation_order=None):
     """Execute the actual News rendering and helpers, with a small DOM and no browser."""
     from page_helpers import currency_helpers
 
-    orders = check_page.card_source_orders(BeautifulSoup("", "html.parser"), data)
+    orders = check_page.source_orders(data)
     payload = {"groups": data["dataset"]["display"]["developments"], "orders": orders, "latest": latest, "citation_order": citation_order,
                "jurisdictions": [{"id": j["id"], "name": j["name"]} for j in data["jurisdictions"]],
                "sources": [{k: s[k] for k in ("id", "url", "title", "title_en", "publisher") if k in s} for s in data.get("sources", [])]}
     source = (ROOT / "site/index.html").read_text()
     helpers = source[source.index("  var MON ="):source.index("  function saveText(")]
-    helpers += source[source.index("  function sepGap("):source.index("  // One footer for full records")]
+    helpers += source[source.index("  function sepGap("):source.index("  // A state record's sources, numbered")]
     helpers += source[source.index("  function fieldCitations("):source.index("  // The Status row value")]
     helpers += source[source.index("  function citations("):source.index("  // None-identified entries")]
     helpers += next(line for line in source.splitlines() if line.startswith("  function andJoin("))
@@ -386,7 +386,8 @@ const m={display:{developments:payload.groups}}, J=Object.fromEntries(payload.ju
 const S=Object.fromEntries(payload.sources.map(s=>[s.id,s])), SOURCE_ORDERS=payload.orders, SOURCE_INDEX=S;
 const list=el('ul');list.setAttribute('id','development-list');
 function $(id){if(id!=='development-list')throw new Error(id);return list;}
-function recordSources(){return [];}
+function sourceOrder(j){return SOURCE_ORDERS[j.id];}
+const I={};
 function sourceHref(s){return s.url;}
 function linkedHost(s){return new URL(sourceHref(s)).host;}
 ''' + helpers + rendering + "\nconsole.log(html(list));"

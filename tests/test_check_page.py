@@ -223,9 +223,6 @@ def rendered(tmp_path):
     ], "sources": [{"id": "source", "url": SOURCE_URL}]}
     html = f"""<!doctype html><html><body>
       <nav><a href="#world">Worldwide</a></nav><h2 id="world">Worldwide</h2>
-      <article class="card" data-j="GB"><span class="smark"><i class="st-established"></i>Established</span></article>
-      <article class="card" data-j="EU"><span class="smark"><i class="st-planned"></i>Planned</span></article>
-      <details class="card mini" data-j="FR">None identified</details>
       <input id="map-search" placeholder="Find a state" aria-label="Find a state"><ul id="map-search-list" aria-label="States and territories"></ul>
       <input id="world-filter" placeholder="Search state or institute" aria-label="Search state or institute">
       <span id="world-count">Showing 1 of 3</span>
@@ -307,9 +304,6 @@ def test_rendered_invariants_pass(rendered):
 
 
 @pytest.mark.parametrize(("selector", "message"), [
-    ("article.card", "status cards"),
-    (".card.mini", "mini-cards"),
-    (".smark", "status mark"),
     ("#world-rows tr", "world table"),
     (".cn", "citation marks missing"),
 ])
@@ -319,8 +313,6 @@ def test_missing_elements_fail(rendered, selector, message):
 
 
 @pytest.mark.parametrize(("selector", "message"), [
-    ("article.card", "status cards"),
-    (".card.mini", "mini-cards"),
     ("#world-rows tr", "world table"),
 ])
 def test_duplicate_elements_fail(rendered, selector, message):
@@ -341,11 +333,6 @@ def test_broken_links_fail(rendered, selector, href, message):
 def test_missing_citation_href_fails(rendered):
     del rendered[0].select_one(".cn")["href"]
     assert any("not a source URL" in e for e in errors_for(rendered))
-
-
-def test_swapped_jurisdiction_cannot_hide_behind_card_count(rendered):
-    rendered[0].select_one("article.card")["data-j"] = "AU"
-    assert any("status cards" in e for e in errors_for(rendered))
 
 
 def test_chrome_is_the_locked_playwright_chromium_or_missing(monkeypatch, tmp_path):
@@ -828,9 +815,9 @@ def test_uncited_values_need_a_citation_link_except_absence():
       <tr data-j="US"><td data-col="net">Member</td><td data-col="op">None found yet</td></tr>
       <tr data-j="FR"><td data-col="op"><span class="activity-kind">Joint testing<span class="cites"><a class="cn" href="#">1</a></span></span><span class="activity-kind">Technical work</span></td></tr>
     </tbody></table>
-    <article class="card" data-j="KR"><div class="row" data-track="12"><div class="k">Related funding</div><div class="v"><span class="related-funding-item" data-funding-id="f1">KRW 20.1bn<span class="cites"></span></span></div></div></article>"""
+    <div class="fund-related"><div><div><span class="related-funding-item" data-funding-id="f1">KRW 20.1bn<span class="cites"></span></span></div></div></article>"""
     found = check_page.uncited_values(BeautifulSoup(html, "html.parser"))
-    assert found == ["card KR: Related funding", "related funding f1", "table US: net", "table FR: op"]
+    assert found == ["related funding f1", "table US: net", "table FR: op"]
 
 
 def _names_data():
@@ -848,10 +835,7 @@ def _names_data():
     }
 
 
-def _names_html(gb="AI Security Institute (United Kingdom)", gb_short="UK AISI", fr_short="INESIA"):
-    def card(jid, name):
-        state = next(j['name'] for j in _names_data()['jurisdictions'] if j['id'] == jid)
-        return f'<article class="card" id="c-{jid.lower()}" data-j="{jid}" aria-labelledby="{jid}-name"><div class="top"><h4 class="name" id="{jid}-name" title="{state}">{state}</h4></div><div class="row" data-track="2"><div class="k">Institute</div><div class="v">{name}</div></div></article>'
+def _names_html(gb_short="UK AISI", fr_short="INESIA"):
     def funding(jid, iid, short, name):
         state = next(j['name'] for j in _names_data()['jurisdictions'] if j['id'] == jid)
         base = name.removesuffix(f" ({state})")
@@ -861,8 +845,7 @@ def _names_html(gb="AI Security Institute (United Kingdom)", gb_short="UK AISI",
     def region(jid, short, full):
         return f'<li><button class="pick" data-pick="{jid}"></button><span class="small"><abbr class="g" data-exp="{full}" tabindex="0">{short}</abbr></span></li>'
     return (
-        card("GB", gb) + card("ES", "AI Security Institute (Spain)") + card("FR", "National Institute for AI Evaluation and Security")
-        + "<table class='world'><tbody>"
+        "<table class='world'><tbody>"
         + row("GB", gb_short, "AI Security Institute (United Kingdom)") + row("ES", "Spain AISI", "AI Security Institute (Spain)")
         + row("FR", fr_short, "National Institute for AI Evaluation and Security")
         + "</tbody></table>"
@@ -875,8 +858,6 @@ def _names_html(gb="AI Security Institute (United Kingdom)", gb_short="UK AISI",
 def test_institute_names_pass_and_fail_on_each_rule():
     data = _names_data()
     assert check_page.check_institute_names(_names_html(), data) == []
-    # Same-named bodies without their country.
-    assert any("card names its institute" in e for e in check_page.check_institute_names(_names_html(gb="AI Security Institute"), data))
     # The acronym preference is report-only; a name that differs from data still blocks.
     findings = check_page.check_institute_names(_names_html(gb_short="AISI"), data)
     assert any("does not show the short form" in e for e in findings)
@@ -892,8 +873,7 @@ def test_institute_names_pass_and_fail_on_each_rule():
     # A short form that does not give the full name on hover.
     html = _names_html().replace('data-exp="AI Security Institute (Spain)"', 'data-exp="Spain"')
     assert any("on hover" in e for e in check_page.check_institute_names(html, data))
-    # A card or table row that disappears, (the funding row cases follow).
-    assert any("card has no Institute row" in e for e in check_page.check_institute_names(_names_html().replace('id="c-es"', 'id="c-xx"'), data))
+    # A table row that disappears (the funding row cases follow).
     assert any("ES table cell" in e for e in check_page.check_institute_names(_names_html().replace('<tr data-j="ES">', '<tr data-j="XX">'), data))
     # Compact Funding openers expose both names in their accessible name, with no tip; the detail always spells the full name out.
     bad = _names_html().replace('>Spain, AI Security Institute</span>', '>Spain, Spain AISI</span>')
@@ -910,309 +890,24 @@ def test_institute_names_pass_and_fail_on_each_rule():
     assert any("no funding rows" in e for e in check_page.check_institute_names(_names_html().replace('id="fund-rows"', 'id="x"'), data))
 
 
-WORDS = {"single_point_of_contact": "single point of contact", "market_surveillance": "market-surveillance authority", "notifying": "notifying authority"}
-
-
 @pytest.mark.parametrize("linked", [False, True])
 def test_institute_name_is_english_only_in_summary_text(linked):
-    """Originals by layer (Naming, owner, 4 Dec 2026): the card's Institute name shows no name_local, on hover or in text."""
-    data = _names_data()
-    data["institutes"][0]["name_local"] = "Institut local"
-    shown = "AI Security Institute (United Kingdom)"
-    soup = BeautifulSoup(_names_html(), "html.parser")
-    value = soup.select_one('#c-gb .v')
-    tag = 'a href="https://example.org/institute"' if linked else 'span'
-    end = 'a' if linked else 'span'
-    value.clear()
-    value.append(BeautifulSoup(f'<{tag}>{shown}</{end}>', "html.parser"))
-    html = str(soup)
-    assert check_page.check_institute_names(html, data) == []
+    """Originals by layer (Naming, owner, 4 Dec 2026): a state page's Institute value shows no name_local, on hover or in text."""
+    shown, local = "AI Security Institute (UK AISI)", "Institut local"
+    tag, end = ('a href="https://example.org/institute"', 'a') if linked else ('span', 'span')
+    html = f'<div class="v"><{tag}>{shown}</{end}></div>'
+
+    def faults(markup, local=local):
+        return check_page.institute_name_faults(BeautifulSoup(markup, "html.parser").div, shown, local)
+    assert faults(html) == []
     for broken in (
         html.replace(f'>{shown}<', f' class="original-text" aria-description="Institut local">{shown}<'),  # the former tip route
         html.replace(f'>{shown}<', f' aria-description="Institut local">{shown}<'),
         html.replace(f'<span>{shown}<', f'<span tabindex="0">{shown}<') if not linked else html.replace(f'>{shown}<', f'><span tabindex="0">{shown}</span><'),  # a focus stop alone
         html.replace(f'>{shown}</{end}>', f'>{shown}</{end}> <span class="original small">Institut local</span>'),  # a detail-layer line in summary text
     ):
-        assert any('Institute: summary text shows the English name alone' in e for e in check_page.check_institute_names(broken, data))
-    data['institutes'][0]['name_local'] = shown
-    assert check_page.check_institute_names(_names_html(), data) == []
-
-
-def _fold_data():
-    return {
-        "jurisdictions": [{
-            "id": "BG",
-            "related_bodies": [
-                {"id": "fsc", "name": "Комисия за финансов надзор", "name_en": "Financial Supervision Commission", "kind": "ai_act_authority",
-                 "authority_roles": ["market_surveillance"], "designation_state": "proposed", "source_ids": ["s1"], "role": "Proposed market authority."},
-                {"name": "INSAIT (Sofia University)", "kind": "other", "source_ids": ["s1"]},
-            ],
-        }],
-        "dataset": {"display": {"authority_roles": WORDS}},
-    }
-
-
-CITED = '<span class="cites"><a class="cn" data-source-id="s1">1</a></span>'
-
-
-def _role_line(role="market_surveillance", label="Market-surveillance authority", status="proposed", bodies=(("fsc", "Financial Supervision Commission"),)):
-    """One role's line with its status after the role; bodies: id, text and, unless the line's last mark serves, the mark."""
-    named = " ".join(f'<span class="authority" data-authority="{bid}">{text}{CITED if n == len(bodies) - 1 else ""}</span>' for n, (bid, text) in enumerate(bodies))
-    return f'<li data-role="{role}"><span class="authority-role">{label}</span>{f" ({status})" if status else ""}: {named}</li>'
-
-
-def _entry(name, original="", det=""):
-    tip = f' class="original-text" aria-description="{original}" tabindex="0"' if original else ""
-    return f'<li><span class="body-name"><span{tip}>{name}</span>{CITED}</span>{det}</li>'
-
-
-def _fold_html(status="proposed", det='<span class="det">Proposed market authority.</span>', original=False, label="AI Act authorities", lines=None):
-    orig = 'Комисия за финансов надзор' if original else ""
-    return (
-        '<details class="card mini" id="c-bg" data-j="BG"><summary><span class="name">Bulgaria</span></summary>'
-        f'<div class="body-group"><p class="gl">{label}</p><ul class="authority-roles">{lines or _role_line(status=status)}</ul><ul>{_entry("Financial Supervision Commission", orig, det)}</ul></div>'
-        '<div class="body-group"><p class="gl">Other bodies</p><ul><li><span class="body-name">INSAIT (Sofia University)<span class="cites"><a class="cn">1</a></span></span></li></ul></div>'
-        "</details>"
-    )
-
-
-def test_a_card_whose_finding_names_its_only_authority_has_no_role_line():
-    data = _fold_data()
-    record = data["jurisdictions"][0]
-    record["related_bodies"][1]["id"] = "b2"
-    record["related_bodies"][0]["role"] = ""
-    record["summary"] = "No qualifying institute identified. Financial Supervision Commission is proposed as Bulgaria's AI Act market-surveillance authority."
-    finding = '<p>Financial Supervision Commission is proposed as Bulgaria\'s AI Act market-surveillance authority.<span class="cites"><a class="cn" data-source-id="s1">1</a></span></p>'
-    other = '<div class="body-group"><p class="gl">Other bodies</p><ul><li><span class="body-name">INSAIT (Sofia University)<span class="cites"><a class="cn">1</a></span></span></li></ul></div>'
-    card = '<details class="card mini" id="c-bg" data-j="BG"><summary><span class="name">Bulgaria</span></summary>{}</details>'
-    assert check_page.check_nonidentified_folds(card.format(finding + other), data) == []
-    assert any("repeats the roles the finding gives" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
-    assert any("lead AI Act authority lacks citation marks" in e for e in check_page.check_nonidentified_folds(card.format(finding.replace(' data-source-id="s1"', "") + other), data))
-    # A lead with role claims of its own keeps an entry for those sentences, under its name.
-    record["claims"] = [{"kind": "function", "body_id": "fsc", "text": "It supervises."}]
-    sentences = '<div class="body-group"><p class="gl">AI Act authorities</p><ul><li><span class="body-name">Financial Supervision Commission</span><div class="claim det">It supervises.<span class="cites"><a class="cn">1</a></span></div></li></ul></div>'
-    assert check_page.check_nonidentified_folds(card.format(finding + sentences + other), data) == []
-    assert any("role sentences" in e for e in check_page.check_nonidentified_folds(card.format(finding + sentences.replace("It supervises.", "") + other), data))
-    # Beside a second authority the role lines name every one, the finding's too.
-    record["related_bodies"].insert(1, {"id": "b3", "name": "Regulator", "kind": "ai_act_authority", "authority_roles": ["market_surveillance"], "designation_state": "proposed", "source_ids": ["s1"]})
-    lines = _role_line(label="Market-surveillance authorities", bodies=(("fsc", "Financial Supervision Commission,"), ("b3", "Regulator")))
-    both = sentences.replace("<ul>", f'<ul class="authority-roles">{lines}</ul><ul>')
-    assert check_page.check_nonidentified_folds(card.format(finding + both + other), data) == []
-    assert any("names 1 bodies, not the 2 on record" in e for e in check_page.check_nonidentified_folds(card.format(finding + both.replace(lines, _role_line(label="Market-surveillance authorities")) + other), data))
-    record["related_bodies"].pop(1)
-    # A development is the finding (pattern 3): a sentence that happens to name the authority removes no role line.
-    record["claims"] = [{"kind": "development", "act": "the government adopted a plan", "date": "2026-03-05", "text": "says the Financial Supervision Commission is to supervise"}]
-    assert not any("repeats the roles" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
-
-
-def test_nonidentified_folds_pass_and_fail_on_each_rule():
-    data = _fold_data()
-    assert check_page.check_nonidentified_folds(_fold_html(), data) == []
-    assert check_page.check_nonidentified_folds(_fold_html(label="Authorities under the AI Act"), data) == []  # the owner may reword a heading
-    assert any("heading is empty" in e for e in check_page.check_nonidentified_folds(_fold_html(label=" "), data))
-    # Originals by layer: summary text shows the English name alone; a restored tip or focus stop fails.
-    for broken in (_fold_html(original=True), _fold_html().replace("<span>Financial", '<span aria-description="Комисия за финансов надзор">Financial'),
-                   _fold_html().replace("<span>Financial", '<span tabindex="0">Financial')):
-        assert any("summary text shows the English name alone" in e for e in check_page.check_nonidentified_folds(broken, data))
-    assert any("heads 1 bodies" in e for e in check_page.check_nonidentified_folds(_fold_html(lines=_role_line(label="Market surveillance")), data))
-    assert any("lines for ['notifying']" in e for e in check_page.check_nonidentified_folds(_fold_html(lines=_role_line("notifying", "Notifying authority")), data))
-    assert any("shows 'Another body'" in e for e in check_page.check_nonidentified_folds(_fold_html(lines=_role_line(bodies=(("fsc", "Another body"),))), data))
-    assert any("lacks citation marks for ['s1']" in e for e in check_page.check_nonidentified_folds(_fold_html(lines=_role_line().replace(CITED, "")), data))
-    assert any("no inline citation" in e for e in check_page.check_nonidentified_folds(_fold_html().replace(f"</span>{CITED}</span>", "</span></span>"), data))
-    assert any("role text is nowhere" in e for e in check_page.check_nonidentified_folds(_fold_html(det=""), data))
-    assert any("removed" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", '</summary><p class="related">Listed.</p>'), data))
-    gone = {"jurisdictions": [{"id": "BG", "status": "none_identified", "europe_scope": True}], "dataset": {}}
-    assert any("entry is missing" in e for e in check_page.check_nonidentified_folds("<ul id='rules'></ul>", gone))
-    alone = _fold_html().replace("Financial Supervision Commission<", "Комисия за финансов надзор<")  # in the role line and in the entry
-    assert check_page.check_nonidentified_folds(alone, data)  # wrong rendered name still blocks
-    data["jurisdictions"][0]["related_bodies"][0].pop("name_en")
-    assert check_page.check_nonidentified_folds(alone, data) == []  # untranslated names stand as they are
-
-
-def test_a_role_with_two_designations_gives_each_after_its_bodies():
-    """A status after a body holds for the bodies back to the last one with a status of its own; names may read as their abbreviation."""
-    bodies = [{"id": n, "name": name, "authority_roles": ["market_surveillance"], "designation_state": "designated", "designation_basis": basis, "source_ids": ["s1"]}
-              for n, name, basis in (("a", "Cyber Agency (ACN)", "law"), ("b", "Bank", "decree"), ("c", "Insurer", "decree"))]
-    def faults(*texts, status=""):
-        line = _role_line(label="Market-surveillance authorities", status=status, bodies=tuple(zip("abc", texts)))
-        return check_page.authority_role_faults(BeautifulSoup(f'<div><ul class="authority-roles">{line}</ul></div>', "html.parser"), bodies)
-    assert faults("ACN (designated by\xa0law);", "Bank,", "Insurer (designated by decree)") == []
-    assert any("'Bank' does not say it is designated by decree" in e for e in faults("ACN (designated by law);", "Bank (designated by law),", "Insurer (designated by decree)"))
-    assert any("does not say it is designated by decree" in e for e in faults("ACN,", "Bank,", "Insurer", status="designated by law"))
-    assert any("does not say" in e for e in faults("ACN,", "Bank,", "Insurer"))
-    assert any("again after 'Bank (designated by decree),'" in e for e in faults("ACN,", "Bank (designated by decree),", "Insurer", status="designated by law"))
-    assert faults("ACN,", "Bank,", "Insurer", status='designated by <span class="nobr-run">law</span>') == faults("ACN,", "Bank,", "Insurer", status="designated by law")  # words kept together
-    bodies[0]["source_ids"] = []  # the bodies' sources differ, so the line's last mark no longer serves them all
-    assert any("'Bank' lacks citation marks" in e for e in faults("ACN (designated by law);", "Bank,", "Insurer (designated by decree)"))
-    assert any("shows 'ACNX,'" in e for e in faults("ACNX,", "Bank,", "Insurer (designated by decree)"))
-
-
-def test_authorities_with_sentences_of_their_own_fold_after_three():
-    data = _fold_data()
-    bodies = [{"id": n, "name": n, "kind": "ai_act_authority", "authority_roles": r, "designation_state": "designated", "designation_basis": "law",
-               "source_ids": ["s1"], "role": "It acts."} for n, r in [("Bravo", ["market_surveillance"]), ("Alpha", ["market_surveillance"]),
-                                                                     ("Delta", ["single_point_of_contact"]), ("Echo", ["market_surveillance", "notifying"]),
-                                                                     ("Charlie", ["notifying"])]]
-    data["jurisdictions"][0]["related_bodies"] = bodies
-    lines = (_role_line("single_point_of_contact", "Single point of contact", "designated by law", (("Delta", "Delta"),))
-             + _role_line("market_surveillance", "Market-surveillance authorities", "designated by law", (("Echo", "Echo,"), ("Alpha", "Alpha,"), ("Bravo", "Bravo")))
-             + _role_line("notifying", "Notifying authorities", "designated by law", (("Echo", "Echo,"), ("Charlie", "Charlie"))))
-    lis = [_entry(n, det='<span class="det">It acts.</span>') for n in ("Delta", "Echo", "Alpha", "Bravo", "Charlie")]  # the single point of contact, then the most roles, ties by name
-    page = ('<details class="card mini" id="c-bg" data-j="BG"><summary>Bulgaria</summary><div class="body-group"><p class="gl">AI Act authorities</p>'
-            f'<ul class="authority-roles">{lines}</ul><ul>{"".join(lis[:3])}</ul><details class="more"><summary>Other AI Act bodies (2)</summary><ul>{"".join(lis[3:])}</ul></details></div></details>')
-    assert check_page.check_nonidentified_folds(page, data) == []
-    fold = '</ul><details class="more"><summary>Other AI Act bodies (2)</summary><ul>'
-    assert any("folded" in e for e in check_page.check_nonidentified_folds(page.replace(fold, "").replace("</ul></details></div>", "</ul></div>"), data))
-    assert any("folded" in e for e in check_page.check_nonidentified_folds(page.replace("bodies (2)", "bodies (12)"), data))
-    swapped = page.replace(lis[0], "@").replace(lis[1], lis[0]).replace("@", lis[1])
-    assert any("fold-out groups" in e for e in check_page.check_nonidentified_folds(swapped, data))
-    bodies[-1]["role"] = ""  # four with sentences: one hidden body is not worth a fold; Charlie stays in its role line
-    four = page.replace(lis[4], "")
-    assert any("folded" in e for e in check_page.check_nonidentified_folds(four, data))
-    assert check_page.check_nonidentified_folds(four.replace(fold, "").replace("</ul></details></div>", "</ul></div>"), data) == []
-
-
-@pytest.mark.parametrize("stage, note, dets, ok", [
-    ("exists", "It says it tests models.", ["It says it tests models."], True),
-    ("exists", "It says it tests models.", ["It says it tests models.", "Exists."], False),  # no stage line for an existing body
-    ("planned", "It says it tests models.", ["It says it tests models.", "It is planned and not yet set up."], True),
-    ("planned", "It says it tests models.", ["It says it tests models."], False),
-    ("exists", "INSAIT (Sofia University).", [], True),  # a note that is only the name is not said again
-    ("exists", "INSAIT (Sofia University).", ["INSAIT (Sofia University)."], False),
-])
-def test_closest_body_note_and_stage_line(stage, note, dets, ok):
-    data = _fold_data()
-    data["jurisdictions"][0]["closest_body"] = {"name": "INSAIT (Sofia University)", "stage": stage, "note": note, "source_ids": ["s1"]}
-    lines = "".join(f'<span class="det">{d}</span>' for d in dets)
-    page = _fold_html().replace(
-        '<div class="body-group"><p class="gl">AI Act authorities</p>',
-        f'<div class="body-group closest"><p class="gl">Closest body</p><ul><li><span class="body-name">INSAIT (Sofia University)</span>{lines}<span class="cites"><a class="cn">1</a></span></li></ul></div>'
-        '<div class="body-group"><p class="gl">AI Act authorities</p>').replace(
-        '<div class="body-group"><p class="gl">Other bodies</p><ul><li><span class="body-name">INSAIT (Sofia University)<span class="cites"><a class="cn">1</a></span></span></li></ul></div>', "")
-    assert (check_page.check_nonidentified_folds(page, data) == []) is ok
-
-
-def _closest_fold_fixture(*, named=True, stage="planned", claims=(), finding_sources=("s1",), body_sources=("s1",), migrated=True):
-    name = "Fixture lab"
-    summary = f"Closest body: {name}, planned and not yet set up." if named else "An AI Act authority is listed."
-    body = {"name": name, "body_id": "lab", "stage": stage, "source_ids": list(body_sources),
-            "display": {"source_links": list(body_sources)}}
-    summary += "".join(" " + c["text"] for c in claims if c.get("lead"))  # the finding gives the lead claim
-    record = {"id": "XX", "status": "none_identified", "europe_scope": True, "summary": summary, "closest_body": body,
-              "related_bodies": [{"id": "lab", "name": name, "kind": "research"}]}
-    if migrated:
-        record["claims"] = list(claims)
-
-    def cites(ids):
-        return '<span class="cites">' + "".join(f'<a class="cn" data-source-id="{sid}">{n}</a>' for n, sid in enumerate(ids, 1)) + '</span>'
-
-    html = f'<details class="card mini" id="c-xx"><summary>Fixture state</summary><p>{summary}{cites(finding_sources)}</p></details>'
-    lines = "".join(f'<div class="claim det" data-claim-id="{c["id"]}">{c["text"]}{cites(body_sources)}</div>' for c in claims if not c.get("lead"))
-    in_summary = named and migrated  # the summary gives name and stage, so the group leaves both out
-    if stage != "exists" and not in_summary:
-        lines += f'<span class="det">It is {stage.replace("_", " ")} and not yet set up.</span>'
-    name_line = "" if in_summary else f'<span class="body-name">{name}{cites(body_sources)}</span>'
-    group = (f'<div class="body-group closest"><p class="gl">Closest body</p><ul><li data-body-id="lab">'
-             f'{name_line}{lines}</li></ul></div>')
-    return {"jurisdictions": [record]}, html, group
-
-
-@pytest.mark.parametrize("claims", [
-    [],
-    [{"id": "lead", "kind": "function", "body_id": "lab", "lead": True, "text": "It tests models."}],
-])
-def test_closest_group_absent_when_summary_names_and_cites_it_without_role_claims(claims):
-    data, html, group = _closest_fold_fixture(claims=claims)
-    assert check_page.check_nonidentified_folds(html, data) == []
-    assert any("matches no expected group" in e for e in check_page.check_nonidentified_folds(html.replace("</details>", group + "</details>"), data))
-
-
-@pytest.mark.parametrize("stage", ["exists", "planned", "proposed", "under_study"])
-def test_closest_group_name_only_when_summary_does_not_name_it(stage):
-    data, html, group = _closest_fold_fixture(named=False, stage=stage)
-    page = html.replace("</details>", group + "</details>")
-    assert check_page.check_nonidentified_folds(page, data) == []
-    assert check_page.check_nonidentified_folds(html, data)
-    extra = page.replace("</li>", '<span class="det">An extra note.</span></li>')
-    assert any("role sentences" in e for e in check_page.check_nonidentified_folds(extra, data))
-    if stage != "exists":
-        missing_stage = page.replace(f'<span class="det">It is {stage.replace("_", " ")} and not yet set up.</span>', "")
-        assert any("role sentences" in e for e in check_page.check_nonidentified_folds(missing_stage, data))
-
-
-def test_closest_group_normal_with_remaining_live_claims():
-    claims = [{"id": "role", "kind": "function", "body_id": "lab", "text": "It publishes research."}]
-    data, html, group = _closest_fold_fixture(claims=claims)
-    page = html.replace("</details>", group + "</details>")
-    assert check_page.check_nonidentified_folds(page, data) == []
-    assert check_page.check_nonidentified_folds(html, data)
-    assert any("role sentences" in e for e in check_page.check_nonidentified_folds(page.replace("It publishes research.", ""), data))
-
-
-def test_closest_group_kept_for_an_expired_role_claim():
-    # An expired role stays shown and marked (design section 4), so its group is never omitted.
-    claims = [{"id": "old", "kind": "function", "body_id": "lab", "expired": True, "text": "It tested models."}]
-    data, html, group = _closest_fold_fixture(claims=claims)
-    page = html.replace("</details>", group + "</details>")
-    assert check_page.check_nonidentified_folds(page, data) == []
-    assert check_page.check_nonidentified_folds(html, data)
-    assert any("role sentences" in e for e in check_page.check_nonidentified_folds(page.replace("It tested models.", ""), data))
-
-
-def test_closest_body_sources_move_to_the_finding_that_names_it():
-    data, html, group = _closest_fold_fixture(body_sources=("s1", "s2"))
-    assert check_page.check_nonidentified_folds(html, data)
-    # A source link in the footer is not a citation mark on the card's finding.
-    footer = '<div class="foot"><a data-source-id="s2">Source two</a></div>'
-    assert check_page.check_nonidentified_folds(html.replace("</details>", footer + "</details>"), data)
-    complete = html.replace('</p></details>', '<span class="cites"><a class="cn" data-source-id="s2">2</a></span></p></details>')
-    assert check_page.check_nonidentified_folds(complete, data) == []
-
-
-def test_closest_group_legacy_still_shows_name_and_stage():
-    data, html, group = _closest_fold_fixture(migrated=False)
-    assert check_page.check_nonidentified_folds(html.replace("</details>", group + "</details>"), data) == []
-    assert check_page.check_nonidentified_folds(html, data)
-
-
-def _translated_lead_fixture():
-    claim = {"id": "lead", "kind": "function", "body_id": "lab", "lead": True,
-             "text": 'It says it "tests models" with them.', "citations": {"text": ["s1"]}}
-    data = {"jurisdictions": [{"id": "XX", "status": "none_identified", "europe_scope": True, "summary": claim["text"],
-                              "closest_body": {"body_id": "lab"}, "claims": [claim]}],
-            "sources": [{"id": "s1", "language": "de", "excerpts": [{"text": "prüft Modelle", "gloss": "tests models",
-                         "supports": ["/jurisdictions/0/claims/0/text"]}]}]}
-    quote = '<span class="quotation"><span class="quote-text">"tests models"</span></span>'  # summary text: the translation alone (Naming)
-    marker = '<span class="small translation"> translated from German</span>'
-    cites = '<span class="cites"><a class="cn" data-source-id="s1">1</a></span>'
-    html = (f'<details id="c-xx"><div class="claim" data-claim-id="lead"><span class="claim-text">It says it {quote} with them.{cites}</span>'
-            '<details class="quote" data-quote-claim="lead" data-translated="Translated from German"><summary aria-label="Quote, translated from German">Quote</summary></details></div></details>')
-    return data, html, quote, marker, cites
-
-
-def test_quote_translation_sentence_has_no_marker_and_shows_the_translation_alone_with_citation_glue():
-    data, html, _, _, cites = _translated_lead_fixture()
-    assert check_page.check_claim_cards(html, data) == []
-    glued = html.replace("them." + cites, '<span class="cite-glue">them.' + cites + '</span>')
-    assert check_page.check_claim_cards(glued, data) == []
-
-
-@pytest.mark.parametrize("placement", ["inside-quote", "sentence-end", "after-citations", "original-tip", "focus-stop", "original-line"])
-def test_quote_translation_rejects_sentence_markers_or_an_original_in_summary_text(placement):
-    data, html, quote, marker, cites = _translated_lead_fixture()
-    if placement == "inside-quote":
-        html = html.replace(quote, quote[:-7] + marker + "</span>")
-    elif placement == "sentence-end":
-        html = html.replace(cites, marker + cites)
-    elif placement == "after-citations":
-        html = html.replace(cites, cites + marker)
-    elif placement == "original-tip":  # the former tip route
-        html = html.replace('<span class="quote-text">', '<span class="quote-text" tabindex="0" aria-description="prüft Modelle">')
-    elif placement == "focus-stop":  # a focus stop alone, with no tip left to show
-        html = html.replace('<span class="quote-text">', '<span class="quote-text" tabindex="0">')
-    else:  # the detail layer's original line inside the claim sentence
-        html = html.replace('"tests models"</span>', '"tests models"</span><span class="original small quote-original" lang="de">"prüft Modelle"</span>')
-    assert any("translation" in e or "translated" in e for e in check_page.check_claim_cards(html, data))
+        assert any('Institute: summary text shows the English name alone' in e for e in faults(broken))
+    assert faults(html, shown) == []
 
 
 def test_quote_label_names_each_plain_language_once():
@@ -1473,144 +1168,75 @@ def interval_case(credit="2024-02-09", lineage_date=None, kind="published_work")
     return {"dataset": {"as_of": "2026-10-20"}, "jurisdictions": [jurisdiction], "institutes": [institute], "sources": []}
 
 
-def interval_html(status="Announced 26 Oct 2023, 7 days earlier", activity="First published evaluation work about 3 months after it was established.", cites=("designation", "speech"),
-                  caveat="It does not measure speed or quality.", table="",
-                  activity_caveat="It is not a measure of speed or quality."):
+def status_value(status="Announced 26 Oct 2023, 7 days earlier", cites=("designation", "speech"), caveat="It does not measure speed or quality."):
     links = "".join(f'<a class="cn" data-source-id="{sid}">{n}</a>' for n, sid in enumerate(cites, 1))
     head, comma, amount = (status or "").partition(", ")
     amount, _, tail = amount.rpartition(" ")
     gap = (f'{head}, <abbr class="g interval" data-exp="{caveat}">{amount}</abbr> <span class="cite-glue">{tail}' if comma else f'<span class="cite-glue">{head}') if status else ""
-    line = f'<span class="small qualifiers activity-interval">{activity}</span>' if activity else ""
-    return (
-        '<article class="card" data-j="GB">'
-        f'<div class="row" data-track="3"><div class="k">Status</div><div class="v"><span class="qualified"><span class="value-line">Established 2 Nov 2023</span>'
-        f'<span class="small qualifiers">{gap}<span class="cites">{links}</span>{"</span>" if status else ""}</span></span></div></div>'
-        f'<div class="row" data-track="11"><div class="k"><abbr class="g" tabindex="0" data-tip="{activity_caveat}">Evaluation work</abbr></div><div class="v"><span class="smark value activity"><span class="activity-kinds">'
-        '<span class="qualified activity-kind"><span class="value-line activity-clause" data-kind="published_work">Technical work</span>'
-        f'<span class="small qualifiers activity-since">since 9 Feb 2024</span></span>{line}</span></span></div></div></article>'
-        f'<table><tbody id="world-rows"><tr data-j="GB"><td>{table}</td></tr></tbody></table>'
-    )
+    return ('<p class="state-status"><span class="qualified"><span class="value-line">Established 2 Nov 2023</span>'
+            f'<span class="small qualifiers">{gap}<span class="cites">{links}</span>{"</span>" if status else ""}</span></span></p>')
 
 
-def test_interval_oracle_accepts_exact_intervals_with_caveat_and_citations():
-    hand = {"GB": ("Announced 26 Oct 2023, 7 days earlier", "about 3 months after it was established")}
-    assert check_page.check_interval_output(interval_html(), interval_case(), hand) == []
+def status_faults(html, data):
+    record, = data["jurisdictions"]
+    since, _, counted = check_page.expected_intervals(record, data["institutes"][0], data["dataset"]["as_of"])
+    return check_page.status_interval_faults(BeautifulSoup(html, "html.parser").p, record, since, counted)
 
 
-@pytest.mark.parametrize(
-    ("html", "data", "message"),
-    [
-        (interval_html(status="Proposed 26 Oct 2023, 7 days earlier"), interval_case(), "Status interval"),
-        (interval_html(status="Announced 26 Oct 2023, 8 days earlier"), interval_case(), "Status interval"),
-        (interval_html(activity="First published evaluation work about 4 months after it was established."), interval_case(), "Evaluation work interval"),
-        (interval_html(activity=None), interval_case(), "Evaluation work interval"),
-        (interval_html(cites=("designation",)), interval_case(), "citations do not cover the announcement"),
-        (interval_html(caveat="Counted from the dates."), interval_case(), "caveat"),
-        (interval_html(caveat="It is not a measure of speed or quality."), interval_case(), "caveat"),
-        (interval_html(activity_caveat="Counted from the dates."), interval_case(), "caveat"),
-        (interval_html(table='<span class="activity-interval">x</span>'), interval_case(), "table shows an interval"),
-        # Option A: an output that does not qualify never ends the interval.
-        (interval_html(), interval_case(kind="none"), "Evaluation work interval"),
-        # A month-only credit date gives a range, which never reaches the card.
-        (interval_html(), interval_case(credit="2024-02"), "Evaluation work interval"),
-    ],
-)
-def test_interval_oracle_rejects_mutations(html, data, message):
-    assert any(message in error for error in check_page.check_interval_output(html, data))
+def test_status_interval_accepts_the_exact_interval_with_caveat_and_citations():
+    assert status_faults(status_value(), interval_case()) == []
 
 
-def test_interval_oracle_counts_to_the_institute_credit_date_not_the_lineage_date():
-    data = interval_case(credit="2024-05-01", lineage_date="2024-02-09")
-    html = interval_html(activity="First published evaluation work about 6 months after it was established.").replace("since 9 Feb 2024", "since 1 May 2024")
-    assert check_page.check_interval_output(html, data) == []
+@pytest.mark.parametrize(("html", "message"), [
+    (status_value(status="Proposed 26 Oct 2023, 7 days earlier"), "Status interval"),
+    (status_value(status="Announced 26 Oct 2023, 8 days earlier"), "Status interval"),
+    (status_value(cites=("designation",)), "citations do not cover the announcement"),
+    (status_value(caveat="Counted from the dates."), "caveat"),
+    (status_value(caveat="It is not a measure of speed or quality."), "caveat"),
+])
+def test_status_interval_rejects_mutations(html, message):
+    assert any(message in error for error in status_faults(html, interval_case()))
 
 
-def test_interval_oracle_keeps_negative_intervals_and_pins_hand_worked_wording():
-    since, line, counted = check_page.expected_intervals(*interval_case(credit="2023-09-07")["jurisdictions"], interval_case(credit="2023-09-07")["institutes"][0], "2026-10-20")
-    assert (since, line, counted) == ("Announced 26 Oct 2023, 7 days earlier", {"kind": "published_work", "text": "56 days before it was established"}, [0, 1])
-    errors = check_page.check_interval_output(interval_html(), interval_case(), {"GB": ("Announced 26 Oct 2023, 7 days earlier", None)})
-    assert any("differs from the hand-worked" in error for error in errors)
+def test_the_table_shows_no_interval():
+    row = '<table><tbody id="world-rows"><tr data-j="GB"><td>{}</td></tr></tbody></table>'
+    assert check_page.check_interval_output(row.format("Established"), interval_case()) == []
+    for kind in ("interval", "activity-interval"):
+        assert any("table shows an interval" in e for e in check_page.check_interval_output(row.format(f'<span class="{kind}">x</span>'), interval_case()))
+
+
+@pytest.mark.parametrize(("case", "wanted"), [
+    ({}, "about 3 months after it was established"),
+    ({"credit": "2024-05-01", "lineage_date": "2024-02-09"}, "about 6 months after it was established"),  # to the institute's credit date, not the lineage's
+    ({"credit": "2023-09-07"}, "56 days before it was established"),
+    ({"kind": "none"}, None),  # an output that does not qualify never ends the interval
+    ({"credit": "2024-02"}, None),  # a month-only credit date gives a range, which is not shown
+])
+def test_interval_oracle_pins_hand_worked_wording(case, wanted):
+    data = interval_case(**case)
+    since, line, counted = check_page.expected_intervals(*data["jurisdictions"], data["institutes"][0], "2026-10-20")
+    assert (since, line and line["text"], counted) == ("Announced 26 Oct 2023, 7 days earlier", wanted, [0, 1])
+    assert check_page.check_interval_output("", data, {"GB": (since, wanted)}) == []
+    assert any("differs from the hand-worked" in e for e in check_page.check_interval_output("", data, {"GB": (since, "another wording")}))
 
 
 @pytest.mark.parametrize("status", ["Announced Oct 2023, 7 days earlier", "Announced 2023, 7 days earlier", "Announced 26 Oct 2023"])
 def test_status_qualifier_rejects_inexact_or_missing_interval_wording(status):
-    assert any("Status interval" in e for e in check_page.check_interval_output(interval_html(status=status), interval_case()))
+    assert any("Status interval" in e for e in status_faults(status_value(status=status), interval_case()))
 
 
 @pytest.mark.parametrize("status", ["Announced Mar 2025", "Announced 2025", "Proposed 26 Oct 2023"])
 def test_status_qualifier_must_be_absent_when_none_is_expected(status):
     data = interval_case()
     data["jurisdictions"][0]["timeline"] = data["jurisdictions"][0]["timeline"][1:]  # no announcement: no qualifier
-    html = interval_html(status=status, cites=("designation",))
-    assert any("Status interval" in e and "differs from None" in e for e in check_page.check_interval_output(html, data))
+    assert any("Status interval" in e and "differs from None" in e for e in status_faults(status_value(status=status, cites=("designation",)), data))
 
 
-def test_interval_oracle_cites_every_tied_designation():
+def test_status_interval_cites_every_tied_designation():
     data = interval_case()
     data["jurisdictions"][0]["timeline"].append({"id": "d2", "event": "designated", "date": "2023-11-02", "citations": {"date": ["second"]}})
-    assert check_page.check_interval_output(interval_html(cites=("designation", "speech", "second")), data) == []
-    assert any("citations do not cover" in e for e in check_page.check_interval_output(interval_html(), data))
-
-
-@pytest.fixture(params=[("article", "card"), ("details", "card mini")])
-def cited_card(request):
-    tag, classes = request.param
-    heading = "summary" if tag == "details" else "h4"
-    return BeautifulSoup(
-        f'<{tag} class="{classes}" data-j="XX"><{heading}>State</{heading}>'
-        '<details class="functions"><summary>Functions</summary><p>Evidence '
-        '<span class="cites"><a class="cn" data-source-id="b" href="https://example.org/b">1</a>'
-        ',<a class="cn" data-source-id="a" href="https://example.org/a">2</a></span></p></details>'
-        '<div class="foot"><details class="srcs"><summary>2 sources</summary><ol>'
-        '<li data-source-id="b"><a href="https://example.org/b">B</a></li>'
-        '<li data-source-id="a"><a href="https://example.org/a">A</a></li>'
-        f'</ol></details></div></{tag}>',
-        "html.parser",
-    )
-
-
-def test_card_markers_match_their_own_list_inside_closed_folds(cited_card):
-    assert check_page.card_source_marker_errors(cited_card) == []
-
-
-@pytest.mark.parametrize("selector, attribute, value, message", [
-    (".cn", "text", "3", "outside its own source list"),
-    (".cn", "text", "0", "outside its own source list"),
-    (".cn", "text", "1.5", "outside its own source list"),
-    (".cn", "text", "source", "outside its own source list"),
-    (".cn", "text", "2", "does not match its own source entry"),
-    (".cn", "data-source-id", "missing", "does not match its own source entry"),
-    (".cn", "href", "https://example.org/other", "does not match its own source entry"),
-    (".cn", "href", "", "does not match its own source entry"),
-    (".srcs li:last-child", "remove", None, "outside its own source list"),
-    (".srcs li a", "remove", None, "does not match its own source entry"),
-    (".srcs", "remove", None, "outside its own source list"),
-])
-def test_card_marker_check_rejects_broken_numbers_and_entries(cited_card, selector, attribute, value, message):
-    node = cited_card.select_one(selector)
-    if attribute == "text":
-        node.string = value
-    elif attribute == "remove":
-        node.decompose()
-    else:
-        node[attribute] = value
-    assert any(message in error for error in check_page.card_source_marker_errors(cited_card))
-
-
-def test_card_markers_cannot_borrow_another_cards_list(cited_card):
-    card = cited_card.select_one(".card")
-    cited_card.append(copy.deepcopy(card))
-    card.select_one(".srcs").decompose()
-    errors = check_page.card_source_marker_errors(cited_card)
-    assert len(errors) == 2 and all("outside its own source list" in error for error in errors)
-
-
-def test_source_footer_gate_checks_card_markers(cited_card):
-    from types import SimpleNamespace
-
-    cited_card.select_one(".cn").string = "3"
-    page = SimpleNamespace(content=lambda: str(cited_card), evaluate=lambda script: [])
-    assert any("outside its own source list" in error for error in check_page.check_source_footers(page))
+    assert status_faults(status_value(cites=("designation", "speech", "second")), data) == []
+    assert any("citations do not cover" in e for e in status_faults(status_value(), data))
 
 
 @pytest.fixture
@@ -1621,8 +1247,7 @@ def alignment_case():
     }]}
     cite = f'<span class="cites"><a class="cn" data-source-id="s" href="{SOURCE_URL}">1</a></span>'
     html = (
-        '<article class="card" data-j="XX"><div class="row" data-track="3"><div class="v">Planned ' + cite + '</div></div>'
-        f'<details class="srcs"><ol><li data-source-id="s"><a href="{SOURCE_URL}">Source</a></li></ol></details></article>'
+        f'<div class="srcs"><ol><li data-source-id="s"><a href="{SOURCE_URL}">Source</a></li></ol></div>'
         '<table><tbody id="world-rows"><tr data-j="XX"><td><span class="smark"><i class="sw"></i>Planned</span></td>'
         '<td data-col="since">1 Jan 2026 ' + cite + '</td>'
         '<td data-col="budget"><span class="missing na"><span aria-hidden="true">–</span><span class="vh">Not applicable</span></span></td></tr></tbody></table>'
@@ -1631,14 +1256,9 @@ def alignment_case():
 
 
 @pytest.mark.parametrize("selector, message", [
-    ('.card', '.card:not(.mini)[data-j="XX"]'),
-    ('.row', 'XX .row'),
-    ('.srcs li', 'XX .srcs li'),
     ('li[data-source-id]', 'li[data-source-id]'),
     ('.cn', '.cn'),
     ('.cites', '.cites'),
-    ('#world-rows tr', '#world-rows tr[data-j="XX"]'),
-    ('#world-rows [data-col="since"]', 'XX #world-rows [data-col="since"]'),
     ('#world-rows td', '#world-rows td'),
     ('.smark', '.smark:not([data-state])'),
     ('.missing.na', '.missing.na'),
@@ -1651,12 +1271,6 @@ def test_source_alignment_rejects_empty_selections(alignment_case, selector, mes
     assert f"source_alignment: {message} matched 0" in check_page.check_source_alignment(str(soup), data)
 
 
-def test_source_alignment_rejects_zero_comparable_rows(alignment_case):
-    soup, data = alignment_case
-    soup.select_one('.row')['data-track'] = '999'
-    assert 'source_alignment: XX .row[data-track] for card/table citations matched 0' in check_page.check_source_alignment(str(soup), data)
-
-
 def test_source_alignment_unknown_figures_need_missing_marks(alignment_case):
     soup, data = alignment_case
     data['institutes'] = [{'id': 'xx', 'jurisdiction_id': 'XX', 'status': 'planned', 'display': {'budget': None, 'staff': None}}]
@@ -1666,38 +1280,13 @@ def test_source_alignment_unknown_figures_need_missing_marks(alignment_case):
     assert 'source_alignment: .missing:not(.na) matched 0' in check_page.check_source_alignment(str(soup), data)
 
 
-def test_source_alignment_allows_source_free_records_and_needs_the_eu_row(alignment_case):
+def test_source_alignment_allows_source_free_records(alignment_case):
     soup, data = alignment_case
     for node in soup.select('.srcs, .cites'):
         node.decompose()
     data['jurisdictions'][0].update(source_ids=[], citations={})
-    assert check_page.check_source_alignment(str(soup), data) == []
-    data['jurisdictions'][0]['kind'] = 'supranational'
-    soup.select_one('#world-rows')['id'] = 'world-eu'
-    assert check_page.check_source_alignment(str(soup), data) == []
-    soup.select_one('#world-eu').decompose()
-    assert any('tr[data-j="XX"]' in e for e in check_page.check_source_alignment(str(soup), data))
-
-
-@pytest.mark.parametrize("selector, message", [
-    ('article.card', 'article.card:not(.mini)[data-j="GB"]'),
-    ('.row[data-track="3"]', 'GB .row[data-track="3"]'),
-    ('.row[data-track="11"]', 'GB .row[data-track="11"]'),
-])
-def test_interval_output_requires_card_and_rows_even_without_intervals(selector, message):
-    data = interval_case(kind='none')
-    data['jurisdictions'][0]['timeline'] = []
-    soup = BeautifulSoup(interval_html(status=None, activity=None), 'html.parser')
-    assert check_page.check_interval_output(str(soup), data) == []
-    for node in soup.select(selector):
-        node.decompose()
-    assert f'interval_output: {message} matched 0' in check_page.check_interval_output(str(soup), data)
-
-
-def test_interval_output_allows_absent_full_cards_for_none_identified():
-    data = interval_case()
-    data['jurisdictions'][0]['status'] = 'none_identified'
-    assert check_page.check_interval_output('', data) == []
+    # The state's row passes without a source; the page as a whole still has to give the check some to compare.
+    assert check_page.check_source_alignment(str(soup), data) == ['source_alignment: li[data-source-id] matched 0']
 
 
 @pytest.fixture
@@ -2385,7 +1974,7 @@ def test_a_recorded_exception_prints_as_the_original_through_main(rendered, monk
 
 
 STATIC_CHECKS = ("check_method_pages", "check_dom", "check_agent_files", "check_static_page", "check_hydrated", "check_archive_links",
-                 "check_reread_lines", "check_launch_assets", "check_publications_page", "check_state_pages", "check_state_records", "check_page_data", "check_budget_ratio_downloads", "check_state_downloads", "check_state_download_buttons")
+                 "check_reread_lines", "check_launch_assets", "check_publications_page", "check_state_pages", "check_state_records", "check_page_data", "check_budget_ratio_downloads", "check_state_downloads")
 
 
 @pytest.mark.parametrize("failed_check", [None, *STATIC_CHECKS])
@@ -2754,14 +2343,13 @@ def test_skip_static_is_only_for_detector_runs(args, ok):
 
 
 MOVED_TO_CONTENT = {  # content family module -> the check_page helpers it now runs
-    "claims": ("check_claim_cards",),
     "functions": ("functions_structure", "functions_forms_structure"),
     "funding": ("check_budget_output", "check_funding_outside", "check_interval_output", "check_per_person", "check_no_rate_amounts", "check_euro_amounts", "check_funding_focus"),
     "sources": ("check_source_alignment", "check_generic_sources"),
-    "record_rows": ("check_leadership_rows", "check_access_groups", "check_setup_groups", "check_status_lines"),
+    "record_rows": ("check_access_groups", "check_setup_groups", "check_status_lines"),
     "summary": ("check_summary_data", "check_figures_row", "check_significant_figures"),
     "activity": ("check_operating_output",),
-    "names": ("check_section_bar", "check_institute_names", "check_former_names", "check_nonidentified_folds", "check_terms_once"),
+    "names": ("check_section_bar", "check_institute_names", "check_former_names", "check_terms_once"),
     "staff": ("check_staff_figures",),
 }
 
@@ -2848,47 +2436,6 @@ def test_the_staff_fixture_names_its_source_and_quote_for_every_entry():
     assert [e["institute_id"] for e in entries if e["quote"] not in excerpts.get(e["source_id"], [])] == []
 
 
-@pytest.mark.parametrize("space", [" ", "\u00a0"])
-def test_authority_line_states_the_recorded_designation(space):
-    data = _fold_data()
-    assert any("does not say it is proposed" in e for e in check_page.check_nonidentified_folds(_fold_html(status="designated by law"), data))
-    body = data["jurisdictions"][0]["related_bodies"][0]
-    body["designation_step"] = {"text": "bill tabled", "date": "2026-09-24"}
-    assert any("latest step" in e for e in check_page.check_nonidentified_folds(_fold_html(), data))
-    assert check_page.check_nonidentified_folds(_fold_html(status=f"proposed, bill tabled on 24{space}Sep{space}2026"), data) == []
-    body.pop("designation_step")
-    body.update(designation_state="designated", designation_basis="law")
-    assert check_page.check_nonidentified_folds(_fold_html(status=f"designated{space}by{space}law"), data) == []
-    assert any("designated by law" in e for e in check_page.check_nonidentified_folds(_fold_html(status="designated by decree"), data))
-    assert any("designated by law" in e for e in check_page.check_nonidentified_folds(_fold_html(status="not designated by law"), data))
-    body.update(designation_state=None, designation_basis=None)
-    assert check_page.check_nonidentified_folds(_fold_html(status="designation not found"), data) == []
-    assert any("does not record" in e for e in check_page.check_nonidentified_folds(_fold_html(status="designated"), data))
-
-
-def test_closest_body_stage_line_says_its_stage():
-    data = _fold_data()
-    data["jurisdictions"][0]["closest_body"] = {"name": "INSAIT (Sofia University)", "stage": "planned", "note": "It tests.", "source_ids": ["s1"]}
-    def page(lines):
-        dets = "".join(f'<span class="det">{d}</span>' for d in lines)
-        return _fold_html().replace(
-            '<div class="body-group"><p class="gl">Other bodies</p><ul><li><span class="body-name">INSAIT (Sofia University)<span class="cites"><a class="cn">1</a></span></span></li></ul></div>',
-            f'<div class="body-group closest"><p class="gl">Closest body</p><ul><li><span class="body-name">INSAIT (Sofia University)</span>{dets}<span class="cites"><a class="cn">1</a></span></li></ul></div>')
-    def closest_first(html):  # pattern order: the closest body's group comes first
-        a, rest = html.split('<div class="body-group closest">', 1)
-        closest, after = rest.split("</div>", 1)
-        return a.replace('<div class="body-group"><p class="gl">AI Act authorities</p>', '<div class="body-group closest">' + closest + '</div><div class="body-group"><p class="gl">AI Act authorities</p>', 1) + after
-    assert check_page.check_nonidentified_folds(closest_first(page(["It tests.", "It is planned and not yet set up."])), data) == []
-    assert any("closest body shows" in e for e in check_page.check_nonidentified_folds(closest_first(page(["It tests.", "It is proposed and not yet set up."])), data))
-    assert any("closest body shows" in e for e in check_page.check_nonidentified_folds(closest_first(page(["It tests.", "Planned; its government role does not qualify."])), data))
-
-
-def test_an_extra_or_repeated_group_fails():
-    data = _fold_data()
-    extra = _fold_html().replace("</details>", '<div class="body-group"><p class="gl">Again</p><ul><li><span class="body-name">INSAIT (Sofia University)</span></li></ul></div></details>')
-    assert any("matches no expected group or repeats one" in e for e in check_page.check_nonidentified_folds(extra, data))
-
-
 @pytest.mark.parametrize("host, form, reports_to, expected", [
     ("National Institute of Standards and Technology (NIST)", "unit_in_existing_body", {"name": "Department of Commerce"}, "NIST"),
     ("Digital Trust Centre at Nanyang Technological University (NTU), with IMDA", "university_centre",
@@ -2908,35 +2455,6 @@ def test_an_extra_or_repeated_group_fails():
 ])
 def test_host_short_form(host, form, reports_to, expected):
     assert check_page.host_short({"host": host, "legal_form": form, "reports_to": reports_to}) == expected
-
-
-def form_card(jid, text):
-    return f'<article class="card" data-j="{jid}"><div class="row" data-track="4"><div class="k">Form</div><div class="v">{text}</div></div></article>'
-
-
-@pytest.mark.parametrize("text, errors", [
-    ("Unit in a government agency (NIST); set up by an executive decision", 0),
-    ("Unit in a government agency; set up by an executive decision", 1),
-    ("Unit in a government agency (National Institute of Standards and Technology)", 1),
-    # As rendered: the acronym is its own element and the citation marks follow the text.
-    ('Unit in a government agency (<abbr class="g" tabindex="0">NIST</abbr>); set up by ministerial '
-     '<span class="cite-glue">act<span class="cites"><a class="cn">1</a>,<a class="cn">4</a></span></span>', 0),
-    ('Unit in a government agency <span class="cite-glue">(NIST)<span class="cites"><a class="cn">3</a></span></span>', 0),
-])
-def test_form_row_names_the_host(text, errors):
-    data = {"institutes": [{"jurisdiction_id": "US", "host": "National Institute of Standards and Technology (NIST)",
-                            "legal_form": "unit_in_existing_body", "reports_to": {"name": "Department of Commerce"}}]}
-    assert len(check_page.check_form_host(BeautifulSoup(form_card("US", text), "html.parser"), data)) == errors
-
-
-@pytest.mark.parametrize("form, text, errors", [
-    ("unit_in_existing_body", "Unit in a ministry", 0),
-    ("unit_in_existing_body", "Unit in a ministry (Cabinet Office)", 1),
-    ("federation_of_existing_bodies", "Network of existing bodies Members: ANSSI (cyber agency)", 0),
-])
-def test_form_row_without_a_host_name(form, text, errors):
-    data = {"institutes": [{"jurisdiction_id": "GB", "host": "Cabinet Office", "legal_form": form, "reports_to": {"name": "Cabinet Office"}}]}
-    assert len(check_page.check_form_host(BeautifulSoup(form_card("GB", text), "html.parser"), data)) == errors
 
 
 def test_quote_translations_fold_shows_the_original_muted_and_no_tip():
@@ -3017,27 +2535,26 @@ def test_funding_focus_rejects_a_record_in_the_wrong_group_and_a_fold_without_a_
     assert any("neither a row nor a names-line entry" in e for e in check_page.check_funding_focus(BeautifulSoup(hostless, "html.parser"), data))
 
 
-def test_status_qualifiers_are_one_list_everywhere():
+def test_status_qualifiers_are_one_list_in_the_table():
     data = {"jurisdictions": [{"id": "SE", "status": "exploring", "status_confidence": "medium", "display": {"advisory": True}}]}
     mark = '<td>x</td><td>r</td><td><span class="smark">Exploring</span>{}</td>'
     one = '<div class="small qualifiers"><span class="meta-item">On an advisory recommendation</span><span class="meta-item">medium confidence</span></div>'
     stacked = '<div class="small qualifiers">On an advisory recommendation</div><div class="small qualifiers">medium confidence</div>'
-    card = '<div id="c-se"><span class="qualified"><span class="value-line">Exploring 26 Nov 2024</span> <span class="small qualifiers">On an advisory recommendation · {}</span></span></div>'
 
-    def page(cell, conf):
-        return BeautifulSoup(f'<table><tbody id="world-rows"><tr data-j="SE">{mark.format(cell)}</tr></tbody></table>' + card.format(conf), "html.parser")
-    assert check_page.check_status_qualifiers(page(one, "medium confidence"), data) == []
-    assert check_page.check_status_qualifiers(page(stacked, "medium confidence"), data)  # stacked lines
-    assert check_page.check_status_qualifiers(page(one, ""), data)  # the card drops its confidence
+    def page(cell):
+        return BeautifulSoup(f'<table><tbody id="world-rows"><tr data-j="SE">{mark.format(cell)}</tr></tbody></table>', "html.parser")
+    assert check_page.check_status_qualifiers(page(one), data) == []
+    assert check_page.check_status_qualifiers(page(stacked), data)  # stacked lines
+    assert check_page.check_status_qualifiers(page(one.replace("medium confidence", "")), data)  # the confidence dropped
     plain = '<div class="small qualifiers" title="Covered by a search">multi-state search only</div>'
     termed = '<div class="small qualifiers"><abbr class="g" tabindex="0" aria-description="Covered by a search">multi-state search only</abbr></div>'
-    assert check_page.check_status_qualifiers(page(one + plain, "medium confidence"), data)
-    assert check_page.check_status_qualifiers(page(one + termed, "medium confidence"), data) == []
+    assert check_page.check_status_qualifiers(page(one + plain), data)
+    assert check_page.check_status_qualifiers(page(one + termed), data) == []
     named = {"jurisdictions": [{**data["jurisdictions"][0], "status_since": "2024-11-26", "timeline": [
         {"date": "2024-11-26", "instrument": "advisory_report", "by": "the AI Commission"}]}]}
-    assert check_page.check_status_qualifiers(page(one, "medium confidence"), named)  # the record names who recommended it
+    assert check_page.check_status_qualifiers(page(one), named)  # the record names who recommended it
     none = {"jurisdictions": [{"id": "SE", "status": "none_identified", "status_confidence": "low", "display": {}}]}
-    assert check_page.check_status_qualifiers(page("", ""), none) == []  # None identified shows no confidence
+    assert check_page.check_status_qualifiers(page(""), none) == []  # None identified shows no confidence
 
 
 def test_an_absence_carries_no_citation():
@@ -3115,7 +2632,7 @@ def use(term):
     ('<abbr class="g" aria-description="x">UK <span>AISI</span></abbr>', None),  # a whole name may carry its own tip
 ])
 def test_a_term_is_marked_once_where_a_reader_first_meets_it(text, finding):
-    faults = marked(f'<article class="card" id="c-kr" data-j="KR"><div class="v">{text}</div></article>')
+    faults = marked(f'<div id="record"><div class="v">{text}</div></div>')
     assert faults == [] if finding is None else faults and finding in faults[0]
 
 
@@ -3149,6 +2666,6 @@ def test_no_mark_falls_inside_a_recorded_name(html, split):
 
 
 def test_a_term_in_a_recorded_name_needs_no_mark():
-    card = '<article class="card" id="c-ug" data-j="UG"><p>Ministry of ICT</p><p>{}</p></article>'
-    assert check_page.terms_marked_once(BeautifulSoup(card.format(use("ICT") + " policy"), "html.parser"), NAMED, check_page.TERM_SCOPES) == []
-    assert check_page.terms_marked_once(BeautifulSoup(card.format("ICT policy"), "html.parser"), NAMED, check_page.TERM_SCOPES)
+    record = '<div id="record"><p>Ministry of ICT</p><p>{}</p></div>'
+    assert check_page.terms_marked_once(BeautifulSoup(record.format(use("ICT") + " policy"), "html.parser"), NAMED, check_page.TERM_SCOPES) == []
+    assert check_page.terms_marked_once(BeautifulSoup(record.format("ICT policy"), "html.parser"), NAMED, check_page.TERM_SCOPES)

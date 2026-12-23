@@ -88,6 +88,8 @@ def test_every_item_rejects_missing_repeated_displaced_or_drifting_headings(sour
         section.insert(0, soup.new_tag("p"))
     elif mutation == "heading-text":
         heading.string = "Wrong heading"
+    elif not soup.select_one(f'.group-nav a[href="#{item_id}"]'):  # a group of one item has no row, so an added one is the drift
+        section.insert_before(BeautifulSoup(f'<nav class="group-nav"><span class="group-links"><a href="#{item_id}">Row</a></span></nav>', "html.parser"))
     else:
         soup.select_one(f'.group-nav a[href="#{item_id}"]').string = "Wrong row label"
     assert check_page.item_heading_errors(soup), (item_id, mutation)

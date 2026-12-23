@@ -152,7 +152,6 @@ click({detail:0});assert.equal(focused,earlier[0]);assert.ok(!earlier[0].classLi
 '''
     subprocess.run(["node", "-e", script], check=True, capture_output=True, text=True)
     assert 'updateFold("development-list", "developments-more")' in source
-    assert 'updateFold("publication-list", "publications-more")' in source
 
 
 def test_news_palette_and_shared_arrival():
@@ -185,8 +184,8 @@ nodes.news={id:'news',tagName:'DIV',classList:{contains:c=>c==='group'},matches:
  querySelector:s=>s==='.group-nav'?{getBoundingClientRect:()=>({height:36})}:sections.developments,
  closest:()=>null,scrollIntoView(){scrolled=this;}};
 Object.values(sections).forEach(s=>s.parentElement=nodes.news);
-const document={getElementById:id=>nodes[id],querySelector:()=>({getBoundingClientRect:()=>({height:60})})}, groups=[[],Object.values(sections),[]];
-function markArrival(card){assert.equal(card,null);}
+const document={getElementById:id=>nodes[id],querySelector:()=>({getBoundingClientRect:()=>({height:60})})}, groups=[[],Object.values(sections),[]], J={};
+function formerCard(){return null;} // no address of a former card here
 function scheduleSpy(){scheduled=true;}
 ''' + "const ANCHOR_ALIASES=" + json.dumps(aliases) + ";\n" + anchor_target + helpers + r'''
 for(const id of ['updates','news','developments','publications','developments-h']){
@@ -208,8 +207,8 @@ def rendered_rows(rows):
     """Run the actual item renderer and shared dateline, preserving their DOM order."""
     source = (ROOT / "site/index.html").read_text()
     helpers = source[source.index("  var MON ="):source.index("  function saveText(")]
-    helpers += source[source.index("  function sepGap("):source.index("  // One footer for full records")]
-    helpers += source[source.index("  function updateDateline("):source.index("  // Both News lists")]
+    helpers += source[source.index("  function sepGap("):source.index("  // A state record's sources, numbered")]
+    helpers += source[source.index("  function updateDateline("):source.index("  // The Developments list extends")]
     script = r'''
 function el(tag, cls, text) { return {tag,tagName:tag.toUpperCase(),className:cls||'',dataset:{},attrs:{},children:text==null?[]:[{text}],
  setAttribute(k,v){this.attrs[k]=v;},appendChild(n){this.children.push(n);return n;}}; }
@@ -228,15 +227,8 @@ def page(data):
     rows = display.recent_publications(data)
     data["dataset"]["display"]["publications"] = rows
     target = soup.select_one("#publication-list")
-    for n, row in enumerate(BeautifulSoup(rendered_rows(rows), "html.parser").select("li")):
-        if n >= 5:
-            row["class"].append("earlier")
-            row["hidden"] = ""
+    for row in BeautifulSoup(rendered_rows(rows[:5]), "html.parser").select("li"):
         target.append(row)
-    control = soup.select_one("#publications-more")
-    if len(rows) > 5:
-        del control["hidden"]
-        control.string = f"Show earlier ({len(rows) - 5})"
     footer = soup.select_one("footer")
     footer.append(soup.new_tag("a", href="feed.xml", attrs={"class": "foot-feed", "data-tip": "Atom feed of developments, publications and releases, for a feed reader"}))
     footer.contents[-1].string = "Follow news"
@@ -275,8 +267,8 @@ def test_gate_accepts_renderer_and_rejects_old_page():
     assert check_page.check_update_links(soup)
 
 
-@pytest.mark.parametrize("mutation", ["order", "date", "name", "url", "title", "language", "dateline-last", "six-visible", "count", "window", "note", "term-heading", "intro", "old-tab", "old-heading", "missing-feed", "wrong-download", "no-footer-feed", "producer-and-page",
-                                     "h3-subheading", "h3-developments", "wrong-publications-heading", "reversed-items", "extra-between-items", "missing-body-style", "missing-news-row", "duplicate-news-row", "wrong-news-row-target", "wrong-news-row-name", "old-tab-mapping", "old-tab-target", "foot-before-fold", "shared-foot", "old-one-section"])
+@pytest.mark.parametrize("mutation", ["order", "date", "name", "url", "title", "language", "dateline-last", "sixth-row", "four-rows", "hidden-row", "note", "term-heading", "intro", "old-tab", "old-heading", "missing-feed", "wrong-download", "no-footer-feed", "producer-and-page",
+                                     "h3-subheading", "h3-developments", "wrong-publications-heading", "reversed-items", "extra-between-items", "missing-body-style", "missing-news-row", "duplicate-news-row", "wrong-news-row-target", "wrong-news-row-name", "old-tab-mapping", "old-tab-target", "foot-before-list", "shared-foot", "old-one-section"])
 def test_gate_rejects_mutations(mutation):
     data = sample()
     soup = page(data)
@@ -291,14 +283,12 @@ def test_gate_rejects_mutations(mutation):
             node.string = "wrong"
     elif mutation == "dateline-last":
         first.append(first.select_one(".development-label").extract())
-    elif mutation == "six-visible":
-        del soup.select_one("#publication-list .earlier")["hidden"]
-    elif mutation in ("count", "window"):
-        control = soup.select_one("#publications-more")
-        if mutation == "count":
-            control.string = "Show 99 earlier"
-        else:
-            control["data-tip"] = "Earlier publications"
+    elif mutation == "sixth-row":
+        first.find_parent().append(BeautifulSoup(rendered_rows(display.recent_publications(data)[5:6]), "html.parser"))
+    elif mutation == "four-rows":
+        soup.select("#publication-list > li")[-1].decompose()
+    elif mutation == "hidden-row":
+        soup.select("#publication-list > li")[-1]["hidden"] = ""
     elif mutation == "note":
         soup.select_one("#publications").insert_after(soup.new_tag("button", attrs={"class": "info", "type": "button", "data-tip": "Credited work."}))
     elif mutation == "term-heading":  # the former form: the heading word as a dotted term
@@ -348,8 +338,8 @@ def test_gate_rejects_mutations(mutation):
         soup.select_one('.secnav a[href="#news"]')["data-sections"] = "news"
     elif mutation == "old-tab-target":
         soup.select_one('.secnav a[href="#news"]')["href"] = "#developments"
-    elif mutation == "foot-before-fold":
-        soup.select_one("#publications-more").insert_before(soup.select_one("#publication-section .section-foot").extract())
+    elif mutation == "foot-before-list":
+        soup.select_one("#publication-list").insert_before(soup.select_one("#publication-section .section-foot").extract())
     elif mutation == "shared-foot":
         soup.select_one('#news').append(soup.select_one("#publication-section .section-foot").extract())
     elif mutation == "old-one-section":

@@ -38,8 +38,8 @@ SITE_SOURCE = '''<!doctype html><html><head><title>Tracker</title>
 </script></body></html>'''
 
 
-def render_record(record, *, state=True, sources=False, listed=True):
-    """Run the actual card and state adapter with a small DOM, without Chrome."""
+def render_record(record, *, sources=False):
+    """Run the actual record renderer and state adapter with a small DOM, without Chrome."""
     source = (Path(__file__).parents[1] / "site/index.html").read_text()
 
     def function(name):
@@ -48,11 +48,10 @@ def render_record(record, *, state=True, sources=False, listed=True):
         return line if line.endswith("}") else source[start:source.index("\n  }", start) + 4]
 
     helpers = "\n".join(function(name) for name in (
-        "sourceFooter", "appendUncited", "correctionUrl", "correctionLink", "instituteCard", "negativeCard", "recordCard", "renderStates", "statusMark", "statusSwatch", "statusDrawing", "svgEl", "statusSince", "statusSources", "statusWord", "authorityInSummary", "namedBodySources", "unique", "closestBodyInSummary", "reasonForSummary", "authorityOrder", "bodyClaims", "shownLead", "hasFundingRecords", "stateRowOrder",
+        "sourceFooter", "appendUncited", "correctionUrl", "correctionLink", "instituteCard", "negativeCard", "recordCard", "renderStates", "statusMark", "statusSwatch", "statusDrawing", "svgEl", "statusSince", "statusSources", "statusWord", "namedBodySources", "unique", "closestBodyInSummary", "reasonForSummary", "authorityOrder", "bodyClaims", "shownLead", "hasFundingRecords", "stateRowOrder",
     ))
     # The row orders, as the page declares them.
-    helpers = "\n".join(line for line in source.splitlines() if line.startswith(("  var CARD_ROWS = ", "  var STATE_KEY = ", "  var STATUS_DEFS = ", "  var SINCE = "))) + "\n" + helpers
-    helpers = "var PAGES_LISTED = " + json.dumps(listed) + ";\n" + helpers
+    helpers = "\n".join(line for line in source.splitlines() if line.startswith(("  var STATE_KEY = ", "  var STATUS_DEFS = ", "  var SINCE = "))) + "\n" + helpers
     script = r'''
 const payload = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 function esc(s) { return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;'); }
@@ -83,7 +82,7 @@ function el(tag, cls, text) {
 }
 const document={createElementNS:(_,tag)=>el(tag), createTextNode:s=>{const n=el('span');n.textContent=s;return n;}};
 const j={display:{}, ...payload.record, summary:'First sentence. Further detail.', check:{last_checked:'2026-11-25'}, source_ids:payload.sources?['source']:[]};
-const STATE_PAGES=payload.state, SOURCE_ORDERS={}, TRACK={}, LABEL={established:'Established',none_identified:'None identified'};
+const STATE_PAGES=true, SOURCE_ORDERS={}, TRACK={}, LABEL={established:'Established',none_identified:'None identified'};
 const m={as_of:'2026-11-25',repository:'https://example.org/repository'}, S={source:{}};
 const window={}, ROOT=el('html'), entries=el('div');
 const $=()=>({closest:()=>({querySelector:()=>entries})}), recordSetup=()=>({J:{[j.id]:j},I:{},S,m});
@@ -96,16 +95,15 @@ const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p 
 const citedOrder=()=>[]; // this record cites nothing
 const shownFinding=j=>({text:j.summary, ids:[]}), findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
 const recordSources=r=>r?r.source_ids || []:[], citations=()=>()=>el('span'), fieldCitations=()=>[], citeTarget=n=>n;
-const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, statusNote=()=>null, pageLink=(j,cls)=>{const a=el('a',cls,j.name+' page');a.href=j.page_path;a.setAttribute('aria-label',j.name+' page');return a;};
-const stateDownload=()=>el('a','state-dl','JSON'), sourceList=()=>el('ol',null,'Source');
+const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, statusNote=()=>null;
+const sourceList=()=>el('ol',null,'Source');
 const separated=parts=>{const n=el('span');n.append(...parts);return n;};
 const qualified=value=>value, statusQualifiers=()=>[], SHOWN_LABEL={}, prose=s=>s;
 ''' + helpers + r'''
-if (STATE_PAGES) { renderStates({}); console.log(JSON.stringify(window.renderState(j.id))); }
-else console.log(JSON.stringify({html:recordCard(j,{},S,m,true).outerHTML}));
+renderStates({}); console.log(JSON.stringify(window.renderState(j.id)));
 '''
     record = dict(record, page_path=agent_files.state_page(record["id"]))
-    result = subprocess.run(["node", "-e", script], input=json.dumps({"record": record, "state": state, "sources": sources}), text=True, capture_output=True)
+    result = subprocess.run(["node", "-e", script], input=json.dumps({"record": record, "sources": sources}), text=True, capture_output=True)
     assert result.returncode == 0, result.stderr[-2000:]
     return json.loads(result.stdout)
 
@@ -205,10 +203,10 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     assert [a["href"] for a in soup.find_all("a", string="Compare the institutes")] == ["../index.html#functions"] * 2
     assert soup.find("a", string="Full method")["href"] == "../method.html"
     links = soup.select("main #cite-section > .state-actions > a")
-    listed = ["All states"] if agent_files.state_pages_listed() else []  # listed, the foot links to the pages' index
+    listed = ["All states"] if agent_files.state_pages_listed() else []  # listed, the foot links to the table of all states
     assert [a.get_text() for a in links] == ["Download this record (JSON)", "Suggest a correction", "Main page", "Compare the institutes", *listed, "Full method"]
     if listed:
-        assert links[4]["href"] == "index.html"
+        assert links[4]["href"] == "../index.html#world"
     assert links[1]["href"] == rendered["correctionHref"]
     heading, *sections = soup.select("h1, h2, h3, h4, h5, h6")
     assert heading.get_text() == f'{record["name"]}: {status}' and next(heading.stripped_strings) == record["name"]
@@ -291,21 +289,20 @@ def test_inherited_fragments_keep_their_saved_new_tab_form(published_state, page
     assert page.select_one("footer a.wordmark")["aria-describedby"] == "licence-note opens-new-tab"
 
 
-@pytest.mark.parametrize(("kind", "europe", "status", "anchor"), [
-    ("supranational", False, "none_identified", "c-gb"),
-    ("state", True, "none_identified", "c-gb"),
-    ("state", False, "none_identified", "w-gb"),
-    ("state", False, "established", "c-gb"),
+@pytest.mark.parametrize(("kind", "europe", "status"), [
+    ("supranational", False, "none_identified"),
+    ("state", True, "none_identified"),
+    ("state", False, "none_identified"),
+    ("state", False, "established"),
 ])
-def test_page_data_follows_the_card_rule(published_state, page_parts, kind, europe, status, anchor):
+def test_page_data_gives_every_record_its_page(published_state, page_parts, kind, europe, status):
     record, = published_state["jurisdictions"]
     record.update(kind=kind, europe_scope=europe, status=status)
     published_state["sources"] = []
     page = json.loads(display.page_data(published_state))["jurisdictions"]
     shown, = page
-    assert shown["card"] is (anchor != "w-gb")
     assert shown["page_path"] == agent_files.state_page("GB")
-    assert "card" not in record and "page_path" not in record
+    assert "page_path" not in record
     soup = BeautifulSoup(state_pages.render_state_page(published_state, "GB", render_record(record), SITE_SOURCE, "style.css", **page_parts), "html.parser")
     assert soup.select_one(".navtitle")["href"] == "../index.html"
 
@@ -354,34 +351,20 @@ def test_write_state_pages_sizes_and_shared_style(tmp_path, published_state, pag
     assert soup.select_one("body > script[src]")["src"] == "state.js?v=" + hashlib.sha256(script).hexdigest()[:10]
 
 
-@pytest.mark.parametrize("public", [False, True])
-def test_state_index_lists_the_built_pages_by_status_and_follows_the_listing(monkeypatch, tmp_path, published_state, page_parts, public):
-    monkeypatch.setattr(agent_files, "STATE_PAGES_LISTED", public)
-    first, = published_state["jurisdictions"]
-    others = [dict(first, id=code, name=name, status=status, institute_id=None) for code, name, status in
-              (("ZA", "Zeta & <Land>", "none_identified"), ("AL", "Alpha", "none_identified"), ("PL", "Planland", "planned"), ("XX", "Not built", "planned"))]
-    published_state["jurisdictions"] += others
+def test_the_former_index_leads_on_to_the_table_of_every_state(tmp_path, published_state, page_parts):
+    """1.6 had a list of the state pages at state/; its address, shared since, now forwards to the tracker page's table."""
     (tmp_path / "data").mkdir()
     (tmp_path / "data/aisi.json").write_text(json.dumps(published_state), encoding="utf-8")
-    # The renderer's own result for one state; for the others the parts the index reads, in the renderer's shape.
-    labels = {"planned": "Planned", "none_identified": "None identified"}
-    rendered = {"GB": render_record(first)} | {j["id"]: {"head": "", "sections": [], "status": labels[j["status"]], "stop": f'<i class="sw st-{j["status"]}"></i>', "correctionHref": "mailto:editor@example.org"}
-                                               for j in others if j["id"] != "XX"}
-    report = state_pages.write_state_pages(tmp_path, rendered, SITE_SOURCE, **page_parts)
-    assert report["pages"] == 4 and state_pages.INDEX not in report["bytes"]
+    report = state_pages.write_state_pages(tmp_path, {"GB": render_record(*published_state["jurisdictions"])}, SITE_SOURCE, **page_parts)
+    assert report["pages"] == 1 and state_pages.INDEX not in report["bytes"]
     soup = BeautifulSoup((tmp_path / state_pages.INDEX).read_text(encoding="utf-8"), "html.parser")
-    # Status order from the definitions, names within a status; only pages that were built; each link resolves beside the index.
-    groups = [(section.h2.get_text(), [(a.get_text(), a["href"]) for a in section.select("ul.state-list > li a")]) for section in soup.select("main section.state-section")]
-    words = [rendered[code]["status"] for code in ("GB", "PL", "ZA")]
-    assert groups == [(f"{words[0]} (1)", [("Synthetic & <State>", "gb.html")]), (f"{words[1]} (1)", [("Planland", "pl.html")]),
-                      (f"{words[2]} (2)", [("Alpha", "al.html"), ("Zeta & <Land>", "za.html")])]
-    assert all((tmp_path / state_pages.INDEX).with_name(href).is_file() for _, links in groups for _, href in links)
-    assert [a.get_text() for a in soup.select(".state-nav .group-links a")] == [heading for heading, _ in groups] and all(soup.select_one(a["href"]) for a in soup.select(".state-nav a"))
-    assert len(soup.select("ul.state-list > li > .smark > i.sw")) == 4
-    assert (soup.select_one('meta[name="robots"][content="noindex"]') is None) is public
-    assert soup.select_one('link[rel="canonical"]')["href"] == agent_files.PUBLIC_URL + state_pages.INDEX.removesuffix("index.html")
-    assert soup.select_one(".secnav a.navtitle")["href"] == state_pages.DEPTH + "index.html" and soup.h1.get_text() == "State pages"
-    # No page built, no index.
+    target = state_pages.DEPTH + "index.html#world"
+    assert soup.select_one('meta[http-equiv="refresh"]')["content"] == f"0; url={target}"
+    assert [a["href"] for a in soup.select("a")] == [target]  # for a browser that does not follow the refresh
+    assert soup.select_one('meta[name="robots"]')["content"] == "noindex"
+    assert soup.select_one('link[rel="canonical"]')["href"] == agent_files.PUBLIC_URL
+    assert 'id="world"' in (Path(__file__).parents[1] / "site/index.html").read_text(encoding="utf-8")
+    # No page built, no forward.
     empty = tmp_path / "empty"
     (empty / "data").mkdir(parents=True)
     (empty / "data/aisi.json").write_text(json.dumps(published_state), encoding="utf-8")
@@ -391,51 +374,16 @@ def test_state_index_lists_the_built_pages_by_status_and_follows_the_listing(mon
 
 @pytest.mark.parametrize("status", ["none_identified", "established"])
 @pytest.mark.parametrize("sources", [False, True])
-def test_card_page_links_and_plain_state_record(published_state, status, sources):
+def test_a_state_record_repeats_neither_its_name_nor_a_link_to_its_own_page(published_state, status, sources):
     record, = published_state["jurisdictions"]
     record["status"] = status
-    long = BeautifulSoup(render_record(record, state=False, sources=sources)["html"], "html.parser")
     rendered = render_record(record, sources=sources)
     own = BeautifulSoup(rendered["sections"][0]["html"], "html.parser")
-    assert long.select_one(".card")["id"] == "c-gb" and 'id="c-gb"' in rendered["head"]
-    assert long.select_one(".card")["aria-labelledby"] == ("c-gb-name" if status == "none_identified" else "c-gb-name c-gb-status")
-    assert long.select_one("h4.name").get_text() == record["name"]
-    path = agent_files.state_page("GB")
-    assert len(long.select(f'a[href="{path}"]')) == 1  # one page link: the full card's name, or the folded card's line in its fold
-    assert not own.select(f'a[href="{path}"], details.card, .close-control')
+    assert 'id="c-gb"' in rendered["head"]
+    assert not own.select(f'a[href="{agent_files.state_page("GB")}"], details, h4, [aria-labelledby], a.state-dl')
     assert own.select_one("article.card")
-    assert not own.select("h4.name, .top, .state-record-heading, [aria-labelledby]")
-    assert not own.select("#c-gb-name, #c-gb-status")
-    open_links = long.find_all("a", string=record["name"] + " page")
-    assert not own.find_all("a", string=record["name"] + " page")
     if status == "none_identified":
-        assert not long.select("summary a")  # a folded card's head is its fold control: its one page link sits in the fold
-        after = [a.get_text() for a in long.select(".source-after a")]
-        assert open_links == long.select('details.card > p.card-page > a[aria-label="' + record["name"] + ' page"]') and len(open_links) == 1
-        assert long.select_one("p.card-page").find_previous_sibling().name in ("p", "div") and not long.select(".how ~ p.card-page, .foot a.standalone")
-        assert after[-1] == "Suggest a correction" or "Suggest a correction" not in after  # the correction link stays last (its hit area)
-        assert bool(long.select_one("details.srcs .source-after")) == sources
-        assert not own.select(".find")  # the open card shows the whole finding once, not its preview
         assert own.select_one("article.card > p").get_text() == "First sentence. Further detail."
-        assert long.select_one("details.card > summary > h4.name")
-    else:
-        assert not own.select("a.state-dl")
-        assert not open_links and not long.select(".top a.state-dl")  # the name is the page link; the JSON ends the foot row (owner, 17 Dec 2026)
-        assert long.select_one(".card > .foot > a.state-dl:last-child")
-        assert long.select_one("h4.name a").get_text() == record["name"]
-        assert long.select_one("h4.name a")["href"] == path
-        assert long.select_one("h4.name")["title"] == record["name"]
-
-
-@pytest.mark.parametrize("status", ["none_identified", "established"])
-def test_unlisted_state_pages_have_no_link_on_a_card(published_state, status):
-    """Unlisted (agent_files.STATE_PAGES_LISTED off): a card names its state in plain text and links to no state page."""
-    record, = published_state["jurisdictions"]
-    record["status"] = status
-    long = BeautifulSoup(render_record(record, state=False, listed=False)["html"], "html.parser")
-    assert not long.select(f'a[href="{agent_files.state_page("GB")}"], .state-open, .card-page')
-    assert long.select_one("h4.name").get_text() == record["name"] and not long.select("h4.name a")
-    assert long.select_one("a.state-dl")  # the record's JSON stays
 
 
 def test_address_rule_controls_paths_depth_style_and_preview(monkeypatch, tmp_path, published_state, page_parts):

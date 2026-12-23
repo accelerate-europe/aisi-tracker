@@ -231,7 +231,7 @@ def partner_source(soup):
 
 
 KEY_FAULTS = [
-    ("GB", "institute name", says("Institute", "AI Security Institute"), "card names its institute"),
+    ("GB", "institute name", says("Institute", "AI Security Institute"), "names its institute"),
     ("GB", "row gone", drops('.state-key > .row[data-row="Head"]'), "the head's rows are"),
     ("GB", "rows in another order", swap_rows, "the head's rows are"),
     ("KR", "form without its legal basis", says("Form", "Unit in a ministry"), "Form reads"),

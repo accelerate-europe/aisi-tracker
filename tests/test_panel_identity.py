@@ -6,33 +6,6 @@ import pytest
 from scripts import check_page
 
 
-@pytest.mark.parametrize('mini', [False, True])
-def test_card_content_requires_state_heading_and_original_label_binding(mini):
-    from bs4 import BeautifulSoup
-
-    shell, head = ('details', 'summary') if mini else ('article', 'div class="top"')
-    end = head.split()[0]
-    tip = '' if mini else ' title="France"'
-    status = '' if mini else '<span class="vh" id="status">, Established</span>'
-    labelled = 'name' if mini else 'name status'
-    html = f'<div class="statusgroup"><{shell} class="card {"mini" if mini else ""}" data-j="FR" aria-labelledby="{labelled}"><{head}><h4 class="name" id="name"{tip}>France</h4>{status}</{end}></{shell}></div>'
-    data = dict(jurisdictions=[dict(id='FR', name='France', status='established')])
-    assert check_page.check_card_names(html, data) == []
-    for field in ('text', 'label', 'description') + (() if mini else ('tooltip', 'status')):
-        soup = BeautifulSoup(html, 'html.parser')
-        if field == 'text':
-            soup.select_one('.name').string = 'France, National Institute for AI Evaluation and Security'
-        elif field == 'label':
-            soup.select_one('.card')['aria-labelledby'] = 'missing'
-        elif field == 'description':
-            soup.select_one('.card')['aria-describedby'] = 'status'
-        elif field == 'tooltip':
-            soup.select_one('.name')['title'] = 'INESIA'
-        else:
-            soup.select_one('.vh').decompose()
-        assert check_page.check_card_names(str(soup), data), field
-
-
 def test_phone_panel_identity_uses_base_names_for_same_named_institutes():
     from test_check_page import _names_data
 

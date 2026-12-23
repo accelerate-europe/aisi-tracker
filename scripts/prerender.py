@@ -31,7 +31,7 @@ from check_page import LOCALE, NOT_RUN, QuietHandler, browser_env, chrome_proble
 from display import page_data, state_page_lists
 from state_pages import write_state_pages
 
-WIDTH, HEIGHT = 1440, 900  # desktop; at other widths the page regroups its card rows before the data arrives
+WIDTH, HEIGHT = 1440, 900  # desktop; at other widths the page regroups its rows before the data arrives
 TIMEOUT_MS = 60_000
 
 

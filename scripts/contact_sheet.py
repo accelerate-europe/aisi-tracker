@@ -8,7 +8,7 @@ named page parts inside it. Writes, into --out:
 
 - change-NN-<slug>.jpg (only with --before): one image per logical change. Regions whose pixels
   differ beyond rendering noise are attributed to the smallest named page part holding them (a
-  card field, a table row, a section); regions in the same part at any width or theme are one
+  table row, a chart row, a section); regions in the same part at any width or theme are one
   change. Each image shows its regions at full resolution with a margin, before beside after, the
   changed area outlined in red. The pixel difference only chooses what to show; it is never a pass
   or fail.
@@ -44,14 +44,11 @@ def split(name: str) -> tuple[str, str, str]:
 
 
 def section_order(section: str) -> tuple:
-    """Page order: hero, status groups (cards-2 before cards-10), toolbar, table, funding, the rest."""
-    parts = section.split("-")
+    """Page order: hero, toolbar, table, funding, the rest."""
     if section == "hero":
         return (0, 0, section)
-    if parts[0] == "cards" and len(parts) > 1 and parts[1].isdigit():
-        return (1, int(parts[1]), section)
     later = ("toolbar", "table", "funding")
-    return (2, later.index(section) if section in later else len(later), section)
+    return (1, later.index(section) if section in later else len(later), section)
 
 
 def shrink(image: Image.Image, width: str) -> Image.Image:
@@ -67,7 +64,7 @@ MARGIN = 48  # context around each changed region, in capture pixels
 MERGE = 48  # changed regions closer than this are shown as one
 MAX_CROP_HEIGHT = 400  # a change that shifts everything below shows where it starts
 MAX_ROWS_PER_CHANGE = 6  # rows per change image, unless it covers more elements
-SAME_KIND = 3  # a family of cards or rows changed in this many members is one (style) change
+SAME_KIND = 3  # a family of rows changed in this many members is one (style) change
 
 
 def change_mask(before: Image.Image, after: Image.Image) -> Image.Image:
@@ -244,7 +241,7 @@ def overlap(a, b) -> int:
 def locate(marks: dict, box: tuple, moves: bool = False) -> dict:
     """The smallest named page part holding the region (for a region that runs on, its first rows),
     else the part it overlaps most, else the capture itself. A part has a plain label and an element
-    id (anchor); a repeated part (card field, table row) also a kind and the name of its card or row."""
+    id (anchor); a repeated part (table row, chart row) also a kind and the name of its row."""
     probe = box if box[3] - box[1] <= MAX_CROP_HEIGHT and not moves else (box[0], box[1], box[2], min(box[3], box[1] + MERGE))
     parts = marks["landmarks"]
     holding = [m for m in parts if overlap(m["box"], probe) == area(probe) > 0]
@@ -296,7 +293,7 @@ def crop_for(box: tuple, width: int) -> tuple:
 
 
 def split_by_element(region: Region, marks: dict) -> list[Region]:
-    """A region spanning several cards or rows (nearby changes merge) as one region per element,
+    """A region spanning several rows (nearby changes merge) as one region per element,
     so that each is named and shown; a region that runs on to the end stays whole."""
     if region.kind != "changed" or region.moves or region.tail_of:
         return [region]
@@ -318,8 +315,8 @@ class Change:
 
     label: str
     anchor: str
-    family: str | None = None  # repeated parts, e.g. "state cards" or "comparison table rows"
-    names: list[str] = field(default_factory=list)  # the cards or rows of that family it covers
+    family: str | None = None  # repeated parts, e.g. "comparison table rows"
+    names: list[str] = field(default_factory=list)  # the rows of that family it covers
     parts: list[str] = field(default_factory=list)  # the fields within them, e.g. "Budget field"
     regions: list[Region] = field(default_factory=list)
     labels: list[str] = field(default_factory=list)  # labels of the parts its regions fell in
@@ -352,7 +349,7 @@ def within(box: tuple, image: Image.Image) -> tuple:
 
 def group_changes(before: Path, after: Path, regions: list[Region]) -> list[Change]:
     """Regions in the same named page part are one change. When one family of repeated parts
-    (cards, table rows) changed in SAME_KIND or more of its members, typically a style change, the
+    (table rows, chart rows) changed in SAME_KIND or more of its members, typically a style change, the
     whole family is one change. In page order."""
     changes: dict[tuple, Change] = {}
     keys: dict[int, tuple] = {}
@@ -368,14 +365,14 @@ def group_changes(before: Path, after: Path, regions: list[Region]) -> list[Chan
             part = {**part, "anchor": part.get("section", "top")}
         region.part = part["label"]
         if "box" in part and region.new is not None and area(part["box"]) < area((0, 0, *region.new.size)):
-            # Show the whole part (the card field, the row) around the region, for context.
+            # Show the whole part (the row) around the region, for context.
             image = region.new
             wide = within((part["box"][0] - PAD, part["box"][1] - PAD, part["box"][2] + PAD, part["box"][3] + PAD), image)
             top, bottom = region.crop[1], region.crop[3]
             if wide[3] - wide[1] <= MAX_CROP_HEIGHT:  # a taller part only widens the crop
                 top, bottom = min(top, wide[1]), min(max(bottom, wide[3]), min(top, wide[1]) + MAX_CROP_HEIGHT)
             region.crop = (min(region.crop[0], wide[0]), top, max(region.crop[2], wide[2]), bottom)
-        # One card or row is one element, whichever of its fields changed.
+        # One row is one element, whichever of its fields changed.
         key = (part["family"], part["name"]) if part.get("family") else (part["label"], part["anchor"])
         if key not in changes:
             changes[key] = Change(part["label"], part["anchor"], part.get("family"), [part["name"]] if part.get("name") else [])
@@ -386,7 +383,7 @@ def group_changes(before: Path, after: Path, regions: list[Region]) -> list[Chan
         if part.get("part") and part["part"] not in change.parts:
             change.parts.append(part["part"])
     for change in changes.values():
-        if len(change.labels) > 1:  # the card itself and some of its fields: "Sweden card, Finding field"
+        if len(change.labels) > 1:  # the row itself and some of its fields
             element = min(change.labels, key=len).split(", ")[0]
             change.label = element + (f", {and_list(change.parts)}" if change.parts else "")
     families: dict[str, list[Change]] = {}
@@ -429,7 +426,7 @@ def slug(text: str) -> str:
 
 def write_change_image(change: Change, path: Path) -> list[str]:
     """One full-resolution before/after image for one change: the largest region of every element
-    it covers (each card or row of a merged family) and of every width and theme, then more up to
+    it covers (each row of a merged family) and of every width and theme, then more up to
     MAX_ROWS_PER_CHANGE rows; returns the regions left out."""
     ordered = sorted(change.regions, key=lambda r: -r.count)
     elements = list({r.part: r for r in reversed(ordered)}.values())

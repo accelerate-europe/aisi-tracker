@@ -76,7 +76,7 @@ class GeneratorError(ValueError):
 
 
 def card_date(day: str) -> str:
-    """An exact ISO date as the cards write it: "24 Jan 2024" (the page's Dates principle and fmtDate)."""
+    """An exact ISO date as the pages write it: "24 Jan 2024" (the page's Dates principle and fmtDate)."""
     parsed = dt.date.fromisoformat(day)
     return f"{parsed.day} {MONTH_ABBR[parsed.month - 1]} {parsed.year}"
 
@@ -173,7 +173,7 @@ def closest_texts(record: dict, *, without: dict | None = None) -> list[str]:
 
 def closest_note(record: dict) -> str:
     """The closest body's note: its role sentences other than the one the summary quotes (hub default of 15 November,
-    awaiting the owner: the card does not say the lead twice); its name as a sentence when none is left, so the
+    awaiting the owner: the page does not say the lead twice); its name as a sentence when none is left, so the
     published note stays non-empty (schema), and the page shows no note that is only the name."""
     return " ".join(closest_texts(record, without=shown_lead(record))) or sentence(record["closest_body"]["name"])
 
@@ -296,7 +296,7 @@ def pattern_4(record: dict) -> str | None:
     state = body.get("designation_state")
     whose = f"{possessive(state_name(record))} AI Act {roles}"
     if state == "designated":
-        # The basis travels with the designation, so a card that lets this sentence stand for the body's entry loses nothing.
+        # The basis travels with the designation, so a page that lets this sentence stand for the body's entry loses nothing.
         basis = BASIS_WORDS.get(body.get("designation_basis"))
         line = f"{body_name(body)} is {whose}" + (f", designated by {basis}" if basis else "")
     elif state == "proposed":

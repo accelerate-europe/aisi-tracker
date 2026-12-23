@@ -376,7 +376,7 @@ def test_a_name_ending_in_brackets_takes_its_descriptor_after_a_comma(rows):
 def test_a_descriptor_in_brackets_is_refused(rows):
     partners(rows)["entries"][1]["what"] = "(synthetic) public body"
     assert check_rows(rows) == [
-        "gb-test: partner np-test-sca: the card label doubles its parentheses: 'SCA ((synthetic) public body)'"
+        "gb-test: partner np-test-sca: the shown label doubles its parentheses: 'SCA ((synthetic) public body)'"
     ]
 
 
@@ -786,12 +786,12 @@ def test_orientation_names_the_new_rows(rows):
     assert "`cyber_agency`" in text
 
 
-# The rendered-page gate: hand-written HTML, expected words worked out by the oracle from the data.
+# The rows of a state page's key facts: hand-written HTML, expected words worked out by the oracle from the data.
 
 
 def card(rows_html):
-    return f"""<article class="card" data-j="GB" id="c-gb"><div class="row" data-track="4"><div class="k">Form</div><div class="v">Unit</div></div>{rows_html}
-    <div class="row" data-track="8"><div class="k">Mandate</div><div class="v">Evaluate</div></div></article>"""
+    return f"""<article class="card state-key"><div class="row" data-row="Form"><div class="k">Form</div><div class="v">Unit</div></div>{rows_html}
+    <div class="row" data-row="Mandate"><div class="k">Mandate</div><div class="v">Evaluate</div></div></article>"""
 
 
 def cite(n="gb-source", *more):
@@ -817,9 +817,9 @@ def fold(*pairs):
 
 def good_rows():
     return (
-        f'<div class="row" data-track="5"><div class="k">Head</div><div class="v">Synthetic lead, Director{cite()}</div></div>'
-        f'<div class="row" data-track="6"><div class="k">Reports to</div><div class="v">Test ministry{cite()}</div></div>'
-        '<div class="row" data-track="7"><div class="k">Partners</div><div class="v">'
+        f'<div class="row" data-row="Head"><div class="k">Head</div><div class="v">Synthetic lead, Director{cite()}</div></div>'
+        f'<div class="row" data-row="Reports to"><div class="k">Reports to</div><div class="v">Test ministry{cite()}</div></div>'
+        '<div class="row" data-row="Partners"><div class="k">Partners</div><div class="v">'
         '<span class="partners"><span class="meta-item"><span class="partner">SCA (synthetic public body)</span></span><span class="sep-gap"> </span>'
         f'<span class="meta-item"><span class="partner">LAB (synthetic public body, planned)</span>{cite()}</span></span>'
         + fold(("SCA", HOW_SCA), ("LAB", HOW_LAB))
@@ -833,7 +833,7 @@ def members_card(rows, html=None):
     for body in partners(rows)["entries"]:
         body["relation"] = "member"
     soup = BeautifulSoup(card(good_rows()) if html is None else html, "html.parser")
-    partner_row = soup.select_one('.row[data-track="7"]').extract()
+    partner_row = soup.select_one('.row[data-row="Partners"]').extract()
     members = soup.new_tag("div", attrs={"class": "members value-aside"})
     names = soup.new_tag("span", attrs={"class": "member-names"})
     items = soup.new_tag("ul", attrs={"class": "member-list"})
@@ -864,14 +864,14 @@ def members_card(rows, html=None):
     how.select_one("summary").decompose()  # inside the members fold the explanations follow the list under the fold's own label
     detail.append(how)
     members.append(detail)
-    soup.select_one('.row[data-track="4"] .v').append(members)
+    soup.select_one('.row[data-row="Form"] .v').append(members)
     return str(soup)
 
 
 @pytest.fixture
 def members_fold(monkeypatch):
     """The members fold's rules do not depend on the count: with the inline limit at one, the two-member fixture takes the fold."""
-    monkeypatch.setattr(check_page, "CARD_MEMBERS_INLINE", 1)
+    monkeypatch.setattr(check_page, "MEMBERS_INLINE", 1)
 
 
 def members_inline(rows):
@@ -910,18 +910,22 @@ def oracle_data(rows):
 
 
 def page_errors(rows, html):
-    return check_page.check_leadership_rows(html, oracle_data(rows))
+    """Every value of these rows against the oracle, as check_page.state_key_faults reads them (which also has their order)."""
+    data, soup, errors = oracle_data(rows), BeautifulSoup(html, "html.parser"), []
+    institute = data["institutes"][0]
+    for label, wanted in check_page.expected_leadership(data)[institute["id"]].items():
+        row = soup.select_one(f'.row[data-row="{"Form" if label == "Members" else label}"]')
+        errors += check_page.leadership_value_faults("GB", label, row.select_one(".v"), wanted, institute, data) if row else [f"no {label} row"]
+    return errors
 
 
-def test_page_oracle_accepts_the_expected_card(rows):
+def test_page_oracle_accepts_the_expected_rows(rows):
     assert page_errors(rows, card(good_rows())) == []
 
 
-def test_page_oracle_accepts_members_only_and_rejects_an_extra_partners_row(rows, members_fold):
-    html = members_card(rows)
-    assert page_errors(rows, html) == []
-    extra = BeautifulSoup(card(good_rows()), "html.parser").select_one('.row[data-track="7"]')
-    assert any("card rows" in e for e in page_errors(rows, html.replace("</article>", str(extra) + "</article>")))
+def test_page_oracle_accepts_members_only(rows, members_fold):
+    assert page_errors(rows, members_card(rows)) == []
+    assert "Partners" not in check_page.expected_leadership(oracle_data(rows))[rows["institutes"][0]["id"]]  # so the head has no such row
 
 
 def test_page_oracle_members_line_shows_three_then_a_count(rows):
@@ -953,12 +957,12 @@ def test_page_oracle_keeps_each_fold_with_its_own_bodies(rows, members_fold):
         f"{BASE}/national_partners/entries/2/{field}" for field in ("name", "relation", "how", "what")
     ]
     partner_row = (
-        '<div class="row" data-track="7"><div class="k">Partners</div><div class="v">'
+        '<div class="row" data-row="Partners"><div class="k">Partners</div><div class="v">'
         f'<span class="partners"><span class="partner">OTHER (synthetic public body)</span>{cite()}</span>'
         + fold(("OTHER", "works with the institute on synthetic evaluation task other."))
         + '</div></div>'
     )
-    html.select_one('.row[data-track="6"]').insert_after(BeautifulSoup(partner_row, "html.parser"))
+    html.select_one('.row[data-row="Reports to"]').insert_after(BeautifulSoup(partner_row, "html.parser"))
     assert page_errors(rows, str(html)) == []
     member_hows, partner_hows = html.select(".partner-how ul")
     partner_hows.replace_with(copy.copy(member_hows))
@@ -1003,8 +1007,8 @@ def test_page_oracle_members_only_tail_is_on_partners(rows, members_fold):
     first.string, second.string = second.get_text(), first.get_text()
     for ul in members.select("ul"):
         ul.insert(0, ul.select("li")[1].extract())
-    tail_row = '<div class="row" data-track="7"><div class="k">Partners</div><div class="v"><span class="partners"><span class="partners-none">cyber agency not published</span></span></div></div>'
-    html.select_one('.row[data-track="6"]').insert_after(BeautifulSoup(tail_row, "html.parser"))
+    tail_row = '<div class="row" data-row="Partners"><div class="k">Partners</div><div class="v"><span class="partners"><span class="partners-none">cyber agency not published</span></span></div></div>'
+    html.select_one('.row[data-row="Reports to"]').insert_after(BeautifulSoup(tail_row, "html.parser"))
     assert page_errors(rows, str(html)) == []
     tail = html.select_one(".partners-none").extract()
     line.append(tail)
@@ -1064,7 +1068,7 @@ def test_page_oracle_mutations(rows, old, new, message):
     assert any(message in e for e in page_errors(rows, html)), page_errors(rows, html)
 
 
-def test_page_oracle_fold_out_follows_card_order(rows):
+def test_page_oracle_fold_out_follows_the_lines_order(rows):
     html = card(
         good_rows().replace(
             fold(("SCA", HOW_SCA), ("LAB", HOW_LAB)),
@@ -1117,7 +1121,7 @@ def test_page_oracle_groups_nothing_the_data_does_not_group(rows):
     assert page_errors(rows, html) == []
 
 
-def test_page_oracle_card_line_shows_three_then_a_count(rows):
+def test_page_oracle_line_shows_three_then_a_count(rows):
     partners(rows)["entries"] += [entry(f"x{k}") for k in range(6)]
     rows["sources"][0]["excerpts"][0]["supports"] += [
         f"{BASE}/national_partners/entries/{k}/{f}"
@@ -1234,28 +1238,8 @@ def test_page_oracle_tail_and_dash(rows):
     assert page_errors(rows, fixed) == []
 
 
-def test_page_oracle_every_card_needs_the_rows_once_any_has_them(rows):
-    second = copy.deepcopy(rows["institutes"][0])
-    second.update(id="gb-other", jurisdiction_id="FR")
-    for key in ("head", "reports_to", "national_partners"):
-        del second[key]
-    published = oracle_data(rows)
-    published["institutes"].append(second)
-    html = (
-        card(good_rows())
-        + '<article class="card" data-j="FR" id="c-fr"><div class="row" data-track="4"><div class="k">Form</div><div class="v">x</div></div></article>'
-    )
-    assert any(
-        "every institute needs all three rows" in e
-        for e in check_page.check_leadership_rows(html, published)
-    )
-
-
-def test_page_without_rows_is_accepted_when_the_data_has_none(dataset):
-    published = publish(copy.deepcopy(dataset))
-    assert check_page.check_leadership_rows(card(""), published) == []
-    soup = BeautifulSoup(card(""), "html.parser")
-    assert soup.select_one("#c-gb")
+def test_the_oracle_expects_no_rows_where_the_data_has_none(dataset):
+    assert not any(check_page.expected_leadership(publish(copy.deepcopy(dataset))).values())
 
 
 def test_rule_tables_report_the_rows(rows):

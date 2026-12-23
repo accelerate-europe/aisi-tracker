@@ -174,8 +174,8 @@ def test_a_removed_capture_links_to_its_section(tmp_path):
 
 
 def test_sections_sort_in_page_order():
-    names = ["funding", "table", "toolbar", "cards-10-x", "cards-2-x", "hero"]
-    assert sorted(names, key=sheet.section_order) == ["hero", "cards-2-x", "cards-10-x", "toolbar", "table", "funding"]
+    names = ["funding", "table", "toolbar", "hero"]
+    assert sorted(names, key=sheet.section_order) == ["hero", "toolbar", "table", "funding"]
 
 
 def card_parts(*names_and_tops):

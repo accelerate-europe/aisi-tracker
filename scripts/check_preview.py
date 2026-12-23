@@ -231,7 +231,7 @@ def watch_requests(page, folder: str, requests: list[dict], errors: list[str], b
 def check_page(browser, base: str, placement: str, logical: str, meta: dict, width: int, theme: str,
                shots: Path, requests: list[dict], blocked: bool = False) -> None:
     folder = base + placement + "/"
-    url = folder + logical + ("#c-fr" if logical == "index.html" else "#preview-check")
+    url = folder + logical + ("#w-fr" if logical == "index.html" else "#preview-check")
     errors, held, links = [], [], set()
     with browser.new_context(viewport={"width": width, "height": 900}, color_scheme=theme, locale=LOCALE) as context:
         page = context.new_page()
@@ -259,9 +259,7 @@ def check_page(browser, base: str, placement: str, logical: str, meta: dict, wid
         check_details_keyboard(page, width)
         check_marker(page, width)
         if logical == "index.html":
-            card = page.locator("#c-fr")
-            assert card.is_visible(), "#c-fr did not reveal its card"
-            assert card.evaluate("e => { for (let n = e; n; n = n.parentElement) { if (n.tagName === 'DETAILS' && !n.open) return false; } return true; }"), "#c-fr remains in a closed disclosure"
+            assert page.locator("#w-fr").is_visible(), "#w-fr did not reveal its row in the table of all states"
             if blocked:
                 assert page.locator("html[data-prerendered]").count() == 1
         page.locator("body > .preview-banner").screenshot(path=str(shots / f"{label}-{'blocked-after' if blocked else 'after'}.png"))
@@ -440,7 +438,7 @@ def check(dist: Path, shots: Path, chrome: str, main: Path) -> None:
                                     page = context.new_page()
                                     errors = []
                                     watch_requests(page, base + placement + "/", requests, errors)
-                                    url = base + placement + "/" + logical.removesuffix("index.html") + "#c-fr"
+                                    url = base + placement + "/" + logical.removesuffix("index.html") + "#w-fr"
                                     page.goto(url, wait_until="networkidle")
                                     exact = page.locator("body > .preview-banner [data-preview-frozen]")
                                     exact.evaluate("link => { link.addEventListener('click', e => e.preventDefault(), {once:true}); link.click(); }")

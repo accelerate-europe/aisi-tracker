@@ -282,14 +282,13 @@ def test_search_pass_places_are_linted_as_prose(place, kind):
     assert any(f"/check/passes/0/places/0: {kind}" in error for error in errors)
 
 
-def how_checked_tree(record, *, show_how=True):
+def how_checked_tree(record):
     """Run the page's real helpers in Node with a small DOM, as in test_render_only.py; no browser needed."""
     from page_helpers import currency_helpers
 
     source = (ROOT / "site/index.html").read_text()
     helpers = source[source.index("  var HOW_WORDS ="):source.index("  // Status definitions, short:")] + source[source.index("  var FOLD_MIN ="):source.index("  function shownAndHidden(")]
-    helpers += source[source.index("  var SEARCHED ="):source.index("  // Each card field has a fixed track")]
-    helpers += source[source.index("  function sourceFooter("):source.index("  // The repository's correction issue form")]
+    helpers += source[source.index("  var SEARCHED ="):source.index("  // The key facts in the order a list of them names them")]
     helpers += currency_helpers(source)
     stub = """
 function el(tag,className,text) {
@@ -299,11 +298,9 @@ function el(tag,className,text) {
 const document={createTextNode:text=>({text})}, term=(label,tip)=>({tag:'abbr',text:label,tip});
 const dated=(t,relation)=>el('time',null,(relation?relation+' ':'')+t), separated=parts=>({tag:'fragment',children:parts});
 const fieldCitations=(j,fields)=>j.citations[fields[0]], cite=ids=>({tag:'sup',className:'cites',ids});
-const correctionLink=()=>el('a','correction','Suggest a correction');
 """
     script = stub + helpers + "\nconst j=" + json.dumps(record) + ";\n"
-    script += "const how=howWeChecked(j,cite);\nconsole.log(JSON.stringify({how,foot:sourceFooter(j,{as_of:'2026-11-15',repository:'repo'},[],{},"
-    script += ("how" if show_how else "null") + ")}));"
+    script += "console.log(JSON.stringify({how:howWeChecked(j,cite)}));"
     return json.loads(subprocess.run(["node"], input=script, text=True, capture_output=True, check=True).stdout)
 
 
@@ -327,12 +324,6 @@ def test_generated_notes_render_each_paragraph_without_citations():
         "By 4 Nov 2026 we had searched NASK's site and the official journals in Polish and English, for information on head and budget.",
     ]
     assert "cites" not in json.dumps(tree["how"])
-    assert "check" not in node_text(tree["foot"])
-    assert "Suggest a correction" in node_text(tree["foot"])
-    # Institute cards have no How block and must retain their date.
-    assert "Last full check: by 2026-10-16" in node_text(how_checked_tree(record, show_how=False)["foot"])
-    record["check"]["last_checked_basis"] = "recorded_full_check"
-    assert "Last full check: 2026-10-16" in node_text(how_checked_tree(record, show_how=False)["foot"])
 
 
 @pytest.mark.parametrize("notes", ["", "\n \n", "Last full check: by 16 Oct 2026."])
@@ -342,12 +333,11 @@ def test_generated_notes_render_without_an_unnecessary_fold(notes):
     tree = how_checked_tree(record)
     if not notes.strip():
         assert tree["how"] is None
-        assert "Last full check" in node_text(tree["foot"])
     else:
         assert [n["tag"] for n in tree["how"]["children"]] == ["p", "p"]
 
 
-def test_legacy_notes_keep_their_search_rewrite_citations_and_footer_date():
+def test_legacy_notes_keep_their_search_rewrite_and_citations():
     record = checked_record()
     del record["claims"]
     record.update(notes="Searched in Polish and English for a body its government has tasked with testing general-purpose or frontier AI models or named its AI safety or security institute.\n\nA document was read.",
@@ -355,45 +345,45 @@ def test_legacy_notes_keep_their_search_rewrite_citations_and_footer_date():
     tree = how_checked_tree(record)
     assert [n["text"] for n in tree["how"]["children"]] == ["How we checked", "Searched in Polish and English.", "A document was read."]
     assert tree["how"]["children"][-1]["children"] == [{"tag": "sup", "className": "cites", "ids": ["source"]}]
-    assert "Last full check: by 2026-10-16" in node_text(tree["foot"])
 
 
-def test_how_checked_gate_rejects_lost_paragraphs_folds_citations_and_duplicate_dates():
-    from scripts.check_page import check_how_we_checked
+def note_faults(record, paragraphs):
+    from collections import Counter
 
+    from bs4 import BeautifulSoup
+    from scripts.check_page import check_note_faults
+
+    return check_note_faults(BeautifulSoup(f'<div class="how" id="how"><p class="gl">How we checked</p>{paragraphs}</div>', "html.parser"), record, Counter())
+
+
+def test_how_checked_gate_rejects_lost_paragraphs_folds_and_citations():
     record = checked_record()
     record["notes"] = "Last full check: by 16 Oct 2026.\n\nSecond."
-    data = {"jurisdictions": [record]}
-    html = '<details class="card mini" id="c-xx"><div class="how"><p class="gl">How we checked</p><p>Last full check: by 16 Oct 2026.</p><p>Second.</p></div><div class="foot"></div></details>'
-    assert check_how_we_checked(html, data) == []
+    good = "<p>Last full check: by 16 Oct 2026.</p><p>Second.</p>"
+    assert note_faults(record, good) == []
     for before, after in [("<p>Second.</p>", ""), ("<p>Second.</p>", "<details><summary>1 earlier search</summary><p>Second.</p></details>"),
-                          ("Second.", 'Second.<sup class="cites">1</sup>'), ('class="foot">', 'class="foot"><p class="source-after">Last full check: by 16 October 2026</p>')]:
-        assert check_how_we_checked(html.replace(before, after), data)
+                          ("Second.", 'Second.<sup class="cites"><a class="cn" data-source-id="s">1</a></sup>'), ("Second.", "A document was read.")]:
+        assert note_faults(record, good.replace(before, after))
 
 
 @pytest.mark.parametrize("basis", ["historical_upper_bound", "recorded_full_check"])
 @pytest.mark.parametrize("searches", [[], [{"language": "en"}]])
 def test_how_checked_gate_checks_wording_and_dates_independently_of_notes(basis, searches):
-    from scripts.check_page import check_how_we_checked
-
     record = checked_record(last_checked_basis=basis, searches=searches)
     record["next_check"] = {"date": "2026-11-16"}
     good = summaries.notes_text(record)
-    data = {"dataset": {"as_of": AS_OF}, "jurisdictions": [record]}
 
     def errors(notes):
         record["notes"] = notes
-        paragraphs = "".join(f"<p>{p}</p>" for p in notes.split("\n\n") if p)
-        html = f'<details class="card mini" id="c-xx"><div class="how"><p class="gl">How we checked</p>{paragraphs}</div></details>'
-        return check_how_we_checked(html, data)
+        return note_faults(record, "".join(f"<p>{p}</p>" for p in notes.split("\n\n") if p))
 
     assert errors(good) == []
     for before, after in [("Last full check", "Last checked in full"), ("16 Oct 2026", "16 October 2026"),
                           ("check: ", "check on or before "), ("check: ", "check: on "), ("Last full check", '<abbr aria-description="Completed by this date.">Last full check</abbr>'),
                           ("Last full check", "Full check"), (good, good.rstrip("."))]:
-        assert any("full-check line" in e or "no tooltip" in e for e in errors(good.replace(before, after)))
+        assert errors(good.replace(before, after)), after
     record["check"]["last_checked_basis"] = "recorded_full_check" if basis == "historical_upper_bound" else "historical_upper_bound"
-    assert any("check line must open" in e for e in errors(good))  # "by" follows the basis the date is recorded on
+    assert errors(good)  # "by" follows the basis the date is recorded on
     record["check"]["last_checked_basis"] = basis
     # The next check is never said to the reader, whatever the record's due date.
     assert any("next check is never said" in e for e in errors(good + "\n\nNext check by 16 Nov 2026."))

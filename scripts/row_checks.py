@@ -1,18 +1,18 @@
-"""Head, reporting line and national partners: invariants, evidence pointers and card selection.
+"""Head, reporting line and national partners: invariants, evidence pointers and row selection.
 
 Design in docs/design/schema-1.0.md ("Head, reporting line and national partners"); the
 editorial rules are in dataset.method (Leadership, Reporting line, National partners).
 The fields are optional per institute until the data lands, but once any institute has one
-of them every institute has all three (rows are added to every card together).
+of them every institute has all three (rows are added to every institute together).
 Reader labels come only from dataset.vocabularies (partner_relation, partner_cyber_none_published).
 """
 
 import re
 
-# Stable codes the checks and the card depend on. Labels never live here.
-# Relation order on the card, strongest first; the codes are the schema enum.
+# Stable codes the checks and the page depend on. Labels never live here.
+# Relation order in the row, strongest first; the codes are the schema enum.
 RELATIONS = ("member", "works_with", "planned")
-CARD_PARTNERS = 3  # the card line shows three, then "and N more", when two or more would be hidden (page principle: Folds); the fold, data and downloads keep all
+LINE_PARTNERS = 3  # the row's line shows three, then "and N more", when two or more would be hidden (page principle: Folds); the fold, data and downloads keep all
 MAX_HOW_WORDS = 25
 MAX_ROLE_WORDS = 6  # a member's short role (owner, 16 Dec 2026, item 33)
 # Require exact excerpt bindings for every what descriptor and present cyber flag,
@@ -38,7 +38,7 @@ def search_log_rows(institute: dict) -> dict[str, str]:
 
 
 def own_card_role(role: str, institute: dict) -> str:
-    """The Head row sits on the institute's own card, so a role ending in that institute's name drops it
+    """The Head row sits on the institute's own page, so a role ending in that institute's name drops it
     ("General Manager, Australian AI Safety Institute" reads "General Manager"); the people record keeps the full role."""
     words = institute["name"].split()
     full = [n for n in (institute["name"], institute.get("short_name")) if n]
@@ -50,7 +50,7 @@ def own_card_role(role: str, institute: dict) -> str:
 
 
 def partner_order(entries: list[dict]) -> list[dict]:
-    """Card order: cyber agency first, then member, works with, planned; authored order is the tie-break (sorted is stable)."""
+    """Shown order: cyber agency first, then member, works with, planned; authored order is the tie-break (sorted is stable)."""
     return sorted(
         entries,
         key=lambda e: (not e.get("cyber_agency"), RELATIONS.index(e["relation"])),
@@ -58,7 +58,7 @@ def partner_order(entries: list[dict]) -> list[dict]:
 
 
 def partner_name(entry: dict) -> str:
-    """The name the card shows."""
+    """The name the row shows."""
     return entry.get("acronym") or entry.get("name_en") or entry["name"]
 
 
@@ -437,7 +437,7 @@ def check_rows(d: dict) -> list[str]:
                 )
             label = with_aside(partner_name(entry), entry["what"])
             if DOUBLED_PARENTHESES.search(label):
-                errors.append(f"{where}: the card label doubles its parentheses: {label!r}")
+                errors.append(f"{where}: the shown label doubles its parentheses: {label!r}")
     errors += shared_how_errors(institutes)
     if any(authored.values()):
         relation_vocabulary = set(vocabularies.get("partner_relation", {}))
@@ -453,7 +453,7 @@ def check_rows(d: dict) -> list[str]:
 
 
 def row_display(institute: dict, vocabularies: dict) -> dict | None:
-    """Generated card rows. Returns None when the institute has none of the fields."""
+    """Generated rows. Returns None when the institute has none of the fields."""
     if not any(f in institute for f in ROWS):
         return None
     out: dict = {}
@@ -504,7 +504,7 @@ def row_display(institute: dict, vocabularies: dict) -> dict | None:
         )
 
         def body_row(bodies, tail=None):
-            cap = CARD_PARTNERS if len(bodies) > CARD_PARTNERS + 1 else None  # a cut for one body would hide no more than its own name
+            cap = LINE_PARTNERS if len(bodies) > LINE_PARTNERS + 1 else None  # a cut for one body would hide no more than its own name
             items = [
                 {
                     "id": e["id"],
@@ -522,7 +522,7 @@ def row_display(institute: dict, vocabularies: dict) -> dict | None:
                 ({"id": g["id"], "how": g["how"], "item_ids": [eid for eid in order if eid in g["entry_ids"]]} for g in partners.get("groups", []) if set(g["entry_ids"]) <= set(order)),
                 key=lambda g: order.index(g["item_ids"][0]),
             )
-            # One citation group ends each row and covers its shown bodies in card order.
+            # One citation group ends each row and covers its shown bodies in the shown order.
             cited_ids = [sid for e in bodies[:cap] for sid in ids(e, *PARTNER_BOUND_FIELDS)]
             return {
                 "state": partners["state"],

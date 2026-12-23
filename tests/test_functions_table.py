@@ -505,7 +505,7 @@ def test_function_entries_use_bound_dates_card_citations_and_assignment_marker()
     import subprocess
 
     source = (Path(__file__).resolve().parents[1] / 'site/index.html').read_text()
-    helpers = source[source.index('  function sepGap('):source.index('  // One footer for full records')]
+    helpers = source[source.index('  function sepGap('):source.index('  // A state record\'s sources, numbered')]
     helpers += source[source.index('  function quoteOnSourceLine('):source.index('  function shownLead(')]
     helpers += source[source.index('  function claimBlock('):source.index('  // Keep the generated finding')]
     helpers += source[source.index('  // A date once (owner, 16 Dec 2026, item 36'):source.index('  // The main grid\'s cell card (evCard)')]

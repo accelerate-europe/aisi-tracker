@@ -39,10 +39,10 @@ else:
 
 # Population and region sources apply to every entry: Method names them once, entries do not list them.
 GENERIC_FIELDS = ("population", "region")
-# Claims and functions appear on cards, so their sources belong in the card lists.
+# Claims and functions appear on the state pages, so their sources belong in each record's list.
 DOWNLOAD_ONLY_FIELDS = {
-    "testing_capacity": "Off the card: drawn in Testing and access, with its own source list.",
-    "model_access": "Off the card: drawn in Testing and access, with its own source list.",
+    "testing_capacity": "Outside the record's own list: drawn in Testing and access, with its own source list.",
+    "model_access": "Outside the record's own list: drawn in Testing and access, with its own source list.",
     "staffing_model": "Staffing model stays in downloads and the API.",
     "gdp": "GDP stays in downloads and the API.",
     **{
@@ -51,9 +51,9 @@ DOWNLOAD_ONLY_FIELDS = {
         for field in RATIO_FIELDS
     },
 }
-# The one list of fields the page does not draw (on the card, or at all), each with its reason. tests/test_shown_fields.py
+# The one list of fields the page does not draw (in the record, or at all), each with its reason. tests/test_shown_fields.py
 # fails on a schema field that no reader reads and this list does not name. Bare keys cover every occurrence and also keep
-# their citations out of the card's marker; dotted schema paths cover only that branch and change no citation.
+# their citations out of the record's list; dotted schema paths cover only that branch and change no citation.
 NON_DISPLAY_FIELDS = {
     "id": "Stable record key for links and downloads.",
     "lineage": "Stable output key for credit checks and downloads.",
@@ -296,7 +296,7 @@ def funding_label(record, annual=None, context=True, *, rates=None):
     return value, [text for _, text in parts]
 
 
-# At most two qualifiers beside a Budget value in a card or table cell (owner, 9 Dec 2026, "Yes, max two"). Never the
+# At most two qualifiers beside a Budget value on a state's page or in a table cell (owner, 9 Dec 2026, "Yes, max two"). Never the
 # column's own unit ("a year") or what ~ already says (a yearly average, our estimate); then, by priority: the note that
 # there is no euro rate (owner, 4 Dec 2026) and a non-primary source type (Figure grades), which every cell must show,
 # then what keeps the figure out of the comparison (one-off, multi-year), since a one-off sum must not read as a year's
@@ -309,7 +309,7 @@ CELL_PRIORITY = ("no_rate", "source", "kind", "proposal", "period", "commitment"
 NO_RATE_NOTE = "no ECB euro rate"
 
 
-# Why a shown Budget has no bar in the Funding chart, one rule for the card, map record and table cell, the chart's
+# Why a shown Budget has no bar in the Funding chart, one rule for the state page, map record and table cell, the chart's
 # Not compared line and the figures note. A one-off sum is never converted to a yearly figure, so it comes first: its
 # cell reads its budget_lead with the sum on the line beneath, never as a yearly figure. None when the Budget is the
 # compared figure or there is no Budget.
@@ -1048,7 +1048,7 @@ def check_news_required(data):
     return errors
 
 MONTH_DAYS = Decimal("30.4375")  # average Gregorian month
-# The card's Status qualifier names the act by its instrument (owner, 17 Dec 2026, answer 72): a decision is not an announcement.
+# The Status qualifier names the act by its instrument (owner, 17 Dec 2026, answer 72): a decision is not an announcement.
 # Every instrument a commitment or proposed step uses must be here; status_word_errors refuses one that is not.
 STATUS_SINCE_WORD = {"speech": "announced", "press_release": "announced", "strategy": "announced", "decision": "decided",
                      "budget_proposal": "proposed", "draft_policy": "proposed"}
@@ -1072,7 +1072,7 @@ def interval_amount(span):
 
 
 def interval_phrase(span, milestone):
-    """Card wording for an exact interval only; a range stays in the downloads.
+    """Shown wording for an exact interval only; a range stays in the downloads.
 
     milestone names the subject and event: "it was established". Signed: a negative interval reads "before".
     """
@@ -1202,10 +1202,9 @@ def publication_works(data):
 
 
 def recent_publications(data):
-    """The Publications selection (principles in site/index.html), preserving recorded date precision.
-
-    A partial date enters the fold only if its whole range is within 30 days before the earliest
-    possible day of the newest credit. The first five are kept even across a longer publication gap.
+    """The feed's selection of publications, whose first five the main page shows, preserving recorded date precision:
+    five, whatever their age, then those of the 30 days before the newest. A partial date enters the later ones only if
+    its whole range is within 30 days before the earliest possible day of the newest credit.
     """
     rows = publication_rows(data)
     if not rows:
@@ -1934,25 +1933,21 @@ def derive_display(published_data):
 # "check" lists what a record's check keeps; functions carries the coding date the Functions note prints. "top" lists
 # the top-level keys left out, and "changelog" what each entry of dataset.display.changelog and latest_change loses.
 # "state_only" lists the record fields only the static state pages draw (the build's state render, renderStates, reads
-# them; the main page never does), by record kind, with "timeline" for a jurisdiction's timeline events and
-# "without_card" for a jurisdiction the main page has no card for (has_card), whose notes only its own page draws, and
-# "without_bodies" for one whose card names no related bodies (draws_bodies), whose claims on what those bodies do go too.
-# "bodies" lists what every body named in a record loses, wherever the record names it (BODY_FIELDS). One rule: the main
-# page's data holds only what the main page draws, so the excerpt bindings into a field left out go with it, and so does a
-# source that then supports nothing the page shows. The state's own page has them all, and the card counts them (more_sources).
+# them; the main page never does), by record kind, with "timeline" for a jurisdiction's timeline events and "bodies"
+# for what every body named in an institute's record loses (BODY_FIELDS) and "rows" for its generated rows. One rule: the
+# main page's data holds only what the main page draws, so the excerpt bindings into a field left out go with it, and so
+# does a source that then supports nothing the page shows. The state's own page has them all.
 PAGE_DATA_DROPPED = {"check": ("last_checked", "last_searched", "last_checked_basis", "method", "functions", "why_none", "governance_source_ids"), "sources": ("snapshot", "access_note"), "records": (),
                      "top": ("changelog",), "changelog": ("changes",),
-                     "state_only": {"jurisdictions": ("function_coverage", "national_framework", "next_step"),
-                                    "institutes": ("ai_act_role", "ai_office_links", "board", "eu_position", "function_notes", "publication_rule"),
-                                    "timeline": ("by",), "without_card": ("notes",), "without_bodies": ("related_bodies",), "bodies": ("designation_note", "website")}}
-BODY_FIELDS = ("related_bodies", "national_partners", "reports_to")
+                     "state_only": {"jurisdictions": ("claims", "function_coverage", "national_framework", "next_step", "notes", "related_bodies"),
+                                    "institutes": ("ai_act_role", "ai_office_links", "board", "eu_position", "function_notes", "head", "mandate", "mandate_short", "publication_rule"),
+                                    "timeline": ("by",), "bodies": ("website",), "rows": ("head", "partners", "reports_to")}}
+BODY_FIELDS = ("national_partners", "reports_to")
 
 
-def state_only_selector(selector: list | str, without_card: frozenset = frozenset(), without_bodies: frozenset = frozenset()) -> bool:
+def state_only_selector(selector: list | str) -> bool:
     """Whether an excerpt's supports selector points into a field only the state pages draw (PAGE_DATA_DROPPED["state_only"]).
-    The selector is authored (a list) or published (a JSON pointer, which is what page_data receives); without_card holds the
-    positions, as the pointers write them, of the jurisdictions the main page has no card for, without_bodies those whose card
-    names no related bodies."""
+    The selector is authored (a list) or published (a JSON pointer, which is what page_data receives)."""
     if isinstance(selector, str):
         selector = [part.replace("~1", "/").replace("~0", "~") for part in selector.split("/")[1:]]
     fields = PAGE_DATA_DROPPED["state_only"]
@@ -1960,27 +1955,9 @@ def state_only_selector(selector: list | str, without_card: frozenset = frozense
         return False
     if selector[2] in fields[selector[0]]:
         return True
-    if selector[0] == "jurisdictions" and (selector[1] in without_card and selector[2] in fields["without_card"]
-                                            or selector[1] in without_bodies and selector[2] in fields["without_bodies"]):
-        return True
     if selector[2] in BODY_FIELDS and selector[-1] in fields["bodies"]:
         return True
     return selector[0] == "jurisdictions" and selector[2] == "timeline" and len(selector) > 4 and selector[4] in fields["timeline"]
-
-
-def has_card(j: dict) -> bool:
-    """Whether the long page has a card for this jurisdiction."""
-    return j["kind"] == "supranational" or j["europe_scope"] or j["status"] != "none_identified"
-
-
-def draws_bodies(j: dict) -> bool:
-    """Whether the jurisdiction's card names its related bodies: a None identified state's does (negativeCard in site/index.html)."""
-    return has_card(j) and j["status"] == "none_identified"
-
-
-def body_claim(claim: dict) -> bool:
-    """A claim on what a related body does, which is drawn with the body and nowhere else."""
-    return claim.get("kind") == "function" and "body_id" in claim
 
 
 def left_out_sources(record: dict, kept: dict) -> set[str]:
@@ -2000,10 +1977,9 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
     institute's research log in check, except last_checked, last_searched, last_checked_basis, method, functions and why_none with its governance_source_ids; a source's private-copy metadata,
     snapshot and access_note; the top-level changelog, which dataset.display.changelog repeats newest first, and each
     entry's changes there and in latest_change, as Version history shows the version, date and summary only),
-    minified. Functions, closest-body activity, claims and excerpt anchors stay for
-    the cards and their quotes on open. Each jurisdiction gains two page-only keys: card (whether the long page
-    has its card) and page_path (its relative page address); its claims with several sources gain own_source; a record whose card lists fewer sources than its own page gains more_sources, their number;
-    and the file gains state_pages_listed and source_counts, the dataset's own totals, as sources holds only what the page cites. The build mark
+    minified. The institutes' functions, claims and excerpt anchors stay for their quotes on open. Each jurisdiction gains
+    page_path, its page's relative address, and in the state render its claims with several sources gain own_source;
+    the file gains state_pages_listed and source_counts, the dataset's own totals, as sources holds only what the page cites. The build mark
     (content_mark of the file without it) is its last key. aisi.json stays the public download; the page fetches
     this file by a URL carrying the same mark."""
     page = {k: v for k, v in published.items() if k not in PAGE_DATA_DROPPED["top"]}
@@ -2033,19 +2009,16 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
 
     def shown(record: dict, kind: str) -> dict:
         dropped = set(state_only.get(kind, ()))
-        if state_only and kind == "jurisdictions" and not has_card(record):
-            dropped |= set(state_only["without_card"])
-        if state_only and kind == "jurisdictions" and not draws_bodies(record):
-            dropped |= set(state_only["without_bodies"])
         kept = {k: v for k, v in record.items() if k not in PAGE_DATA_DROPPED["records"] and k not in dropped}
         if state_only:
             kept |= {k: body(kept[k]) for k in BODY_FIELDS if k in kept}
+        if state_only and "rows" in kept.get("display", {}):
+            kept["display"] = kept["display"] | {"rows": {k: v for k, v in kept["display"]["rows"].items() if k not in state_only["rows"]}}
         if state_only and "timeline" in record:
             kept["timeline"] = [event(e) for e in record["timeline"]]
-        if kind == "jurisdictions" and "claims" in record:
+        if kind == "jurisdictions" and "claims" in kept:
             # the source of a claim's own quote, which the page puts before the AI Act's (claim_checks.check_clause_quotes)
-            kept["claims"] = [c | {"own_source": c["source_ids"][0]} if len(c["source_ids"]) > 1 else c for c in record["claims"]
-                              if not state_only or draws_bodies(record) or not body_claim(c)]
+            kept["claims"] = [c | {"own_source": c["source_ids"][0]} if len(c["source_ids"]) > 1 else c for c in record["claims"]]
         if "check" in record:
             # governance_source_ids only beside why_none, the reason the page cites to them
             kept["check"] = {k: record["check"][k] for k in keep if k in record["check"] and (k != "governance_source_ids" or "why_none" in record["check"])}
@@ -2061,7 +2034,7 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
         page["institutes"] = [shown(i, "institutes") for i in published["institutes"]]
     def status_step(j: dict) -> dict:
         """The act that set the status of a state without an institute, whose summary is the status alone (owner, 18 Dec 2026,
-        answer 76): its card reads that act's own short line, taken from the timeline here, so one record gives both."""
+        answer 76): the map record reads that act's own short line, taken from the timeline here, so one record gives both."""
         if j["status"] == "none_identified" or j.get("institute_id"):
             return {}
         _, _, basis = status_basis(j.get("timeline", []))
@@ -2073,40 +2046,14 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
         """Who gave the advice a status rests on, where the event names them (a title or body without its article, as `by` is written)."""
         by = [e["by"] for e in j.get("timeline", []) if e["date"] == j.get("status_since") and e.get("instrument") == "advisory_report" and e.get("by")]
         return {"advised_by": by[0]} if by else {}
-    page["jurisdictions"] = [shown(j, "jurisdictions") | {"card": has_card(j), "page_path": state_page(j["id"])} | status_step(j) | advised_by(j)
+    page["jurisdictions"] = [shown(j, "jurisdictions") | {"page_path": state_page(j["id"])} | status_step(j) | advised_by(j)
                              for j in published["jurisdictions"]]
-    without_card = frozenset(str(n) for n, j in enumerate(published["jurisdictions"]) if not has_card(j))
-    if state_only:
-        links = lambda file: {r["id"]: r.get("display", {}).get("source_links", []) for r in [*file.get("jurisdictions", []), *file.get("institutes", [])]}  # noqa: E731
-        whole, shorter = links(published), links(page)
-        for j in page["jurisdictions"]:
-            ids = [j["id"], *([j["institute_id"]] if j.get("institute_id") in whole else [])]
-            if more := len({sid for i in ids for sid in whole[i]} - {sid for i in ids for sid in shorter[i]}):
-                j["more_sources"] = more
     page["source_counts"] = {"all": len(published["sources"]), "primary": sum(s.get("type") == "primary" for s in published["sources"])}
-    without_bodies = frozenset(str(n) for n, j in enumerate(published["jurisdictions"]) if not draws_bodies(j))
-    claim_at = {}  # a kept claim's place in the page's list, by its published pointer; None for one left out
-    for n, j in enumerate(published["jurisdictions"]) if state_only else ():
-        kept_ids = iter(range(len(j.get("claims", []))))
-        for k, claim in enumerate(j.get("claims", [])):
-            claim_at[str(n), str(k)] = None if str(n) in without_bodies and body_claim(claim) else str(next(kept_ids))
-
-    def binding(pointer: str) -> str | None:
-        """An excerpt's pointer as the page's records stand, or None into a part left out."""
-        if state_only_selector(pointer, without_card, without_bodies):
-            return None
-        parts = pointer.split("/")
-        if parts[1] == "jurisdictions" and len(parts) > 4 and parts[3] == "claims":
-            if (place := claim_at[parts[2], parts[4]]) is None:
-                return None
-            parts[4] = place
-        return "/".join(parts)
-
     page["state_pages_listed"] = state_pages_listed()  # whether the page links to the state pages; their own palette needs page_path either way
     def source(s: dict) -> dict:
         kept = {k: v for k, v in s.items() if k not in PAGE_DATA_DROPPED["sources"]}
         if state_only and "excerpts" in s:
-            excerpts = [e | {"supports": [x for x in map(binding, e["supports"]) if x is not None]} for e in s["excerpts"]]
+            excerpts = [e | {"supports": [x for x in e["supports"] if not state_only_selector(x)]} for e in s["excerpts"]]
             kept["excerpts"] = [e for e in excerpts if e["supports"]]
         return kept
 

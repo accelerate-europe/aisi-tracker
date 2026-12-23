@@ -46,8 +46,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, is_state_page, state_index, state_page, state_pages_listed  # noqa: E402
 from browser_lock import browser_slot, lock_path  # noqa: E402
 from host_checks import INSTALL_CHROME, chrome_problem as missing_chrome, default_jobs as host_default_jobs, jobs_problem, memory_gib, playwright_version  # noqa: E402
-from display import GENERIC_FIELDS, has_card, money, page_data, record_sources as entry_sources, state_page_lists  # noqa: E402
-from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order the card sorts by
+from display import GENERIC_FIELDS, money, page_data, record_sources as entry_sources, state_page_lists  # noqa: E402
+from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order the Partners row sorts by
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
 from versioning import parse_version  # noqa: E402
@@ -297,7 +297,7 @@ LOCALE = "en-GB"  # every page's locale: its default-locale collation then match
 # content-visibility skips them, so their pages draw every section; checks of the page's rendering as shipped (the
 # off-screen sections, the hydration flash) open theirs with skipping=True.
 NO_SKIPPING = ("document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent ="
-               " 'main section.offscreen, main section.offscreen :is(.card-row, .fund-item) { content-visibility: visible !important; }';"
+               " 'main section.offscreen, main section.offscreen .fund-item { content-visibility: visible !important; }';"
                " document.head.appendChild(s); });")
 
 
@@ -436,31 +436,6 @@ def check_dom(html: str, data: dict, dist: Path, base_url: str) -> list[str]:
 
     jurisdictions = data["jurisdictions"]
     positive = {j["id"]: j for j in jurisdictions if j["status"] != "none_identified"}
-    mini_ids = {
-        j["id"]
-        for j in jurisdictions
-        if j["europe_scope"] and j["status"] == "none_identified"
-    }
-    for selector, expected, label in (
-        (".card:not(.mini)", positive, "status cards"),
-        (".card.mini", mini_ids, "mini-cards"),
-    ):
-        actual = Counter(card.get("data-j") for card in soup.select(selector))
-        if actual != Counter({jid: 1 for jid in expected}):
-            errors.append(
-                f"{label}: expected one per jurisdiction {sorted(expected)}, got {dict(actual)}"
-            )
-    for card in soup.select(".card:not(.mini)"):
-        jid = card.get("data-j")
-        group = card.find_parent(class_="statusgroup")  # under a status heading the card says its status in its accessible name only
-        eu_level = card.find_parent(class_="eu-level") is not None  # the EU entry: its dated Status row says it, so the title row has no mark either (owner, 5 Nov 2026)
-        if jid in positive and not (
-            group.get("data-status") == positive[jid]["status"] and card.select_one(".top > .vh")
-            if group else (lambda said: said is not None and said.get_text() == ", " + STATUS_LABELS[positive[jid]["status"]])(card.select_one(".top > .vh")) and not card.select_one(".top > .smark") if eu_level
-            else card.select_one(f".smark .st-{positive[jid]['status']}")
-        ):
-            errors.append(f"card {jid}: missing or incorrect status mark")
-
     # The table opens filtered to jurisdictions with a status; the count line names the total.
     total = sum(j["kind"] != "supranational" for j in jurisdictions)
     expected_rows = sum(
@@ -936,27 +911,6 @@ def check_network_cells(soup, data) -> list[str]:
     return errors
 
 
-def check_form_basis(soup, data) -> list[str]:
-    """legal_basis gives the qualifying mandate; the Form row keeps unknown form distinct from a law-based mandate."""
-    errors = []
-    institutes = {i["jurisdiction_id"]: i for i in data["institutes"]}
-    for card in soup.select(".card:not(.mini)[data-j]"):
-        inst = institutes.get(card.get("data-j"))
-        if not inst or not inst.get("legal_basis"):
-            continue
-        text = " ".join(card.get_text(" ").split())
-        # A founding act alone is no form: without a known legal form or host type the Form row says Not published first.
-        form_known = inst.get("legal_form") in {"new_body", "unit_in_existing_body", "federation_of_existing_bodies", "university_centre"} or (inst.get("placement") or {}).get("host_type") in {"ministry", "government_agency", "public_research_body", "university", "supranational"}
-        form = card.select_one('.row[data-track="4"] .v')
-        if not form_known and (not form or not " ".join(form.get_text(" ").split()).startswith("Not published;")):
-            errors.append(f"{card.get('data-j')}: Form gives only the founding act; it should open with 'Not published'")
-        if inst["legal_basis"]["type"] == "law":
-            want = "mandate to be set by law" if inst["legal_basis"]["state"] == "foreseen" else "mandate set by law"
-            if want not in text:
-                errors.append(f"{card.get('data-j')}: Form lacks {want!r}")
-    return errors
-
-
 HOST_ACRONYM = re.compile(r"[A-Z][\w-]*(?: (?:[A-Z][\w-]*|of|and|for|the))* \(([A-Z][A-Za-z]{1,7})\)", re.ASCII)
 
 
@@ -971,28 +925,6 @@ def host_short(inst: dict) -> str | None:
     if any(p.strip() and named in p for p in parents):
         return None
     return HOST_ACRONYM.sub(r"\1", host, count=1)
-
-
-def check_form_host(soup, data) -> list[str]:
-    """The Form row names the host's short form in brackets after the form, unless Reports to already names the host."""
-    errors = []
-    institutes = {i["jurisdiction_id"]: i for i in data["institutes"]}
-    for card in soup.select(".card:not(.mini)[data-j]"):
-        inst = institutes.get(card.get("data-j"))
-        form = card.select_one('.row[data-track="4"] .v')
-        if not inst or not form:
-            continue
-        form = copy.copy(form)  # the soup is shared with later checks
-        for marks in form.select(".cites"):
-            marks.decompose()
-        first = " ".join(form.get_text().split()).split(";")[0]  # no separator: an acronym is its own element
-        short = host_short(inst)
-        if short and not first.endswith(f"({short})"):
-            errors.append(f"{card.get('data-j')}: Form should name the host as ({short}), got {first!r}")
-        # A federation's Form row also holds its member list, so only a unit's or centre's form text is held to no brackets.
-        if not short and inst.get("legal_form") in {"unit_in_existing_body", "university_centre"} and "(" in first:
-            errors.append(f"{card.get('data-j')}: Form names a host in brackets where none is due: {first!r}")
-    return errors
 
 
 def check_static_page(dist: Path, data: dict) -> list[str]:
@@ -1011,13 +943,10 @@ def check_static_page(dist: Path, data: dict) -> list[str]:
     if missing:
         errors.append(f"static page: {len(missing)} jurisdictions missing, e.g. {missing[:5]}")
     errors.extend(check_network_cells(soup, data))
-    errors.extend(check_form_basis(soup, data))
-    errors.extend(check_form_host(soup, data))
     # Sweep findings 22, 7 and 26 on the saved page with the real data (check_summary_data runs on the edge fixture).
     errors.extend(check_absence_uncited(soup))
     errors.extend(check_status_qualifiers(soup, data))
     errors.extend(check_foot_downloads(soup))
-    errors.extend(check_first_use_numbering(soup))
     rows = soup.select("#world-rows > tr, #world-rest > tr")
     if len(rows) != sum(j["kind"] != "supranational" for j in data["jurisdictions"]):
         errors.append(f"static page: expected a table row for every state and territory, got {len(rows)}")
@@ -1143,14 +1072,17 @@ def mapless_controls(page, failed: bool) -> list[str]:
     return errors
 
 
+SOURCES_FOLD = 'section[aria-labelledby="testing"] details.srcs'  # the first source list under a fold of its own
+
+
 def hydration_paint(browser, base_url: str) -> list[str]:
     """No visible flash: with the data held back, the saved page paints exactly what the hydrated page paints, at the
-    top of the page and scrolled to the worldwide cards, at 1440, 1000 and 390 px in both themes. The section
+    top of the page and scrolled to the table of all states, at 1440, 1000 and 390 px in both themes. The section
     bar and the group rows are masked: their scroll-dependent state starts with the script."""
     errors = []
     for width in (1440, 1000, 390):
         for theme in ("light", "dark"):
-            for place in ("top", "#world-cards"):
+            for place in ("top", "#world"):
                 page = themed_page(browser, theme, viewport={"width": width, "height": 1000}, skipping=True)  # the page as shipped
                 held = Held(page, PAGE_DATA)
                 page.goto(base_url, wait_until="load")
@@ -1159,21 +1091,12 @@ def hydration_paint(browser, base_url: str) -> list[str]:
                     page.evaluate(f"window.scrollTo(0, document.querySelector('{place}').getBoundingClientRect().top + window.scrollY)")
                 page.wait_for_timeout(300)
                 before = page.screenshot(mask=[page.locator(".secnav, .group-nav")])
-                saved_cards = page.locator('#world-cards .card').evaluate_all(
-                    "cards => cards.filter(c => { const r=c.getBoundingClientRect(); return r.top<innerHeight && r.bottom>0; }).map(" + CARD_HEAD_SPACE_JS + ")"
-                ) if place == "#world-cards" else []
                 held.release()
                 wait_hydrated(page)
                 page.wait_for_timeout(300)
                 if page.evaluate("getComputedStyle(document.body).backgroundColor") != GROUNDS[theme]:
                     errors.append(f"hydration {width}px {theme}: the page does not show the {theme} theme")
                 after = page.screenshot(mask=[page.locator(".secnav, .group-nav")])
-                if place == "#world-cards":
-                    live_cards = page.locator('#world-cards .card').evaluate_all(
-                        "(cards, ids) => cards.filter(c => ids.includes(c.id)).map(" + CARD_HEAD_SPACE_JS + ")",
-                        [m["id"] for m in saved_cards],
-                    )
-                    errors.extend(f"hydration {width}px {theme}: {e}" for e in card_hydration_errors(saved_cards, live_cards))
                 changed = changed_pixels(page, before, after)
                 if changed > FLASH_PIXELS:
                     errors.append(f"hydration {width}px {theme} at {place}: {changed} pixels change when the script takes over (visible flash)")
@@ -1196,7 +1119,7 @@ def hydration_paint(browser, base_url: str) -> list[str]:
     return errors
 
 
-def hydration_edges(browser, base_url: str, dist: Path) -> list[str]:
+def hydration_edges(browser, base_url: str) -> list[str]:
     """What a reader did before the script took over survives it; without the data the saved page stays; without
     the map, or with a late one, the page still takes over."""
     from playwright.sync_api import TimeoutError as PlaywrightTimeout
@@ -1206,12 +1129,12 @@ def hydration_edges(browser, base_url: str, dist: Path) -> list[str]:
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
     held = Held(page, PAGE_DATA)
     page.goto(base_url, wait_until="load")
-    page.locator("#world-cards details summary").first.click()
+    page.locator(f"{SOURCES_FOLD} > summary").click()
     page.fill("#world-filter", "fra")
     page.locator("#method-details > summary").focus()  # a control below the table, without an id
     held.release()
     wait_hydrated(page)
-    state = page.evaluate("[document.querySelector('#world-cards details').open, document.getElementById('world-filter').value, document.activeElement === document.querySelector('#method-details > summary')]")
+    state = page.evaluate("fold => [document.querySelector(fold).open, document.getElementById('world-filter').value, document.activeElement === document.querySelector('#method-details > summary')]", SOURCES_FOLD)
     if state != [True, "fra", True]:
         errors.append(f"hydration: the reader's open disclosure, filter text or focus was lost ({state})")
     page.close()
@@ -1220,10 +1143,10 @@ def hydration_edges(browser, base_url: str, dist: Path) -> list[str]:
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         held = Held(page, PAGE_DATA)
         page.goto(base_url, wait_until="load")
-        groups = page.locator(".card .cite-group")
+        groups = page.locator("main .cite-group")
         index = groups.evaluate_all("ns => ns.findIndex(n => n.checkVisibility() && n.getBoundingClientRect().width > 0)")
         if index < 0:
-            errors.append("hydration: the saved cards have no usable citation group before the data arrives")
+            errors.append("hydration: the saved page has no usable citation group before the data arrives")
         else:
             group = groups.nth(index)
             group.focus()
@@ -1251,9 +1174,7 @@ def hydration_edges(browser, base_url: str, dist: Path) -> list[str]:
         page.close()
     # A link to a disclosure leaves it open and the page where the browser put it, also when the fonts
     # have loaded before the data (cached fonts): the order in which a restore could close the target.
-    data = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))
-    mini = sorted(j["id"] for j in data["jurisdictions"] if j["europe_scope"] and j["status"] == "none_identified")[0]
-    for target in ("method-details", "changes", f"c-{mini.lower()}"):
+    for target in ("method-details", "changes"):
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         held = Held(page, PAGE_DATA)
         page.goto(f"{base_url}#{target}", wait_until="load")
@@ -1489,15 +1410,13 @@ def check_origins(browser, base_url: str, dist: Path) -> list[str]:
     return errors
 
 
-# Structural card field identities, independent of reader-facing labels.
-CARD_TRACKS = {"Institute": "2", "Status": "3", "Form": "4", "Head": "5", "Reports to": "6", "Partners": "7", "Mandate": "8", "Budget": "9", "Staff": "10", "Evaluation work": "11", "Related funding": "12"}
 CITED_COLUMNS = ("inst", "since", "op", "budget", "staff", "net")  # Region and status: reference data and derived status
 NOTHING_FOUND = "None found yet"
 
 
 def uncited_values(soup) -> list[str]:
-    """Every displayed value that a citation could support carries a citation mark: card rows, related funding
-    and the worldwide table's value columns. Absence ("Not published", "None found yet") and an institute name
+    """Every displayed value that a citation could support carries a citation mark: related funding
+    and the world table's value columns. Absence ("Not published", "None found yet") and an institute name
     linking to its own website (the link is the evidence) need none."""
     found = []
 
@@ -1505,17 +1424,6 @@ def uncited_values(soup) -> list[str]:
         text = " ".join(node.get_text(" ").split())
         return bool(text) and text not in ("\u2013", NOTHING_FOUND) and not node.select_one(".cites a.cn, .missing, .nonmember")
 
-    for row in soup.select(".card .row"):
-        label, value = row.select_one(".k"), row.select_one(".v")
-        card = row.find_parent(class_="card")
-        if not label or not value or (row.get("data-track") == CARD_TRACKS["Institute"] and value.select_one("a[href^='http']")):
-            continue
-        name = label.get_text(strip=True)
-        # An Evaluation work value lists each kind found with its own citations.
-        parts = value.select(".activity-kind") or [value]
-        for part in parts:
-            if bare(part):
-                found.append(f"card {card.get('data-j')}: {name}")
     for item in soup.select(".related-funding-item"):
         if bare(item):
             found.append(f"related funding {item.get('data-funding-id')}")
@@ -1637,11 +1545,9 @@ def check_feed(soup, dist: Path) -> list[str]:
         text = " ".join(t for t in g["texts"] if t)
         key = g["date"] if len(g["date"]) == 10 and not g.get("latest") else f"{g['date']}/{g['order']}"  # the page's grouping key
         nid = f"tag:aisi.accelerate-europe.org,2026:news/{g['jurisdiction']}/{key}"
-        want[nid] = (f"{g['name']}: {text}", day(g["date"]), [base + "#c-" + g["jurisdiction"].lower()])
+        want[nid] = (f"{g['name']}: {text}", day(g["date"]), [base + state_href(g["jurisdiction"])])
         kinds[nid] = "news"
         bodies[nid] = (text, [(sources[i]["url"], sources[i]["title"]) for i in g["citations"]["display"] if sources.get(i, {}).get("url")])
-        if not soup.select_one(f"#c-{g['jurisdiction'].lower()}"):
-            errors.append(f"feed.xml: Developments item for {g['jurisdiction']} links to a card the page lacks")
     for row in expected_publications(published, window=True):  # the feed carries the page's Publications selection
         identity = "tag:aisi.accelerate-europe.org,2026:publication/" + url_quote(row["institute_id"], safe="") + "/" + url_quote(row["lineage"], safe="")
         title = row["title_en"] or row["title"]  # Naming: the English title, as the page shows it
@@ -1683,7 +1589,7 @@ def check_feed(soup, dist: Path) -> list[str]:
 
 
 def check_crawl_files(dist: Path) -> list[str]:
-    """The sitemap lists the HTML pages except the noindex error page, each once; robots allows crawlers."""
+    """The sitemap lists the HTML pages except the noindex ones (the error page and the forward from the former list of state pages), each once; robots allows crawlers."""
     errors = []
     try:
         root = ElementTree.parse(dist / "sitemap.xml").getroot()
@@ -1692,12 +1598,12 @@ def check_crawl_files(dist: Path) -> list[str]:
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     locs = [loc.text or "" for loc in root.iter(f"{ns}loc")]
     site = min(locs, key=len) if locs else ""
-    pages = {"" if p == dist / "index.html" else p.relative_to(dist).as_posix().removesuffix("index.html") for p in dist.rglob("*.html")} - {"404.html"}
+    pages = {"" if p == dist / "index.html" else p.relative_to(dist).as_posix().removesuffix("index.html") for p in dist.rglob("*.html")} - {"404.html", state_index().removesuffix("index.html")}
     if not state_pages_listed():  # unlisted state pages are built but stay out of the sitemap (state_page_listing_errors)
         pages = {page for page in pages if not is_state_page(page)}
     listed = [loc[len(site):] for loc in locs if loc.startswith(site)]
     if not site.endswith("/") or len(listed) != len(locs) or sorted(listed) != sorted(pages):
-        errors.append(f"sitemap.xml: expected the HTML pages {sorted(pages)} except 404.html once under one address, got {sorted(locs)}")
+        errors.append(f"sitemap.xml: expected the HTML pages {sorted(pages)} except 404.html and the forward once under one address, got {sorted(locs)}")
     try:
         robots = (dist / "robots.txt").read_text(encoding="utf-8")
     except OSError:
@@ -1920,9 +1826,6 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 NOT_APPLICABLE = "Not applicable"  # dataset.method/leadership: no institute exists.
 OPERATING_CAVEAT = "not evidence of inactivity"
-ACTIVITY_SINCE_DEFINITION = "earliest known item of that kind"  # the Evaluation work tooltip defines "since"
-
-
 def structural_mark_ok(mark) -> bool:
     """A structural absence is a muted dash hidden from screen readers plus 'Not applicable' for them, nothing else."""
     dash = mark.select_one('[aria-hidden="true"]')
@@ -1956,20 +1859,11 @@ def in_numeral_order(ids, order):
     return sorted(ids, key=lambda sid: order.index(sid) if sid in order else len(order))
 
 
-def card_source_orders(soup, data) -> dict:
-    """Each record's source numbering as the page shows it: its card's source list.
-
-    The page numbers a record's sources in the record's own citation order (site/index.html SOURCE_ORDERS), not the
-    dataset's catalogue order; every citation group of that record (card rows, developments, Evaluation work) reads its
-    numerals in that order. Records without a card follow the page's own fallback: the jurisdiction's source links,
-    then its institute's, each in catalogue order, first occurrence kept.
-    """
+def source_orders(data) -> dict:
+    """Each record's source numbering on the main page (site/index.html sourceOrder): the jurisdiction's source links, then its
+    institute's, each in catalogue order, first occurrence kept. numbered_order adds what an entry cites beyond them."""
     catalogue = {source["id"]: index for index, source in enumerate(data.get("sources", []))}
-    orders = {
-        str(card["data-j"]): [li.get("data-source-id") for li in card.select(".srcs li")]
-        for card in soup.select(".card[data-j]")
-        if card.select(".srcs li")
-    }
+    orders = {}
     # The page numbers the sources its own data carries; only exported records have the generated list that data shortens.
     exported = any("source_links" in (j.get("display") or {}) for j in data.get("jurisdictions", []))
     drawn = served_page_data(data) if exported else data
@@ -1985,30 +1879,9 @@ def card_source_orders(soup, data) -> dict:
         return sorted({sid for sid in entry_sources(record) if sid in catalogue}, key=catalogue.__getitem__)
 
     for jurisdiction in drawn.get("jurisdictions", []):
-        if jurisdiction["id"] not in orders:
-            # As the page: the jurisdiction's links, then its institute's, first occurrence kept.
-            cited = links(jurisdiction) + links(institutes.get(jurisdiction.get("institute_id")))
-            orders[jurisdiction["id"]] = [sid for sid in dict.fromkeys(cited) if sid in catalogue]
+        cited = links(jurisdiction) + links(institutes.get(jurisdiction.get("institute_id")))
+        orders[jurisdiction["id"]] = [sid for sid in dict.fromkeys(cited) if sid in catalogue]
     return orders
-
-
-def card_source_marker_errors(soup) -> list[str]:
-    """Every card marker must name and link to its numbered entry in that card's own list, including closed folds."""
-    errors = []
-    for card in soup.select(".card"):
-        jid = card.get("data-j", card.get("id", "unknown"))
-        entries = card.select(".srcs > ol > li")
-        for marker in card.select(".cn, .cites a"):
-            numeral = marker.get_text(strip=True)
-            if not re.fullmatch(r"[1-9][0-9]*", numeral) or int(numeral) > len(entries):
-                errors.append(f"{jid}: card citation {numeral!r} is outside its own source list (1 to {len(entries)})")
-                continue
-            entry = entries[int(numeral) - 1]
-            link = entry.select_one("a[href]")
-            sid = marker.get("data-source-id")
-            if not sid or sid != entry.get("data-source-id") or link is None or not marker.get("href") or marker["href"] != link["href"]:
-                errors.append(f"{jid}: card citation {numeral} does not match its own source entry")
-    return errors
 
 
 def check_citation_ends(soup, name_lists: str = "", tested: Counter | None = None) -> list[str]:
@@ -2048,11 +1921,6 @@ def zero_match_errors(check: str, selector: str, count: int, expected: bool = Tr
     return [f"{check}: {selector} matched 0"] if expected and count == 0 else []
 
 
-def full_card_expected(jurisdiction: dict) -> bool:
-    """The page gives supranational and positive-status records a full card."""
-    return jurisdiction.get("kind") == "supranational" or jurisdiction["status"] != "none_identified"
-
-
 def source_entry_faults(li, data: dict, sources: dict, publishers: list, states: dict) -> list[str]:
     """One entry of a source list, on any page: its link, title, original title, language and publisher, from the data."""
     sid = str(li["data-source-id"])
@@ -2077,8 +1945,14 @@ def source_entry_faults(li, data: dict, sources: dict, publishers: list, states:
     return errors
 
 
+def numbered_order(order: list[str], entry) -> list[str]:
+    """The numbering within one table row or News entry: a source its record does not list (the exchange rate behind a
+    converted amount) takes the next number, in the order the entry cites them."""
+    return list(dict.fromkeys([*order, *(a.get("data-source-id") for a in entry.select("a.cn"))]))
+
+
 def check_source_alignment(html: str, data: dict) -> list[str]:
-    """Cross-check rendered references against source records and card numbering."""
+    """Cross-check rendered references against source records and the record's source numbering."""
     soup = BeautifulSoup(html, "html.parser")
     sources = {source["id"]: source for source in data["sources"]}
     publishers = [source.get("publisher") for source in data["sources"]]
@@ -2086,83 +1960,17 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
     errors = []
     if soup.select(".orig, .title-en"):
         errors.append("translations: original names and translated titles must not have a second visible line or bracketed span")
-    orders = card_source_orders(soup, data)
-    institutes = {i["jurisdiction_id"]: i for i in data["institutes"]}
+    orders = source_orders(data)
 
     def required(selector, expected=True, root=soup, key=""):
         nodes = root.select(selector)
         errors.extend(zero_match_errors("source_alignment", f"{key} {selector}".strip(), len(nodes), expected))
         return nodes
 
-    cited_cards = False
-    for j in data["jurisdictions"]:
-        full = full_card_expected(j)
-        if not full and not j.get("europe_scope"):
-            continue  # none-identified records outside Europe have no card
-        selector = f'.card{":not(.mini)" if full else ".mini"}[data-j="{j["id"]}"]'
-        cards = required(selector)
-        wanted = set(entry_sources(j) + entry_sources(institutes.get(j["id"]))) & sources.keys()
-        cited_cards |= bool(wanted)
-        for card in cards:
-            required(".srcs li", bool(wanted), card, j["id"])
-
-    world_rows = Keyed(soup, "#world-eu tr[data-j], #world-rows tr[data-j]")
-    for card in soup.select(".card[data-j]"):
-        jid = str(card["data-j"])
-        ids = [li.get("data-source-id") for li in card.select(".srcs li")]
-        if len(ids) != len(set(ids)) or None in ids:
-            errors.append(f"{jid}: source list has missing or duplicate IDs")
-        if "mini" in card.get("class", []):
-            continue
-        table = world_rows.one(jid)
-        if table is None:
-            errors.extend(zero_match_errors("source_alignment", f'#world-rows tr[data-j="{jid}"]', 0))
-        rows = required(".row", root=card, key=jid)
-        if table:
-            columns = {
-                "Institute": "inst",
-                "Status": "since",
-                "Budget": "budget",
-                "Staff": "staff",
-                "Evaluation work": "op",
-            }
-            compared = 0
-            for row in rows:
-                column = next((column for label, column in columns.items() if row.get("data-track") == CARD_TRACKS[label]), None)
-                if column is None:
-                    continue
-                compared += 1
-                cell = table.select_one(f'[data-col="{column}"]')
-                errors.extend(zero_match_errors("source_alignment", f'{jid} #world-rows [data-col="{column}"]', int(cell is not None)))
-                # The card-only activity sentence has its own evidence, checked by the activity-line content family;
-                # the status note under the Status value has its own sources too (status_note_fault).
-                card_ids = [a.get("data-source-id") for a in row.select(".cn") if not a.find_parent(class_=["activity-line", "status-note"])]
-                if column == "since" and row.select_one(".qualifiers"):
-                    # Only the dated announcement's extra sources may differ (dataset.method/intervals).
-                    jurisdiction = next((j for j in data["jurisdictions"] if j["id"] == jid), None)
-                    institute = next((i for i in data["institutes"] if i["jurisdiction_id"] == jid), None)
-                    counted = expected_intervals(jurisdiction, institute, data.get("dataset", {}).get("as_of"))[2] if jurisdiction else []
-                    extras = {sid for n in counted for sid in jurisdiction["timeline"][n].get("citations", {}).get("date", [])}
-                    table_ids = {a.get("data-source-id") for a in cell.select(".cn")} if cell else set()
-                    card_ids = [sid for sid in card_ids if sid not in extras or sid in table_ids]
-                if cell and card_ids != [
-                    a.get("data-source-id") for a in cell.select(".cn")
-                ]:
-                    errors.append(
-                        f"{jid}: {column} citations differ between card and table"
-                    )
-            errors.extend(zero_match_errors("source_alignment", f"{jid} .row[data-track] for card/table citations", compared))
-
-    # Records without a card: documented display order, source-catalogue order (card_source_orders).
-    for li in required("li[data-source-id]", cited_cards):
+    for li in required("li[data-source-id]", bool(sources)):
         errors += source_entry_faults(li, data, sources, publishers, states)
-    # Source catalogues may contain background sources only. Dated status and mini-card findings,
-    # however, render their field citations in the page (including the default positive-only table).
-    cited_fields = any(
-        citation_fields(j, ["since"]) if full_card_expected(j) and j.get("status_since")
-        else citation_fields(j, ["finding"]) if j.get("europe_scope") and not full_card_expected(j) else []
-        for j in data["jurisdictions"]
-    )
+    # Source catalogues may contain background sources only. A dated status, however, renders its field citations in the table.
+    cited_fields = any(citation_fields(j, ["since"]) for j in data["jurisdictions"] if j["status"] != "none_identified" and j.get("status_since"))
     citations = required(".cn", cited_fields)
     required(".cites", bool(citations))  # check_citation_ends otherwise loops over nothing
     for cite in citations:
@@ -2170,6 +1978,8 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
         jid = str(host.get("data-j") or "") if host else ""
         sid = str(cite.get("data-source-id") or "")
         order = orders.get(jid, [])
+        if (entry := cite.find_parent(["tr", "li"], attrs={"data-j": True})) is not None:
+            order = numbered_order(order, entry)
         scope = cite.find_parent(attrs={"data-source-scope": True})
         if scope is not None:  # a section with its own source list (Testing and access): numbered from that list
             jid, order = str(scope["data-source-scope"]), [li.get("data-source-id") for li in scope.select(".srcs li")]
@@ -2179,7 +1989,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
             detail = soup.select_one(f'.fund-detail[data-institute="{fund.get("data-institute")}"][data-chart="{chart}"]')
             order = [li.get("data-source-id") for li in detail.select(".srcs li[data-source-id]")] if detail else []
         if sid not in order or cite.get_text(strip=True) != str(order.index(sid) + 1):
-            errors.append(f"{jid}: citation {sid} differs from card source numbering")
+            errors.append(f"{jid}: citation {sid} differs from its record's source numbering")
         if sid not in sources or cite.get("href") != source_href(sources[sid]):
             errors.append(f"{jid}: citation {sid} URL does not match data")
     for institute, kind, host in funding_folds(soup, data):
@@ -2258,11 +2068,6 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
     for missing in soup.select(".missing"):
         label = missing.get_text(strip=True)
         if "na" in missing.get("class", []):
-            # Absence by category: a muted dash in the table; cards omit the row instead, except the three leadership rows (a dash when not applicable).
-            row = missing.find_parent(class_="row")
-            leadership = row is not None and row.get("data-track") in {CARD_TRACKS[label] for label in LEADERSHIP_ROWS}
-            if missing.find_parent(class_="card") and not leadership:
-                errors.append("card shows a structural absence instead of omitting the row")
             if not structural_mark_ok(missing):
                 errors.append(
                     "structural absence is not a hidden dash with Not applicable for screen readers"
@@ -2282,15 +2087,6 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
     for mark in required(".smark:not([data-state])", bool(positive_states) or any(j.get("europe_scope") for j in data["jurisdictions"])):
         if not mark.select_one(".sw"):
             errors.append("status mark lacks the shared sw symbol")
-    cards = Keyed(soup, ".card[data-j]")
-    for institute in data["institutes"]:
-        if "operating" not in institute or institute["status"] != "established":
-            continue
-        jid = institute["jurisdiction_id"]
-        state = "confirmed" if expected_activity(institute) else "not_confirmed"
-        op_card = cards.one(jid)
-        if not op_card or not op_card.select_one(f'.smark[data-state="{state}"]'):
-            errors.append(f"{jid}: operating state does not use the text mark")
     return sorted(set(errors))
 
 
@@ -2484,7 +2280,7 @@ def expected_operating(jurisdiction: dict, institute: dict | None, credit_source
 
 def expected_operating_lines(jurisdiction: dict, institute: dict | None, credit_sources=None, interval=None) -> list[str]:
     """Independent displayed lines (layout A): each kind found in date order, then "since" and its earliest date;
-    on cards, one interval line (expected_intervals) follows the kinds, from establishment to the earliest item."""
+    with a line given, one interval line (expected_intervals) follows the kinds, from establishment to the earliest item."""
     evidence = expected_activity(institute, credit_sources) if jurisdiction["status"] == "established" and institute else []
     if not evidence:
         return [expected_operating(jurisdiction, institute, credit_sources)]
@@ -2526,7 +2322,7 @@ def operating_lines(node) -> list[str]:
 INTERVAL_CAVEAT = "not a measure of speed or quality"  # Evaluation work tooltip
 STATUS_INTERVAL_CAVEAT = "It does not measure speed or quality"  # Status since interval tooltip (owner copy, 23 Oct)
 INTERVAL_MONTH = 30.4375
-# Hand-worked card wording for the real records (Status qualifier "<instrument word> <date>, <interval> earlier", owner 1.0.3; "on" dropped
+# Hand-worked wording for the real records (Status qualifier "<instrument word> <date>, <interval> earlier", owner 1.0.3; "on" dropped
 # 4 Dec 2026; the word from the instrument, 17 Dec 2026: a decision reads "Decided") at as_of 2026-10-20 (day counts worked in
 # tests/test_intervals.py). New dates change these: update them in a separately reviewed CODE change.
 HAND_WORKED_INTERVALS = {
@@ -2637,7 +2433,7 @@ def expected_intervals(jurisdiction: dict, institute: dict | None, as_of: str | 
 
 
 def status_interval_faults(status, j: dict, since: str | None, counted: list[int], field: str = "since") -> list[str]:
-    """A status value, on a card or a state page: the announcement before the establishment as a muted qualifier, its interval
+    """A status value on a state page: the announcement before the establishment as a muted qualifier, its interval
     with the caveat, and the sources of both dates. since and counted come from expected_intervals; field: the citations of the
     status itself, "since" (its date) or, on a state page, "status" (its date and its act)."""
     errors = []
@@ -2671,41 +2467,15 @@ def status_interval_faults(status, j: dict, since: str | None, counted: list[int
 
 
 def check_interval_output(html: str, data: dict, hand_worked: dict | None = None) -> list[str]:
-    """Cards show only exact intervals, as muted qualifiers with the caveat; the table never shows them."""
+    """The table never shows an interval; the interval oracle itself agrees with the hand-worked cases. The intervals a reader
+    sees stand on the state pages (status_interval_faults) and in the map's record (check_record_work)."""
     soup = BeautifulSoup(html, "html.parser")
     institutes = {i["id"]: i for i in data["institutes"]}
-    as_of = data["dataset"]["as_of"]
-    errors = []
-    if soup.select("#world-rows .interval, #world-rows .activity-interval"):
-        errors.append("table shows an interval; intervals are card qualifiers only")
-    full_cards = Keyed(soup, "article.card:not(.mini)[data-j]")
+    errors = ["table shows an interval; intervals stand on the state pages and in the map's record"] if soup.select("#world-eu .interval, #world-rows .interval, #world-eu .activity-interval, #world-rows .activity-interval") else []
     for j in data["jurisdictions"]:
-        institute = institutes.get(j.get("institute_id"))
-        since, line, counted = expected_intervals(j, institute, as_of)
+        since, line, _ = expected_intervals(j, institutes.get(j.get("institute_id")), data["dataset"]["as_of"])
         if hand_worked is not None and j["id"] in hand_worked and (since, line and line["text"]) != hand_worked[j["id"]]:
             errors.append(f"{j['id']}: interval oracle {(since, line and line['text'])!r} differs from the hand-worked {hand_worked[j['id']]!r}")
-        card = full_cards.one(j["id"])
-        if card is None:
-            errors.extend(zero_match_errors("interval_output", f'article.card:not(.mini)[data-j="{j["id"]}"]', 0, full_card_expected(j)))
-            continue
-        rows = {r.get("data-track"): r for r in card.select(".row")}
-        status = rows.get(CARD_TRACKS["Status"])
-        errors.extend(zero_match_errors("interval_output", f'{j["id"]} .row[data-track="{CARD_TRACKS["Status"]}"]', int(status is not None)))
-        errors += [f"{j['id']}: {fault}" for fault in status_interval_faults(status, j, since, counted)]
-        activity = rows.get(CARD_TRACKS["Evaluation work"])
-        errors.extend(zero_match_errors("interval_output", f'{j["id"]} .row[data-track="{CARD_TRACKS["Evaluation work"]}"]', int(activity is not None), institute is not None and j["status"] == "established"))
-        lines = activity.select(".activity-interval") if activity else []
-        # One line, after the kinds and inside no kind: it speaks of the earliest work of either kind.
-        found = [(n.find_parent(class_="activity-kind") is None and n.find_next_sibling(class_="activity-kind") is None, " ".join(n.get_text().split())) for n in lines]
-        if found != ([(True, first_work_line(line))] if line else []):
-            errors.append(f"{j['id']}: Evaluation work interval {found!r} differs from {line!r}")
-        for n in lines:
-            if n.select(".cn") or "qualifiers" not in n.get("class", []):
-                errors.append(f"{j['id']}: Evaluation work interval is not an uncited muted line")
-        # The value carries no tip; its card label is the dotted term that defines it (Tooltip cues, owner, 4 Dec 2026).
-        term = activity.select_one(":scope > .k abbr.g") if activity else None
-        if lines and INTERVAL_CAVEAT not in (tip_of(term) if term else ""):
-            errors.append(f"{j['id']}: Evaluation work label lacks the interval caveat")
     return errors
 
 
@@ -2718,7 +2488,7 @@ def check_operating_output(
     errors = []
     # Structural absence is judged before hidden text is removed: the dash is aria-hidden, "Not applicable" is visually hidden.
     structural = {id(cell) for cell in soup.select("#world-eu td, #world-rows td") if is_structural_absence(cell)}
-    orders = card_source_orders(soup, data)
+    orders = source_orders(data)
     # A kind's citations end its line, after its since date (owner, 16 Dec 2026, item 27): they belong to the kind as a whole.
     clause_sources = {
         id(kind.select_one(".activity-clause")): [a.get("data-source-id") for a in kind.select(".cn")]
@@ -2735,73 +2505,34 @@ def check_operating_output(
     kind_order_faults = {id(kind) for kind in soup.select(".activity-kind") if not cites_end_line(kind)}
     for node in soup.select(".cites, .vh"):
         node.decompose()
-    full_cards, world_rows = Keyed(soup, "article.card:not(.mini)[data-j]"), Keyed(soup, "#world-eu tr[data-j], #world-rows tr[data-j]")
+    world_rows = Keyed(soup, "#world-eu tr[data-j], #world-rows tr[data-j]")
     for j in data["jurisdictions"]:
         institute = institutes.get(j.get("institute_id"))
-        card_expected = expected_operating_lines(j, institute, credit_sources, expected_intervals(j, institute, data.get("dataset", {}).get("as_of"))[1])
-        card = full_cards.one(j["id"])
         table = world_rows.one(j["id"])
-        card_values = (
-            {
-                r.get("data-track"): r.select_one(".v")
-                for r in card.select(".row")
-            }
-            if card
-            else {}
-        )
         established = j["status"] == "established"
-        if card is not None and not established and CARD_TRACKS["Evaluation work"] in card_values:
-            errors.append(f"{j['id']}: card shows Evaluation work before establishment; the row must be omitted")
-        if card is not None and institute is not None:
-            for label in ("Budget", "Staff"):  # Cards retain both fields for every institute (principle: Scope).
-                if CARD_TRACKS[label] not in card_values:
-                    errors.append(f"{j['id']}: card has no {label} row; cards cover every institute")
-        for view, node in (
-            ("card", card_values.get(CARD_TRACKS["Evaluation work"])),
-            ("table", table.select_one('[data-col="op"]') if table else None),
-        ):
-            if (view == "card" and (card is None or not established)) or (
-                view == "table" and table is None
-            ):
-                continue
-            if not established:
-                if id(node) not in structural:
-                    errors.append(
-                        f"{j['id']}: table Evaluation work differs from structural absence"
-                    )
-                continue
-            expected = card_expected if view == "card" else expected_operating_lines(j, institute, credit_sources)
+        node = table.select_one('[data-col="op"]') if table else None
+        if table is not None and not established and id(node) not in structural:
+            errors.append(f"{j['id']}: table Evaluation work differs from structural absence")
+        if table is not None and established:
+            expected = expected_operating_lines(j, institute, credit_sources)
             # Every line, and nothing else anywhere in the value (whitespace aside).
             if node is None or operating_lines(node) != expected or "".join(node.get_text().split()) != "".join("".join(expected).split()):
-                errors.append(
-                    f"{j['id']}: {view} Evaluation work differs from {expected!r}"
-                )
+                errors.append(f"{j['id']}: table Evaluation work differs from {expected!r}")
             evidence = expected_activity(institute, credit_sources)
             if node and institute is not None:
                 # Each kind line cites its own earliest item, after its since date, never between the kind and the date.
                 if any(id(kind) in kind_order_faults for kind in node.select(".activity-kind")):
-                    errors.append(f"{j['id']}: {view} Evaluation work citations must end the kind's line, after its date")
+                    errors.append(f"{j['id']}: table Evaluation work citations must end the kind's line, after its date")
                 clauses = node.select(".activity-clause")
                 cited = [in_numeral_order(list(dict.fromkeys(e["source_ids"])), orders.get(j["id"], [])) for e in evidence]
-                if [c.get("data-kind") for c in clauses] != [e["kind"] for e in evidence] or [
-                    clause_sources[id(c)] for c in clauses
-                ] != cited:
-                    errors.append(f"{j['id']}: {view} Evaluation work clause citations differ")
-                state = "confirmed" if evidence else "not_confirmed"
-                if not node.select_one(f'.smark[data-state="{state}"]'):
-                    errors.append(f"{j['id']}: {view} operational text mark missing")
+                if [c.get("data-kind") for c in clauses] != [e["kind"] for e in evidence] or [clause_sources[id(c)] for c in clauses] != cited:
+                    errors.append(f"{j['id']}: table Evaluation work clause citations differ")
                 mark = node.select_one(".smark")
-                # The value carries no tip (Tooltip cues, owner, 4 Dec 2026): a card's label is the dotted term that
-                # defines it with the proxy caveat; the table's legend line under it does the same.
+                if mark is None or mark.get("data-state") != ("confirmed" if evidence else "not_confirmed"):
+                    errors.append(f"{j['id']}: table operational text mark missing")
+                # The value carries no tip (Tooltip cues, owner, 4 Dec 2026): the legend line under the table defines it.
                 if mark is not None and (mark.has_attr("data-tip") or mark.has_attr("aria-description") or mark.has_attr("title")):
-                    errors.append(f"{j['id']}: {view} Evaluation work value carries a tip")
-                if view == "card":
-                    term = node.find_parent(class_="row").select_one(":scope > .k abbr.g") if node.find_parent(class_="row") else None
-                    tip = tip_of(term) if term else ""
-                    if OPERATING_CAVEAT not in tip:
-                        errors.append(f"{j['id']}: card Evaluation work label lacks finding wording")
-                    if evidence and ACTIVITY_SINCE_DEFINITION not in tip:  # None found yet has no since line to define
-                        errors.append(f"{j['id']}: card Evaluation work label lacks the definition of since")
+                    errors.append(f"{j['id']}: table Evaluation work value carries a tip")
         if table is not None:
             for label in ("Budget", "Staff"):  # a dash only where the state has no institute (principle: Scope)
                 if (id(table.select_one(f'[data-col="{label.lower()}"]')) in structural) != (institute is None):
@@ -2830,68 +2561,17 @@ def check_operating_output(
 
 
 def check_activity_tooltip(page) -> list[str]:
-    """Tooltip cues (owner, 4 Dec 2026): an Evaluation work value carries no tip; on cards its dotted field label defines
-    "since" and keeps the caveat, reached by keyboard and dismissed by Escape; the table's legend line defines it."""
-    errors = []
-    page.mouse.move(0, 0)  # a pointer left over the page would hover whatever scrolls under it
+    """Tooltip cues (owner, 4 Dec 2026): an Evaluation work value carries no tip; the table's legend line defines it, and the
+    map's record has its label as a term (check_record_work)."""
     tipped = page.evaluate("""() => [...document.querySelectorAll('.smark.value.activity')].filter(m => m.dataset.tip || m.getAttribute('aria-description') || m.getAttribute('title') || m.hasAttribute('tabindex')).length""")
-    if tipped:
-        errors.append(f"Evaluation work: {tipped} values carry a tip with no visible cue; the label and the legend define them")
-    label = page.locator(f'.card .row[data-track="{CARD_TRACKS["Evaluation work"]}"]:has(.smark.value.activity) > .k abbr.g').first
-    if not label.count():
-        return errors + ["Evaluation work: no card shows its field label as a term to check"]
-    if not label.is_visible():
-        label.evaluate("n => n.closest('details')?.setAttribute('open', '')")
-        page.wait_for_timeout(50)
-    label.focus()
-    page.wait_for_timeout(50)
-    result = label.evaluate(
-        """m => { const t = document.getElementById('tip'), d = m.getAttribute('aria-description') || '';
-          if (!t || t.hidden || m !== document.activeElement) return 'tip not shown on keyboard focus';
-          if (m.textContent.trim() !== 'Evaluation work' || m.tabIndex !== 0) return 'the label is not the focusable term Evaluation work';
-          if (!t.textContent.includes('""" + ACTIVITY_SINCE_DEFINITION + """') || !d.includes('""" + ACTIVITY_SINCE_DEFINITION + """') || !d.includes('Absence is not evidence of inactivity')) return 'its definition does not define first or lost the caveat';
-          return ''; }"""
-    )
-    if result:
-        errors.append(f"Evaluation work card label: {result}")
-    # Each card's label defines the interval line exactly where its value shows the interval from establishment.
-    wrong = page.evaluate(
-        """() => [...document.querySelectorAll(".card .row[data-track='""" + CARD_TRACKS["Evaluation work"] + """']")].filter(r => {
-          const term = r.querySelector(':scope > .k abbr.g'), mark = r.querySelector('.smark.value.activity');
-          if (!mark) return false;
-          if (!term) return true;
-          return (term.getAttribute('aria-description') || '').includes("'First published evaluation work'") !== mark.hasAttribute('data-interval'); }).map(r => r.closest('.card')?.id)"""
-    )
-    if wrong:
-        errors.append(f"Evaluation work card label: its definition and the value's interval disagree in {wrong[:5]}")
-    page.keyboard.press("Escape")
-    if not page.evaluate("() => { const t = document.getElementById('tip'); return !t || t.hidden; }"):
-        errors.append("Evaluation work card label: Escape does not dismiss the tip")
-    page.evaluate("document.activeElement.blur()")
-    return errors
+    return [f"Evaluation work: {tipped} values carry a tip with no visible cue; the label and the legend define them"] if tipped else []
 
 
 def check_state_counts(soup, data: dict) -> list[str]:
-    """Counts count states only: the EU is in no number and has its own entry at the top of Europe, state by state."""
-    jurisdictions = data["jurisdictions"]
+    """Counts count states only: the EU is in no number, and its row in the table says why."""
     errors = []
     errors.extend(check_headline(soup, data))
     errors.extend(region_partition_errors(data))
-    for group in soup.select(".statusgroup[data-status]"):
-        shown = group.select(".card")
-        # Fold forms (sweep finding 25): the count reads "N states" in its own muted span, never in parentheses.
-        count, want = group.select_one("h3 .gcount"), f"{len(shown)} state{'' if len(shown) == 1 else 's'}"
-        if not count or count.get_text(strip=True) != want or "(" in group.select_one("h3").get_text():
-            errors.append(f"group {group['data-status']}: heading count is not '{want}' in its muted count")
-        for card in shown:
-            if card.get("data-j") == "EU" or any(j["id"] == card.get("data-j") and j["kind"] == "supranational" for j in jurisdictions):
-                errors.append(f"group {group['data-status']}: holds the EU, which is not a state")
-    first = soup.select_one("#entries > :first-child")
-    eu_cards = soup.select('#entries > .eu-level .card[data-j="EU"]')
-    if not first or "eu-level" not in first.get("class", []) or len(eu_cards) != 1:
-        errors.append("the EU level entry is not first in Europe, state by state")
-    if soup.select_one('#world-cards .card[data-j="EU"]'):
-        errors.append("the EU appears under Worldwide")
     # Principles Supporting text and Worldwide table: the (i) after "EU level" in the EU's row, never a line under it.
     notes = soup.select("#eu-scope")
     if len(notes) != 1 or notes[0].find_parent("tr", attrs={"data-j": "EU"}) is None or not notes[0].find_parent("tr").select_one("td .qualifiers > button.info#eu-scope") or not tip_of(notes[0]).strip():
@@ -3321,7 +3001,7 @@ def check_staff_figures(soup, data: dict, expected: dict | None = None) -> list[
             continue
         for place, selector in (("row", ".fund-staff .fund-value strong"), ("detail", ".fund-staff-summary .fund-value strong")):
             if inst["id"] not in compared:
-                continue  # All institutes still need reviewed totals; cards and records retain their figures.
+                continue  # All institutes still need reviewed totals; the table and the records retain their figures.
             node = (details if place == "detail" else chart_rows).one(inst["id"], selector)
             if place == "row" and not latest.get("as_of"):
                 continue
@@ -3388,7 +3068,7 @@ def expected_status_qualifiers(j: dict) -> list[str]:
 def check_status_qualifiers(soup, data: dict) -> list[str]:
     """Sweep finding 7 (principle: Values and qualifiers): a status's qualifiers are one list wherever it shows. From the data,
     independently of the page's helper: the advice a status rests on (naming who gave it, where the record does) and a confidence below high (never on None identified).
-    The World row puts them on one qualifier line, and the state's card status value carries each; a multi-state search
+    The World row puts them on one qualifier line; a multi-state search
     note is a term reachable by keyboard."""
     errors = []
     for j in data["jurisdictions"]:
@@ -3405,21 +3085,7 @@ def check_status_qualifiers(soup, data: dict) -> list[str]:
         broad = [q for q in cell.select(":scope > .qualifiers") if "multi-state search only" in q.get_text()]
         if broad and not broad[0].select_one('abbr.g[tabindex="0"][aria-description]'):
             errors.append(f'{j["id"]}: "multi-state search only" is not a term reachable by keyboard')
-        card = soup.select_one(f'#c-{j["id"].lower()}')
-        if card is None or not want:
-            continue
-        status = next((q for q in card.select(".qualified") if re.match(r"(Established|Planned|Proposed|Exploring)", q.get_text(" ", strip=True))), None)
-        shown = status.get_text(" ", strip=True) if status else ""
-        for word in want:
-            if word not in shown:
-                errors.append(f'{j["id"]}: the card\'s status lacks "{word}", which the World table shows')
     return errors
-
-
-def check_first_use_numbering(soup) -> list[str]:
-    """Principle Citations, card-local Sources order (sweep finding 3): in every card, full or mini, the numerals first
-    appear as 1, 2, 3 and so on, cited sources leading the list and the remaining ones after them."""
-    return [f"card {card.get('id')}: {fault}" for card in soup.select("article.card, details.card") if (fault := first_use_fault(card))]
 
 
 def first_use_fault(root) -> str | None:
@@ -3464,10 +3130,10 @@ def check_absence_uncited(soup) -> list[str]:
 
 def check_absence_wording(soup) -> list[str]:
     """Missing (owner, 4 Dec 2026): Not published carries no tip (Method defines it); the table's dash and Evaluation work
-    are explained by one legend line under it, not by header tips; None found yet, None identified and a card's dash keep
-    focusable tooltips until Method defines them."""
+    are explained by one legend line under it, not by header tips; None found yet and the
+    dash carry none either."""
     errors = []
-    places = {"Europe cards": "#entries", "The world": "#world-cards, #world-rows"}
+    places = {"All states": "#world-rows"}
     for place, selector in places.items():
         roots = soup.select(selector)
         found = {"Not published": 0, "None found yet": 0}
@@ -3483,12 +3149,6 @@ def check_absence_wording(soup) -> list[str]:
         for term, count in found.items():
             if not count:
                 errors.append(f"{place}: no {term} value to check its tooltip")
-    marks = soup.select('#entries .statusgroup[data-status="none_identified"] > h3 .smark')
-    if not marks:
-        errors.append("Europe cards: no None identified group heading to check")
-    for mark in marks:  # Method defines None identified (Tooltip cues, owner, 4 Dec 2026): no tip
-        if tip_of(mark).strip() or mark.has_attr("title") or mark.has_attr("tabindex"):
-            errors.append("Europe cards: the None identified heading has a tip with no visible cue (Method defines it)")
     for key in DASH_COLUMNS:
         button = soup.select_one(f'table.world thead th[data-k="{key}"] button')
         if not button or tip_of(button).strip() or button.has_attr("title"):
@@ -3500,11 +3160,11 @@ def check_absence_wording(soup) -> list[str]:
         errors.append(f"the world table lacks its legend line {WORLD_LEGEND!r} directly under it")
     if not soup.select("#world-rows .missing.na"):
         errors.append("the table of all states has no dash to check its tooltip")
-    for node in soup.select("#entries .card .missing.na, #world-cards .card .missing.na, #world-eu .missing.na, #world-rows .missing.na"):
+    for node in soup.select("#world-eu .missing.na, #world-rows .missing.na"):
         if tip_of(node).strip() or node.has_attr("title") or node.has_attr("tabindex"):  # Method defines the dash
             errors.append("a dash has a tip with no visible cue (Method defines it)")
     visible = BeautifulSoup(str(soup), "html.parser")
-    for node in visible.select("#method-details, #rules, #limits, #changes, template, script, style, .srcs, .card.mini, #tip"):
+    for node in visible.select("#method-details, #rules, #limits, #changes, template, script, style, .srcs, #tip"):
         node.decompose()
     # dataset.method/missing-values requires Not published; other absence variants are owner copy.
     for cell in visible.select(".missing:not(.na)"):
@@ -3545,18 +3205,17 @@ def grade_term_faults(root) -> list[str]:
 def check_figure_grades(soup, data: dict) -> list[str]:
     """Two plain scales: every displayed figure is graded; a primary figure is unmarked, any other names its source type.
 
-    Checked for Budget and Staff in the cards, the table and the funding chart.
+    Checked for Budget and Staff in the table and the funding chart.
     """
     errors = []
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
     # No legend line: each source-type and confidence marker carries its own definition, wherever it shows.
-    for root in soup.select("#entries, #world-cards, #world-eu, #world-rows, #fund-rows"):
+    for root in soup.select("#world-eu, #world-rows, #fund-rows"):
         errors += grade_term_faults(root)
     errors += [f"marker {mark.get_text()!r} has no definition" for mark in soup.select("abbr.conf") if not tip_of(mark)]
     # Current source-type grades still qualify every non-primary figure.
     words = list(FIGURE_LABELS)
     checked = expected_places = 0
-    full_cards = Keyed(soup, ".card:not(.mini)[data-j]")
     table_rows = Keyed(soup, "#world-eu tr[data-j], #world-rows tr[data-j], #world-rest tr[data-j]")
     chart_rows = Keyed(soup, "#fund-rows .fund-detail[data-j]")
     for inst in data["institutes"]:
@@ -3571,11 +3230,7 @@ def check_figure_grades(soup, data: dict) -> list[str]:
         for kind, record in shown.items():
             if record.get("confidence") not in ("high", "medium", "low") or figure_grade(record) == "unknown figure source":
                 errors.append(f"{jid}: displayed {kind} figure has no grade ({record.get('confidence')!r})")
-        places = {"card Budget": None, "card Staff": None, "table Budget": None, "table Staff": None}
-        card = full_cards.one(jid)
-        if card:
-            for label in ("Budget", "Staff"):
-                places[f"card {label}"] = card.select_one(f'.row[data-track="{CARD_TRACKS[label]}"] .v')
+        places = {}
         table = table_rows.one(jid)
         if table:
             places["table Budget"] = table.select_one('[data-col="budget"]')
@@ -3681,11 +3336,11 @@ SECTION_BAR = (
     ("Map", ("map",)),
     ("Compare", ("functions", "testing", "set-up", "funding")),
     ("News", ("developments", "publications")),
-    ("States", ("europe", "world")),
+    ("States", ("world",)),
     ("Data", ("data", "method")),
 )
 GROUP_ITEMS = json.loads(re.search(r"var GROUP_ITEMS = (\[.*?\]);", (ROOT / "site/index.html").read_text(encoding="utf-8"), re.S)[1])
-GROUP_ROWS = {group["label"]: tuple((item["label"], item["id"]) for item in group["items"]) for group in GROUP_ITEMS}
+GROUP_ROWS = {group["label"]: tuple((item["label"], item["id"]) for item in group["items"]) for group in GROUP_ITEMS if len(group["items"]) > 1}  # a group of one item has no row
 SECTION_HEADINGS = ("map", *(item["id"] for group in GROUP_ITEMS for item in group["items"]))
 
 
@@ -3703,7 +3358,7 @@ def item_heading_errors(soup) -> list[str]:
         if [section.get("aria-labelledby") for section in sections] != ids:
             errors.append(f'{group["label"]}: item sections do not match GROUP_ITEMS in order')
         links = box.select(":scope > .group-nav .group-links > a")
-        if [(a.get("href"), a.get_text(" ", strip=True)) for a in links] != [("#" + item["id"], item["label"]) for item in group["items"]]:
+        if [(a.get("href"), a.get_text(" ", strip=True)) for a in links] != [("#" + key, label) for label, key in GROUP_ROWS.get(group["label"], ())]:
             errors.append(f'{group["label"]}: row labels do not match GROUP_ITEMS')
         for item in group["items"]:
             matches = box.select(f'section[aria-labelledby="{item["id"]}"]')
@@ -3949,7 +3604,7 @@ FIGURES_RULE = {  # with no outlier the clause after the semicolon is left out
 }
 FIGURES_INFO_IDS = {"budget": "figures-scope", "staff": "staff-scope"}
 FIGURES_PUBLISHED = "Published by {n} of the {counted} established state institutes: {values}."
-# The budget (i) names established institutes whose card shows a budget that is not compared; reasons as the funding section's.
+# The budget (i) names established institutes whose record shows a budget that is not compared; reasons as the funding section's.
 FIGURES_LEFT_ONE = " {names}'s budget is {reason}, so it is not compared."
 FIGURES_LEFT_MANY = " The budgets of {names} are {reasons}, so they are not compared."
 FIGURES_LEFT_MIXED = " The budgets of {names} are not compared."
@@ -4128,7 +3783,7 @@ def check_setup_groups(soup, data: dict) -> list[str]:
                 c.decompose()
             members = leadership.get(inst["id"], {}).get("Members")
             if members:
-                # A network's note names its members as its card's Form does (principle: Groups; check_leadership_rows).
+                # A network's note names its members as the Form of its state page does (principle: Groups; leadership_value_faults).
                 _, _, member_cites, hows, *cut = members
                 hidden = cut[0] if cut else 0
                 want_text = [name for name, _, _ in hows][:len(hows) - hidden] + ([f"and {hidden} more"] if hidden else [])
@@ -4209,23 +3864,6 @@ def check_per_person(soup, data: dict) -> list[str]:
         shown += want is not None
     if not shown:
         errors.append("no per-person figure shown")
-    return errors
-
-
-def check_state_download_buttons(html: str, dist: Path, data: dict) -> list[str]:
-    """Every card (in its foot row: a full card's, and a mini card's in its fold) has a download of its state's API file, a text button that shows "JSON" and is named for the state; the file exists and holds that state."""
-    soup, errors = BeautifulSoup(html, "html.parser"), []
-    major = data["dataset"]["version"].split(".")[0]
-    for card in soup.select(".card[data-j]"):
-        jid = card["data-j"]
-        link = card.select_one(":scope > .foot > a.state-dl")  # the foot row's right end, full and mini cards alike (owner, 17 Dec 2026)
-        path = f"api/v{major}/jurisdictions/{jid}.json"
-        if not link or link.get("href") != path or link.get("download") != f"{jid}.json" or [n.strip() for n in link.find_all(string=True) if n.strip() and not n.find_parent(class_="vh")] != ["JSON"] or not tip_of(link).strip() or not (link.select_one(".vh") and link.select_one(".vh").get_text(strip=True)) or "dl-text" not in link.get("class", []):
-            errors.append(f"card {jid}: download button missing or not the decided text button, path and name")
-            continue
-        file = dist / path
-        if not file.is_file() or json.loads(file.read_text(encoding="utf-8")).get("record", {}).get("id") != jid:
-            errors.append(f"card {jid}: download {path} missing or holds another state")
     return errors
 
 
@@ -4425,7 +4063,7 @@ def check_cite(soup, dataset: dict) -> list[str]:
 def expected_news_groups(data: dict) -> list[dict]:
     """Independent Developments oracle: canonical records, never the collector or events.news_kind.
 
-    Budget amounts use the card's native label, independently of the Developments sentence.
+    Budget amounts use the record's native label, independently of the Developments sentence.
     Registry target order supplies the order of the two state names.
     """
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
@@ -4645,7 +4283,7 @@ def check_news(soup, data: dict) -> list[str]:
     pair_counts = Counter(identity for row in rows for identity in row.get("data-pairs", "").split())
     if pair_counts != Counter({identity: 1 for identity in shown_pairs}):
         errors.append("Developments registered pairs must appear exactly once on the page")
-    orders = card_source_orders(soup, data)
+    orders = source_orders(data)
     if len(soup.select("#development-list > li:not(.earlier)")) != min(3, len(page)) or len(soup.select("#development-list > li.earlier")) != max(0, len(page) - 3):
         errors.append("developments do not use the three plus seven split")
     if len(rows) != len(page):
@@ -4672,12 +4310,12 @@ def check_news(soup, data: dict) -> list[str]:
             cited += [sid for sid in line_sources if sid not in linked]
         if [a.get("data-source-id") for a in row.select(".cn")] != in_numeral_order(list(dict.fromkeys(cited)), orders.get(group["jurisdiction"], [])):
             errors.append("development citations differ from retained Developments line sources")
-        # Each numeral is the source's place in the card list of the state the entry belongs to (data-j), also for an
-        # entry that names two states: a numeral must never point past or beside that list.
+        # Each numeral is the source's place in the numbering of the state the entry belongs to (data-j), also for an
+        # entry that names two states.
         order = orders.get(group["jurisdiction"], [])
         for a in row.select(".cn"):
             if a.get("data-source-id") not in order or a.get_text(strip=True) != str(order.index(a.get("data-source-id")) + 1):
-                errors.append(f"Developments {group['jurisdiction']}: citation {a.get_text(strip=True)} is not {a.get('data-source-id')}'s number in the {group['jurisdiction']} card's source list")
+                errors.append(f"Developments {group['jurisdiction']}: citation {a.get_text(strip=True)} is not {a.get('data-source-id')}'s number among the sources of {group['jurisdiction']}")
         if text:
             for cites in text.select(".cites, .status-unchanged"):  # the qualifier has its own check (check_parliament_steps)
                 cites.decompose()
@@ -4917,7 +4555,7 @@ def palette_site_errors(dist: Path, data: dict, palette: dict) -> list[str]:
     pages = {page[1].partition("#")[0] for page in palette.get("pages", [])}
     if gone := sorted(path for path in pages if not (dist / path).is_file()):
         errors.append(f"palette.json: pages that do not exist: {gone}")
-    wanted = {"publications.html", "method.html", "publications.xml", "feed.xml", *([state_index()] if state_pages_listed() else [])}
+    wanted = {"publications.html", "method.html", "publications.xml", "feed.xml"}
     if missing := sorted(wanted - pages):
         errors.append(f"palette.json: pages missing: {missing}")
     return errors
@@ -4930,7 +4568,7 @@ def check_site_palette(browser, base_url: str, data: dict) -> list[str]:
     work = expected_publications(data, window=False)[0]
     rule, state = data["dataset"]["method"][0]["id"], "FR"
     title = work["title_en"] or work["title"]
-    for path in ("", "method.html", "publications.html", state_index(), state_page("DE")):
+    for path in ("", "method.html", "publications.html", state_page("DE")):
         page = browser.new_page(viewport={"width": 1280, "height": 800})
         asked = []
         page.on("request", lambda request: asked.append(request.url) if "palette.json" in request.url else None)  # noqa: B023
@@ -4974,8 +4612,11 @@ def check_update_links(soup) -> list[str]:
     return errors
 
 
-def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]:
-    """Two News items with peer h2s; Publications keeps its exact selection and counted fold."""
+NEWS_PUBLICATIONS = 5  # the newest ones in News; publications.html lists them all (owner, 22 Dec 2026)
+
+
+def check_publications(soup, data: dict) -> list[str]:
+    """Two News items with peer h2s; Publications shows the newest five of its exact selection; its page has the rest."""
     errors = item_heading_errors(soup)
     expected = expected_publications(data)
     if data["dataset"].get("display", {}).get("publications") != expected:
@@ -4990,8 +4631,8 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
         errors.append("News must hold one preceding group row, then Developments and Publications as peer items")
     elif rows[0].get("aria-label") != "News sections" or [(a.get_text(strip=True), a.get("href")) for a in rows[0].select(".group-links > a")] != [(text, "#" + key) for text, key in GROUP_ROWS["News"]]:
         errors.append("News row must link Developments then Publications with the shared markup and accessible name")
-    for identity, anchor, list_id, control_id in (("development-section", "developments", "development-list", "developments-more"),
-                                                ("publication-section", "publications", "publication-list", "publications-more")):
+    for identity, anchor, inner in (("development-section", "developments", [("ol", "development-list"), ("button", "developments-more"), ("div", None)]),
+                                    ("publication-section", "publications", [("ol", "publication-list"), ("div", None)])):
         section = news.select_one(f":scope > section#{identity}")
         children = section.find_all(recursive=False) if section else []
         body = section.select_one(":scope > .section-body") if section else None
@@ -5000,8 +4641,8 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
         if [(n.name, n.get("id")) if n is not None else None for n in heads] != [("h2", anchor), ("div", None)] or not body:
             errors.append(f"{identity}: needs h2 then section-body in order")
         children = body.find_all(recursive=False) if body else []
-        if [(n.name, n.get("id")) for n in children] != [("ol", list_id), ("button", control_id), ("div", None)] or "section-foot" not in children[-1].get("class", []):
-            errors.append(f"{identity}: needs list, fold control and foot row in order")
+        if [(n.name, n.get("id")) for n in children] != inner or "section-foot" not in children[-1].get("class", []):
+            errors.append(f"{identity}: needs {[tag for tag, _ in inner]} in order: the list, the control of its fold if it has one, the foot row")
     section = news.select_one(":scope > section#publication-section")
     if not section:
         return errors + ["Publications item is missing"]
@@ -5013,7 +4654,7 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
     if not development_heading or development_heading.get_text(strip=True) != "Developments" or not tab or tab.get_text(strip=True) != "News":
         errors.append("News tab must target #news and Developments must carry #developments on its h2")
     rows = section.select("#publication-list > li")
-    open_rows = 5 if len(expected) - 5 >= 2 else len(expected)  # a fold hides two records or more, never one (owner, 17 Dec 2026)
+    expected = expected[:NEWS_PUBLICATIONS]
     if len(rows) != len(expected):
         errors.append(f"Publications has {len(rows)} rows, expected {len(expected)}")
     for n, (row, want) in enumerate(zip(rows, expected)):
@@ -5030,16 +4671,8 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
                   None if want["title_en"] else want["language"], None, False)
         if actual != wanted or text.get_text() != link.get_text() or label.get_text() != stamp.get_text() + " " + name.get_text():
             errors.append(f"Publications row {n}: identity, dateline, title, link or language differs")
-        if row.has_attr("hidden") != (n >= open_rows and not expanded) or ("earlier" in row.get("class", [])) != (n >= open_rows):
-            errors.append(f"Publications row {n}: only the first five may be open before expanding (six when one more would fold)")
-    control = section.select_one("#publications-more")
-    count = len(expected) - open_rows
-    if not control or control.get("aria-controls") != "publication-list" or control.has_attr("hidden") != (count == 0) or control.get("aria-expanded") != str(expanded).lower():
-        errors.append("Publications fold control has the wrong target, visibility or state")
-    elif count and (control.get_text(strip=True) != f"Show earlier ({count})" or "30 days" not in tip_of(control)):
-        errors.append("Publications fold must count its hidden items and name the 30-day window")
-    if control and (not control.find_previous_sibling() or control.find_previous_sibling().get("id") != "publication-list" or not control.find_next_sibling(class_="section-foot")):
-        errors.append("Publications fold must follow its list and precede the foot row")
+        if row.has_attr("hidden") or "earlier" in row.get("class", []):
+            errors.append(f"Publications row {n}: is hidden, though nothing opens it")
     if section.find("p", recursive=False):
         errors.append("Publications must not have an introduction")
     return errors
@@ -5298,8 +4931,7 @@ def check_baselines_and_rhythm(page) -> list[str]:
       const errors = [];
       // Each descriptor is one visual row, not a stack of independent rows.
       const rowTypes = [
-        ['.card .row', '.k, .v'], ['.card .top', ':scope > span:not(.vh), :scope > .name'],
-        ['.card.mini > summary', ':scope > span, :scope > .name'], ['.meta', ':scope > *'],
+        ['.meta', ':scope > *'],
         ['.dlist a', innerWidth <= 640 ? ':scope > .dl-title, :scope > .dl-file' : ':scope > .dl-title, :scope > .dl-file, :scope > .d'],
         ['table.world tr', ':scope > th, :scope > td'],
         ['.secnav .measure', ':scope > a'], ['.region-chips', ':scope > button'],
@@ -5311,7 +4943,7 @@ def check_baselines_and_rhythm(page) -> list[str]:
         document.querySelectorAll(selector).forEach(row => {
           if (!visible(row)) return;
           const nodes = [...row.querySelectorAll(items)].filter(visible);
-          if (nodes.length < (['.legend-entry', '.meta'].includes(selector) || (selector === '.card .top' && row.closest('.statusgroup, .eu-level')) || (selector === '.card.mini > summary' && row.parentElement.open) ? 1 : 2)) errors.push(`missing baseline items: ${selector}`);
+          if (nodes.length < (['.legend-entry', '.meta'].includes(selector) ? 1 : 2)) errors.push(`missing baseline items: ${selector}`);
         });
       }
       return errors;
@@ -5441,9 +5073,9 @@ VIEWPORT_BOUNDARIES = {
     "430px": "theme toggle and group label",
     "460px": "scrolled navigation title",
     "560px": "navigation gaps and keyboard hints",
-    "640px": "phone forms and single-column cards",
+    "640px": "phone forms",
     "700px": "short navigation title",
-    "1100px": "stacked map and two-column cards",
+    "1100px": "stacked map",
 }
 CONTAINER_BOUNDARIES = {"funding": "40rem"}  # inline identity, bounded bars and equal flexible figures
 WIDTH_GEOMETRY = {
@@ -5463,7 +5095,7 @@ WIDTH_GEOMETRY = {
     (".palette", "width", "min(var(--palette-width), calc(100vw - 2 * var(--sp-4)))"): "palette stays within the viewport with its token gutters",
     (".fn-column-group::after", "width", "100%"): "group rule spans its tracks; there is no gutter between groups",
     (".bar-value", "min-width", "min(var(--bar-min), 100%)"): "minimum visible bar never exceeds its track",
-    (":is(.section-foot > details, .section-foot > .foot > details, .card > .foot > details) > summary", "max-width", "calc(100% - var(--foot-action-space))"): "only the fold summary reserves room for its action; opened content keeps the column width",
+    (":is(.section-foot > details, .section-foot > .foot > details) > summary", "max-width", "calc(100% - var(--foot-action-space))"): "only the fold summary reserves room for its action; opened content keeps the column width",
     **{(selector, prop, "100%"): "fill or cap at the containing track, without an independent measure" for selector, prop in (
         ("#changes > summary, #method-details > summary", "width"), (".suggest", "width"), (".worldmap svg", "width"), (".sw svg", "width"),
         (".region-head", "width"), (".source-footer-line", "max-width"), (".meta-item", "max-width"),
@@ -5474,7 +5106,7 @@ WIDTH_GEOMETRY = {
         (".fn-phone-row", "width"), (".fn-phone-detail", "width"), (".fn-phone-detail", "max-width"),
         (".fn-function-label", "max-width"), (".fund-bar", "width"), (".fund-row", "width"), (".fund-detail", "width"),
         (".bar-value", "max-width"), (".region-chips", "max-width"),
-        (":is(.card.mini, .fund-detail)[open] > summary", "width"),  # backing fills the fold behind its separate close
+        (".fund-detail[open] > summary", "width"),  # backing fills the fold behind its separate close
         (".development-row", "width"), (".fn-table", "width"), (".fn-table .fn-pad", "width"),  # full content width; the spacer takes the slack
     )},
 }
@@ -5585,7 +5217,7 @@ def check_design_roles(page) -> list[str]:
       document.querySelectorAll('a, .cite-group').forEach(n => {
         if (!visible(n) || n.matches(':hover, :focus-visible')) return;
         const s = getComputedStyle(n);
-        const plain = n.matches('.cn, .cite-group, .wordmark, .tile, .secnav a, .group-nav a, .popover a, .dlist a, .state-dl, .section-dl, a:has(> abbr.g:only-child), .quiet-links a, .fn-table th[scope="row"] a');
+        const plain = n.matches('.cn, .cite-group, .wordmark, .tile, .secnav a, .group-nav a, .popover a, .dlist a, .section-dl, a:has(> abbr.g:only-child), .quiet-links a, .fn-table th[scope="row"] a');
         if (s.textDecorationLine !== (plain ? 'none' : 'underline')) errors.push(`wrong resting link decoration: ${n.className} ${n.textContent.slice(0,40)}`);
       });
       // Rhythm (owner, 9 Dec 2026): a section foot follows its section's content at the row gap, so it belongs to the section above.
@@ -5687,205 +5319,6 @@ def check_external_markers(page) -> list[str]:
     )
 
 
-def check_card_grid(page) -> list[str]:
-    """Cards retain their reading order, fields and non-overlapping rows."""
-    return page.evaluate(
-        """() => {
-      // Three card shapes; structurally absent fields are omitted. Each field owns a fixed track so shapes stay aligned.
-      const SHAPES = {
-        established: ['2', '3', '4', '8', '9', '10', '11'],  // Head, Reports to and Partners are optional here: check_leadership_rows holds them to the data
-        record: ['2', '3', '4', '8', '9', '10'],
-        none: ['3', '8'],
-      };
-      const OPTIONAL = ['5', '6', '7', '12', '13'];
-      const errors = [];
-      document.querySelectorAll('.cards:not(.minis)').forEach(grid => {
-        const cards = [...grid.querySelectorAll('.card')], rows = [...grid.children];
-        const names = cards.map(c => c.querySelector('.name').textContent);
-        if (names.some((n, i) => i && n.localeCompare(names[i-1], 'en') < 0)) errors.push('cards are not alphabetical in row reading order');
-        rows.forEach((row, i) => {
-          const siblings = [...row.children];
-          siblings.forEach((card, j) => {
-            const r = card.getBoundingClientRect();
-            if (j && (r.left <= siblings[j-1].getBoundingClientRect().left || Math.abs(r.top - siblings[0].getBoundingClientRect().top) > 1)) errors.push('cards do not flow left to right');
-            if (i && r.top < rows[i-1].getBoundingClientRect().bottom) errors.push('comparison rows overlap');
-            const fieldRows = [...card.querySelectorAll(':scope > .row')];
-            const tracks = fieldRows.map(n => n.dataset.track);
-            if (fieldRows.some(n => !n.querySelector('.k')?.textContent.trim())) errors.push(`card field label missing or empty: ${card.id}`);
-            if (fieldRows.some(n => n.querySelector('.k')?.textContent.trim() && !n.querySelector('.v')?.textContent.trim())) errors.push(`card label without a value: ${card.id}`);
-            const shape = tracks[0] !== '2' ? 'none' : (card.querySelector('.top .sw.st-established') || card.closest('.statusgroup[data-status="established"]') || (card.closest('.eu-level') && card.querySelector(':scope > .top > .vh')?.textContent === ', Established')) ? 'established' : 'record';  // the EU entry says its status in its accessible name only
-            if (JSON.stringify(tracks.filter(track => !OPTIONAL.includes(track))) !== JSON.stringify(SHAPES[shape])) errors.push(`missing or misplaced card fields: ${card.id} (${tracks.join(', ')})`);
-            if (shape === 'none') {
-              const finding = fieldRows[1]?.querySelector('.v');
-              if (!finding || !finding.textContent.trim()) errors.push('record without an institute lost its finding');
-            }
-          });
-        });
-      });
-      return errors;
-    }"""
-    )
-
-
-def check_card_grid_edges(browser, base_url: str, data: dict) -> list[str]:
-    """Missing fields and a wrapped institute name must keep their shared tracks."""
-    fixture = copy.deepcopy(data)
-    records = sorted(
-        (
-            j
-            for j in fixture["jurisdictions"]
-            if j["europe_scope"] and j["status"] == "established"
-        ),
-        key=lambda j: j["name"],
-    )
-    target = records[1]
-    target.pop("status_since", None)
-    inst = next(i for i in fixture["institutes"] if i["id"] == target["institute_id"])
-    inst["name"] = (
-        "Synthetic institute with a deliberately long name to exercise wrapped text"
-    )
-    for field in (
-        "legal_form",
-        "placement",
-        "legal_basis",
-        "head",
-        "reports_to",
-        "national_partners",
-        "mandate_short",
-        "mandate",
-        "operating",
-        "funding",
-        "staff",
-    ):
-        inst.pop(field, None)
-    without_institute = records[2]
-    absent_id = without_institute.pop("institute_id")
-    fixture["institutes"] = [i for i in fixture["institutes"] if i["id"] != absent_id]
-    empty = next(
-        j
-        for j in fixture["jurisdictions"]
-        if j["europe_scope"] and j["status"] == "none_identified"
-    )
-    empty.pop("closest_body", None)
-
-    def uncite(value):
-        # Card sources derive from every citation, so an empty footer needs none anywhere.
-        if isinstance(value, list):
-            for item in value:
-                uncite(item)
-        elif isinstance(value, dict):
-            value.pop("citations", None)
-            if "source_ids" in value:
-                value["source_ids"] = []
-            for item in value.values():
-                uncite(item)
-
-    uncite(empty)
-    errors: list[str] = []
-    for width in (1440, 1000, 390):
-        page = browser.new_page(viewport={"width": width, "height": 1000})
-        refresh_fixture_selections(fixture)
-        page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
-        hydrated(page, base_url)
-        page.wait_for_selector("#world-rows tr")
-        page.evaluate("document.fonts.ready")
-        errors.extend(
-            f"missing-field fixture {width}px: {e}" for e in check_card_grid(page)
-        )
-        errors.extend(
-            f"empty-source fixture {width}px: {e}" for e in check_source_footers(page)
-        )
-        if (
-            page.locator(
-                f"#c-{empty['id'].lower()} .foot > .source-footer-line"
-            ).count()
-            != 1
-        ):
-            errors.append(
-                f"{width}px: empty-source fixture did not render its plain footer"
-            )
-        card = page.locator(f"#c-{target['id'].lower()}")
-        # Without a date the Status row still names the status, so five fields show a placeholder.
-        if card.locator(".row .v .missing").count() != 5:
-            errors.append(
-                f"{width}px: missing-field fixture did not render five placeholders"
-            )
-        status_row = card.locator('.row[data-track="3"]')
-        if status_row.count() != 1 or " ".join(status_row.locator(".v").inner_text().split()) != STATUS_LABELS[target["status"]]:
-            errors.append(f"{width}px: missing-field fixture Status row does not read {STATUS_LABELS[target['status']]!r} without a date")
-        if (
-            not card.locator(".row")
-            .first.locator(".v")
-            .evaluate(
-                "e => e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).lineHeight) * 1.5"
-            )
-        ):
-            errors.append(f"{width}px: institute-name fixture did not wrap")
-        finding = page.locator(f"#c-{without_institute['id'].lower()}")
-        tracks = finding.locator(".row").evaluate_all("rows => rows.map(r => r.dataset.track)")
-        if (
-            tracks != [CARD_TRACKS["Status"], CARD_TRACKS["Mandate"]]  # Finding shares the Mandate track
-            or [bool(text.strip()) for text in finding.locator(".row > .k").all_inner_texts()] != [True, True]
-            # Dates in the value are joined by no-break spaces (nonbreakingDates), so the text is compared word by word.
-            or finding.locator(".row")
-            .nth(1)
-            .locator(".v")
-            .evaluate(
-                "e => { const c = e.cloneNode(true); c.querySelectorAll('.cites').forEach(n => n.remove()); return c.textContent.trim(); }"
-            ).split()
-            != without_institute["summary"].split()
-        ):
-            errors.append(
-                f"{width}px: record without an institute lost its finding or fields"
-            )
-        page.close()
-    return errors
-
-
-def check_source_footers(page) -> list[str]:
-    """Markers match their card's list; only a map return precedes Sources, with check date and correction inside."""
-    errors = card_source_marker_errors(BeautifulSoup(page.content(), "html.parser"))
-    return errors + page.evaluate(
-        "() => {"
-        + BROWSER_GEOMETRY
-        + """
-      const errors = [], probe = document.createElement('span');
-      probe.style.cssText = 'font:var(--type-meta);color:var(--muted)';
-      document.body.appendChild(probe);
-      const props = ['fontSize', 'fontWeight', 'fontFamily', 'lineHeight', 'color'];
-      const expected = Object.fromEntries(props.map(p => [p, getComputedStyle(probe)[p]]));
-      const isMeta = n => props.every(p => getComputedStyle(n)[p] === expected[p]);
-      probe.remove();
-      document.querySelectorAll('.card .foot > .source-footer-line').forEach(line => {
-        if (line.tagName !== 'DIV' || line.querySelector('.source-count')?.textContent !== '0 sources on this card' || !isMeta(line) || line.parentElement.querySelector('details')) errors.push('invalid empty-source footer');
-        const after = line.nextElementSibling;
-        if (!after || !after.matches('.source-after') || !after.querySelector('.correction') || (visible(line) && !visible(after))) errors.push('empty-source footer lost its check date or correction');
-      });
-      const folds = [...document.querySelectorAll('.card details.srcs')];
-      if (!folds.length) errors.push('source footers missing');
-      if (!document.querySelector('.card details.srcs > .source-after .correction')) errors.push('no correction link after a source list');
-      folds.forEach(fold => {
-        const summary = fold.querySelector(':scope > summary'), foot = fold.closest('.foot');
-        const count = summary?.querySelector('.source-count'), list = fold.querySelector(':scope > ol');
-        if (!foot || !summary || !list || !count || count.textContent !== `${list.children.length} ${list.children.length === 1 ? 'source' : 'sources'} on this card`) {
-          errors.push('source footer lost its count or list'); return;
-        }
-        if ([...foot.children].some(n => n !== fold && !n.matches('.state-dl'))) errors.push('collapsed source footer holds more than Sources and the record download');
-        if (!visible(summary)) return; // A mini card may itself be closed.
-        const r = summary.getBoundingClientRect();
-        if (summary.scrollWidth > summary.clientWidth + 1 || r.right > foot.getBoundingClientRect().right + 1) errors.push('source footer overflows');
-        if (r.height < 27.5) errors.push('source summary lacks its inline hit height');
-        if (summary.querySelector('a, .sep-gap') || summary.textContent !== count.textContent) errors.push('source summary holds more than the count');
-        if (visible(list) !== fold.open) errors.push('source list visibility differs from disclosure state');
-        const after = fold.querySelector(':scope > .source-after');
-        if (foot.querySelectorAll('.correction').length !== (after ? after.querySelectorAll('.correction').length : 0)) errors.push('correction is outside the expanded sources');
-        if (after && (after.previousElementSibling !== list || visible(after) !== fold.open)) errors.push('source metadata does not follow the list inside the fold');
-      });
-      return errors;
-    }"""
-    )
-
-
 def checked_page_data(page) -> dict:
     """Read the same versioned, possibly fixture-routed data as the page, without changing callers."""
     return page.evaluate("""async () => {
@@ -5896,84 +5329,50 @@ def checked_page_data(page) -> dict:
     }""")
 
 
-def source_keyboard_targets(data: dict) -> dict[str, bool]:
-    """Each sourced card type exercises one disclosure; source-free records have no disclosure."""
-    sources = {s["id"] for s in data["sources"]}
-    institutes = {i["jurisdiction_id"]: i for i in data["institutes"]}
-    targets = {"article.card": False, ".card.mini": False}
-    for j in data["jurisdictions"]:
-        full = full_card_expected(j)
-        if full or j.get("europe_scope"):
-            targets["article.card" if full else ".card.mini"] |= bool(sources.intersection(entry_sources(j) + entry_sources(institutes.get(j["id"]))))
-    return targets
-
-
 def check_source_keyboard(page) -> list[str]:
-    """Exercise both card types and the correction link's accessible role."""
+    """A Sources fold opens and closes by keyboard; the correction link of a Funding record has its accessible role, and following it leaves the record open."""
     errors = []
-    data = checked_page_data(page)
     scroll = page.evaluate("[scrollX, scrollY]")
-    for selector, expected in source_keyboard_targets(data).items():
-        target = selector + ":has(details.srcs):visible"
-        cards = page.locator(target)
-        count = cards.count()
-        errors.extend(zero_match_errors("source_keyboard", target, count, expected))
-        if not count:
-            continue
-        card = cards.first
-        fold = card.locator("details.srcs")
-        missing = [error for child in ("summary", "ol") for error in zero_match_errors("source_keyboard", f"{target} details.srcs {child}", fold.locator(child).count())]
-        errors.extend(missing)
-        if missing:
-            continue
-        was_open = card.get_attribute("open") is not None
-        if selector == ".card.mini":
-            card.evaluate("e => e.open = true")
-        fold = card.locator("details.srcs")
-        fold_was_open = fold.get_attribute("open") is not None
-        summary = fold.locator("summary")
-        fold.evaluate("e => e.open = false")
-        summary.focus()
-        if not summary.evaluate("e => e === document.activeElement"):
-            errors.append(f"{selector}: source summary cannot receive keyboard focus")
-        summary.press("Enter")
-        if fold.get_attribute("open") is None or not fold.locator("ol").is_visible():
-            errors.append(f"{selector}: Enter does not expand Sources")
-        summary.press("Space")
-        if fold.get_attribute("open") is not None or fold.locator("ol").is_visible():
-            errors.append(f"{selector}: Space does not collapse Sources")
-        correction = fold.locator(".source-after .correction")
-        errors.extend(zero_match_errors("source_keyboard", f"{target} .source-after .correction", correction.count(), bool(data["dataset"].get("repository"))))
-        if correction.count():
-            fold.evaluate("e => e.open = true")
-            if fold.get_by_role("link").and_(correction).count() != 1:
-                errors.append(f"{selector}: correction link has no accessible role")
-            if not re.search(r'^- link "[^"\n]+"', correction.aria_snapshot()):
-                errors.append(f"{selector}: correction link lacks a named link in its aria snapshot")
-            correction.focus()
-            if not correction.evaluate("e => e === document.activeElement"):
-                errors.append(f"{selector}: correction cannot receive focus")
-            url = correction.evaluate("a => a.href")
+    fold = page.locator(SOURCES_FOLD)
+    if fold.count() != 1:
+        return zero_match_errors("source_keyboard", SOURCES_FOLD, fold.count()) or [f"source_keyboard: {fold.count()} folds match {SOURCES_FOLD}"]
+    fold.evaluate("e => e.open = false")
+    summary = fold.locator("summary")
+    summary.focus()
+    if not summary.evaluate("e => e === document.activeElement"):
+        errors.append("source summary cannot receive keyboard focus")
+    summary.press("Enter")
+    if fold.get_attribute("open") is None or not fold.locator("ol").is_visible():
+        errors.append("Enter does not expand Sources")
+    summary.press("Space")
+    if fold.get_attribute("open") is not None or fold.locator("ol").is_visible():
+        errors.append("Space does not collapse Sources")
+    if checked_page_data(page)["dataset"].get("repository"):
+        record = page.locator(".fund-detail:has(.correction)").first
+        was_open = record.get_attribute("open") is not None
+        record.evaluate("e => { e.hidden = false; e.open = true; }")
+        correction = record.locator(".correction").first
+        if record.get_by_role("link").and_(record.locator(".correction")).count() != record.locator(".correction").count() or not re.search(r'^- link "[^"\n]+"', correction.aria_snapshot()):
+            errors.append("correction link lacks its accessible role or name")
+        correction.focus()
+        if not correction.evaluate("e => e === document.activeElement"):
+            errors.append("correction cannot receive focus")
+        url = correction.evaluate("a => a.href")
 
-            def matches_url(requested):
-                return requested == url
+        def matches_url(requested):
+            return requested == url
 
-            page.context.route(
-                matches_url,
-                lambda route: route.fulfill(body="<title>Correction</title>"),
-            )
-            try:
-                for activate in (lambda: correction.press("Enter"), correction.click):
-                    with page.context.expect_page() as popup:
-                        activate()
-                    popup.value.close()
-                    if fold.get_attribute("open") is None:
-                        errors.append(f"{selector}: correction link toggles Sources")
-            finally:
-                page.context.unroute(matches_url)
-        fold.evaluate("(e, open) => e.open = open", fold_was_open)
-        if selector == ".card.mini":
-            card.evaluate("(e, open) => e.open = open", was_open)
+        page.context.route(matches_url, lambda route: route.fulfill(body="<title>Correction</title>"))
+        try:
+            for activate in (lambda: correction.press("Enter"), correction.click):
+                with page.context.expect_page() as popup:
+                    activate()
+                popup.value.close()
+                if record.get_attribute("open") is None:
+                    errors.append("correction link closes the record it stands in")
+        finally:
+            page.context.unroute(matches_url)
+        record.evaluate("(e, open) => e.open = open", was_open)
     page.evaluate("document.activeElement.blur()")
     page.evaluate("([x, y]) => scrollTo(x, y)", scroll)
     return errors
@@ -6043,7 +5442,7 @@ def check_content_grid(browser, base_url: str) -> list[str]:
         page = browser.new_page(viewport={"width": width, "height": 1000})
         try:
             hydrated(page, base_url)
-            page.add_style_tag(content=".offscreen, .card-row { content-visibility: visible !important; }")
+            page.add_style_tag(content=".offscreen { content-visibility: visible !important; }")
             page.evaluate("""() => {
               const more = document.getElementById('developments-more');
               if (more && !more.hidden && more.getAttribute('aria-expanded') === 'false') more.click();
@@ -6105,6 +5504,7 @@ ITEM_HEADINGS_SCAN_JS = r"""async groups => {
         state.forEach((st, i) => { st.expected = i === winner.i ? ['#'+st.sections[winner.n].getAttribute('aria-labelledby')] : []; });
     }
     for (const {g, expected} of state) {
+      if (g.items.length < 2) continue; // no row to mark it in: the bar's tab marks it (ARRIVAL_MARKS_JS)
       const links = [...g.box.querySelectorAll(':scope > .group-nav a')];
       const active = links.filter(a => a.classList.contains('active')).map(a => a.getAttribute('href'));
       const current = links.filter(a => a.hasAttribute('aria-current')).map(a => [a.getAttribute('href'), a.getAttribute('aria-current')]);
@@ -6121,8 +5521,8 @@ ITEM_HEADINGS_SCAN_JS = r"""async groups => {
   for (const g of boxes) {
     if (!g.box) continue;
     const row = g.box.querySelector(':scope > .group-nav');
-    if (!row) { errors.add(g.label+': missing row'); continue; }
-    const edge = rect(document.querySelector('.secnav')).height + rect(row).height;
+    if (!row !== g.items.length < 2) { errors.add(g.label+': needs a row exactly when it has several items'); continue; }
+    const edge = rect(document.querySelector('.secnav')).height + (row ? rect(row).height : 0);
     const start = rect(g.box).top + scrollY - edge, end = rect(g.box).bottom + scrollY - edge;
     for (let y = start; y <= end; y += Math.min(600, innerHeight / 2)) positions.add(y);
     for (const section of g.box.querySelectorAll(':scope > section')) {
@@ -6135,8 +5535,8 @@ ITEM_HEADINGS_SCAN_JS = r"""async groups => {
   // Reverse boundary crossings catch a row that only advances, or retains the link that was clicked.
   for (const g of [...boxes].reverse()) for (const item of [...g.items].reverse()) {
     const section = document.getElementById(item.id)?.closest('section'), row = g.box?.querySelector(':scope > .group-nav');
-    if (!section || !row) { errors.add(item.id+': missing item or row'); continue; }
-    const edge = rect(document.querySelector('.secnav')).height + rect(row).height;
+    if (!section || !row && g.items.length > 1) { errors.add(item.id+': missing item or row'); continue; }
+    const edge = rect(document.querySelector('.secnav')).height + (row ? rect(row).height : 0);
     const start = rect(section).top + scrollY - edge;
     for (const delta of [1, -1]) { await move(start + delta); sample(); }
   }
@@ -6145,7 +5545,7 @@ ITEM_HEADINGS_SCAN_JS = r"""async groups => {
   await frame();
   for (const g of boxes) for (const item of g.items) {
     const h = document.getElementById(item.id), section = h?.closest('section'), row = g.box?.querySelector(':scope > .group-nav');
-    if (!section || !row) continue;
+    if (!section || !row && g.items.length > 1) continue;
     const headings = [...section.querySelectorAll('h2')], body = section.querySelector(':scope > .section-body');
     const first = section.firstElementChild, start = first?.matches('.head-line') ? first.firstElementChild : first;
     if (headings.length !== 1 || start !== h || h.tagName !== 'H2' || h.textContent.trim() !== item.heading)
@@ -6154,7 +5554,7 @@ ITEM_HEADINGS_SCAN_JS = r"""async groups => {
       errors.add(item.id+': item heading is hidden');
     if (!['static', 'relative'].includes(getComputedStyle(h).position)) errors.add(item.id+': heading is sticky or fixed');
     if (!body || rect(h).bottom > rect(body).top + 1) errors.add(item.id+': heading is not above its content');
-    const edge = rect(document.querySelector('.secnav')).height + rect(row).height;
+    const edge = rect(document.querySelector('.secnav')).height + (row ? rect(row).height : 0);
     await move(rect(section).top + scrollY - edge + 200);
     if (readingTop() - rect(section).top < 199) errors.add(item.id+': could not sample 200px into the item');
     if (rect(h).top >= readingTop()) errors.add(item.id+': heading did not scroll above the reading top after 200px');
@@ -6172,9 +5572,10 @@ ARRIVAL_MARKS_JS = r"""async groups => {
   const marks = () => ({tab: [...document.querySelectorAll('.secnav a.active')].map(a => a.textContent.trim()),
     row: [...document.querySelectorAll('.group-nav a.active')].map(a => a.getAttribute('href'))});
   const expect = (how, group, id) => { const m = marks();
-    if (m.tab.join() !== group || m.row.join() !== '#' + id) errors.push(`${how} #${id}: marks tab ${m.tab.join() || 'none'} and item ${m.row.join() || 'none'}, expected ${group} and #${id}`); };
+    if (m.tab.join() !== group || m.row.join() !== (id ? '#' + id : '')) errors.push(`${how} #${id}: marks tab ${m.tab.join() || 'none'} and item ${m.row.join() || 'none'}, expected ${group} and ${id ? '#' + id : 'no item'}`); };
   for (const group of groups) {
-    for (const item of group.items) {
+    const alone = group.items.length < 2; // a group of one item has no row: its tab alone marks it
+    for (const item of alone ? [] : group.items) {
       const link = document.querySelector(`.group-nav a[href="#${item.id}"]`);
       if (!link) { errors.push(`#${item.id}: no row link`); continue; }
       history.replaceState(null, '', location.pathname); scrollTo(0, 0); await wait(150);
@@ -6185,7 +5586,7 @@ ARRIVAL_MARKS_JS = r"""async groups => {
     const tab = [...document.querySelectorAll('.secnav a:not(.navtitle)')].find(a => a.textContent.trim() === group.label);
     if (!tab) { errors.push(`${group.label}: no tab`); continue; }
     scrollTo(0, 0); await wait(150);
-    tab.click(); await wait(500); expect('tab', group.label, group.items[0].id);
+    tab.click(); await wait(500); expect('tab', group.label, alone ? '' : group.items[0].id);
   }
   return errors;
 }"""
@@ -6200,7 +5601,7 @@ def check_item_headings(browser, base_url: str) -> list[str]:
             page = themed_page(browser, theme, viewport={"width": width, "height": 900})
             try:
                 hydrated(page, base_url)
-                page.add_style_tag(content=".offscreen, .card-row { content-visibility: visible !important; }")
+                page.add_style_tag(content=".offscreen { content-visibility: visible !important; }")
                 soup = BeautifulSoup(page.content(), "html.parser")
                 for template in soup.select("template"):
                     template.decompose()
@@ -6226,142 +5627,6 @@ def check_text_measure(browser, base_url: str) -> list[str]:
         off = page.evaluate(REREAD_MEASURE_JS)
         errors.extend(f"{width}px: {e}" for e in off[:8])
         page.close()
-    return errors
-
-
-# Hydration must preserve the first occupied field track and head offset, even at a scrolled position.
-CARD_HEAD_SPACE_JS = """c => {
-  const h=c.querySelector(':scope > .top').getBoundingClientRect();
-  const fields=[...c.querySelectorAll(':scope > .row')];
-  return {id:c.id,height:h.height,head_top:h.top-c.getBoundingClientRect().top,
-    reserved:fields.length?Math.min(...fields.map(n=>n.getBoundingClientRect().top))-h.top:null};
-}"""
-
-
-def card_hydration_errors(before: list[dict], after: list[dict]) -> list[str]:
-    """Catch both a changed title track and a head that only starts sticking after hydration."""
-    if not before:
-        return ["no visible saved cards measured"]
-    live = {m["id"]: m for m in after}
-    errors = []
-    for saved in before:
-        current = live.get(saved["id"])
-        if current is None:
-            errors.append(f"{saved['id']}: card missing after hydration")
-            continue
-        for key in ("height", "head_top", "reserved"):
-            a, b = saved[key], current[key]
-            if a is None or b is None or not math.isfinite(a) or not math.isfinite(b):
-                errors.append(f"{saved['id']}: {key} is not finite across hydration")
-            elif abs(a - b) > 1 / 64 + 1e-6:  # one layout unit (1/64 CSS px) can come from the page-wide bar heights being measured after hydration; hydration_paint judges visible shifts
-                errors.append(f"{saved['id']}: {key} changes across hydration ({a} to {b})")
-    return errors
-
-
-def card_head_space_errors(m: dict) -> list[str]:
-    if any(m[key] is None or not math.isfinite(m[key]) for key in ("reserved", "height")):
-        return ["reserved head track or head height is not finite"]
-    if m["reserved"] < m["height"] - 1:
-        return ["reserved head track overlaps a field"]
-    return []
-
-
-def check_clipped_card_name(page, card, *, interactive: bool) -> list[str]:
-    """Exercise ellipsis without losing the heading's spoken name or full tooltip."""
-    errors = []
-    full_name = "Synthetic country heading with deliberately long text to exercise ellipsis at every card width"
-    name = card.locator(':scope > .top .name')
-    saved = name.evaluate("""(n,text)=>{
-      const saved={text:n.textContent,attrs:{}};
-      n.textContent=text;
-      for (const attr of ['title', 'aria-description', 'data-tip']) {
-        if(n.hasAttribute(attr)) {saved.attrs[attr]=n.getAttribute(attr);n.setAttribute(attr,text);}
-      }
-      return saved;
-    }""", full_name)
-    try:
-        clipped = name.evaluate("n => { const s=getComputedStyle(n); return s.whiteSpace==='nowrap' && s.overflowX==='hidden' && s.textOverflow==='ellipsis' && n.scrollWidth>n.clientWidth && n.getBoundingClientRect().height<=parseFloat(s.lineHeight)+1; }")
-        if not clipped:
-            errors.append("long heading is not clipped to one line with ellipsis")
-        if card.get_by_role("heading", name=full_name, exact=True).count() != 1:
-            errors.append("clipped heading lost its full accessible name")
-        card.evaluate("c=>scrollTo(0,scrollY+c.getBoundingClientRect().top-innerHeight/2)")
-        errors.extend(card_head_space_errors(card.evaluate(CARD_HEAD_SPACE_JS)))
-        if interactive:
-            # Real hover exercises TIPSEL/tipText/showTip, not just an attribute.
-            prepare_pointer_entry(page, name, scroll=lambda: card.evaluate("c => c.scrollIntoView({block: 'center'})"))
-            name.hover()
-            layout_settled(page)
-            tip = page.locator('#tip')
-            if not tip.is_visible() or tip.inner_text() != full_name:
-                errors.append("clipped heading does not display its full name in the page tooltip")
-            page.keyboard.press("Escape")
-        elif not name.evaluate("(n, text) => (n.dataset.tip || n.getAttribute('aria-description') || n.title) === text", full_name):
-            errors.append("saved clipped heading lost its full tooltip text")
-    finally:
-        name.evaluate("""(n,saved)=>{
-          n.textContent=saved.text;
-          Object.entries(saved.attrs).forEach(([key,value])=>n.setAttribute(key,value));
-        }""", saved)
-    return errors
-
-
-def check_saved_card_heads(browser, base_url: str) -> list[str]:
-    """Saved single-line heads reserve their track without JS or while hydration waits."""
-    errors = []
-
-    def settled(page):
-        """With page scripts off, timers and frames never fire, so wait for the fonts and a short pause instead."""
-        if scripting:
-            layout_settled(page)
-        else:
-            page.evaluate("document.fonts.ready")
-            page.wait_for_timeout(150)
-    for scripting in (False, True):
-        page = browser.new_page(viewport={"width": 1280, "height": 900}, java_script_enabled=scripting)
-        mode = "before hydration" if scripting else "no JS"
-        try:
-            held = Held(page, PAGE_DATA) if scripting else None
-            page.goto(base_url, wait_until="load")
-            settled(page)
-            if held:
-                held.wait()
-            if page.locator('[data-head-covered]').count():
-                errors.append(f"saved heads {mode}: pre-render retained hidden reading heads")
-            card = page.locator('#c-fr')
-            # Check real names before exercising ellipsis with a synthetic long title.
-            for width in (1280, 1440):
-                page.set_viewport_size({"width": width, "height": 900})
-                settled(page)
-                for name in page.locator('.cards .card > .top .name').all():
-                    if name.evaluate("n => n.scrollWidth > n.clientWidth + 1"):
-                        errors.append(f"saved cards {mode}, {width}px: country name cut: {name.text_content()}")
-                    if not name.evaluate("n => (n.title || n.getAttribute('aria-description')) === n.textContent"):
-                        errors.append(f"saved cards {mode}: full country name missing from tooltip")
-            for width in (641, 1000, 1280, 1440, 1600, 390):
-                page.set_viewport_size({"width": width, "height": 900})
-                settled(page)
-                for scale in (100, 150):
-                    prefix = f"saved cards {mode}, {width}px, text {scale}%: "
-                    page.evaluate("scale => document.documentElement.style.fontSize=scale+'%'", scale)
-                    settled(page)
-                    # Keep the head in natural flow for measurement, below the sticky bars even on phone.
-                    card.evaluate("c => scrollTo(0,scrollY+c.getBoundingClientRect().top-innerHeight/2)")
-                    settled(page)
-                    if not page.evaluate("document.documentElement.hasAttribute('data-prerendered')"):
-                        errors.append(prefix + "saved-page fixture hydrated before measurement")
-                    errors.extend(prefix + e for e in check_clipped_card_name(page, card, interactive=False))
-                    # Every peer's fields must clear the fixed head track, including enlarged text.
-                    for peer in card.locator('..').locator(':scope > .card').all():
-                        peer.evaluate("c => scrollTo(0,scrollY+c.getBoundingClientRect().top-innerHeight/2)")
-                        settled(page)
-                        m = peer.evaluate(CARD_HEAD_SPACE_JS)
-                        errors.extend(prefix + m["id"] + ': ' + e for e in card_head_space_errors(m))
-            failed_faces = page.evaluate("""() => [...document.fonts].filter(f => f.status === 'error')
-              .map(f => [f.family, f.style, f.weight, f.unicodeRange])""")
-            errors.extend(f"saved cards {mode}: the font face {face} failed to load" for face in failed_faces)
-        finally:
-            page.close()
     return errors
 
 
@@ -6411,7 +5676,7 @@ READING_HEAD_JS = """({owner, head, close}) => {
 
 
 def reading_head_errors(m: dict, *, close: bool = False) -> list[str]:
-    """Geometry oracle shared by the existing table and card jobs, with mutation tests."""
+    """Geometry oracle shared by the table and panel jobs, with mutation tests."""
     errors = []
     if not m["visible"] or abs(m["top"] - m.get("edge", m["bars"])) > 1:
         errors.append("reading head is not fully visible at its navigation stack or scrollport edge")
@@ -6545,7 +5810,7 @@ def exercise_table_head(page, owner: str, head: str) -> list[str]:
 STICKY_FRAME_ERRORS_JS = r"""({bar, groups, heads}) => {
   const errors = [], overlaps = (a,b) => Math.min(a.right,b.right)-Math.max(a.left,b.left)>1;
   for (const g of groups) {
-    if (!g.row) { errors.push(g.name+': missing group row'); continue; }
+    if (!g.row) { if (!g.alone) errors.push(g.name+': missing group row'); continue; } // a group of one item has no row
     if (g.top>bar || g.bottom<=bar) continue;
     const expected=Math.min(bar,g.bottom-g.row.height);
     if (Math.abs(g.row.top-expected)>1 || Math.abs(g.row.bottom-Math.min(bar+g.row.height,g.bottom))>1 || !g.row.visible)
@@ -6575,13 +5840,13 @@ STICKY_SCAN_JS = r"""async ({selector}) => {
     const bar=rect(document.querySelector('.secnav')).bottom;
     const rows=groups.map(g=>{
       const box=g.box, row=box?.querySelector(':scope > .group-nav'), r=row&&rect(row), b=box&&rect(box);
-      return {name:g.name,top:b?.top,bottom:b?.bottom,row:r&&{top:r.top,bottom:r.bottom,height:r.height,visible:shown(row)}};
+      return {name:g.name,alone:box.querySelectorAll(':scope > section').length<2,top:b?.top,bottom:b?.bottom,row:r&&{top:r.top,bottom:r.bottom,height:r.height,visible:shown(row)}};
     });
     let edge=bar;
     for(const g of rows) if(g.row && g.row.top<=bar+1 && g.row.bottom>bar) edge=Math.max(edge,g.row.bottom);
     const heads=[];
     // Independent inventory: a missing page selector must not remove that kind of head from the gate.
-    for(const h of document.querySelectorAll('.row-head:has(> [aria-expanded="true"]), .fn-phone-head, .fn-table > thead, table.world > thead, .fund-axis, .cards .card > .top, .card.mini[open] > summary, .fund-detail[open] > summary, .fn-detail-top, .record-top')) {
+    for(const h of document.querySelectorAll('.row-head:has(> [aria-expanded="true"]), .fn-phone-head, .fn-table > thead, table.world > thead, .fund-axis, .fund-detail[open] > summary, .fn-detail-top, .record-top')) {
       // A sticky head releases when its bottom margin meets its container's content edge (CSS position: sticky).
       const owner=h.parentElement,b=rect(owner),r=rect(h),oc=getComputedStyle(owner);
       const contentEnd=b.bottom-parseFloat(oc.paddingBottom)-parseFloat(oc.borderBottomWidth)-Math.max(0,parseFloat(getComputedStyle(h).marginBottom)||0);
@@ -6677,26 +5942,6 @@ INK_RUNS_JS = r"""async ([png, ink]) => {
   }
   return {width: c.width, runs};
 }"""
-
-PIN_NTH_JS = r"""async ([head, n]) => {
-  const settle = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
-  const box = document.querySelectorAll(head)[n].parentElement;
-  scrollBy(0, box.getBoundingClientRect().top); await settle();
-  const row = document.querySelector('.group-nav.stuck'); if (!row) return;
-  // 120px into the card, or half its room below the head where the card is shorter, so the head stays pinned.
-  const into = Math.min(120, (box.getBoundingClientRect().height - document.querySelectorAll(head)[n].getBoundingClientRect().height) / 2);
-  scrollBy(0, box.getBoundingClientRect().top - row.getBoundingClientRect().bottom + into); await settle();
-}"""
-
-
-def pinned_cards_ink(page, head: str, first: int = 0) -> list[str]:
-    """Pin each card head in turn and check its painted edge; the first failure is enough."""
-    for n in range(first, page.evaluate("h => document.querySelectorAll(h).length", head)):
-        page.evaluate(PIN_NTH_JS, [head, n])
-        if painted := edge_strip_ink(page, head, n):
-            return [f"card {n + 1}: {painted}"]
-    return []
-
 
 def edge_strip_ink(page, head: str, n: int = 0) -> str | None:
     """The painted strip under a stuck group row's edge, over the nth head (pinned by the caller): an error when an ink
@@ -6907,7 +6152,7 @@ PRINT_JS = """() => {
     const s = getComputedStyle(e);
     if (/sticky|fixed/.test(s.position)) say('a head that sticks', e);
     if ([...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) { const l = light(read(s.color).slice(0, 3)); if (1.05 / (l + .05) < 4.5) say('text too pale on white', e); }
-    if (e.matches('input, select, textarea, nav, .btn, .cite-group, .list-more, [aria-pressed], .section-dl, .state-dl')) say('a control', e);
+    if (e.matches('input, select, textarea, nav, .btn, .cite-group, .list-more, [aria-pressed], .section-dl')) say('a control', e);
     if (e.matches('.info') && !getComputedStyle(e, '::after').content.includes((e.dataset.tip || '?').slice(0, 20))) say('an (i) without its text', e);
     if (e.matches('details:not([open])')) say('a closed fold', e);
   }
@@ -7068,14 +6313,10 @@ def check_panel_tips(browser, base_url: str) -> list[str]:
           .map(l => l.tagName + (l.id ? '#' + l.id : '') + '.' + [...l.classList].join('.')).filter((v, i, a) => a.indexOf(v) === i).slice(0, 5)""")
         if bare:
             errors.append(f"panel tips: lists without markers lack role=list: {bare}")
-        # Sweep finding 15: an opened Functions panel is named by an h3 (under the Functions h2, above its group h4s), and
-        # a mini card's name, cut to one line when open, keeps its full text as a description (principle: Card heads).
-        heads = page.evaluate("""() => ({ panels: [...document.querySelectorAll('.fn-detail-head')].map(h => h.tagName).filter(t => t !== 'H3'),
-          minis: [...document.querySelectorAll('details.card.mini .name')].filter(n => n.getAttribute('aria-description') !== n.textContent).map(n => n.textContent).slice(0, 5) })""")
+        # Sweep finding 15: an opened Functions panel is named by an h3 (under the Functions h2, above its group h4s).
+        heads = page.evaluate("""() => ({ panels: [...document.querySelectorAll('.fn-detail-head')].map(h => h.tagName).filter(t => t !== 'H3') })""")
         if heads["panels"]:
             errors.append(f"panel tips: Functions panel identity is not an h3: {heads['panels']}")
-        if heads["minis"]:
-            errors.append(f"panel tips: mini card names without their full text as a description: {heads['minis']}")
         # Sweep finding 20: in print, a small mark whose meaning is its background (status swatch, Functions mark) keeps it
         # when the browser prints without backgrounds (the default). Elements only: pseudo-element marks (the grid's
         # not-coded dash) and the grid view's marks are not reached here.
@@ -7165,35 +6406,30 @@ def check_highlight_tint(browser, base_url: str) -> list[str]:
 
 
 def check_sticky_edge_line(browser, base_url: str) -> list[str]:
-    """Lines: one line at a stuck group row's edge, whichever reading head is pinned under it, at 1440, 1000 and 390 (the
-    page's layouts; 1000 is where a card's opening rule showed a pixel row below the edge)."""
+    """Lines: one line at a stuck group row's edge, whichever reading head is pinned under it, at 1440, 1000 and 390, the
+    page's layouts, in light, dark and forced colours."""
     errors = []
     for width in (1440, 1000, 390):
         page = browser.new_page(viewport={"width": width, "height": 900})
         try:
             hydrated(page, base_url, fn_view="default")
             page.evaluate("document.fonts.ready")
-            cases = [(".cards:not(.minis) .card > .top", None)]
-            cases.append((".fund-item > .row-head:has(> [aria-expanded='true'])", ".fund-row"))
-            cases.append((".fn-phone .row-head:has(> [aria-expanded='true'])", ".fn-phone-row"))
+            cases = ((".fund-item > .row-head:has(> [aria-expanded='true'])", ".fund-row"), (".fn-phone .row-head:has(> [aria-expanded='true'])", ".fn-phone-row"))
             for head, opener in cases:
-                if opener:
-                    page.locator(opener).first.evaluate("b => { b.scrollIntoView({block: 'center'}); b.click(); }")
+                page.locator(opener).first.evaluate("b => { b.scrollIntoView({block: 'center'}); b.click(); }")
                 layout_settled(page)
                 found = page.evaluate(STICKY_EDGE_JS, head)
                 errors.extend(f"sticky edge {width}: {e}" for e in found)
-                if not found and (painted := edge_strip_ink(page, head)):
-                    errors.append(f"sticky edge {width}: {painted}")
-                if not found and opener is None:  # every card in turn: each lies at its own fractional y
-                    errors.extend(f"sticky edge {width} light: {e}" for e in pinned_cards_ink(page, head, first=1))
+                if found:
+                    continue
+                # The painted edge in every theme: ink is light in dark mode, and forced colours drop the row's cover.
+                for look in ("light", "dark", "forced colours"):
+                    set_theme(page, "dark" if look == "dark" else "light")
+                    page.emulate_media(forced_colors="active" if look == "forced colours" else "none")
+                    if painted := edge_strip_ink(page, head):
+                        errors.append(f"sticky edge {width} {look}: {painted}")
+                page.emulate_media(forced_colors="none")
             errors.extend(f"heavy rules {width}: {e}" for e in page.evaluate(THEAD_HEAVY_RULE_JS))  # sweep finding 2
-            # The painted edge in the other themes: ink is light in dark mode, and forced colours drop the row's cover.
-            set_theme(page, "dark")
-            errors.extend(f"sticky edge {width} dark: {e}" for e in pinned_cards_ink(page, cases[0][0]))
-            set_theme(page, "light")
-            page.emulate_media(forced_colors="active")
-            errors.extend(f"sticky edge {width} forced colours: {e}" for e in pinned_cards_ink(page, cases[0][0]))
-            page.emulate_media(forced_colors="none")
         finally:
             page.close()
     return errors
@@ -7214,16 +6450,12 @@ def check_sticky_stack(browser, base_url: str) -> list[str]:
             for name in GROUP_ROWS:
                 if not result["samples"].get(name):
                     errors.append(f"sticky {width}: did not scan {name}")
-            # The same rule covers nested detail heads and open mini-card summaries, in both Functions views.
+            # The same rule covers nested detail heads, in both Functions views.
             for button, owner in ((".fn-phone-row", ".fn-phone"), (".fund-row", ".fund-list:has(.fund-detail[open])")):
                 page.locator(button).first.click()
                 result = page.evaluate(STICKY_SCAN_JS, {"selector": owner})
                 errors.extend(f"sticky {width} {owner}: {e}" for e in result["errors"])
                 page.locator(button).first.click()  # the row is its panel's one toggle
-            page.locator('.card.mini').first.evaluate("n=>n.open=true")
-            result = page.evaluate(STICKY_SCAN_JS, {"selector": ".cards:has(.card.mini[open])"})
-            errors.extend(f"sticky {width} mini: {e}" for e in result["errors"])
-            page.locator('.card.mini[open]').evaluate("n=>n.open=false")
             page.locator('#functions-table .view-switch button').last.click()
             page.locator('.fn-cell').first.click()
             result = page.evaluate(STICKY_SCAN_JS, {"selector": ".fn-scroll"})
@@ -7235,14 +6467,14 @@ def check_sticky_stack(browser, base_url: str) -> list[str]:
 
 def check_wide_layout(browser, base_url: str) -> list[str]:
     """At 1100px and wider, with default settings, nothing needs sideways scroll and the worldwide
-    table header sticks below the section navigation and States row at every width, including sideways scrolling."""
+    table header sticks below the section navigation at every width, including sideways scrolling."""
     errors = []
     for width in WIDE_WIDTHS + (641, 1000, 320, 390, 430):
         for theme in ("light", "dark"):
             page = themed_page(browser, theme, viewport={"width": width, "height": 900})
             try:
                 hydrated(page, base_url)
-                page.add_style_tag(content=".offscreen, .card-row { content-visibility: visible !important; }")
+                page.add_style_tag(content=".offscreen { content-visibility: visible !important; }")
                 page.wait_for_selector("#world-rows tr")
                 page.evaluate("document.fonts.ready")
                 errors.extend(f"{width}px {theme}: " + e for e in exercise_table_head(page, '#world-scroll', 'thead'))
@@ -7254,8 +6486,8 @@ def check_wide_layout(browser, base_url: str) -> list[str]:
                   const table = document.querySelector('#world-rows').getBoundingClientRect();
                   scrollTo(0, scrollY + table.top + 300);
                   requestAnimationFrame(() => requestAnimationFrame(() => {
-                    const th = document.querySelector('table.world thead'), nav = document.querySelector('.secnav').getBoundingClientRect(), row = th.closest('.group').querySelector('.group-nav').getBoundingClientRect();
-                    done({ scrolling, page, sticky: getComputedStyle(th).position === 'sticky', top: th.getBoundingClientRect().top, nav: row.top <= nav.bottom + 1 ? row.bottom : nav.bottom });
+                    const th = document.querySelector('table.world thead'), nav = document.querySelector('.secnav').getBoundingClientRect(), row = th.closest('.group').querySelector('.group-nav');
+                    done({ scrolling, page, sticky: getComputedStyle(th).position === 'sticky', top: th.getBoundingClientRect().top, nav: nav.bottom, row: !!row });
                   }));
                 }))) """
                 )
@@ -7270,8 +6502,10 @@ def check_wide_layout(browser, base_url: str) -> list[str]:
                 continue
             if result["page"] or result["scrolling"]:
                 errors.append(f"{label}: needs sideways scroll with default settings: {', '.join(result['scrolling']) or 'page'}")
+            if result["row"]:
+                errors.append(f"{label}: States has a group row, though it holds one item")
             if not result["sticky"] or abs(result["top"] - result["nav"]) > 1:
-                errors.append(f"{label}: table header does not stick below the section navigation and group row (top {result['top']:.0f}, rows {result['nav']:.0f})")
+                errors.append(f"{label}: table header does not stick below the section navigation (top {result['top']:.0f}, rows {result['nav']:.0f})")
     return errors
 
 
@@ -7279,8 +6513,8 @@ THEME_PARITY_PAIRS = {"--line": "hairline and control border", "--field-fill": "
 THEME_PARITY_TOLERANCE = 0.1  # contrast-ratio units between the light and dark step
 
 
-ANCHOR_ALIASES = {"map-h": "map", "test-h": "testing", "setup-h": "set-up", "fund-h": "funding", "developments-h": "developments", "updates": "news", "states-h": "europe",
-                  "world-h": "world", "data-h": "data", "method-h": "method", "definition-full": "definition"}
+ANCHOR_ALIASES = {"map-h": "map", "test-h": "testing", "setup-h": "set-up", "fund-h": "funding", "developments-h": "developments", "updates": "news", "states-h": "world",
+                  "world-h": "world", "europe": "world", "data-h": "data", "method-h": "method", "definition-full": "definition"}
 
 
 # One right edge (owner, 16 Dec 2026, items 15 and 15c): every text container in a state page's sections, a block-level box
@@ -7375,14 +6609,14 @@ FOLD_GAPS_JS = """() => {
   const token = name => { probe.style.marginTop = `var(${name})`; return parseFloat(getComputedStyle(probe).marginTop); };
   const allowed = [token('--fold-in'), token('--fold-group')]; probe.remove();
   const shown = n => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(n).visibility !== 'hidden'; };
-  const home = n => n.closest('.card, section');
+  const home = n => n.closest('section');
   const lines = [], walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode());) {
     if (!n.textContent.trim() || n.parentElement.closest('summary') || n.parentElement.closest('details:not([open])')) continue; /* a closed fold's content can keep boxes it does not show */
     const range = document.createRange(); range.selectNodeContents(n);
     for (const r of range.getClientRects()) if (r.height > 0 && r.width > 0) lines.push([home(n.parentElement), r]);
   }
-  // A toggle's column: the box of the block that holds its fold, so text in another column of the same card is not its business.
+  // A toggle's column: the box of the block that holds its fold, so text in another column of the same section is not its business.
   const column = s => { const box = s.parentElement.parentElement.getBoundingClientRect(); return [box.left, box.right]; };
   const inColumn = (h, [l, r], box) => box[0] === h && box[1].right > l + 1 && box[1].left < r - 1;
   const toggles = [...document.querySelectorAll('main details:is(.more, .srcs, .quote) > summary')]
@@ -7588,13 +6822,26 @@ def check_state_palette(browser, base_url: str, data: dict) -> list[str]:
 
 
 def check_anchor_aliases(browser, base_url: str) -> list[str]:
-    """Principle Anchors: every reader anchor exists once, and each name used before 1.0.2 lands on its new anchor, its heading in the upper half of the window below the sticky rows."""
+    """Principle Anchors: every reader anchor exists once, and each earlier name lands on its new anchor, its heading in the upper half of the window
+    below the sticky rows; a former address of a state's record, and of the list of state pages, leads on."""
     errors: list[str] = []
     page = browser.new_page(viewport={"width": 1280, "height": 800})
     hydrated(page, base_url)
     for new in (*SECTION_HEADINGS, "news", "definition"):
         if page.evaluate("id => document.querySelectorAll('#' + CSS.escape(id)).length", new) != 1:
             errors.append(f"anchor #{new} is missing or not unique")
+    # The addresses the records had on this page, on arrival and while the page is open, and the former list of state pages.
+    here = urlsplit(base_url).path.rsplit("/", 1)[0]
+    for start, act, want in ((f"{base_url}#c-fr", None, state_href("FR")), (f"{base_url}#C-%46R", None, state_href("FR")), (base_url, "location.hash = '#c-jp'", state_href("JP")), (urljoin(base_url, state_index()), None, "index.html#world")):
+        page.goto("about:blank")
+        page.goto(start, wait_until="load")
+        if act:
+            wait_hydrated(page)
+            page.evaluate(act)
+        try:
+            page.wait_for_url(lambda url: url.endswith("/" + want), timeout=5000)
+        except Exception:  # noqa: BLE001  the browser's timeout: the address it stayed at is the finding
+            errors.append(f"{start.removeprefix(base_url)} {act or ''} stays at {page.url}, not {here}/{want}")
     page.close()
     for old, new in ANCHOR_ALIASES.items():
         page = browser.new_page(viewport={"width": 1280, "height": 800})
@@ -7616,7 +6863,7 @@ def check_anchor_aliases(browser, base_url: str) -> list[str]:
 
 
 def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
-    """News anchors and the publication fold must work after hydration at desktop and phone widths."""
+    """News anchors and items must work after hydration at desktop and phone widths."""
     errors = []
     for width in (1440, 1280, 1000, 390, 320):
         page = browser.new_page(viewport={"width": width, "height": 900})
@@ -7626,7 +6873,7 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
             template.decompose()
         errors.extend(f"News {width}: {e}" for e in check_publications(soup, data) + check_update_links(soup) + check_section_bar(soup))
         styled = page.evaluate("""() => {
-          const reference = document.getElementById('europe');
+          const reference = document.getElementById('world');
           if (!reference) return false;
           const style = getComputedStyle(reference), fields = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'color', 'display', 'alignItems', 'gap'];
           return ['developments', 'publications'].every(id => {
@@ -7639,11 +6886,9 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
           });
         }""")
         if not styled:
-            errors.append(f"News {width}: headings must share Europe's item heading style and content width")
-        n_pub = len(expected_publications(data))
-        open_pub = 5 if n_pub - 5 >= 2 else n_pub  # a fold hides two records or more, never one (owner, 17 Dec 2026)
-        if page.locator("#publication-list > li:visible").count() != open_pub:
-            errors.append(f"Publications {width}: must show exactly the first five items before its control")
+            errors.append(f"News {width}: headings must share the table's item heading style and content width")
+        if page.locator("#publication-list > li:visible").count() != min(NEWS_PUBLICATIONS, len(expected_publications(data))):
+            errors.append(f"Publications {width}: must show exactly its newest five items")
         for anchor, tag in (("news", "DIV"), ("developments", "H2"), ("publications", "H2")):
             hydrated(page, f"{base_url}#{anchor}")
             page.wait_for_timeout(300)
@@ -7660,16 +6905,6 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
             }""", [anchor, tag])
             if not arrived:
                 errors.append(f"News {width}: #{anchor} does not arrive below the sticky rows with News active")
-        more = page.locator("#publications-more")
-        if n_pub > open_pub:
-            more.click()
-            if page.locator("#publication-list > li:visible").count() != len(expected_publications(data)) or more.get_attribute("aria-expanded") != "true" or more.inner_text() != f"Show earlier ({len(expected_publications(data)) - 5})":
-                errors.append(f"Publications {width}: expanding does not reveal the whole expected list")
-            if not page.locator("#publication-list > .earlier").first.evaluate("n => n === document.activeElement"):
-                errors.append(f"Publications {width}: expanding does not focus the first revealed item")
-            more.click()
-            if page.locator("#publication-list > li:visible").count() != 5 or more.get_attribute("aria-expanded") != "false" or not more.evaluate("n => n === document.activeElement"):
-                errors.append(f"Publications {width}: collapsing does not restore five items and focus to the control")
         for identity in ("development-section", "publication-section", "development-section"):
             page.locator(f"#{identity}").evaluate("n => scrollTo(0, scrollY + n.getBoundingClientRect().top + Math.min(80, n.offsetHeight / 2))")
             settle(page, f"() => {STILL} && [...document.querySelectorAll('.secnav a.active[aria-current=\"location\"]')].map(a => a.getAttribute('href')).join() === '#news'")
@@ -7935,7 +7170,7 @@ def check_citation_groups(browser, base_url: str, data: dict) -> list[str]:
                 hydrated(page, base_url)
                 page.keyboard.press("Shift")
                 # All groups, including closed folds: source identity remains in the fallback links, so the existing
-                # card/source oracles still check every numeral. Independently prove that each live tip uses them all.
+                # source oracles still check every numeral. Independently prove that each live tip uses them all.
                 findings = page.evaluate("urls => {" + CITATION_GROUP_CHECK_JS + r"""
                   const errors = [], cites = [...document.querySelectorAll('.cites')];
                   for (const c of cites) {
@@ -8152,7 +7387,7 @@ def check_headline_definition(browser, base_url: str, data: dict) -> list[str]:
 def check_access_fixes(browser, base_url: str) -> list[str]:
     """Accessibility rules from the launch review: the table reflows at mid widths; list, search and map picks focus
     the record heading below the sticky bar (dots say they control the record); a search pick happens on click, not
-    press; card names are h4 under their group's h3; controls focused under the sticky bar are brought out from under
+    press; controls focused under the sticky bar are brought out from under
     it; tooltips stay while the pointer is on them and fit the window; unchecked boxes' edges reach 3:1; without
     scripting no dead controls show; no names inside one-image mark rows; the wordmark sits in the one banner; at 390px the section bar is one row
     with no sideways scroll (its title hidden on phones; check_group_rows covers 360px and enlarged text)."""
@@ -8208,9 +7443,6 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     if got != ["record-name", "true"]:
         errors.append(f"map: Enter on a dot does not focus the record heading and mark the dot expanded ({got})")
     page.keyboard.press("Escape")
-    bad = page.evaluate("""() => [...document.querySelectorAll('.card')].filter(c => { const n = c.querySelector('.name'); const g = c.closest('.statusgroup, .eu-level'); return !n || n.tagName !== 'H4' || !g || !g.querySelector(':scope > h3, :scope > .eu-head > h3'); }).map(c => c.id)""")
-    if bad:
-        errors.append(f"card names are not h4 under a group h3: {bad[:6]}")
     # Tooltips: the pointer can move onto the tip and it stays; it fits a short window and scrolls.
     page.evaluate("scrollTo(0, 0)")
     page.locator('#region-chips button[data-region="Europe"]').click()  # the term is in Europe's headline
@@ -8235,7 +7467,7 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     style = page.evaluate("() => { const s = getComputedStyle(document.getElementById('tip')); return [s.maxHeight, s.overflowY, s.pointerEvents]; }")
     # A tooltip taller than a short window scrolls, and scrolling it keeps it open.
     page.set_viewport_size({"width": 800, "height": 220})
-    phrase = page.locator('.card .row > .k > abbr.g').first  # the Evaluation work label: its value carries no tip (Tooltip cues)
+    phrase = page.locator('#world-rows abbr.g:visible').first
     # Long probe text exercises tooltip scrolling.
     phrase.evaluate("n => { const long = Array(12).fill(n.dataset.tip || n.getAttribute('aria-description') || n.title).join(' '); n.dataset.tip = long; if (n.title) n.title = long; }")
     prepare_pointer_entry(page, phrase, scroll=lambda: phrase.evaluate("n => n.scrollIntoView({ block: 'center', behavior: 'instant' })"))
@@ -8244,7 +7476,7 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     layout_settled(page)
     b = tip.bounding_box() if tip.is_visible() else None
     if not b:
-        errors.append("tooltip: the Evaluation work explanation shows no tooltip at 800 x 220")
+        errors.append("tooltip: a term in the table shows no tooltip at 800 x 220")
     else:
         page.mouse.move(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2, steps=8)
         page.mouse.wheel(0, 60)
@@ -8274,7 +7506,7 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     page.close()
     page = browser.new_page(viewport={"width": 1440, "height": 900}, java_script_enabled=False)
     page.goto(base_url)
-    shown = page.evaluate("() => ['.map-search', '#regions button', '.tbar', '#world-count button', '#developments-more', '#publications-more'].filter(s => [...document.querySelectorAll(s)].some(n => n.getClientRects().length))")
+    shown = page.evaluate("() => ['.map-search', '#regions button', '.tbar', '#world-count button', '#developments-more'].filter(s => [...document.querySelectorAll(s)].some(n => n.getClientRects().length))")
     if shown:
         errors.append(f"without scripting, controls that need it still show: {shown}")
     dots = page.evaluate("() => [...document.querySelectorAll('#worldmap .tgt')].filter(t => t.hasAttribute('tabindex') || t.hasAttribute('role')).length")
@@ -8412,9 +7644,7 @@ def status_marks(page) -> list[dict]:
 UNCUED_TIP_ALLOW = {
     ".ico, a.cn, .close-control": "Symbols: icon controls, citation numbers and the close control name themselves in their tip",
     ".dl-text": "Downloads: a text button shows its format; its tip says what the file holds",
-    "h4.name": "a card's one-line name keeps its full form for when it is cut with an ellipsis (Card heads)",
     "circle.tgt": "map dots, until the map change removes their tip",
-    "#publications-more": "the Publications extension's 30-day window",
 }
 
 
@@ -8441,10 +7671,10 @@ def check_tooltip_cues(page) -> list[str]:
 
 def check_group_row_cover(page) -> list[str]:
     """Principle Group rows: a sticky group row's ground reaches up to the section bar (no strip of text between them
-    when the bar's measured height is rounded) and sideways at least as far as an arrived card's tint spreads (no tint
+    when the bar's measured height is rounded) and sideways at least as far as an arrived heading's tint spreads (no tint
     beside the row). Read from the computed shadows, so it holds at every width and theme without scrolling."""
     found = page.evaluate("""() => {
-        const probe = document.createElement('div'); probe.className = 'card arrived'; probe.style.position = 'absolute'; document.body.appendChild(probe);
+        const probe = document.createElement('h2'); probe.tabIndex = -1; probe.style.position = 'absolute'; document.body.appendChild(probe); probe.focus({ preventScroll: true });  // a heading arrived at
         const tint = getComputedStyle(probe).boxShadow; probe.remove();
         return [tint, [...document.querySelectorAll('.group-nav')].filter(n => n.getClientRects().length).map(n => { const s = getComputedStyle(n);
             return [n.textContent.trim().slice(0, 30), s.boxShadow, s.backgroundColor]; })]; }""")
@@ -8477,8 +7707,8 @@ def row_cover_errors(tint_shadow: str, rows: list) -> list[str]:
     return errors
 
 
-# Where a term is marked once: a section, or a record a reader can enter by itself. A folded card's summary row is its own view.
-TERM_SCOPES = "details.card > summary, .card, #record, .fn-detail, .fund-detail, #world-eu > tr, #world-rows > tr, main section"
+# Where a term is marked once: a section, or a record a reader can enter by itself.
+TERM_SCOPES = "#record, .fn-detail, .fund-detail, #world-eu > tr, #world-rows > tr, main section"
 STATE_TERM_SCOPES = ".state-head, .state-section"
 TERM_SKIP = ["abbr", "a", "button", "option", "select", "script", "style", "h1", "h2", "h3", "h4", "h5", "h6"]
 TERM_SKIP_CLASSES = ("conf", "original", "quotation", "source-title", "panel-identity", "vh")
@@ -8525,7 +7755,7 @@ def terms_marked_once(soup, data: dict, scopes: str) -> list[str]:
         owned = [node for node in box.descendants if isinstance(node, NavigableString) and type(node) is NavigableString
                  and next((parent for parent in node.parents if id(parent) in boxes), None) is box]
         host = box if box.has_attr("data-j") else box.find_parent(attrs={"data-j": True})
-        name = box.get("id") or (box.find_parent(class_="card") or box).get("id") or box.get("aria-labelledby") or ".".join(box.get("class", [])) or "record"
+        name = box.get("id") or box.get("aria-labelledby") or ".".join(box.get("class", [])) or "record"
         uses: list[tuple[str, list]] = []
         before, last_block = "", None  # the running prose so far: a spelt-out name may end in another inline element
         for index, node in enumerate(owned):
@@ -9643,7 +8873,7 @@ def check_wrapped_rows(page) -> list[str]:
     """Force multi-line text in existing row types, then restore the DOM."""
     page.evaluate("""() => {
       window.rowFixtures = [];
-      const targets = '.card .top .name, .fund-identity h4, .dlist .dl-title, .dlist .d, .card.mini > summary .find, .card:not(.mini) .row .v, .fund-staff .fund-value, .fund-budget .fund-value, #world-rows td[data-col="inst"], .development-text';
+      const targets = '.fund-identity h4, .dlist .dl-title, .dlist .d, .fund-staff .fund-value, .fund-budget .fund-value, #world-rows td[data-col="inst"], .development-text';
       window.rowTypesAbsent = [];
       for (const selector of targets.split(', ')) {
         const node = document.querySelector(selector);
@@ -9669,14 +8899,14 @@ def check_wrapped_rows(page) -> list[str]:
 
 
 def check_value_qualifiers(page) -> list[str]:
-    """Qualifiers remain separate from values in cards, the table and funding."""
+    """Qualifiers remain separate from values in the table and funding."""
     return page.evaluate(r"""() => {
       // Folded records (funding disclosures) count too: open them, measure, restore.
       const folds = [...document.querySelectorAll('details:not([open])')]; folds.forEach(d => d.open = true);
       const errors = [];
-      let tracked = 0;  // card and table fields that carry qualifiers: none found means the check saw nothing
-      const fields = [...document.querySelectorAll('.card .row .v, #world-rows td, .fund-value, .funding-native, .fund-context, p[data-record]')].filter(n => n.getClientRects().length);
-      const name = n => (n.closest('[data-j]') || {}).dataset?.j + ' ' + (n.closest('.row')?.querySelector('.k')?.textContent || n.closest('td')?.dataset.col || n.className);
+      let tracked = 0;  // table fields that carry qualifiers: none found means the check saw nothing
+      const fields = [...document.querySelectorAll('#world-rows td, .fund-value, .funding-native, .fund-context, p[data-record]')].filter(n => n.getClientRects().length);
+      const name = n => (n.closest('[data-j]') || {}).dataset?.j + ' ' + (n.closest('td')?.dataset.col || n.className);
       for (const field of fields) {
         for (const q of field.querySelectorAll('.qualifiers')) {
           if (!q.getClientRects().length) continue;
@@ -9688,12 +8918,12 @@ def check_value_qualifiers(page) -> list[str]:
         if ([...field.querySelectorAll('.conf')].some(c => !c.closest('.qualifiers, .funding-metadata, .fund-context'))) errors.push(`confidence written inline: ${name(field)}`);
         const leadText = n => { const copy = n.cloneNode(true); copy.querySelectorAll('.cites, .qualifiers, .vh, .small').forEach(x => x.remove()); return copy.textContent; };
         // Fields that carry qualifiers keep their lead free of them: no separator dot, confidence, advisory, scope or as-of wording.
-        const key = field.closest('.row')?.dataset.track || field.closest('td')?.dataset.col;
-        if (['2', '3', '9', '10', 'since', 'budget', 'staff'].includes(key)) { tracked++; if (/·|\bconfidence\b|advisory|supranational|\bas of\b|\(\s*(?:\d{1,2}\s)?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s)?\d{4}\s*\)|\breported\b/.test(leadText(field))) errors.push(`qualifier written inline: ${name(field)}`); }
-        const lead = field.querySelector('.value-line, .budget-amount') || (field.matches('.card .v, #world-rows td') ? field : null);
+        const key = field.closest('td')?.dataset.col;
+        if (['inst', 'since', 'budget', 'staff'].includes(key)) { tracked++; if (/·|\bconfidence\b|advisory|supranational|\bas of\b|\(\s*(?:\d{1,2}\s)?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s)?\d{4}\s*\)|\breported\b/.test(leadText(field))) errors.push(`qualifier written inline: ${name(field)}`); }
+        const lead = field.querySelector('.value-line, .budget-amount') || (field.matches('#world-rows td') ? field : null);
         if (lead && /, (?:\d{1,2} )?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{4}\s*$/.test(leadText(lead))) errors.push(`as-of date written inline: ${name(field)}`);
       }
-      if (!tracked) errors.push('no card or table field with qualifiers found to check (tracks 2, 3, 9, 10, since, budget, staff)');
+      if (!tracked) errors.push('no table field with qualifiers found to check (inst, since, budget, staff)');
       folds.forEach(d => d.open = false);
       return errors;
     }""")
@@ -9715,32 +8945,6 @@ def expected_display_names(data: dict) -> dict[str, str]:
     }
 
 
-def check_card_names(html, data: dict) -> list[str]:
-    """Cards name the state; a grouped full card also announces its status."""
-    soup = BeautifulSoup(html, 'html.parser')
-    states = {j['id']: j for j in data['jurisdictions']}
-    errors = []
-    for card in soup.select('.card'):
-        jid = card.get('data-j')
-        state = states.get(jid)
-        name = card.select_one(':scope > .top > .name, :scope > summary > .name')
-        if not state or name is None or name.get_text() != state['name']:
-            errors.append(f'{jid}: card heading must name the state alone')
-            continue
-        mini = 'mini' in card.get('class', [])
-        if not mini and (tip_of(name) or name.get('title')) != state['name']:
-            errors.append(f'{jid}: card tooltip must name the state alone')
-        ids = [name.get('id')]
-        if not mini and card.find_parent(class_=('statusgroup', 'eu-level')):
-            status = card.select_one(':scope > .top > .vh')
-            if status is None or status.get_text() != ', ' + STATUS_LABELS[state['status']]:
-                errors.append(f'{jid}: grouped card must retain its status')
-            ids.append(status.get('id') if status else None)
-        if not all(ids) or card.get('aria-labelledby', '').split() != ids or card.has_attr('aria-describedby'):
-            errors.append(f'{jid}: card aria-labelledby must include its state and any grouped status')
-    return errors
-
-
 STATUS_WORDS = {"planned": "planned", "proposed": "proposed", "exploring": "exploring"}
 
 
@@ -9752,11 +8956,11 @@ def head_status(institute: dict) -> str:
 
 
 def institute_name_faults(value, name: str, local: str | None) -> list[str]:
-    """One Institute value, on a card or a state page: the display name in full and in English alone."""
+    """The Institute value of a state page: the display name in full and in English alone."""
     errors = []
     text = " ".join("".join(t for t in value.find_all(string=True) if not t.find_parent(class_=("vh", "cites"))).split())  # no qualifier: the EU's 'supranational' is said by its heading
     if text != name:
-        errors.append(f"card names its institute {text!r}, expected {name!r}")
+        errors.append(f"the page names its institute {text!r}, expected {name!r}")
     if local and local != name and (local in text.replace(name, "") or value.select("[aria-description]:not(abbr.g, h4.name), [tabindex]:not(abbr.g, a, button, h4.name)")):
         errors.append("Institute: summary text shows the English name alone, with no original on hover")
     return errors
@@ -9766,11 +8970,11 @@ def check_institute_names(html, data: dict) -> list[str]:
     """One display name per body, one recorded short form for tight places, never a bare generic acronym.
 
     Same-named bodies carry their country, tight places (table cells) show the recorded short form, the short
-    form names the full display name on hover; the Institute field shows that display name, while state-first
+    form names the full display name on hover, while state-first
     funding heads show the full base name without a repeated country suffix.
     """
     soup = BeautifulSoup(html, "html.parser")
-    errors = check_card_names(html, data)
+    errors = []
     names = expected_display_names(data)
     shorts = {i["id"]: i["short_name"] for i in data["institutes"]}
     if len({n.casefold() for n in names.values()}) != len(names):
@@ -9781,15 +8985,6 @@ def check_institute_names(html, data: dict) -> list[str]:
     by_state = {}
     for iid, jid in owner.items():
         by_state.setdefault(jid, []).append(iid)
-    # Cards show the display name in full, with no appended acronym.
-    by_id = Keyed(soup, "[id]", "id")
-    for iid, jid in owner.items():
-        card = by_id.one(f"c-{jid.lower()}", ".row[data-track='2'] .v")
-        if card is None:
-            errors.append(f"{jid} card has no Institute row")
-            continue
-        local = next(i.get("name_local") for i in data["institutes"] if i["id"] == iid)
-        errors += [f"{jid} {fault}" for fault in institute_name_faults(card, names[iid], local)]
     # Tight places show the recorded short form; hovering gives the full name.
     rows = {str(r["data-j"]): r for r in soup.select("table.world tbody tr[data-j]")}
     kinds = {j["id"]: j["kind"] for j in data["jurisdictions"]}
@@ -9850,8 +9045,7 @@ def check_institute_names(html, data: dict) -> list[str]:
     return errors
 
 
-LEADERSHIP_ROWS = ("Head", "Reports to", "Partners")  # card labels, in card order, directly after Form
-CARD_PARTNERS = 3  # the card line shows three, then "and N more", when two or more would be hidden; the oracle's own copy
+LINE_PARTNERS = 3  # a line shows three, then "and N more", when two or more would be hidden; the oracle's own copy
 MISSING_TEXT = "Not published"  # dataset.method/missing-values, leadership and reporting-line.
 
 
@@ -9874,12 +9068,12 @@ def partners_entries(data: dict, institute: dict) -> list:
     return institute.get("national_partners", {}).get("entries", [])
 
 
-# Hand-worked Head roles on the institute's own card, where the published role ends in that institute's name (rule: nothing restates its context).
-OWN_CARD_HEAD_ROLES = {"AU": "General Manager", "CA": "Executive Director", "SG": "Executive Director", "KR": "Director", "NO": "Director"}
+# Hand-worked Head roles on the institute's own state page, where the published role ends in that institute's name (rule: nothing restates its context).
+OWN_PAGE_HEAD_ROLES = {"AU": "General Manager", "CA": "Executive Director", "SG": "Executive Director", "KR": "Director", "NO": "Director"}
 
 
 def expected_head_role(role: str, institute: dict) -> str:
-    return OWN_CARD_HEAD_ROLES.get(institute["jurisdiction_id"], role)
+    return OWN_PAGE_HEAD_ROLES.get(institute["jurisdiction_id"], role)
 
 
 def expected_leadership(data: dict) -> dict[str, dict[str, tuple[str, list[str], list[str], list[tuple[str, str, list[str]]]]]]:
@@ -9920,7 +9114,7 @@ def expected_leadership(data: dict) -> dict[str, dict[str, tuple[str, list[str],
                 for label, bodies in (("Members", members), ("Partners", others)):
                     if (label == "Members" and not members) or (label == "Partners" and members and not others and has_cyber):
                         continue
-                    shown = bodies[:CARD_PARTNERS] if len(bodies) > CARD_PARTNERS + 1 else bodies
+                    shown = bodies[:LINE_PARTNERS] if len(bodies) > LINE_PARTNERS + 1 else bodies
                     texts = []
                     for _, e in (bodies if label == "Members" else shown):  # the members fold lists every member; the line shows three
                         name = e.get("acronym") or e.get("name_en") or e["name"]
@@ -9965,8 +9159,7 @@ def check_former_names(html, data: dict) -> list[str]:
     """Former names are marked as former: in an institute's own page text, a sentence that uses a former name says
     'then', 'former' or 'formerly', or gives the current short form after 'now'.
 
-    Scope is the text the page writes about the institute's state (the block's own or closest data-j, else its card
-    id), not source entries (a list item led by its source link), which quote the source. A former form inside another
+    Scope is the text the page writes about the institute's state (the block's own or closest data-j), not source entries (a list item led by its source link), which quote the source. A former form inside another
     institute's name (AI Safety Institute in Japan AI Safety Institute) is that body's name, not a use.
     """
     soup = BeautifulSoup(html, "html.parser")
@@ -9979,8 +9172,7 @@ def check_former_names(html, data: dict) -> list[str]:
         if b.name == "li" and getattr(first, "name", None) == "a" and "ext" in (first.get("class") or []):
             continue  # a source entry: its title and publisher quote the source
         host = b if b.has_attr("data-j") else b.find_parent(attrs={"data-j": True})
-        card = b.find_parent(id=re.compile(r"^c-[a-z]{2}$"))
-        owner = host.get("data-j") if host else card.get("id")[2:].upper() if card else None
+        owner = host.get("data-j") if host else None
         blocks.append((owner, " ".join(b.get_text(" ").split())))  # nested blocks are also checked whole; errors are deduplicated
     for institute in data["institutes"]:
         forms = former_forms(institute)
@@ -10099,7 +9291,7 @@ def check_euro_amounts(html, data: dict) -> list[str]:
     return errors
 
 
-CARD_MEMBERS_INLINE = 3  # site/index.html CARD_MEMBERS: up to three members stand one per line
+MEMBERS_INLINE = 3  # site/index.html LINE_MEMBERS: up to three members stand one per line
 
 
 def inline_member_faults(jid: str, value, items: list, hows: list, data: dict, institute: dict, partner_lines: list[dict]) -> list[str]:
@@ -10144,7 +9336,7 @@ def inline_member_faults(jid: str, value, items: list, hows: list, data: dict, i
 
 
 def leadership_value_faults(jid: str, label: str, value, wanted: tuple, institute: dict, data: dict) -> list[str]:
-    """One value of Members, Head, Reports to or Partners, on a card or a state page, against expected_leadership's row."""
+    """One value of Members, Head, Reports to or Partners on a state page, against expected_leadership's row."""
     errors = []
     text, items, cites, hows, *cut = wanted
     partner_lines = cut[1] if len(cut) > 1 else []
@@ -10153,7 +9345,7 @@ def leadership_value_faults(jid: str, label: str, value, wanted: tuple, institut
         if value is None:
             errors.append(f"{jid}: members must be in Form")
             return errors
-        if len(items) <= CARD_MEMBERS_INLINE:
+        if len(items) <= MEMBERS_INLINE:
             errors.extend(inline_member_faults(jid, value, items, hows, data, institute, partner_lines))
             return errors
         names = copy.copy(value.select_one('.member-names'))
@@ -10223,7 +9415,7 @@ def leadership_value_faults(jid: str, label: str, value, wanted: tuple, institut
         if fold is not None:
             if label == "Members":
                 if fold.name != 'details' or not fold.select_one(':scope > summary'):
-                    errors.append(f"{jid} Members: card needs one fold with a summary")
+                    errors.append(f"{jid} Members: needs one fold with a summary")
                 if fold.select('details'):
                     errors.append(f"{jid} Members: nested fold")
                 if value.select_one('.member-list').parent != fold or value.select_one('.partner-how') is None or value.select_one('.partner-how').parent != fold:
@@ -10257,70 +9449,7 @@ def leadership_value_faults(jid: str, label: str, value, wanted: tuple, institut
     return errors
 
 
-def check_leadership_rows(html, data: dict) -> list[str]:
-    """Members, Head, Reports to and Partners: match the data, in order after Form, with the stated words and citations.
-
-    The rows are absent for an institute without the fields (the page does not change before the data lands) and present on
-    every card once any institute has them, except Members and Partners follow their entry and tail rules. Texts, body order,
-    labels and the muted tail are worked out here from the data and its vocabularies, not the page's own selection.
-    """
-    soup = BeautifulSoup(html, "html.parser")
-    expected = expected_leadership(data)
-    errors = []
-    for row in soup.select('.card .row'):
-        if row.select_one('.k') and row.select_one('.k').get_text(strip=True) and not (row.select_one('.v') and row.select_one('.v').get_text(strip=True)):
-            errors.append("card label without a value")
-    any_rows = any(rows for rows in expected.values())
-    by_id = Keyed(soup, "[id]", "id")
-    for institute in data["institutes"]:
-        jid = institute["jurisdiction_id"]
-        card = by_id.one(f"c-{jid.lower()}")
-        if card is None:
-            continue  # an institute without a card is the card checks' concern
-        rows = expected[institute["id"]]
-        missing_fields = {"head", "reports_to", "national_partners"} - institute.keys()
-        if any_rows and missing_fields:
-            errors.append(f"{institute['id']}: data lacks {sorted(missing_fields)}; every institute needs all three rows once any has them")
-        tracks = [r.get("data-track") for r in card.select(":scope > .row")]
-        shown = [track for track in tracks if track in {CARD_TRACKS[label] for label in LEADERSHIP_ROWS}]
-        want = [label for label in LEADERSHIP_ROWS if label in rows]
-        wanted_tracks = [CARD_TRACKS[label] for label in want]
-        if shown != wanted_tracks:
-            errors.append(f"{jid}: card rows {shown} differ from the data's {wanted_tracks}")
-            continue
-        members = card.select('.members')
-        if len(members) != int("Members" in rows) or any(node.find_parent(class_="row") != card.select_one('.row[data-track="4"]') for node in members):
-            errors.append(f"{jid}: members must be in Form, with no separate Members row")
-        for label in (["Members"] if "Members" in rows else []) + want:
-            row = card.select_one(f':scope > .row[data-track="{CARD_TRACKS["Form" if label == "Members" else label]}"]')
-            heading = row.select_one(".k")
-            if not heading or not heading.get_text(strip=True):
-                errors.append(f"{jid}: {label} row label is missing or empty")
-            value = row.select_one(".v")
-            if value is None:
-                continue
-            errors += leadership_value_faults(jid, label, value, rows[label], institute, data)
-    return errors
-
-
 SHOWN_AUTHORITIES = 3  # AI Act authorities shown before the fold (owner, 15 November)
-
-
-def designation_problem(body: dict, line: str) -> str | None:
-    """Whether an AI Act authority's line states its designation as the data has it: designated by its basis;
-    proposed, with the latest formal step and its year where designation_step has them; otherwise neither."""
-    text, state = line.lower(), body.get("designation_state")
-    if state == "designated":
-        basis = (body.get("designation_basis") or "").replace("_", " ") or "an act"
-        if f"designated by {basis}" not in text or re.search(r"\bnot\b", text) or "proposed" in text:
-            return f"does not say it is designated by {basis}"
-    elif state == "proposed":
-        step = body.get("designation_step")
-        if "proposed" not in text or "designated by" in text or (step and (step["text"].lower() not in text or step["date"][:4] not in text)):
-            return "does not say it is proposed" + (f" with its latest step {step['text']!r} and its date" if step else "")
-    elif "designated" in text or "proposed" in text:
-        return "claims a designation the data does not record"
-    return None
 
 
 def authority_key(body: dict):
@@ -10331,51 +9460,6 @@ def authority_key(body: dict):
 
 AUTHORITY_ROLES = {"single_point_of_contact": ("Single point of contact", "Single points of contact"), "market_surveillance": ("Market-surveillance authority", "Market-surveillance authorities"),
                    "notifying": ("Notifying authority", "Notifying authorities"), "": ("Other AI Act bodies", "Other AI Act bodies")}  # the last for a body with no role on record
-
-
-def authority_role_faults(scope, bodies: list[dict]) -> list[str]:
-    """AI Act authorities by role (owner, 21 Dec 2026): one line per role, in order, names every recorded body that holds it, each with
-    its designation (once after the role, or after the bodies it holds for) and its sources (its own, or the line's last mark)."""
-    lists = scope.select(".authority-roles") if scope is not None else []
-    if len(lists) != 1:
-        return [f"AI Act authorities have {len(lists)} role lists, expected 1"]
-    holders = {role: {b["id"]: b for b in bodies if (role in (b.get("authority_roles") or []) if role else not b.get("authority_roles"))} for role in AUTHORITY_ROLES}
-    lines, faults = lists[0].select(":scope > li"), []
-    if [line.get("data-role") for line in lines] != (want := [role for role, held in holders.items() if held]):
-        return [f"AI Act authorities have lines for {[line.get('data-role') for line in lines]}, the record {want}"]
-    for line in lines:
-        held, label, named = holders[line["data-role"]], line.select_one(".authority-role").get_text(), line.select(".authority")
-        if label != AUTHORITY_ROLES[line["data-role"]][len(held) > 1]:
-            faults.append(f"{label!r} heads {len(held)} bodies")
-        if sorted(body.get("data-authority") for body in named) != sorted(held):
-            faults.append(f"{label} names {len(named)} bodies, not the {len(held)} on record")
-            continue
-        plain = copy.copy(line)
-        for cites in plain.select(".cites"):
-            cites.decompose()
-        between = itertools.takewhile(lambda node: not isinstance(node, Tag) or "authority" not in node.get("class", []), plain.select_one(".authority-role").next_siblings)
-        head = re.fullmatch(r" \((.+)\): ", "".join(node.get_text() for node in between))  # a date in it is wrapped
-        texts, said, status = [" ".join(body.get_text().split()) for body in plain.select(".authority")], {}, head and head[1]
-        for body, text in reversed(list(zip(named, texts, strict=True))):  # a status after a body holds for the bodies before it up to the one before
-            own = re.search(r" \((designated by [^()]+|proposed[^()]*|designation not found)\)[;,]?$", text)
-            status = own[1] if own else status  # beside a status after the role it is one too many, or a contradiction
-            said[body["data-authority"]] = (status or "").replace("\xa0", " ")
-            name = held[body["data-authority"]].get("name_en") or held[body["data-authority"]]["name"]
-            short = re.search(r"\((\S+)\)$", name)  # a name that ends in its abbreviation may read as that alone
-            if not text.startswith(name) and not (short and re.match(re.escape(short[1]) + r"(?![\w/])", text)):
-                faults.append(f"{label} shows {text!r} for {name!r}")
-            if own and head:
-                faults.append(f"{label} gives a designation after the role and again after {text!r}")
-        # The line's last mark serves every body only where all have the same sources.
-        last = {a.get("data-source-id") for a in named[-1].select("a.cn")} if len({tuple(b.get("display", {}).get("source_links", b.get("source_ids", []))) for b in held.values()}) == 1 else set()
-        for body in named:
-            b = held[body["data-authority"]]
-            if problem := designation_problem(b, said[b["id"]]):
-                faults.append(f"{label}: {b.get('name_en') or b['name']!r} {problem}")
-            marked = {a.get("data-source-id") for a in body.select("a.cn")} or last
-            if missing := set(b.get("display", {}).get("source_links", b.get("source_ids", []))) - marked:
-                faults.append(f"{label}: {b.get('name_en') or b['name']!r} lacks citation marks for {sorted(missing)}")
-    return faults
 
 
 def state_authority_faults(scope, bodies: list[dict]) -> list[str]:
@@ -10471,33 +9555,11 @@ def finding_rows(scope) -> list:
     return [row for row in scope.select(".row") if (key := row.select_one(":scope > .k")) and key.get_text(strip=True) == "Finding"]
 
 
-def check_finding_repeats(html: str, data: dict) -> list[str]:
-    soup = BeautifulSoup(html, "html.parser")
-    cards = ((j, soup.find(id=f"c-{j['id'].lower()}")) for j in data["jurisdictions"])
-    return [f"{j['id']}: {fault}" for j, card in cards if card is not None
-            for fault in [finding_repeat_fault(row, j) for row in finding_rows(card)] + [status_step_fault(card, j)] if fault]
-
-
 def status_step_line(record: dict) -> list[str]:
     """The short line of the step that set a state's status, or nothing where the timeline has none."""
     kind = {"exploring": "exploration_started", "proposed": "proposed", "planned": "commitment"}.get(record["status"])
     return [" ".join(e["short"].split()) for e in record.get("timeline", [])
             if e["event"] == kind and e["date"] == record.get("status_since") and e.get("short")][:1]  # authored order: the first sets it
-
-
-def status_step_fault(card, record: dict) -> str | None:
-    """Owner, 18 Dec 2026, answer 76: the card of a state with a status but no institute names the step that set the status, in
-    that event's own short line (a card has no Timeline; the state's page has, so its Finding leaves the step out)."""
-    if record["status"] == "none_identified" or record.get("institute_id"):
-        return None
-    wanted = status_step_line(record)
-    said = []
-    for row in finding_rows(card):
-        value = copy.copy(row.select_one(".v"))
-        for cites in value.select(".cites"):
-            cites.decompose()
-        said.append(" ".join(value.get_text().split()))
-    return None if len(said) == 1 and said[0] in wanted else f"the card's Finding reads {said}, not the line of the step that set the status {wanted}"
 
 
 def parliament_step_faults(soup, data: dict) -> list[str]:
@@ -10520,14 +9582,6 @@ def parliament_step_faults(soup, data: dict) -> list[str]:
 
 def check_parliament_steps(html: str, data: dict) -> list[str]:
     return parliament_step_faults(BeautifulSoup(html, "html.parser"), data)
-
-
-def check_status_notes(html: str, data: dict) -> list[str]:
-    """Owner, 14 Dec 2026: a status note is rendered wherever it is set, here on the long page's cards."""
-    soup = BeautifulSoup(html, "html.parser")
-    cards = ((j, soup.find(id=f"c-{j['id'].lower()}")) for j in data["jurisdictions"])  # a state without a card has its page and the map record
-    faults = ((j["id"], status_note_fault(card, j, "the card")) for j, card in cards if card is not None)
-    return [f"{jid}: {fault}" for jid, fault in faults if fault]
 
 
 SINCE_STATUSES = {"exploring", "planned"}  # a status still under way reads "since" its date (owner, 14 Dec 2026)
@@ -10561,15 +9615,10 @@ def status_line_fault(line, record: dict, definitions: dict, where: str, *, date
 
 
 def check_status_lines(html: str, data: dict) -> list[str]:
-    """Owner, 14 Dec 2026: on the long page, a full card's Status row and the world table's Status column give the
-    status word as a defined term; the card's row carries the date in the status line's form."""
+    """Owner, 14 Dec 2026: the world table's Status column gives the status word as a defined term; the dated line stands on the state pages."""
     soup = BeautifulSoup(html, "html.parser")
     definitions, errors = data["dataset"]["status_definitions"], []
     for j in data["jurisdictions"]:
-        card = soup.select_one(f'.card:not(.mini)[data-j="{j["id"]}"]')
-        row = card.select_one(f'.row[data-track="{CARD_TRACKS["Status"]}"] .v .value-line') if card else None
-        if card is not None and (fault := status_line_fault(row, j, definitions, "the card's Status row")):
-            errors.append(f"{j['id']}: {fault}")
         cell = soup.select_one(f'#world-rows tr[data-j="{j["id"]}"] .smark')
         if cell is not None and (fault := status_line_fault(cell, j, definitions, "the world table's Status cell", dated=False)):
             errors.append(f"{j['id']}: {fault}")
@@ -10592,201 +9641,6 @@ def check_label_fault(node, check: dict) -> str | None:
     if any(n.name == "abbr" or {"aria-description", "data-tip", "title"} & set(n.attrs) for n in [node, *node.find_all(True)]):
         return "no tooltip explains a check date"
     return None
-
-
-def check_how_we_checked(html: str, data: dict) -> list[str]:
-    """Migrated notes retain their generated paragraphs, three before a closed fold, without citations or reading logs.
-
-    Legacy notes can still name documents read; that path remains unchanged until those records migrate.
-    """
-    soup = BeautifulSoup(html, "html.parser")
-    errors = []
-    for j in data["jurisdictions"]:
-        if "claims" not in j:
-            continue
-        card = soup.find(id=f"c-{j['id'].lower()}")
-        if card is None:
-            continue
-        blocks = card.select(".how")
-        expected = [" ".join(page_currency(p).split()) for p in re.split(r"\n\s*\n", j.get("notes", "")) if p.strip()]
-        check = j.get("check", {})
-        if check.get("method") in ("individual", "broad_search"):
-            prefix = expected_check(check)
-            if not expected or not re.fullmatch(re.escape(prefix) + r"(?:, searching in .+)?\.", expected[0]):
-                errors.append(f"{j['id']}: full-check line must start with {prefix!r} and end with a full stop")
-        if due_lines := [p for p in expected if p.startswith("Next check")]:
-            errors.append(f"{j['id']}: the next check is never said to the reader, found {due_lines!r}")
-        if "mini" in card.get("class", []) and len(blocks) != bool(expected):
-            errors.append(f"{j['id']}: How we checked block missing or duplicated")
-        for block in blocks:
-            heading = block.select_one(":scope > .gl")
-            if not heading or not heading.get_text(strip=True):
-                errors.append(f"{j['id']}: How we checked heading is empty")
-            shown = [" ".join(p.get_text().split()) for p in block.select(":scope > p:not(.gl)")]
-            if shown != expected or block.select("details"):  # the full check and one sentence on every later search
-                errors.append(f"{j['id']}: How we checked paragraphs differ from notes")
-            if check.get("method") in ("individual", "broad_search") and (fault := check_label_fault(block.select_one(":scope > p:not(.gl)"), check)):
-                errors.append(f"{j['id']}: {fault}")
-            if block.select(".cn, .cites"):
-                errors.append(f"{j['id']}: generated How we checked has citation marks")
-            if re.search(r"\b(?:were|was) read\b|\d{4}-\d{2}-\d{2}-[a-z]", block.get_text(" "), re.I):
-                errors.append(f"{j['id']}: How we checked names a document read or a research pass id")
-            footer = card.select_one(".foot .source-after")
-            if expected and footer and re.search(r"\b(?:Checked|Last full check|Multi-state search)\b", footer.get_text()):
-                errors.append(f"{j['id']}: footer repeats the check date from How we checked")
-    return errors
-
-
-def check_nonidentified_folds(html, data: dict) -> list[str]:
-    """None-identified fold-outs: the closest body, the AI Act authorities and other bodies, each group recognised by
-    its members, so the owner may reword a heading (test strategy D1); a heading must have text.
-
-    A migrated closest body shows its activity and other role claims (expired ones marked) under its name and stage;
-    when the summary names it (pattern 2, which gives the stage too) the name and stage are left out, the finding
-    cites the body's sources, and the group is omitted when nothing else remains. Legacy notes stay as before. The AI
-    Act authorities stand by role (authority_role_faults), then each one with role sentences of its own, in pattern 4's
-    order; with more than four of those, the first three show and the rest fold behind a summary giving their number. An English name carries the original in its own focusable tooltip; without an English
-    form, the original stands as it is. Each body with sources cites them inline, and each role text is shown.
-
-    Where the finding names its lead AI Act authority (summary pattern 4), it cites that body's sources; where that
-    is the only authority, the finding has said its roles and there is no role line.
-    """
-    from summaries import body_name, finding_lead, lead_authority
-
-    soup = BeautifulSoup(html, "html.parser")
-    errors = check_how_we_checked(html, data)
-    folds = Keyed(soup, "details.card.mini[id]", "id")
-    for j in data["jurisdictions"]:
-        card = folds.one(f"c-{j['id'].lower()}")
-        if card is None:
-            if j.get("status") == "none_identified" and j.get("europe_scope"):
-                errors.append(f"{j['id']} none-identified entry is missing")
-            continue
-        if card.select("p.related"):
-            errors.append(f"{j['id']}: the fold-out carries a line about the bodies as a group; it was removed (owner, 15 November)")
-        closest = j.get("closest_body")
-        bodies = [b for b in j.get("related_bodies", [])
-                  if not closest or (b["id"] != closest.get("body_id") if "claims" in j
-                                     else b["name"] != closest["name"] and not b["name"].startswith(closest["name"] + " ("))]
-        development = any(c["kind"] == "development" and not c.get("expired") for c in j.get("claims", []))  # then the finding is the development
-        named = None if closest or development else lead_authority([b for b in bodies if b["kind"] == "ai_act_authority"])
-        if named and f"{body_name(named)} is " not in j.get("summary", ""):
-            named = None
-        if named:
-            naming = [p for p in card.select(":scope > p") if body_name(named) in " ".join(p.get_text().split())]
-            marked = {a.get("data-source-id") for a in naming[0].select("a.cn")} if naming else set()
-            links = named.get("display", {}).get("source_links", named.get("source_ids", []))
-            if not set(links) <= marked:
-                errors.append(f"{j['id']}: the finding paragraph that names the lead AI Act authority lacks citation marks for {sorted(set(links) - marked)}")
-        expected = {}
-        lead = finding_lead(j) if "claims" in j else None
-        closest_claims = [c for c in j.get("claims", []) if c["kind"] == "function" and closest
-                          and c.get("body_id") == closest.get("body_id") and c is not lead]
-        closest_sources = (closest.get("display", {}).get("source_links", closest.get("source_ids", [])) if closest else [])
-        in_summary = bool(closest and "claims" in j and closest["name"] in j.get("summary", ""))
-        active = any(c["kind"] == "function" and c.get("basis") == "activity" and not c.get("expired")
-                     and c.get("body_id") == closest.get("body_id") for c in j.get("claims", [])) if closest else False
-        if in_summary:  # the name's marks move to the finding paragraph that names the body
-            naming = [p for p in card.select(":scope > p") if closest["name"] in " ".join(p.get_text().split())]
-            marked = {a.get("data-source-id") for a in naming[0].select("a.cn")} if naming else set()
-            if not set(closest_sources) <= marked:
-                errors.append(f"{j['id']}: the finding paragraph that names the closest body lacks citation marks for {sorted(set(closest_sources) - marked)}")
-        if closest and (not in_summary or closest_claims or active):
-            expected["closest"] = [closest]
-
-        def shown_names(key, members):
-            return [] if key == "closest" and in_summary else [b.get("name_en") or b["name"] for b in members]
-        authorities = sorted((b for b in bodies if b["kind"] == "ai_act_authority"), key=authority_key)
-        by_role = authorities if not (named and len(authorities) == 1) else []
-        if by_role or card.select(".authority-roles"):
-            errors += [f"{j['id']} {fault}" for fault in (authority_role_faults(card, by_role) if by_role else ["repeats the roles the finding gives its only AI Act authority"])]
-        spoken = [b for b in authorities if (any(c["kind"] == "function" and c.get("body_id") == b["id"] and c is not lead for c in j["claims"]) if "claims" in j else b.get("role"))]
-        if by_role or spoken:
-            expected["authorities"] = spoken
-        if rest := [b for b in bodies if b["kind"] != "ai_act_authority"]:
-            expected["other"] = rest
-        groups, found = {}, []
-        for group in card.select(".body-group"):
-            names = []
-            for n in group.select("li .body-name"):
-                n = copy.copy(n)
-                for extra in n.select(".cites"):
-                    extra.extract()  # the numerals are not part of the name
-                names.append(" ".join(n.get_text().split()))
-            found.append(names)
-            matches = [key for key, members in expected.items() if names == shown_names(key, members) and (names or (key == "authorities") == bool(group.select(".authority-roles")))]
-            if len(matches) != 1 or matches[0] in groups:
-                errors.append(f"{j['id']} fold-out group lists {names}, which matches no expected group or repeats one")
-            if len(matches) == 1 and matches[0] not in groups:
-                groups[matches[0]] = group
-                heading = group.select_one(".gl")
-                if not heading or not heading.get_text().strip():
-                    errors.append(f"{j['id']} fold-out groups: the {matches[0]} heading is empty")
-        if list(groups) != list(expected):
-            errors.append(f"{j['id']} fold-out groups list {found}, expected {[shown_names(k, m) for k, m in expected.items()]} in this order")
-            continue
-        for key, members in expected.items():
-            group = groups[key]
-            items = [li for li in group.select("li") if not li.find_parent(class_="authority-roles")]
-            if key == "authorities":
-                fold = group.select_one("details.more")
-                hidden = len(members) - SHOWN_AUTHORITIES if len(members) > SHOWN_AUTHORITIES + 1 else 0
-                in_fold = len(fold.select("li")) if fold else 0
-                summary = fold.summary.get_text() if fold and fold.summary else ""
-                numbers = [int(n) for n in re.findall(r"\d+", summary)]
-                folded = []
-                for n in (fold.select("li .body-name") if fold else []):
-                    n = copy.copy(n)
-                    for extra in n.select(".cites"):
-                        extra.extract()
-                    folded.append(" ".join(n.get_text().split()))
-                wanted = [b.get("name_en") or b["name"] for b in members[len(members) - hidden:]] if hidden else []
-                if in_fold != hidden or folded != wanted or (hidden and numbers != [hidden]):
-                    errors.append(f"{j['id']} AI Act authorities: {folded} folded under {summary.strip()!r}, expected {wanted} under their number {hidden}")
-            for li, b in zip(items, members):
-                cited = bool(li.select(".cn"))
-                if key == "closest" and "claims" in j and not in_summary:
-                    missing_sources = set(closest_sources) - {a.get("data-source-id") for a in li.select("a.cn")}
-                    if missing_sources:
-                        errors.append(f"{j['id']}: closest body lacks citation marks for {sorted(missing_sources)}")
-                want = b.get("name_en") or b["name"]
-                if b.get("name_en") and not (key == "closest" and in_summary):
-                    name = li.select_one(".body-name")
-                    if not english_only(name, want):
-                        errors.append(f"{j['id']} body {want!r}: summary text shows the English name alone, with no original on hover or focus")
-                for marks in li.select(".cites"):
-                    marks.extract()
-                for extra in li.select("details.quote, .translation, .claim > .reread"):
-                    extra.extract()
-                dets = [" ".join(d.get_text().split()) for d in li.select(".det")]
-                if "claims" in j:
-                    body_id = b.get("body_id") if key == "closest" else b["id"]
-                    want_dets = [" ".join(page_currency(c["text"]).split()) for c in j["claims"] if c["kind"] == "function"
-                                 and c.get("body_id") == body_id and c is not lead]
-                    if key == "closest" and b.get("stage", "exists") != "exists" and not in_summary:
-                        stage = f"It is {b['stage'].replace('_', ' ')} and not yet set up."
-                        # An activity line follows the stage directly under the name; without it the existing order stays.
-                        if b.get("active_in"):
-                            want_dets.insert(0, stage)
-                        else:
-                            want_dets.append(stage)
-                    if dets != want_dets:
-                        errors.append(f"{j['id']} body {want!r}: role sentences {dets!r}, expected {want_dets!r}")
-                elif key == "closest":
-                    note = " ".join((b.get("note") or "").split())
-                    shown_note = note if note and note != f"{b['name']}." else ""
-                    stage = (b.get("stage") or "exists").replace("_", " ")
-                    want_dets = [shown_note] if shown_note else []
-                    if stage != "exists":
-                        want_dets.append(stage)
-                    got = [d for d in dets]
-                    if len(got) != len(want_dets) or (shown_note and got[0] != shown_note) or (stage != "exists" and got[-1] != f"It is {stage} and not yet set up."):
-                        errors.append(f"{j['id']} closest body shows {dets!r}: its note (unless only its name), then its stage ({stage!r}) only where it does not exist yet, and no reason")
-                elif (role := " ".join((b.get("role") or "").split())) and role not in dets:
-                    errors.append(f"{j['id']} body {want!r}: its role text is nowhere in the entry")
-                if b.get("source_ids") and not cited:
-                    errors.append(f"{j['id']} body {want!r} has no inline citation")
-    return errors
 
 
 RANGE_EXCEPTION = "except the typical ranges"  # full rules
@@ -10842,7 +9696,7 @@ def check_method_pages(html: str, data: dict, dist: Path) -> list[str]:
 
 
 def check_generic_sources(html, data: dict) -> list[str]:
-    """Population and region sources apply to every entry: out of card source lists, named once in Method."""
+    """Population and region sources apply to every entry: out of source lists, named once in Method."""
     soup = BeautifulSoup(html, "html.parser")
     sources = {s["id"]: s for s in data["sources"]}
     generic = {
@@ -11265,7 +10119,7 @@ def check_fold_value(browser, base_url: str) -> list[str]:
 
 
 def check_fold_block_gaps(page) -> list[str]:
-    """Consecutive blocks in an open fold (none-identified entries, funding records) never overlap.
+    """Consecutive blocks in an open fold (funding records) never overlap.
 
     Opens every disclosure to measure, then restores the page.
     """
@@ -11273,7 +10127,7 @@ def check_fold_block_gaps(page) -> list[str]:
       const folds = [...document.querySelectorAll('details:not([open])')];
       folds.forEach(d => d.open = true);
       const errors = [];
-      for (const box of document.querySelectorAll('.card.mini, .fund-detail-body > div:not(.srcs), .funding-record')) {
+      for (const box of document.querySelectorAll('.fund-detail-body > div:not(.srcs), .funding-record')) {
         const kids = [...box.children].filter(k => k.tagName !== 'SUMMARY' && k.getClientRects().length && getComputedStyle(k).position !== 'absolute');
         for (let i = 1; i < kids.length; i++) {
           const gap = kids[i].getBoundingClientRect().top - kids[i - 1].getBoundingClientRect().bottom;
@@ -11286,12 +10140,8 @@ def check_fold_block_gaps(page) -> list[str]:
 
 
 def section_targets(page) -> list[tuple[str, object]]:
-    """Every status group (not just the first), then the figures row, the access groups, the toolbar, table and funding chart."""
+    """The figures row, the access groups, the toolbar, table and funding chart."""
     targets = []
-    groups = page.locator(".statusgroup[data-status]")
-    for index in range(groups.count()):
-        group = groups.nth(index)
-        targets.append((f"cards-{index + 1}-{group.get_attribute('data-status')}", group))
     for name, selector in (
         ("figures", "#figures"),
         ("access", "#access"),
@@ -11353,24 +10203,14 @@ LANDMARKS_JS = """(root, clip) => {
     'world-scroll': 'comparison table', 'world-count': 'table count line', 'world-status': 'table status filter',
     'fund-rows': 'funding chart',
     'fund-chart-h': 'funding chart heading', foot: 'page footer', content: 'main content',
-    entries: 'European state cards', 'world-cards': 'worldwide state cards', 'world-rows': 'comparison table rows',
+    'world-rows': 'comparison table rows',
     'world-filter': 'table search box', 'world-region': 'table region filter', 'world-download': 'table download menu'};
   const text = n => (n ? n.textContent : '').replace(/\\s+/g, ' ').trim();
   const sectionOf = n => {
     const s = n.closest('section'); const h = s && s.querySelector('h2');
     return h ? {name: text(h), id: s.id || h.id} : null;
   };
-  const cardName = c => text(c.querySelector('.name') || c.querySelector('summary')).replace(/\\s*\\(.*$/, '');
-  const groupName = g => text(g.querySelector('h3')).replace(/\\s*\\(\\d+\\)$/, '')
-    + (g.closest('#world-cards') ? ' worldwide cards' : ' European cards');
   const describe = n => {
-    if (n.matches('.card .row')) {
-      const c = n.closest('.card');
-      const k = text(n.querySelector('.k'));
-      return [`${cardName(c)} card, ${k} field`, c.id, 'state cards', cardName(c), `${k} field`];
-    }
-    if (n.matches('.card')) return [`${cardName(n)} card`, n.id, 'state cards', cardName(n)];
-    if (n.matches('.statusgroup[data-status]')) return [groupName(n), (n.querySelector('.card') || {}).id || 'europe'];
     if (n.matches('#world-rows tr')) {
       const name = text(n.querySelector('td'));
       return [`comparison table, ${name} row`, 'world-scroll', 'comparison table rows', name];
@@ -11400,7 +10240,7 @@ LANDMARKS_JS = """(root, clip) => {
   };
   const shown = b => b[2] > Math.max(0, b[0]) && b[3] > Math.max(0, b[1]) && b[0] < clip.width && b[1] < clip.height;
   const landmarks = [];
-  const parts = '[id], section, .card, .card .row, .statusgroup, #world-rows tr, #world-scroll thead, .fund-item, .development-row, .tbar';
+  const parts = '[id], section, #world-rows tr, #world-scroll thead, .fund-item, .development-row, .tbar';
   document.querySelectorAll(parts).forEach(n => {
     const b = box(n);
     if (!shown(b) || !n.checkVisibility({visibilityProperty: true})) return;
@@ -11416,8 +10256,8 @@ LANDMARKS_JS = """(root, clip) => {
 
 def save_landmarks(page, path: Path, clip: dict, target=None) -> None:
     """Named page parts inside one capture, boxed in capture pixels, so that a changed region can
-    be described in plain words and linked to the nearest element id. A repeated part (a card, a
-    card field, a table or chart row) also names its family, its card or row and the field."""
+    be described in plain words and linked to the nearest element id. A repeated part (a table
+    or chart row) also names its family and its row."""
     if target is None:
         found = page.evaluate(f"(clip) => ({LANDMARKS_JS})(null, clip)", clip)
     else:
@@ -11728,7 +10568,7 @@ def check_fold_forms(page) -> list[str]:
       const regionChev = document.querySelector('.region-head .chev');
       if (regionChev && getComputedStyle(regionChev).transitionDuration.split(',').some(v => parseFloat(v) > 0)) err('region fold mark: it animates its change; no fold mark does');
       // Inline folds: the News list extensions.
-      for (const id of ['developments-more', 'publications-more']) {
+      for (const id of ['developments-more']) {
         const b = document.getElementById(id); if (!b || b.hidden) continue;
         const s = getComputedStyle(b);
         if (s.color !== mutedRgb) err(`${id}: the inline fold's label is not muted`);
@@ -11789,7 +10629,7 @@ def check_fold_forms(page) -> list[str]:
       // Counts never in parentheses in a fold's label, except a fold of records, "Show earlier ... (n)", and the related-bodies lists,
       // "Other AI Act bodies (n)" (owner, 16 Dec 2026, item 60).
       for (const n of document.querySelectorAll('summary, .list-more, .region-head')) {
-        const records = n.matches('#developments-more, #publications-more, :is(.fn-earlier, .steps-earlier, .outputs-earlier) > summary');
+        const records = n.matches('#developments-more, :is(.fn-earlier, .steps-earlier, .outputs-earlier) > summary');
         if (records && /^Show earlier(?: [a-z]+)? \\(\\d+\\)$/.test(n.textContent.trim())) continue;
         if (n.matches('.body-group > details.more > summary') && /^Other (?:AI Act )?bodies \\(\\d+\\)$/.test(n.textContent.trim())) continue;
         if (/\\(\\d+\\)/.test(n.textContent)) err(`fold label ${JSON.stringify(n.textContent.trim().slice(0, 60))} has a count in parentheses`);
@@ -12215,17 +11055,17 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             institute["staff"] = []
     # A tracked date must not produce a citation when the table deliberately
     # displays no Since value and the jurisdiction has no numbered source list.
-    cardless = next(
+    untold = next(
         j
         for j in fixture["jurisdictions"]
         if j["status"] == "none_identified" and not j["europe_scope"]
     )
-    cardless["status_since"] = "2025"
-    cardless["source_ids"] = institutes[0]["source_ids"][:1]
-    cardless["timeline"] = [
-        {"date": "2025", "event": "designated", "source_ids": cardless["source_ids"], "citations": {"date": cardless["source_ids"], "event": cardless["source_ids"]}}
+    untold["status_since"] = "2025"
+    untold["source_ids"] = institutes[0]["source_ids"][:1]
+    untold["timeline"] = [
+        {"date": "2025", "event": "designated", "source_ids": untold["source_ids"], "citations": {"date": untold["source_ids"], "event": untold["source_ids"]}}
     ]
-    cases.append({"jid": cardless["id"], "cardless": True})
+    cases.append({"jid": untold["id"], "untold": True})
     for institute in institutes:
         for funding in institute.get("funding", []):
             if funding.get("eur_per_year_est") is not None:
@@ -12244,12 +11084,11 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
 
     for case in cases:
         jid = case["jid"]
-        card = soup.select_one(f'.card[data-j="{jid}"]')
         table = soup.select_one(f'#world-rows tr[data-j="{jid}"]')
-        if case.get("cardless"):
-            if card is not None or table is None:
+        if case.get("untold"):
+            if table is None:
                 errors.append(
-                    f"format fixture {jid}: cardless jurisdiction missing from All view"
+                    f"format fixture {jid}: jurisdiction without a status missing from All view"
                 )
             elif not is_structural_absence(table.select_one('[data-col="since"]')):
                 errors.append(
@@ -12259,43 +11098,14 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
         # Focused per chart (owner, 9 Dec 2026): funding records in the Budget fold, staff records in the Staff fold.
         funding = soup.select_one(f'.fund-detail[data-j="{jid}"][data-chart="budget"]')
         staff_fold = soup.select_one(f'.fund-detail[data-j="{jid}"][data-chart="staff"]')
-        if not card or not table or not funding or not staff_fold:
+        if not table or not funding or not staff_fold:
             errors.append(f"format fixture {jid}: a view is missing")
             continue
-        values = {
-            row.get("data-track"): prose(row.select_one(".v"))
-            for row in card.select(".row")
-        }
-        for label, key in (
-            ("Status", "since"),
-            ("Budget", "budget"),
-            ("Staff", "staff"),
-        ):
-            actual = values.get(CARD_TRACKS[label], "")
-            table_value = prose(table.select_one(f'[data-col="{key}"]'))
-            if key == "budget" and case.get("commitment"):
-                matches = (
-                    page_currency(case[key]) in actual
-                    and case["commitment"] in actual.lower()
-                    and case["budget_period"] in actual
-                )
-            elif key == "since":
-                # The card names the status before its date ("Established 9 Apr 2025"); the table column holds the date alone.
-                status = next(j["status"] for j in data["jurisdictions"] if j["id"] == jid)
-                row = card.select_one(f'.row[data-track="{CARD_TRACKS[label]}"]')
-                actual = prose(row.select_one(".v .value-line")) if row else ""
-                matches = actual == f"{STATUS_LABELS[status]} {'since ' if status in SINCE_STATUSES else ''}{case[key]}"
-                actual = case[key] if matches else actual
-            else:
-                matches = actual == page_currency(case[key])
-            if not matches or table_value != actual:
-                errors.append(
-                    f"format fixture {jid}: {label} differs from {case[key]!r} in card/table"
-                )
-        if case.get("missing_op") and (
-            values.get(CARD_TRACKS["Evaluation work"]) != "Not published"
-            or prose(table.select_one('[data-col="op"]')) != "Not published"
-        ):
+        for label, key in (("Status", "since"), ("Budget", "budget"), ("Staff", "staff")):
+            wanted = case[key] if key == "since" else page_currency(case[key])
+            if (shown := prose(table.select_one(f'[data-col="{key}"]'))) != wanted:
+                errors.append(f"format fixture {jid}: {label} reads {shown!r} in the table, not {wanted!r}")
+        if case.get("missing_op") and prose(table.select_one('[data-col="op"]')) != "Not published":
             errors.append(
                 f"format fixture {jid}: absent evaluation work is not unknown"
             )
@@ -12427,17 +11237,15 @@ def check_budget_output(html, data, expected=None):
     soup = BeautifulSoup(html, "html.parser")
     errors = []
     jurisdictions = {row["id"]: row for row in data["jurisdictions"]}
-    cards, world_rows = Keyed(soup, ".card[data-j]"), Keyed(soup, "#world-eu tr[data-j], #world-rows tr[data-j]")
+    world_rows = Keyed(soup, "#world-eu tr[data-j], #world-rows tr[data-j]")
     for institute in data["institutes"]:
         identity, jid = institute["id"], institute["jurisdiction_id"]
         if identity not in expected:
             errors.append(f"{identity}: Budget oracle needs reviewed expectation")
             continue
-        wanted = expected[identity]  # Cards and the world table retain every institute's Budget.
-        card = cards.one(jid)
-        budget = card.select_one(f'.row[data-track="{CARD_TRACKS["Budget"]}"] .v') if card else None
+        wanted = expected[identity]  # The world table retains every institute's Budget.
         table = world_rows.one(jid, '[data-col="budget"]')
-        for view, node in (("card", budget), ("table", table)):
+        for view, node in (("table", table),):
             selected = node.select_one(".budget-value") if node else None
             actual = selected.get("data-funding-id") if selected else None
             if node is None or actual != wanted:
@@ -12470,9 +11278,6 @@ def check_budget_output(html, data, expected=None):
                 if selected and (selected.select_one(".budget-one-off") or selected.select_one(".budget-sum")
                                  or any(lead.get_text(" ", strip=True) in BUDGET_LEADS for lead in selected.select(":scope > .value-line"))):
                     errors.append(f"{jid}: {view} Budget reads as a one-off amount, but the institute has another own figure")
-        if card and any(row.get("coverage") == "not_institute_specific" for row in institute.get("funding", [])):
-            if not card.select_one(f'.row[data-track="{CARD_TRACKS["Related funding"]}"]'):
-                errors.append(f"{jid}: wider funding must use a separate Related funding line")
         if jurisdictions[jid].get("status") != "established":
             continue
         chart = soup.select_one('.fund-list[data-kind="budget"]')
@@ -12696,65 +11501,19 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
     return errors
 
 
-def label_ladder_selectors(data: dict) -> list[str]:
-    """Data-backed minima, including the EU even if its entire group is removed."""
-    selectors = set()
-    for j in data["jurisdictions"]:
-        full = full_card_expected(j)
-        if j.get("kind") == "supranational":
-            group, heading = ".eu-level", ".eu-level .eu-head > h3"
-        elif full or j.get("europe_scope"):
-            section = "#entries" if j.get("europe_scope") else "#world-cards"
-            group = f'{section} .statusgroup[data-status="{j["status"]}"]'
-            heading = group + " > h3"
-        else:
-            continue
-        selectors.add(heading)
-        if full:
-            selectors.add(heading + ":visible")
-            card = f'{group} .card:not(.mini)[data-j="{j["id"]}"]'
-            selectors.update((card, card + " .top .name"))
+def check_label_ladder(page) -> list[str]:
+    """Every established institute has its labelled row or its linked name in each funding chart, worked from the data."""
+    data, selectors = checked_page_data(page), set()
     for institute in established_funding_institutes(data):
         for kind, ranked in expected_funding_rows(data).items():
             chart = f'#fund-rows .fund-list[data-kind="{kind}"]'
-            selectors.add(chart + ' h3:visible')
+            selectors.add(chart + " h3:visible")
             if institute["id"] in ranked:
                 row = chart + f' .fund-item[data-institute="{institute["id"]}"]'
-                selectors.update((row + ' .fund-identity h4', row + ' .fund-row[aria-label]'))
+                selectors.update((row + " .fund-identity h4", row + " .fund-row[aria-label]"))
             else:
-                inline = chart + f' .fund-name[data-institute="{institute["id"]}"] > a[href]'
-                selectors.add(inline)
-    return sorted(selectors)
-
-
-def label_ladder_match_errors(data: dict, counts: dict[str, int]) -> list[str]:
-    return [error for selector in label_ladder_selectors(data)
-            for error in zero_match_errors("label_ladder", selector, counts.get(selector, 0))]
-
-
-def check_label_ladder(page) -> list[str]:
-    """Cards retain their accessible status and required labels."""
-    data = checked_page_data(page)
-    result = page.evaluate("""selectors => {
-      const errors = [], visible = n => n.getClientRects().length > 0;
-      const counts = Object.fromEntries(selectors.map(s => [s, [...document.querySelectorAll(s.replace(/:visible$/, ''))].filter(n => !s.endsWith(':visible') || visible(n)).length]));
-      // A grouped card's accessible name includes its status after the state.
-      for (const card of document.querySelectorAll('.statusgroup .card:not(.mini)')) {
-        const said = card.querySelector(':scope > .top > .vh'), ids = (card.getAttribute('aria-labelledby') || '').split(' ');
-        const want = ', ' + card.closest('.statusgroup').querySelector(':scope > h3 .smark > span').textContent.replace(/ \\(\\d+\\)$/, '');
-        if (!said || said.textContent !== want || !ids.includes(said.id)) errors.push(`card in a status group lacks its accessible status name: ${card.id}`);
-      }
-      // The EU entry's dated Status row says its status, so its title row shows none either; the accessible name keeps it.
-      for (const card of document.querySelectorAll('.eu-level .card:not(.mini)')) {
-        const said = card.querySelector(':scope > .top > .vh'), ids = (card.getAttribute('aria-labelledby') || '').split(' ');
-        const row = card.querySelector('.row[data-track="3"]'), line = row && row.querySelector('.v .value-line'), date = line && line.querySelector('.date-text'), before = date && date.textContent.trim() ? document.createRange() : null;
-        if (before) { before.setStart(line, 0); before.setEndBefore(date); } // all of the value line before its (non-empty) date
-        const shown = before ? before.toString().trim() : null;
-        if (!said || !shown || said.textContent !== ', ' + shown || !ids.includes(said.id)) errors.push(`the EU entry's accessible status ${said && said.textContent} does not match its Status row ${shown}`);
-      }
-      return {errors, counts};
-    }""", label_ladder_selectors(data))
-    return label_ladder_match_errors(data, result["counts"]) + result["errors"]
+                selectors.add(chart + f' .fund-name[data-institute="{institute["id"]}"] > a[href]')
+    return [error for selector in sorted(selectors) for error in zero_match_errors("label_ladder", selector, page.locator(selector).count())]
 
 
 def check_funding_weights(page) -> list[str]:
@@ -13574,7 +12333,7 @@ def check_news_layout(page, data) -> list[str]:
 
 
 def check_development_edges(browser, base_url: str, data: dict) -> list[str]:
-    """Exercise short text and closure events without a current institute card."""
+    """Exercise short text and closure events of a state without an institute."""
     fixture = copy.deepcopy(data)
     jurisdiction = next(
         j
@@ -13625,19 +12384,6 @@ def check_development_edges(browser, base_url: str, data: dict) -> list[str]:
         errors.extend(page_errors)
         page.close()
     return errors
-
-
-def card_claims(j: dict, institutes: dict) -> list[dict]:
-    """Expected card claims, from the published fields; institute functions belong to Compare."""
-    if j["status"] != "none_identified":
-        return []  # a status card's facts each have a home in a field, step or function (owner, 16 Dec 2026, item 39)
-    from summaries import finding_lead
-
-    lead = finding_lead(j)
-    closest_id = (j.get("closest_body") or {}).get("body_id")
-    bodies = {b["id"] for b in j.get("related_bodies", [])} | {closest_id}
-    return [c for c in j.get("claims", []) if c is lead or
-            c["kind"] == "development" and not c.get("expired") or c["kind"] == "function" and c.get("body_id") in bodies]
 
 
 def claim_bindings(data: dict, claim_id: str) -> list[tuple[dict, int, dict]]:
@@ -13713,7 +12459,7 @@ def check_quote_translations(soup) -> list[str]:
 
 
 def claim_faults(block, c: dict, leads: bool, data: dict) -> list[str]:
-    """One claim, on a card or a state page: its sentence, sources, Quote fold with its label, and the warning of an expired role."""
+    """One claim on a state page: its sentence, sources, Quote fold with its label, and the warning of an expired role."""
     errors = []
     line = block.select_one(".claim-text")
     if line is None:
@@ -13754,99 +12500,6 @@ def claim_faults(block, c: dict, leads: bool, data: dict) -> list[str]:
     return errors
 
 
-def check_claim_cards(html: str, data: dict) -> list[str]:
-    """Saved sentences and citations, empty quote disclosures, and unchanged legacy body text.
-
-    The lead's quoted English is deliberately saved. No disclosure body or anchor is saved, even hidden.
-    Legacy body text remains under check_nonidentified_folds in the names content family.
-    """
-    soup = BeautifulSoup(html, "html.parser")
-    institutes = {i["id"]: i for i in data.get("institutes", [])}
-    from summaries import finding_lead
-
-    errors = check_quote_translations(soup)
-    for j in data.get("jurisdictions", []):
-        if j["status"] == "none_identified" and not j.get("europe_scope"):
-            continue  # these jurisdictions have table rows, not cards
-        expected = card_claims(j, institutes)
-        lead = finding_lead(j) if j["status"] == "none_identified" else None
-        card = soup.select_one(f'#c-{j["id"].lower()}')
-        if card is None:
-            if expected:
-                errors.append(f"{j['id']}: missing claims card")
-            continue
-        blocks = card.select(".claim[data-claim-id]")
-        ids = [b["data-claim-id"] for b in blocks]
-        wanted = [c["id"] for c in expected]
-        if Counter(ids) != Counter(wanted) or (j["status"] != "none_identified" and ids != wanted):
-            errors.append(f"{j['id']}: claims {ids}, expected {wanted} once each, facts in authored order")
-        for c in expected:
-            block = next((b for b in blocks if b["data-claim-id"] == c["id"]), None)
-            if block is None:
-                continue
-            errors += claim_faults(block, c, c is lead, data)
-        for fold in card.select("details.quote"):
-            summary = fold.find("summary", recursive=False)
-            if fold.has_attr("open") or not summary or not summary.get_text(strip=True) or len(fold.find_all(recursive=False)) != 1 or fold.get_text() != summary.get_text():
-                errors.append(f"{j['id']}: quote content is saved or disclosure is open/empty")
-        if card.select(".quote-body, .quote-excerpt, .quote-anchor"):
-            errors.append(f"{j['id']}: quote content is in the saved page")
-        if j["status"] == "none_identified" and "claims" not in j and card.select(".claim, details.quote"):
-            errors.append(f"{j['id']}: legacy card gained claims")
-        for body in card.select("[data-body-id]"):
-            actual = [n["data-claim-id"] for n in body.select(".claim")]
-            want = [c["id"] for c in expected if c.get("body_id") == body["data-body-id"] and c is not lead]
-            if actual != want:
-                errors.append(f"{j['id']}: body claims out of authored order: {actual}, expected {want}")
-    return errors
-
-
-def claim_quote_fixture(data: dict) -> tuple[dict, list[str]]:
-    """A migrated card, even before a data migration reaches this branch (status cards carry no claims since item 39).
-
-    Synthetic quotes cover two anchor lines and a hidden context anchor (item 35), mixed translations, all development leaves, a retained expired lead,
-    a closest body's different display name, authority roles, other bodies and a marked expired role.
-    """
-    fixture = copy.deepcopy(data)
-    migrated = min((j for j in fixture["jurisdictions"] if j["status"] == "none_identified" and j.get("europe_scope")), key=lambda j: j["id"])
-    source_id = "fixture-claim-source"
-    state = {"state": "source_gone", "last_found": "2026-09-01", "since": "2026-09-02"}
-    source = {"id": source_id, "url": "https://example.org/claim-fixture", "title": "Synthetic claim source", "publisher": "Fixture", "language": "de", "excerpts": []}
-    fixture["sources"].append(source)
-    anchor_source = {"id": "fixture-anchor-source", "url": "https://example.org/anchor-fixture", "title": "Synthetic unit membership", "language": "fr"}
-    fixture["sources"].append(anchor_source)
-
-    def add(record, kind, text, **extra):
-        claim = {"id": f"fixture-claim-{record['id']}-{len(record.setdefault('claims', []))}", "kind": kind,
-                 "text": text, "source_ids": [source_id, anchor_source["id"]], "citations": {leaf: [source_id] for leaf in ("text", "act", "date")}, **extra}
-        record["claims"].append(claim)
-        ri = fixture["jurisdictions"].index(record)
-        pointer = f"/jurisdictions/{ri}/claims/{len(record['claims']) - 1}"
-        source["excerpts"].append({"text": "Das Institut prüft Modelle.", "gloss": "The institute tests models.", "supports": [pointer + "/text"], "reread": state,
-                                   "anchors": [{"kind": "heading", "text": "Aufgaben", "gloss": "Tasks"}, {"kind": "definition", "text": "The Institute"},
-                                               {"kind": "provision", "text": "Le laboratoire fait partie de l'institut.", "gloss": "The lab is part of the institute.", "source_id": anchor_source["id"]}]})
-        if kind == "development":
-            source["excerpts"].append({"text": "The government adopted the instrument on 1 September 2026.",
-                                       "supports": [pointer + "/act", pointer + "/date"], "reread": state,
-                                       "anchors": [{"kind": "provision", "text": "Artikel 1", "gloss": "Article 1"}]})
-        return claim
-
-    migrated["claims"] = []
-    lead = add(migrated, "function", 'It says it "tests models".', body_id="fixture-closest", lead=True, expired=True, reread=state)
-    add(migrated, "function", "It publishes research.", body_id="fixture-closest")
-    add(migrated, "function", "It supports regulators.", body_id="fixture-authority")
-    add(migrated, "function", "It trains people.", body_id="fixture-other")
-    add(migrated, "function", "This expired role stays marked.", body_id="fixture-other", expired=True, reread={**state, "state": "quote_gone"})
-    add(migrated, "development", "assigns model testing", act="the government adopted the instrument", date="2026-09-01")
-    migrated["closest_body"] = {"name": "Fixture closest body", "body_id": "fixture-closest", "stage": "exists", "display": {"source_links": [source_id]}}
-    migrated["related_bodies"] = [{"id": bid, "name": name, "kind": kind, "display": {"source_links": [source_id]}, "source_ids": [source_id],
-                                  "authority_roles": ["single_point_of_contact"], "designation_state": "designated", "designation_basis": "law"}
-                                 for bid, name, kind in [("fixture-closest", "Different legal name", "research"), ("fixture-authority", "Fixture authority", "ai_act_authority"), ("fixture-other", "Fixture other body", "research")]]
-    migrated["summary"] = ('No qualifying institute identified as of November 2026. Closest body: Fixture closest body. '
-                            + lead["text"] + ' Source offline since 2 September 2026; last read 1 September 2026.')
-    return fixture, [migrated["id"]]
-
-
 def multiline_quotes(data: dict) -> list[dict]:
     return [dict(span, key=f"{source['id']}/{i}/{n}")
             for source in data['sources'] for i, excerpt in enumerate(source.get('excerpts', []))
@@ -13880,98 +12533,6 @@ QUOTE_BREAKS_JS = r"""spans => {
   }
   host.remove();return errors;
 }"""
-
-
-def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
-    """Open every disclosure on selected real cards and fixture cards, with keyboard and touch originals."""
-    from summaries import LANGUAGE_NAMES
-    errors = []
-    institutes = {i["id"]: i for i in data["institutes"]}
-    selected = []
-    for status in (True, False):
-        candidates = [j for j in data["jurisdictions"] if (j["status"] != "none_identified") == status
-                      and (status or j.get("europe_scope")) and card_claims(j, institutes)]
-        if candidates:
-            selected.append(min(candidates, key=lambda j: j["id"])["id"])
-    fixture, fixture_ids = claim_quote_fixture(data)
-    for payload, ids in ((data, selected), (fixture, fixture_ids)):
-        page_payload = served_page_data(payload)  # the page numbers a source's quotes within its own data
-        for touch in (False, True):
-            page = browser.new_page(viewport={"width": 390 if touch else 1440, "height": 1000}, has_touch=touch, is_mobile=touch)
-            try:
-                if payload is fixture:
-                    page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
-                hydrated(page, base_url)
-                if payload is fixture:
-                    errors.extend(check_claim_cards(page.content(), fixture))
-                else:
-                    spans = multiline_quotes(data)
-                    if not spans:
-                        errors.append('no multiline quotation or anchor to check')
-                    errors.extend(page.evaluate(QUOTE_BREAKS_JS, spans))
-                for jid in ids:
-                    card = page.locator(f"#c-{jid.lower()}")
-                    card.evaluate("n => { if (n.tagName === 'DETAILS') n.open = true; n.querySelectorAll('details.more').forEach(d => d.open = true); }")
-                    from summaries import finding_lead
-
-                    jurisdiction = next(j for j in payload["jurisdictions"] if j["id"] == jid)
-                    lead = finding_lead(jurisdiction) if jurisdiction["status"] == "none_identified" else None
-                    if lead:
-                        bound = claim_bindings(page_payload, lead["id"])
-                        original = bound[0][2] if len(bound) == 1 else None  # text has exactly one binding
-                        quote = card.locator(f'.claim[data-claim-id="{lead["id"]}"] > .claim-text .quote-text')
-                        if original and original.get("gloss") and (quote.count() != 1 or quote.get_attribute("aria-description") is not None or quote.get_attribute("tabindex") is not None):
-                            errors.append(f"{jid}: saved lead's quote must be its translation alone (summary text)")
-                    for fold in card.locator("details.quote").all():
-                        identity = fold.get_attribute("data-quote-claim")
-                        expected = claim_bindings(page_payload, identity)
-                        if fold.locator(".quote-body").count():
-                            errors.append(f"{identity}: quote loaded before opening")
-                        fold.locator("summary").tap() if touch else fold.locator("summary").click()
-                        fold.locator(".quote-body").wait_for(state="attached")
-                        blocks = fold.locator(".quote-excerpt")
-                        if blocks.count() != len(expected) or not expected:
-                            errors.append(f"{identity}: excerpt count {blocks.count()}, expected {len(expected)}")
-                        for source, ei, excerpt in expected:
-                            block = fold.locator(f'.quote-excerpt[data-source-id="{source["id"]}"][data-excerpt-index="{ei}"]')
-                            if block.count() != 1:
-                                errors.append(f"{identity}: missing bound excerpt {source['id']}/{ei}")
-                                continue
-                            spans, anchors = quoted_spans(page_payload, source, ei, excerpt)
-                            shown = block.locator(".quote-text").all_text_contents()
-                            # The quote block is bare (its rule marks it); its anchor lines quote in curly marks (owner, 16 Dec 2026).
-                            marks = [("", "")] + [("\u201c", "\u201d")] * (len(spans) - 1)
-                            if shown != [o + (span.get("gloss") or span["text"]) + c for span, (o, c) in zip(spans, marks)]:
-                                errors.append(f"{identity}: quote or anchor text differs")
-                            failed = (excerpt.get("reread") or {}).get("state") in {"blocked_or_failed", "source_gone", "quote_gone"}
-                            if block.locator(".quote-anchor").count() != len(spans) - 1 or bool(block.locator(".reread").count()) != failed:
-                                errors.append(f"{identity}: missing anchors, or a quote's re-read line where it has no failed state (or none where it has)")
-                            if not block.locator(".quote-anchor").evaluate_all("nodes => nodes.every(n => n.firstChild.nodeType === Node.TEXT_NODE && n.firstChild.textContent.trim())"):
-                                errors.append(f"{identity}: anchor kind label is missing")
-                            for line, anchor in zip(block.locator(".quote-anchor").all(), anchors):
-                                if "source_id" in anchor:
-                                    named = next(s for s in payload["sources"] if s["id"] == anchor["source_id"])
-                                    # Naming, detail layer: the English title, then the original muted
-                                    want_title = named["title_en"] + " " + named["title"] if named.get("title_en") else named["title"]
-                                    if not " ".join(line.inner_text().split()).endswith(" (" + " ".join(want_title.split()) + ")"):
-                                        errors.append(f"{identity}: other-copy anchor source title is missing")
-                                    if anchor.get("gloss") and (anchor.get("language") or named.get("language") or "") and LANGUAGE_NAMES.get(anchor.get("language") or named["language"], anchor.get("language") or named["language"]) not in (fold.locator("summary").get_attribute('aria-label') or ''):
-                                        errors.append(f"{identity}: other-copy anchor language is missing from the Quote label")
-                            for node, span, (o, c) in zip(block.locator(".quote-text").all(), spans, marks):
-                                after = node.evaluate("n => { const o = n.nextElementSibling; return o && o.matches('.quote-original') ? o.textContent : null; }")
-                                if not span.get("gloss") and after is not None:
-                                    errors.append(f"{identity}: English original gained a translation line")
-                                if span.get("gloss") and after != o + span["text"] + c:
-                                    errors.append(f"{identity}: original differs from the bound span")
-                        fold.evaluate("n => n.open = false")
-                        fold.locator("summary").tap() if touch else fold.locator("summary").click()
-                        if fold.locator(".quote-body").count() != 1:
-                            errors.append(f"{identity}: quote duplicated on reopening")
-                    # The saved lead has no marker; each loaded fold names all its translated languages once.
-                    errors.extend(f"{jid}: {e}" for e in check_quote_translations(BeautifulSoup(card.inner_html(), "html.parser")))
-            finally:
-                page.close()
-    return errors
 
 
 def click_control_text(page, control) -> None:
@@ -14027,17 +12588,17 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     )
     lap("load")
     if anchor:
-        for error in check_claim_quotes(browser, base_url, data):
-            require(False, "claim quotes: " + error)
-        lap("claim quotes")
+        spans = multiline_quotes(data)
+        require(bool(spans), "no multiline quotation or anchor to check")
+        for error in page.evaluate(QUOTE_BREAKS_JS, spans):
+            require(False, "quote breaks: " + error)
+        lap("quote breaks")
     for error in check_hit_targets(page):
         require(False, error)
     for check in (
         check_baselines_and_rhythm,
         check_citations,
         check_design_roles,
-        check_source_footers,
-        check_card_grid,
         check_external_markers,
         check_status_contrast,
         check_status_states,
@@ -14086,18 +12647,6 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         require(False, error)
     lap("funding bars, access, archive, names")
     require(
-        page.locator(".cards").evaluate_all(
-            """(grids, statuses) => grids.every(grid => {
-          const group = grid.closest('.statusgroup');
-          if (grid.closest('.eu-level')) return true;
-          return group && group.querySelector(':scope > h3 .st-' + group.dataset.status)
-            && [...grid.querySelectorAll('.card')].every(card => statuses[card.dataset.j] === group.dataset.status);
-        })""",
-            {j["id"]: j["status"] for j in data["jurisdictions"]},
-        ),
-        "card columns mix statuses or lack a status heading",
-    )
-    require(
         page.evaluate(
             "document.documentElement.scrollWidth <= innerWidth + 1"
         ),
@@ -14110,7 +12659,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         ),
         "a native title tooltip survives rendering",
     )
-    # State names carry no tip: the link leads to the card, which shows the finding (Tooltip cues, owner, 4 Dec 2026).
+    # State names carry no tip: the link leads to its page, which shows the finding (Tooltip cues, owner, 4 Dec 2026).
     page.locator("#world-status").select_option("")
     require(
         page.evaluate("() => [...document.querySelectorAll('#world-rows td:first-child :is(a, strong, span)')].every(n => !n.dataset.tip && !n.getAttribute('aria-description') && !n.title)"),
@@ -14298,12 +12847,12 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         == "location",
         "Data group is not active at page bottom",
     )
-    page.locator('.secnav a[href="#europe"]').evaluate(
+    page.locator('.secnav a[href="#world"]').evaluate(
         "e => e.click()"
     )
-    settle(page, "document.querySelector('.secnav a[href=\"#europe\"]').getAttribute('aria-current') === 'location'")
+    settle(page, "document.querySelector('.secnav a[href=\"#world\"]').getAttribute('aria-current') === 'location'")
     require(
-        page.locator('.secnav a[href="#europe"]').get_attribute(
+        page.locator('.secnav a[href="#world"]').get_attribute(
             "aria-current"
         )
         == "location",
@@ -14314,7 +12863,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     for error in check_design_roles(page):
         require(False, error)
 
-    # At this scroll position the first card citations can be hit-tested.
+    # At this scroll position the citations in view can be hit-tested.
     for error in check_citations(page):
         require(False, error)
 
@@ -14332,36 +12881,6 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     )
 
     lap("design roles, citations, glue")
-    # Expanded lists stay in the shared footer track.
-    for grid in page.locator(".cards:not(.minis)").all():
-        paired = grid.locator(".card-row:has(> .card:nth-child(2))")
-        row = paired.first if paired.count() else grid.locator(".card-row").first
-        snapshot = "e => ({tops: [...e.querySelectorAll('.top, .row')].map(n => n.getBoundingClientRect().top + scrollY), bottom: e.getBoundingClientRect().bottom + scrollY})"
-        before = row.evaluate(snapshot)
-        fold = row.locator("details.srcs").first
-        fold.evaluate("e => e.open = true")
-        after = row.evaluate(snapshot)
-        require(
-            len(before["tops"]) == len(after["tops"])
-            and all(
-                abs(a - b) < 1
-                for a, b in zip(before["tops"], after["tops"])
-            ),
-            "opening Sources moves comparison fields",
-        )
-        require(
-            after["bottom"] > before["bottom"],
-            "Sources does not grow its comparison row",
-        )
-        require(
-            fold.evaluate(
-                "e => e.querySelector('ol').getBoundingClientRect().bottom <= e.closest('.card-row').getBoundingClientRect().bottom + 1"
-            ),
-            "Sources overflows the shared footer track",
-        )
-        for error in check_card_grid(page):
-            require(False, "expanded comparison row: " + error)
-        fold.evaluate("e => e.open = false")
     fund_openers = page.locator('.fund-list[data-kind="budget"] button[data-institute]').all()
     require(bool(fund_openers), 'no Funding record controls to exercise')
     for opener in fund_openers:
@@ -14371,7 +12890,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         require(opener.evaluate(ROW_NAME_CLEAR_JS), 'the open Funding row covers the link of its state name')
         page.locator('.fund-row[aria-expanded=true], .fund-detail[open]:not(.fund-item > *) > summary').first.evaluate('n=>n.click()')
 
-    lap("expanded sources")
+    lap("funding records")
     # Production bindings: filters, column preference, CSV, glossary, downloads.
     # Search, the Download menu by keyboard, the filtered CSV, Show all and the region filter do not depend on width or theme: once, at 1440 light. Each popover's place in the viewport is checked per width below (toolbar menus).
     if anchor:
@@ -14636,7 +13155,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         "descriptive disclosure text is not selectable",
     )
     # The expanded content's geometry, text placement and keyboard order do not depend on the theme: in light only
-    # (3 widths). Its colours (design roles, swatches, source footers, external markers, controls) are checked in both themes.
+    # (3 widths). Its colours (design roles, swatches, external markers, controls) are checked in both themes.
     if theme == "light":
         for error in check_wrapped_rows(page):
             require(False, "expanded wrapped rows: " + error)
@@ -14647,8 +13166,6 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     for check in (
         *((check_baselines_and_rhythm, check_citations) if theme == "light" else ()),
         check_design_roles,
-        check_source_footers,  # compares each footer's colour with the theme's --muted, so in both themes
-        *((check_card_grid,) if theme == "light" else ()),
         check_external_markers,
         check_text_contrast,  # every text against its real background, every fold open
     ):
@@ -14943,7 +13460,7 @@ def shared_links(browser, base_url: str, dist: Path) -> list[str]:
         errors.append(f"reduced motion: after a jump to Data the focused heading is {got} (expected #data with the tint and no fade)")
     page.emulate_media(reduced_motion="no-preference")
     set_theme(page, "light")
-    for target in ("c-fr", "world", "funding", "method", "changes"):
+    for target in ("world", "funding", "method", "changes"):
         hydrated(page, base_url + "#" + target)
         page.wait_for_selector("#world-rows tr")
         page.evaluate("document.fonts.ready")
@@ -15334,7 +13851,6 @@ const textRects = (root, exclude = '') => {
 
 # These controls deliberately span more than their text. Keep the exceptions narrow and explained.
 CLICK_WIDTH_ALLOW = {
-    '.card.mini > summary': 'Europe mini cards use the whole finding row as their disclosure control.',
     '.fund-detail[open] > summary': 'A record opened under a names line uses its summary as a full-width sticky identity and toggle.',
     'th[data-k] > button': 'Sortable table headers use the full cell as their target.',
     '#changes > summary': 'Version history fills the row so its label and latest version can truncate.',
@@ -15387,7 +13903,7 @@ def check_clickable_widths(browser, base_url: str) -> list[str]:
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
     hydrated(page, base_url)
     page.evaluate("document.fonts.ready")
-    page.add_style_tag(content='.offscreen, .card-row, .fund-item { content-visibility: visible !important; }')
+    page.add_style_tag(content='.offscreen, .fund-item { content-visibility: visible !important; }')
     errors = []
     for width in (1000, 1440, 1920):
         page.set_viewport_size({"width": width, "height": 1000})
@@ -15462,7 +13978,7 @@ const checkEntry = (item, q, key, preview, panelOrder, only) => {
   const parts = [...item?.querySelectorAll(':scope > .meta-item') || []].map(n => n.firstElementChild);
   need(JSON.stringify(parts.map(n => n?.className)) === JSON.stringify([sentence?.className]) && !item?.querySelector('.fn-entry-date'), key + ': entry must read its cited sentence, with its date as the line\'s key');
   const links = [...cites?.querySelectorAll('a.cn') || []], institute = item?.closest('[data-institute]')?.dataset.institute;
-  // The card's Sources order; a source the card does not cite takes the next number within this opened function,
+  // The record's source order; a source it does not list takes the next number within this opened function,
   // as citations() numbers it (panelOrder carries those additions from one entry to the next).
   const order = panelOrder || [...(orders[data.institutes.find(i => i.id === institute)?.jurisdiction_id] || [])];
   const ids = [...new Set(q.claim.citations?.text || [])].filter(id => data.sources.some(s => s.id === id));
@@ -15470,7 +13986,7 @@ const checkEntry = (item, q, key, preview, panelOrder, only) => {
   const cited = order.filter(id => ids.includes(id)).map(id => data.sources.find(s => s.id === id));
   need(JSON.stringify(links.map(a => a.href)) === JSON.stringify(cited.map(s => new URL(sourceHref(s), document.baseURI).href)) && links.every((a, n) =>
        a.target === '_blank' && a.dataset.sourceId === cited[n].id && a.textContent === String(order.indexOf(cited[n].id) + 1) &&
-       a.getAttribute('aria-label')?.replace(/, opens in a new tab$/, '') === 'Source ' + a.textContent + ': ' + (cited[n].title_en || cited[n].title)), key + ': citation marks/links/names/card order differ');
+       a.getAttribute('aria-label')?.replace(/, opens in a new tab$/, '') === 'Source ' + a.textContent + ': ' + (cited[n].title_en || cited[n].title)), key + ': citation marks/links/names/order differ');
   need(links.length === new Set(ids).size && cites && citationGroupErrors(cites).length === 0 && cites?.parentElement.matches('.cite-glue') &&
        cites === cites?.parentElement.lastChild && sentence?.textContent.endsWith(cites.textContent) && !item?.querySelector('.fn-sources, a.standalone'), key + ': citations must end the sentence in a glued, comma-tight group without publisher links');
   const fold = item?.querySelector(':scope > details.quote'), summary = fold?.querySelector(':scope > summary');
@@ -15720,7 +14236,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
     finally:
         page.emulate_media(forced_colors="none")
     payload = {"data": data, "quotes": function_quotes(data), "names": FN_NAMES, "model": function_phone_model(data), "groupLabels": FN_GROUP_LABELS,
-               "orders": card_source_orders(BeautifulSoup(page.content(), "html.parser"), data)}
+               "orders": source_orders(data)}
     for width in widths:
         page.set_viewport_size({"width": width, "height": 1000})
         page.wait_for_selector('.fn-phone')
@@ -16061,7 +14577,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
     passes = [(interaction_pass, (dist, data, screenshots, width, theme)) for width, theme in ((1440, "light"), (1440, "dark"), (1000, "light"), (390, "light"))]
     return [
         ("hydration", hydration_paint, ()),
-        ("hydration", hydration_edges, (dist,)),
+        ("hydration", hydration_edges, ()),
         ("hydration", check_mixed_release, ()),
         ("origins", check_origins, (dist,)),
         ("origins", check_first_load, ()),
@@ -16110,8 +14626,6 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_fold_gaps, (data,)),
         ("interactions", check_column_edges, (data,)),
         ("interactions", check_format_edges, (data,)),
-        ("interactions", check_card_grid_edges, (data,)),
-        ("interactions", check_saved_card_heads, ()),
     ]
 
 
@@ -16503,7 +15017,6 @@ JOB_COST = {
     "interactions/check_access_edges": 26.0,
     "interactions/check_access_fixes": 18.6,
     "interactions/check_anchor_aliases": 23.7,
-    "interactions/check_card_grid_edges": 9.2,
     "interactions/check_clickable_widths": 16.6,
     "interactions/check_content_grid": 29.2,
     "interactions/check_development_edges": 33.3,
@@ -16515,7 +15028,6 @@ JOB_COST = {
     "interactions/check_map_highlights": 30.0,  # Estimate: every state's hover and selection in six views at two widths (about 20 s locally).
     "interactions/check_published_amount_fallback": 4.6,
     "interactions/check_recovery_page": 4.8,
-    "interactions/check_saved_card_heads": 23.6,
     "interactions/check_text_measure": 10.3,
     "interactions/check_theme_default": 19.0,
     "interactions/check_theme_parity": 5.2,
@@ -16893,7 +15405,7 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     dataset version and the file's hash; and the page script reads none of the fields the build leaves out
     (display.PAGE_DATA_DROPPED, the one list of them)."""
     import hashlib
-    from display import BODY_FIELDS, PAGE_DATA_DROPPED, draws_bodies, page_data
+    from display import BODY_FIELDS, PAGE_DATA_DROPPED, page_data
 
     errors = []
     path = dist / "data/page.json"
@@ -16924,23 +15436,17 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     package = (dist / "data/datapackage.json").read_text(encoding="utf-8")
     if len(meta) == 1 and meta[0].get("data-package") != f"data/datapackage.json?v={data['dataset']['version']}-{hashlib.sha256(package.encode('utf-8')).hexdigest()[:10]}":
         errors.append(f"index.html: the data package URL {meta[0].get('data-package')!r} is not versioned by its content")
-    # A card lists fewer sources than the record has only where the state's own page lists the rest, and it says how many.
+    # The main page's data leaves a source out only where the state's own page lists it.
     if page.get("source_counts") != (totals := {"all": len(data["sources"]), "primary": sum(s.get("type") == "primary" for s in data["sources"])}):
         errors.append(f"data/page.json: source_counts is {page.get('source_counts')}, expected {totals}")
     links = {name: {r["id"]: set(r["display"]["source_links"]) for r in [*file["jurisdictions"], *file["institutes"]]} for name, file in (("full", data), ("page", page))}
     for j in page["jurisdictions"]:
         full, shown = (links[name][j["id"]] | links[name].get(j.get("institute_id"), set()) for name in ("full", "page"))
         left = full - shown
-        if j.get("more_sources", 0) != len(left):
-            errors.append(f"data/page.json: {j['id']} says {j.get('more_sources', 0)} more sources, expected {len(left)}")
         path = dist / j["page_path"]
         listed = {li["data-source-id"] for li in BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser").select("#sources li[data-source-id]")} if left and path.is_file() else set()
         if missing := sorted(left - listed):
             errors.append(f"{j['page_path']}: does not list {', '.join(missing)}, which the main page's data leaves to it")
-        link = soup.select_one(f'.card[data-j="{j["id"]}"] details.srcs > a.source-more')
-        want = f"{len(left)} more source{'' if len(left) == 1 else 's'} on the {j['name']} page" if left and j["card"] and page["state_pages_listed"] else None
-        if (link.get_text() if link else None) != want or link and link.get("href") != j["page_path"] + "#sources":
-            errors.append(f"index.html: {j['id']}'s card must end its sources with {want!r}")
     # The fields only the state pages draw: out of the main page's data, in every record's full download (the API record file).
     from agent_files import api_root
 
@@ -16951,8 +15457,7 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
             linked = [f"{f} {b}" for f in BODY_FIELDS for b in only["bodies"] if f'"{b}":' in json.dumps(shown.get(record["id"], {}).get(f))]
             if linked:
                 errors.append(f"data/page.json: {kind} {record['id']} carries {', '.join(linked)}, which only the state pages draw")
-            names = (*only[kind], *(only["without_card"] if kind == "jurisdictions" and not has_card(record) else ()),
-                     *(only["without_bodies"] if kind == "jurisdictions" and not draws_bodies(record) else ()))
+            names = only[kind]
             fields = [f for f in names if f in record] + [f"timeline {e['id']} {f}" for e in record.get("timeline", []) for f in only["timeline"] if f in e]
             if not fields:
                 continue
@@ -16980,7 +15485,7 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
 def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]:
     """The state pages' entry points, in both states of agent_files.STATE_PAGES_LISTED (owner, 14 Dec 2026). Unlisted:
     no link on the main page or the Method page leads to a state page, the sitemap names none, every state page is
-    marked noindex, and the downloads and the API give no page address. Listed: every card and
+    marked noindex, and the downloads and the API give no page address. Listed:
     every table row links to its state's page, the sitemap names every page, none is marked noindex and every jurisdiction
     carries its page address."""
     errors = []
@@ -16994,9 +15499,7 @@ def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]
     if public:
         for j in data["jurisdictions"]:
             code = j["id"].lower()
-            card, row = index.select_one(f'.card[data-j="{j["id"]}"]'), index.select_one(f'table.world tbody tr[data-j="{j["id"]}"]')
-            if card is not None and not [a for a in card.select(":scope > .top > .name > a, :scope > .card-page > a") if a.get("href") == state_page(j["id"])]:
-                errors.append(f"{j['id']}: its card has no link to its state page")
+            row = index.select_one(f'table.world tbody tr[data-j="{j["id"]}"]')
             if row is None or not row.select_one(f'td a[href="{state_page(j["id"])}"]'):
                 errors.append(f"{j['id']}: its table row has no link to state/{code}.html")
     else:
@@ -17167,30 +15670,6 @@ def finding_section_repeats(soup) -> list[str]:
               for entry in soup.select("main .setup-steps .step-body > .running-text:not(.development-text), main :is(#news, .setup-steps) .development-text, main #outputs .publication-title")
               if said & sentences(entry)]
     return faults[:3]
-
-
-def card_gaps(card) -> list[str]:
-    """The labels of a card's rows that read Not published and nothing else, in the card's order."""
-    gaps = []
-    for row in card.select(":scope > .row:has(> .k):has(> .v)") if card else []:
-        value = row.select_one(":scope > .v")
-        if [node for node in value.children if str(node).strip()] == value.select(":scope > .missing:not(.na)") != []:
-            gaps.append(row.select_one(":scope > .k").get_text())
-    return gaps
-
-
-def key_gap_faults(soup, card) -> list[str]:
-    """State pages (owner, 18 Dec 2026): the facts the state's card reads as Not published share the key facts' last row, in the
-    card's order and labels; there is no such row without one, and no key fact reads Not published in a row of its own."""
-    want, rows = card_gaps(card), soup.select(".state-head .state-key > .row:has(> .k):has(> .v)")
-    named = [row for row in rows if row.select_one(":scope > .k").get_text() == "Not published"]
-    got = named[0].select_one(":scope > .v").get_text().split("; ") if named else []
-    faults = [] if got == want and len(named) <= 1 else [f"the head's Not published row names {got}, the state's card {want}"]
-    if named and rows[-1] is not named[0]:
-        faults.append("the Not published row is not the key facts' last")
-    if alone := [row.select_one(":scope > .k").get_text() for row in rows if row.select_one(":scope > .v").get_text().strip() == "Not published"]:
-        faults.append(f"key facts with a Not published row of their own: {alone}")
-    return faults
 
 
 def shared_credit_faults(soup, listed: list[dict], own: str) -> list[str]:
@@ -17536,7 +16015,7 @@ def function_note_faults(soup, record: dict, institute: dict | None, office: dic
 # or table sits in a quiet-links container (plain at rest); a link inside a sentence does not (underlined at rest); every link
 # that leaves the site carries the arrow and no internal link does. Footnotes, glossary terms and controls (navigation, the
 # wordmark, download and menu entries, the palette, the popover) keep their own documented forms.
-LINK_SKIP = ".cn, .cite-group a, a.g, a:has(> abbr.g:only-child), nav a, .secnav a, .group-nav a, .state-nav a, .wordmark, .ico, .btn, .dlist a, #palette a, .linkbtn, .state-dl, .section-dl, .popover a"
+LINK_SKIP = ".cn, .cite-group a, a.g, a:has(> abbr.g:only-child), nav a, .secnav a, .group-nav a, .state-nav a, .wordmark, .ico, .btn, .dlist a, #palette a, .linkbtn, .section-dl, .popover a"
 LINK_SENTENCE = "p:not(.publication-title), blockquote, .running-text, .development-text:not(.publication-title), .claim-text, .quote-text, .quote-original, .value-line"
 
 
@@ -18264,8 +16743,6 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
                 problem(f"the {key} row's value opens with its label again: {value[:60]!r}")
         for fault in terms_marked_once(soup, data, STATE_TERM_SCOPES) + names_kept_whole(soup, data)[:5]:
             problem(fault)
-        for fault in key_gap_faults(soup, index.select_one(f'article.card[data-j="{record["id"]}"]')):
-            problem(fault)
         if institute := next((i for i in data.get("institutes", []) if i.get("jurisdiction_id") == record["id"] and i["id"] in display_names), None):
             credited = [row for row in publications if row["institute_id"] == institute["id"]]
             for fault in shared_credit_faults(soup, credited, display_names[institute["id"]]) + publications_faults(soup, credited, institute, whole):
@@ -18407,11 +16884,10 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if len(soup.find_all(id=f"c-{code}")) != 1:
             problem(f"expected one #c-{code} record")
         links = soup.select("main .state-actions > a")
-        listed_index = ["All states"] if state_pages_listed() else []  # listed, each page links to the pages' index (hub, 17 Dec 2026)
-        if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", "Main page", "Compare the institutes", *listed_index, "Full method"]:
-            problem(f"link line must contain download, Suggest a correction, Main page, Compare the institutes, {'All states, ' if listed_index else ''}Full method in order")
-        elif listed_index and target(links[4].get("href")) != dist / state_index():
-            problem("the All states link must lead to the index of the state pages")
+        if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", "Main page", "Compare the institutes", "All states", "Full method"]:
+            problem("link line must contain download, Suggest a correction, Main page, Compare the institutes, All states, Full method in order")
+        elif target(links[4].get("href")) != dist / "index.html" or urlsplit(links[4].get("href")).fragment != "world":
+            problem("the All states link must lead to the table of all states")
         else:
             if not links[0].has_attr("download") or target(links[-1].get("href")) != dist / "method.html":
                 problem("link line must download the record and link to the full method")
@@ -18600,7 +17076,7 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
             return write_shard(chrome, dist, data, shard, results, jobs, quarantine)
         skip_static = skip_static or merge_only
         html, base_url = ("", None) if skip_static else render(chrome, dist)
-        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_finding_repeats(html, data) + check_parliament_steps(html, data) + check_launch_assets(dist) + check_publications_page(dist, data) + check_state_pages(dist, data) + check_state_records(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
+        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_parliament_steps(html, data) + check_launch_assets(dist) + check_publications_page(dist, data) + check_state_pages(dist, data) + check_state_records(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data)
         if not errors and not static_only:
             errors.extend(check_merged(dist, data, merge, timings) if merge else check_browser(chrome, dist, data, screenshots, jobs, timings, only, quarantine, job_limit(deadline)))
     except JobsNotRun:

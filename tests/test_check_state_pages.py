@@ -42,11 +42,9 @@ def built_state(tmp_path):
     def relative(asset):
         return posixpath.relpath(asset, Path(name).parent.as_posix())
 
-    if listed:  # the pages' index, which each page's foot links to while listed
-        (tmp_path / agent_files.state_index()).write_text("fixture", encoding="utf-8")
     (path.parent / "palette.json").write_text(json.dumps({"labels": {}, "sections": [["Section", anchor, ""] for anchor in SECTIONS], "states": [
         {"id": "GB", "name": "United Kingdom", "status": "established", "where": "Europe", "path": name, "others": []}],
-        "pages": [["Page", target, ""] for target in ("publications.html", "method.html", "index.html#world", "publications.xml", "feed.xml", *([agent_files.state_index()] if listed else []))],
+        "pages": [["Page", target, ""] for target in ("publications.html", "method.html", "index.html#world", "publications.xml", "feed.xml")],
         "works": [], "rules": [], "downloads": [["Staff", "data/staff.csv"]]}), encoding="utf-8")
     (tmp_path / "data").mkdir(exist_ok=True)
     (tmp_path / "data/datapackage.json").write_text('{"resources": [{"name": "staff", "path": "staff.csv"}]}', encoding="utf-8")
@@ -71,7 +69,7 @@ def built_state(tmp_path):
       <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456"><span class="ext-tail">DOI</span></a></p>
       <p class="state-actions"><a href="{api}" download data-command="record-json">Download this record (JSON)</a>
       <a href="mailto:editor@example.org" data-command="correction">Suggest a correction</a>
-      <a href="{back}" data-command="back">Main page</a><a href="{back}#functions">Compare the institutes</a>{'<a href="index.html">All states</a>' if listed else ''}<a href="{relative("method.html")}" data-command="method">Full method</a></p></section>
+      <a href="{back}" data-command="back">Main page</a><a href="{back}#functions">Compare the institutes</a>{'<a href="' + back + '#world">All states</a>' if listed else ''}<a href="{relative("method.html")}" data-command="method">Full method</a></p></section>
       </div></main><footer><div class="foot-id">{SAVED_WORDMARK}<div id="foot"><p>Code: MIT</p></div></div></footer>
       <dialog class="palette" id="palette" data-root="{relative("index.html")[:-len("index.html")]}" data-states="palette.json?v=1"><input id="palette-q"><div id="palette-list"></div></dialog></body></html>''', encoding="utf-8")
     return tmp_path, data, path
@@ -184,9 +182,6 @@ def test_a_finding_never_repeats_the_status_above_it(built_state):
     record = data["jurisdictions"][0]
     row = '<div class="row"><div class="k">Finding</div><div class="v">{}</div></div>'
     said = check_page.STATUS_LABELS[record["status"]]
-    card = '<article id="c-gb">' + row.format(said + " 1 June 2026: Cabinet confirms an exploration.") + "</article>"
-    assert check_page.check_finding_repeats(card, data) == [f"GB: the finding repeats the status above it: '{said} 1 June 2026: Cabinet confirms an exploration.'"]
-    assert check_page.check_finding_repeats(card.replace(said + " 1 June 2026: ", ""), data) == []
     none = dict(record, status="none_identified")
 
     def opened(text):
@@ -234,14 +229,13 @@ def test_a_status_note_is_drawn_wherever_it_is_set(built_state):
     path.write_text(again, encoding="utf-8")
     assert any("nowhere else" in e for e in check_page.check_state_pages(dist, data))
     path.write_text(again.replace(drawn + "<main", "<main"), encoding="utf-8")
-    card = f'<article id="c-gb"><div class="row"><div class="k">Status</div><div class="v">Established</div>{drawn}</div></article>'
-    assert check_page.check_status_notes(card, data) == []
-    assert check_page.check_status_notes(card.replace(drawn, ""), data) == ["GB: the card must show the record's status note once, under the status"]
-    assert check_page.check_status_notes(card.replace('data-source-id="one"', 'data-source-id="other"'), data) == ["GB: the card must cite the status note's own sources (['one'])"]
+    path.write_text(path.read_text(encoding="utf-8").replace('data-source-id="one"', 'data-source-id="other"'), encoding="utf-8")
+    assert any("must cite the status note's own sources (['one'])" in e for e in check_page.check_state_pages(dist, data))
     data["jurisdictions"][0]["status_note"] = " ".join(["word"] * 31)
-    assert any("over the limit" in e for e in check_page.check_status_notes(card.replace(note, data["jurisdictions"][0]["status_note"]), data))
+    long = again.replace(drawn + "<main", "<main").replace(note, data["jurisdictions"][0]["status_note"])
+    path.write_text(long, encoding="utf-8")
+    assert any("over the limit" in e for e in check_page.check_state_pages(dist, data))
     del data["jurisdictions"][0]["status_note"]
-    assert check_page.check_status_notes(card, data) == ["GB: the card shows a status note the record does not have"]
     assert any("status note the record does not have" in e for e in check_page.check_state_pages(dist, data))
     path.write_text(again.replace(drawn + '<div class="state-key">', '<div class="state-key">'), encoding="utf-8")  # only the stray one is left
     assert any("nowhere else" in e for e in check_page.check_state_pages(dist, data))
@@ -320,10 +314,9 @@ def test_state_page_entry_points_follow_the_listing_flag(tmp_path, public):
         (root / "state").mkdir(parents=True)
         (root / "data").mkdir()
         (root / "api/v2").mkdir(parents=True)
-        card = '<article class="card" data-j="GB"><div class="top">' + ('<h4 class="name"><a href="state/gb.html">United Kingdom</a></h4>' if listed else '<h4 class="name">United Kingdom</h4>') + "</div></article>"
         names = "".join(f'<tr data-j="{j["id"]}"><td>' + (f'<a href="{agent_files.state_page(j["id"])}">{j["name"]}</a>' if listed else f'<strong>{j["name"]}</strong>') + "</td></tr>" for j in data["jurisdictions"])
         row = f'<table class="world"><tbody id="world-rows">{names}</tbody></table>'
-        (root / "index.html").write_text(f"<body>{card}{row}</body>", encoding="utf-8")
+        (root / "index.html").write_text(f"<body>{row}</body>", encoding="utf-8")
         (root / "method.html").write_text("<body></body>", encoding="utf-8")
         pages = [agent_files.PUBLIC_URL + agent_files.state_page(j["id"]) for j in data["jurisdictions"]]
         (root / "sitemap.xml").write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{p}</loc></url>" for p in pages if listed) + "</urlset>", encoding="utf-8")
@@ -342,7 +335,7 @@ def test_state_page_entry_points_follow_the_listing_flag(tmp_path, public):
         (tmp_path / "unlisted/method.html").write_text('<body><a href="https://example.org/state/gb.html">elsewhere</a></body>', encoding="utf-8")
         assert check_page.state_page_listing_errors(tmp_path / "unlisted", data, False) == []
     wrong = "\n".join(check_page.state_page_listing_errors(site(not public), data, public))
-    for part in ("sitemap.xml", "noindex", "data/aisi.json", "api/v2/jurisdictions.json", "index.html" if not public else "its card has no link", *(["its table row"] if public else [])):
+    for part in ("sitemap.xml", "noindex", "data/aisi.json", "api/v2/jurisdictions.json", "index.html" if not public else "its table row"):
         assert part in wrong
 
 
@@ -351,8 +344,8 @@ def test_sitemap_names_state_pages_only_when_listed(monkeypatch, public):
     monkeypatch.setattr(agent_files, "STATE_PAGES_LISTED", public)
     sitemap = agent_files.sitemap_xml({"dataset": {"as_of": "2026-12-14"}}, ["index.html", "method.html", "state/gb.html", "state/index.html", "state/palette.json"])
     assert (agent_files.PUBLIC_URL + "state/gb.html" in sitemap) is public
-    # The index of the state pages is listed and unlisted with them, under its folder's address.
-    assert (f"<loc>{agent_files.PUBLIC_URL}state/</loc>" in sitemap) is public
+    # The pages' former index forwards to the tracker page, so no search engine is sent to it.
+    assert f"<loc>{agent_files.PUBLIC_URL}state/</loc>" not in sitemap
     assert all(agent_files.is_state_page(path) for path in ("state/index.html", "state/", "state", "state/gb.html"))
     assert not any(agent_files.is_state_page(path) for path in ("", "index.html", "method.html", "state/palette.json", "api/v1/"))
     assert agent_files.PUBLIC_URL + "method.html" in sitemap

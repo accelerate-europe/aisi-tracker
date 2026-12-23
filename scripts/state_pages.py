@@ -1,4 +1,4 @@
-"""Static state pages around the cards drawn by the tracker's own renderer."""
+"""Static state pages around the records drawn by the tracker's own renderer."""
 
 import argparse
 import hashlib
@@ -24,14 +24,12 @@ else:
     from summaries import long_date
 
 INDEX = state_index()
-ALL_STATES = "All states"  # the foot link to the index of the state pages
+ALL_STATES = "All states"  # the foot link to the tracker page's table of every state
+STATES_TABLE = "index.html#world"
 MAIN_PAGE = "Main page"  # the foot link back; it and the bar's title lead to the top of the tracker's page (owner, 22 Dec 2026)
 COMPARE = "Compare the institutes"  # in the bar and at the foot: the first comparison on the tracker's page
-EU_LEVEL = "EU level"  # the tracker page's heading for the EU's own row
-
-
 def version_line(dataset: dict) -> str:
-    """The version, with the build on a development build, and the data date, as the state index and pages give them."""
+    """The version, with the build on a development build, and the data date, as every page gives them."""
     stamp, version, as_of = build_stamp(dataset["version"]), dataset["version"], long_date(dataset["as_of"])
     return f"Version {version}, {stamp}; data as of {as_of}." if stamp else f"Version {version}, data as of {as_of}."
 
@@ -44,8 +42,8 @@ SCRIPT = posixpath.join(posixpath.dirname(STATE_PAGE), "state.js")
 PALETTE = posixpath.join(posixpath.dirname(STATE_PAGE), "palette.json")  # the palette's states and the tracker page's sections, fetched when it first opens
 SHARED_SCRIPT = ("  // shared-script:start\n", "  // shared-script:end\n")  # the marks in site/index.html's script
 DEPTH = "../" * STATE_PAGE.count("/")
-# GB and DE have an institute card (established, and below it), PL is European with None identified and a closest body,
-# GH is outside Europe with no tracker card.
+# GB and DE have an institute (established, and below it), PL is European with None identified and a closest body,
+# GH is outside Europe.
 STATE_SAMPLE = ("GB", "DE", "PL", "GH")
 
 STATE_STYLE = """
@@ -176,7 +174,7 @@ STATE_STYLE = """
 .state-page .state-section { display: block; border-top: var(--rule) solid var(--line); padding-top: var(--sp-5); margin: var(--sp-6) 0 0; scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
 .state-page .state-nav + .state-section { border-top: 0; margin-top: 0; padding-top: var(--sp-2); }
 .state-page .state-section > h2 { font: var(--type-label); font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem); margin: 0 0 var(--sp-4); }
-.state-page :is(.state-rest, .state-bodies, .state-why, .state-sources, .cite) { max-width: var(--text-edge); } /* cards and lists end at the one edge too (item 15c) */
+.state-page :is(.state-rest, .state-bodies, .state-why, .state-sources, .cite) { max-width: var(--text-edge); } /* boxes and lists end at the one edge too (item 15c) */
 .state-page .state-sources > ol { margin-top: 0; }
 .state-page .state-sources > details { margin-top: var(--sp-3); }
 .state-page .state-checkline { color: var(--muted); margin: var(--sp-2) 0 0; }
@@ -185,8 +183,6 @@ STATE_STYLE = """
 .state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
 .state-page .state-sources > .how .running-text { font: inherit; }
 .state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
-.state-page .state-list { list-style: none; margin: 0; padding: 0; } /* one column; the page's own gap between list items keeps the links' hit areas apart */
-.state-page .state-list .smark { white-space: normal; }
 .state-page .secnav .navtitle { display: inline-flex; border-right: 0; }
 :root[data-js] .state-page .secnav .btn.theme-toggle { display: inline-flex; }
 @media print { /* what only these pages have; the policy is the tracker page's print section */
@@ -255,9 +251,8 @@ def site_index(published: dict, downloads: list[dict]) -> dict:
     """What the palette offers of the site beyond its states and the tracker page's sections (siteRows in site/index.html):
     pages and feeds [name, path, search words], publications [title, lineage, institutes, original title], Method rules
     [name, id] and downloads [title, path], from the datapackage's resources."""
-    listed = [["State pages", INDEX, "all states index countries list"]] if state_pages_listed() else []
     return {
-        "pages": [["Publications", PUBLICATIONS_PATH, "reports topics institutes papers"], ["Full method", "method.html", "rules definition"], *listed,
+        "pages": [["Publications", PUBLICATIONS_PATH, "reports topics institutes papers"], ["Full method", "method.html", "rules definition"],
                   ["Version history", "index.html#changes", "changelog changes releases"], ["Suggest a correction", "index.html#corrections", "correct error report contact"],
                   ["Follow news", FEED_PATH, "feed rss atom subscribe developments"], ["Subscribe to publications (RSS)", PUBLICATIONS_FEED_PATH, "feed atom"],
                   ["API index", api_root(published) + "/index.html", "json scripts agents endpoints"]],
@@ -336,9 +331,8 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json" data-command="record-json">Download this record (JSON)</a>'
         f'<a href="{html.escape(rendered["correctionHref"], quote=True)}" data-command="correction">{outside_text("Suggest a correction")}</a>'
         f'<a href="{DEPTH}index.html" data-command="back">{MAIN_PAGE}</a><a href="{DEPTH}index.html#functions">{COMPARE}</a>'
-        # Listed, the pages' index is one step away from each page (hub, 17 Dec 2026); unlisted, nothing links to it.
-        + (f'<a href="{posixpath.basename(INDEX)}">{ALL_STATES}</a>' if state_pages_listed() else "")
-        + f'<a href="{DEPTH}method.html" data-command="method">Full method</a></p>'
+        f'<a href="{DEPTH}{STATES_TABLE}">{ALL_STATES}</a>'  # the list of every state is one step away from each page (hub, 17 Dec 2026)
+        f'<a href="{DEPTH}method.html" data-command="method">Full method</a></p>'
     )
     # A link from one part of the record to another (the check line to "How we checked") stays on the page.
     page_ids = frozenset(tag["id"] for part in [rendered["head"], *(section["html"] for section in rendered["sections"])]
@@ -393,42 +387,12 @@ def page_frame(site_source: str, *, title: str, description: str, share: str, pa
     )
 
 
-def render_state_index(published: dict, rendered: dict[str, dict], site_source: str, style_url: str, *, topbar: str, footer: str, script_url: str = "state.js", palette_url: str = "") -> str:
-    """The index of the state pages that were built: every state under its status, in the order of the status
-    definitions, by name within one, each with the status mark its own page shows."""
-    dataset = published["dataset"]
-    order = list(dataset["status_definitions"])
-    # By name as the tracker's own lists sort (localeCompare): accents do not move a name ("São Tomé" sorts beside "San Marino").
-    states = sorted((j for j in published["jurisdictions"] if j["id"] in rendered), key=lambda j: (order.index(j["status"]), collation_key(j["name"]), j["id"]))
-    site_name = METHOD_TITLE.split(" | ", 1)[1]
-    title = f"State pages | {site_name}"
-    summary = f"{len(states)} pages, by status. {version_line(dataset)}"
-    folder = posixpath.dirname(INDEX)
-    sections = []
-
-    def former(j: dict) -> str:  # a reader who looks for the earlier name on this page finds the state
-        return f' <span class="small">formerly {html.escape(", ".join(j["former_names"]))}</span>' if j.get("former_names") else ""
-
-    def rows(group: list) -> str:
-        return "".join(f'<li><span class="smark">{rendered[j["id"]]["stop"]}<a href="{html.escape(posixpath.relpath(state_page(j["id"]), folder), quote=True)}">{html.escape(j["name"])}</a>{former(j)}</span></li>' for j in group)
-
-    # The EU is not a state: as on the tracker's page, it stands apart under EU level, so the status groups count states only.
-    union = [j for j in states if j["kind"] == "supranational"]
-    if union:
-        sections.append({"id": "eu-level", "nav": EU_LEVEL, "title": EU_LEVEL, "html": f'<ul class="state-list quiet-links">{rows(union)}</ul>'})
-    for status in order:
-        group = [j for j in states if j["status"] == status and j["kind"] != "supranational"]
-        if not group:
-            continue
-        word = rendered[group[0]["id"]]["status"]
-        sections.append({"id": "status-" + status.replace("_", "-"), "nav": f"{word} ({len(group)})", "title": f"{word} ({len(group)})", "html": f'<ul class="state-list quiet-links">{rows(group)}</ul>'})
-    return page_frame(
-        site_source, title=title, description=html.escape(f"State pages of the {site_name}: {summary}", quote=True),
-        share=share_tags(title, INDEX.removesuffix("index.html"), image_alt_text(published, page_heading(site_source) or METHOD_TITLE)),
-        path=INDEX.removesuffix("index.html"), style_url=style_url, links="", heading="State pages",
-        head=f'<p class="state-checkline">{html.escape(summary)}</p>',
-        main=section_row("State pages", sections) + "".join(section_html(section) for section in sections),
-        topbar=topbar, footer=footer, script_url=script_url, palette_url=palette_url)
+def state_index_forward() -> str:
+    """The former list of the state pages, shared before 1.7.0: its address leads on to the tracker page's table of every state."""
+    target = html.escape(DEPTH + STATES_TABLE, quote=True)
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{ALL_STATES}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={target}">'
+            f'<link rel="canonical" href="{html.escape(PUBLIC_URL, quote=True)}"></head><body><p><a href="{target}">{ALL_STATES}</a></p></body></html>\n')
 
 
 def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *, topbar: str, footer: str, palette: dict | None = None) -> dict:
@@ -457,8 +421,8 @@ def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *
         (dist / path).parent.mkdir(parents=True, exist_ok=True)
         (dist / path).write_bytes(page)
         sizes[path] = len(page)
-    if rendered:  # the index names the pages built here, so a sample build links to no missing page
-        (dist / INDEX).write_text(render_state_index(published, rendered, site_source, style_url, topbar=topbar, footer=footer, script_url=script_url, palette_url=palette_url), encoding="utf-8")
+    if sizes:
+        (dist / INDEX).write_text(state_index_forward(), encoding="utf-8")
     return {"pages": len(sizes), "bytes": sizes, "style_bytes": len(style), "script_bytes": len(script)}
 
 

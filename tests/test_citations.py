@@ -76,8 +76,8 @@ def test_group_keeps_card_order_direct_links_and_single_source_tip_text():
     assert result["empty"]["children"] == []
 
 
-def test_read_only_numbering_still_rejects_a_source_missing_from_the_card():
-    assert run("(() => { try { citations({s:{title:'Source'}},[])(['s']); } catch(e) { return e.message; } })()") == "Source missing from card order: s"
+def test_a_finished_order_rejects_a_source_it_lacks():
+    assert run("(() => { try { citations({s:{title:'Source'}},[])(['s']); } catch(e) { return e.message; } })()") == "Source missing from the order: s"
 
 
 def test_saved_groups_adopt_the_live_form_before_hydration_without_changing_links():

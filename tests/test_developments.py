@@ -1,35 +1,4 @@
-"""Run the page's pure timeline binding without a DOM or browser."""
-
-import json
-from pathlib import Path
-import shutil
-import subprocess
-
-import pytest
-
-
-PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
-pytestmark = pytest.mark.skipif(
-    shutil.which("node") is None,
-    reason="Node is required for the page's JavaScript binding tests",
-)
-
-
-def binding_call(expression):
-    source = PAGE.read_text()
-    start = source.index("  function firstSentence(")
-    end = source.index("  function render(d", start)
-    result = subprocess.run(
-        [
-            "node",
-            "-e",
-            source[start:end] + "\nconsole.log(JSON.stringify(" + expression + "));",
-        ],
-        text=True,
-        capture_output=True,
-        check=True,
-    )
-    return json.loads(result.stdout)
+"""The grouping and order of the News developments (display.recent_developments)."""
 
 
 def event(identity, date, kind="designated", **fields):
@@ -126,29 +95,6 @@ def test_ten_row_limit_applies_after_grouping_and_accepts_all_requested_types():
     assert rows[0]["events"] == ["11", "same-day"]
     assert rows[-1]["date"] == "2026-05-03"
     assert {e for row in rows for e in row["events"]} >= {str(i) for i in range(4, 12)}
-
-
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [
-        (
-            "Dr. Smith reported for the U.K. institute. Later work followed.",
-            "Dr. Smith reported for the U.K. institute.",
-        ),
-        (
-            "Tests include e.g. cyber risks. More text.",
-            "Tests include e.g. cyber risks.",
-        ),
-        ("Version 1.2 was published! More text.", "Version 1.2 was published!"),
-        ('The report says "done." Another sentence.', 'The report says "done."'),
-        (
-            "An undated statement with no terminal punctuation",
-            "An undated statement with no terminal punctuation",
-        ),
-    ],
-)
-def test_first_sentence_preserves_abbreviations_and_punctuation(text, expected):
-    assert binding_call("firstSentence(" + json.dumps(text) + ")") == expected
 
 
 def test_empty_short_and_missing_timeline():

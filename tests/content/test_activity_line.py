@@ -1,4 +1,4 @@
-"""The closest body's activity line on every saved card and state page, including each case that must omit it."""
+"""The closest body's activity line on every state page, including each case that must omit it."""
 
 import pytest
 from bs4 import BeautifulSoup
@@ -36,7 +36,7 @@ def line_text(node):
 
 
 def check_activity_lines(html, data, case=None, page_of=None, by_hand=frozenset()):
-    """The lines on the main page's cards, or with page_of, which gives a state's own page by its id, on those pages.
+    """The lines in html, by record id (tests/test_activity_line.py), or with page_of, which gives a state's own page by its id, on those pages.
     A record whose summary is written by_hand has no generated line, though it may have claims."""
     soup = BeautifulSoup(html, "html.parser")
     institutes = {i["id"]: i for i in data.get("institutes", [])}
@@ -49,8 +49,7 @@ def check_activity_lines(html, data, case=None, page_of=None, by_hand=frozenset(
             continue
         card = page_of(j["id"]) if page_of else soup.find(id="c-" + j["id"].lower())
         if card is None:
-            if j.get("europe_scope") or j.get("kind") == "supranational" or j["status"] != "none_identified":
-                errors.append(f"{j['id']}: missing card")
+            errors.append(f"{j['id']}: missing record")
             continue
         lines = card.select(".activity-line")
         if len(lines) != bool(expected):
@@ -70,7 +69,7 @@ def check_activity_lines(html, data, case=None, page_of=None, by_hand=frozenset(
             errors.append(f"{j['id']}: activity must belong to the closest body's item")
         previous = line.find_previous_sibling()
         # A state's page gives its written reason in the summary's place, so the list names the body there.
-        lead = "" if page_of and j["check"].get("why_none") else j.get("summary", "")
+        lead = "" if j.get("check", {}).get("why_none") else j.get("summary", "")
         if j["closest_body"]["name"] in lead:  # summary pattern 2 gives name and stage, so the item opens with the activity
             if previous is not None:
                 errors.append(f"{j['id']}: activity must open the closest body's item when the summary names the body")
@@ -86,11 +85,6 @@ def check_activity_lines(html, data, case=None, page_of=None, by_hand=frozenset(
 
 
 FAMILY = {"activity line": check_activity_lines}
-
-
-@pytest.mark.parametrize("case", RULE_CASES)
-def test_activity_line_matches_the_data(case, saved_html, published):
-    assert check_activity_lines(saved_html, published, case) == []
 
 
 @pytest.mark.parametrize("case", RULE_CASES)

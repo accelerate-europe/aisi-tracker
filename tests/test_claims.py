@@ -193,18 +193,17 @@ def test_claim_only_sources_join_the_card_source_list(claimed):
     assert "gb-claim" in institute["display"]["source_links"]
 
 
-def test_page_data_keeps_claims_and_functions(claimed):
-    """Cards read claims, including their citations and freshness, without changing the download."""
+def test_page_data_keeps_the_institutes_claims_and_functions(claimed):
+    """The Functions tables read an institute's claims; a state's own claims stand on its page, whose render has them."""
     published = build.export_dataset(claimed)
     page = json.loads(build.page_data(published))
     assert page["dataset"]["vocabularies"]["function"] == published["dataset"]["vocabularies"]["function"] == VOCABULARY
     assert published["institutes"][0]["functions"] and published["jurisdictions"][0]["claims"]
-    for collection in ("institutes", "jurisdictions"):
-        for record, original in zip(page[collection], published[collection]):
-            # A claim on a related body goes with the bodies, which only a None identified state's card names.
-            drawn = [c for c in original.get("claims", []) if not (collection == "jurisdictions" and c["kind"] == "function" and "body_id" in c)]
-            assert record.get("claims") == drawn
-            assert record.get("functions") == original.get("functions")
+    for record, original in zip(page["institutes"], published["institutes"]):
+        assert record.get("claims") == original.get("claims") and record.get("functions") == original.get("functions")
+    assert not any("claims" in record for record in page["jurisdictions"])
+    states = json.loads(build.page_data(published, state_render=True))["jurisdictions"]
+    assert [[c["id"] for c in s.get("claims", [])] for s in states] == [[c["id"] for c in j.get("claims", [])] for j in published["jurisdictions"]]
     assert page["jurisdictions"][0]["check"] == {"last_checked": "2026-10-17", "last_searched": "2026-10-17", "method": "individual"}
 
 
@@ -315,8 +314,7 @@ def quote_ai_act(d, collection="jurisdictions", own="High-risk AI systems under 
 def test_page_data_names_the_source_of_the_claims_own_quote(claimed):
     """The page draws that quote first and dates the entry by it; the download has it as the first of source_ids."""
     published = build.export_dataset(quote_ai_act(claimed))
-    published["jurisdictions"][0]["status"] = "none_identified"  # whose card draws the claims on its bodies
-    page = json.loads(build.page_data(published))
+    page = json.loads(build.page_data(published, state_render=True))
     assert page["jurisdictions"][0]["claims"][0]["own_source"] == "gb-source"
     assert "own_source" not in published["jurisdictions"][0]["claims"][0]
     source = (Path(__file__).parents[1] / "site/index.html").read_text(encoding="utf-8")

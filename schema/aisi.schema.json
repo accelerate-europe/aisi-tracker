@@ -521,7 +521,7 @@
                   }
                 }
               },
-              "description": "Codes for institutes[].national_partners.entries[].relation (member, works_with, planned), each with its card word and definition."
+              "description": "Codes for institutes[].national_partners.entries[].relation (member, works_with, planned), each with its shown word and definition."
             },
             "partner_cyber_none_published": {
               "type": "string",
@@ -1476,7 +1476,7 @@
           "status_note": {
             "type": "string",
             "minLength": 1,
-            "description": "Optional reader's line on why the status stays where it is while something has happened that a reader might take for a change (\"On 10 December 2026 parliament's lower house adopted a budget amendment with funding for an institute; the Senate has yet to vote and the cabinet still calls the institute possible.\"). At most 30 words. Shown as one muted line under the status on the card, in the map record and on the state's page. Requires status_note_source_ids."
+            "description": "Optional reader's line on why the status stays where it is while something has happened that a reader might take for a change (\"On 10 December 2026 parliament's lower house adopted a budget amendment with funding for an institute; the Senate has yet to vote and the cabinet still calls the institute possible.\"). At most 30 words. Shown as one muted line under the status in the map record and on the state's page. Requires status_note_source_ids."
           },
           "status_note_source_ids": {
             "$ref": "#/$defs/source_ids_required",
@@ -2083,7 +2083,7 @@
           },
           "mandate_short": {
             "type": "string",
-            "description": "One plain line of about 15 words for the page card, stating only the assigned tasks as an -ing phrase (\"Testing frontier AI models ...\"); a task a text only recommends is not assigned. It therefore needs no modality or attribution (will, would, planned, proposed): whether the institute is established is shown on the page by a mark after the line. Where the body's remit is wider than the tracked function, the line says so."
+            "description": "One plain line of about 15 words for the page, stating only the assigned tasks as an -ing phrase (\"Testing frontier AI models ...\"); a task a text only recommends is not assigned. It therefore needs no modality or attribution (will, would, planned, proposed): whether the institute is established is shown on the page by a mark after the line. Where the body's remit is wider than the tracked function, the line says so."
           },
           "legal_basis": {
             "type": "object",
@@ -2627,7 +2627,7 @@
                         "items": {
                           "$ref": "#/$defs/partner_row_item"
                         },
-                        "description": "Every member body of a network of existing bodies (relation member), in card order: cyber agency first, then authored order; never capped."
+                        "description": "Every member body of a network of existing bodies (relation member), in the shown order: cyber agency first, then authored order; never capped."
                       },
                       "tail": {
                         "type": "null"
@@ -2663,7 +2663,7 @@
                         "items": {
                           "$ref": "#/$defs/partner_row_item"
                         },
-                        "description": "At most six, in card order: cyber agency first, then works with, planned, then authored order; members are in the Members row."
+                        "description": "At most six, in the shown order: cyber agency first, then works with, planned, then authored order; members are in the Members row."
                       },
                       "tail": {
                         "type": [
@@ -2676,7 +2676,7 @@
                         "items": {
                           "$ref": "#/$defs/partner_row_item"
                         },
-                        "description": "Every partner in card order, including those beyond six, with name/how citations for the fold-out."
+                        "description": "Every partner in the shown order, including those beyond six, with name/how citations for the fold-out."
                       },
                       "groups": {
                         "$ref": "#/$defs/partner_row_groups"
@@ -2684,7 +2684,7 @@
                     }
                   }
                 },
-                "description": "Card rows Members, Head, Reports to and Partners, present when the institute has the fields. Texts, order and labels are generated. Members (only for a network of existing bodies) lists every partner entry with relation member; Partners lists the others, cyber agency first, then relation (works with, planned), then authored order, at most six, and is absent when members exist and no other entry or cyber search tail remains."
+                "description": "The rows Members, Head, Reports to and Partners, present when the institute has the fields. Texts, order and labels are generated. Members (only for a network of existing bodies) lists every partner entry with relation member; Partners lists the others, cyber agency first, then relation (works with, planned), then authored order, at most six, and is absent when members exist and no other entry or cyber search tail remains."
               },
               "intervals": {
                 "type": "object",
@@ -2693,7 +2693,7 @@
                   "known_activity"
                 ],
                 "additionalProperties": false,
-                "description": "Card wording for the milestones; an interval appears only when exact (equal bounds). Ranges stay in intervals.",
+                "description": "Shown wording for the milestones; an interval appears only when exact (equal bounds). Ranges stay in intervals.",
                 "properties": {
                   "status_since": {
                     "type": [
@@ -2956,7 +2956,7 @@
                 "items": {
                   "$ref": "#/$defs/partner_entry"
                 },
-                "description": "Every partner that meets the partner rule, in authored order, which is the tie-break on the card (the card shows at most six). The host itself is never an entry; constituents of a federation host are member entries."
+                "description": "Every partner that meets the partner rule, in authored order, which is the tie-break where they are shown (the page shows at most six). The host itself is never an entry; constituents of a federation host are member entries."
               },
               "notes": {
                 "type": "string",
@@ -3358,7 +3358,7 @@
             },
             "published": {
               "type": "array",
-              "description": "Every published figure as shown on its card, in ascending order, then by institute ID.",
+              "description": "Every published figure as shown on its state's page, in ascending order, then by institute ID.",
               "items": {
                 "type": "object",
                 "required": [
@@ -3378,7 +3378,7 @@
             },
             "outliers": {
               "type": "array",
-              "description": "The published figures the typical range leaves out, more than three times the median of every published figure or below a third of it, as shown on their cards, in ascending order, then by institute ID; empty when none is (dataset.method budget-ratios).",
+              "description": "The published figures the typical range leaves out, more than three times the median of every published figure or below a third of it, as shown on their states' pages, in ascending order, then by institute ID; empty when none is (dataset.method budget-ratios).",
               "items": {
                 "type": "object",
                 "required": [
@@ -3998,7 +3998,7 @@
                 "type": "string"
               },
               "maxItems": 2,
-              "description": "Generated. The qualifiers shown beside the value in a card or table cell: at most two, chosen by priority from the note that the currency has no ECB euro rate, a non-primary source type, proposed, one-off or multi-year, the period and any other commitment; never the unit a year or what ~ already says (a yearly average, our estimate). The opened record shows qualifiers in full."
+              "description": "Generated. The qualifiers shown beside the value on a state's page or in a table cell: at most two, chosen by priority from the note that the currency has no ECB euro rate, a non-primary source type, proposed, one-off or multi-year, the period and any other commitment; never the unit a year or what ~ already says (a yearly average, our estimate). The opened record shows qualifiers in full."
             },
             "native_value": {
               "type": "string"
@@ -5184,7 +5184,7 @@
             "works_with",
             "planned"
           ],
-          "description": "member: the institute is a federation of existing bodies and the founding text lists this body as a constituent. planned: the text is future tense or a mandate and no current joint work is quoted. works_with: otherwise. Card words in dataset.vocabularies.partner_relation."
+          "description": "member: the institute is a federation of existing bodies and the founding text lists this body as a constituent. planned: the text is future tense or a mandate and no current joint work is quoted. works_with: otherwise. The shown words are in dataset.vocabularies.partner_relation."
         },
         "cyber_agency": {
           "const": true,
@@ -5193,7 +5193,7 @@
         "how": {
           "type": "string",
           "minLength": 1,
-          "description": "One sentence of at most 25 words, written from the bound quote alone like a gloss: how the body works with the institute. Shown in the fold-out and the API, not on the card line."
+          "description": "One sentence of at most 25 words, written from the bound quote alone like a gloss: how the body works with the institute. Shown in the fold-out and the API, not on the row's line."
         },
         "how_generic": {
           "type": "boolean",
@@ -5238,7 +5238,7 @@
         },
         "cited": {
           "$ref": "#/$defs/source_ids",
-          "description": "Sources for the name and how sentence in the fold-out; the card citation group also covers the displayed descriptor, relation and cyber flag."
+          "description": "Sources for the name and how sentence in the fold-out; the row's citation group also covers the displayed descriptor, relation and cyber flag."
         },
         "how_generic": {
           "type": "boolean",
@@ -5268,7 +5268,7 @@
             "items": {
               "type": "string"
             },
-            "description": "The group's bodies in this row, in card order; the fold names them before the group's one sentence."
+            "description": "The group's bodies in this row, in the shown order; the fold names them before the group's one sentence."
           }
         }
       },

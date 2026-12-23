@@ -3,7 +3,7 @@
 # failure: its report says stable, flaky, failing or inconclusive, and the artifact keeps every attempt's logs and
 # timings, plus a flash's frames when hydration_paint sees one (AISI_GATE_EVIDENCE). With parallel set to 3, three
 # runners each run their own batch at once, close to the gate's four busy shards, where the hydration_paint flash
-# at #world-cards was seen.
+# was seen.
 #
 # GitHub dispatches a workflow only from the default branch (main, which deploys), so until this file is there a
 # run is started by pushing a branch named flake-run/<set>-<runners>: the set hp runs hydration/hydration_paint (the

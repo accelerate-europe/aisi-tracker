@@ -145,7 +145,7 @@ assert.deepEqual(groupsOf(detailsBody('staff',fundingCites,[])).map(g=>g.childre
 def partner_fold(items, label="Partners", unfolded=False, groups=()):
     source = PAGE.read_text()
     helper = source[
-        source.index("  // Every body's how sentence stays out of the card line") : source.index("  function recordSources(")  # partnerLines and partnerLine stand just before partnersFold
+        source.index("  // Every body's how sentence stays out of the Partners line") : source.index("  function recordSources(")  # partnerLines and partnerLine stand just before partnersFold
     ]
     data = {"state": "stated", "items": items if label == "Members" else items[:6], "fold_items": items, "groups": list(groups)}
     stub = """
@@ -182,7 +182,7 @@ console.log(JSON.stringify(items.map(item => ({
 @pytest.mark.parametrize("label", ["Members", "Partners"])
 @pytest.mark.parametrize("unfolded", [False, True])
 def test_partner_fold_renders_every_item_with_its_citations(label, unfolded):
-    # Hand-worked eight-item order: the first six also appear on the card.
+    # Hand-worked eight-item order: the first six stand unfolded.
     items = [
         {"name": f"Body {n}", "how": f"Does task {n}.", "cited": [f"source-{n}"]}
         for n in range(8)
@@ -514,12 +514,12 @@ def test_credit_oracle_rejects_unknown_work_and_missing_explicit_credit():
         )
 
 
-def source_alignment_card(source_list):
-    """One established state: a comparable card/table row and its status mark."""
+def source_alignment_row(source_list):
+    """One established state: a table row and its status mark."""
     return (
-        '<article class="card" data-j="XX"><div class="row" data-track="2"><div class="v">Institute</div></div>'
+        '<div>'
         + source_list
-        + '</article><table><tbody id="world-rows"><tr data-j="XX"><td data-col="inst">Institute</td>'
+        + '</div><table><tbody id="world-rows"><tr data-j="XX"><td data-col="inst">Institute</td>'
         '<td data-col="status"><span class="smark"><i class="sw"></i>Established</span></td></tr></tbody></table>'
     )
 
@@ -566,7 +566,7 @@ def test_detail_oracle_rejects_reordered_and_duplicate_citations():
             f'<a class="cn" data-source-id="{sid}" href="https://example.org/{sid}">{[s["id"] for s in sources].index(sid) + 1}</a>'
             for sid in ids
         )
-        html = source_alignment_card(source_list) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{source_list}<p data-record="funding" data-record-id="budget">Published budget<span class="cites">{cites}</span></p></li>' + STAFF_FOLD
+        html = source_alignment_row(source_list) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{source_list}<p data-record="funding" data-record-id="budget">Published budget<span class="cites">{cites}</span></p></li>' + STAFF_FOLD
         findings = check_source_alignment(html, data)
         assert all("record citations differ" in e for e in findings), findings
         return findings
@@ -616,22 +616,9 @@ def test_recent_development_sample_is_independent_and_order_sensitive(dataset, m
     assert errors(["fixture-second", "fixture-first"])
     assert errors(["fixture-first", "fixture-second", "fixture-second"])
 
-    # A record's card numbers its sources in its own citation order, which may differ from the catalogue order.
-    def card_errors(ids):
-        card = '<article class="card" data-j="XX"><div class="srcs"><ol><li data-source-id="fixture-second"></li><li data-source-id="fixture-first"></li></ol></div></article>'
-        cites = "".join(f'<a class="cn" data-source-id="{sid}">1</a>' for sid in ids)
-        html = card + f'<ul id="development-list"><li class="development-row" data-j="XX" data-events="fixture-event"><time class="development-date" data-date="{event["date"]}"></time><span class="development-name">{jurisdiction["name"]}</span><p class="development-text">{event["short"]}<span class="cites">{cites}</span></p></li></ul>'
-        return [e for e in check_summary_data(html, data) if "development citations differ" in e]
 
-    assert card_errors(["fixture-second", "fixture-first"]) == []
-    assert card_errors(["fixture-first", "fixture-second"])
-    assert card_errors(["fixture-second"])
-    assert card_errors(["fixture-second", "fixture-first", "fixture-first"])
-    assert card_errors(["fixture-second", "fixture-first", "other"])
-
-
-def test_card_source_orders_follow_the_page_without_a_card():
-    from scripts.check_page import card_source_orders
+def test_source_orders_follow_the_records_links():
+    from scripts.check_page import numbered_order, source_orders
 
     data = {
         "dataset": {"version": "1.2.3"},
@@ -640,14 +627,12 @@ def test_card_source_orders_follow_the_page_without_a_card():
                            "related_bodies": [{"id": "b", "source_ids": ["body"]}], "display": {"source_links": ["b", "body", "c"]}}],
         "institutes": [{"id": "xx-i", "display": {"source_links": ["a", "b"]}}],
     }
-    # No card: the jurisdiction's links, then the institute's, first occurrence kept (the page's recordSources); a source only a
+    # The jurisdiction's links, then the institute's, first occurrence kept (the page's recordSources); a source only a
     # related body cites is not in the main page's data, so it takes no number.
-    assert card_source_orders(BeautifulSoup("", "html.parser"), data) == {"XX": ["b", "c", "a"]}
-    # A card's source list wins; an empty one does not count.
-    card = '<article class="card" data-j="XX"><div class="srcs"><ol><li data-source-id="c"></li><li data-source-id="a"></li></ol></div></article>'
-    assert card_source_orders(BeautifulSoup(card, "html.parser"), data) == {"XX": ["c", "a"]}
-    empty = '<article class="card" data-j="XX"></article>'
-    assert card_source_orders(BeautifulSoup(empty, "html.parser"), data) == {"XX": ["b", "c", "a"]}
+    assert source_orders(data) == {"XX": ["b", "c", "a"]}
+    # Within one entry, a source the record does not list takes the next number, in the order cited.
+    entry = BeautifulSoup('<p><a class="cn" data-source-id="rate">4</a><a class="cn" data-source-id="b">1</a></p>', "html.parser")
+    assert numbered_order(["b", "c", "a"], entry) == ["b", "c", "a", "rate"]
 
 
 def test_fixture_refresh_rebinds_evidence_and_flags_at_current_positions():
@@ -704,7 +689,7 @@ def test_mandate_cites_the_short_text_that_is_rendered():
     assert json.loads(result.stdout) == ["short"]
 
 
-def card_table_citation_gaps(data):
+def record_table_citation_gaps(data):
     """Execute page row expressions; exempt only actual missing values and linked names.
 
     This small element stub captures values/IDs without simulating layout or routing.
@@ -722,17 +707,18 @@ def card_table_citation_gaps(data):
     presentation = source[
         source.index("  var DISPLAY_NAME =") : source.index("  function recordSources(")
     ]
-    card_start = source.index("  function instituteCard(")
+    record_start = source.index("  function instituteCard(")
     # Form, Evaluation work, Budget and Staff: one derivation shared with the map record.
     fields = source[source.index("  var RECORD_ORDER =") : source.index("  function statusConfidence(")]
-    card_rows = source[
-        source.index("    function bodiesRow(", card_start) : source.index(
-            "    appendUncited(order, recordSources", card_start
+    record_rows = source[
+        source.index("    function bodiesRow(", record_start) : source.index(
+            "    appendUncited(order, recordSources", record_start
         )
     ]
-    # The card's row order, as the page declares it; this harness draws cards, never a state page.
-    row_order = source[source.index("  var CARD_ROWS = ") : source.index("\n", source.index("  var CARD_ROWS = "))]
-    card_rows = "globalThis.STATE_PAGES=false;\n" + row_order + "\n" + card_rows
+    # A state page's row order, as the page declares it.
+    at = source.index("  function stateRowOrder(")
+    row_order = source[source.index("  var STATE_KEY = ") : source.index("\n  }\n", at) + 5]
+    record_rows = "globalThis.STATE_PAGES=true;\n" + row_order + "\n" + record_rows
     table_rows = source[
         source.index("      var instLabel =") : source.index(
             "      var net =", source.index("      var instLabel =")
@@ -743,7 +729,7 @@ def card_table_citation_gaps(data):
     compared = source[source.index("  function comparedBudget(") : source.index("\n", source.index("  function comparedBudget("))]
     words = source[source.index("  var ACTIVITY_WORDS = {") : source.index("  var HOW_WORDS =")]
     words += source[source.index("  function pendingWord(") : source.index("\n", source.index("  function pendingWord("))]
-    # The status's qualifiers: the page's own helper (one list for card, record and table).
+    # The status's qualifiers: the page's own helper (one list for the state page and the table).
     qualifiers_at = source.index("  function statusQualifiers(")
     qualifiers = source[qualifiers_at : source.index("\n  }\n", qualifiers_at) + 5]
     stub = label + "\n" + words + "\n" + compared + "\n" + qualifiers + r"""
@@ -760,6 +746,7 @@ function statusConfidence(j){return j.status_confidence&&j.status_confidence!=='
 function separated(parts){return document.createTextNode(parts.join(' '));}
 function statusAct(j){return j.display.advisory?'On an advisory recommendation':null;}
 function noted(){} // the status note under the Status row has its own checks
+function howWeChecked(){return null;} // it cites nothing where the record has claims (tests/test_summaries.py)
 function operatingMark(){return missing();} // Evaluation work has its own independent oracle.
 function operatingText(){return '';}
 function intervalQualifier(text){return document.createTextNode(text);}
@@ -790,9 +777,9 @@ const m=d.dataset;
 nameInstitutes(d.dataset.display.institute_names);
 for(const j of d.jurisdictions){const inst=I[j.institute_id]||null;
  if(j.status!=='none_identified'){
-  const row=(label,value,ids)=>{capture(j,inst,'card',label,value,ids);return el('div','v');};
+  const row=(label,value,ids)=>{capture(j,inst,'record',label,value,ids);return el('div','v');};
 """
-        + card_rows
+        + record_rows
         + """
  }
  if(j.kind!=='supranational'){
@@ -811,9 +798,9 @@ console.log(JSON.stringify(rows));
     rows = json.loads(result.stdout)
     fields = {row["field"] for row in rows}
     # Members belong to Form; Head, Reports to and Partners follow their presence rules (tests/test_rows.py).
-    # Cards label the row "Status"; the table's column is "Status since".
+    # A state page labels the row "Status"; the table's column is "Status since".
     assert {"Institute", "Status", "Status since", "Form", "Mandate", "Finding", "Budget", "Staff"} <= fields <= {
-        "Institute", "Status", "Status since", "Form", "Mandate", "Finding", "Budget", "Staff", "Head", "Reports to", "Partners",
+        "Institute", "Status", "Status since", "Form", "Mandate", "Finding", "Budget", "Staff", "Head", "Reports to", "Partners", "Board",
     }
     sources = {item["id"] for item in data["sources"]}
     return [
@@ -825,13 +812,13 @@ console.log(JSON.stringify(rows));
     ]
 
 
-def test_real_card_table_facts_have_field_citations():
+def test_real_record_and_table_facts_have_field_citations():
     from scripts.published import publish
 
     data = publish(
         json.loads((PAGE.parents[1] / "data/aisi.json").read_text()), strict=True
     )
-    assert card_table_citation_gaps(data) == []
+    assert record_table_citation_gaps(data) == []
 
 
 @pytest.mark.parametrize("record,description", [
@@ -911,7 +898,7 @@ def test_funding_gate_rejects_a_source_statement_for_undisclosed_funding():
             "institutes": [{"id": "institute", "jurisdiction_id": "XX", "funding": [record], "staff": []}]}
     listing = '<div class="srcs"><ol></ol></div>'
     statement = '<details class="source-statement"><summary>Source statement</summary><p>Generated negative.</p></details>'
-    html = source_alignment_card(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="budget"><p>Not published</p>{statement}</div></li>' + STAFF_FOLD
+    html = source_alignment_row(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="budget"><p>Not published</p>{statement}</div></li>' + STAFF_FOLD
     assert check_source_alignment(html.replace(statement, ""), data) == []
     assert check_source_alignment(html, data) == ["XX: a generated undisclosed-funding line is shown as a source statement"]
     record["display"] = {}  # a legacy record's authored description may show as a statement
@@ -931,7 +918,7 @@ def test_component_name_check_accepts_published_currency_words_but_requires_the_
             "jurisdictions": [{"id": "XX", "kind": "state", "status": "established", "source_ids": []}],
             "institutes": [{"id": "institute", "jurisdiction_id": "XX", "funding": [record], "staff": []}]}
     listing = '<div class="srcs"><ol><li data-source-id="source"><a href="https://example.org/source">Source</a></li></ol></div>'
-    html = source_alignment_card(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="component"><p class="fund-component">{label}<span class="cites"><a class="cn" data-source-id="source" href="https://example.org/source">1</a></span></p></div></li>' + STAFF_FOLD
+    html = source_alignment_row(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="component"><p class="fund-component">{label}<span class="cites"><a class="cn" data-source-id="source" href="https://example.org/source">1</a></span></p></div></li>' + STAFF_FOLD
     assert check_source_alignment(html, data) == []
     assert any("component" in error for error in check_source_alignment(html.replace(label, "Component"), data))
     assert any("component" in error for error in check_source_alignment(html.replace(label, "Component: £240m"), data))
@@ -993,7 +980,7 @@ def test_native_funding_gate_rejects_wrong_amount_and_wrong_field_evidence(
     record = {"id": "budget", "amount": amount, "amount_qualifier": qualifier, "currency": currency, "description": "A sourced statement.", "source_ids": ["amount", "statement"], "citations": {"amount": ["amount"], "description": ["statement"]}}
     data = {"dataset": {"exchange_rates": [{"currency": "USD", "eur_per_unit": 0.5}]}, "sources": [{"id": identity, "url": "https://example.org/" + identity} for identity in ("amount", "statement")], "jurisdictions": [{"id": "XX", "kind": "state", "status": "established", "source_ids": []}], "institutes": [{"id": "institute", "jurisdiction_id": "XX", "funding": [record], "staff": []}]}
     listing = '<div class="srcs"><ol><li data-source-id="amount"><a href="https://example.org/amount">Amount</a></li><li data-source-id="statement"><a href="https://example.org/statement">Statement</a></li></ol></div>'
-    html = source_alignment_card(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="budget"><p class="funding-native"><span class="budget-amount">{label}</span><span class="cites"><a class="cn" data-source-id="amount" href="https://example.org/amount">1</a></span></p><details class="source-statement"><summary>Source statement</summary><p>A sourced statement.<span class="cites"><a class="cn" data-source-id="statement" href="https://example.org/statement">2</a></span></p></details><p class="funding-metadata"></p></div></li>' + STAFF_FOLD
+    html = source_alignment_row(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="budget"><p class="funding-native"><span class="budget-amount">{label}</span><span class="cites"><a class="cn" data-source-id="amount" href="https://example.org/amount">1</a></span></p><details class="source-statement"><summary>Source statement</summary><p>A sourced statement.<span class="cites"><a class="cn" data-source-id="statement" href="https://example.org/statement">2</a></span></p></details><p class="funding-metadata"></p></div></li>' + STAFF_FOLD
     def errors(text):
         findings = check_source_alignment(text, data)
         assert not any("matched 0" in error for error in findings), findings
@@ -1087,7 +1074,7 @@ def figures_note(institutes):
 
 
 def leftover(jid, name, kind="one_off", commitment="adopted"):
-    """An established institute whose card shows a budget that is not compared."""
+    """An established institute with a budget that is not compared."""
     return {"jurisdiction_id": jid, "name": name, "status": "established", "display": {
         "budget": "f", "comparison_funding": None, "funding_records": {"f": {"kind": kind, "commitment": commitment}},
         # display.budget_not_compared's order, written out: a one-off amount first, then a proposal (all rated here).
@@ -1170,7 +1157,7 @@ def test_source_lists_show_english_then_the_original_muted():
             "jurisdictions": [{"id": "XX", "kind": "state", "status": "established", "source_ids": ["fr", "en"]}], "institutes": []}
 
     def errors(fr_item):
-        html = source_alignment_card(f'<div class="srcs"><ol>{fr_item}<li data-source-id="en"><a href="https://example.org/en">Report</a></li></ol></div>')
+        html = source_alignment_row(f'<div class="srcs"><ol>{fr_item}<li data-source-id="en"><a href="https://example.org/en">Report</a></li></ol></div>')
         findings = check_source_alignment(html, data)
         return findings
 

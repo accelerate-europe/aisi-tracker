@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["playwright==1.63.0"]
 # ///
-"""Print what a reader sees of the records a commit changed: card (or, for a state without one, its own page), table rows and News items.
+"""Print what a reader sees of the records a commit changed: the state's own page, then its table rows and News items on the main page.
 
   uv run --locked scripts/changed_cards.py --dist DIR [--base origin/next] [--head REF] [--out FILE]
 
@@ -106,31 +106,21 @@ READ = """async records => {
     if (visible(button) && button.getAttribute('aria-expanded') === 'false') button.click();
   }
   await pause();
-  const order = [...new Set([...document.querySelectorAll('.card[data-j], #world-rows tr[data-j]')]
-    .map(el => el.dataset.j))];
-  const blocks = [], byRecord = {}, seen = new Set();
+  const order = [...new Set([...document.querySelectorAll('table.world tbody tr[data-j]')].map(el => el.dataset.j))];
+  const blocks = [], byRecord = {};
   function add(section, id, text) {
-    // Only a card counts as found: a table row alone is not the record.
     if (text.trim()) {
       blocks.push(section + ' [' + id + ']\\n' + text.trim());
       (byRecord[id] ||= []).push(text.trim());
-      if (section === 'Card') seen.add(id);
     }
   }
   const markers = ['data-j', 'data-state', 'data-institute', 'data-pick', 'data-id'];
   const selector = markers.map(key => '[' + key + ']').join(',');
   for (const id of order.filter(id => records[id])) {
     const record = records[id], ids = new Set([id, ...record.institutes]);
-    const card = [...document.querySelectorAll('.card[data-j]')].find(el => el.dataset.j === id);
-    if (card) {
-      location.hash = card.id;
-      await pause();
-      await expand(card);
-      add('Card', id, card.innerText);
-    }
     // Take the rows before opening them, so inserted detail lists are not read twice.
     const rows = [...document.querySelectorAll('tr, li')].filter(row => {
-      if (!visible(row) || row.closest('.card, #development-list')) return false;
+      if (!visible(row) || row.closest('#development-list')) return false;
       return [row, ...row.querySelectorAll(selector)].some(el =>
         markers.some(key => ids.has(el.getAttribute(key))));
     });
@@ -146,15 +136,14 @@ READ = """async records => {
       const label = item.querySelector('.development-name')?.innerText || '';
       const named = record.names.some(name => new RegExp('(^|, | and )' +
         name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '(?=, | and |$)').test(label));
-      // An entry that names this state but belongs to another numbers its sources as that state's card does.
+      // An entry that names this state but belongs to another numbers its sources as that state's page does.
       if (visible(item) && (item.dataset.j === id || named))
         add(document.querySelector('#developments').innerText, id, item.innerText + (item.dataset.j === id ? '' :
-          '\\n(Numbers refer to the ' + item.dataset.j + " card's sources.)"));
+          '\\n(Numbers refer to the sources of ' + item.dataset.j + '.)'));
     }
   }
   return {text: blocks.join('\\n\\n') + (blocks.length ? '\\n' : ''),
-    by_record: byRecord,
-    missing: Object.keys(records).filter(id => !seen.has(id))};
+    by_record: byRecord};
 }""".replace("OPEN_ALL", OPEN_ALL)
 
 READ_PAGE = """async () => {
@@ -168,17 +157,15 @@ READ_PAGE = """async () => {
 }"""
 
 
-def read_state_pages(page, site: str, dist: Path, result: dict) -> None:
-    """Add the own page of each state without a card to the reading; a state without a page either stays missing."""
-    for identity in list(result["missing"]):
+def read_state_pages(page, site: str, dist: Path, records) -> dict:
+    """The own page of each changed state, in the order given; a removed state has none and is named as missing."""
+    texts = {}
+    for identity in records:
         path = state_page(identity)
-        if not (dist / path).is_file():
-            continue
-        page.goto(site + path, wait_until="networkidle")
-        text = page.evaluate(READ_PAGE)
-        result["text"] += ("\n" if result["text"] else "") + f"State page [{identity}]\n{text}\n"
-        result["by_record"].setdefault(identity, []).append(text)
-        result["missing"].remove(identity)
+        if (dist / path).is_file():
+            page.goto(site + path, wait_until="networkidle")
+            texts[identity] = page.evaluate(READ_PAGE)
+    return texts
 
 
 def main():
@@ -218,23 +205,25 @@ def main():
                     page.goto(site, wait_until="networkidle")
                     page.add_style_tag(content="*, *::before, *::after { content-visibility: visible !important; }")
                     result = page.evaluate(READ, records)
-                    read_state_pages(page, site, args.dist, result)
+                    pages = read_state_pages(page, site, args.dist, records)
                 finally:
                     browser.close()
             finally:
                 server.shutdown()
+    for identity, shown in pages.items():
+        result["by_record"].setdefault(identity, []).append(shown)
     try:
         supplements = api_supplements(args.dist, records, result["by_record"])
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
-    text = result["text"]
+    text = "\n".join([*(f"State page [{identity}]\n{shown}\n" for identity, shown in pages.items()), *filter(None, [result["text"]])])
     if supplements:
         text += ("\n" if text else "") + "\n\n".join(supplements) + "\n"
     print(text, end="")
     if args.out:
         args.out.write_text(text, encoding="utf-8")
-    if result["missing"]:
-        print("No card or state page found: " + ", ".join(result["missing"]), file=sys.stderr)
+    if missing := [identity for identity in records if identity not in pages]:
+        print("No state page found: " + ", ".join(missing), file=sys.stderr)
     return 0
 
 

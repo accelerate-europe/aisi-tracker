@@ -893,8 +893,9 @@ def test_the_page_data_leaves_out_the_fields_only_the_state_pages_draw():
     jurisdiction = {"id": "XX", "kind": "state", "europe_scope": True, "status": "none_identified", "name": "X",
                     "timeline": [{"id": "xx-1", "event": "announced", "date": "2026-01-01", "by": "A ministry.",
                                   "citations": {"by": [1], "date": [1]}}],
-                    **{field: {"text": "Shown on the state page."} for field in only["jurisdictions"]}}
-    institute = {"id": "xx-inst", "jurisdiction_id": "XX", **{field: {"text": "Shown on the state page."} for field in only["institutes"]}}
+                    **{field: [] if field == "claims" else {"text": "Shown on the state page."} for field in only["jurisdictions"]}}
+    institute = {"id": "xx-inst", "jurisdiction_id": "XX", **{field: {"text": "Shown on the state page."} for field in only["institutes"]},
+                 "display": {"rows": {row: {"text": "A row."} for row in (*only["rows"], "members")}}}
     # Published excerpts bind by JSON pointer, as page_data receives them; authored selectors never reach it.
     state_selectors = [f"/jurisdictions/0/{field}/text" for field in only["jurisdictions"]]
     state_selectors += [f"/institutes/0/{field}/text" for field in only["institutes"]]
@@ -911,6 +912,7 @@ def test_the_page_data_leaves_out_the_fields_only_the_state_pages_draw():
         assert field not in page["jurisdictions"][0]
     for field in only["institutes"]:
         assert field not in page["institutes"][0]
+    assert list(page["institutes"][0]["display"]["rows"]) == ["members"]  # Set-up and the map record name a network's members
     assert page["jurisdictions"][0]["timeline"] == [{"id": "xx-1", "event": "announced", "date": "2026-01-01", "citations": {"date": [1]}}]
     assert page["sources"][0]["excerpts"] == [{"text": "Both.", "supports": [shared], "anchors": [lead_in]}]
     assert page["dataset"]["display"]["lead_ins"] == {"s": {"0": 0}}  # keyed by the quote's position in the page's own list
@@ -920,58 +922,46 @@ def test_the_page_data_leaves_out_the_fields_only_the_state_pages_draw():
     assert published == before
 
 
-def test_the_page_data_leaves_out_what_only_a_state_without_a_card_draws():
-    """The main page draws bodies and notes on cards only (recordCard), and a named body's website on no page of its own."""
-    def record(jid, scope):
-        return {"id": jid, "kind": "state", "europe_scope": scope, "status": "none_identified", "name": jid, "notes": "A note.",
-                "related_bodies": [{"id": "b", "name": "Body", "role": "It acts.", "website": "https://body.example/"}]}
-    def quotes(n):
-        return [{"text": f"{n} {field}", "supports": [f"/jurisdictions/{n}/{field}"]} for field in ("related_bodies/0/role", "notes", "summary")]
+def test_the_page_data_leaves_out_the_websites_only_a_state_page_links():
+    """A named body's website stands on its state's page; the main page links the institute's own."""
     institute = {"id": "i", "jurisdiction_id": "EE", "website": "https://institute.example/", "reports_to": {"name": "Ministry", "website": "https://ministry.example/"},
                  "national_partners": {"entries": [{"id": "p", "name": "Partner", "website": "https://partner.example/"}]}}
     sites = [{"text": "a body's website", "supports": ["/institutes/0/reports_to/website", "/institutes/0/national_partners/entries/0/website"]},
              {"text": "mixed", "supports": ["/jurisdictions/0/related_bodies/0/website", "/institutes/0/website"]}]
-    published = {"dataset": {"version": "1.2.3"}, "jurisdictions": [record("EE", True), record("XX", False)], "institutes": [institute],
-                 "sources": [{"id": "s", "excerpts": quotes(0) + quotes(1) + sites}]}
+    state = {"id": "EE", "kind": "state", "europe_scope": True, "status": "none_identified", "name": "EE",
+             "related_bodies": [{"id": "b", "name": "Body", "role": "It acts.", "website": "https://body.example/"}]}
+    published = {"dataset": {"version": "1.2.3"}, "jurisdictions": [state], "institutes": [institute], "sources": [{"id": "s", "excerpts": sites}]}
     before = copy.deepcopy(published)
     page = json.loads(build.page_data(published))
-    carded, bare = page["jurisdictions"]
-    assert carded["card"] and carded["notes"] and carded["related_bodies"] == [{"id": "b", "name": "Body", "role": "It acts."}]
-    assert not bare["card"] and "notes" not in bare and "related_bodies" not in bare
-    assert [e["text"] for e in page["sources"][0]["excerpts"]] == ["0 related_bodies/0/role", "0 notes", "0 summary", "1 summary", "mixed"]
-    assert page["sources"][0]["excerpts"][-1]["supports"] == ["/institutes/0/website"]
+    assert page["sources"][0]["excerpts"] == [{"text": "mixed", "supports": ["/institutes/0/website"]}]
     shown = page["institutes"][0]
     assert shown["website"] == institute["website"]
     assert shown["reports_to"] == {"name": "Ministry"} and shown["national_partners"] == {"entries": [{"id": "p", "name": "Partner"}]}
     full = json.loads(build.page_data(published, state_render=True))
     assert full["sources"] == published["sources"] and full["institutes"] == published["institutes"]
-    assert all(r["notes"] and r["related_bodies"][0]["website"] for r in full["jurisdictions"])
+    assert full["jurisdictions"][0]["related_bodies"] == state["related_bodies"]
     assert published == before
 
 
-def test_a_card_leaves_the_sources_it_never_draws_to_the_state_page():
-    """page.json holds only what the main page draws (hub, 22 Dec 2026): an established state's card names no related bodies, so
-    their claims, quotes and sources go; a kept claim's quote follows it to its new place, and the counts stay the dataset's."""
-    def claim(cid, source, **more):
-        return {"id": cid, "kind": "function", "code": "x", "text": cid, "source_ids": [source], "citations": {"text": [source]}, **more}
-    state = {"id": "XX", "kind": "state", "europe_scope": True, "status": "established", "name": "X", "summary": "S.",
-             "related_bodies": [{"id": "b", "name": "Body", "source_ids": ["body"]}], "claims": [claim("on-body", "body", body_id="b"), claim("own", "both")],
+def test_sources_only_the_state_pages_draw_leave_the_page_data():
+    """page.json holds only what the main page draws (hub, 22 Dec 2026): a state's bodies and claims stand on its page, so
+    their quotes and the sources nothing else cites go; the counts stay the dataset's."""
+    state = {"id": "XX", "kind": "state", "europe_scope": True, "status": "none_identified", "name": "X", "summary": "S.",
+             "related_bodies": [{"id": "b", "name": "Body", "source_ids": ["body"]}],
+             "claims": [{"id": "on-body", "kind": "function", "code": "x", "text": "on-body", "body_id": "b", "source_ids": ["body"], "citations": {"text": ["body"]}}],
              "source_ids": ["body", "both", "listed"], "citations": {"summary": ["both"], "related_bodies": ["body"], "display": ["body", "both"]},
              "display": {"source_links": ["body", "both", "listed"]}}
     def source(sid, *supports):
         return {"id": sid, "type": "primary", "excerpts": [{"text": sid, "supports": list(supports)}] if supports else []}
     published = {"dataset": {"version": "1.2.3"}, "jurisdictions": [state], "institutes": [],
-                 "sources": [source("body", "/jurisdictions/0/related_bodies/0/name", "/jurisdictions/0/claims/0/text"), source("both", "/jurisdictions/0/claims/1/text"), source("listed")]}
+                 "sources": [source("body", "/jurisdictions/0/related_bodies/0/name", "/jurisdictions/0/claims/0/text"), source("both", "/jurisdictions/0/summary"), source("listed")]}
     page = json.loads(build.page_data(published))
     shown = page["jurisdictions"][0]
-    assert [c["id"] for c in shown["claims"]] == ["own"] and "related_bodies" not in shown
+    assert "claims" not in shown and "related_bodies" not in shown
     assert [s["id"] for s in page["sources"]] == shown["source_ids"] == shown["display"]["source_links"] == ["both", "listed"]
-    assert page["sources"][0]["excerpts"][0]["supports"] == ["/jurisdictions/0/claims/0/text"]
-    assert shown["more_sources"] == 1 and page["source_counts"] == {"all": 3, "primary": 3}
+    assert page["source_counts"] == {"all": 3, "primary": 3}
     full = json.loads(build.page_data(published, state_render=True))
-    assert full["sources"] == published["sources"] and full["jurisdictions"][0]["claims"] == state["claims"] and "more_sources" not in full["jurisdictions"][0]
-    published["jurisdictions"][0]["status"] = "none_identified"  # whose card names its bodies
-    assert len(json.loads(build.page_data(published))["sources"]) == 3
+    assert full["sources"] == published["sources"] and full["jurisdictions"][0]["claims"] == state["claims"]
 
 
 def test_the_page_data_carries_its_build_mark_last():

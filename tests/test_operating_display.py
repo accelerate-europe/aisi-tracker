@@ -81,7 +81,6 @@ def display(status="established", outputs=None, lines=(), institute=True):
         links = "".join(f'<a class="cn" data-source-id="{sid}">1</a>' for sid in o["source_ids"])
         return f'<span class="cites">{links}</span>'
 
-    caveat = "Absence is not evidence of inactivity. 'Since' gives the date of the earliest known item of that kind."
     if outputs:
         # Text only, no glyph; each kind line, then its since date, then its own item's citations (item 27).
         kinds = [
@@ -97,23 +96,14 @@ def display(status="established", outputs=None, lines=(), institute=True):
         mark = '<span class="smark value" data-state="not_confirmed"><span>None found yet</span></span>'
     if not established:
         mark = NA
-    def label(name):
-        return f'<abbr class="g" tabindex="0" data-tip="{caveat}">{name}</abbr>' if name == "Evaluation work" else name
-
     values = [
         ("Evaluation work", "op", mark),
         ("Budget", "budget", missing),
         ("Staff", "staff", missing),
     ]
-    card = "".join(
-        # The card label is the dotted term that defines Evaluation work; its value carries no tip (Tooltip cues).
-        f'<div class="row" data-track="{check_page.CARD_TRACKS[name]}"><div class="k">{label(name)}</div><div class="v">{text}</div></div>'
-        for name, _, text in values
-        if institute and (established or name != "Evaluation work")
-    )
     cells = "".join(f'<td data-col="{key}">{text}</td>' for _, key, text in values)
     rule = "A published evaluation or joint testing exercise; absence is not evidence of inactivity."
-    html = f'<article class="card" data-j="GB">{card}</article><table class="world"><thead><tr><th data-k="op"><button>Evaluation work</button></th></tr></thead><tbody id="world-rows"><tr data-j="GB">{cells}</tr></tbody></table><ul id="rules"><li>{rule}</li></ul>'
+    html = f'<table class="world"><thead><tr><th data-k="op"><button>Evaluation work</button></th></tr></thead><tbody id="world-rows"><tr data-j="GB">{cells}</tr></tbody></table><ul id="rules"><li>{rule}</li></ul>'
     sources = [{"id": sid} for sid in dict.fromkeys(sid for item in outputs for sid in item["source_ids"])]
     return html, {"jurisdictions": [j], "institutes": [inst], "sources": sources}
 
@@ -134,7 +124,6 @@ def test_findings_show_kind_and_since_recorded_date(kind, day, since, label, cla
     for broken, error in (
         (html.replace(since, "Confirmed"), "Evaluation work differs"),
         (html.replace(f">{label}<", "><"), "Evaluation work differs"),
-        (html.replace("earliest known item of that kind", "first item"), "lacks the definition of since"),
     ):
         assert any(error in e for e in check_operating_output(broken, data)), error
 
@@ -166,27 +155,14 @@ def test_all_non_established_states_are_inapplicable_even_with_outputs(status):
     assert any("Evaluation work differs from structural absence" in e for e in errors)
     rows[0]["budget"] = "Not applicable"
     assert any("CSV applicability" in e for e in check_operating_output(html, data, rows))
-    # A dash in Budget for a state that has an institute, or a missing card row, fails.
+    # A dash in Budget for a state that has an institute fails.
     dashed = html.replace('<td data-col="budget">Not published</td>', f'<td data-col="budget">{NA}</td>')
     assert any("must be a structural absence exactly when" in e for e in check_operating_output(dashed, data))
-    assert any("card has no Staff row" in e for e in check_operating_output(html.replace('data-track="10"', 'data-track="99"'), data))
     # A state without an institute shows the dash everywhere.
     html, data = display(status, institute=False)
     rows = [{"id": "GB", "operational": "Not applicable", "budget": "Not applicable", "staff": "Not applicable"}]
     assert check_operating_output(html, data, rows) == []
     assert any("must be a structural absence" in e for e in check_operating_output(html.replace(NA, "Not published"), data))
-
-
-@pytest.mark.parametrize(
-    ("label", "value"),
-    [("Evaluation work", NA), ("Evaluation work", "Not applicable")],
-)
-def test_cards_omit_structurally_absent_rows(label, value):
-    html, data = display("planned")
-    row = f'<div class="row" data-track="{check_page.CARD_TRACKS[label]}"><div class="k">{label}</div><div class="v">{value}</div></div>'
-    html = html.replace('data-j="GB">', 'data-j="GB">' + row, 1)
-    errors = check_operating_output(html, data)
-    assert any(f"card shows {label} before establishment" in e for e in errors)
 
 
 def test_structural_dash_needs_screen_reader_text():
@@ -218,33 +194,9 @@ def test_two_kinds_have_separate_citations():
     assert expected_operating_lines(data["jurisdictions"][0], data["institutes"][0]) == list(lines)
 
 
-@pytest.mark.parametrize(
-    ("old", "new", "error"),
-    [
-        ('data-state="not_confirmed"', 'data-state="confirmed"', "text mark missing"),
-        (
-            'data-tip="Absence is not evidence of inactivity.',
-            'data-tip="Old wording',
-            "label lacks finding wording",
-        ),
-    ],
-)
-def test_swatch_and_tooltip_regressions_fail(old, new, error):
+def test_a_mark_that_claims_work_fails():
     html, data = display()
-    assert any(error in e for e in check_operating_output(html.replace(old, new), data))
-
-
-def test_mini_cards_have_no_field_rows():
-    html, data = display(status="none_identified")
-    html = html.replace('<article class="card"', '<article class="card mini"')
-    soup = BeautifulSoup(html, "html.parser")
-    soup.select_one("article").clear()
-    assert check_operating_output(str(soup), data) == []
-    soup.select_one('[data-col="op"]').string = "Not published"
-    assert any(
-        "table Evaluation work differs" in e
-        for e in check_operating_output(str(soup), data)
-    )
+    assert any("text mark missing" in e for e in check_operating_output(html.replace('data-state="not_confirmed"', 'data-state="confirmed"'), data))
 
 
 def test_real_table_sort_keeps_gaps_last_in_both_directions():
@@ -289,7 +241,7 @@ def test_actual_page_renderer_attaches_each_clause_citation(shared_source):
         source.index("  var MON =") : source.index("  function saveText(")
     ]
     renderers = source[
-        source.index("  function statusMark") : source.index("  function statusGroup")
+        source.index("  function statusMark") : source.index("  // Where a state's name leads")
     ]
     tooltip = next(
         line for line in source.splitlines() if line.startswith("  var OPHELP =")
@@ -352,7 +304,7 @@ def test_actual_page_renderer_attaches_each_clause_citation(shared_source):
         {"kind": "published_work", "clauseClass": "value-line activity-clause", "text": "Technical work", "sources": [[report_source]], "clauseCites": 0, "since": "since Mar 2025", "sinceClass": "small qualifiers activity-since"},
     ]
     assert actual["swatches"] == []  # Evaluation work stays text, without status circles.
-    assert actual["tooltip"] is None and actual["tabIndex"] is None  # Tooltip cues (owner, 4 Dec 2026): the value has no tip; the card's label defines it
+    assert actual["tooltip"] is None and actual["tabIndex"] is None  # Tooltip cues (owner, 4 Dec 2026): the value has no tip
     assert "'since' gives the date of the earliest known item of that kind" in actual["definition"] and len(re.findall(r"[.!?](?:\s|$)", actual["definition"])) <= 2  # rule 12: two sentences at most
 
 
@@ -391,7 +343,6 @@ def test_oracle_rejects_extra_text_anywhere_in_the_value():
     assert check_operating_output(html, data) == []
     extra = "<span>Confirmed operational since 2020</span>"
     for broken in (
-        html.replace("</div></div><div class=\"row\" data-track=\"9\"><div class=\"k\">Budget", extra + "</div></div><div class=\"row\" data-track=\"9\"><div class=\"k\">Budget"),
         html.replace("</span></span></span></span></td>", "</span></span></span></span>" + extra + "</td>", 1),
         re.sub(r'(since 2025<span class="cites">.*?</span></span></span></span>)', lambda m: m.group(1) + extra, html, count=1),
     ):

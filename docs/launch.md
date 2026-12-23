@@ -19,7 +19,7 @@ One-time setup for the first public release; every release, the first included, 
 ## Verify publication
 
 - `https://aisi.accelerate-europe.org/` loads over HTTPS without authentication or certificate warnings, HTTP redirects to HTTPS, and the version, dates and canonical address are as expected.
-- The page at 1440, 1000 and 390 px in light and dark themes matches the reviewed build: cards, filters, table, funding, disclosures and keyboard navigation.
+- The page at 1440, 1000 and 390 px in light and dark themes matches the reviewed build: map, filters, table, funding, disclosures and keyboard navigation.
 - JSON, CSVs, schema, data package, the API index and sample jurisdiction and institute records download; the published dataset hash matches the reviewed build; both map formats under `maps/aisi-europe` and the favicon open; `LICENSE` and `LICENSE-DATA` match the packaged files by SHA-256.
 - `robots.txt`, `sitemap.xml`, JSON-LD and the social preview image and metadata are right; the tracker may be indexed and the error page is not in the sitemap.
 - An invented nested path returns HTTP 404 with the custom error page, its favicon and a working return link; the tracker served at a missing path is not a correct 404.
