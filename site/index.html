@@ -1959,7 +1959,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // that date (a date once: owner, 16 Dec 2026, item 36; hub, 18 Dec). A full list of several keeps every entry's date, as its order is by date; a single entry has none there either (evOnlyDate).
   function evShortDate(status, date) {
     var plain = function (text) { return text.replace(/\s+/g, " ").trim(); };
-    return [].some.call(status.querySelectorAll(".meta-item"), function (n) { return plain(n.textContent).replace(/^(?:since|assigned) /, "") === plain(date); }) ? "" : date;
+    return [].some.call(status.querySelectorAll(".meta-item"), function (n) { return plain(n.textContent).replace(/^(?:since|assigned|proposed) /, "") === plain(date); }) ? "" : date;
   }
   // The external marker is one drawn arrow everywhere (links and the tooltip line naming a source's host), bound to the end of the last word (at most its last six characters) in a no-wrap span, so it never starts a line on its own and a long word can still break.
   function bindArrow(x) {

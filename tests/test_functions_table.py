@@ -461,6 +461,7 @@ for(const [lead,assigned,shown] of [['m2','2022-06-15',''],['m3','2022-06-15','M
   assert.equal(evEntryLine(row,lead,null,true).children[0].textContent,shown);
   assert.equal(evEntryLine(row,lead,null,false).children[0].textContent,fmtDate(CLAIM_INDEX[lead].excerpts[0].source.published));
 }
+assert.equal(evEntryLine({value:'both',proposed:true,claim_ids:['m2','a'],since:'2024-11-20',assigned:'2022-06-15',lead:'m2'},'m2',null,true).children[0].textContent,''); // "proposed 15 Jun 2022" gives it too
 assert.equal(evStatusText({value:'both',claim_ids:['m2','a'],since:'2024-11-20',assigned:'2022-06-15'}),'Active since 20 Nov 2024, assigned 15 Jun 2022');
 // One list, newest first, whatever an entry's kind: a month after the days it holds, undated last, ties in the row's own order.
 const published={m:'2024-05-01',a1:'2025-03-09',a2:'2025-03',m2:'2023',a3:'2025-03-09',a4:'2024-06',a5:undefined};

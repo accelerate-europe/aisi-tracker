@@ -15799,6 +15799,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                     need(Math.abs(rect.width - 8) <= 1 && Math.abs(rect.height - (value === 'not_coded' ? 2 : 8)) <= 1, key + ': pip dimensions differ');
                     if (value === 'activity' || value === 'both') need(!transparent(style.backgroundColor), key + ': active pip is not filled');
                     else if (value === 'mandate') need(transparent(style.backgroundColor) && parseFloat(style.borderLeftWidth) >= 1, key + ': pip outline missing');
+                    else if (value === 'proposed') need(transparent(style.backgroundColor) && parseFloat(style.borderLeftWidth) >= 1 && style.borderLeftStyle === 'dotted', key + ': proposed pip is not a dotted ring');
                     else if (value === 'not_found') need(transparent(style.backgroundColor) && smallDot(style), key + ': not-found pip is not a small filled dot without an outline');
                     else need(!transparent(style.backgroundColor) && style.backgroundColor === getComputedStyle(box.querySelector('.fn-legend.fn-phone-only')).color, key + ': uncoded dash is not muted');
                   };
