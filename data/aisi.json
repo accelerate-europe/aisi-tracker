@@ -12080,7 +12080,7 @@
           "fi-ai-supervision-act1377-2025"
         ],
         "governance_note": "The AI supervision act allocates national AI Act responsibilities, including the single contact and sectoral supervision. These regulatory roles do not establish a qualifying model-evaluation institute.",
-        "why_none": "We found no Finnish law or government decision that gives a body the task of testing advanced AI models. What we did find: the Act on the Supervision of Certain Artificial Intelligence Systems (passed by Parliament, in force since January 2026), which names supervising authorities and makes the Transport and Communications Agency the single point of contact.",
+        "why_none": "We found no Finnish law or government decision that gives a body the task of testing advanced AI models. What we did find: the Act on the Supervision of Certain Artificial Intelligence Systems (passed by Parliament, in force since January 2026), which names supervising authorities and makes the Transport and Communications Agency (Traficom) the single point of contact.",
         "log": [],
         "passes": [
           {
@@ -12090,7 +12090,7 @@
               "en"
             ],
             "places": [
-              "Finlex",
+              "the statute database Finlex",
               "the government's and ministries' sites",
               "the agencies' sites",
               "web search"
@@ -12106,7 +12106,7 @@
               "en"
             ],
             "places": [
-              "the statute database",
+              "the statute database Finlex",
               "the ministries' and agencies' sites",
               "the government's publication archive",
               "web search"
@@ -13995,8 +13995,8 @@
               "et"
             ],
             "places": [
-              "the Riigikogu's site",
-              "Riigi Teataja",
+              "the parliament's site (Riigikogu)",
+              "the State Gazette (Riigi Teataja)",
               "TTJA's site",
               "the economic ministry's site"
             ],
@@ -15131,7 +15131,7 @@
           "hr-national-ai-plan-text-2026"
         ],
         "governance_note": "The government adopted the national AI plan to 2032 on 17 December 2026. The plan was read as the file attached to the agenda of that session.",
-        "why_none": "We found no Croatian law or government decision that gives a body the task of testing advanced AI models. What we did find: a National Plan for AI Development to 2032 (adopted by the government on 17 December 2026), providing for €936.1 million of investment and a Croatian large language model. The plan text put to that session says that national capacity to assess the capabilities, security and resilience of advanced AI systems, including models, will be developed by linking existing institutions; it names no body for this.",
+        "why_none": "We found no Croatian law or government decision that gives a body the task of testing advanced AI models. What we did find: a National Plan for AI Development to 2032 (adopted by the government on 17 December 2026), which estimates its total funding needs at €936.1 million and plans a Croatian large language model. The plan text put to that session says that national capacity to assess the capabilities, security and resilience of advanced AI systems, including models, will be developed by linking existing institutions; it names no body for this.",
         "log": []
       },
       "source_ids": [
@@ -16463,12 +16463,12 @@
         {
           "id": "claims-58abd4a3c7834968bf483e34b71a7016",
           "kind": "function",
-          "code": "talent",
+          "code": "research",
           "basis": "activity",
           "body_id": "related_bodies-c1353e6dfb135bde8b5daeef997324c8",
-          "text": "INSAIT's news page names its special four-year EXPLORER bachelor's programme, aimed at developing talented Bulgarian students.",
+          "text": "INSAIT, an institute for computer science, artificial intelligence and technology, lists secure and trustworthy AI among its research areas.",
           "source_ids": [
-            "bg-insait-digitalk"
+            "bg-insait-home"
           ]
         }
       ]
@@ -24907,7 +24907,7 @@
     {
       "id": "LA",
       "name": "Laos",
-      "summary": "No qualifying institute identified. In September 2026 the government agreed in principle to adopt a National AI Strategy for 2026 to 2035 and had told the Ministry of Technology and Communications to revise the draft. Final approval has not been reported.",
+      "summary": "No qualifying institute identified. In September 2026 the government agreed in principle to adopt a National AI Strategy for 2026 to 2035 and had told the Ministry of Technology and Communications to revise the draft. We found no report of final approval.",
       "related_bodies": [
         {
           "name": "Ministry of Technology and Communications",
@@ -24982,14 +24982,13 @@
           "la-kpl-2026-01"
         ],
         "governance_note": "The state news agency reports the national AI strategy and UNESCO readiness process; in September 2026 the government agreed in principle to adopt the strategy, and final approval is not reported.",
-        "why_none": "We found no Lao law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft National AI Strategy for 2026 to 2035 (the government agreed in principle in September 2026 to adopt it; final approval has not been reported) and a UNESCO AI readiness assessment (its report was launched in January 2026 at a workshop of the Ministry of Technology and Communications and UNESCO)."
+        "why_none": "We found no Lao law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft National AI Strategy for 2026 to 2035 (the government agreed in principle in September 2026 to adopt it; we found no report of final approval) and a UNESCO AI readiness assessment (its report was launched in January 2026 at a workshop of the Ministry of Technology and Communications and UNESCO)."
       },
       "source_ids": [
         "la-kpl-2026-01",
         "la-star-2026-09",
         "eap-iseas-2026"
       ],
-      "notes": "The government agreed in principle in September 2026 to adopt an AI strategy for 2026 to 2035, The Star reported. The Ministry of Technology and Communications was told to revise the draft.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -26960,7 +26959,7 @@
       "related_bodies": [
         {
           "name": "AKSHI AI Directorate",
-          "role": "It is a directorate of the National Agency for Information Society (AKSHI). No model-evaluation mandate was stated.",
+          "role": "A job notice of September 2026 shows that the agency has this directorate. We found no text that describes its tasks.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-330c48d8be855d1ab71dcccd58d4348c",
@@ -27867,7 +27866,7 @@
       "name": "Kazakhstan",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The Kazakhstan AI Safety Institute described advanced-AI safety research on its website, which is now offline, but no government designation of it was found; AI-system audits are left to independent auditors. A decree of 18 December 2026 on cybersecurity orders the Government to set up a cyber range for validating and certifying AI models and AI protection tools; it names no body to run it.",
+      "summary": "No qualifying institute identified. The Kazakhstan AI Safety Institute described advanced-AI safety research on its website, which is now offline, but no government designation of it was found; AI-system audits are left to independent auditors. A decree of 18 December 2026 on cybersecurity orders the Government to set up a cyber range (a closed environment for security tests) for validating and certifying AI models and AI protection tools; it names no body to run it.",
       "related_bodies": [
         {
           "name": "Department of Artificial Intelligence and Data Management, Ministry of AI and Digital Development",
@@ -30311,7 +30310,7 @@
       "id": "BR",
       "name": "Brazil",
       "kind": "state",
-      "summary": "No qualifying institute or commitment identified. PBIA action 51 provides for a national centre researching AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit. We found no text that gives it the task of testing advanced AI models. The separate CEBRI and ITS Rio AISO design is a non-governmental proposal, with no government adoption found. The rapporteur of the general AI bill, PL 2338/2023, has presented a text, and the Chamber put the vote off to February 2027.",
+      "summary": "No qualifying institute or commitment identified. PBIA action 51 provides for a national centre researching AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit. We found no text that gives it the task of testing advanced AI models. The separate CEBRI and ITS Rio AISO design is a non-governmental proposal, with no government adoption found. The rapporteur of the general AI bill (No. 2338/2023) has presented a text, and the Chamber put the vote off to February 2027.",
       "check": {
         "last_checked": "2026-10-17",
         "method": "individual",
@@ -30430,7 +30429,7 @@
           "br-r6-executive-bill"
         ],
         "governance_note": "Portuguese and English PBIA texts confirm a centre for research on AI risks, with easier auditing among its expected impacts, while the scope covering advanced models remains unresolved. Government bill 6237/2025 would assign regulatory and advisory roles, including compliance audits. Neither text establishes a qualifying national model-evaluation designation. The independent AISO report is not treated as a government-appointed inquiry.",
-        "why_none": "We found no Brazilian law or government decision that gives a body the task of testing advanced AI models. What we did find: a Brazilian AI Plan, which foresees R$ 23 billion of investment to 2028 and a national centre for research on AI risks, security and transparency, and a national AI regulation system (proposed by the executive, 2025).",
+        "why_none": "We found no Brazilian law or government decision that gives a body the task of testing advanced AI models. What we did find: a Brazilian AI Plan, which foresees R$ 23 billion of investment to 2028 and a national centre for research on AI risks, safety and transparency, and a national AI regulation system (proposed by the executive, 2025).",
         "passes": [
           {
             "date": "2026-12-22",
@@ -30486,9 +30485,9 @@
       ],
       "related_bodies": [
         {
-          "name": "Centro Nacional de Transparência Algorítmica e IA Confiável (PBIA action 51)",
-          "name_en": "National Centre for Algorithmic Transparency and Trustworthy AI (PBIA action 51)",
-          "role": "It is a national research centre that action 51 of the Brazilian AI Plan (PBIA) provides for, with R$ 40 million for 2024-2028. Its remit would cover research and studies on AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit and evaluate.",
+          "name": "Centro Nacional de Transparência Algorítmica e IA Confiável (planned)",
+          "name_en": "National Centre for Algorithmic Transparency and Trustworthy AI (planned)",
+          "role": "It is a planned national research centre, provided for in action 51 of the Brazilian AI Plan (PBIA) with R$ 40 million for 2024-2028. Its remit would cover research and studies on AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit and evaluate.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -30501,7 +30500,7 @@
         },
         {
           "name": "Brazilian Institute for AI Safety and Opportunities (AISO), non-governmental proposal",
-          "role": "CEBRI and ITS Rio published an institutional design on 18 September 2025. The full report describes an exploratory proposal to stimulate debate. We found no sign that the government commissioned, proposed or adopted it.",
+          "role": "Two non-governmental Brazilian institutes, the Brazilian Center for International Relations (CEBRI) and the Institute for Technology and Society (ITS Rio), published a design for it on 18 September 2025. The full report describes an exploratory proposal to stimulate debate. We found no sign that the government commissioned, proposed or adopted it.",
           "counts_as_aisi": false,
           "source_ids": [
             "br-itsrio-aiso",
@@ -30511,8 +30510,8 @@
           "id": "related_bodies-2557febf0d165a28bba05e1549654008"
         },
         {
-          "name": "ANPD and the regulatory system discussed under PL 2338/2023",
-          "role": "ANPD handles data protection and enforces two 2026 decrees with rules on AI; a general AI law is proposed. The rapporteur of that bill, PL 2338/2023, has presented a text, and the Chamber of Deputies put the vote off to February 2027. The government bill PL 6237/2025 joined to it proposes regulatory coordination and advisory committees. ANPD finished the tests of its first AI and data-protection sandbox, publishing the final monitoring report on 5 November 2026, and is preparing a second edition on the safe use of digital games by children and adolescents. We found no text that gives ANPD the task of testing advanced AI models.",
+          "name": "ANPD and the regulatory system proposed in Bill 2338/2023",
+          "role": "ANPD handles data protection and enforces two 2026 decrees with rules on AI; a general AI law is proposed. The rapporteur of that bill (No. 2338/2023) has presented a text, and the Chamber of Deputies put the vote off to February 2027. The government's Bill 6237/2025 joined to it proposes regulatory coordination and advisory committees. ANPD finished the tests of its first AI and data-protection sandbox, publishing the final monitoring report on 5 November 2026, and is preparing a second edition on the safe use of digital games by children and adolescents. We found no text that gives ANPD the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -30633,7 +30632,7 @@
           "id": "related_bodies-72a2065b31634da7a2fa9e6100065381"
         }
       ],
-      "notes": "The Presidency announced on 20 August 2026 that the applied AI research centre of the Federal University of Minas Gerais is to set up the National Centre for Algorithmic Transparency and Trustworthy AI. It is to develop research, methods and tools for transparency, explainability, auditability, safety, risk assessment and bias mitigation. Mobile Time reported the same day that it is also to carry out audits and develop methods for evaluating the quality and transparency of AI models. We found no act creating it. The government's bill PL 6237/2025 would let ANPD and the authorities for each sector audit high-risk AI applications and designate general-purpose AI models on the market as materially relevant. A deputy's separate bill, PL 5960/2025, would create Insoed, a network of public and private laboratories to test, certify and set technical standards for AI.",
+      "notes": "The Presidency announced on 20 August 2026 that the applied AI research centre of the Federal University of Minas Gerais is to set up the National Centre for Algorithmic Transparency and Trustworthy AI. It is to develop research, methods and tools for transparency, explainability, auditability, safety, risk assessment and bias mitigation. Mobile Time reported the same day that it is also to carry out audits and develop methods for evaluating the quality and transparency of AI models. We found no act creating it. The government's Bill 6237/2025 would let ANPD and the authorities for each sector audit high-risk AI applications and designate general-purpose AI models on the market as materially relevant. A deputy's separate Bill 5960/2025 would create Insoed, a network of public and private laboratories to test, certify and set technical standards for AI.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Look for the act creating the PBIA centre that the Presidency announced on 20 August 2026 and clarify duties concerning advanced models; check PL 2338/2023 and government bill 6237/2025 for later institutional acts."
@@ -31200,7 +31199,7 @@
           "negative-second-bz-2026"
         ],
         "governance_note": "The government's July 2026 press release says Belize intends to advance the development of a national AI policy for innovation, digital transformation and economic competitiveness, with the Ministry of Economic Transformation engaging development partners. The e-governance portal records regional dialogue on ethical AI frameworks. Neither describes a body to evaluate advanced models.",
-        "why_none": "We found no Belizean law or government decision that gives a body the task of testing advanced AI models. What we did find: a planned national AI policy (the government stated its intention in July 2026) and a proposed regional AI hub for Central America, which a minister advocated Belize should host."
+        "why_none": "We found no Belizean law or government decision that gives a body the task of testing advanced AI models. What we did find: a planned national AI policy (the government stated its intention in July 2026) and a proposed regional AI hub for Central America, which a minister wants Belize to host."
       },
       "source_ids": [
         "bz-pr172-cabei",
@@ -31210,7 +31209,7 @@
         {
           "name": "Ministry of Economic Transformation",
           "website": "https://met.gov.bz/",
-          "role": "It is to continue engaging the Central American Bank for Economic Integration (CABEI) and other development partners. Belize has expressed its intention to develop a national AI policy.",
+          "role": "The government says that the ministry will continue talks with the Central American Bank for Economic Integration (CABEI) and other partners on making Belize a regional leader in emerging technologies. Belize has expressed its intention to develop a national AI policy.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-4ab9c32dbfad5cb487cdf539e76ed2df",
@@ -31313,7 +31312,7 @@
           "cl-senado-bill"
         ],
         "governance_note": "On 4 December 2026 the government asked the Senate to replace the text of the AI bill. The science ministry says that the new text creates no separate system of fines for AI and leaves enforcement to the authorities competent under existing laws. On 14 December 2026 the ministry described the text as a proposal still before the Senate.",
-        "why_none": "We found no Chilean law or government decision that gives a body the task of testing advanced AI models. What we did find: an AI bill (before the Senate for its second stage as of October 2025), which began as a parliamentary motion and a government bill, and which the government asked the Senate on 4 December 2026 to replace with a new text that, the science ministry says, creates no AI safety institute."
+        "why_none": "We found no Chilean law or government decision that gives a body the task of testing advanced AI models. What we did find: an AI bill, in its second stage in the Senate since October 2025, which began as a parliamentary motion and a government bill. On 4 December 2026 the government asked the Senate to replace its whole text; the science ministry says that the new text creates no AI safety institute."
       },
       "source_ids": [
         "cl-senado-bill",
@@ -31445,7 +31444,7 @@
           "name": "Ministerio de Ciencia, Tecnología e Innovación",
           "name_en": "Ministry of Science, Technology and Innovation",
           "website": "https://www.minciencias.gov.co",
-          "role": "A bill to regulate AI, as filed in July 2026, would make it the national AI authority; the rapporteurs' September 2026 text would instead have it coordinate AI governance jointly with the ICT ministry and the Superintendence of Industry and Commerce. It would not be a model evaluation institute.",
+          "role": "A bill to regulate AI, as filed in July 2026, would make it the national AI authority; the rapporteurs' September 2026 text would instead have it coordinate AI governance jointly with the ICT ministry and the Superintendence of Industry and Commerce. Neither text gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-fc81d633d7fd5f7eb6e8ec2a84a6c585",
@@ -32814,7 +32813,7 @@
           "jm-jis-draft-policy"
         ],
         "governance_note": "The Prime Minister's Office and government information service describe the National AI Task Force's policy and legislative deliverables, including a draft policy due in November 2026.",
-        "why_none": "We found no Jamaican law or government decision that gives a body the task of testing advanced AI models. What we did find: a reconstituted National AI Task Force (convened by the Office of the Prime Minister, February 2026), charged with drafting a national AI policy by November 2026 and a legislative framework within 12 months. In October 2026 the policy was still being drafted.",
+        "why_none": "We found no Jamaican law or government decision that gives a body the task of testing advanced AI models. What we did find: a reconstituted National AI Task Force (convened by the Office of the Prime Minister, February 2026), charged with drafting a national AI policy by November 2026 and a legislative framework within 12 months of February 2026. In October 2026 the policy was still being drafted; we found no later report.",
         "passes": [
           {
             "date": "2026-11-24",
@@ -35379,7 +35378,7 @@
       "name": "United Arab Emirates",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. A joint release of May 2026 by the Cyber Security Council, Cisco and Open Innovation AI announces a national lab for security and safety testing of AI models, agents and applications as a certification and conformance service for organisations.",
+      "summary": "No qualifying institute identified. A joint release of May 2026 by the Cyber Security Council, Cisco and Open Innovation AI announces a national lab, which it says is already operational, for security and safety testing of AI models, agents and applications as a certification and conformance service for organisations.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -35634,7 +35633,7 @@
         "name": "National AI Test and Validation Lab",
         "stage": "exists",
         "gap": "remit",
-        "note": "A joint release announces the government-governed lab for security, safety and trustworthiness testing and certification of models, agents and applications, including continuous red-teaming. Its listed evaluations include risks of agent tool-use, but the release presents the service as policy conformance and verification against security standards for organisations, without identifying a qualifying national evaluation role.",
+        "note": "The release presents the lab as a certification service: it checks AI models, agents and applications of government bodies and companies against UAE cybersecurity policies and international standards and certifies those that pass. Its evaluations cover the robustness and safety of models and the risks of agents' use of tools.",
         "source_ids": [
           "ae-zawya-2026-primary-proposal",
           "ae-zawya-2026"
@@ -35991,7 +35990,7 @@
       "name": "Israel",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. Government sources describe the National AI Directorate and an institute for applied AI, alongside cyber defence and regulatory testing. The AI Index reports an AI Security Research Unit, unconfirmed by official sources.",
+      "summary": "No qualifying institute identified. Government sources describe the National AI Directorate and an institute for applied AI, alongside cyber defence and regulatory testing. Stanford's AI Index Report 2026 lists an 'AI Security Research Unit' in Israel; we found no government text that confirms it.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -36133,6 +36132,27 @@
             "national_or_official": true,
             "query": "מכון לבטיחות בינה מלאכותית ישראל הערכת מודלים מטה הבינה המלאכותית 2026",
             "source_ids": []
+          },
+          {
+            "date": "2026-12-23",
+            "language": "en",
+            "national_or_official": false,
+            "query": "\"AI Security Research Unit\" Israel government AI safety institute",
+            "source_ids": []
+          },
+          {
+            "date": "2026-12-23",
+            "language": "he",
+            "national_or_official": true,
+            "query": "יחידת מחקר אבטחת בינה מלאכותית מערך הסייבר הלאומי מכון בטיחות AI ממשלתי",
+            "source_ids": []
+          },
+          {
+            "date": "2026-12-23",
+            "language": "en",
+            "national_or_official": false,
+            "query": "Israel National Cyber Directorate unit testing security of AI models Israel AI Security Institute 2026",
+            "source_ids": []
           }
         ],
         "independent_source_ids": [],
@@ -36144,7 +36164,7 @@
           "il-r6-nagel-report"
         ],
         "governance_note": "Retrieved government programme material identifies the Directorate, applied research institute, regulatory testing and AI cyber-defence work. The Hebrew Nagel report concerns national AI research, compute and coordination. The only evidence for the separately reported AI Security Research Unit is a third-party catalogue entry that supplies no primary citation for the unit; its existence and remit have not been verified in a primary source. This evidence gap keeps confidence low.",
-        "why_none": "We found no Israeli law or government decision that gives a body the task of testing advanced AI models. What we did find: a National AI Program (launched by the Prime Minister and the National AI Directorate, 2026), which plans computing facilities running 100,000 graphics processors, and a National Institute for Impact Driven AI, whose launch was reported in November 2026."
+        "why_none": "We found no Israeli law or government decision that gives a body the task of testing advanced AI models. What we did find: a National AI Program (launched by the Prime Minister and the National AI Directorate, 2026), which aims for at least 100,000 advanced AI accelerators (specialised chips), and a National Institute for Impact Driven AI, which appears to be the institute whose launch the news service JNS reported in November 2026. Stanford's AI Index Report 2026 lists an 'AI Security Research Unit' in Israel among 'fully operational institutes' for AI safety. We found no government text that confirms the unit or its tasks."
       },
       "source_ids": [
         "il-globes-2026",
@@ -36173,7 +36193,7 @@
         },
         {
           "name": "National Institute for Impact Driven AI",
-          "role": "It is described in the National AI Directorate's programme as applying AI to medicine, genomics, climate and infrastructure. The news service JNS reported its launch in November 2026. We found no text that gives it the task of testing advanced AI models.",
+          "role": "It is described in the National AI Directorate's programme as applying AI to medicine, genomics, climate and infrastructure. In November 2026 the news service JNS reported the launch of a 'National Institute for Impact-Oriented Artificial Intelligence' within the Directorate, which appears to be the same body. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -36543,7 +36563,7 @@
         "name": "Egyptian Center for Responsible AI",
         "stage": "exists",
         "gap": "remit",
-        "note": "The communications ministry says the centre was set up as the technical and executive arm of the National Council for Artificial Intelligence, Quantum Computing and Emerging Technologies. Its listed duties include managing an AI audit laboratory for testing AI systems before wide deployment, and research and technical assessments of emerging technology trends and their risks. The page states no task of evaluating general-purpose or frontier models, and no founding act was found.",
+        "note": "The communications ministry says the centre was set up as the technical and executive arm of the National Council for Artificial Intelligence, Quantum Computing and Emerging Technologies. Its listed duties also include research and technical assessments of emerging technology trends and their risks. The page does not mention testing general-purpose or frontier models, and we found no act that sets the centre up.",
         "source_ids": [
           "eg-mcit-ai-council"
         ]
@@ -36858,7 +36878,7 @@
           "negative-second-jo-2026"
         ],
         "governance_note": "The digital economy ministry identifies the 2020 AI policy, 2023-2027 national strategy and implementation plan, and national AI code of ethics.",
-        "why_none": "We found no Jordanian law or government decision that gives a body the task of testing advanced AI models. What we did find: a Jordanian AI policy of 2020 (approved) and, drawn up afterwards, a National AI Strategy and Implementation Plan for 2023 to 2027 and a National AI Code of Ethics."
+        "why_none": "We found no Jordanian law or government decision that gives a body the task of testing advanced AI models. What we did find: a Jordanian AI policy of 2020, approved by the government, a National AI Strategy and Implementation Plan for 2023 to 2027, and a National AI Code of Ethics."
       },
       "source_ids": [
         "negative-second-jo-2026",
@@ -37585,7 +37605,7 @@
         "name": "Centre for Evaluation and Approval of the Security of AI Systems",
         "stage": "planned",
         "gap": "remit",
-        "note": "The National AI Development Law, passed on 19 August 2026, provides for the centre (articles 3 and 7). It is to evaluate AI systems, not general-purpose models as such, and we found nothing showing that it has been set up.",
+        "note": "The National AI Development Law, passed on 19 August 2026, provides for the centre (articles 3 and 7) and has it evaluate foreign and domestic AI systems every six months, according to their risk. It does not mention testing advanced AI models.",
         "source_ids": [
           "ir-ai-law-2026"
         ]
@@ -37947,7 +37967,7 @@
           "id": "related_bodies-cda3f572f61857c2b7ad67ca3aba73b3"
         }
       ],
-      "notes": "Djibouti presented the outline of its first national AI strategy, for 2026 to 2030, on 3 September 2026. An assessment with UNESCO rates the country's readiness for AI as 'emerging' and says that no legislation dedicated to AI was in place at the time of the assessment.",
+      "notes": "An assessment with UNESCO rates the country's readiness for AI as 'emerging' and says that no legislation dedicated to AI was in place at the time of the assessment.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Whether the national AI strategy's governance pillar creates an AI oversight or testing body."
@@ -38034,7 +38054,7 @@
           "dz-mesrs-third-meeting-2026"
         ],
         "governance_note": "The primary government account describes AI-governance coordination and the scientific advisory council; the strategy's adoption status remains uncertain.",
-        "why_none": "We found no Algerian law or government decision that gives a body the task of testing advanced AI models. What we did find: a National Scientific Council on AI (set up as an advisory body) and a National Higher School of Artificial Intelligence (set up), according to the higher education minister in 2024, and a national research centre for AI and data (draft decree approved at a meeting chaired by the minister, September 2026)."
+        "why_none": "We found no Algerian law or government decision that gives a body the task of testing advanced AI models. What we did find: a National Scientific Council on AI, an advisory body, and a National Higher School of Artificial Intelligence, both set up according to the higher education minister in 2024, and a national research centre for AI and data (draft decree approved at a meeting chaired by the minister, September 2026)."
       },
       "source_ids": [
         "dz-radioalgerie-council-2024-primary-proposal",
@@ -38071,7 +38091,7 @@
           ]
         }
       ],
-      "notes": "Algerian Radio reported in December 2024 that the national AI strategy had been adopted. Agence Ecofin reported on 1 June 2026 that the strategy was being prepared, and that a government meeting chaired by the Prime Minister had examined the draft the week before. The two reports differ on whether the strategy has been adopted.",
+      "notes": "Algerian Radio reported in December 2024 that the national AI strategy had been adopted; Agence Ecofin reported on 1 June 2026 that the government had examined a draft the week before. Since September 2026 the higher education ministry has reported meetings on implementing the strategy.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Whether the implementation roadmap names a safety, testing or regulatory body."
@@ -38175,7 +38195,7 @@
       "related_bodies": [
         {
           "name": "Communications and Media Commission",
-          "role": "Under its consultation draft of September 2026 the Commission would license AI services, set the method for classifying their risks, inspect licensees and, when needed, bring in independent experts to evaluate AI systems. Providers or operators of general-purpose models would have to test them for safety, security and bias before release. The draft is not evidence of enacted rules or an institute to evaluate advanced models.",
+          "role": "Under its consultation draft of September 2026 the Commission would license AI services, set the method for classifying their risks, inspect licensees and, when needed, bring in independent experts to evaluate AI systems. Providers or operators of general-purpose models would have to test them for safety, security and bias before release. The draft sets up no institute to test advanced AI models, and we found no report that it has been adopted.",
           "counts_as_aisi": false,
           "source_ids": [
             "iq-cmc-draft-2026",
@@ -38498,7 +38518,7 @@
           ]
         }
       ],
-      "notes": "The draft was open for comments until 31 October 2026 and calls its bodies proposals that need the ministries' agreement. It would have the evaluation office check whether AI systems are fit for use in sensitive areas, and it does not say what the red-team lab would test.",
+      "notes": "The draft was open for comments until 31 October 2026 and calls its bodies proposals that need the ministries' agreement. It does not say what the red-team lab would test.",
       "next_check": {
         "date": "2027-02-01",
         "reason": "Rescheduled from 30 November 2026. Check whether the strategy is adopted after its consultation and whether either proposed body gains a stated model-level remit."
@@ -38533,7 +38553,7 @@
         "name": "Lebanon AI Evaluation Office",
         "stage": "proposed",
         "gap": "remit",
-        "note": "The draft National AI Strategy 2032, dated September 2026, proposes the office to check independently whether AI systems are fit for use in sensitive areas. It does not say that the office would test advanced AI models, and we have not found that the strategy was adopted.",
+        "note": "The draft National AI Strategy 2032, dated September 2026, proposes the office to check independently whether AI systems are fit for use in sensitive areas. It does not say that the office would test advanced AI models.",
         "source_ids": [
           "lb-mitai-strategy-2032"
         ]
@@ -39991,7 +40011,7 @@
           "id": "related_bodies-1244c48721d853679d6f2e2f7a6fd3ed"
         }
       ],
-      "notes": "The 2023 strategy expected an AI regulatory body to be set up later and planned a controlled environment for AI projects until then. The Ministry of Digital Transformation and Innovation lists a National AI Agency (ANAI) as set up in 2026, without stating its powers. It also lists designing and running regulatory sandboxes for AI among its own tasks.",
+      "notes": "The 2023 strategy expected an AI regulatory body to be set up later and planned a controlled environment for AI projects until then. The Ministry of Digital Transformation and Innovation lists designing and running regulatory sandboxes for AI among its own tasks.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "the 2023-2027 strategy ends in 2027; check for a successor strategy or an AI regulator."
@@ -40841,7 +40861,7 @@
           "cm-minpostel-ai-for-good-lab-2026"
         ],
         "governance_note": "Official ministry procurement notice describes the national AI strategy-development mandate and governance/coordination work.",
-        "why_none": "We found no Cameroonian law or government decision that gives a body the task of testing advanced AI models. What we did find: a national AI strategy (presented by the Ministry of Posts and Telecommunications in July 2025; in October 2026 the ministry said it was still being drafted and was at the validation stage with the Prime Minister's Office).",
+        "why_none": "We found no Cameroonian law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft national AI strategy (presented by the Ministry of Posts and Telecommunications in July 2025; in October 2026 the ministry said it was still being drafted and was at the validation stage with the Prime Minister's Office).",
         "passes": [
           {
             "date": "2026-12-08",
@@ -40893,7 +40913,7 @@
           ]
         }
       ],
-      "notes": "The Ministry of Posts and Telecommunications (MINPOSTEL) presented a national AI strategy on 7 July 2025. The ministry said on 21 October 2026 that the strategy was still being drafted and was at the validation stage with the Prime Minister's Office. The ministry is also setting up an 'AI for Good Sandbox' with the International Telecommunication Union for experiments with AI.",
+      "notes": "The Ministry of Posts and Telecommunications (MINPOSTEL) is setting up an 'AI for Good Sandbox' with the International Telecommunication Union for experiments with AI.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the proposed AI authority is created and has an evaluation mandate."
@@ -41814,7 +41834,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Communication, Digital Economy and Innovation (MCENI)",
-          "role": "It said in December 2025, as Ecofin Agency reported, that it had validated the national AI roadmap, also called a strategy, for 2026 to 2035, after a workshop held with UNDP.",
+          "role": "It is the ministry behind the national AI roadmap for 2026 to 2035, also called a strategy.",
           "counts_as_aisi": false,
           "source_ids": [
             "gn-ecofin-2025",
@@ -76207,6 +76227,36 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "o PBIA prevê investimentos de R$ 23 bilhões até 2028",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "PBIA foresees investments of R$ 23 billion until 2028"
+        },
+        {
+          "text": "Criação de um centro nacional para desenvolver pesquisas e estudos sobre riscos, segurança, transparência e confiabilidade da IA.",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "Creation of a national centre to develop research and studies on the risks, safety, transparency and trustworthiness of AI."
         }
       ],
       "origin": "BR",
@@ -76273,7 +76323,39 @@
         "sha256": "d95c994f561ba7036f91d4b449eabf4dc0a90e82663d2ac7704abd7a9d63fd1a",
         "text_sha256": "80c32e5c4aa2d2af38d8337718e0393e5d7257748b3586d72f32103eacbf759f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "A cumplir su segundo trámite en el Senado, llegó el proyecto que regula sistemas de Inteligencia Artificial (IA)",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CL"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "The bill regulating artificial intelligence (AI) systems has reached the Senate for its second stage"
+        },
+        {
+          "text": "La iniciativa tuvo su origen en una moción parlamentaria (boletín 15869-19) y un Mensaje del Ejecutivo",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CL"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "The initiative originated in a parliamentary motion (bulletin 15869-19) and a message from the executive"
+        }
+      ]
     },
     {
       "id": "cl-senado-ejecutivo",
@@ -76408,6 +76490,14 @@
               },
               "check",
               "governance_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CL"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-23"
@@ -76422,6 +76512,14 @@
                 "id": "CL"
               },
               "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CL"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-23"
@@ -76469,6 +76567,21 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "Presentada al Senado el 4 de diciembre de 2026",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CL"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "Presented to the Senate on 4 December 2026"
         }
       ],
       "snapshot": {
@@ -79268,6 +79381,21 @@
                 "id": "bodies-80237c0e32a849f49a77a2f06e6f845b"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "closest_body",
+              "stage"
             ]
           ],
           "accessed": "2026-12-22"
@@ -79293,6 +79421,20 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Testing for robustness and safety.",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "closest_body",
+              "note"
+            ]
+          ]
         }
       ],
       "origin": "AE",
@@ -84725,13 +84867,6 @@
               {
                 "id": "LA"
               },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LA"
-              },
               "summary"
             ],
             [
@@ -84761,13 +84896,6 @@
               {
                 "id": "LA"
               },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LA"
-              },
               "summary"
             ],
             [
@@ -84782,28 +84910,8 @@
           "accessed": "2026-12-22"
         },
         {
-          "text": "The two documents were among the key items considered at the government’s monthly meeting for September",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LA"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
           "text": "the government had instructed the Ministry of Technology and Communications, together with relevant sectors, to revise both drafts based on comments from government members.",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LA"
-              },
-              "notes"
-            ],
             [
               "jurisdictions",
               {
@@ -85966,23 +86074,6 @@
             ]
           ],
           "accessed": "2026-11-13"
-        },
-        {
-          "text": "as a participant in INSAIT's special four-year EXPLORER bachelor's program aimed at developing talented Bulgarian students",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "BG"
-              },
-              "claims",
-              {
-                "id": "claims-58abd4a3c7834968bf483e34b71a7016"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-17"
         }
       ]
     },
@@ -86315,6 +86406,24 @@
               "governance_note"
             ]
           ]
+        },
+        {
+          "text": "17/09/2026 / Joli Dura NJOFTIM PËR VEND TË LIRË PUNE Specialist, Drejtoria e Inteligjencës Artificiale",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-330c48d8be855d1ab71dcccd58d4348c"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "17 September 2026 / Joli Dura. JOB VACANCY NOTICE: Specialist, Directorate of Artificial Intelligence"
         }
       ],
       "origin": "AL",
@@ -87910,6 +88019,14 @@
                 "id": "BZ"
               },
               "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BZ"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-10-24"
@@ -87948,6 +88065,14 @@
                 "id": "BZ"
               },
               "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BZ"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-23"
@@ -87961,9 +88086,34 @@
                 "id": "BZ"
               },
               "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BZ"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "to explore opportunities that position Belize as a regional leader in emerging technologies",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4ab9c32dbfad5cb487cdf539e76ed2df"
+              },
+              "role"
+            ]
+          ]
         }
       ]
     },
@@ -90751,13 +90901,6 @@
               {
                 "id": "DJ"
               },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "DJ"
-              },
               "summary"
             ]
           ],
@@ -90997,6 +91140,14 @@
                 "id": "related_bodies-945d392d56a05f6287e52c4fe0374c5c"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IQ"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-10-17",
@@ -91015,6 +91166,14 @@
                 "id": "related_bodies-945d392d56a05f6287e52c4fe0374c5c"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IQ"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-10-17",
@@ -91052,6 +91211,14 @@
                 "id": "related_bodies-945d392d56a05f6287e52c4fe0374c5c"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IQ"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-10-17"
@@ -91091,6 +91258,14 @@
                 "id": "IQ"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IQ"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-22"
@@ -92495,41 +92670,8 @@
           "accessed": "2026-12-22"
         },
         {
-          "text": "Independent evaluation of whether AI",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LB"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "systems are fit for sensitive-domain",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LB"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
           "text": "Lebanon AI Evaluation Office",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LB"
-              },
-              "notes"
-            ],
             [
               "jurisdictions",
               {
@@ -94337,17 +94479,6 @@
                 "id": "GN"
               },
               "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "GN"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-64998722c84c54b3874ad02c3af008c9"
-              },
-              "role"
             ]
           ],
           "accessed": "2026-10-17"
@@ -94679,13 +94810,6 @@
           "text": "La ministre des Postes et Télécommunications, Minette Libom Li Likeng, a dévoilé ce lundi 7 juillet la Stratégie nationale d’intelligence artificielle (SNIA) du Cameroun",
           "gloss": "The Minister of Posts and Telecommunications, Minette Libom Li Likeng, unveiled Cameroon's national AI strategy (SNIA) this Monday 7 July",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CM"
-              },
-              "notes"
-            ],
             [
               "jurisdictions",
               {
@@ -125774,6 +125898,14 @@
                 "id": "bodies-345f851fdcc25edea5788669a5235a67"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-22"
@@ -125797,6 +125929,14 @@
                 "id": "bodies-7134c930b34e4ea698010f9cafef2c95"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-22"
@@ -126094,6 +126234,21 @@
               "gloss": "Section 11: Notified body for certain high-risk AI systems"
             }
           ]
+        },
+        {
+          "text": "Eduskunnan päätöksen mukaisesti säädetään:",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "In accordance with the decision of Parliament, it is enacted:"
         }
       ],
       "origin": "FI",
@@ -128218,7 +128373,39 @@
         "sha256": "2ec5eb937cbefac9c9c9e933d47bb48a5808edd8b5dc24dde93d90ef24b3a5ee",
         "text_sha256": "e48326b81aa8d45a497c4fd64ee5cfee68fbf9a7cb92b47b1975c28fc3c01d99",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Ministerio TIC publica lineamientos de seguridad y privacidad de la información para sistemas de inteligencia artificial",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CO"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "The ICT ministry publishes information security and privacy guidelines for artificial intelligence systems"
+        },
+        {
+          "text": "alineados con el CONPES 4144 de 2025, política que orienta el desarrollo y la adopción responsable de la inteligencia artificial en Colombia",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CO"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "in line with CONPES 4144 of 2025, the policy that guides the development and responsible adoption of artificial intelligence in Colombia"
+        }
+      ]
     },
     {
       "id": "negative-second-cr-2026",
@@ -128686,6 +128873,14 @@
                 "id": "JO"
               },
               "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JO"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-23"
@@ -140170,7 +140365,30 @@
         "sha256": "8c30b385c6342ca8aa3a249d4f6b2ef37a5409fb11ff932ad59625903891b180",
         "text_sha256": "8f7091e4cd3c347da2419cb8b505f5efdc2107fbb896684cbb8970ad9a7bb9d6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Fully operational institutes now exist in the UK (AI Security Institute), the U.S. (USAISI at NIST), Japan (JAISI), Singapore (Digital Trust Centre), and Israel (AI Security Research Unit)",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IL"
+              },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IL"
+              },
+              "summary"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "r4-ma-ai-conference-report",
@@ -140499,6 +140717,14 @@
                 "id": "related_bodies-a0d2f85d53015121b5a364b091047fa9"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CD"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "gloss": "the official ceremony of presentation and governmental validation of the digital economy sector policy (PSEN) and the national AI strategy (SNIA), held this Tuesday 4 August 2026 in Kinshasa",
@@ -140576,13 +140802,6 @@
               {
                 "id": "CM"
               },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CM"
-              },
               "check",
               "why_none"
             ]
@@ -140598,13 +140817,6 @@
                 "id": "CM"
               },
               "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CM"
-              },
-              "notes"
             ],
             [
               "jurisdictions",
@@ -140745,13 +140957,6 @@
         {
           "text": "National AI Development Strategy of Cameroon",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CM"
-              },
-              "notes"
-            ],
             [
               "jurisdictions",
               {
@@ -147126,6 +147331,20 @@
               "role"
             ]
           ]
+        },
+        {
+          "text": "Prime Minister Benjamin Netanyahu and Head of the National AI Directorate, Brig.-Gen. (Res.) Erez Eskel, launched the National AI Program",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IL"
+              },
+              "check",
+              "why_none"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -147271,6 +147490,20 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Secure a national horizon of at least 100,000 advanced accelerators.",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IL"
+              },
+              "check",
+              "why_none"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -148411,6 +148644,21 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Institui o Sistema Nacional para Desenvolvimento, Regulação e Governança de Inteligência Artificial.",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "Establishes the National System for the Development, Regulation and Governance of Artificial Intelligence."
         }
       ],
       "snapshot": {
@@ -163219,14 +163467,6 @@
           "text": "إدارة معمل تدقيق الذكاء الاصطناعي لتوفير بيئة محوكمة لاختبار أنظمة الذكاء الاصطناعي والتأكد من فاعليتها قبل نشرها على نطاق واسع.",
           "gloss": "Managing the AI audit laboratory to provide a governed environment for testing AI systems and confirming their effectiveness before they are deployed widely.",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "EG"
-              },
-              "closest_body",
-              "note"
-            ],
             [
               "jurisdictions",
               {
@@ -187526,6 +187766,14 @@
                 "id": "CO"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CO"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-22"
@@ -262173,30 +262421,9 @@
       "access_note": "Text version of the ministry's page https://innovation.gouv.bj/strategie-ia, marked as updated on 23 December 2026.",
       "excerpts": [
         {
-          "text": "Mise en place de l'Agence Nationale de l'Intelligence Artificielle. Premiers appels à projets.",
-          "gloss": "Setting up of the National Artificial Intelligence Agency. First calls for projects.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "BJ"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-23"
-        },
-        {
           "text": "2026 — Création de l'ANAI",
           "gloss": "2026: creation of ANAI",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "BJ"
-              },
-              "notes"
-            ],
             [
               "jurisdictions",
               {
@@ -262425,6 +262652,13 @@
                 "id": "DZ"
               },
               "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DZ"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-12-23"
@@ -262558,6 +262792,13 @@
                 "id": "related_bodies-1fbfa445e7585bdc9f1f607a020681b3"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DZ"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-12-23"
@@ -268084,6 +268325,21 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "Riječ je o procjeni ukupnih financijskih potreba, a ne o iznosu sredstava koja su u cijelosti već osigurana za provedbu Nacionalnog plana.",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HR"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "This is an estimate of the total funding needs, not an amount already fully secured for carrying out the National Plan."
         }
       ],
       "snapshot": {
@@ -269926,50 +270182,6 @@
       },
       "excerpts": [
         {
-          "text": "Compliance-readiness support is provided through the NAICF (Section 5.5), supported by the European AI Certification Lab, which offers pre-assessment testing of high-risk AI systems and general-purpose AI models",
-          "accessed": "2026-12-23",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "closest_body",
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "closest_body",
-              "gap"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-22ce43cad11a5215b57cf4f76c7cd5bc"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "claims",
-              {
-                "id": "claims-00e8d91af61746299c229d1be6d71239"
-              },
-              "text"
-            ]
-          ]
-        },
-        {
           "text": "National AI Misinformation and Security Committee. Assesses systemic AI risks",
           "accessed": "2026-12-23",
           "supports": [
@@ -270031,8 +270243,93 @@
               "kind": "heading"
             }
           ]
+        },
+        {
+          "text": "the European AI Certification Lab, which offers pre-assessment testing of high-risk AI systems and general-purpose AI models",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "closest_body",
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "closest_body",
+              "gap"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-22ce43cad11a5215b57cf4f76c7cd5bc"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "claims",
+              {
+                "id": "claims-00e8d91af61746299c229d1be6d71239"
+              },
+              "text"
+            ]
+          ]
         }
       ]
+    },
+    {
+      "id": "bg-insait-home",
+      "url": "https://insait.ai/",
+      "title": "INSAIT | Institute for Computer Science, Artificial Intelligence and Technology",
+      "publisher": "INSAIT",
+      "type": "primary",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "BG",
+      "excerpts": [
+        {
+          "text": "Research Areas Computer Vision & Robotics Natural Language Processing Information Security and Cryptography Quantum Computing Algorithms & Theory Secure and Trustworthy AI",
+          "accessed": "2026-12-23",
+          "anchors": [
+            {
+              "text": "INSAIT | Institute for Computer Science, Artificial Intelligence and Technology",
+              "kind": "heading"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "claims",
+              {
+                "id": "claims-58abd4a3c7834968bf483e34b71a7016"
+              },
+              "text"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T16:50:14Z",
+        "sha256": "d5d3f2f4d9d5bd5d66fc35ceae39df5c3f02b7ca77c2761ac53d5c87407d39d4",
+        "text_sha256": "c3a240193a1d680272a3ec281d73c919a7653d18a1abdab3a134c500ae066775",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
