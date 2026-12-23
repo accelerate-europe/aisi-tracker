@@ -42290,6 +42290,10 @@
           {
             "date": "2026-12-12",
             "scope": "Status confidence raised to high: the adopted National AI Strategy 2025-2030, a primary text, names the institute in flagship project 5.2.3. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The state of the AI bill: the Senate's order papers and debates found for November and December 2026 were searched. The bill's second reading was deferred on 5 and 12 November and listed again, last on 3 December; no second reading was found. The committee's report itself could not be opened. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42632,10 +42636,12 @@
         },
         {
           "id": "national_framework-82a93499724e5640a4fcfdf4eedfffc0",
-          "date": "2026-04-02",
-          "text": "Kenya has a general AI bill before parliament: it had its first reading in the Senate in April 2026. The Data Protection Act already applies in full to personal data processed by AI systems.",
+          "date": "2026-10-07",
+          "text": "Kenya has a general AI bill before parliament; the Senate committee that examined it laid its report on 7 October 2026 and, The Star reported, recommended that the Senate not proceed with it. The Data Protection Act already applies in full to personal data processed by AI systems.",
           "source_ids": [
             "ke-ai-bill-digest-2026",
+            "ke-senate-hansard-2026-10-07",
+            "ke-star-ai-bill-report-2026",
             "ke-odpc-ai-guidance-2026"
           ],
           "opening": true
@@ -61217,7 +61223,7 @@
       "jurisdiction_id": "MY",
       "host": "AI Malaysia Berhad, under the Ministry of Digital",
       "legal_form": "unknown",
-      "mandate": "Conducts safety evaluations, testing and AI red teaming; develops talent and technology-transfer partnerships; supports standards, risk management and regulation; its AI governance remit covers safety benchmarking, risk assessment and incident reporting for corrective action.",
+      "mandate": "Is to conduct safety evaluations, testing and AI red teaming; to develop talent and technology-transfer partnerships; and to support standards, risk management and regulation; its AI governance remit covers safety benchmarking, risk assessment and incident reporting for corrective action.",
       "funding": [
         {
           "kind": "none_disclosed",
@@ -61587,7 +61593,8 @@
           "basis": "mandate",
           "text": "The Ministry of Digital's national AI action plan calls for a national AI Trust Function to evaluate, monitor, anticipate and respond to AI risks, and AI Malaysia's overview says MY-AISafe delivers that function.",
           "source_ids": [
-            "my-plan-2026"
+            "my-plan-2026",
+            "my-aisafe-overview"
           ]
         },
         {
@@ -260365,23 +260372,6 @@
           "accessed": "2026-12-22"
         },
         {
-          "text": "Date of First Reading: 2nd April, 2026",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "KE"
-              },
-              "national_framework",
-              {
-                "id": "national_framework-82a93499724e5640a4fcfdf4eedfffc0"
-              },
-              "date"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
           "text": "The Bill has set up the Office of the Artificial Intelligence Commissioner, a state office",
           "accessed": "2026-12-22",
           "supports": [
@@ -260466,6 +260456,89 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ke-senate-hansard-2026-10-07",
+      "url": "https://www.parliament.go.ke/sites/default/files/2026-10/Wednesday%2C%207th%20October%2C%202026%20at%202.30%20p.m.pdf",
+      "title": "Senate debates, 7 October 2026",
+      "publisher": "Parliament of Kenya",
+      "type": "primary",
+      "published": "2026-10-07",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "KE",
+      "excerpts": [
+        {
+          "text": "I beg to lay the following paper on the Table of the Senate today, Wednesday, the 7th October, 2026- Report of the Standing Committee on Information, Communication and Technology on its consideration of the Artificial Intelligence Bill (Senate Bills No.4 of 2026).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-82a93499724e5640a4fcfdf4eedfffc0"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-82a93499724e5640a4fcfdf4eedfffc0"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T21:53:49Z",
+        "sha256": "d0569c71c877576e7fca5a443e4ca9fda8f226b358e529931c0a8574406f52c4",
+        "text_sha256": "9c5ba6844ab1d19ac4e341e27a99b2e37510af27847fed68401ae5cf01affba0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ke-star-ai-bill-report-2026",
+      "url": "https://www.the-star.co.ke/news/2026-10-15-senate-committee-shoots-down-nyamus-bill-on-ai",
+      "title": "Senate committee shoots down Nyamu’s Bill on AI, warns of Sh5 million fines",
+      "publisher": "The Star",
+      "type": "secondary",
+      "published": "2026-10-15",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "KE",
+      "excerpts": [
+        {
+          "text": "the committee recommends that the Senate does not proceed with the Artificial Intelligence Bill, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-82a93499724e5640a4fcfdf4eedfffc0"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T21:53:49Z",
+        "sha256": "91eaf4f51055bf50088aa1cfc7f9545347d921d698578b832bed7d6f2eb70aeb",
+        "text_sha256": "0c48a805fd2e8cd5808dce3484a4e321b48c35a56da2225fb09bf6cfaf8e246c",
+        "text_scheme": 1
+      }
     },
     {
       "id": "my-sc-technology-risk-guidelines",
