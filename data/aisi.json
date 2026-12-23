@@ -17129,6 +17129,7 @@
           "kind": "other",
           "id": "related_bodies-de5bfa78102150f58957abe2a541c008",
           "source_ids": [
+            "cy-ai-strategy-2032-adopted",
             "cy-r6-presidency-strategy-consultation"
           ]
         },
@@ -17137,14 +17138,23 @@
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
-            "cy-r4-draft-ai-strategy-2032"
+            "cy-ai-strategy-2032-adopted"
           ],
           "id": "related_bodies-22ce43cad11a5215b57cf4f76c7cd5bc"
+        },
+        {
+          "name": "National AI Misinformation and Security Committee",
+          "counts_as_aisi": false,
+          "kind": "other",
+          "id": "related_bodies-43729564a561530da139181118c7615e",
+          "source_ids": [
+            "cy-ai-strategy-2032-adopted"
+          ]
         }
       ],
       "next_check": {
-        "date": "2026-12-31",
-        "reason": "Clarify whether the National AI Misinformation and Security Council would test capabilities or behaviour risks of advanced models, and check final strategy adoption and implementing acts."
+        "date": "2027-06-30",
+        "reason": "Whether the action plan for the national AI strategy, or an act setting up the European AI Certification Lab, gives a body the task of testing AI models for their capabilities or risks."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -17189,6 +17199,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The adopted national AI strategy, 120 pages, was searched in full for bodies that test, evaluate or certify AI, and its sections on compliance, national centres and testbeds, and security were read. It replaces the draft of July 2026 as the source for the certification lab and the committee on misinformation and security. The status is unchanged. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -17283,11 +17297,10 @@
         "language_note": "The recorded el queries use a national or official language selected for this country-specific check. Other national or official languages were not exhaustively searched. Search source_ids identify registered source URLs matched in the retrieved result set, which may include irrelevant hits. An empty list means no registered source URL was matched, not that the web response was empty. The earlier audit used independent_source_ids for substantive corroboration; governance_source_ids, where present, identifies the selected primary governance evidence. English queries were also run on 17 October 2026; the previously recorded national or official-language coverage and its limits are unchanged. The additional status review checked Greek official notices and the English draft with Greek and English searches; Turkish-language coverage was not extended. The two final law-search query strings used a full stop after site rather than a colon; they were ordinary queries, not domain-restricted searches. Search batches for the additional status review, using 1-based positions in check.searches: 5, 6; 7; 8, 9. Each group records the same exact registered URLs found in its combined search results, without attribution to an individual query. Explicit page opens and finds and unverified URL variants are excluded. Groups list the recorded queries; some requests also contained additional queries retained in the research evidence.",
         "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration.",
         "governance_source_ids": [
-          "cy-r4-draft-ai-strategy-2032",
-          "cy-r4-ai-strategy-consultation",
-          "cy-r6-presidency-strategy-consultation"
+          "cy-ai-strategy-2032-adopted",
+          "cy-strategy-adopted-2026"
         ],
-        "governance_note": "Retrieved government consultation material describes coordination, conformity and cyber-defence arrangements. The model-risk policy council would advise policymakers, without specifying general-purpose, foundation or frontier models as the object of evaluation. These texts do not establish a qualifying body; a more specific technical remit could change the finding.",
+        "governance_note": "The national AI strategy to 2032, approved by the Council of Ministers on 10 November 2026, has the European AI Certification Lab offer pre-assessment testing of high-risk AI systems and general-purpose AI models, as support for complying with the EU AI Act, and a committee of the National AI Taskforce advise on AI risks. It wants high-risk and critical systems to undergo security testing before use, but gives no body the task of testing models for their capabilities or risks, so it does not establish a qualifying body.",
         "log": []
       },
       "source_ids": [
@@ -17303,7 +17316,8 @@
         "cy-r6-presidency-strategy-consultation",
         "cy-r6-ai-act-bill-consultation",
         "fr-elysee-paris-call-2026",
-        "cy-strategy-adopted-2026"
+        "cy-strategy-adopted-2026",
+        "cy-ai-strategy-2032-adopted"
       ],
       "region": {
         "id": "142",
@@ -17335,11 +17349,11 @@
       "identifier_notes": "Country item Q229 selected; island item Q644636 excluded. Both carry an ISO2 claim.",
       "closest_body": {
         "name": "European AI Certification Lab",
-        "stage": "proposed",
+        "stage": "planned",
         "gap": "remit",
         "source_ids": [
-          "cy-r4-draft-ai-strategy-2032",
-          "cy-r4-ai-strategy-consultation"
+          "cy-ai-strategy-2032-adopted",
+          "cy-strategy-adopted-2026"
         ],
         "body_id": "related_bodies-22ce43cad11a5215b57cf4f76c7cd5bc"
       },
@@ -17360,11 +17374,11 @@
           "id": "claims-7f0ee5facc7441ca94b1e3d62d31c0a0",
           "kind": "function",
           "code": "policy_advice",
-          "basis": "activity",
+          "basis": "mandate",
           "body_id": "related_bodies-de5bfa78102150f58957abe2a541c008",
-          "text": "The Presidency says the Strategy was drawn up by the National AI Taskforce, which a Council of Ministers decision set up.",
+          "text": "The national AI strategy to 2032 says that the National AI Taskforce advises the President and the Deputy Minister of Research, Innovation and Digital Policy.",
           "source_ids": [
-            "cy-r6-presidency-strategy-consultation"
+            "cy-ai-strategy-2032-adopted"
           ]
         },
         {
@@ -17374,9 +17388,20 @@
           "basis": "mandate",
           "body_id": "related_bodies-22ce43cad11a5215b57cf4f76c7cd5bc",
           "lead": true,
-          "text": "The draft national AI strategy lists a \"European AI Certification Lab and sandbox capability enabling precertification of high-risk and foundation models in Cyprus\".",
+          "text": "As support for complying with the EU AI Act, the national AI strategy to 2032 has the lab offer \"pre-assessment testing of high-risk AI systems and general-purpose AI models\".",
           "source_ids": [
-            "cy-r4-draft-ai-strategy-2032"
+            "cy-ai-strategy-2032-adopted"
+          ]
+        },
+        {
+          "id": "claims-fa3e08eca22658dcb34f0f4a8314fa7a",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "mandate",
+          "body_id": "related_bodies-43729564a561530da139181118c7615e",
+          "text": "The national AI strategy to 2032 provides for this committee of the National AI Taskforce to assess AI risks related to misinformation, disinformation, synthetic media and cybersecurity, and to give guidance and policy recommendations to the competent regulatory and policymaking authorities.",
+          "source_ids": [
+            "cy-ai-strategy-2032-adopted"
           ]
         }
       ]
@@ -139828,65 +139853,7 @@
         "sha256": "2aaeb575777ef6f94c1a6e9c973b85bb47e14fd490fae2b7e3576027aadfe9c5",
         "text_sha256": "54f6981d201427abf627c24ca256b221b6b592a79b5f2c75f101c6ae5a90e819",
         "text_scheme": 1
-      },
-      "excerpts": [
-        {
-          "text": "European AI Certification Lab",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "closest_body",
-              "name"
-            ]
-          ],
-          "accessed": "2026-10-18"
-        },
-        {
-          "text": "European AI Certification Lab: A sandbox for pre-certification of high-risk and foundation models",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-22ce43cad11a5215b57cf4f76c7cd5bc"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "closest_body",
-              "gap"
-            ]
-          ],
-          "accessed": "2026-11-14"
-        },
-        {
-          "text": "European AI Certification Lab and sandbox capability enabling precertification of high-risk and foundation models in Cyprus.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "claims",
-              {
-                "id": "claims-00e8d91af61746299c229d1be6d71239"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ]
+      }
     },
     {
       "id": "cy-r4-ai-strategy-consultation",
@@ -139905,24 +139872,7 @@
         "sha256": "b552cfcd581950c117ae1018777043ca47bcef9355e4d3c35a9e0dc3e9992249",
         "text_sha256": "0265754841d5cf97652822b56794337e1442eaf7bf03928346e4c0613088572e",
         "text_scheme": 1
-      },
-      "excerpts": [
-        {
-          "text": "Ανακοινώνεται η έναρξη Δημόσιας Διαβούλευσης της Εθνικής Στρατηγικής για την Τεχνητή Νοημοσύνη (ΤΝ)",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "closest_body",
-              "stage"
-            ]
-          ],
-          "accessed": "2026-10-18",
-          "gloss": "The launch of the public consultation on the National Strategy for Artificial Intelligence (AI) is announced."
-        }
-      ]
+      }
     },
     {
       "id": "kh-r4-ai-research-centre-procurement",
@@ -147010,21 +146960,21 @@
       "excerpts": [
         {
           "text": "Η Στρατηγική εκπονήθηκε από την Εθνική Εξειδικευμένη Επιτροπή για την Τεχνητή Νοημοσύνη (National AI Taskforce), η οποία συστάθηκε με απόφαση του Υπουργικού Συμβουλίου",
+          "gloss": "The Strategy was drawn up by the National Specialised Committee for Artificial Intelligence (National AI Taskforce), which was established by a decision of the Council of Ministers",
+          "accessed": "2026-10-19",
           "supports": [
             [
               "jurisdictions",
               {
                 "id": "CY"
               },
-              "claims",
+              "related_bodies",
               {
-                "id": "claims-7f0ee5facc7441ca94b1e3d62d31c0a0"
+                "id": "related_bodies-de5bfa78102150f58957abe2a541c008"
               },
-              "text"
+              "name"
             ]
-          ],
-          "gloss": "The Strategy was drawn up by the National Specialised Committee for Artificial Intelligence (National AI Taskforce), which was established by a decision of the Council of Ministers",
-          "accessed": "2026-10-19"
+          ]
         }
       ],
       "snapshot": {
@@ -178768,7 +178718,24 @@
         "sha256": "3b2568bc71fe0698f4f424ee7fd7f02bde8c40f148b23ebaa93d50d4b8750c9b",
         "text_sha256": "380df70d8acc3b06dc0999227a69efdf172dd017d1303d80945ca12c280952a9",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Το Υπουργικό Συμβούλιο ενέκρινε σήμερα Τρίτη, 10 Νοεμβρίου 2026, τη νέα",
+          "gloss": "The Council of Ministers today, Tuesday 10 November 2026, approved the new [National Strategy for Artificial Intelligence]",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "closest_body",
+              "stage"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "ch-federal-council-ai-2026-10",
@@ -269771,6 +269738,132 @@
         "text_sha256": "3eecd23327b0e761b5e3f80dce59d94703f51e2c2d9c3576649eac1cdcf987f7",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "cy-ai-strategy-2032-adopted",
+      "url": "https://www.gov.cy/dmrid/documents/ethniki-stratigiki-gia-tin-techniti-noimosyni-2026-2032/",
+      "title": "Cyprus National AI Strategy 2032",
+      "publisher": "Deputy Ministry of Research, Innovation and Digital Policy, Cyprus",
+      "type": "primary",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "CY",
+      "access_note": "The ministry's site refuses automated requests. The saved copy is the PDF of 120 pages that the maintainer downloaded in a browser on 23 December 2026 from the ministry's page; the address is that page. The certification lab is on printed page 104, the taskforce and the committee on printed page 80.",
+      "snapshot": {
+        "retrieved": "2026-12-23T15:01:00Z",
+        "sha256": "5486e3fb00f80d92ba59c5aed258052e49b1fec751c7211d86fb0c6bd316bcf7",
+        "text_sha256": "8636238eb0a53887116fda7f10f3df0780b51ead0030198aeca434ceb20a104c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Compliance-readiness support is provided through the NAICF (Section 5.5), supported by the European AI Certification Lab, which offers pre-assessment testing of high-risk AI systems and general-purpose AI models",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "closest_body",
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "closest_body",
+              "gap"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-22ce43cad11a5215b57cf4f76c7cd5bc"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "claims",
+              {
+                "id": "claims-00e8d91af61746299c229d1be6d71239"
+              },
+              "text"
+            ]
+          ]
+        },
+        {
+          "text": "National AI Misinformation and Security Committee. Assesses systemic AI risks",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-43729564a561530da139181118c7615e"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "Assesses systemic AI risks related to misinformation, disinformation, synthetic media and cybersecurity, including risks to electoral integrity, and provides guidance and policy recommendations to the relevant competent regulatory and policymaking authorities",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "claims",
+              {
+                "id": "claims-fa3e08eca22658dcb34f0f4a8314fa7a"
+              },
+              "text"
+            ]
+          ],
+          "anchors": [
+            {
+              "text": "National AI Misinformation and Security Committee",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "It advises the President of the Republic and the Deputy Minister of Research, Innovation and Digital Policy through the Chief Scientist",
+          "accessed": "2026-12-23",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "claims",
+              {
+                "id": "claims-7f0ee5facc7441ca94b1e3d62d31c0a0"
+              },
+              "text"
+            ]
+          ],
+          "anchors": [
+            {
+              "text": "National AI Taskforce (Independent Advisory Body)",
+              "kind": "heading"
+            }
+          ]
+        }
+      ]
     }
   ],
   "changelog": [
