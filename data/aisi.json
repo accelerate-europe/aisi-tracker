@@ -18243,14 +18243,6 @@
                 "basis": "activity",
                 "short": "CISA",
                 "note": "Its October 2026 guidance, with the National Security Agency and the national AI institute, tells organisations training or evaluating highly capable AI agents how to handle incidents."
-              },
-              {
-                "id": "bodies-f76dae705e304194bafdd8d1582bd802",
-                "body_id": "related_bodies-c4fcb12abfe44c20a6d550d624f52147",
-                "name": "Government Accountability Office",
-                "basis": "activity",
-                "short": "GAO",
-                "note": "Its 2021 framework sets out key practices for federal agencies and other bodies that consider, select or implement AI systems."
               }
             ],
             "sector_bodies": [
@@ -18267,7 +18259,6 @@
               "us-nist-ai-rmf",
               "us-50usc3602-ai-security",
               "depth-us-incident-guidance",
-              "us-gao-21-519sp",
               "us-fda-pccp-2024",
               "us-omb-m-25-21"
             ]
@@ -18756,22 +18747,6 @@
             "code": "standards_guidance",
             "bodies": [
               {
-                "id": "bodies-3693f84e5ac246e08fec3e75a7e6a24e",
-                "body_id": "related_bodies-8f7fe448257745369883a5c4bff27c60",
-                "name": "Innovation, Science and Economic Development Canada",
-                "basis": "activity",
-                "short": "ISED",
-                "note": "Its 2023 voluntary code commits signatories that develop or manage advanced generative AI to assess risks and put safety measures in place before deployment."
-              },
-              {
-                "id": "bodies-95c5529d69a0430d84895a0c143557b7",
-                "body_id": "related_bodies-c28b41383d314cb0820e832904e0a6a6",
-                "name": "Office of the Privacy Commissioner of Canada",
-                "basis": "activity",
-                "short": "OPC",
-                "note": "Its December 2023 principles, a joint statement, say developers of generative AI should test for unintended inappropriate uses and build in safeguards against illegal or harmful content."
-              },
-              {
                 "id": "bodies-18788fb8e4af48dda0b065aa7af2f1c3",
                 "body_id": "related_bodies-a0f8a37b12444684ae862c68eb20b294",
                 "name": "Canadian Centre for Cyber Security",
@@ -18801,8 +18776,6 @@
               }
             ],
             "source_ids": [
-              "ca-ised-voluntary-code",
-              "ca-opc-genai-principles-2023",
               "ca-cccs-agentic-ai-2026",
               "ca-asc-62-ai-standard",
               "ca-osfi-e23",
@@ -19360,16 +19333,15 @@
                 "id": "bodies-da76dcf32c584acba792503bad9814e7",
                 "body_id": "related_bodies-1b99d5153f284851b14da83ac633956f",
                 "name": "国立情報学研究所",
-                "basis": "both",
+                "basis": "mandate",
                 "name_en": "National Institute of Informatics",
                 "short": "NII",
-                "note": "It evaluates the safety of language models with human reviewers and benchmarks; in May 2025 it reported benchmark safety scores for the LLM-jp-3.1 models."
+                "note": "It evaluates the safety of language models with human reviewers and benchmarks."
               }
             ],
             "source_ids": [
               "jp-nict-create",
-              "jp-nii-safety-wg",
-              "jp-nii-llm-jp-31"
+              "jp-nii-safety-wg"
             ]
           },
           {
@@ -26000,7 +25972,10 @@
         "wikidata-jurisdiction-identifiers",
         "nr-aljazeera-name-2026"
       ],
-      "identifier_notes": "Naoero (formerly Nauru): the country changed its short name in July 2026. The identifiers are those issued under the name Nauru."
+      "identifier_notes": "Naoero (formerly Nauru): the country changed its short name in July 2026. The identifiers are those issued under the name Nauru.",
+      "former_names": [
+        "Nauru"
+      ]
     },
     {
       "id": "PW",
@@ -35042,14 +35017,6 @@
             "code": "evaluation_methods",
             "bodies": [
               {
-                "id": "bodies-9cec0fa3dd0b4c93b4776d04ae66c5f2",
-                "body_id": "related_bodies-6f454ad47bfc4221ba55328d7442a50a",
-                "name": "Telecommunication Engineering Centre",
-                "basis": "activity",
-                "short": "TEC",
-                "note": "Its 2023 standard sets out how to assess and rate AI systems for fairness, including tests for bias."
-              },
-              {
                 "id": "bodies-f4da8f4c6c71483cafc9c63304cbee52",
                 "body_id": "related_bodies-244d2cedd75940239de8e3037edf0b76",
                 "name": "Indian Computer Emergency Response Team",
@@ -35074,7 +35041,6 @@
               }
             ],
             "source_ids": [
-              "in-tec-fairness-standard-2023",
               "in-certin-ai-audit-guidelines-2026",
               "in-ls-2988-ai-audit-2026",
               "in-bis-ai-handbook-2024"
@@ -35118,14 +35084,6 @@
             "code": "standards_guidance",
             "bodies": [
               {
-                "id": "bodies-0037e07a07e749aaa38976461f8dd8f5",
-                "body_id": "related_bodies-6f454ad47bfc4221ba55328d7442a50a",
-                "name": "Telecommunication Engineering Centre",
-                "basis": "activity",
-                "short": "TEC",
-                "note": "Its 2023 standard helps developers assess the fairness of their own AI systems."
-              },
-              {
                 "id": "bodies-2b176048c82341bdaf272211e5e89382",
                 "body_id": "related_bodies-244d2cedd75940239de8e3037edf0b76",
                 "name": "Indian Computer Emergency Response Team",
@@ -35159,7 +35117,6 @@
               }
             ],
             "source_ids": [
-              "in-tec-fairness-standard-2023",
               "in-certin-ai-audit-guidelines-2026",
               "in-cci-ai-market-study-2025",
               "in-bis-ai-handbook-2024",
@@ -51707,7 +51664,8 @@
           "text": "Under the vision for 2030 in the report of the federal government's AI taskforce, it is to provide current situation reports with early-warning indicators.",
           "source_ids": [
             "de-ki-taskforce-2030"
-          ]
+          ],
+          "proposed": true
         },
         {
           "id": "claims-732aa6558a8f4026946a3db397f09e36",
@@ -52896,7 +52854,8 @@
           "text": "Under the government's 2027 budget proposal, it is to evaluate AI models, including their safety.",
           "source_ids": [
             "no-prop1s-2026-27-dfd"
-          ]
+          ],
+          "proposed": true
         },
         {
           "id": "claims-9bd2c6db801149b1b310cc9dd14e0d9a",
@@ -52906,7 +52865,8 @@
           "text": "Under the government's 2027 budget proposal, it is to be the contact point for international AI safety communities such as AI Safety Institutes, aiming at cooperation on methods, assessments and test tools.",
           "source_ids": [
             "no-prop1s-2026-27-dfd"
-          ]
+          ],
+          "proposed": true
         },
         {
           "id": "claims-ac0da99673694210bb257cac9b905ceb",
@@ -53601,7 +53561,8 @@
               "openai-gpt-5-5-cyber-2026-05",
               "epoch-notable-models",
               "epoch-frontier-models"
-            ]
+            ],
+            "said_by": "a Commission spokesperson"
           }
         ]
       },
@@ -61059,10 +61020,11 @@
         {
           "id": "function_notes-26defc9b1fbb55d6964e4f40179c9215",
           "code": "model_testing",
-          "text": "It has arrangements to access models through the Australian Signals Directorate and other government bodies, which can include models before their release, a senior department official told a Senate hearing on 29 October 2026. Asked whether it had tested any before release, the institute's general manager took the details on notice.",
+          "text": "We found no confirmed access to a model before its release. Officials told the Senate in October 2026 that the institute can reach models through the Australian Signals Directorate and other government bodies, which can include unreleased ones; asked whether it had tested any, they took the details on notice.",
           "source_ids": [
             "au-senate-estimates-eco-2026-10-29"
-          ]
+          ],
+          "tells_access": true
         }
       ]
     },
@@ -62246,7 +62208,8 @@
           "text": "Under the draft policy, it would be established as the national technical institution responsible for AI safety testing, evaluation and red teaming.",
           "source_ids": [
             "ke-draft-policy-2026"
-          ]
+          ],
+          "proposed": true
         },
         {
           "id": "claims-d38857cf4bde4164841919a81b93c441",
@@ -62256,7 +62219,8 @@
           "text": "Under the draft policy, it would provide technical evidence, testing capacity, research support, evaluation tools, benchmarks and advisory inputs to support regulators and public institutions.",
           "source_ids": [
             "ke-draft-policy-2026"
-          ]
+          ],
+          "proposed": true
         },
         {
           "id": "claims-d16e9d49e3684e9e83a3669398693d59",
@@ -62266,7 +62230,8 @@
           "text": "Under the draft policy, its roles would include international AI safety cooperation.",
           "source_ids": [
             "ke-draft-policy-2026"
-          ]
+          ],
+          "proposed": true
         },
         {
           "id": "claims-84ebfc6d1e71423fb23e7908d36d2c10",
@@ -62276,7 +62241,8 @@
           "text": "Under the draft policy, it and the other listed public bodies would provide technical expertise, evidence and policy positions to inform Kenya's international engagements.",
           "source_ids": [
             "ke-draft-policy-2026"
-          ]
+          ],
+          "proposed": true
         }
       ],
       "function_notes": [
@@ -209295,68 +209261,6 @@
       "published": "2021-06-30",
       "archive_url": "https://web.archive.org/web/20261115114917/https://www.gao.gov/products/gao-21-519sp",
       "accessed": "2026-12-22",
-      "excerpts": [
-        {
-          "text": "For each principle, the framework describes key practices for federal agencies and other entities that are considering, selecting, and implementing AI systems.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "US"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-f76dae705e304194bafdd8d1582bd802"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "US"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-f76dae705e304194bafdd8d1582bd802"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "GAO-21-519SP Published: Jun 30, 2021.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "US"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-f76dae705e304194bafdd8d1582bd802"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        }
-      ],
       "snapshot": {
         "retrieved": "2026-12-22T00:17:58Z",
         "sha256": "420562dcbdfffdcd439d735430ae1998390f432d01ee34126b57b14dab216538",
@@ -210910,93 +210814,6 @@
       "origin": "JP",
       "title_en": "Release of the LLM-jp-3.1 instruct4 series",
       "accessed": "2026-12-22",
-      "excerpts": [
-        {
-          "text": "モデルの有用性の評価を 日本語 MT Benchで，安全性の評価を AnswerCarefully-Eval で行いました．",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "JP"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "model_testing"
-              },
-              "bodies",
-              {
-                "id": "bodies-da76dcf32c584acba792503bad9814e7"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "JP"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "model_testing"
-              },
-              "bodies",
-              {
-                "id": "bodies-da76dcf32c584acba792503bad9814e7"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "gloss": "We evaluated the models' usefulness with Japanese MT Bench and their safety with AnswerCarefully-Eval."
-        },
-        {
-          "text": "LLM-jp-3.1 シリーズ instruct4 の公開 2025.05.28",
-          "gloss": "Release of the LLM-jp-3.1 series instruct4, 28 May 2025",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "JP"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "model_testing"
-              },
-              "bodies",
-              {
-                "id": "bodies-da76dcf32c584acba792503bad9814e7"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "評価基準は Llama2-chat の安全性評価にならい，以下の5段階としています",
-          "gloss": "The evaluation criteria follow the Llama2-chat safety evaluation, on the following five-point scale.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "JP"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "model_testing"
-              },
-              "bodies",
-              {
-                "id": "bodies-da76dcf32c584acba792503bad9814e7"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        }
-      ],
       "snapshot": {
         "retrieved": "2026-12-22T00:18:03Z",
         "sha256": "1f817d67827014ffd5eadce4186149324164feb2cfa923d5efd3048913b23e82",
@@ -213919,87 +213736,11 @@
               {
                 "id": "CA"
               },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-3693f84e5ac246e08fec3e75a7e6a24e"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CA"
-              },
               "related_bodies",
               {
                 "id": "related_bodies-8f7fe448257745369883a5c4bff27c60"
               },
               "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CA"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-3693f84e5ac246e08fec3e75a7e6a24e"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "Safety – Systems are subject to risk assessments, and mitigations needed to ensure safe operation are put in place prior to deployment.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CA"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-3693f84e5ac246e08fec3e75a7e6a24e"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "September 2023",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CA"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-3693f84e5ac246e08fec3e75a7e6a24e"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -214036,126 +213777,6 @@
                 "id": "related_bodies-c28b41383d314cb0820e832904e0a6a6"
               },
               "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CA"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CA"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "December 7, 2023",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CA"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "testing process to identify potential unintended inappropriate uses of the generative AI system",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CA"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "Design products and services to prevent the inappropriate use of their tools and limit or prohibit the creation of illegal or harmful content.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CA"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "Canada’s federal, provincial, and territorial privacy commissioners will continue to explore this complex topic",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CA"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-95c5529d69a0430d84895a0c143557b7"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -229701,59 +229322,11 @@
               {
                 "id": "IN"
               },
-              "function_coverage",
-              "cells",
-              {
-                "code": "evaluation_methods"
-              },
-              "bodies",
-              {
-                "id": "bodies-9cec0fa3dd0b4c93b4776d04ae66c5f2"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IN"
-              },
               "related_bodies",
               {
                 "id": "related_bodies-6f454ad47bfc4221ba55328d7442a50a"
               },
               "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IN"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "evaluation_methods"
-              },
-              "bodies",
-              {
-                "id": "bodies-9cec0fa3dd0b4c93b4776d04ae66c5f2"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IN"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-0037e07a07e749aaa38976461f8dd8f5"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -229768,77 +229341,6 @@
               "text": "TEC has issued a Voluntary Standard for Fairness Assessment and Rating of AI Systems, covering bias detection and mitigation"
             }
           ]
-        },
-        {
-          "text": "The standard can primarily help a developer assess the developed AI system.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "IN"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-0037e07a07e749aaa38976461f8dd8f5"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IN"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-0037e07a07e749aaa38976461f8dd8f5"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "anchors": [
-            {
-              "kind": "definition",
-              "text": "Telecommunication Engineering Centre (TEC) is the technical arm of Department of Telecommunications (DOT), Government of India."
-            },
-            {
-              "kind": "definition",
-              "source_id": "in-guidelines-2025",
-              "text": "TEC has issued a Voluntary Standard for Fairness Assessment and Rating of AI Systems, covering bias detection and mitigation"
-            }
-          ]
-        },
-        {
-          "text": "It approaches certification via a three-step process involving bias risk assessment, threshold determination for metrics, and bias testing.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "IN"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "evaluation_methods"
-              },
-              "bodies",
-              {
-                "id": "bodies-9cec0fa3dd0b4c93b4776d04ae66c5f2"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
