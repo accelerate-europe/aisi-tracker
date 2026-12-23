@@ -14582,6 +14582,18 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-5ad061b2f163587b8a0f139e8c7a62c0"
+        },
+        {
+          "name": "Luxembourg Institute of Science and Technology (LIST)",
+          "website": "https://www.list.lu/",
+          "counts_as_aisi": false,
+          "kind": "other",
+          "id": "related_bodies-47bc0704402e53b5a219f4c8adc04d80",
+          "source_ids": [
+            "lu-list-llm-observatory",
+            "lu-list-ai-sandbox",
+            "lu-unilu-sandbox-configurator"
+          ]
         }
       ],
       "next_check": {
@@ -14615,6 +14627,10 @@
           {
             "date": "2026-12-15",
             "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (17 November 2026). Applied: the new name of the government commissioner's office, renamed by the law of 19 December 2025. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "LIST was added as a related body and as the closest body on its own pages about testing AI models. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -14692,7 +14708,10 @@
         "ai-act-tracker",
         "eu-ai-act-authorities-2026",
         "fr-elysee-paris-call-2026",
-        "lu-bill8476-conseil-etat-avis-2026"
+        "lu-bill8476-conseil-etat-avis-2026",
+        "lu-list-llm-observatory",
+        "lu-list-ai-sandbox",
+        "lu-chd-7996-report-2023"
       ],
       "region": {
         "id": "150",
@@ -14732,8 +14751,32 @@
           "source_ids": [
             "lu-paperjam-ai-factory-primary-proposal"
           ]
+        },
+        {
+          "id": "claims-6a4fd56a1c5551e1bbb0d91143d43834",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "body_id": "related_bodies-47bc0704402e53b5a219f4c8adc04d80",
+          "lead": true,
+          "text": "LIST says its LLM Observatory \"assesses the most used LLMs with regards to social bias\".",
+          "source_ids": [
+            "lu-list-llm-observatory"
+          ]
         }
-      ]
+      ],
+      "closest_body": {
+        "name": "Luxembourg Institute of Science and Technology (LIST)",
+        "stage": "exists",
+        "gap": "remit",
+        "source_ids": [
+          "lu-list-llm-observatory",
+          "lu-list-ai-sandbox",
+          "lu-unilu-sandbox-configurator",
+          "lu-chd-7996-report-2023"
+        ],
+        "body_id": "related_bodies-47bc0704402e53b5a219f4c8adc04d80"
+      }
     },
     {
       "id": "GR",
@@ -22340,6 +22383,10 @@
           {
             "date": "2026-12-15",
             "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (8 December 2026). Applied: the AI Basic Act's promulgation on 14 January 2026 and the wording of its duty to provide or recommend evaluation tools. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "NICS's classification of ten AI safety institutes abroad was added from the ministry's report to the legislature. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -22499,7 +22546,7 @@
         "tw-ey-ai-strategy-committee-2026",
         "tw-moda-report-legislature-2026-10"
       ],
-      "notes": "The Artificial Intelligence Basic Act has been in force since 14 January 2026. The Act requires the Ministry of Digital Affairs and other relevant agencies to provide or recommend evaluation and verification tools or methods, to help the authorities for each sector with applications found to be high-risk, which must carry clear notices or warnings. The Act gives no body the task of testing AI models.",
+      "notes": "The Artificial Intelligence Basic Act has been in force since 14 January 2026. The Act requires the Ministry of Digital Affairs and other relevant agencies to provide or recommend evaluation and verification tools or methods, to help the authorities for each sector with applications found to be high-risk, which must carry clear notices or warnings. The Act gives no body the task of testing AI models. NICS has classified ten AI safety institutes abroad by type, as a basis for its work on cyber security policy and international cooperation, the ministry told the legislature in October 2026.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -22676,7 +22723,7 @@
       "identifier_notes": "UN M49 overview omits Taiwan as a separate area, but the UN M49 FAQ explicitly permits numeric code 158 for strictly statistical purposes. Wikidata Q865 independently gives TW/TWN/158.",
       "next_check": {
         "date": "2027-01-15",
-        "reason": "Check whether the National AI Development Guidelines or the national AI strategy committee assign AIEC, NICS or a new body evaluation of advanced models for capabilities or behaviour risks."
+        "reason": "Check whether the National AI Development Guidelines or the national AI strategy committee assign AIEC, NICS or a new body evaluation of advanced models for capabilities or behaviour risks, and whether NICS's study of ten AI safety institutes abroad leads to a proposal for one in Taiwan."
       },
       "closest_body": {
         "name": "AI Product and System Evaluation Center (AIEC)",
@@ -23734,6 +23781,10 @@
           {
             "date": "2026-12-15",
             "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (1 December 2026). Applied: the summary and the centre's role credit the banking-sector test, the planned test prompts and the governance guidelines to ETDA, as the agency's page does, not to its centre. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The closest body now names the agency ETDA, which ran the test and plans the test prompts; AIGPC is named as its AI governance centre. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -23816,10 +23867,10 @@
         "wikidata-jurisdiction-identifiers"
       ],
       "closest_body": {
-        "name": "AI Governance Practice Center (AIGPC), ETDA",
+        "name": "Electronic Transactions Development Agency (ETDA)",
         "stage": "exists",
         "gap": "remit",
-        "note": "ETDA, the Electronic Transactions Development Agency, tested an 'Ethical LLM' with the banking sector and plans, with Singapore, Thai-language test prompts to assess how chatbots respond to risky situations; AIGPC is its AI governance centre.",
+        "note": "It tested an 'Ethical LLM' with the banking sector and plans, with Singapore, Thai-language test prompts to assess how chatbots respond to risky situations. The AI Governance Practice Center (AIGPC) is its AI governance centre.",
         "source_ids": [
           "th-etda-aigpc-2027"
         ]
@@ -23841,11 +23892,22 @@
           ],
           "kind": "other",
           "id": "related_bodies-e6f3aac8b3f75b0b8a98a1f3f39e49aa"
+        },
+        {
+          "id": "related_bodies-17fe6359af89519b9ba193de6ec583b5",
+          "name": "Viện Công nghệ số và Chuyển đổi số quốc gia",
+          "name_en": "National Institute for Digital Technologies and Digital Transformation (NIDiT)",
+          "role": "It is a public institute under the science ministry. A decision of 20 October 2026 gives it the tasks of testing, inspecting and assessing the conformity of digital products, services and AI systems, and of developing test tools for them.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "vn-mst-decision-4185-2026"
+          ],
+          "kind": "other"
         }
       ],
       "next_check": {
-        "date": "2028-06-15",
-        "reason": "Routine re-check on a two-year rotation of states with no reported plans."
+        "date": "2027-09-15",
+        "reason": "Whether the Ministry of Public Security's national AI security framework or its dedicated capability names a body that tests AI models."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -23870,6 +23932,10 @@
           {
             "date": "2026-10-18",
             "scope": "Aligned current rationale wording with the consolidated capability-or-behaviour-risk test, removing the old severity requirement. This editorial consistency pass adds no research claim and does not change status or the last full-check date."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "A decision of the science ministry of October 2026 that gives its digital institute the testing of AI systems, and a task of August 2026 on AI security, were added. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -23901,7 +23967,9 @@
       "source_ids": [
         "vn-mst-ai-law-2026",
         "vn-mst-portal-2026",
-        "vn-ai-law-134"
+        "vn-ai-law-134",
+        "vn-baochinhphu-ai-security-2026",
+        "vn-mst-decision-4185-2026"
       ],
       "region": {
         "id": "142",
@@ -23927,7 +23995,18 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "notes": "At a meeting of the national cyber security steering committee on 6 August 2026, the Prime Minister asked the Ministry of Public Security to study and develop a national framework for AI security and a dedicated capability for AI security in 2027. The government's report on the meeting names no body for this capability and does not mention testing AI models.",
+      "closest_body": {
+        "name": "National Institute for Digital Technologies and Digital Transformation (NIDiT)",
+        "stage": "exists",
+        "gap": "remit",
+        "note": "A decision of the science ministry of 20 October 2026 has it test and inspect AI systems along with other digital products, and develop test tools for them. It does not mention testing advanced AI models.",
+        "source_ids": [
+          "vn-mst-decision-4185-2026"
+        ],
+        "body_id": "related_bodies-17fe6359af89519b9ba193de6ec583b5"
+      }
     },
     {
       "id": "PH",
@@ -32811,6 +32890,10 @@
           {
             "date": "2026-10-18",
             "scope": "Aligned current rationale wording with the consolidated capability-or-behaviour-risk test, removing the old severity requirement. This editorial consistency pass adds no research claim and does not change status or the last full-check date."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The closest body was removed: the Gazette text of the strategy (page 24) gives the cybersecurity institute INC tasks of monitoring and protection, and none of testing AI. INC stays as a related body. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32926,7 +33009,7 @@
       "notes": "The National Assembly reported in August 2026 that Bill 588, on the adaptive governance of AI, had had its third debate. Its report does not say whether the bill has become law.",
       "next_check": {
         "date": "2027-01-16",
-        "reason": "Check any implementing act for INC and its model-evaluation remit; the current strategy names a cybersecurity institute with an AI-security specialisation. Read the current AI governance bill for any qualifying institute provision."
+        "reason": "Check whether any implementing act gives INC the task of evaluating AI models; the current strategy names a cybersecurity institute with an AI-security specialisation. Read the current AI governance bill for any qualifying institute provision."
       },
       "region": {
         "id": "019",
@@ -32966,16 +33049,7 @@
             "pa-gaceta-30592a"
           ]
         }
-      ],
-      "closest_body": {
-        "name": "Instituto Nacional de Ciberseguridad (INC)",
-        "stage": "planned",
-        "gap": "remit",
-        "note": "The adopted strategy plans INC with an AI-security specialisation, including monitoring adversarial attacks against national AI models. The separate national red team is assigned to the government, not directly to INC.",
-        "source_ids": [
-          "pa-gaceta-30592a"
-        ]
-      }
+      ]
     },
     {
       "id": "PE",
@@ -44619,6 +44693,10 @@
           {
             "date": "2026-12-14",
             "scope": "Re-read of the saved copies of the gazetted draft policy, the withdrawal notice and the minister's announcement. Recorded the draft of 10 April 2026 and its withdrawal as timeline events and added a status note; the status is unchanged. No new search. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "The status note now gives the withdrawal date of the draft policy. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -44709,10 +44787,10 @@
         ]
       },
       "status_confidence": "medium",
-      "status_note": "A draft national AI policy published in April 2026 proposed a national AI safety institute; the minister announced its withdrawal later that month, and the policy is being revised.",
+      "status_note": "A draft national AI policy of April 2026 proposed a national AI safety institute; it was withdrawn on 12 June 2026, and the policy is being revised.",
       "status_note_source_ids": [
         "za-draft-policy-2026",
-        "za-sanews-2026",
+        "za-withdrawal-2026",
         "za-dsti-finland-dialogue-2026"
       ],
       "timeline": [
@@ -45626,6 +45704,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the institute's blog (newest 10 December) and research page (newest 2 December), GOV.UK news naming the institute (releases of 15 and 16 December), written questions answered from 11 December (newest 14 December) and the committee's page on report HC 689. The institute has published nothing new since 12 December. A written answer of 14 December says the institute will develop technical standards, and a release of 15 December from No 10 describes its advice to government; both fall under functions the record already holds. The same release names £500 million for testing frontier AI and AI-powered cyber defences without saying the institute receives it; it is not recorded. The studies that the institute's post of 7 December calls its own are left for review, as the outputs rule on later credit needs a ruling; one of them could not be read. No government response to report HC 689 has been published (due by 18 January 2027). Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the institute's blog (newest 10 December) and research page (newest 18 December), GOV.UK search results naming the institute (newest 15 December), an exact-phrase search of written questions answered and written statements made from 14 December (newest hit on the institute 18 December). A paper of 18 December on language models that infer hidden personal information from people is recorded as an output. A written answer of 18 December repeats that the institute published three best practices, which the record already holds. No government response to report HC 689 was found by search (due by 18 January 2027); the committee's page could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -47890,6 +47972,30 @@
           "functions": [
             "standards_guidance"
           ]
+        },
+        {
+          "date": "2026-12-18",
+          "type": "report",
+          "title": "Small fine-tuned language models can be used to infer hidden personal information from people",
+          "source_ids": [
+            "gb-hidden-personal-information-2026",
+            "gb-hidden-personal-information-arxiv-2026"
+          ],
+          "lineage": "small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's research page lists the paper on 18 December 2026; most of its authors give the institute as their affiliation, the others Volunteer Science and Scale AI.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Institute-credited technical research with methods or findings, rather than policy, programme reporting or guidance alone.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-12-18"
+          },
+          "topics": [
+            "privacy_security"
+          ],
+          "functions": [
+            "model_testing"
+          ]
         }
       ],
       "head": {
@@ -48854,7 +48960,7 @@
       "acronym": "INESIA",
       "short_name": "INESIA",
       "jurisdiction_id": "FR",
-      "host": "Federation steered by SGDSN and DGE",
+      "host": "Federation taking shape within SGDSN; SGDSN and DGE steer it under the February 2026 roadmap",
       "legal_form": "federation_of_existing_bodies",
       "mandate": "Analyses systemic risks to national security, supports the implementation of AI regulation and evaluates the performance and reliability of AI models; brings together existing bodies without a new legal structure.",
       "website": "https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia",
@@ -49006,6 +49112,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the SGDSN's publications (newest 11 December), its press release of 7 December, the DGE's press releases (newest 14 December, none on the institute) and numerique.gouv.fr (newest 8 December). The CBRNE report of 11 December, 'Evaluating AI-enabled CBRNE misuse: evidence from biology and chemistry', is recorded as an output. No signed text of the cooperation with Mistral AI, no act appointing the director and no public release of the EVA tool were found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the SGDSN's publications (newest 21 December, on election interference and not on the institute; newest on the institute 11 December), its page on the institute, the DGE's press releases (newest 14 December, not on the institute), numerique.gouv.fr (newest 17 December, not on the institute), PEReN's news (newest 8 December), Inria's news (newest 21 December, not on the institute) and the LNE's news (newest 18 December, not on the institute). Nothing new on the institute was found. No signed text of the cooperation with Mistral AI, no act appointing the director and no public release of the EVA tool were found. ANSSI's news page could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -50010,6 +50120,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: BSI's short news (newest 15 December, not on the institute), BSI's AISI page (newest publication 27 November; it still names only BSI and the Federal Network Agency as the nucleus), the BSI magazine 2026/02 of 10 December, the digital ministry's news (newest 15 December, unrelated) and the Bundesrat's agenda for 18 December. A guest article of the Federal Network Agency in the BSI magazine describes the institute's founding, its nucleus of BSI and the Federal Network Agency, and its part in the international network; it is left for review. ZITiS's part in the nucleus and a second phase appear only in press. The Bundesrat's result of 18 December was not yet published; the interior ministry's press page could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: BSI's page on the institute (newest item 4 December), BSI's short news (newest 18 December, on cryptography and not on the institute), the digital ministry's press releases (newest 16 December, not on the institute), the Federal Network Agency's press releases (newest 23 December, not on the institute) and the Bundesrat's page of selected results of 18 December. That page names neither the institute nor the AI Act implementing law, which has been in force since 29 July 2026; the Bundesrat's budget result is already in the record. A government answer of 8 December, published in Bundestag paper 21/9739 of 11 December, says the institute will work closely with other AI safety institutes and the EU AI Office; it is recorded with its links to the Office. Nothing dated from 17 December names the institute. The interior ministry's press page could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -50354,14 +50468,15 @@
       },
       "testing_capacity": {
         "state": "planned",
-        "notes": "Focus statement, not counted as testing: in the first phase of operation 'liegt ein wichtiger Schwerpunkt in der Analyse und Bewertung führender KI-Modelle' (an important focus is the analysis and assessment of leading AI models). In a first phase the Federal Office for Information Security (BSI) and the Federal Network Agency form a virtual nucleus of the institute. BSI's institute page says 'Zurzeit befindet sich das Institut noch im Aufbau. Der Fokus liegt zunächst auf der Beratung von Verwaltung und Politik' (the institute is still being set up; the initial focus is advising government and policy-makers). The government's answer of 19 October 2026 says the institute initially pools existing BSI and BNetzA capabilities and uses and develops existing testing and evaluation methods. It says no separate posts are allocated for the first phase, and that technical equipment and further capacity remain under discussion. The UK-Germany joint statement of 30 June 2026 says both countries 'will share best practice on AI evaluation'. The federal government's AI taskforce report 'Deutschland als KI-Nation 2030' of 2 November 2026 sets a target for 2030 that the institute examine and assess at least 75 per cent of new frontier AI models for security-policy impact within four months.",
+        "notes": "Focus statement, not counted as testing: in the first phase of operation 'liegt ein wichtiger Schwerpunkt in der Analyse und Bewertung führender KI-Modelle' (an important focus is the analysis and assessment of leading AI models). In a first phase the Federal Office for Information Security (BSI) and the Federal Network Agency form a virtual nucleus of the institute. BSI's institute page says 'Zurzeit befindet sich das Institut noch im Aufbau. Der Fokus liegt zunächst auf der Beratung von Verwaltung und Politik' (the institute is still being set up; the initial focus is advising government and policy-makers). The government's answer of 19 October 2026 says the institute initially pools existing BSI and BNetzA capabilities and uses and develops existing testing and evaluation methods. It says no separate posts are allocated for the first phase, and that technical equipment and further capacity remain under discussion. In BSI's project LLM-CyScore, the Bundesdruckerei and BSI develop AI safety benchmarks for public administration and apply them to current language models, BSI's digest for November 2026 says; it calls this a project of BSI, done as part of its tasks in setting up the institute. The UK-Germany joint statement of 30 June 2026 says both countries 'will share best practice on AI evaluation'. The federal government's AI taskforce report 'Deutschland als KI-Nation 2030' of 2 November 2026 sets a target for 2030 that the institute examine and assess at least 75 per cent of new frontier AI models for security-policy impact within four months.",
         "source_ids": [
           "de-breg",
           "de-bmds",
           "de-bsi-aisi",
           "de-uk-statement-full-2026",
           "de-bt-8727-2026",
-          "de-ki-taskforce-2030"
+          "de-ki-taskforce-2030",
+          "de-bsi-digest-2026-11"
         ]
       },
       "model_access": {
@@ -50554,6 +50669,16 @@
           "source_ids": [
             "de-bsi-llm-benchmarking-2026"
           ]
+        },
+        {
+          "id": "claims-641ef4d84c2150ec9ffc66014fbcb728",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "mandate",
+          "text": "The UK and German governments want it to work closely with the UK AI Security Institute, their joint statement signed on 1 July 2026 says.",
+          "source_ids": [
+            "depth-de-uk-statement"
+          ]
         }
       ],
       "ai_act_role": {
@@ -50578,6 +50703,24 @@
           "text": "The authorities involved in AISI Deutschland are already in expert-level exchange with the EU AI Office.",
           "source_ids": [
             "de-bmds"
+          ]
+        },
+        {
+          "id": "ai_office_links-2b8f4d6c1a3e4f5097c8170223121739",
+          "date": "2026-12-08",
+          "text": "The federal government says AISI Deutschland will work closely with the EU AI Office and with other AI safety institutes.",
+          "source_ids": [
+            "de-bundestag-21-9739-2026"
+          ]
+        }
+      ],
+      "function_notes": [
+        {
+          "id": "function_notes-97aaf682323457da9af8372d26591c1d",
+          "code": "model_testing",
+          "text": "In BSI's project LLM-CyScore, the Bundesdruckerei and BSI develop AI safety benchmarks for public administration and apply them to current language models.",
+          "source_ids": [
+            "de-bsi-digest-2026-11"
           ]
         }
       ]
@@ -50695,6 +50838,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the BOE's daily summaries of 12 and 14 to 16 December, the Council of Ministers' reference of 15 December, AESIA's news (newest 3 December), the digital ministry's releases on La Moncloa (newest 1 December) and digital.gob.es (newest 1 December). Nothing new names the institute: the caretaker Council of Ministers of 15 December had no item on it. The BOE summary of 17 December could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the BOE's daily summaries of 17 to 19 and 21 to 23 December, the Council of Ministers' reference of 21 December, AESIA's news (newest 22 December) and the digital ministry's releases (newest 22 December). Nothing names the institute, and no constitutive act or appointment was found. AESIA, the host agency, announced on 22 December an agreement with the University of Santiago de Compostela, still to be signed, that includes evaluating large language models; it is not recorded because it does not name the institute. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -51228,6 +51375,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the action plan 'Kompetanse for digital omstilling i offentlig sektor. Handlingsplan 2027–2029' of the digitalisation ministry and KS (7 December, read in full), the Prime Minister's office news of 14 December, KI Norge's articles (newest 24 September) and the digitalisation ministry's releases (newest 10 December). The action plan gives KI Norge, with Digdir, guidance measures under the standards function, which the record already holds as both a task and an activity; the bodies it names for one measure are left for review under the national partners rule. Nothing from 12 December names KI Norge. Digdir's news page and the ministry's department page could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: KI Norge's articles (newest 24 September) and web searches for the allocation letter to Digdir for 2027 and for December news on KI Norge. Nothing new was found, and no allocation letter for 2027 to Digdir. Digdir's news page and the digitalisation ministry's pages could not be read, so the absence of news there is not established. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -51840,6 +51991,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the AI Office page (last updated 25 November, still more than 125 staff), Commission digital-strategy news and the library (both newest 16 December), the Official Journal's L series of 14 to 17 December and C series of 11 and 14 to 17 December, and searches of the press corner, whose listing could not be read. No AI Act act was published, and no Commission item from 12 to 16 December concerns the Office. The report of 9 December on harmful manipulation, recorded on 12 December as the Office's output and as testing through other bodies, was read again: besides reporting 19 evaluations of three models run from 3 October to 5 November 2026, it says new evaluations were developed for it, which is recorded as the Office's work on evaluation methods. The Science paper of 19 February 2026 is not recorded as the Office's output: the Commission's page on it calls it a contribution by Office staff that does not represent the views of, nor commit, the Office. No primary text gives the 150 staff quoted by press on 8 December. The copyright requests for information mentioned at the legal affairs committee on 10 December rest only on the recording and press. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the AI Office page (last updated 25 November, still more than 125 staff) and Commission digital-strategy news (newest 23 December) and library (newest 21 December). A news item of 23 December presents a position paper on robotics written by members of the GRAIL project; it is not the Office's output, and the workshop of 2 September that the Office co-organised with GRAIL adds no function that the record does not already hold. The AI Act Scientific Panel's opinion of 17 December on automated AI research is the panel's own work, not the Office's. A report the Office published on 15 July 2026, on the first meeting of its Expert Forum on Frontier AI, was missing from the record and is now recorded as an output; the older pages of the library could not all be read. No primary text gives a newer staff number. No AI Act act appears among the Official Journal acts of 17 to 23 December listed in the Publications Office's open database, and the press corner's list of 17 to 23 December shows nothing on the Office. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -51988,6 +52143,28 @@
             "model_testing",
             "international_cooperation"
           ]
+        },
+        {
+          "date": "2026-07-15",
+          "type": "report",
+          "title": "AI Office publishes frontier AI expert findings on EU competitiveness, sovereignty and security",
+          "source_ids": [
+            "eu-expert-forum-frontier-ai-2026"
+          ],
+          "lineage": "expert-forum-frontier-ai-first-meeting-report-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The Commission's page says the AI Office has published the report and highlights in it the key insights from the first meeting of the Expert Forum on Frontier AI.",
+          "qualifies_as": "none",
+          "qualification_note": "Summarises what experts said about competitiveness, sovereignty and security in frontier AI; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2026-07-15"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [],
+          "functions_note": "Not function evidence: it summarises what experts said at one meeting."
         },
         {
           "date": "2026-10-21",
@@ -52979,6 +53156,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the institute's page and news (newest 24 November), its research blog (newest 23 March) and NIST news (newest 9 December). The further continuing resolution H.R. 1520 was signed on 12 December 2026 as Public Law 119-163 and moves the end of the 2027 continuing appropriations to 19 March 2027; its text names neither NIST nor the institute, so the 2027 funding records stay proposed. The Senate appropriations subcommittee listed a hearing on the institute for 17 December 2026; its only listed witness is listed as NIST Director, so whether the head recorded as acting director still leads the institute is left for review, with the testimony, not yet posted when read. NIST's drafts of 9 and 11 December do not name the institute. Commerce press releases could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the institute's page and news (newest 24 November), its research blog (newest 23 March), NIST news (newest 22 December) and the NIST Director's testimony to a Senate appropriations subcommittee on 17 December. The staff and budget figures in the testimony were already recorded. Its statement that the institute evaluated 44 models in 2026 is recorded as an example of model testing, and its list of six developers in voluntary evaluation partnerships in the notes on model access; it names no model or date. Press coverage of the hearing still calls the NIST Director the institute's acting head and reports interviews for a new director; no official text naming a new head was found. The institute's guidelines page (updated 30 September) still lists its benchmark evaluation practices as a draft, and no finalised version of its drafts was found. The Senate committee's page and Commerce press releases could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -54183,7 +54364,7 @@
             ]
           }
         ],
-        "notes": "Event dates are the model's public release date in Epoch AI's data unless the source dates the access itself; the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. NIST's release of 5 May 2026 says 'developers frequently provide CAISI with models that have reduced or removed safeguards' and that the institute 'has completed more than 40 such evaluations, including on state-of-the-art models that remain unreleased'; it names no model or developer for this access, so it is not a dated event. Not counted: GLM-5.3 (Z.ai, September 2026) and Kimi K3 (Moonshot, July 2026), assessed after public release with no access route stated; the June 2024 Claude 3.5 Sonnet testing, which the UK institute ran and 'shared their results with the US AI Safety Institute'; the Llama 3.1-405B network pilot, whose weights are public; and Claude Opus 5.5 (September 2026), whose system card says Anthropic 'collaborated with the U.S. Center for AI Standards and Innovation (CAISI)' on measurement without stating pre-release access. Microsoft has had no model in Epoch AI's frontier set released since 1 January 2023; its latest there is Megatron-Turing NLG 530B (2021, with Nvidia). No legal power: Executive Order 14409 of 2 June 2026 provides for a voluntary framework for access to frontier models before release and does not authorise mandatory licensing; it does not name the institute.",
+        "notes": "Event dates are the model's public release date in Epoch AI's data unless the source dates the access itself; the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. NIST's release of 5 May 2026 says 'developers frequently provide CAISI with models that have reduced or removed safeguards' and that the institute 'has completed more than 40 such evaluations, including on state-of-the-art models that remain unreleased'; it names no model or developer for this access, so it is not a dated event. On 17 December 2026 the NIST Director told a Senate subcommittee that the institute 'conducts pre-and post-deployment evaluations through voluntary partnerships with leading U.S. developers, including Anthropic, Google, Meta, Microsoft, OpenAI and SpaceXSI'; this names no model or date, so it is not a dated event either. Not counted: GLM-5.3 (Z.ai, September 2026) and Kimi K3 (Moonshot, July 2026), assessed after public release with no access route stated; the June 2024 Claude 3.5 Sonnet testing, which the UK institute ran and 'shared their results with the US AI Safety Institute'; the Llama 3.1-405B network pilot, whose weights are public; and Claude Opus 5.5 (September 2026), whose system card says Anthropic 'collaborated with the U.S. Center for AI Standards and Innovation (CAISI)' on measurement without stating pre-release access. Microsoft has had no model in Epoch AI's frontier set released since 1 January 2023; its latest there is Megatron-Turing NLG 530B (2021, with Nvidia). No legal power: Executive Order 14409 of 2 June 2026 provides for a voluntary framework for access to frontier models before release and does not authorise mandatory licensing; it does not name the institute.",
         "source_ids": [
           "us-nist-agreements-2026",
           "us-glm53",
@@ -54193,7 +54374,8 @@
           "anthropic-card-claude-opus-5-5",
           "epoch-frontier-models",
           "epoch-notable-models",
-          "us-eo-14409"
+          "us-eo-14409",
+          "us-nist-testimony-caissi-2026"
         ],
         "searches": [
           {
@@ -54485,6 +54667,16 @@
           "source_ids": [
             "us-uplift-practices-2026"
           ]
+        },
+        {
+          "id": "claims-7c1d5e0a9b3f4c2e8d6a170217024417",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "text": "It evaluated 44 models from US and Chinese developers in 2026, with 33 of the evaluations in the past six months, NIST told a Senate subcommittee on 17 December 2026.",
+          "source_ids": [
+            "us-nist-testimony-caissi-2026"
+          ]
         }
       ]
     },
@@ -54759,6 +54951,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the institute page (newest listed item 20 November, page modified 30 November), the research programme's newsroom (newest 7 December) and ISED news found by search (releases of 14 and 16 December, not naming the institute). Nothing dated from 12 December is on the institute page or in the newsroom. Public Safety Canada's cyber action plan of 15 December names the institute in one general line. The two NRC briefs left on 12 December (25 March and 9 July 2026) were read: each says it was produced for the institute and reports tests of AI models on the CAN-Bench benchmark; whether they show testing through other bodies and are the institute's outputs is left for review. NRC stories and CIFAR news were not read separately. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the institute page (newest listed item 20 November, page modified 30 November), the research programme's newsroom (newest 7 December), CIFAR news (newest 9 December) and ISED news found by search, whose listing could not be read (newest dated releases found 14 and 16 December, on an AI literacy course). Nothing on the institute dated from 15 December was found. NRC stories could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -55417,6 +55613,16 @@
           "source_ids": [
             "ca-ised-agent-containment-2026"
           ]
+        },
+        {
+          "id": "claims-3b43cbccad2a5c34a32cb13140e33dce",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "mandate",
+          "text": "The UK and Canadian governments announced on 20 May 2024 that they intended to collaborate on AI safety, including between their two institutes.",
+          "source_ids": [
+            "gb-ca-partnership-2024"
+          ]
         }
       ]
     },
@@ -55654,6 +55860,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the institute's activities listing (newest 15 December, a news digest; the digest of 11 December was also read), its outputs (newest 18 November), the Cabinet Office AI pages (newest 7 December) and IPA's press list (newest 11 December) and news (to 16 December). No new output or agreement was found. The institutional design working group's draft report (dated 27 November and presented on 7 December), the AI-digital reform interim summary adopted on 7 December and the expert panel's draft of the same day propose that the institute carry out technical investigations or evaluations for the state, written into law; all are proposals without a bill, and how to record them is left for review. METI press was not read separately. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the institute's activities listing (newest 22 December, a news digest; the digest of 18 December was also read), its outputs (newest 18 November), the Cabinet Office AI page (newest 18 December) and IPA's press list (newest 22 December). No new output or agreement was found. The draft report proposing that the institute carry out technical investigations for the state, with a basis in law, is open for comment from 18 December 2026 to 17 January 2027; this was already recorded, and it remains a proposal without a bill. No cabinet decision on the fiscal 2027 budget draft was found. METI's press list could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -57391,6 +57601,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the institute's Korean news board (newest 17 December), with each item from 10 December opened; the site has no separate English board. The sixth AI Safety Forecast Report of 10 December is recorded as an output. The deepfake report with StealCut has not yet been published: the institute's page of 11 December says its main findings were shared at a seminar and the report will be published later. The parliamentary hearing of 8 and 9 December is not on the institute's pages. No report of the seminar of 15 December has appeared, and the AI Basic Act hearing of 18 December had not been held. The institute announces an AI safety challenge on 20 December and an AI Safety Week on 22 and 23 December 2026. The AI Safety and Trust Master Plan is still unpublished, and no ministry text was found for the AI Basic Act improvement plan that press dates to 17 December. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the institute's Korean news board (newest 19 December) and the science ministry's release on the AI Basic Act hearing, in the copy hosted by the Korea Development Institute. The institute gathered Korean clinicians and researchers to comment on Partnership on AI's draft guidance on chatbots and suicide risk; the guidance is not the institute's output. The deepfake report with StealCut is still unpublished. The hearing of 18 December presented a study group's proposals for changing the AI Basic Act; further hearings and a bill are to be discussed with parliament in the first half of 2027, and the release does not mention the institute. For the AI Safety Week of 22 and 23 December only the programme and advance coverage were found. The AI Safety and Trust Master Plan was not found published. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -58322,6 +58536,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the institute's resources page (newest 23 July 2026) and home page (no dated news), MDDI's newsroom (newest 12 December) and IMDA's press releases (newest 11 December). The MDDI items of 11 and 12 December were opened; none names the institute. No IMDA item from 12 December was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the institute's resources page (newest 23 July 2026), the digital ministry's newsroom (newest 21 December) and IMDA's press releases, read only in an archived copy of 15 December (newest 11 December). The ministry's item of 21 December, an interview with the minister, was opened and does not name the institute. Searches found no IMDA item from 17 December naming the institute. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -59012,6 +59230,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the department's news (newest 17 December) and publications (newest 14 December), the institute page (newest items from October, read only in a search extract), the ministers' media pages (newest 17 and 9 December) and the Joint Select Committee on AI's inquiry page. Two ministerial transcripts of 17 December name the institute; they add no new fact, as its international work, its start and its work with the Australian Signals Directorate are already recorded. Senate estimates answers due on 17 December were not found published, and no government response to the committee's final report was found. Senator Pocock's dissent was read in the original: it names the institute in recommendations on funding, agreements and approval, and changes no value. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the department's, the ministers' and parliament's websites refused access, so they were read only in search extracts (newest in the ministers' media centre: two interview transcripts of 17 December; newest item on the institute: 8 October). The extracts show no new publication of the institute, no published answers to the Senate estimates questions due on 17 December, including on whether it tested a model before release, and no government response to the Joint Select Committee's final report. Newer items may exist. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -59687,8 +59909,8 @@
           "id": "claims-0c7455a9274a45f18c3b4c46674205aa",
           "kind": "function",
           "code": "international_cooperation",
-          "basis": "activity",
-          "text": "A memorandum of understanding brings it together with the UK AI Security Institute.",
+          "basis": "mandate",
+          "text": "It is to work with the UK AI Security Institute under a memorandum of understanding between the two governments.",
           "source_ids": [
             "depth-au-uk-mou"
           ]
@@ -59712,13 +59934,23 @@
           "source_ids": [
             "au-best-practice-guidance-2026"
           ]
+        },
+        {
+          "id": "claims-22b71e83f4cd53909b4bc8a3aa532a23",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "activity",
+          "text": "It contributed to the international network's guidance on the automated evaluation of large language models.",
+          "source_ids": [
+            "au-best-practice-guidance-2026"
+          ]
         }
       ],
       "function_notes": [
         {
           "id": "function_notes-26defc9b1fbb55d6964e4f40179c9215",
           "code": "model_testing",
-          "text": "It has arrangements to access models through the Australian Signals Directorate and other government bodies, which can include models before their release, a senior department official told a Senate hearing on 29 October 2026.",
+          "text": "It has arrangements to access models through the Australian Signals Directorate and other government bodies, which can include models before their release, a senior department official told a Senate hearing on 29 October 2026. Asked whether it had tested any before release, the institute's general manager took the details on notice.",
           "source_ids": [
             "au-senate-estimates-eco-2026-10-29"
           ]
@@ -59872,6 +60104,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the Ministry of Digital's announcements (newest 12 December, not naming the institute) and AI Malaysia's MY-AISafe page (no dated news). The Dewan Negara Hansard of 8 December could not be read (server error), and the detailed action plan of the ministry's Strategic Plan 2026-2030 was not found. Press reports a MY-AISafe AI safety and security tabletop exercise on 17 December with ministries and agencies; no primary text was found, so it is not recorded. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the Ministry of Digital's announcements (newest 12 December), AI Malaysia's MY-AISafe page (no dated news), its news list (newest 11 September) and its events list (newest February 2025). Press reports that AI Malaysia, through MY-AISafe, organised an AI safety and security tabletop exercise on 17 December in Putrajaya with 15 government agencies, in seven simulation rounds, and that a report on its findings is planned for early 2027. No text of the ministry or AI Malaysia on it was found; whether to record it as capacity building is left for review. The detailed action plan of the ministry's Strategic Plan 2026-2030 was not found, and the 2027 budget bill still awaited royal assent on 22 December. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -60266,6 +60502,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: PIB's releases, read in search extracts (MeitY items of 14 and 16 December, none on the institute) and MeitY's announcements. IndiaAI's news page served only an old copy, so searches were used instead. No official item on the institute was found. MeitY's consultation paper on a regulatory framework for AI was not published by 17 December; press describes a draft that houses the institute in or attaches it to MeitY. None of this is recorded. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the websites of PIB, MeitY and IndiaAI refused access, so they were read only in search extracts (newest: MeitY's year-end review of 22 December). In the extracts the review covers safe and trusted AI but gives no news of the institute; its full text was not read. No other official item on the institute, no parliamentary answer naming it and no official publication of MeitY's consultation paper on a regulatory framework for AI was found. Newer items may exist. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -60590,6 +60830,10 @@
           {
             "date": "2026-12-17",
             "scope": "Post-release news re-check from 12 December 2026: the ICT ministry's news updates (newest 14 December), with its AI items of 10 and 14 December opened, and the presidency's Cabinet briefs (nothing after 30 June 2026). The Principal Secretary's item of 14 December still describes the national AI and emerging technologies policy as being developed and does not name the institute. No Cabinet decision on the policy and no act on the institute were found; the Cabinet Office's despatches could not be read. A launch in February 2027 rests only on a secondary digest. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Post-release news re-check from 17 December 2026: the ICT ministry's news updates (newest 19 December) and the Cabinet Office's despatches (newest 9 October 2026). The ministry's item of 19 December on the World Artificial Intelligence Cooperation Organization was opened; it does not name the institute or the draft AI policy. The presidency's Cabinet briefs could not be read. No Cabinet decision on the policy was found, and a search for Kenya Gazette notices on the institute found none; the Gazette's issues could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -60667,9 +60911,8 @@
           "topics": [
             "safeguards"
           ],
-          "functions": [
-            "international_cooperation"
-          ]
+          "functions": [],
+          "functions_note": "Not function evidence: the report names 'Kenya AISI', but we found no act setting up such a body by then, and it does not say which Kenyan body did the work."
         },
         {
           "date": "2025-07-17",
@@ -60700,10 +60943,8 @@
             "privacy_security"
           ],
           "topics_note": "The joint test has separate parts on leaks of sensitive information, on fraud and on cybersecurity.",
-          "functions": [
-            "evaluation_methods",
-            "international_cooperation"
-          ]
+          "functions": [],
+          "functions_note": "Not function evidence: the report names 'Kenya AISI', but we found no act setting up such a body by then, and it does not say which Kenyan body did the work."
         }
       ],
       "agreements": [],
@@ -60889,26 +61130,6 @@
       ],
       "claims": [
         {
-          "id": "claims-b2fd1447b4de4cc4ab8fe04089743bc3",
-          "kind": "function",
-          "code": "evaluation_methods",
-          "basis": "activity",
-          "text": "With France, it contributed new tasks and tools to the dataset for the network's joint agentic testing.",
-          "source_ids": [
-            "gb-joint-testing"
-          ]
-        },
-        {
-          "id": "claims-c9a798e398554a7abdf03d003c394160",
-          "kind": "function",
-          "code": "international_cooperation",
-          "basis": "activity",
-          "text": "In the network's joint multilingual testing, it reported gaps in the models' language comprehension, response consistency and safety mechanisms in Swahili.",
-          "source_ids": [
-            "network-multilingual-2025"
-          ]
-        },
-        {
           "id": "claims-faf2ed8308584823a2c5a391b1911e79",
           "kind": "function",
           "code": "model_testing",
@@ -60946,6 +61167,26 @@
           "text": "Under the draft policy, it and the other listed public bodies would provide technical expertise, evidence and policy positions to inform Kenya's international engagements.",
           "source_ids": [
             "ke-draft-policy-2026"
+          ]
+        }
+      ],
+      "function_notes": [
+        {
+          "id": "function_notes-778352327db45e35ac6e64c0a69d2dbe",
+          "code": "international_cooperation",
+          "text": "Two joint test reports of the international network, of June and July 2025, name 'Kenya AISI' as a contributor. We found no act setting up such a body by then, and the reports do not say which Kenyan body did the work.",
+          "source_ids": [
+            "network-multilingual-2025",
+            "catalogue-agentic-report"
+          ]
+        },
+        {
+          "id": "function_notes-8b541db3ba785c4384d1f66a46f117e3",
+          "code": "evaluation_methods",
+          "text": "The network's joint test report of July 2025 credits 'Kenya AISI' with new test tasks and tools. We found no act setting up such a body by then, and the report does not say which Kenyan body did the work.",
+          "source_ids": [
+            "catalogue-agentic-report",
+            "gb-joint-testing"
           ]
         }
       ]
@@ -78497,6 +78738,13 @@
                 "id": "za-2026-withdrawal"
               },
               "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "status_note"
             ]
           ],
           "accessed": "2026-12-14"
@@ -78534,6 +78782,13 @@
                 "id": "national_framework-6905cfa402bc5f7f99ea380630154536"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "status_note"
             ]
           ],
           "accessed": "2026-12-14"
@@ -78597,13 +78852,6 @@
                 "id": "za-2026-withdrawal"
               },
               "description"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ZA"
-              },
-              "status_note"
             ],
             [
               "jurisdictions",
@@ -79754,29 +80002,6 @@
           ]
         },
         {
-          "text": "France and Kenya contributed new tasks and tools to the dataset.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "claims",
-              {
-                "id": "claims-b2fd1447b4de4cc4ab8fe04089743bc3"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-12-18",
-          "anchors": [
-            {
-              "text": "AISIs from Australia, Canada, Kenya, the Republic of Korea, and the EU AI Office analysed the transcripts from these benchmarks.",
-              "kind": "definition"
-            }
-          ]
-        },
-        {
           "text": "France and Korea ran test variations on temperature, models and evaluation prompt; Australia and France included additional metrics in their evaluation.",
           "supports": [
             [
@@ -79825,6 +80050,23 @@
               "source_id": "fix-output-fr-inesia-evaluation-prioritisation-guidance"
             }
           ]
+        },
+        {
+          "text": "France and Kenya contributed new tasks and tools to the dataset.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-8b541db3ba785c4384d1f66a46f117e3"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "origin": "GB",
@@ -83789,7 +84031,23 @@
         "sha256": "fa25b08031be203cc784d3971218bae94d2436fb0673b2ca0fbcc70e0b1d0df9",
         "text_sha256": "f2ef99b47f0a52208b5acb144391012af85d9348ab2afb74bfcc42474a43af14",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "For several years, LIST has operated its own AI Sandbox, a hands-on testing environment where organisations evaluate AI models for robustness, fairness, bias and regulatory compliance.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "closest_body",
+              "stage"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ]
     },
     {
       "id": "bg-parliament-ai-bill",
@@ -85799,14 +86057,6 @@
               {
                 "id": "PA"
               },
-              "closest_body",
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "PA"
-              },
               "timeline",
               {
                 "id": "pa-strategy-adoption-2026"
@@ -85820,14 +86070,6 @@
         {
           "text": "se especializará en seguridad de la IA",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "PA"
-              },
-              "closest_body",
-              "note"
-            ],
             [
               "jurisdictions",
               {
@@ -85883,14 +86125,6 @@
               },
               "check",
               "governance_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "PA"
-              },
-              "closest_body",
-              "note"
             ]
           ],
           "accessed": "2026-10-18"
@@ -85899,14 +86133,6 @@
           "text": "establecimiento de un Instituto Nacional de Ciberseguridad (INC)",
           "gloss": "establishment of a National Cybersecurity Institute (INC)",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "PA"
-              },
-              "closest_body",
-              "note"
-            ],
             [
               "jurisdictions",
               {
@@ -85935,22 +86161,6 @@
                 "id": "pa-strategy-adoption-2026"
               },
               "description"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "PA"
-              },
-              "closest_body",
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "PA"
-              },
-              "closest_body",
-              "stage"
             ]
           ],
           "accessed": "2026-10-18"
@@ -85969,14 +86179,6 @@
                 "id": "related_bodies-5ad9b88ac7dc5ef792a22d0bea69fb11"
               },
               "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "PA"
-              },
-              "closest_body",
-              "note"
             ],
             [
               "jurisdictions",
@@ -86010,14 +86212,6 @@
               },
               "check",
               "governance_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "PA"
-              },
-              "closest_body",
-              "note"
             ]
           ],
           "accessed": "2026-10-18"
@@ -91321,6 +91515,17 @@
               },
               "credit",
               "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-778352327db45e35ac6e64c0a69d2dbe"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -91723,29 +91928,6 @@
               "kind": "definition",
               "source_id": "fix-output-fr-inesia-evaluation-prioritisation-guidance",
               "language": "en"
-            }
-          ]
-        },
-        {
-          "text": "The multilingual joint testing assessed how well the AI models processed and responded to prompts in Swahili. It revealed gaps in language comprehension, response consistency, and model safety mechanisms.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "claims",
-              {
-                "id": "claims-c9a798e398554a7abdf03d003c394160"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-12-18",
-          "anchors": [
-            {
-              "text": "Contributed by Kenya AISI",
-              "kind": "definition"
             }
           ]
         }
@@ -108382,6 +108564,28 @@
               },
               "credit",
               "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-778352327db45e35ac6e64c0a69d2dbe"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-8b541db3ba785c4384d1f66a46f117e3"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -109967,6 +110171,17 @@
                 "id": "agreements-7ef25b269b075f109986bd8579fda9b5"
               },
               "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-641ef4d84c2150ec9ffc66014fbcb728"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -123985,6 +124200,23 @@
               "scope"
             ]
           ]
+        },
+        {
+          "text": "have today announced their intent to advance collaboration, including between their respective AI Safety Institutes",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "claims",
+              {
+                "id": "claims-3b43cbccad2a5c34a32cb13140e33dce"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "origin": "GB",
@@ -141036,6 +141268,24 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "數位發展部轄下國家資通安全研究院",
+          "gloss": "the National Institute of Cyber Security under the Ministry of Digital Affairs",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad99656201255d8690cf43829abf205b"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "snapshot": {
@@ -175316,6 +175566,17 @@
                 "id": "claims-d51de0dc17434fadba5d3b814762fbd8"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-22b71e83f4cd53909b4bc8a3aa532a23"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-11-19"
@@ -176574,6 +176835,17 @@
               },
               "model_access",
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-26defc9b1fbb55d6964e4f40179c9215"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-11-20"
@@ -176636,6 +176908,23 @@
               "text"
             ]
           ]
+        },
+        {
+          "text": "have you actually tested any frontier models before they are released?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-26defc9b1fbb55d6964e4f40179c9215"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "snapshot": {
@@ -178071,6 +178360,37 @@
               {
                 "id": "funding-443aa6a31d205192966af69e21022fb1"
               },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "This year, it has evaluated 44 models from both U.S. and PRC developers; 33 of those evaluations were performed in the past six months alone.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "claims",
+              {
+                "id": "claims-7c1d5e0a9b3f4c2e8d6a170217024417"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "CAISSI conducts pre-and post-deployment evaluations through voluntary partnerships with leading U.S. developers, including Anthropic, Google, Meta, Microsoft, OpenAI and SpaceXSI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
               "notes"
             ]
           ],
@@ -185528,6 +185848,19 @@
             ]
           ],
           "accessed": "2026-12-13"
+        },
+        {
+          "text": "INESIA is continuing to take shape within the General Secretariat for National Defence and Security, under the authority of the Secretary-General",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "host"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "origin": "FR",
@@ -186615,6 +186948,58 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "In diesem Projekt werden KI-Sicherheitsbenchmarks speziell für die öffentliche Verwaltung durch die Bundesdruckerei gemeinsam mit dem BSI im Rahmen seiner Aufgaben beim Aufbau des AISI Deutschland entwickelt und auf aktuelle LLMs angewendet.",
+          "gloss": "In this project, AI safety benchmarks specifically for public administration are developed by the Bundesdruckerei together with BSI, as part of its tasks in setting up AISI Deutschland, and applied to current LLMs.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "testing_capacity",
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-97aaf682323457da9af8372d26591c1d"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "Projekt LLM-CyScore des Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+          "gloss": "the project LLM-CyScore of the Federal Office for Information Security (BSI)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "testing_capacity",
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-97aaf682323457da9af8372d26591c1d"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "origin": "DE",
@@ -247331,6 +247716,28 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "完成 10 個國際 AISI 之組織類型研析與分類，作為掌握國際政策現況及研擬資安治理、國際合作策略之參據",
+          "gloss": "completed the analysis and classification of the organisation types of ten international AISIs, as a reference for following international policy and drawing up strategies on cyber security governance and international cooperation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "next_check",
+              "reason"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ]
     },
@@ -253420,6 +253827,641 @@
         "retrieved": "2026-12-22T23:41:15Z",
         "sha256": "1c1356e5dfa7399e3159efd79c5505952b0dfcfa02913acfba0cf765435d0c21",
         "text_sha256": "40e225e5094f82b124b3a42d7a88de05719b67dbd9dc14cd069be7d805ff73df",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lu-list-llm-observatory",
+      "url": "https://ai-sandbox.list.lu/llm-leaderboard/",
+      "title": "LLM Leaderboard",
+      "publisher": "Luxembourg Institute of Science and Technology (LIST)",
+      "type": "primary",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "LU",
+      "excerpts": [
+        {
+          "text": "The LIST LLM Observatory assesses the most used LLMs with regards to social bias.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "claims",
+              {
+                "id": "claims-6a4fd56a1c5551e1bbb0d91143d43834"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "closest_body",
+              "stage"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T11:18:12Z",
+        "sha256": "5d840102239c54037355876fcda944285243a6c56dbd34eca8f0a0888eb01798",
+        "text_sha256": "14f7725c5e733e1a98e521ab4eddcd29b0ca62c9118b078751d31e52c167512e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lu-list-ai-sandbox",
+      "url": "https://ai-sandbox.list.lu/",
+      "title": "LIST AI Sandbox",
+      "publisher": "Luxembourg Institute of Science and Technology (LIST)",
+      "type": "primary",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "LU",
+      "excerpts": [
+        {
+          "text": "This AI Sandbox is designed by LIST to help the Luxembourg ecosystem grow awareness and capabilities to improve the trustworthiness of AI models and reduce the risks for their users.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "closest_body",
+              "stage"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "Luxembourg Institute of Science & Technology - LIST",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-47bc0704402e53b5a219f4c8adc04d80"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "closest_body",
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T11:18:13Z",
+        "sha256": "2831c88bbe8b3ab3bff56aa5ec58fb69d57440ee87838f0ab8d8d5c796dbbe6d",
+        "text_sha256": "f980a74a676edf29eded2e23e78cdad5695603e6dd99b53472fccf24bcbeabbf",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lu-chd-7996-report-2023",
+      "url": "https://wdocs-pub.chd.lu/docs/exped/0138/178/277787.pdf",
+      "title": "Projet de loi 7996 portant modification de la loi du 3 décembre 2014 ayant pour objet l’organisation des centres de recherche publics: rapport de la commission",
+      "title_en": "Bill 7996 amending the law of 3 December 2014 on the organisation of the public research centres: committee report",
+      "publisher": "Chamber of Deputies, Luxembourg",
+      "type": "primary",
+      "published": "2023-03-29",
+      "accessed": "2026-12-23",
+      "language": "fr",
+      "origin": "LU",
+      "excerpts": [
+        {
+          "text": "les trois centres de recherche publics, à savoir le Luxembourg Institute of Science and Technology (LIST)",
+          "gloss": "the three public research centres, namely the Luxembourg Institute of Science and Technology (LIST)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "closest_body",
+              "gap"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "leur base légale, à savoir la loi du 3 décembre 2014 ayant pour objet l’organisation des centres de recherche publics",
+          "gloss": "their legal basis, namely the law of 3 December 2014 on the organisation of the public research centres",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "closest_body",
+              "gap"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T11:36:38Z",
+        "sha256": "79e89116d523e82e5726109bd8c8f73b7ef12a0d8055adb845b4d459bba31757",
+        "text_sha256": "150faf04710ac125809fc04894220052a8dc64efe1ae7ad549f1ae14cedeb0f0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-hidden-personal-information-2026",
+      "url": "https://www.aisi.gov.uk/research/small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people",
+      "title": "Small fine-tuned language models can be used to infer hidden personal information from people",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-18",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people",
+      "excerpts": [
+        {
+          "text": "Small fine-tuned language models can be used to infer hidden personal information from people Dec 18, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T11:13:52Z",
+        "sha256": "a539b960a0f8049f102115f1e1c19eb6f5ff834656ac06bf2c5476e76b7ac5e0",
+        "text_sha256": "1e0e2ab4e8bc89d77611daa2cfd322fb7cd37c1bf9465b4e3330029e213cbbcf",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-hidden-personal-information-arxiv-2026",
+      "url": "https://arxiv.org/pdf/2612.31094",
+      "title": "Small fine-tuned language models can be used to infer hidden personal information from people",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-12-18",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people",
+      "excerpts": [
+        {
+          "text": "We tested 35 proprietary frontier models and 16 open-weight models, in base form and fine-tuned for the task, and compared them with humans",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "1UK AI Security Institute, London, UK",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T11:13:53Z",
+        "sha256": "955199f1db47c72125fa19aa0a3bcb579306f3c03d10d6bf53ce187b034c46b7",
+        "text_sha256": "72e950472c9bc1394009a89d0c6b50133717b07750e375eee2b784362cf3c375",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-expert-forum-frontier-ai-2026",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/ai-office-publishes-frontier-ai-expert-findings-eu-competitiveness-sovereignty-and-security",
+      "title": "AI Office publishes frontier AI expert findings on EU competitiveness, sovereignty and security",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-07-15",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "EU",
+      "output_role": "document",
+      "output_lineage": "expert-forum-frontier-ai-first-meeting-report-2026",
+      "excerpts": [
+        {
+          "text": "AI Office publishes frontier AI expert findings on EU competitiveness, sovereignty and security",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "expert-forum-frontier-ai-first-meeting-report-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "Publication 15 July 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "expert-forum-frontier-ai-first-meeting-report-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "expert-forum-frontier-ai-first-meeting-report-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "The AI Office has published a report that summarises findings from over 100 experts on how the European Union can enhance its competitiveness, sovereignty and security in frontier AI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "expert-forum-frontier-ai-first-meeting-report-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "expert-forum-frontier-ai-first-meeting-report-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T11:13:52Z",
+        "sha256": "3fc500cb8f2d0776b43d16aa13e163958915cd361b9512e9a7b0095307f9de5c",
+        "text_sha256": "1f3dabed4381644852b5de4bf871c486765c928478fb3b9cbd01a33156052148",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bundestag-21-9739-2026",
+      "url": "https://dserver.bundestag.de/btd/21/097/2109739.pdf",
+      "title": "Schriftliche Fragen mit den in der Zeit eingegangenen Antworten der Bundesregierung (Drucksache 21/9739)",
+      "title_en": "Written questions with the answers received from the Federal Government (printed paper 21/9739)",
+      "publisher": "Deutscher Bundestag",
+      "type": "primary",
+      "published": "2026-12-11",
+      "accessed": "2026-12-23",
+      "language": "de",
+      "origin": "DE",
+      "access_note": "Answer to question 150, pages 103 and 104; advance version.",
+      "excerpts": [
+        {
+          "text": "Das AISI Deutschland hat offiziell am 31. August 2026 seine Arbeit aufgenommen und wird eng mit verschiedenen anderen KI- Sicherheitsinstituten sowie dem EU AI Office zusammenarbeiten.",
+          "gloss": "AISI Deutschland officially started work on 31 August 2026 and will work closely with various other AI safety institutes and with the EU AI Office.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "ai_office_links",
+              {
+                "id": "ai_office_links-2b8f4d6c1a3e4f5097c8170223121739"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "vom 8. Dezember 2026",
+          "gloss": "of 8 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "ai_office_links",
+              {
+                "id": "ai_office_links-2b8f4d6c1a3e4f5097c8170223121739"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T11:13:52Z",
+        "sha256": "f1134f0bd5efe46a8e23402886dd47e46f49d82f5b56392ac7f6aa270615edfc",
+        "text_sha256": "45a467f0b6938fff2cf566f25fc7929562f637219a125a277a105c74adfdd186",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "vn-mst-decision-4185-2026",
+      "url": "https://mst.gov.vn/van-ban-phap-luat/25549.htm",
+      "title": "Quyết định số 4185/QĐ-BKHCN của Bộ Khoa học và Công nghệ: Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Viện Công nghệ số và Chuyển đổi số quốc gia",
+      "title_en": "Decision 4185/QĐ-BKHCN of the Ministry of Science and Technology on the functions, tasks, powers and structure of the National Institute for Digital Technologies and Digital Transformation (NIDiT)",
+      "publisher": "Ministry of Science and Technology, Vietnam",
+      "type": "primary",
+      "published": "2026-10-20",
+      "accessed": "2026-12-23",
+      "language": "vi",
+      "origin": "VN",
+      "excerpts": [
+        {
+          "text": "thực hiện đánh giá sự phù hợp, thử nghiệm, kiểm định đối với sản phẩm, dịch vụ công nghệ số, hệ thống trí tuệ nhân tạo",
+          "gloss": "carries out conformity assessment, testing and inspection of digital technology products and services and AI systems",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "closest_body",
+              "gap"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "closest_body",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17fe6359af89519b9ba193de6ec583b5"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "Phát triển bộ công cụ kiểm thử đối với sản phẩm, dịch vụ công nghệ số, hệ thống trí tuệ nhân tạo",
+          "gloss": "Develop test toolkits for digital technology products and services and AI systems",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17fe6359af89519b9ba193de6ec583b5"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "Ngày ban hành 20/10/2026",
+          "gloss": "Date of issue: 20 October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17fe6359af89519b9ba193de6ec583b5"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "đơn vị sự nghiệp công lập trực thuộc Bộ Khoa học và Công nghệ",
+          "gloss": "a public service unit under the Ministry of Science and Technology",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17fe6359af89519b9ba193de6ec583b5"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "closest_body",
+              "stage"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "National Institute for Digital Technologies and Digital Transformation",
+          "gloss": "the English name the decision gives the institute",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17fe6359af89519b9ba193de6ec583b5"
+              },
+              "name_en"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "closest_body",
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T11:03:18Z",
+        "sha256": "571d9452bb60ed1397f5dccfe633d2e6b6c477dfc9a3a37c6647086cec644f31",
+        "text_sha256": "301b7f42e2d63a825d38406ae4cef3445dd20b03e17d34377ea5721751102a9a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "vn-baochinhphu-ai-security-2026",
+      "url": "https://baochinhphu.vn/thu-tuong-le-minh-hung-xay-dung-khung-bao-dam-an-ninh-ai-quoc-gia-va-nang-luc-chuyen-trach-ve-an-ninh-ai-trong-nam-2027-102260806180728497.htm",
+      "title": "Thủ tướng Lê Minh Hưng: Xây dựng Khung bảo đảm an ninh AI quốc gia và năng lực chuyên trách về an ninh AI trong năm 2027",
+      "title_en": "Prime Minister: develop a national AI security framework and a dedicated AI security capability in 2027",
+      "publisher": "Government of Vietnam",
+      "type": "primary",
+      "published": "2026-08-06",
+      "accessed": "2026-12-23",
+      "language": "vi",
+      "origin": "VN",
+      "excerpts": [
+        {
+          "text": "nghiên cứu, xây dựng Khung bảo đảm an ninh AI quốc gia và năng lực chuyên trách về an ninh AI trong năm 2027",
+          "gloss": "study and develop a national AI security framework and a dedicated AI security capability in 2027",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "yêu cầu Bộ Công an khẩn trương hoàn thiện hồ sơ dự án Luật An ninh dữ liệu",
+          "gloss": "asked the Ministry of Public Security to complete urgently the file on the draft Data Security Law (the AI security task follows in the same sentence)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "chủ trì phiên họp thứ hai năm 2026 của Ban Chỉ đạo An ninh mạng quốc gia",
+          "gloss": "chaired the second meeting of 2026 of the National Cyber Security Steering Committee",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T11:03:18Z",
+        "sha256": "c380e5057561fab3ec35f1273a6c92913ae6b2b658710f2bcf6185102468fe4e",
+        "text_sha256": "dcea54f61eb953d72862795bb95ab052523cab24ae04c37c962cdb600e389251",
         "text_scheme": 1
       }
     }

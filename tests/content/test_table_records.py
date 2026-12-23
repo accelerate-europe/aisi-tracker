@@ -44,7 +44,7 @@ TABLE_FAULTS = [
     ("staff sources of the EU", check_page.check_table_records, drops('#world-eu [data-col="staff"] .cites'), "EU: staff cites []"),
     ("another date", check_page.check_table_records, words('tr[data-j="NL"] [data-col="since"]', "Jun", "Jul"), "NL: since reads"),
     ("another staff number", check_page.check_table_records, words('#world-eu [data-col="staff"]', "140", "150"), "EU: staff reads"),
-    ("a press report unsaid", check_page.check_table_records, words('tr[data-j="US"] [data-col="staff"]', "press report", ""), "US: staff reads"),
+    ("a press report unsaid", check_page.check_table_records, words('tr[data-j="KR"] [data-col="staff"]', "press report", ""), "KR: staff reads"),
     ("numbers out of order", check_page.check_table_records, numbers_swapped, "KR: a mark's sources are numbered"),
     ("a link to another site", check_page.check_table_records, lambda soup: soup.select_one('tr[data-j="GB"] [data-col="inst"] a:not(.cn)').__setitem__("href", "https://a.example/"), "GB: the institute links to"),
     ("a row gone", check_page.check_table_records, drops('tr[data-j="FR"]'), "FR has no row"),
