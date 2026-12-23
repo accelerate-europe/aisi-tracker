@@ -767,7 +767,6 @@ function capture(j,inst,view,label,value,ids){
         + presentation
         + helpers
         + fields
-        + "\nfunction activityLineNode(){return null;}\n"  # checked separately in test_activity_line.py
         + "\nconst d="
         + json.dumps(data)
         + ";\n"

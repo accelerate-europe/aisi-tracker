@@ -785,7 +785,7 @@ def test_first_output_oracle_titles_and_plural(size, all_contributors, ending):
     data = {"institutes": [{"jurisdiction_id": "A", "name": "Test Institute", "outputs": [later, *reversed(works)]}],
             "sources": [{"id": "source", "output_lineage": "a", "output_role": "document", "title": "Report a", "title_en": "English title?"}]}
     first = {"date": "2025", "output_lineage": "a"}
-    relation = "with Test Institute as a contributor" if all_contributors else "of Test Institute"
+    relation = "to which the Test Institute contributed" if all_contributors else "of Test Institute"
     assert expected_first_output_line(data, "A", first) == f'{"Work" if all_contributors else "First known work"}{"" if size == 1 else "s"} {relation}: {ending}'
     for field, value in (("id", "unlinked"), ("output_role", "announcement"), ("output_lineage", "other"), ("title", "Different title"), ("title_en", "")):
         changed = copy.deepcopy(data)

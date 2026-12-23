@@ -51,8 +51,8 @@ def test_pattern_1_alone_and_month():
 
 
 @pytest.mark.parametrize("stage, line", [("exists", "Closest body: Centre."),
-                                         ("planned", "The closest body is planned: Centre. We found no sign that the plan has been carried out."),
-                                         ("proposed", "The closest body is proposed: Centre. We found no sign that the proposal has been adopted."),
+                                         ("planned", "The closest body is the planned Centre. We found no sign that it has been set up."),
+                                         ("proposed", "The closest body is the proposed Centre. We found no sign that the proposal has been adopted."),
                                          ("under_study", "The closest body is under study: Centre. We found no sign that the plan has been carried out.")])
 def test_pattern_2_says_the_stage_before_the_name(stage, line):
     """A body that does not exist yet has its stage said of it, before its name; no stage word stands before "closest body" (owner, 17 Nov)."""

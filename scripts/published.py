@@ -134,6 +134,7 @@ def output_work_text(institute: dict, works: list[dict], sources: dict, lead: st
     head = f'{lead} {"work" if len(works) == 1 else "works"}'
     if contributed and lead == "First known":  # one of many contributors: the event is the work, not a first of the institute's (owner, 23 Dec 2026)
         head = head.removeprefix("First known ").capitalize()
+        relation = f'to which {"the " if name.endswith((" Office", " Institute")) else ""}{name} contributed'  # a name that ends in the kind of body is read as one
     short = f'{head} {relation}.'
     line = f'{short[:-1]}: "{titles[0]}"'
     if len(works) == 2:

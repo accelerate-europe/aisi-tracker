@@ -348,6 +348,11 @@ def quotes_swapped(soup):
     place.append(second.extract())
 
 
+def stage_first(soup):
+    stage = soup.select_one("#why .closest li > .stage-line")
+    stage.parent.select_one(":scope > .claim").insert_before(stage.extract())
+
+
 def lead_among_the_bodies(soup):
     lead = next(c for c in soup.select("#why .claim") if not c.find_parent(class_="body-group"))
     soup.select_one("#why .body-group.closest").append(lead.extract())
@@ -383,6 +388,7 @@ BODY_FAULTS = [
     (FOLDED, "the first bodies folded", first_bodies_folded, "of them folded, expected"),
     ("SI", "a body gone", drops("#bodies .body-group > ul:not(.authority-roles) > li"), "group lists"),
     ("MZ", "stage gone", drops(".stage-line"), "We found no sign that the proposal"),
+    ("MZ", "stage before the claims", stage_first, "We found no sign that the proposal"),
     ("PL", "a claim gone", drops("#why .closest .claim"), "once each"),
     ("PL", "the finding's claim among the bodies", lead_among_the_bodies, "among the bodies"),
     ("CY", "another claim", rewords("#bodies .claim-text"), "sentence"),

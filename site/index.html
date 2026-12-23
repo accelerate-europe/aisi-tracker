@@ -65,9 +65,8 @@
  * State names (owner, 22 Dec 2026): wherever this page names a state in a list, a table, the search or the palette, the name leads to the state's own page, through one function (stateHref); only the map answers a click with the record. In a row that opens (grouped Functions, Funding charts) the name is a link of its own, plain until pointed at, and the rest of the row is the toggle (Disclosure). Pointing at a row of the list beside the map highlights the state on the map as pointing at its dot does. While the state pages are unlisted the name leads to the state's row in the table of all states, and in the table it is plain text.
  * Record: a click on the map, on a dot or a country, opens the record beside it (over the list on wide screens, which it hides while open, under the map on narrow ones) and focuses its heading, in view below the section bar. It says what the body is and what it has done: under the status line, the first three with a known value of Form, Evaluation work, Budget, Latest (the state's newest dated item from developments and outputs, rendered by the Developments item function) and Staff, so records differ from state to state (comparing is Compare's job); unknown values stay on the state's page, and a state without an institute shows its Finding and its Latest development (owner, 14 Dec 2026: every state shows its developments, in the map record and as a section of its page). No record shows a Latest that is only the act its status line already gives, and Latest's dateline names a state only where the line concerns another state too: the heading names the record's own (owner, 14 Dec 2026). Latest keeps the Developments dateline first, an exception to Values and qualifiers. The heading's institute name links to the institute's website (owner, 1 Dec 2026). Its values are cited and qualified as on the state's page (status date: the advice it rests on, confidence), never more. It ends with one link, "<State> page", to the state's own page: a link is named by where it leads (owner, 14 and 22 Dec 2026). Search uses the page's own suggestion list (floating surface, status mark and region per row, keyboard).
  * Naming: one display name per body (no status suffix; the country in brackets where two bodies share a name, omitted in panel identities that already start with the state); a state's own page has no country to add, so its head's Institute row gives the name followed by the short form the page then uses ("National Institute for AI Evaluation and Security (INESIA)"), or the name alone where they match; tight places such as table cells use the recorded short form (data field short_name, never a bare generic acronym such as AISI) with the full name on hover; names carry no status: a table or column head that names a body not yet established (the world table's Institute cell, a state's EU comparison head) adds the status word in brackets from the status field, the mark after such a body's mandate and the Functions blocks use the same word (owner, 19 Dec 2026; pendingWord, LABEL), and bylines, News and sentences use the plain name (owner, 17 Dec 2026, "suffix from status, heads only"); check_page check_institute_names. An institute has one display name and one short form; former names are marked as former ('then', 'former' or 'formerly', or 'now' with the current short form), source titles excepted (check_page check_former_names). Originals by layer (owner, 4 Dec 2026, "summary text in English only, with no hover; the detail layer shows the English, then the original muted"): text with an English form shows that form. In summary text (body names, publication titles, Reports to, the Institute name, quotes inside a claim sentence) it shows alone, with no hover or focus stop. The detail layer shows the English, then the original muted in its own language: a source list's title is followed by its original title, a quote fold's translated quote by its original quote, and a citation's popover gives the original title on its second line. Text without an English form shows as it is, with lang where known; check_page check_source_alignment, state_key_faults, state_body_faults, check_institute_names. Downloads keep both forms.
- * None-identified entries: three groups, Closest body, AI Act authorities and Other bodies; the closest body's text in body type, its stage only where it does not exist yet and never a reason it is not counted (Method says what qualifies); the AI Act authorities by role: one line per role (single point of contact, market surveillance, notifying, in the words of dataset.display.authority_roles) names every body that holds it, with how they are designated once after the role where it is the same for all, else after the bodies it holds for, and no fold (owner, 21 Dec 2026; authorityRoles), and what the record says of a designation stands small under the first line that names the body; a body with role sentences of its own follows below with them, folded after three; other bodies' roles in ink, citations inline (owner, 15 Nov 2026); migrated bodies' role claims are separate cited sentences, starting --sp-2 below the name; the closest body's lead stays in the finding where the finding gives it, and stands with the body's other claims where a finding written by hand does not; its group omits the name and stage when a migrated summary already gives them, keeping activity and other role claims (expired ones marked) and disappearing only when nothing remains; the name's citations follow it in the finding; a migrated record's muted How we checked block is generated from its full-check date, search languages, later search passes and next-check date, and names no document read; on phones the name sits above a full-width summary; wording every entry shares lives in Method (check_page state_body_faults).
+ * None-identified entries: three groups, Closest body, AI Act authorities and Other bodies; the closest body's text in body type, its stage only where it does not exist yet and never a reason it is not counted (Method says what qualifies); the AI Act authorities by role: one line per role (single point of contact, market surveillance, notifying, in the words of dataset.display.authority_roles) names every body that holds it, with how they are designated once after the role where it is the same for all, else after the bodies it holds for, and no fold (owner, 21 Dec 2026; authorityRoles), and what the record says of a designation stands small under the first line that names the body; a body with role sentences of its own follows below with them, folded after three; other bodies' roles in ink, citations inline (owner, 15 Nov 2026); migrated bodies' role claims are separate cited sentences, starting --sp-2 below the name; the closest body's lead stays in the finding where the finding gives it, and stands with the body's other claims where a finding written by hand does not; its group omits the name and stage when a migrated summary already gives them, keeping its other role claims (expired ones marked) and disappearing only when nothing remains; the name's citations follow it in the finding; a migrated record's muted How we checked block is generated from its full-check date, search languages, later search passes and next-check date, and names no document read; on phones the name sits above a full-width summary; wording every entry shares lives in Method (check_page state_body_faults).
  * Claims: current facts, body-role sentences and developments, their citations and closed Quote disclosures are in the saved page; bound excerpts, anchors and source re-read lines are built from page.json only on open. On a state's page the sentence, Quote label and opened evidence, and in a function's panel the sentence, its source line (ending with the quote control) and the opened evidence (owner, 18 Nov 2026), have one --sp-2 gap between text lines; the label keeps its hit height without adding that height to the visible gap. A fact's sentence ends with " · " and the publication date of its earliest cited source, in muted ink before its citation, unless the sentence already names that year; with no published source date it shows none, never an access date (owner, 23 Nov 2026). Every quote fold shows "Quote" and the fold mark. Its accessible name includes every translated quote and anchor language once, "Quote, translated from Norwegian", while the opened body ends with one small "Translated from Norwegian" line; no marker follows an individual quote. Translated quotes follow Naming, including the saved closest-body lead. Languages print by their plain name, never a variant or script (Bokmål and Nynorsk read Norwegian); exact codes stay in the data and downloads (tests/test_language_names.py).
- * Activity line: an ink qualifier after the closest body's name and stage where they are shown, only for live activity claims for that body; an institute's page and legacy records show none; words come from ACTIVITY_WORDS and the vocabulary's short.
  * Sources: entry source lists hold sources that support the entry; population and region sources (display.generic_sources) are named once in Method and stay in the downloads; check_page check_generic_sources. A source line reads title, publisher, date. Running lines (a function panel's source line, a citation's hover, Method's inline links) abbreviate with one rule: the publisher without its bracketed parts or a "hosted by", "published by" or "reproducing" tail, a title over 80 characters cut at a word boundary with "…"; a record's source list and the hover (and the link's accessible name) keep the full form (owner, 18 Nov 2026; tests/test_running_source.py). Publisher short forms (owner, 4 Dec 2026, "short forms (BMDS) with the full name as a defined term"; check_page check_source_alignment): where a publisher's bracketed abbreviation is a glossary key with one meaning for the whole dataset, or its name is such a key or that key's full form, source lists and citation tips show the key instead of the full name; a glossary value that names its state in brackets ("... (UK)") stands for that state's body only, so the key shows where the source's origin is that state; in a source list Terms marks its first use as a dotted term with the full name, and a citation tip, being plain text, gives the key alone. The publisher is not printed again where the source's own title (original or English) already contains it, and a citation's tip drops it the same way (owner, 18 Nov 2026).
  * Archived copies (owner, 18 Nov 2026, "only when needed"): a source list ends the line of every source that has an archive URL with " · archived copy"; elsewhere only a source that could not be read ends with it, after its caveat; a claim's own source line and Method's inline links give no other archived copy. Quiet link in muted ink with a muted underline, no arrow, never broken across lines; superscript citations never carry one (check_page check_archive_links). A source that is offline links to its archived copy wherever it is linked (hub, 24 Nov 2026), and the page then names the archive's site, the one the link opens ("on web.archive.org" in a source list, the host in a citation's tooltip; linkedHost); downloads keep its address.
  * Re-read line: a source list item whose source has a quotation with a re-read state shows that state once, from its quotations' states (docs/design/claims-1.1.md section 4), in one term, "last read", and one place: a line of its own under the source, in the list's muted ink (owner, 1 and 19 Dec 2026). It reads "Last read {date}."; for a source that could not be read (worst state offline, unreadable or quote not found; the earliest start, then offline before not found, then the earliest last found) "Source offline since {date}; last read {date}.", "Source could not be read since {date}; last read {date}." or "Not found in the source on {date}; last found {date}; under review." (with ": N of M quotes" after the first date when some quotations are still found). Outside a source list only a failed state shows (owner, 18 Nov 2026): a source named in a line ends with " · last read {date}" (" · quote last found {date}" for a quote not found, as the source was read), then " · archived copy" where a copy exists, and a screen reader reads the full sentence; no tip, as the line says it (Tooltip cues). A quotation or claim shown on its own shows its own state, never its source's, as the full sentence with its archived copy; in a function's evidence the claim's source line carries it instead; the page never says "verified" (check_page check_reread_lines).
@@ -717,9 +716,9 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .card.mini .body-group .det { font: var(--type-meta); color: var(--ink); }
 .card.mini .body-group.closest .det { font: var(--type-body); color: var(--ink); } /* the closest body's text is read like the summary */
 .authority-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
-.authority-role, .authority-more { font-weight: var(--weight-emphasis); }
+.authority-role { font-weight: var(--weight-emphasis); }
 .card.mini .body-group > .authority-roles > li { display: block; } /* a running line of names, not a stacked entry */
-.card.mini .body-group > .authority-more { margin-top: var(--sp-3); }
+.card.mini .body-group > .authority-more { margin-top: var(--sp-3); font-weight: var(--weight-emphasis); }
 .card.mini .body-group > details.more { margin-top: calc(var(--gap-row) - var(--sp-1)); }
 .card.mini .body-group > details.more > summary { font: var(--type-meta); color: var(--muted); } /* "Other AI Act bodies (N)": a quiet control inside the group, not a heading */
 .card.mini .body-group > details.more > ul { margin-top: var(--sp-2); }
@@ -1500,15 +1499,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       {"id": "method", "label": "Method", "heading": "Method"}]}
   ];
   var LABEL = { established:"Established", planned:"Planned", proposed:"Proposed", exploring:"Exploring", none_identified:"None identified" };
-  // Words for what a body does, one home for the functions table (Compare) and the closest body's activity line (owner, 15 Nov 2026; copy sheet C10, C11).
-  // A function's own words come from dataset.vocabularies.function (label, and short for a line or a narrow column head).
+  // Words for what a body does, one home for the functions table (Compare) and a state's table of who does what (owner, 15 Nov 2026; copy sheet C10, C11).
+  // A function's own words come from dataset.vocabularies.function (label, and short for a narrow column head).
   var ACTIVITY_WORDS = {
     active: "Active", assigned: "Assigned", proposed: "Proposed", notFound: "Not found", // a function cell: a text shows work that exists, assigns it, or would assign it
     // What "assigned" rests on, for national bodies and institutes alike: a public body's own text on its standing work counts (Method, function-coverage).
     assignedBy: "an official text, or the body's own account of its standing work, gives it the job",
-    proposedBy: "the task stands only in a proposal or draft",
-    notDesignated: "Not designated.", // a closest body's activity line opens with the designation state
-    activeIn: "Active in", more: function (n) { return "and " + n + " more"; }
+    proposedBy: "the task stands only in a proposal or draft"
   };
   var HOW_WORDS = { title: "How we checked" };
   // Check lines (principle): one label for a check date wherever it shows, and the date with its relation in words.
@@ -2619,7 +2616,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     parent.appendChild(sepGap()); parent.appendChild(trailingQualifier(a, "archive-copy"));
   }
   // Folds, part 1: a source list of more than three sits behind a counted fold, "N sources"; three or fewer stay open under "Sources".
-  var SOURCES_OPEN = 3, FUND_DETAIL = { budget: "Budget records", staff: "Staff records" }, COMPARED_LABEL = STATE_PAGES ? "In the tracker's Funding chart:" : "In the chart:"; // a state's page has no chart of its own
+  var SOURCES_OPEN = 3, FUND_DETAIL = { budget: "Budget records", staff: "Staff records" }, COMPARED_LABEL = STATE_PAGES ? "Figure used to compare institutes:" : "In the chart:"; // a state's page has no chart of its own
   function sourcesBlock(order, S) {
     if (order.length > SOURCES_OPEN) { var det = el("details", "srcs"), sum = el("summary", "source-footer-line"); sum.appendChild(el("span", "source-count", order.length + " sources")); det.appendChild(sum); det.appendChild(sourceList(order, S, true)); return det; }
     var box = el("div", "srcs"); box.appendChild(el("h4", null, order.length === 1 ? "Source" : "Sources")); box.appendChild(sourceList(order, S, true)); return box;
@@ -2951,31 +2948,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!stacked && qualifiers.length) shareLine(box, q);
     return box;
   }
-  function activityRows(j, inst) {
-    if (inst) return [];
-    return "claims" in j && j.status === "none_identified" && j.closest_body ? j.closest_body.active_in || [] : [];
-  }
-  // Function names in running text are joined by semicolons, always (owner, 17 Dec 2026): a name may hold "and" itself ("Standards and guidelines").
-  function fnList(names) { return names.join("; "); }
-  function activityLine(j, inst, m) {
-    var rows = activityRows(j, inst);
-    if (!rows.length) return "";
-    var vocabulary = m.vocabularies.function;
-    var work = Object.keys(vocabulary).filter(function (code) { return rows.some(function (r) { return r.code === code; }); }).map(function (code) { return vocabulary[code].short; });
-    if (!work.length) return "";
-    // The vocabulary defines the order; the line names at most the first three codes.
-    return ACTIVITY_WORDS.notDesignated + " " + ACTIVITY_WORDS.activeIn + " " + (work.length > 3 ? fnList(work.slice(0, 3)) + " " + ACTIVITY_WORDS.more(work.length - 3) : fnList(work)) + ".";
-  }
-  function activityLineNode(j, inst, m, cite) {
-    var text = activityLine(j, inst, m);
-    if (!text) return null;
-    var line = el("span", "small qualifiers activity-line", text), ids = [];
-    activityRows(j, inst).forEach(function (r) { ids = ids.concat(r.claim_ids); });
-    var sources = [];
-    (j.claims || []).forEach(function (c) { if (ids.indexOf(c.id) >= 0 && c.kind === "function" && c.basis === "activity") sources = sources.concat(fieldCitations(c, ["text"])); });
-    if (sources.length) line.appendChild(cite(sources));
-    return line;
-  }
   // A None identified state's finding opens with its status in words; wherever the status shows beside it, the finding starts with what was found (rule: nothing restates its context). A generated finding carries its scope ("identified as of October 2026.").
   var NONE_OPENING = /^(?:No qualifying (?:national )?(?:government )?(?:institute|designation)(?: or commitment)? (?:identified|confirmed)[.;]|No qualifying institute identified as of (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\.)\s*/;
   var STATUS_OPENING = /^(Planned|Proposed|Exploring) (?:since )?(?:(?:\d{1,2} )?[A-Z][a-z]+ )?\d{4}(?:: |\.$)/; // the generated summary's "Exploring 1 June 2026: ", or all of a state without an institute's "Exploring since 1 June 2026." (answer 75, 17 Dec 2026), which the status line above already says: the rest is the finding, possibly nothing
@@ -3301,7 +3273,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function authorityStatus(b, bases) {
     var step = b.designation_step;
     return b.designation_state === "designated" ? ("designated by " + (bases[b.designation_basis] || "an act")).replace(/ /g, "\u00a0")
-      : b.designation_state === "proposed" ? "proposed" + (step ? ", " + step.text + " on " + nonbreakingDates(fmtDate(step.date)) : "") : "designation not found";
+      : b.designation_state === "proposed" ? "proposed" + (step ? ", " + step.text + " on " + nonbreakingDates(fmtDate(step.date)) : "") : "we found no designation";
   }
   var ROLE_PLURAL = { single_point_of_contact: "single points of contact", market_surveillance: "market-surveillance authorities", notifying: "notifying authorities" };
   // A state's page (owner, 22 Dec 2026): the role as a small heading, then one body per line under its full name. The heading gives the
@@ -3353,11 +3325,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var omitName = repeated && bodyId === closest.body_id, li = omitName ? el("li") : bodyItem(name, original, !migrated ? details : bodyClaims(j, bodyId).length ? [] : details.slice(0, 1), ids, cite, (all.find(function (b) { return b.id === bodyId; }) || {}).website);
       if (migrated) {
         li.dataset.bodyId = bodyId || "";
-        var activity = closest && bodyId === closest.body_id ? activityLineNode(j, null, m, cite) : null;
-        if (activity) {
-          if (!omitName && STAGE_LINE[closest.stage]) li.appendChild(el("span", "det stage-line", STAGE_LINE[closest.stage]));
-          li.appendChild(activity);
-        }
         bodyClaims(j, bodyId).forEach(function (c) {
           var block = claimBlock(c, cite); block.classList.add("det");
           // Expired roles stay in the record list, marked with the claim's own state (design section 4).
@@ -3365,7 +3332,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           if (warning) block.insertBefore(warning, block.lastChild);
           li.appendChild(block);
         });
-        if (!activity && !omitName && closest && bodyId === closest.body_id && STAGE_LINE[closest.stage]) li.appendChild(el("span", "det stage-line", STAGE_LINE[closest.stage]));
+        if (!omitName && closest && bodyId === closest.body_id && STAGE_LINE[closest.stage]) li.appendChild(el("span", "det stage-line", STAGE_LINE[closest.stage]));
       }
       return li;
     }
@@ -3773,11 +3740,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // funding, proposals and related funding, Staff its staff records and staffing note. compared: the Funding chart compares
   // this institute, so the record its figure comes from carries that figure's mark.
   function fundRecordGroups(i, kind, fundingCites, compared) {
-    // A state's page names the tracker's Funding chart, so the name links to it.
+    // A state's page has no chart, so its words link to the one that compares the institutes.
     function comparedLabel() {
-      var parts = COMPARED_LABEL.split("Funding chart");
+      var linked = "compare institutes", parts = COMPARED_LABEL.split(linked);
       if (parts.length < 2) return el("span", "compared-label", COMPARED_LABEL + " ");
-      var label = el("span", "compared-label", parts[0]), a = el("a", null, "Funding chart"); a.href = "index.html#funding";
+      var label = el("span", "compared-label", parts[0]), a = el("a", null, linked); a.href = "index.html#funding";
       label.appendChild(a); label.appendChild(document.createTextNode(parts[1] + " ")); return label;
     }
     var fu = compared ? comparedBudget(i) : null, latest = selectedRecord(i, "staff", "total_staff"), technical = selectedRecord(i, "staff", "technical_staff");
@@ -4137,7 +4104,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       return { kind: kind, label: typeof SETUPS[kind] === "string" ? SETUPS[kind] : SETUPS[kind][j.eu_member ? "eu" : "other"], own: own[kind],
         who: all.filter(function (i) { return i.jurisdiction_id !== j.id && setupKind(i, R) === kind; }).sort(function (a, b) { var x = R.J[a.jurisdiction_id], y = R.J[b.jurisdiction_id]; return !!y.eu_member - !!x.eu_member || (x.name < y.name ? -1 : 1); }) };
     }).filter(function (k) { return k.own.length && k.who.length; }); if (!kinds.length) return [];
-    var lead = linked + " of the " + all.length + " institutes on the tracker sit inside an existing body or link several." + (unsaid && linked + unsaid === all.length ? " For the other " + (unsaid === 1 ? "one" : unsaid) + " we found no published set-up." : "");
+    var lead = "Of the " + all.length + " institutes we list, " + linked + " are or would be part of an existing body or a network of several." + (unsaid && linked + unsaid === all.length ? " For the other " + (unsaid === 1 ? "one" : unsaid) + " we found no published legal form." : "");
     var table = el("table", "who-table setup-table"), head = el("tr"), thead = el("thead"), body = el("tbody"); table.setAttribute("role", "table"); [thead, body].forEach(function (x) { x.setAttribute("role", "rowgroup"); });
     function cellOf(tag, role, node, label) { var c = el(tag); c.setAttribute("role", role); if (label) c.dataset.label = label; if (typeof node === "string") c.textContent = node; else c.append.apply(c, node); return c; }
     head.setAttribute("role", "row"); var corner = cellOf("td", "cell", ""); head.appendChild(corner); kinds.forEach(function (k) { var h = cellOf("th", "columnheader", k.label); h.scope = "col"; head.appendChild(h); }); thead.appendChild(head); table.appendChild(thead);
@@ -4148,11 +4115,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     row("Size", function (k) { return k.who.map(function (i) { var fields = instituteFields(R.J[i.jurisdiction_id], i), known = ["Budget", "Staff"].filter(function (l) { return fields[l].known; }), box = el("div");
       (known.length ? known : [null]).forEach(function (l) { var v = el("span"); if (l) { v.append(setupSize(i, l) || fields[l].value(cite)); citeTarget(v).appendChild(cite(fields[l].ids)); } else v.textContent = MISSING; box.appendChild(named(i, [v])); }); return box; }); });
     // The state's own bodies of the kind, by name: the table above says what each does, with its sources; a body that is not in it has its
-    // sources here. A network would link bodies of that table, so its cell leads there.
+    // sources here. A network's cell names the bodies it would link.
     // A proposal is a pending law only where the record has one that names the body.
     function lawFor(b) { return b.designation_step || j.function_coverage.cells.some(function (cell) { return cell.pending_law && cell.pending_law.named_bodies.some(function (x) { return x.body_id === b.id; }); }); }
     row("In " + inState(j.name), function (k) {
-      if (k.kind === "network") { var up = el("a", null, "The bodies in the table above"), only = el("p"); up.href = "#who-table"; only.appendChild(up); return [only]; }
       return k.own.map(function (b) {
         var line = el("p"), told = j.function_coverage.cells.some(function (cell) { return cell.bodies.some(function (e) { return e.body_id === b.id; }); });
         line.appendChild(bodyLink(b.name_en || b.name, b.website)); if (b.designation_state === "proposed") line.appendChild(document.createTextNode(" (" + (lawFor(b) ? WHO.pending.toLowerCase() : "proposed") + ")")); if (!told) line.appendChild(cite(b.display.source_links)); return line;

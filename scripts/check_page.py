@@ -2461,7 +2461,7 @@ def status_interval_faults(status, j: dict, since: str | None, counted: list[int
         wanted = set(j.get("citations", {}).get(field, [])) | {
             sid for n in counted for sid in j["timeline"][n].get("citations", {}).get("date", [])
         }
-        if {a.get("data-source-id") for a in status.select(".cn") if not a.find_parent(class_=["activity-line", "status-note"])} != wanted:
+        if {a.get("data-source-id") for a in status.select(".cn") if not a.find_parent(class_="status-note")} != wanted:
             errors.append("Status citations do not cover the announcement and establishment")
     return errors
 
@@ -4007,8 +4007,8 @@ def expected_first_output_line(data: dict, jurisdiction_id: str, event: dict) ->
     name = held[-1]["name"] if held and held[-1] is not history[-1] else institute.get("short_name") or institute["name"]
     relation = f"of {name}"
     if all(work["attribution"] == "named_contributor" for work in works):
-        relation = f"with {name} as a contributor"
-    first = "Work" if relation.startswith("with ") else "First known work"  # the institute may be one of many contributors (owner, 23 Dec 2026)
+        relation = f"to which {'the ' if re.search(' (Office|Institute)$', name) else ''}{name} contributed"
+    first = "Work" if relation.startswith("to which ") else "First known work"  # the institute may be one of many contributors (owner, 23 Dec 2026)
     if len(works) > 2:
         others = len(works) - 1
         number = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")[others - 1] if others < 10 else str(others)
@@ -9473,7 +9473,7 @@ def state_authority_faults(scope, bodies: list[dict]) -> list[str]:
         if b.get("designation_state") == "designated":
             return "designated by " + (b.get("designation_basis") or "an act").replace("_", " ")
         step = b.get("designation_step")
-        return ("proposed" + (f", {step['text']} on {expected_date(step['date'])}" if step else "")) if b.get("designation_state") == "proposed" else "designation not found"
+        return ("proposed" + (f", {step['text']} on {expected_date(step['date'])}" if step else "")) if b.get("designation_state") == "proposed" else "we found no designation"
     marks = lambda node: {a.get("data-source-id") for a in node.select("a.cn")} if node is not None else None  # noqa: E731
     want = []
     for role, labels in AUTHORITY_ROLES.items():
@@ -16423,7 +16423,7 @@ def state_body_faults(soup, record: dict, data: dict, tested: Counter) -> list[s
             tested["closest body in the finding" if said else "closest body"] += 1
             errors += closest_body_faults(soup, group, closest, said, data["dataset"], tested)
             roles = [c for c in claims if c["kind"] == "function" and c.get("body_id") == closest.get("body_id") and c is not lead]
-            members = members if not said or roles or closest.get("active_in") else []
+            members = members if not said or roles else []
         hidden = len(members) - SHOWN_AUTHORITIES if key != "closest" and len(members) > SHOWN_AUTHORITIES + 1 else 0
         fold = group.select_one("details.more")
         tested["folded bodies"] += bool(hidden)
@@ -16465,7 +16465,7 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
             errors.append(f"{want!r}: the finding gives the closest body's name already")
     else:
         name = copy.copy(named) if named else None
-        for extra in name.select(".cites, .activity-line") if name else []:
+        for extra in name.select(".cites") if name else []:
             extra.decompose()
         if name is None or " ".join(name.get_text().split()) != want or not english_only(name, want):
             errors.append(f"a body is named {' '.join(name.get_text().split()) if name else None!r}, expected {want!r} in English alone")
@@ -16488,7 +16488,7 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
         line = body.get("note" if key == "closest" else "role") or ""
         if not own and not (key == "closest" and said) and line not in ("", f"{body['name']}."):  # without a claim, the record's own line on it
             roles = [straight(" ".join(page_currency(line).split()))]
-        due = stage_line + roles if body.get("active_in") else roles + stage_line
+        due = roles + stage_line
         if [n["data-claim-id"] for n in li.select(".claim")] != [c["id"] for c in own]:
             errors.append(f"{want!r}: its claims are out of the data's order")
     elif key == "closest":
@@ -16501,7 +16501,7 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
         errors.append(f"{want!r} reads {texts}, expected {due}")
     # Authorities have their sources in the lines by role; a claim has its own.
     if not (key == "authorities" or key == "closest" and said):
-        cited = {a["data-source-id"] for a in li.select("a.cn") if not a.find_parent(class_=["claim", "activity-line"])}
+        cited = {a["data-source-id"] for a in li.select("a.cn") if not a.find_parent(class_="claim")}
         if cited != set(body["display"]["source_links"]):
             errors.append(f"{want!r} cites {sorted(cited)}, its record {sorted(body['display']['source_links'])}")
     return errors

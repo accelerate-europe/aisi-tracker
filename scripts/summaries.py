@@ -41,11 +41,12 @@ CHECK_TOPICS = {
     "testing_capacity": "testing capacity", "outputs": "published work", "closest_body": "the closest body to an institute",
     "related_bodies": "other bodies that work on AI", "functions": "who covers each function",
 }
-# Pattern 2 opens with the body's name after a colon, as a name may need an article or stand for several bodies. A body
-# that does not exist yet has its stage first: the body's, not our choice of it, so no stage word stands before "closest
-# body" (owner, 17 November: "Proposed closest body" read as our proposal).
+# Pattern 2 opens with the body's name after a colon, as a name may need an article or stand for several bodies. A planned
+# or proposed body has its stage before its name (owner, 23 December): the body's, not our choice of it, so no stage word
+# stands before "closest body" (owner, 17 November: "Proposed closest body" read as our proposal). A name for several
+# bodies would need another verb; its record has a written summary.
 STAGE_WORDS = {"exists": "", "planned": "planned", "proposed": "proposed", "under_study": "under study"}
-NO_SIGN = {"planned": "We found no sign that the plan has been carried out.", "proposed": "We found no sign that the proposal has been adopted.",
+NO_SIGN = {"planned": "We found no sign that it has been set up.", "proposed": "We found no sign that the proposal has been adopted.",
            "under_study": "We found no sign that the plan has been carried out."}
 # Counts inside a sentence: words for one to nine, figures from 10 (owner, 17 November).
 COUNT_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
@@ -275,7 +276,10 @@ def pattern_2(record: dict) -> str | None:
     if closest is None:
         return None
     stage = STAGE_WORDS[closest["stage"]]
-    line = f"The closest body is {stage}: {sentence(closest['name'])} {NO_SIGN[closest['stage']]}" if stage else f"Closest body: {sentence(closest['name'])}"
+    if stage in ("planned", "proposed"):
+        line = f"The closest body is the {stage} {sentence(closest['name'])} {NO_SIGN[stage]}"
+    else:
+        line = f"The closest body is {stage}: {sentence(closest['name'])} {NO_SIGN[closest['stage']]}" if stage else f"Closest body: {sentence(closest['name'])}"
     if kept := kept_lead(record):
         return f"{line} {marked(kept)}"
     lead = [c for c in role_claims(record, closest.get("body_id")) if c.get("lead")]
