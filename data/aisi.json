@@ -5,8 +5,8 @@
     "description": "Which states have an AI Security Institute (AISI), covering all 193 UN member states plus Taiwan and the EU AI Office, with funding, staff and leadership where published. Every record cites its sources.",
     "definition": "We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own.",
     "definition_short": "A body that a government has tasked with testing advanced AI models for their risks, or has named its AI safety or AI security institute.",
-    "version": "1.6.2-dev",
-    "as_of": "2026-12-16",
+    "version": "1.6.2",
+    "as_of": "2026-12-23",
     "license": "CC BY 4.0",
     "license_note": "The licence covers our own compilation, text and data. Quotations from sources remain with their rights holders.",
     "publisher": "Accelerate Europe",
@@ -19,7 +19,7 @@
     ],
     "contact": "contact@accelerate-europe.org",
     "repository": "https://github.com/accelerate-europe/aisi-tracker",
-    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.6.1, data as of 16 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
+    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.6.2, data as of 23 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
     "doi": "10.5281/zenodo.23600431",
     "scope": "Status is tracked for all 193 UN member states, Taiwan (as a territory) and the EU AI Office. The Europe page counts the 27 EU member states, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland.",
     "method": [
@@ -149033,6 +149033,33 @@
         "Sources: Australia's 2025-26 mid-year outlook is cited at the budget archive; Germany's Drucksache 21/8470 is cited in its edited version, with no fact changed; access notes are updated for one French, one Chinese, one Albanian and two Kazakh sources. Albania's AKSHI article is marked offline and links its archived copy, and a re-read fault marks the quotations of the SGDSN's page on evaluating AI as not found; the passages are on the page.",
         "Downloads and API: no field definitions are added, removed or renamed. The schema's status_note example now uses the Netherlands' current note.",
         "1,434 sources (16 added, none removed) and 165 outputs."
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "version": "1.6.2",
+      "summary": "Germany's 2027 budget title that is to fund its institute is adopted, and the US institute has 47 staff, up from 23 in 2025. Taiwan's finding explains more clearly why no institute is recorded, and new reports from the French and South Korean institutes are added.",
+      "changes": [
+        "United States: the institute's staff is 47 on 17 December 2026 (was 34 in September 2026, from a press report), up from 23 at the end of fiscal year 2025, as the NIST Director told a Senate subcommittee. The earlier figures stay in the record.",
+        "Typical staff: with the new US figure, the typical range under the map is 29–47 (was 29–38), and the median in the downloads is 38 (was 34).",
+        "Germany, Related funding: the digital ministry's EUR 68.5m budget title for 2027 reads adopted (was proposed). The Bundestag passed the budget on 27 November 2026, the Bundesrat did not challenge it on 18 December, and it was promulgated on 21 December. The institute's share is not stated.",
+        "Germany: the National Security Council's decision reads \"to found an AI safety and security institute\" (was \"AI security institute\"), and the translated source quotes use the same name. The foresight example names the report it rests on, the federal government's AI taskforce report, and reads \"situation reports\" (was \"situation pictures\").",
+        "Taiwan: the finding says that the ministry launched the AI Product and System Evaluation Center (AIEC) in 2023 and what it tests, that the National Institute of Cyber Security (NICS) has tested model safeguards and studies AI safety institutes abroad, and that we found no government text naming either as Taiwan's AI safety or security institute or tasking it with testing models for risks such as misuse or loss of control. The status stays None identified. The count of 131 model tests is dated to May 2026.",
+        "France: adds \"Evaluating AI-enabled CBRNE misuse: evidence from biology and chemistry\", published on 11 December 2026. The institute's notes no longer say that this report was not published, and count six reports published on 7 December (was five).",
+        "South Korea: adds AI Safety Forecast Report No. 6, published on 10 December 2026. The figures of 249 keywords and 970 connections are now attributed to the issue announced in August 2025 (was: the report in general).",
+        "South Korea, national partners: the National AI Strategy Committee has its current name (was National AI Committee).",
+        "Japan: the institute's host, IPA, has its new English name, Innovation Platform Agency (was Information-technology Promotion Agency), also in the list of abbreviations. The 13 secondments from ministries are described as a Cabinet Office draft whose number is still being arranged (was: a government plan), at assistant-director or unit-chief level.",
+        "EU AI Office: the incident reporting example says that the Office is to receive serious-incident reports from providers of general-purpose AI models with systemic risk (was: that information about serious incidents is to be reported to it). The example on harmful manipulation no longer says that contractors ran all 19 evaluations; one was by an individual researcher.",
+        "United Kingdom, standards and guidance: the example is the first versions of three technical best practices, published on 10 December 2026 (was that the institute is to publish details of new international standards before the next G20 meeting).",
+        "United Kingdom and Canada: the scope of the partnership renewed on 13 October 2026 lists what the announcement names, including societal resilience and technical standards, and no longer lists safeguards.",
+        "Singapore: the memorandum with South Korea's institute no longer carries the remark that no Singapore source mentions it, and says that, according to the Korean institute, the two disclose it jointly. The training example says that the workshops and red teaming challenges are with partners in ASEAN and Asia-Pacific.",
+        "Brazil: the finding, notes and the data protection agency's role say that the rapporteur of the general AI bill, PL 2338/2023, has presented a text and that the Chamber put the vote off to February 2027 (was: awaiting a rapporteur opinion). The role adds that the agency, ANPD, enforces two 2026 decrees with rules on AI. Easier auditing of AI systems is given as an expected impact of the planned national centre (was part of its remit). The centre's entry gives Mobile Time's report of 20 August 2026 that the government had undertaken to create it at the Federal University of Minas Gerais; no official text was found.",
+        "Turkey: the finding, notes and the role of the TÜBİTAK BİLGEM institute say that, under the action plan, high-impact AI systems will be assessed before deployment and at major updates (was: that the plan requires them to be tested). The plan's sentence does not say by whom.",
+        "Norway, Related funding: the 2026 amount is described as coming before the task the government proposed for 2027 (was \"before the proposed AI safety mandate\"), as parliament has since adopted the 2027 budget.",
+        "Sources: corrected publishers for four sources (NIST; CIFAR; the UK Cabinet Office and Foreign, Commonwealth & Development Office; EA Forum) and corrected translations of quotes from two Norwegian sources and one Japanese source.",
+        "Correction to 1.6.1: that entry said the quotations of the SGDSN's page on evaluating AI were still on the page. The SGDSN rewrote the page on 14 December 2026; the tracker cites the archived copy, and the source's access note now says so.",
+        "Downloads and API: no field definitions are added, removed or renamed.",
+        "1,445 sources (12 added, 1 removed) and 167 outputs."
       ]
     }
   ]
