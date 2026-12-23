@@ -10527,7 +10527,7 @@
           "code": "risk_monitoring",
           "basis": "activity",
           "body_id": "related_bodies-b99e96dc6b88504faf9248e18a9b61eb",
-          "text": "The Ministry of Digital Affairs' Administration for Digital Industries says AIEC has continuously published language model benchmark evaluation results since October of year 114 and has so far completed a cumulative total of 131 model tests.",
+          "text": "In May 2026 the Ministry of Digital Affairs' Administration for Digital Industries said that AIEC had continuously published language model benchmark evaluation results since October 2025 and had completed 131 model tests.",
           "source_ids": [
             "tw-moda-aiec-2026"
           ]
@@ -16720,7 +16720,7 @@
       "id": "BR",
       "name": "Brazil",
       "kind": "state",
-      "summary": "No qualifying institute or commitment identified. PBIA action 51 provides for a national centre researching AI risks, safety, transparency and reliability and supporting systems audits; its remit to evaluate advanced models remains unresolved. The separate CEBRI and ITS Rio AISO design is a non-governmental proposal, with no government adoption found. The rapporteur of the general AI bill, PL 2338/2023, has presented a text, and the Chamber put the vote off to February 2027.",
+      "summary": "No qualifying institute or commitment identified. PBIA action 51 provides for a national centre researching AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit; its remit to evaluate advanced models remains unresolved. The separate CEBRI and ITS Rio AISO design is a non-governmental proposal, with no government adoption found. The rapporteur of the general AI bill, PL 2338/2023, has presented a text, and the Chamber put the vote off to February 2027.",
       "check": {
         "last_checked": "2026-10-17",
         "method": "individual",
@@ -16838,7 +16838,7 @@
           "br-r6-pbia-english",
           "br-r6-executive-bill"
         ],
-        "governance_note": "Portuguese and English PBIA texts confirm a broad risk-research and audit-support centre, while the scope covering advanced models remains unresolved. Government bill 6237/2025 would assign regulatory and advisory roles, including compliance audits. Neither text establishes a qualifying national model-evaluation designation. The independent AISO report is not treated as a government-appointed inquiry.",
+        "governance_note": "Portuguese and English PBIA texts confirm a centre for research on AI risks, with easier auditing among its expected impacts, while the scope covering advanced models remains unresolved. Government bill 6237/2025 would assign regulatory and advisory roles, including compliance audits. Neither text establishes a qualifying national model-evaluation designation. The independent AISO report is not treated as a government-appointed inquiry.",
         "why_none": "We found no Brazilian body tasked with testing advanced AI models. What we did find: a Brazilian AI Plan, which foresees R$ 23 billion of investment to 2028 and a national centre for research on AI risks, security and transparency, and a national AI regulation system (proposed by the executive, 2025)."
       },
       "source_ids": [
@@ -16860,12 +16860,13 @@
       "related_bodies": [
         {
           "name": "Centro Nacional de Transparência Algorítmica e IA Confiável (PBIA action 51)",
-          "role": "Its remit covers research and studies on AI risks, safety, transparency and reliability, supporting systems auditing and evaluation. It is a national research centre provided for in PBIA action 51, with R$ 40 million for 2024-2028. Whether this covers evaluation of advanced models remains unresolved. The August UFMG implementation report still requires accessible primary confirmation.",
+          "role": "Its remit covers research and studies on AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit and evaluate. It is a national research centre provided for in PBIA action 51, with R$ 40 million for 2024-2028. Whether this covers evaluation of advanced models remains unresolved. Mobile Time reported on 20 August 2026 that the government had undertaken to create the centre at the Federal University of Minas Gerais, to carry out audits, assess risks and develop ways of evaluating AI models; no official text was found.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
             "br-pbia",
-            "br-r6-pbia-english"
+            "br-r6-pbia-english",
+            "br-mobiletime-2026-08"
           ],
           "id": "related_bodies-9ffbae0187445e839c78b8fc10185ad6"
         },
@@ -16898,10 +16899,10 @@
           "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
         }
       ],
-      "notes": "PBIA action 51 was read in Portuguese and in the official English version. Both describe research on risks, safety, transparency and reliability and support for systems audits and evaluation. This is a government centre commitment, but it does not settle the criterion of evaluating advanced models. The full CEBRI and ITS Rio AISO report describes an exploratory design to stimulate debate; no government appointment or adoption was found. The rapporteur of PL 2338/2023 has presented a text, and the Chamber put the vote off to February 2027. The government's separate PL 6237/2025, submitted on 8 December 2025 and joined to that bill by order of 19 March 2026, was also read: it would provide for regulatory coordination, ANPD and sectoral-authority duties, and advisory committees. Article 8(X) concerns compliance audits, while article 8(XVIII) would let sectoral authorities and ANPD designate marketed general-purpose models and applications as materially relevant. Article 3(I) would permit support for infrastructure to assess model and application safety. These regulatory and enabling powers do not themselves designate a national institute to evaluate advanced models. ANPD's 19 August 2026 sandbox methodology describes testing transparency, explainability and personal-data protection in participant solutions. The reported August implementation of the PBIA centre remains unresolved because the Agência Gov source still returns an election-period unavailability notice, including through the single attempt to retrieve a text copy. The prior August implementation and Paris-summit sources remain cited for evidence history, not as new verification.\n\nOn 4 November 2026 the Chamber of Deputies' news agency reported a committee hearing on a deputy's bill, PL 5960/2025, which would create Insoed, a network of public and private laboratories to test, certify and create technical standards for AI and digital infrastructure. It is a parliamentary bill, not the government's own proposal.",
+      "notes": "PBIA action 51 was read in Portuguese and in the official English version. Both describe research on risks, safety, transparency and reliability, and name easier auditing and evaluation of systems among its expected impacts. This is a government centre commitment, but it does not settle the criterion of evaluating advanced models. The full CEBRI and ITS Rio AISO report describes an exploratory design to stimulate debate; no government appointment or adoption was found. The rapporteur of PL 2338/2023 has presented a text, and the Chamber put the vote off to February 2027. The government's separate PL 6237/2025, submitted on 8 December 2025 and joined to that bill by order of 19 March 2026, was also read: it would provide for regulatory coordination, ANPD and sectoral-authority duties, and advisory committees. Article 8(X) concerns compliance audits, while article 8(XVIII) would let sectoral authorities and ANPD designate marketed general-purpose models and applications as materially relevant. Article 3(I) would permit support for infrastructure to assess model and application safety. These regulatory and enabling powers do not themselves designate a national institute to evaluate advanced models. ANPD's 19 August 2026 sandbox methodology describes testing transparency, explainability and personal-data protection in participant solutions. Mobile Time reported on 20 August 2026 that the government had undertaken to create the centre at the Federal University of Minas Gerais, to carry out audits, assess risks and develop ways of evaluating AI models; no official text was found.\n\nOn 4 November 2026 the Chamber of Deputies' news agency reported a committee hearing on a deputy's bill, PL 5960/2025, which would create Insoed, a network of public and private laboratories to test, certify and create technical standards for AI and digital infrastructure. It is a parliamentary bill, not the government's own proposal.",
       "next_check": {
         "date": "2027-01-15",
-        "reason": "Retrieve an accessible primary act for the reported PBIA centre launch and clarify duties concerning advanced models; check PL 2338/2023 and government bill 6237/2025 for later institutional acts."
+        "reason": "Retrieve an accessible primary act for the reported undertaking to create the PBIA centre and clarify duties concerning advanced models; check PL 2338/2023 and government bill 6237/2025 for later institutional acts."
       },
       "status_confidence": "medium",
       "region": {
@@ -33371,13 +33372,13 @@
           ]
         },
         {
-          "id": "claims-14075f6a73af47d9b7dccd2ff031a38e",
+          "id": "claims-0cea10ad92d6576ab6dc00b40d4d4491",
           "kind": "function",
           "code": "standards_guidance",
-          "basis": "mandate",
-          "text": "It is to publish details of new international standards for discussion before the next G20 meeting.",
+          "basis": "activity",
+          "text": "Published the first versions of three technical best practices for frontier AI development.",
           "source_ids": [
-            "gb-no10-burnham-2026"
+            "gb-technical-best-practices-blog-2026"
           ]
         },
         {
@@ -33617,9 +33618,10 @@
         "fr-commission-ia-report-2026",
         "r3-gb-network-best-practice-release",
         "fr-sgdsn-overview-report-2026",
-        "fr-sgdsn-inesia-day-2026-12"
+        "fr-sgdsn-inesia-day-2026-12",
+        "fr-sgdsn-cbrne-evaluation-2026"
       ],
-      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.\n\nINESIA's overview of 7 December 2026, 'Evaluating AI for national security', presents the year's evaluations as the institute's and cites as sources the evaluation reports recorded as its outputs, among them the five published that day. It also cites a report on misuse of AI for chemical, biological, radiological, nuclear and explosive (CBRN-E) risks, which SGDSN did not publish and which was not found elsewhere as of 13 December 2026.",
+      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.\n\nINESIA's overview of 7 December 2026, 'Evaluating AI for national security', presents the year's evaluations as the institute's and cites as sources the evaluation reports recorded as its outputs, among them the six that SGDSN published that day. It also cites the report on misuse of AI for chemical, biological, radiological, nuclear and explosive (CBRN-E) risks, which SGDSN published on 11 December 2026.",
       "mandate_short": "Analysing systemic risks to national security, supporting the implementation of AI regulation and evaluating AI models.",
       "legal_basis": {
         "type": "administrative",
@@ -34844,7 +34846,7 @@
           "kind": "function",
           "code": "foresight",
           "basis": "mandate",
-          "text": "Under the report's target picture for 2030, it is to provide current situation pictures with early-warning indicators.",
+          "text": "Under the vision for 2030 in the report of the federal government's AI taskforce, it is to provide current situation reports with early-warning indicators.",
           "source_ids": [
             "de-ki-taskforce-2030"
           ]
@@ -35399,19 +35401,19 @@
           "amount": 10000000,
           "period": "2026 adopted budget",
           "commitment": "adopted",
-          "description": "NOK 10.0m adopted for KI Norge (budget post 28) in 2026, before the proposed AI safety mandate.",
+          "description": "NOK 10.0m adopted for KI Norge (budget post 28) in 2026, before the AI safety and model evaluation task the government proposed for 2027.",
           "source_ids": [
             "no-prop1s-2026-27-dfd",
             "r11-no-fiscal-year",
             "no-budget"
           ],
           "annual_amount": 10000000,
-          "annual_basis": "Adopted 2026 appropriation for KI Norge's general work, shown as the 2026 adopted budget in the 2027 budget proposal; funding of the body before its proposed AI safety mandate, not expenditure.",
+          "annual_basis": "Adopted 2026 appropriation for KI Norge's general work, shown as the 2026 adopted budget in the 2027 budget proposal; funding of the body before the AI safety and model evaluation task the government proposed for 2027, not expenditure.",
           "annual_period": {
             "start": "2026-01-01",
             "end": "2026-12-31"
           },
-          "notes": "This is the body's budget before the proposed AI safety remit. The appropriation covers the costs of developing and running KI Norge.",
+          "notes": "This is the body's budget before the AI safety and model evaluation task the government proposed for 2027. The appropriation covers the costs of developing and running KI Norge.",
           "id": "funding-e47a2c9b1d5f4086b3c8a1e6d9f2b705"
         }
       ],
@@ -36765,7 +36767,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Commissioned a report, published on 9 December 2026, on 19 evaluations of three AI models for harmful manipulation, run by contractors between 3 October and 5 November 2026.",
+          "text": "Commissioned a report, published on 9 December 2026, on 19 evaluations of three AI models for harmful manipulation, carried out between 3 October and 5 November 2026.",
           "source_ids": [
             "eu-manipulation-report-2026",
             "eu-manipulation-report-page-2026"
@@ -36979,6 +36981,17 @@
       ],
       "staff": [
         {
+          "total": 47,
+          "total_qualifier": "exact",
+          "as_of": "2026-12-17",
+          "description": "47 staff on 17 December 2026, up from 23 at the end of fiscal year 2025, in the NIST Director's testimony to a Senate appropriations subcommittee.",
+          "source_ids": [
+            "us-nist-testimony-caissi-2026"
+          ],
+          "confidence": "high",
+          "id": "staff-fac44de3998e4fa8ad7f33ccf33b7a61"
+        },
+        {
           "total": 30,
           "total_qualifier": "about",
           "target": 80,
@@ -37130,6 +37143,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: the institute's news (newest 24 November) and research blog (newest 23 March), NIST news (newest 9 December) and its security resource centre's news (11 December), Congress's pages on H.R. 1520 and the Congressional Research Service's status table of 11 December. H.R. 1520, a further continuing resolution, would extend stopgap funding to 19 March 2027; the House passed it on 9 December and the Senate on 11 December, and it was presented to the President the same day; its signature and public law number were not shown on the pages read on 12 December. Its Division A holds no special provision for NIST, its research account or the institute; Divisions D to I were not read. No enacted full-year 2027 appropriation was found, so the 2027 funding records stay proposed. A senator's bill of 3 December, S. 5856, would give the institute a technical role for a new assurance office; it is not recorded. Commerce press releases were not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-23",
+            "scope": "Staff figures re-derived from their sources with a fresh search: added the 47 staff NIST gave the Senate on 17 December 2026. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -37219,7 +37236,8 @@
         "fix-output-us-entry-4",
         "us-commerce-2024-02",
         "us-uplift-practices-2026",
-        "us-senate-cjs-2027-explstmt"
+        "us-senate-cjs-2027-explstmt",
+        "us-nist-testimony-caissi-2026"
       ],
       "notes": "The current NIST pages use CAISSI. The name-history start is the earliest archived use of the name found, NIST's super intelligence page as captured on 30 September 2026. Executive Order 14434 of 29 September 2026, which directs the executive branch to use 'Super Intelligence' in place of 'Artificial Intelligence', is the likely trigger, but it does not name this centre or set a date for its rename. The current ministerial basis refers to the June 2025 CAISI decision; the retained establishment date refers to its US AISI predecessor. Canada's CAISI, the Canadian AI Safety Institute, is a different body.",
       "mandate_short": "Leading national security evaluations of superintelligence (SI) systems and developing guidelines to measure and improve their security.",
@@ -56940,7 +56958,34 @@
         "sha256": "d5a48633924e3f6fffea9acb676909bd51e104db04abfdc405c6d48020785e8e",
         "text_sha256": "c4201e8aefb173e7f43cb90fe686cf65f05c7013f547f8885e576f8493979818",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "se comprometeu a criar um Centro Nacional de Transparência Algorítmica e IA Confiável na Universidade Federal de Minas Gerais (UFMG). O objetivo é que o centro faça auditorias, avalie riscos, minimize vieses e desenvolva metodologias de como avaliar a qualidade e a transparência de modelos de IA.",
+          "gloss": "It undertook to create a National Centre for Algorithmic Transparency and Trustworthy AI at the Federal University of Minas Gerais (UFMG). The aim is for the centre to carry out audits, assess risks, minimise bias and develop methods for evaluating the quality and transparency of AI models.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9ffbae0187445e839c78b8fc10185ad6"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        }
+      ]
     },
     {
       "id": "br-mre-paris-2025",
@@ -60832,7 +60877,7 @@
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "fr",
-      "access_note": "Substantive SGDSN text, including the network-representation sentence, was retrieved through a web research tool on 17 October 2026. Direct retrieval that day returned a cookie or JavaScript validation page instead of the article, despite an HTTP 200 response. That response was rejected as evidence and is not retained as a private source snapshot. A separate snapshot review that day, using cached responses, found error or challenge pages for both the original source and a fallback text copy; the Wayback capture connection was refused. A separate archive.ph newest-capture lookup returned HTTP 404. No usable copy was retained from those attempts. On 18 October 2026, the declared Wayback capture was retrieved and its complete article text was retained. The snapshot checksum identifies that archived copy. Direct retrieval of the original remains blocked by a validation page. On 14 December 2026 a plain request returned the site's navigation without the article, so the weekly re-read reported its quotations as lost; read on 15 December 2026 through a web research tool, the page (dated 5 February 2026) carries every quoted passage, its sentence on the network now continues with a clause on the network's renaming in December 2025, and the archived copy saved on 18 October 2026 remains the copy cited because direct retrieval is still blocked.",
+      "access_note": "Substantive SGDSN text, including the network-representation sentence, was retrieved through a web research tool on 17 October 2026. Direct retrieval that day returned a cookie or JavaScript validation page instead of the article, despite an HTTP 200 response. That response was rejected as evidence and is not retained as a private source snapshot. A separate snapshot review that day, using cached responses, found error or challenge pages for both the original source and a fallback text copy; the Wayback capture connection was refused. A separate archive.ph newest-capture lookup returned HTTP 404. No usable copy was retained from those attempts. On 18 October 2026, the declared Wayback capture was retrieved and its complete article text was retained. The snapshot checksum identifies that archived copy. Direct retrieval of the original was still blocked by a validation page that day. The weekly re-read reached the page directly on 14 December 2026: at 04:13 UTC it carried the quoted passages; by 23:35 UTC the SGDSN had rewritten it under the same address and date. A read on 15 December 2026 through a web research tool still showed the former text, so that tool served an older copy. The archived copy saved on 18 October 2026 remains the copy cited.",
       "archive_url": "https://web.archive.org/web/20261017005049/https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia",
       "published": "2026-02-05",
       "origin": "FR",
@@ -61823,6 +61868,13 @@
               },
               "credit",
               "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-12-17"
@@ -106424,7 +106476,7 @@
       "access_note": "Direct opening returned an access-restriction page; one text-only fallback returned the substantive official English PDF text. This English edition is shorter than the Portuguese edition; its action 51 wording was compared without assuming identical pagination. Excerpt location: Action51.",
       "excerpts": [
         {
-          "text": "facilitating the auditing and evaluation of systems",
+          "text": "Expected impacts: greater transparency and responsibility in the development and use of AI, facilitating the auditing and evaluation of systems",
           "url": "https://r.jina.ai/https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/ai-for-the-good-of-all-2025.pdf",
           "supports": [
             [
@@ -106444,6 +106496,13 @@
                 "id": "related_bodies-9ffbae0187445e839c78b8fc10185ad6"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "notes"
             ]
           ]
         }
@@ -122573,6 +122632,28 @@
                 "id": "NO"
               },
               "status_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-e47a2c9b1d5f4086b3c8a1e6d9f2b705"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-e47a2c9b1d5f4086b3c8a1e6d9f2b705"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-10-24",
@@ -128628,7 +128709,7 @@
             ]
           ],
           "accessed": "2026-11-07",
-          "gloss": "AISI Deutschland provides current situation pictures with early-warning indicators"
+          "gloss": "AISI Deutschland provides current situation reports with early-warning indicators"
         }
       ],
       "accessed": "2026-11-07",
@@ -139014,6 +139095,115 @@
       }
     },
     {
+      "id": "us-nist-testimony-caissi-2026",
+      "url": "https://www.nist.gov/speech-testimony/review-center-advancing-innovation-and-standards-super-intelligence",
+      "title": "A Review of the Center for Advancing Innovation and Standards for Super Intelligence",
+      "publisher": "NIST",
+      "type": "primary",
+      "published": "2026-12-17",
+      "accessed": "2026-12-23",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "CAISSI has grown from 23 staff at the end of FY 2025 to 47 staff today",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "staff",
+              {
+                "id": "staff-fac44de3998e4fa8ad7f33ccf33b7a61"
+              },
+              "total"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "staff",
+              {
+                "id": "staff-fac44de3998e4fa8ad7f33ccf33b7a61"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "December 17, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "staff",
+              {
+                "id": "staff-fac44de3998e4fa8ad7f33ccf33b7a61"
+              },
+              "as_of"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "staff",
+              {
+                "id": "staff-fac44de3998e4fa8ad7f33ccf33b7a61"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "U.S. Senate Appropriations Subcommittee on Commerce, Justice, Science, and Related Agencies",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "staff",
+              {
+                "id": "staff-fac44de3998e4fa8ad7f33ccf33b7a61"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "Director, National Institute of Standards and Technology",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "staff",
+              {
+                "id": "staff-fac44de3998e4fa8ad7f33ccf33b7a61"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T06:32:26Z",
+        "sha256": "f5e2d2f8f3b8c9c50e7ab408bcaa4a426c333cfe0cb714041b8ba25520a038f9",
+        "text_sha256": "73be338e7bc1dc72a86cd9ea9d6b78dc1dc362024dd185a6c1cbacfb0ea2a962",
+        "text_scheme": 1
+      }
+    },
+    {
       "id": "my-hansard-dr-2026-11-24",
       "url": "https://hansard.parlimen.gov.my/hansard/dewan-rakyat/2026-11-24",
       "title": "Dewan Rakyat Hansard, 24 November 2026 (draft Hansard)",
@@ -139285,23 +139475,6 @@
       "language": "en",
       "origin": "GB",
       "excerpts": [
-        {
-          "text": "Before the next G20 meeting in Miami, the AI Security Institute will publish details on new international standards for discussion.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-14075f6a73af47d9b7dccd2ff031a38e"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-11-30"
-        },
         {
           "text": "The Prime Minister has asked the AI Security Institute to publish a letter this afternoon, which briefed him on the growing risks.",
           "supports": [
@@ -144004,6 +144177,23 @@
             ]
           ],
           "accessed": "2026-12-12"
+        },
+        {
+          "text": "Today, the AI Security Institute (AISI) is publishing the first versions of three technical best practices for frontier AI development.",
+          "accessed": "2026-12-12",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-0cea10ad92d6576ab6dc00b40d4d4491"
+              },
+              "text"
+            ]
+          ]
         },
         {
           "text": "We are developing them in consultation with frontier AI developers, government partners and independent experts, and are publishing them as documents for discussion, rather than final products.",
