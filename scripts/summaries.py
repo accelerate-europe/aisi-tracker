@@ -42,8 +42,8 @@ CHECK_TOPICS = {
 }
 # Pattern 2: the body's stage after its name, where it does not exist yet. The stage is the body's, not our choice of
 # it, so no stage word stands before "closest body" (owner, 17 November: "Proposed closest body" read as our proposal).
-STAGE_TAIL = {"exists": "", "planned": ", planned and not yet set up", "proposed": ", proposed and not yet set up",
-              "under_study": ", under study and not yet set up"}
+STAGE_TAIL = {"exists": "", "planned": ", planned", "proposed": ", proposed",
+              "under_study": ", under study"}
 # Counts inside a sentence: words for one to nine, figures from 10 (owner, 17 November).
 COUNT_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 # Pattern 4: AI Act roles in the order the line names them.

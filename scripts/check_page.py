@@ -16473,7 +16473,7 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
             extra.decompose()
         texts.append(straight(" ".join(det.get_text().split())))
     stage = CLOSEST_STAGES.get(body.get("stage")) if key == "closest" and not said else None
-    stage_line = [f"It is {stage} and not yet set up."] if stage else []
+    stage_line = [f"It is {stage}; we found nothing showing that it has been set up."] if stage else []
     tested["stage"] += bool(stage)
     if migrated:
         own = [c for c in record["claims"] if c["kind"] == "function" and c.get("body_id") == body_id and c is not lead and not told_in_table(record, c)]

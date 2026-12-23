@@ -51,9 +51,9 @@ def test_pattern_1_alone_and_month():
 
 
 @pytest.mark.parametrize("stage, line", [("exists", "Closest body: Centre."),
-                                         ("planned", "Closest body: Centre, planned and not yet set up."),
-                                         ("proposed", "Closest body: Centre, proposed and not yet set up."),
-                                         ("under_study", "Closest body: Centre, under study and not yet set up.")])
+                                         ("planned", "Closest body: Centre, planned."),
+                                         ("proposed", "Closest body: Centre, proposed."),
+                                         ("under_study", "Closest body: Centre, under study.")])
 def test_pattern_2_stage_follows_the_body(stage, line):
     """The stage is the body's, so it follows its name; no stage word stands before "closest body" (owner, 17 Nov)."""
     record = none_identified(closest_body={"name": "Centre", "stage": stage, "body_id": "b"})

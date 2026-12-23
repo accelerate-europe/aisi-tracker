@@ -3275,7 +3275,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var ROLE_ORDER = ["single_point_of_contact", "market_surveillance", "notifying"];
   var AI_ACT_GROUP = "AI Act authorities", AUTHORITIES_ID = "ai-act-authorities";
   function authoritiesHeading() { var h = el("h3", null, AI_ACT_GROUP); h.id = AUTHORITIES_ID; return h; }
-  var STAGE_LINE = { planned: "It is planned and not yet set up.", proposed: "It is proposed and not yet set up.", under_study: "It is under study and not yet set up." }; // an existing body has no stage line, and no body a reason (owner, 15 Nov 2026)
+  var STAGE_LINE = { planned: "It is planned; we found nothing showing that it has been set up.", proposed: "It is proposed; we found nothing showing that it has been set up.", under_study: "It is under study; we found nothing showing that it has been set up." }; // an existing body has no stage line, and no body a reason (owner, 15 Nov 2026)
   // Folds, part 3 (owner, 18 Nov 2026): a list of like items shows three, then folds the rest behind a counted control when two or more
   // would be hidden; a fold for one item would hide no more than its own line. Nothing is cut without a count.
   var LIST_SHOWN = 3;
@@ -3930,11 +3930,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     none: "We found no law or government decision in {state} that gives a body the task of testing advanced AI models.", done: "What we did find:" };
   // A state's name after "in": a plural or descriptive name takes "the" ("in the Philippines"), and one that carries its article keeps it in lower case.
   function inState(name) { return /^The /.test(name) ? "the " + name.slice(4) : /(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b/.test(name) ? "the " + name : name; }
-  // A body still planned or proposed has done no work yet, so its published sources describe plans (designation_ahead).
+  // A body still planned or proposed has done no work yet, so its published sources describe plans (CLOSEST_REASON_AHEAD).
   var CLOSEST_REASON = { designation: "Published sources describe qualifying work, but we found no government text that designates it or gives it the task, so it is not counted as an institute.",
-    designation_ahead: "Published sources describe planned testing work, but we found no government text that designates the body or gives it the task, so it is not counted as an institute.",
     remit: "A government text names it but gives it no qualifying role, so it is not counted as an institute." };
-  function closestReason(b) { return CLOSEST_REASON[b.gap + "_ahead"] && /^(?:planned|proposed)$/.test(b.stage) ? CLOSEST_REASON[b.gap + "_ahead"] : CLOSEST_REASON[b.gap]; }
+  var CLOSEST_REASON_AHEAD = { designation: "Published sources describe planned testing work, but we found no government text that designates the body or gives it the task, so it is not counted as an institute." };
+  function closestReason(b) { return /^(?:planned|proposed)$/.test(b.stage) && CLOSEST_REASON_AHEAD[b.gap] || CLOSEST_REASON[b.gap]; }
   // One evidence renderer (owner, 17 Dec 2026, answers 70 to 73): every view of a function's evidence draws its status line and
   // entries here, and views differ only in how much they show. A status line is the mark, the word in bold, then its dates muted,
   // each as its source dates it; an actor's block is its name and status line, then its lines, each a key (an entry's date,

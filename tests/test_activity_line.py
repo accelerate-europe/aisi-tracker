@@ -189,7 +189,7 @@ def test_content_check_rejects_extra_lines_and_wrong_body_or_stage_order():
     data = fixture("closest with activity")
     html = render_records(data)
     assert check_activity_lines(html.replace('data-body-id="body"', 'data-body-id="other"'), data)
-    assert check_activity_lines(html.replace("It is planned and", "It is proposed and"), data)
+    assert check_activity_lines(html.replace("It is planned;", "It is proposed;"), data)
     soup = BeautifulSoup(html, "html.parser")
     line = soup.select_one(".activity-line")
     line.insert_after(copy.copy(line))
@@ -224,4 +224,4 @@ def test_closest_stage_order_is_accepted_by_the_state_pages_check():
     # The stage cannot drift back below the role while an activity line is shown.
     stage = soup.select_one(".det")
     stage.parent.append(stage.extract())
-    assert any("reads ['It tests models.', 'It is planned and not yet set up.']" in e for e in faults())
+    assert any("reads ['It tests models.', 'It is planned; we found nothing showing that it has been set up.']" in e for e in faults())

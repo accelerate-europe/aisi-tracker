@@ -378,7 +378,7 @@ BODY_FAULTS = [
     (FOLDED, "bodies not folded", unfolded, "of them folded, expected"),
     (FOLDED, "the first bodies folded", first_bodies_folded, "of them folded, expected"),
     ("SI", "a body gone", drops("#bodies .body-group > ul:not(.authority-roles) > li"), "group lists"),
-    ("MZ", "stage gone", drops(".status-phrase"), "not yet set up"),
+    ("MZ", "stage gone", drops(".status-phrase"), "nothing showing that it has been set up"),
     ("PL", "a claim gone", drops("#why .closest .claim"), "once each"),
     ("PL", "the finding's claim among the bodies", lead_among_the_bodies, "among the bodies"),
     ("CY", "another claim", rewords("#bodies .claim-text"), "sentence"),
