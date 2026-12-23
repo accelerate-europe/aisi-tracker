@@ -3847,9 +3847,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var found = ACCESS_GROUPS.filter(function (g) { return on[g]; }); return found.length ? found : ["none"];
   }
   // The same as sentences (owner, 21 Dec 2026). evaluation: where no access is on record; true where we have read the agreement itself, as in its one
-  // case (Australia); known from an announcement alone, it must say "the announcement". evaluated: beside access that is on record.
+  // case (Australia); known from an announcement alone, it must say "the announcement". Its developer announced them, alone (owner, 23 Dec 2026), so it is the sentence's subject: the third part stands between its name and the agreement's form and date. evaluated: beside access that is on record.
   var ACCESS_LINE = { privileged: ["The institute has had privileged access to models from ", "."], law: ["The institute can require access by law (", ")."], agreed: ["The institute agreed access with ", "."], pledged: ["Access was pledged by ", "."],
-    evaluation: ["Joint evaluations were announced alongside the agreement with ", "; the agreement does not mention access to models."], evaluated: ["Evaluations of their models were announced with ", "."] };
+    evaluation: ["", "; the agreement does not mention access to models.", " announced joint evaluations alongside the agreement"], evaluated: ["Evaluations of their models were announced with ", "."] };
   var ACCESS_TITLE = { privileged: "Privileged access on record", law: "Can require access by law", agreed: "Access agreed or pledged", evaluation: "Evaluations announced", none: "No privileged access found" };
   function accessWords(m, cite) {
     var TV = m.vocabularies.testing_capacity;
@@ -4484,6 +4484,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function say(text, group, pledged) {
       var said = words.counterpart(i, group, true, pledged), marks = said.querySelectorAll(".cites"), end = document.createTextNode(text[1]);
       if (!said.childNodes.length) return;
+      if (text[2]) { var open = [].filter.call(said.lastChild.childNodes, function (n) { return n.nodeType === 3 && / \((?:both |all )?$/.test(n.data); })[0], at = open.data.lastIndexOf(" ("); open.data = open.data.slice(0, at) + text[2] + open.data.slice(at); }
       line.appendChild(document.createTextNode(line.childNodes.length ? " " + text[0].replace(/^The institute/, "It") : text[0])); line.appendChild(said);
       if (marks.length) marks[marks.length - 1].before(end); else line.appendChild(end); /* the sentence ends before its last citation; a hover has none */
     }

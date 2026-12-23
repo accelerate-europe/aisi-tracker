@@ -15256,7 +15256,9 @@ def functions_structure(html: str, data: dict) -> list[str]:
     need(provisional and section.get_text().count(provisional.get_text(strip=True)) == 1, "Functions caveat on the list repeated")
     need(not status_parentheses(section.get_text(" ")), "Functions status word alone in parentheses")
     heads = section.select(".fn-table > tbody > .fn-group > th, .fn-phone > .fn-phone-block > h3:first-child")  # checked word for word above and in the grouped view's check
-    need(not FN_STATUS_WORD.search(" ".join(t for t in section.find_all(string=True) if not any(parent is head for parent in t.parents for head in heads))), "Functions labels contain a status word")
+    # The mark of a task that a text only proposes is named in the legend and the coding note (page round, 23 Dec 2026).
+    named = lambda t: t.replace("Proposed", "") if t.find_parent(class_=["fn-legend", "fn-how"]) else t  # noqa: E731
+    need(not FN_STATUS_WORD.search(" ".join(named(t) for t in section.find_all(string=True) if not any(parent is head for parent in t.parents for head in heads))), "Functions labels contain a status word")
     need(not section.select('.fn-detail-row, .fn-claim, .quote-body, blockquote'), "Functions detail was saved before a click")
     need(not any(text in section.get_text() for q in function_quotes(data).values() for text in (q["excerpt"]["text"], q["excerpt"].get("gloss")) if text), "Functions quote was pre-rendered")
     scroll = section.select_one('.fn-scroll[role="region"][tabindex="0"][aria-labelledby="functions"]')
@@ -17034,7 +17036,7 @@ DATE_FORMS = {10: re.compile(r"[1-9]\d? [A-Z][a-z]{2} \d{4}"), 7: re.compile(r"[
 NO_INSTITUTE = re.compile(r"[A-Z].* does not currently have an AI security institute")  # the heading of a page without an institute
 ACCESS_NONE_LINE = "We found no privileged model access."  # site/index.html STATE_WORDS.access_none (owner, 21 Dec 2026)
 ACCESS_SAYS = {"privileged": "has had privileged access to models from ", "law": "can require access by law (", "agreed": re.compile(r"agreed access with |Access was pledged by "),
-               "evaluation": re.compile(r"Joint evaluations were announced alongside the agreement with |Evaluations of their models were announced with ")}  # ACCESS_LINE there
+               "evaluation": re.compile(r"[A-Z]\S* announced joint evaluations alongside the agreement \(|Evaluations of their models were announced with ")}  # ACCESS_LINE there
 
 
 def functions_vocabulary_faults(soup, record: dict, data: dict) -> list[str]:
@@ -17994,10 +17996,10 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
         if [n["data-claim-id"] for n in li.select(".claim")] != [c["id"] for c in own]:
             errors.append(f"{want!r}: its claims are out of the data's order")
     elif key == "closest":
-        note = " ".join((body.get("note") or "").split())
+        note = " ".join(page_currency(body.get("note") or "").split())
         due = ([note] if note and note != f"{body['name']}." else []) + stage_line
     else:
-        due = [" ".join(body["role"].split())] if body.get("role") else []
+        due = [" ".join(page_currency(body["role"]).split())] if body.get("role") else []
     tested["body's role"] += bool(due)
     if texts != due:
         errors.append(f"{want!r} reads {texts}, expected {due}")
