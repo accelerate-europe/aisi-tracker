@@ -1660,7 +1660,7 @@
               "note",
               "source_ids"
             ],
-            "description": "The single closest candidate for a none_identified jurisdiction, limited to model-level evaluation, testing or safety, or a self-described qualifying function. Does not confer institute status; see dataset.method.",
+            "description": "The single closest candidate for a none_identified jurisdiction, a body with a task of evaluating or testing AI models or systems, or one that a government act or published government draft lets evaluate general-purpose models. Does not confer institute status; see dataset.method.",
             "properties": {
               "name": {
                 "type": "string",
