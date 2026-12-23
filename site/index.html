@@ -3273,7 +3273,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var ROLE_ORDER = ["single_point_of_contact", "market_surveillance", "notifying"];
   var AI_ACT_GROUP = "AI Act authorities", AUTHORITIES_ID = "ai-act-authorities";
   function authoritiesHeading() { var h = el("h3", null, AI_ACT_GROUP); h.id = AUTHORITIES_ID; return h; }
-  var STAGE_LINE = { planned: "Planned. We found no sign that the plan has been carried out.", proposed: "Proposed. We found no sign that the plan has been carried out.", under_study: "Under study. We found no sign that the plan has been carried out." }; // under the body's name, so without a pronoun: the name may stand for one body or several; an existing body has no stage line, and no body a reason (owner, 15 Nov 2026)
+  var STAGE_LINE = { planned: "Planned. We found no sign that the plan has been carried out.", proposed: "Proposed. We found no sign that the proposal has been adopted.", under_study: "Under study. We found no sign that the plan has been carried out." }; // under the body's name, so without a pronoun: the name may stand for one body or several; an existing body has no stage line, and no body a reason (owner, 15 Nov 2026)
   // Folds, part 3 (owner, 18 Nov 2026): a list of like items shows three, then folds the rest behind a counted control when two or more
   // would be hidden; a fold for one item would hide no more than its own line. Nothing is cut without a count.
   var LIST_SHOWN = 3;

@@ -16414,6 +16414,10 @@ def state_body_faults(soup, record: dict, data: dict, tested: Counter) -> list[s
             errors.append(f"the {key} group's label is missing or one too many")
         items = [li for li in group.select("li") if not li.find_parent(class_="authority-roles")]
         if key == "authorities":
+            held = {b.get("designation_state") for b in record["related_bodies"] if b["kind"] == "ai_act_authority"}
+            want = AUTHORITIES_NOTE["proposed" in held and "designated" not in held]
+            if not (note := group.select_one(":scope > .authority-note")) or plain_text(note) != want:
+                errors.append(f"the line under AI Act authorities is not {want!r}")
             errors += state_authority_faults(group, [b for b in record["related_bodies"] if b["kind"] == "ai_act_authority" and b["id"] != (closest or {}).get("body_id")])
         if key == "closest":
             tested["closest body in the finding" if said else "closest body"] += 1
@@ -16476,7 +16480,7 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
             extra.decompose()
         texts.append(straight(" ".join(det.get_text().split())))
     stage = CLOSEST_STAGES.get(body.get("stage")) if key == "closest" and not said else None
-    stage_line = [f"{stage.capitalize()}. We found no sign that the plan has been carried out."] if stage else []
+    stage_line = [f"{stage.capitalize()}. We found no sign that the {'proposal has been adopted' if stage == 'proposed' else 'plan has been carried out'}."] if stage else []
     tested["stage"] += bool(stage)
     if migrated:
         own = [c for c in record["claims"] if c["kind"] == "function" and c.get("body_id") == body_id and c is not lead and not told_in_table(record, c)]
@@ -16502,6 +16506,9 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
     return errors
 
 
+AUTHORITIES_NOTE = {  # by whether the record has proposed authorities and no designated one
+    False: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.",
+    True: "Proposed to enforce the EU AI Act; that role alone would not count as an AI security institute."}
 CLOSEST_REASON = ("We found no adopted government text that names it the country's AI safety or security institute or gives it the task of "
                   "testing advanced AI models for their risks, so it is not counted as an institute.")
 

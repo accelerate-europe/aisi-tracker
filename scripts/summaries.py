@@ -45,7 +45,8 @@ CHECK_TOPICS = {
 # that does not exist yet has its stage first: the body's, not our choice of it, so no stage word stands before "closest
 # body" (owner, 17 November: "Proposed closest body" read as our proposal).
 STAGE_WORDS = {"exists": "", "planned": "planned", "proposed": "proposed", "under_study": "under study"}
-NOT_CARRIED_OUT = "We found no sign that the plan has been carried out."
+NO_SIGN = {"planned": "We found no sign that the plan has been carried out.", "proposed": "We found no sign that the proposal has been adopted.",
+           "under_study": "We found no sign that the plan has been carried out."}
 # Counts inside a sentence: words for one to nine, figures from 10 (owner, 17 November).
 COUNT_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 # Pattern 4: AI Act roles in the order the line names them.
@@ -274,7 +275,7 @@ def pattern_2(record: dict) -> str | None:
     if closest is None:
         return None
     stage = STAGE_WORDS[closest["stage"]]
-    line = f"The closest body is {stage}: {sentence(closest['name'])} {NOT_CARRIED_OUT}" if stage else f"Closest body: {sentence(closest['name'])}"
+    line = f"The closest body is {stage}: {sentence(closest['name'])} {NO_SIGN[closest['stage']]}" if stage else f"Closest body: {sentence(closest['name'])}"
     if kept := kept_lead(record):
         return f"{line} {marked(kept)}"
     lead = [c for c in role_claims(record, closest.get("body_id")) if c.get("lead")]
