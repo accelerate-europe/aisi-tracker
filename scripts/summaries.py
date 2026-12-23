@@ -14,6 +14,7 @@ pattern 5, then pattern 6 when its institute has a mandate_short.
 """
 
 import datetime as dt
+import re
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December")
@@ -35,15 +36,16 @@ LANGUAGE_NAMES = {
     "uz": "Uzbek", "vi": "Vietnamese", "zh": "Chinese",
 }
 CHECK_TOPICS = {
-    "status": "status", "head": "head", "reports_to": "reporting line", "national_partners": "partners",
+    "status": "plans for an institute", "head": "head", "reports_to": "reporting line", "national_partners": "partners",
     "staff": "staff", "funding": "budget", "agreements": "agreements", "model_access": "model access",
-    "testing_capacity": "testing capacity", "outputs": "published work", "closest_body": "closest body",
-    "related_bodies": "AI Act authorities and related bodies", "functions": "who covers each function",
+    "testing_capacity": "testing capacity", "outputs": "published work", "closest_body": "the closest body to an institute",
+    "related_bodies": "other bodies that work on AI", "functions": "who covers each function",
 }
-# Pattern 2: the body's stage after its name, where it does not exist yet. The stage is the body's, not our choice of
-# it, so no stage word stands before "closest body" (owner, 17 November: "Proposed closest body" read as our proposal).
-STAGE_TAIL = {"exists": "", "planned": ", planned", "proposed": ", proposed",
-              "under_study": ", under study"}
+# Pattern 2 opens with the body's name after a colon, as a name may need an article or stand for several bodies. A body
+# that does not exist yet has its stage first: the body's, not our choice of it, so no stage word stands before "closest
+# body" (owner, 17 November: "Proposed closest body" read as our proposal).
+STAGE_WORDS = {"exists": "", "planned": "planned", "proposed": "proposed", "under_study": "under study"}
+NOT_CARRIED_OUT = "We found no sign that the plan has been carried out."
 # Counts inside a sentence: words for one to nine, figures from 10 (owner, 17 November).
 COUNT_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 # Pattern 4: AI Act roles in the order the line names them.
@@ -204,6 +206,29 @@ def language_words(codes: list[str]) -> str:
     return words(list(dict.fromkeys(LANGUAGE_NAMES[code] for code in ordered)))
 
 
+SITES = re.compile(r"(.+'s?) sites?")
+
+
+def search_places(places: list[str]) -> list[str]:
+    """The places of one search part, each once, with the web first. Sites that other entries name between them ("the
+    ministries' and agencies' sites" after "the ministries' sites" and "the agencies' sites") are not said again."""
+    places = ["the web"] * ("web search" in places) + [place for place in dict.fromkeys(places) if place != "web search"]
+    def owners(place: str) -> set[str]:
+        named = SITES.fullmatch(place)
+        return {owner.removeprefix("the ") for owner in re.split(r" and |, ", named[1])} if named else set()
+    for place in sorted(places, key=lambda place: -len(owners(place))):  # a joint entry goes before its single parts
+        others = set().union(*(owners(other) for other in places if other != place))
+        if owners(place) and owners(place) <= others:
+            places.remove(place)
+    return places
+
+
+def check_topics(record: dict, fields: list[str]) -> list[str]:
+    """What a search was for, in the reader's words; the AI Act authorities only where the record has them."""
+    acts = any(body["kind"] == "ai_act_authority" for body in record.get("related_bodies", []))
+    return list(dict.fromkeys(topic for key in fields for topic in ["AI Act authorities"] * (acts and key == "related_bodies") + [CHECK_TOPICS[key]]))
+
+
 def notes_text(record: dict) -> str:
     """How we checked: the full check, then every search since in one sentence under one date, the latest.
     Each part keeps its own places, languages and topics, so no place reads as searched for more than it was; searches in the
@@ -227,8 +252,8 @@ def notes_text(record: dict) -> str:
             parts.setdefault((tuple(entry["languages"]), tuple(entry["fields"])), []).extend(entry["places"])
         dates = list(dict.fromkeys(entry["date"] for entry in later))
         when = f"On {card_date(dates[0])} we" if len(dates) == 1 else f"By {card_date(dates[0])} we had"
-        said = [f"{words(list(dict.fromkeys(places)))} in {language_words(list(languages))}, for information on "
-                f"{words(list(dict.fromkeys(CHECK_TOPICS[key] for key in fields)))}" for (languages, fields), places in parts.items()]
+        said = [f"{words(search_places(places))} in {language_words(list(languages))}, for information on "
+                f"{words(check_topics(record, fields))}" for (languages, fields), places in parts.items()]
         paragraphs.append(f"{when} searched {'; '.join(said)}.")
     return "\n\n".join(paragraphs)
 
@@ -248,7 +273,8 @@ def pattern_2(record: dict) -> str | None:
     closest = record.get("closest_body")
     if closest is None:
         return None
-    line = f"Closest body: {sentence(closest['name'] + STAGE_TAIL[closest['stage']])}"
+    stage = STAGE_WORDS[closest["stage"]]
+    line = f"The closest body is {stage}: {sentence(closest['name'])} {NOT_CARRIED_OUT}" if stage else f"Closest body: {sentence(closest['name'])}"
     if kept := kept_lead(record):
         return f"{line} {marked(kept)}"
     lead = [c for c in role_claims(record, closest.get("body_id")) if c.get("lead")]

@@ -51,11 +51,11 @@ def test_pattern_1_alone_and_month():
 
 
 @pytest.mark.parametrize("stage, line", [("exists", "Closest body: Centre."),
-                                         ("planned", "Closest body: Centre, planned."),
-                                         ("proposed", "Closest body: Centre, proposed."),
-                                         ("under_study", "Closest body: Centre, under study.")])
-def test_pattern_2_stage_follows_the_body(stage, line):
-    """The stage is the body's, so it follows its name; no stage word stands before "closest body" (owner, 17 Nov)."""
+                                         ("planned", "The closest body is planned: Centre. We found no sign that the plan has been carried out."),
+                                         ("proposed", "The closest body is proposed: Centre. We found no sign that the plan has been carried out."),
+                                         ("under_study", "The closest body is under study: Centre. We found no sign that the plan has been carried out.")])
+def test_pattern_2_says_the_stage_before_the_name(stage, line):
+    """A body that does not exist yet has its stage said of it, before its name; no stage word stands before "closest body" (owner, 17 Nov)."""
     record = none_identified(closest_body={"name": "Centre", "stage": stage, "body_id": "b"})
     assert summaries.pattern_2(record) == line
     assert not re.search(r"\b(planned|proposed|under study) closest body", line, re.I)
@@ -64,7 +64,7 @@ def test_pattern_2_stage_follows_the_body(stage, line):
 def test_pattern_2_covers_every_stage_value():
     schema = json.loads((ROOT / "schema" / "aisi.schema.json").read_text(encoding="utf-8"))
     stage = schema["properties"]["jurisdictions"]["items"]["properties"]["closest_body"]["properties"]["stage"]
-    assert set(stage["enum"]) == set(summaries.STAGE_TAIL)
+    assert set(stage["enum"]) == set(summaries.STAGE_WORDS)
 
 
 @pytest.mark.parametrize("n, word", [(1, "one"), (5, "five"), (9, "nine"), (10, "10"), (11, "11")])
@@ -206,6 +206,15 @@ def test_notes_broad_search_has_its_own_label():
     assert summaries.notes_text(record) == "Multi-state search: by 16 Oct 2026."
 
 
+def test_a_search_names_the_web_first_and_no_site_twice():
+    assert summaries.search_places(["the ministries' and agencies' sites", "web search", "the statute database", "the government's and ministries' sites",
+                                    "the agencies' sites", "the statute database"]) == [
+        "the web", "the statute database", "the government's and ministries' sites", "the agencies' sites"]
+    acts = {"related_bodies": [{"kind": "ai_act_authority"}]}
+    assert summaries.check_topics(acts, ["related_bodies"]) == ["AI Act authorities", "other bodies that work on AI"]
+    assert summaries.check_topics({}, ["related_bodies"]) == ["other bodies that work on AI"]
+
+
 def test_later_searches_are_one_sentence_under_the_latest_date():
     record = checked_record(passes=[search_pass(), search_pass("2026-11-04", places=["gov.ie"], languages=["en"],
                                                              fields=["status", "staff", "outputs"]),
@@ -213,8 +222,8 @@ def test_later_searches_are_one_sentence_under_the_latest_date():
                                                fields=["related_bodies"])])
     assert summaries.notes_text(record).split("\n\n") == [
         "Last full check: by 16 Oct 2026.",
-        "By 4 Nov 2026 we had searched gov.ie in English, for information on status, staff and published work; the register in French, German "
-        "and English, for information on AI Act authorities and related bodies; NASK's site and the official journals in Polish and English, "
+        "By 4 Nov 2026 we had searched gov.ie in English, for information on plans for an institute, staff and published work; the register in French, German "
+        "and English, for information on other bodies that work on AI; NASK's site and the official journals in Polish and English, "
         "for information on head and budget.",
     ]
     assert record["check"]["passes"][0]["date"] == "2026-11-02"  # no mutation of authored order

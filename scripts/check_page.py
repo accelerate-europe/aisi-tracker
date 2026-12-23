@@ -3055,7 +3055,7 @@ def check_glyphs(soup) -> list[str]:
 DASH_COLUMNS = ("inst", "since", "op", "eur", "staff")
 
 
-WORLD_LEGEND = 'A dash means no institute yet. Under Evaluation work, "since" is the date of the earliest technical work or joint testing we found.'
+WORLD_LEGEND = 'A dash means no institute. Under Evaluation work, "since" is the date of the earliest technical work or joint testing we found.'
 
 
 def expected_status_qualifiers(j: dict) -> list[str]:
@@ -15752,7 +15752,7 @@ def framework_order_faults(soup, record: dict, institute: dict | None) -> list[s
     return faults
 
 
-SOURCES_LABELS = ("Sources cited", "Sources on record")  # the second where the page cites nothing
+SOURCES_LABELS = ("Sources cited", "Sources on record", "Sources")  # the second where the page cites nothing, the third where an uncited source stands in the list
 
 
 def source_label_faults(soup) -> list[str]:
@@ -15762,13 +15762,15 @@ def source_label_faults(soup) -> list[str]:
     for box in soup.select("main .state-sources"):
         listed = box.select_one(":scope > ol")
         before = listed and listed.find_previous_sibling()
-        want = SOURCES_LABELS[0] if soup.select_one("main a.cn") else SOURCES_LABELS[1]
+        cited = {a.get("data-source-id") for a in soup.select("a.cn")}  # the head's too, which stands outside main
+        loose = [li for li in listed.select(":scope > li[data-source-id]") if li["data-source-id"] not in cited] if listed else []
+        want = SOURCES_LABELS[1] if not cited else SOURCES_LABELS[2] if loose else SOURCES_LABELS[0]
         if listed and not (before is not None and before.name == "h3" and " ".join(before.get_text().split()) == want):
             faults.append(f"Sources: the numbered list follows {before.name if before is not None else 'nothing'} without the label {want!r}")
     return faults
 
 
-IN_THE = r"^The |(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b"  # names that take an article after "In"
+IN_THE = r"^The |(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Netherlands)\b"  # names that take an article after "In"
 BASIS_WORDS = {"mandate": "Assigned", "activity": "Active", "both": "Active"}
 
 
@@ -16074,14 +16076,16 @@ STATE_INSTITUTE_CASES = ("Institute", "Form", "Reports to", "Board", "Partners",
 STATE_KEY_LABELS = ("Institute", "Form", "Reports to", "Board", "Partners", "Mandate", "Head")  # the head's rows in their order; unpublished facts share a last row
 
 
-def expected_state_gaps(institute: dict) -> list[str]:
-    """The facts on an institute that the data holds as not published, in the order a reader gets them (dataset.method/missing-values)."""
+def expected_state_gaps(institute: dict, record: dict) -> list[str]:
+    """The facts on an institute that the data holds as not published, in the order a reader gets them (dataset.method/missing-values).
+    Partners are none of them where the page lists the counterparts of its agreements."""
+    listed = record["status"] == "established" and institute.get("agreements")
     placed = (institute.get("placement") or {}).get("host_type")
     unknown = {
         "Form": institute.get("legal_form") in (None, "unknown") and placed in (None, "unknown") and not institute.get("legal_basis"),
         "Head": institute["head"]["state"] == "not_published",
         "Reports to": institute["reports_to"]["state"] == "not_published",
-        "Partners": institute["national_partners"]["state"] == "not_published",
+        "Partners": institute["national_partners"]["state"] == "not_published" and not listed,
         "Mandate": not institute.get("mandate"),
         "Annual budget": not institute["display"].get("budget"),
         "Staff": not institute["display"].get("staff"),
@@ -16216,7 +16220,7 @@ def state_key_faults(soup, record: dict, institute: dict | None, leadership: dic
             errors.append(f"the status cites {sorted(cited)}, not the sources of its date and its act")
     if institute is None:
         return errors + (["key facts without an institute"] if rows else [])
-    planned, gaps, expected = record["status"] != "established", expected_state_gaps(institute), leadership[institute["id"]]
+    planned, gaps, expected = record["status"] != "established", expected_state_gaps(institute, record), leadership[institute["id"]]
     present = {"Institute", *(label for label, field in (("Mandate", "mandate"), ("Board", "board")) if institute.get(field)), *([] if "Form" in gaps else ["Form"])}
     present |= {label for label in ("Reports to", "Head") if institute[{"Reports to": "reports_to", "Head": "head"}[label]]["state"] == "stated"}
     if planned and "Partners" in expected and institute["national_partners"]["state"] == "stated":
@@ -16345,17 +16349,17 @@ def body_groups_expected(record: dict) -> tuple[list[tuple[str, list[dict]]], di
     from summaries import finding_lead
 
     closest, reason, migrated = record.get("closest_body"), (record.get("check") or {}).get("why_none"), "claims" in record
-    others = [b for b in record.get("related_bodies", []) if not closest or (b["id"] != closest.get("body_id") if migrated
-              else b["name"] != closest["name"] and not b["name"].startswith(closest["name"] + " ("))]
+    others = [b for b in record.get("related_bodies", []) if not closest or b["id"] != closest.get("body_id") and (
+              migrated or b["name"] != closest["name"] and not b["name"].startswith(closest["name"] + " ("))]
     lead = finding_lead(record) if migrated and closest and not reason else None  # a written reason stands in the finding's place
     # The table of who does what has said a body's name and the sentence of its row; only what it does not say stands here (owner, 22 Dec 2026).
     entries = table_entries(record)
     in_table, with_sentence = {b.get("body_id") for b in entries}, {b.get("body_id") for b in entries if b.get("claim_id") or b.get("note")}
     told = {c.get("body_id") for c in record.get("claims", []) if c["kind"] == "function" and c is not lead and not told_in_table(record, c)}
     authorities = sorted((b for b in others if b["kind"] == "ai_act_authority"), key=authority_key)
-    rest = [b for b in others if b["kind"] != "ai_act_authority" and (b["id"] not in in_table or b["id"] in told or not migrated and b.get("role") and b["id"] not in with_sentence)]
+    rest = [b for b in others if b["kind"] != "ai_act_authority" and (b["id"] not in in_table or b["id"] in told or b.get("role") and b["id"] not in with_sentence)]
     groups = [("closest", [closest])] if closest else []
-    groups += [("authorities", [b for b in authorities if (b["id"] in told if migrated else b.get("role"))])] if authorities else []
+    groups += [("authorities", [b for b in authorities if b["id"] in told or b.get("role")])] if authorities else []
     return groups + ([("other", rest)] if rest else []), lead
 
 
@@ -16429,15 +16433,14 @@ def state_body_faults(soup, record: dict, data: dict, tested: Counter) -> list[s
 
 
 def closest_body_faults(soup, group, closest: dict, said: bool, dataset: dict, tested: Counter) -> list[str]:
-    """Why the closest body is no institute, from its recorded gap; and its sources beside its name where the finding gives that."""
+    """Why the closest body is no institute, with the sources of its recorded gap; and its own sources beside its name where the finding gives that."""
     errors, reason = [], group.select_one(":scope > .closest-reason")
     if bool(reason) != bool(closest.get("gap")):
         errors.append("the closest body's reason does not follow its recorded gap")
     elif reason:
         tested["reason"] += 1
-        says = CLOSEST_GAPS[closest["gap"], closest.get("stage") in ("planned", "proposed")]
-        if says not in plain_text(reason):
-            errors.append(f"the closest body's reason does not say {says!r}")
+        if plain_text(reason) != CLOSEST_REASON:
+            errors.append(f"the closest body's reason does not say {CLOSEST_REASON!r}")
         if {a["data-source-id"] for a in reason.select("a.cn")} != set(citation_fields(closest, ["gap"])):
             errors.append("the closest body's reason does not cite the sources of its gap")
     if said:
@@ -16473,11 +16476,13 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
             extra.decompose()
         texts.append(straight(" ".join(det.get_text().split())))
     stage = CLOSEST_STAGES.get(body.get("stage")) if key == "closest" and not said else None
-    stage_line = [f"It is {stage}; we found nothing showing that it has been set up."] if stage else []
+    stage_line = [f"{stage.capitalize()}. We found no sign that the plan has been carried out."] if stage else []
     tested["stage"] += bool(stage)
     if migrated:
         own = [c for c in record["claims"] if c["kind"] == "function" and c.get("body_id") == body_id and c is not lead and not told_in_table(record, c)]
         roles = [straight(" ".join(page_currency(c["text"]).split())) for c in own]
+        if not own and key != "closest" and body.get("role"):  # without a claim, the record's own line on it
+            roles = [straight(" ".join(page_currency(body["role"]).split()))]
         due = stage_line + roles if body.get("active_in") else roles + stage_line
         if [n["data-claim-id"] for n in li.select(".claim")] != [c["id"] for c in own]:
             errors.append(f"{want!r}: its claims are out of the data's order")
@@ -16497,10 +16502,8 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
     return errors
 
 
-CLOSEST_GAPS = {  # by gap, and whether the body is still planned or proposed
-    ("designation", False): "Published sources describe qualifying work, but we found no government text that designates it or gives it the task",
-    ("designation", True): "Published sources describe planned testing work, but we found no government text that designates the body or gives it the task",
-    **{("remit", ahead): "A government text names it but gives it no qualifying role" for ahead in (False, True)}}
+CLOSEST_REASON = ("We found no adopted government text that names it the country's AI safety or security institute or gives it the task of "
+                  "testing advanced AI models for their risks, so it is not counted as an institute.")
 
 
 STATE_CASES = (*STATE_RECORD_CASES, *STATE_INSTITUTE_CASES, *STATE_BODY_CASES, *STATE_QUOTE_CASES, *STATE_FUNDING_CASES, *STATE_NAME_CASES)
@@ -16522,8 +16525,8 @@ def check_note_faults(soup, record: dict, tested: Counter) -> list[str]:
         errors.append(f"How we checked: {fault}")
     if any(text.startswith("Next check") for text in shown):
         errors.append("How we checked: the next check is never said to the reader")
-    # Notes written for the reader before the claims carry their sources; generated ones have none to carry.
-    due = set() if "claims" in record or own_line else set(citation_fields(record, ["notes"]))
+    # Notes written for the reader carry their sources; generated ones have none to carry.
+    due = set() if own_line else set(citation_fields(record, ["notes"]))
     if {a["data-source-id"] for a in blocks[0].select("a.cn")} != due or blocks[0].select("details"):
         errors.append("How we checked has a fold, or not the sources of its notes")
     if re.search(r"\b(?:were|was) read\b|\d{4}-\d{2}-\d{2}-[a-z]", blocks[0].get_text(" "), re.I):
