@@ -10777,7 +10777,7 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
     return errors
 
 
-RANGE_EXCEPTION = "except the typical ranges in the counts row"  # full rules
+RANGE_EXCEPTION = "except the typical ranges"  # full rules
 READER_RANGE_EXCEPTION = "except the typical ranges"  # reader summaries: readers never see "counts row"
 
 
