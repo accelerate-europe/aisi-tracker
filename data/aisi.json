@@ -15730,7 +15730,7 @@
       "id": "TR",
       "name": "Turkey",
       "kind": "state",
-      "summary": "No qualifying institute or commitment identified. Action 16 of the 2026-2030 plan strengthens TÜBİTAK BİLGEM AI Institute capacity for AI safety and performance evaluation and says that high-impact systems will be assessed before deployment and at major updates.",
+      "summary": "No qualifying institute or commitment identified. Action 16 of the 2026-2030 plan says that the capacity of the TÜBİTAK BİLGEM AI Institute for AI safety and performance evaluation will be strengthened and that high-impact systems will be assessed before deployment and at major updates.",
       "related_bodies": [
         {
           "name": "TÜBİTAK BİLGEM Artificial Intelligence Institute",
@@ -15935,7 +15935,7 @@
         "tr-r6-yze-en",
         "tr-r6-parliament-inquiry"
       ],
-      "notes": "Actions 4 and 16 were re-read in the ministry plan's Alomaliye-hosted copy, at PDF pages 25 and 35 (printed pages 16 and 26). Action 16 strengthens safety-evaluation capacity within TÜBİTAK BİLGEM AI Institute, covering test methods, tools and guides for security, performance, robustness, bias, explainability, data protection and cyber resistance. It says separately that high-impact systems will be assessed against these criteria before deployment and at major updates, without naming the assessor in that sentence. Action 4 defines high-impact systems through sensitive uses such as health, education, employment, credit, biometrics and policing. This supports deployment assurance but does not resolve a national remit to evaluate general-purpose or frontier models for capabilities or behaviour risks. The institute's English website describes core technology development and links between research and industry. The March 2026 parliamentary inquiry report recommends a broad AI governance authority (19), independent audits (42) and pre-use tests of models and systems for national-security risks, especially in critical infrastructure (47). Recommendation 47 includes misuse scenarios and cyber vulnerabilities, but names no institute. The final audit reviewed all 100 recommendations, at printed pages 768–783, and found no proposal for a qualifying institute to evaluate advanced models. The formation account at printed pages 24 and 26 attributes creation and member selection to Parliament. The background chapters were not read in full. Turkish and English searches did not identify a later qualifying designation. A fresh request for the ministry-hosted plan returned Request Rejected, and one attempt to retrieve a text copy failed. The previously preserved official PDF remains a separate historical retrieval; the substantive third-party copy was used and did not compare its bytes with the official snapshot. The earlier review of the summit announcement, Gazette circular metadata and CMS explanation remains part of the source history; those records do not resolve the technical remit.",
+      "notes": "Actions 4 and 16 were re-read in the ministry plan's Alomaliye-hosted copy, at PDF pages 25 and 35 (printed pages 16 and 26). Action 16 says that safety-evaluation capacity within TÜBİTAK BİLGEM AI Institute will be strengthened, covering test methods, tools and guides for security, performance, robustness, bias, explainability, data protection and cyber resistance. It says separately that high-impact systems will be assessed against these criteria before deployment and at major updates, without naming the assessor in that sentence. Action 4 defines high-impact systems through sensitive uses such as health, education, employment, credit, biometrics and policing. This supports deployment assurance but does not resolve a national remit to evaluate general-purpose or frontier models for capabilities or behaviour risks. The institute's English website describes core technology development and links between research and industry. The March 2026 parliamentary inquiry report recommends a broad AI governance authority (19), independent audits (42) and pre-use tests of models and systems for national-security risks, especially in critical infrastructure (47). Recommendation 47 includes misuse scenarios and cyber vulnerabilities, but names no institute. The final audit reviewed all 100 recommendations, at printed pages 768–783, and found no proposal for a qualifying institute to evaluate advanced models. The formation account at printed pages 24 and 26 attributes creation and member selection to Parliament. The background chapters were not read in full. Turkish and English searches did not identify a later qualifying designation. A fresh request for the ministry-hosted plan returned Request Rejected, and one attempt to retrieve a text copy failed. The previously preserved official PDF remains a separate historical retrieval; the substantive third-party copy was used and did not compare its bytes with the official snapshot. The earlier review of the summit announcement, Gazette circular metadata and CMS explanation remains part of the source history; those records do not resolve the technical remit.",
       "status_confidence": "medium",
       "region": {
         "id": "142",
@@ -16847,6 +16847,7 @@
         "br-mre-paris-2025",
         "br-itsrio-aiso",
         "lac-eaforum-map",
+        "br-planalto-ai-infrastructure-2026-08",
         "br-mobiletime-2026-08",
         "br-r6-pbia-english",
         "br-r6-executive-bill",
@@ -16860,12 +16861,13 @@
       "related_bodies": [
         {
           "name": "Centro Nacional de Transparência Algorítmica e IA Confiável (PBIA action 51)",
-          "role": "Its remit covers research and studies on AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit and evaluate. It is a national research centre provided for in PBIA action 51, with R$ 40 million for 2024-2028. Whether this covers evaluation of advanced models remains unresolved. Mobile Time reported on 20 August 2026 that the government had undertaken to create the centre at the Federal University of Minas Gerais, to carry out audits, assess risks and develop ways of evaluating AI models; no official text was found.",
+          "role": "Its remit covers research and studies on AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit and evaluate. It is a national research centre provided for in PBIA action 51, with R$ 40 million for 2024-2028. Whether this covers evaluation of advanced models remains unresolved. The Presidency announced on 20 August 2026 that the centre is to be set up by the applied AI research centre of the Federal University of Minas Gerais. It is to develop research, methods and tools for transparency, explainability, auditability, safety, risk assessment and bias mitigation; supervision and sanctions stay with the authorities responsible by law. Mobile Time reported the same day that it is also to carry out audits and develop methods for evaluating the quality and transparency of AI models. We found no act creating it.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
             "br-pbia",
             "br-r6-pbia-english",
+            "br-planalto-ai-infrastructure-2026-08",
             "br-mobiletime-2026-08"
           ],
           "id": "related_bodies-9ffbae0187445e839c78b8fc10185ad6"
@@ -16899,10 +16901,10 @@
           "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
         }
       ],
-      "notes": "PBIA action 51 was read in Portuguese and in the official English version. Both describe research on risks, safety, transparency and reliability, and name easier auditing and evaluation of systems among its expected impacts. This is a government centre commitment, but it does not settle the criterion of evaluating advanced models. The full CEBRI and ITS Rio AISO report describes an exploratory design to stimulate debate; no government appointment or adoption was found. The rapporteur of PL 2338/2023 has presented a text, and the Chamber put the vote off to February 2027. The government's separate PL 6237/2025, submitted on 8 December 2025 and joined to that bill by order of 19 March 2026, was also read: it would provide for regulatory coordination, ANPD and sectoral-authority duties, and advisory committees. Article 8(X) concerns compliance audits, while article 8(XVIII) would let sectoral authorities and ANPD designate marketed general-purpose models and applications as materially relevant. Article 3(I) would permit support for infrastructure to assess model and application safety. These regulatory and enabling powers do not themselves designate a national institute to evaluate advanced models. ANPD's 19 August 2026 sandbox methodology describes testing transparency, explainability and personal-data protection in participant solutions. Mobile Time reported on 20 August 2026 that the government had undertaken to create the centre at the Federal University of Minas Gerais, to carry out audits, assess risks and develop ways of evaluating AI models; no official text was found.\n\nOn 4 November 2026 the Chamber of Deputies' news agency reported a committee hearing on a deputy's bill, PL 5960/2025, which would create Insoed, a network of public and private laboratories to test, certify and create technical standards for AI and digital infrastructure. It is a parliamentary bill, not the government's own proposal.",
+      "notes": "PBIA action 51 was read in Portuguese and in the official English version. Both describe research on risks, safety, transparency and reliability, and name easier auditing and evaluation of systems among its expected impacts. This is a government centre commitment, but it does not settle the criterion of evaluating advanced models. The full CEBRI and ITS Rio AISO report describes an exploratory design to stimulate debate; no government appointment or adoption was found. The rapporteur of PL 2338/2023 has presented a text, and the Chamber put the vote off to February 2027. The government's separate PL 6237/2025, submitted on 8 December 2025 and joined to that bill by order of 19 March 2026, was also read: it would provide for regulatory coordination, ANPD and sectoral-authority duties, and advisory committees. Article 8(X) concerns compliance audits, while article 8(XVIII) would let sectoral authorities and ANPD designate marketed general-purpose models and applications as materially relevant. Article 3(I) would permit support for infrastructure to assess model and application safety. These regulatory and enabling powers do not themselves designate a national institute to evaluate advanced models. ANPD's 19 August 2026 sandbox methodology describes testing transparency, explainability and personal-data protection in participant solutions. The Presidency announced on 20 August 2026 that the centre is to be set up by the applied AI research centre of the Federal University of Minas Gerais. It is to develop research, methods and tools for transparency, explainability, auditability, safety, risk assessment and bias mitigation; supervision and sanctions stay with the authorities responsible by law. Mobile Time reported the same day that it is also to carry out audits and develop methods for evaluating the quality and transparency of AI models. We found no act creating it.\n\nOn 4 November 2026 the Chamber of Deputies' news agency reported a committee hearing on a deputy's bill, PL 5960/2025, which would create Insoed, a network of public and private laboratories to test, certify and create technical standards for AI and digital infrastructure. It is a parliamentary bill, not the government's own proposal.",
       "next_check": {
         "date": "2027-01-15",
-        "reason": "Retrieve an accessible primary act for the reported undertaking to create the PBIA centre and clarify duties concerning advanced models; check PL 2338/2023 and government bill 6237/2025 for later institutional acts."
+        "reason": "Look for the act creating the PBIA centre that the Presidency announced on 20 August 2026 and clarify duties concerning advanced models; check PL 2338/2023 and government bill 6237/2025 for later institutional acts."
       },
       "status_confidence": "medium",
       "region": {
@@ -34298,7 +34300,7 @@
             "start": "2027-01-01",
             "end": "2027-12-31"
           },
-          "notes": "The cut from the draft follows the Budget Committee's recommendation of 12 November 2026 (printed paper 21/9061 of 20 November 2026, p. 325). The government's written answer of 5 October 2026 names this title as the institute's 2027 funding source; there and in its answer of 19 October 2026 the government says budget questions are still under discussion within government. The title had EUR 89m in 2026.",
+          "notes": "The cut from the draft follows the Budget Committee's recommendation of 12 November 2026 (printed paper 21/9061 of 20 November 2026, p. 325). The government's written answer of 5 October 2026 names this title as the institute's 2027 funding source. There and in its answer of 19 October 2026, both given before the budget was adopted, the government said that budget questions about the institute were still under discussion within government. The title had EUR 89m in 2026.",
           "coverage": "not_institute_specific",
           "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
         }
@@ -39441,7 +39443,7 @@
           "id": "staff-e6a1c96602e6553b83decec5ffc934ba"
         }
       ],
-      "staffing_profile": "A Cabinet Office draft envisages 13 secondments from ministries, at assistant-director or unit-chief level, for around 1-2 years; the number is still being arranged. A governing-party (LDP) recommendation asks that the institute be allowed to pay above civil-service scales.",
+      "staffing_profile": "A Cabinet Office draft of 7 April 2026 envisaged 13 secondments from ministries, at assistant-director or unit-chief level, for around 1-2 years; the number was then being arranged. A governing-party (LDP) recommendation asks that the institute be allowed to pay above civil-service scales.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -49679,6 +49681,13 @@
                 "id": "staff-917e35062a56588f89df273ad7c59a43"
               },
               "as_of"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "staffing_profile"
             ]
           ],
           "accessed": "2026-10-17"
@@ -74544,6 +74553,20 @@
               },
               "closest_body",
               "gap"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-12-14"
@@ -148145,6 +148168,17 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-12-22"
@@ -148390,6 +148424,102 @@
         "retrieved": "2026-12-22T06:26:32Z",
         "sha256": "9d74350605fc9d759f0b5cc71cbd3f046adf0acb7c0a98550a721acb3aef2d6f",
         "text_sha256": "7a820d64c29e8f62e7fbadcad4e8c3159539f866205f63ea22edd63a6cdab2ef",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-planalto-ai-infrastructure-2026-08",
+      "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/08/brasil-avanca-em-infraestrutura-propria-para-inteligencia-artificial-com-supercomputacao-e-nuvem-brasileira",
+      "title": "Brasil avança em infraestrutura própria para inteligência artificial com supercomputação e nuvem brasileira",
+      "publisher": "Presidência da República",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-08-20",
+      "title_en": "Brazil advances its own infrastructure for artificial intelligence with supercomputing and a Brazilian cloud",
+      "accessed": "2026-12-23",
+      "access_note": "The page says that it was updated on 26 October 2026.",
+      "excerpts": [
+        {
+          "text": "Outra entrega será o Centro Nacional de Transparência Algorítmica e IA Confiável, a ser implantado pelo Centro de Pesquisa Aplicada em Inteligência Artificial da Universidade Federal de Minas Gerais (UFMG).",
+          "gloss": "Another deliverable will be the National Centre for Algorithmic Transparency and Trustworthy AI, to be set up by the Applied Research Centre in Artificial Intelligence of the Federal University of Minas Gerais (UFMG).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9ffbae0187445e839c78b8fc10185ad6"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "o Centro desenvolverá pesquisas, metodologias e ferramentas de transparência, explicabilidade, auditabilidade, segurança, avaliação de riscos e mitigação de vieses",
+          "gloss": "the Centre will develop research, methods and tools for transparency, explainability, auditability, safety, risk assessment and bias mitigation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9ffbae0187445e839c78b8fc10185ad6"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "As competências de fiscalização e aplicação de sanções permanecem com as autoridades legalmente responsáveis.",
+          "gloss": "The powers of supervision and of applying sanctions remain with the legally responsible authorities.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9ffbae0187445e839c78b8fc10185ad6"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-23T07:55:08Z",
+        "sha256": "f13ad9a411604d248256b34bc0ecbd83d1df140ef1e4492556622566a96ac05c",
+        "text_sha256": "660f898e931dbc70399c31dfa7b874e74d80870d156f676fd25cb971cbf54f4c",
         "text_scheme": 1
       }
     }
@@ -149048,18 +149178,18 @@
         "France: adds \"Evaluating AI-enabled CBRNE misuse: evidence from biology and chemistry\", published on 11 December 2026. The institute's notes no longer say that this report was not published, and count six reports published on 7 December (was five).",
         "South Korea: adds AI Safety Forecast Report No. 6, published on 10 December 2026. The figures of 249 keywords and 970 connections are now attributed to the issue announced in August 2025 (was: the report in general).",
         "South Korea, national partners: the National AI Strategy Committee has its current name (was National AI Committee).",
-        "Japan: the institute's host, IPA, has its new English name, Innovation Platform Agency (was Information-technology Promotion Agency), also in the list of abbreviations. The 13 secondments from ministries are described as a Cabinet Office draft whose number is still being arranged (was: a government plan), at assistant-director or unit-chief level.",
+        "Japan: the institute's host, IPA, has its new English name, Innovation Platform Agency (was Information-technology Promotion Agency), also in the list of abbreviations. The 13 secondments from ministries are described as a Cabinet Office draft of April 2026 whose number was then being arranged (was: a government plan), at assistant-director or unit-chief level.",
         "EU AI Office: the incident reporting example says that the Office is to receive serious-incident reports from providers of general-purpose AI models with systemic risk (was: that information about serious incidents is to be reported to it). The example on harmful manipulation no longer says that contractors ran all 19 evaluations; one was by an individual researcher.",
-        "United Kingdom, standards and guidance: the example is the first versions of three technical best practices, published on 10 December 2026 (was that the institute is to publish details of new international standards before the next G20 meeting).",
+        "United Kingdom, standards and guidance: the example is the first versions of three technical best practices, published on 10 December 2026 (was that the institute is to publish details of new international standards before the next G20 meeting). The function is now marked as active only (was assigned and active).",
         "United Kingdom and Canada: the scope of the partnership renewed on 13 October 2026 lists what the announcement names, including societal resilience and technical standards, and no longer lists safeguards.",
         "Singapore: the memorandum with South Korea's institute no longer carries the remark that no Singapore source mentions it, and says that, according to the Korean institute, the two disclose it jointly. The training example says that the workshops and red teaming challenges are with partners in ASEAN and Asia-Pacific.",
-        "Brazil: the finding, notes and the data protection agency's role say that the rapporteur of the general AI bill, PL 2338/2023, has presented a text and that the Chamber put the vote off to February 2027 (was: awaiting a rapporteur opinion). The role adds that the agency, ANPD, enforces two 2026 decrees with rules on AI. Easier auditing of AI systems is given as an expected impact of the planned national centre (was part of its remit). The centre's entry gives Mobile Time's report of 20 August 2026 that the government had undertaken to create it at the Federal University of Minas Gerais; no official text was found.",
-        "Turkey: the finding, notes and the role of the TÜBİTAK BİLGEM institute say that, under the action plan, high-impact AI systems will be assessed before deployment and at major updates (was: that the plan requires them to be tested). The plan's sentence does not say by whom.",
+        "Brazil: the finding, notes and the data protection agency's role say that the rapporteur of the general AI bill, PL 2338/2023, has presented a text and that the Chamber put the vote off to February 2027 (was: awaiting a rapporteur opinion). The role adds that the agency, ANPD, enforces two 2026 decrees with rules on AI. Easier auditing of AI systems is given as an expected impact of the planned national centre (was part of its remit). The centre's entry gives the Presidency's announcement of 20 August 2026 that it is to be set up at the Federal University of Minas Gerais; we found no act creating it.",
+        "Turkey: the finding, notes and the role of the TÜBİTAK BİLGEM institute say that, under the action plan, its capacity for safety evaluation will be strengthened (was: is strengthened) and high-impact AI systems will be assessed before deployment and at major updates (was: that the plan requires them to be tested). The plan's sentence does not say by whom.",
         "Norway, Related funding: the 2026 amount is described as coming before the task the government proposed for 2027 (was \"before the proposed AI safety mandate\"), as parliament has since adopted the 2027 budget.",
         "Sources: corrected publishers for four sources (NIST; CIFAR; the UK Cabinet Office and Foreign, Commonwealth & Development Office; EA Forum) and corrected translations of quotes from two Norwegian sources and one Japanese source.",
         "Correction to 1.6.1: that entry said the quotations of the SGDSN's page on evaluating AI were still on the page. The SGDSN rewrote the page on 14 December 2026; the tracker cites the archived copy, and the source's access note now says so.",
-        "Downloads and API: no field definitions are added, removed or renamed.",
-        "1,445 sources (12 added, 1 removed) and 167 outputs."
+        "Downloads and API: no field definitions are added, removed or renamed. The UK claim claims-14075f6a73af47d9b7dccd2ff031a38e is replaced by claims-0cea10ad92d6576ab6dc00b40d4d4491.",
+        "1,446 sources (13 added, 1 removed) and 167 outputs."
       ]
     }
   ]
