@@ -3880,7 +3880,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var order = SOURCE_ORDERS[j.id] = SOURCE_ORDERS[j.id] || [], cite = citations(S, order, true);
     // A state's page answers "why none" with the record's written reason where it has one, cited to the sources it rests on (owner, 14 Dec 2026).
     var note = statusNote(j, cite); if (note) card.appendChild(note); // there is no Status row to hold it
-    if (j.check.why_none) { card.appendChild(el("p", "running-text why-none", prose(j.check.why_none))); citeTarget(card.lastElementChild).appendChild(cite(j.check.governance_source_ids));
+    if (j.check.why_none) { card.appendChild(el("p", "running-text why-none", prose(j.check.why_none))); citeTarget(card.lastElementChild).appendChild(cite(j.why_none_source_ids));
       // The reason has said what the development does: its quotation stands under it, without its sentence.
       (j.claims || []).filter(function (c) { return c.kind === "development" && !c.expired; }).forEach(function (c) { var held = el("div", "reason-quote"); held.dataset.claimId = c.id; held.appendChild(quoteDisclosure(c)); card.appendChild(held); });
     }

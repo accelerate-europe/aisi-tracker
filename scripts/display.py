@@ -1937,7 +1937,7 @@ def derive_display(published_data):
 # for what every body named in an institute's record loses (BODY_FIELDS) and "rows" for its generated rows. One rule: the
 # main page's data holds only what the main page draws, so the excerpt bindings into a field left out go with it, and so
 # does a source that then supports nothing the page shows. The state's own page has them all.
-PAGE_DATA_DROPPED = {"check": ("last_checked", "last_searched", "last_checked_basis", "method", "functions", "why_none", "governance_source_ids"), "sources": ("snapshot", "access_note"), "records": (),
+PAGE_DATA_DROPPED = {"check": ("last_checked", "last_searched", "last_checked_basis", "method", "functions", "why_none"), "sources": ("snapshot", "access_note"), "records": (),
                      "top": ("changelog",), "changelog": ("changes",),
                      "state_only": {"jurisdictions": ("claims", "function_coverage", "national_framework", "next_step", "notes", "related_bodies"),
                                     "institutes": ("ai_act_role", "ai_office_links", "board", "eu_position", "function_notes", "head", "mandate", "mandate_short", "publication_rule"),
@@ -1969,21 +1969,33 @@ def left_out_sources(record: dict, kept: dict) -> set[str]:
     return cited(record, fields) - cited(kept, [f for f in kept if f not in whole])
 
 
+def reason_sources(published: dict) -> dict[str, list[str]]:
+    """By state, the sources its written reason why no institute is recorded (check.why_none) rests on: those of its AI
+    governance, then every other source of the record with an excerpt that supports the reason."""
+    quoted = {(pointer, s["id"]) for s in published.get("sources", []) for e in s.get("excerpts", []) for pointer in e.get("supports", [])}
+    found = {}
+    for index, record in enumerate(published.get("jurisdictions", [])):
+        if "why_none" in record.get("check", {}):
+            governance = record["check"].get("governance_source_ids", [])
+            found[record["id"]] = [*governance, *(sid for sid in record["source_ids"] if sid not in governance and (f"/jurisdictions/{index}/check/why_none", sid) in quoted)]
+    return found
+
+
 def page_data(published: dict, build_mark: str | None = None, *, state_render: bool = False) -> str:
     """data/page.json, what the page script loads: aisi.json without the fields it never reads (the fields only the
     state pages draw, PAGE_DATA_DROPPED["state_only"], and the excerpt bindings into them, an excerpt left with none
     going too; state_render keeps them, for the build's state render, which scripts/prerender.py serves this in place
     of page.json; a state's or an
-    institute's research log in check, except last_checked, last_searched, last_checked_basis, method, functions and why_none with its governance_source_ids; a source's private-copy metadata,
+    institute's research log in check, except last_checked, last_searched, last_checked_basis, method, functions and why_none; a source's private-copy metadata,
     snapshot and access_note; the top-level changelog, which dataset.display.changelog repeats newest first, and each
     entry's changes there and in latest_change, as Version history shows the version, date and summary only),
     minified. The institutes' functions, claims and excerpt anchors stay for their quotes on open. Each jurisdiction gains
-    page_path, its page's relative address, and in the state render its claims with several sources gain own_source;
+    page_path, its page's relative address, one with a written reason why_none_source_ids (reason_sources), and in the state render its claims with several sources gain own_source;
     the file gains state_pages_listed and source_counts, the dataset's own totals, as sources holds only what the page cites. The build mark
     (content_mark of the file without it) is its last key. aisi.json stays the public download; the page fetches
     this file by a URL carrying the same mark."""
     page = {k: v for k, v in published.items() if k not in PAGE_DATA_DROPPED["top"]}
-    keep = PAGE_DATA_DROPPED["check"]
+    keep, reasons = PAGE_DATA_DROPPED["check"], reason_sources(published)
 
     def entry(change: dict | None) -> dict | None:
         return change and {k: v for k, v in change.items() if k not in PAGE_DATA_DROPPED["changelog"]}
@@ -2020,8 +2032,7 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
             # the source of a claim's own quote, which the page puts before the AI Act's (claim_checks.check_clause_quotes)
             kept["claims"] = [c | {"own_source": c["source_ids"][0]} if len(c["source_ids"]) > 1 else c for c in record["claims"]]
         if "check" in record:
-            # governance_source_ids only beside why_none, the reason the page cites to them
-            kept["check"] = {k: record["check"][k] for k in keep if k in record["check"] and (k != "governance_source_ids" or "why_none" in record["check"])}
+            kept["check"] = {k: record["check"][k] for k in keep if k in record["check"]}
         if state_only and (gone := left_out_sources(record, kept)):
             stay = lambda ids: [sid for sid in ids if sid not in gone]  # noqa: E731
             kept |= {"source_ids": stay(kept["source_ids"])} if "source_ids" in kept else {}
@@ -2047,6 +2058,7 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
         by = [e["by"] for e in j.get("timeline", []) if e["date"] == j.get("status_since") and e.get("instrument") == "advisory_report" and e.get("by")]
         return {"advised_by": by[0]} if by else {}
     page["jurisdictions"] = [shown(j, "jurisdictions") | {"page_path": state_page(j["id"])} | status_step(j) | advised_by(j)
+                             | ({"why_none_source_ids": reasons[j["id"]]} if j["id"] in reasons else {})
                              for j in published["jurisdictions"]]
     page["source_counts"] = {"all": len(published["sources"]), "primary": sum(s.get("type") == "primary" for s in published["sources"])}
     page["state_pages_listed"] = state_pages_listed()  # whether the page links to the state pages; their own palette needs page_path either way

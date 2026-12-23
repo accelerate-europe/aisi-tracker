@@ -16627,6 +16627,9 @@ def check_state_records(dist: Path, data: dict) -> list[str]:
 def check_state_pages(dist: Path, data: dict) -> list[str]:
     """Every published jurisdiction has a complete, linked static page, within its byte budget."""
     dist = dist.resolve()
+    # What the written reason of a state rests on: its governance sources and every excerpt bound to the reason itself.
+    reasons = {j["id"]: set(j["check"].get("governance_source_ids", [])) | {s["id"] for s in data["sources"] for e in s.get("excerpts", []) if f"/jurisdictions/{i}/check/why_none" in e.get("supports", [])}
+               for i, j in enumerate(data["jurisdictions"]) if j["check"].get("why_none")}
     def wordmark_shape(node):
         return node.name, dict(node.attrs), node.get_text(), [(c.name, dict(c.attrs), c.get_text()) for c in node.find_all(True)]
     expected = {state_page(j["id"]): j for j in data["jurisdictions"]}
@@ -16769,6 +16772,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
                 problem("a None identified page needs its No institute section")
             elif reason and (given is None or " ".join(given.get_text().split()) != " ".join(page_currency(reason).split()) or why.select_one(".why-fallback, .state-done, .closest")):
                 problem("No institute must give the record's written reason (check.why_none), alone")
+            elif reason and {a["data-source-id"] for a in why.select("p.why-none a.cn")} != reasons[record["id"]]:
+                problem("the written reason does not cite exactly the sources it rests on")
             elif not reason and (given is not None or bool(why.select_one(".closest")) == bool(why.select_one("p.why-fallback"))):
                 problem("No institute must answer with the closest body or the generated sentence, not both and not neither")
             elif not reason and bool(record.get("closest_body")) != bool(why.select_one(".closest")):

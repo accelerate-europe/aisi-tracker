@@ -149,6 +149,10 @@ def test_a_none_identified_page_answers_why(built_state, answer, passes):
     if answer and "why-none" in answer:
         data["jurisdictions"][0]["check"]["why_none"] = "A written reason."
         assert not any("No institute must" in e or "No institute section" in e for e in check_page.check_state_pages(dist, data))
+        uncited = "the written reason does not cite exactly the sources it rests on"
+        assert not any(uncited in e for e in check_page.check_state_pages(dist, data))
+        data["sources"].append({"id": "act", "excerpts": [{"text": "The act.", "supports": ["/jurisdictions/0/check/why_none"]}]})
+        assert any(uncited in e for e in check_page.check_state_pages(dist, data))
 
 
 def test_the_status_line_defines_its_word_and_says_since_where_the_status_is_under_way(built_state):
