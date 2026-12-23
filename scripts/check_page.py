@@ -16485,8 +16485,9 @@ def body_item_faults(li, body: dict, record: dict, lead: dict | None, key: str, 
     if migrated:
         own = [c for c in record["claims"] if c["kind"] == "function" and c.get("body_id") == body_id and c is not lead and not told_in_table(record, c)]
         roles = [straight(" ".join(page_currency(c["text"]).split())) for c in own]
-        if not own and key != "closest" and body.get("role"):  # without a claim, the record's own line on it
-            roles = [straight(" ".join(page_currency(body["role"]).split()))]
+        line = body.get("note" if key == "closest" else "role") or ""
+        if not own and not (key == "closest" and said) and line not in ("", f"{body['name']}."):  # without a claim, the record's own line on it
+            roles = [straight(" ".join(page_currency(line).split()))]
         due = stage_line + roles if body.get("active_in") else roles + stage_line
         if [n["data-claim-id"] for n in li.select(".claim")] != [c["id"] for c in own]:
             errors.append(f"{want!r}: its claims are out of the data's order")

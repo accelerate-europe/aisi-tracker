@@ -3350,7 +3350,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var groups = [], closest = j.closest_body, all = j.related_bodies || [];
     var migrated = "claims" in j, repeated = closestBodyInSummary(j);
     function item(name, original, details, ids, bodyId) {
-      var omitName = repeated && bodyId === closest.body_id, li = omitName ? el("li") : bodyItem(name, original, migrated && (closest && bodyId === closest.body_id || bodyClaims(j, bodyId).length) ? [] : details, ids, cite, (all.find(function (b) { return b.id === bodyId; }) || {}).website);
+      var omitName = repeated && bodyId === closest.body_id, li = omitName ? el("li") : bodyItem(name, original, !migrated ? details : bodyClaims(j, bodyId).length ? [] : details.slice(0, 1), ids, cite, (all.find(function (b) { return b.id === bodyId; }) || {}).website);
       if (migrated) {
         li.dataset.bodyId = bodyId || "";
         var activity = closest && bodyId === closest.body_id ? activityLineNode(j, null, m, cite) : null;
@@ -3926,7 +3926,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Each section has one name: its heading, which its link in the section row repeats (owner, 15 Dec 2026, "links match headings"); where the heading is a sentence (noInstitute), this is its short form.
   var STATE_SECTIONS = { why: "No institute", does: "Functions", setup: "Timeline", steps: "Timeline", funding: "Resources", outputs: "Publications", framework: "EU framework", national: "National framework", partners: "Partners", news: "News", bodies: "Related bodies", coverage: "Who does AISI work", setups: "How other institutes are set up", sources: "Sources" };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute.
-  var STATE_WORDS = { allOutputs: "All {n} publications", functionsMethod: "The functions we track and how we searched", noInstitute: "{state} does not currently have an AI security institute", sourcesCited: "Sources cited", sourcesAll: "Sources", sourcesOnRecord: "Sources on record", earlierSteps: "Show earlier steps", otherFunding: "Earlier and other funding records", otherStaff: "Earlier and other staff records", counts: "What we count as an AI security institute", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", authoritiesProposed: "Proposed to enforce the EU AI Act; that role alone would not count as an AI security institute.", authorityDetails: "More about these authorities", access_none: "We found no privileged model access.", note: "Note on this record", read: "Checked: ", member: " is a member of the ", memberSince: " has been a member of the ", seeOutputs: "see Publications", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", notMember: " is not a member of the ",
+  var STATE_WORDS = { allOutputs: "All {n} publications", functionsMethod: "The functions we track and how we searched", noInstitute: "{state} does not currently have an AI security institute", sourcesCited: "Sources cited", sourcesAll: "Sources", sourcesOnRecord: "Sources on record", earlierSteps: "Show earlier steps", otherFunding: "Earlier and other funding records", otherStaff: "Earlier and other staff records", counts: "What we count as an AI security institute", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", authoritiesProposed: "Proposed to enforce the EU AI Act; that role alone would not count as an AI security institute.", authorityDetails: "More about these authorities", noPartners: "We found none named besides the body the institute reports to.", access_none: "We found no privileged model access.", note: "Note on this record", read: "Checked: ", member: " is a member of the ", memberSince: " has been a member of the ", seeOutputs: "see Publications", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", notMember: " is not a member of the ",
     none: "We found no law or government decision in {state} that gives a body the task of testing advanced AI models.", done: "What we did find:" };
   // After "What we did find:" an ordinary opening word loses its capital; a name keeps it.
   function lowerOpening(lead) {
@@ -4301,7 +4301,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (!agreed[key].length) delete agreed[key];
       });
       if (entries.length) nodes = nodes.concat(partnerGroup("domestic", entries, cite));
-      else if (own.state !== "not_applicable") nodes.push(el("h3", null, PARTNER_GROUPS.domestic), el("p", null, own.tail ? own.tail + "." : MISSING));
+      else if (own.state !== "not_applicable") nodes.push(el("h3", null, PARTNER_GROUPS.domestic), el("p", null, own.tail ? own.tail + "." : inst.reports_to.state === "stated" ? STATE_WORDS.noPartners : MISSING));
       if (entries.length && own.tail) nodes.push(el("p", "small running-text", own.tail + "."));
     }
     function group(key) {
