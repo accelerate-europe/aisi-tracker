@@ -248,7 +248,7 @@
       "INCIBE": "Spanish National Cybersecurity Institute",
       "INESIA": "National Institute for AI Evaluation and Security (France)",
       "INSAIT": "Institute for Computer Science, Artificial Intelligence and Technology (Bulgaria)",
-      "IPA": "Information-technology Promotion Agency (Japan)",
+      "IPA": "Innovation Platform Agency (Japan; formerly the Information-technology Promotion Agency)",
       "ISED": "Innovation, Science and Economic Development Canada",
       "J-AISI": "Japan AI Safety Institute",
       "KRiBSI": "Commission for the Development and Security of Artificial Intelligence (Poland)",
@@ -2730,11 +2730,11 @@
           "date": "2026-06-08",
           "event": "commitment",
           "instrument": "decision",
-          "description": "National Security Council decides to found an AI security institute to pool capacity for analysing advanced AI models and their risks.",
+          "description": "National Security Council decides to found an AI safety and security institute to pool capacity for analysing advanced AI models and their risks.",
           "source_ids": [
             "de-nsr-2026"
           ],
-          "short": "National Security Council decides to found an AI security institute."
+          "short": "National Security Council decides to found an AI safety and security institute."
         },
         {
           "id": "de-2",
@@ -10250,7 +10250,7 @@
           "tw-moi-pop-2025"
         ]
       },
-      "summary": "No qualifying institute identified. AIEC evaluates language models for trustworthiness and performance; NICS tests model safeguards and AI-agent security. Neither has been designated or tasked by the government to test models for their capabilities and risks.",
+      "summary": "No qualifying institute identified. The ministry launched AIEC in 2023 to evaluate AI products and language models; it tests trustworthiness, Chinese language skills and local knowledge. NICS has tested model safeguards and studies AI safety institutes abroad. We found no government text that names either as Taiwan's AI safety or security institute, or tasks it with testing models for risks such as misuse or loss of control.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -10410,7 +10410,8 @@
         "tw-r6-nics-agent-tests",
         "tw-aiec-service",
         "tw-moj-ai-basic-act-history-2026",
-        "tw-moj-ai-basic-act-2026"
+        "tw-moj-ai-basic-act-2026",
+        "tw-moda-report-legislature-2026-10"
       ],
       "notes": "Not a UN member; tracked as a territory. The AI Basic Act passed its third reading on 23 Dec 2025 and was promulgated on 14 Jan 2026, in force from that day. It requires the Ministry of Digital Affairs and other relevant agencies to provide or recommend evaluation and verification tools or methods, to help the authorities for each sector with applications found to be high-risk, which must carry clear notices or warnings. AIEC is tracked as a related body because product testing alone does not meet the definition.\n\nChinese and English government accounts confirm AIEC's language-model evaluations, including Taiwan's language, social context and values. A 2024 ministerial transcript also discusses evaluating frontier models and working with international safety institutes. Separately, the National Institute of Cyber Security published DeepSeek jailbreak tests in February 2025 and AI-agent security tests in May 2026. The AIEC criteria concern trustworthiness and performance; NICS tests protection against attacks. Neither these activities nor the ministerial discussion alone establishes designation under route (a) or an ongoing qualifying public assignment under route (b). AIEC's methods site lists accuracy, reliability, fairness, privacy and security as its main evaluation items; security there means protecting the system against attack and misuse.",
       "region": {
@@ -15729,11 +15730,11 @@
       "id": "TR",
       "name": "Turkey",
       "kind": "state",
-      "summary": "No qualifying institute or commitment identified. Action 16 of the 2026-2030 plan strengthens TÜBİTAK BİLGEM AI Institute capacity for AI safety and performance evaluation and requires high-impact systems to be tested before deployment and major updates.",
+      "summary": "No qualifying institute or commitment identified. Action 16 of the 2026-2030 plan strengthens TÜBİTAK BİLGEM AI Institute capacity for AI safety and performance evaluation and says that high-impact systems will be assessed before deployment and at major updates.",
       "related_bodies": [
         {
           "name": "TÜBİTAK BİLGEM Artificial Intelligence Institute",
-          "role": "Its tests cover security, performance, robustness, bias, explainability, data protection and cyber resistance. Pre-deployment and major-update testing applies to high-impact systems defined by sensitive uses. It is an existing public AI institute whose general AI safety-assessment capacity is strengthened by action 16. A national general-purpose/frontier capability or behaviour-risk evaluation remit remains unresolved.",
+          "role": "It is an existing public AI institute. Action 16 of the government's AI plan for 2026 to 2030 says that the capacity within it to evaluate the safety and security of AI will be strengthened, with test methods, tools and guides covering security, performance, robustness, bias, explainability, data protection and resistance to cyber threats. High-impact systems, defined by sensitive uses, are to be assessed against these criteria before they go live and at major updates; the passage does not say by whom.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -15934,7 +15935,7 @@
         "tr-r6-yze-en",
         "tr-r6-parliament-inquiry"
       ],
-      "notes": "Actions 4 and 16 were re-read in the ministry plan's Alomaliye-hosted copy, at PDF pages 25 and 35 (printed pages 16 and 26). Action 16 strengthens safety-evaluation capacity within TÜBİTAK BİLGEM AI Institute, covering test methods, tools and guides for security, performance, robustness, bias, explainability, data protection and cyber resistance. It separately requires high-impact systems to be evaluated against these criteria before deployment and major updates, without naming the evaluator in that sentence. Action 4 defines high-impact systems through sensitive uses such as health, education, employment, credit, biometrics and policing. This supports deployment assurance but does not resolve a national remit to evaluate general-purpose or frontier models for capabilities or behaviour risks. The institute's English website describes core technology development and links between research and industry. The March 2026 parliamentary inquiry report recommends a broad AI governance authority (19), independent audits (42) and pre-use tests of models and systems for national-security risks, especially in critical infrastructure (47). Recommendation 47 includes misuse scenarios and cyber vulnerabilities, but names no institute. The final audit reviewed all 100 recommendations, at printed pages 768–783, and found no proposal for a qualifying institute to evaluate advanced models. The formation account at printed pages 24 and 26 attributes creation and member selection to Parliament. The background chapters were not read in full. Turkish and English searches did not identify a later qualifying designation. A fresh request for the ministry-hosted plan returned Request Rejected, and one attempt to retrieve a text copy failed. The previously preserved official PDF remains a separate historical retrieval; the substantive third-party copy was used and did not compare its bytes with the official snapshot. The earlier review of the summit announcement, Gazette circular metadata and CMS explanation remains part of the source history; those records do not resolve the technical remit.",
+      "notes": "Actions 4 and 16 were re-read in the ministry plan's Alomaliye-hosted copy, at PDF pages 25 and 35 (printed pages 16 and 26). Action 16 strengthens safety-evaluation capacity within TÜBİTAK BİLGEM AI Institute, covering test methods, tools and guides for security, performance, robustness, bias, explainability, data protection and cyber resistance. It says separately that high-impact systems will be assessed against these criteria before deployment and at major updates, without naming the assessor in that sentence. Action 4 defines high-impact systems through sensitive uses such as health, education, employment, credit, biometrics and policing. This supports deployment assurance but does not resolve a national remit to evaluate general-purpose or frontier models for capabilities or behaviour risks. The institute's English website describes core technology development and links between research and industry. The March 2026 parliamentary inquiry report recommends a broad AI governance authority (19), independent audits (42) and pre-use tests of models and systems for national-security risks, especially in critical infrastructure (47). Recommendation 47 includes misuse scenarios and cyber vulnerabilities, but names no institute. The final audit reviewed all 100 recommendations, at printed pages 768–783, and found no proposal for a qualifying institute to evaluate advanced models. The formation account at printed pages 24 and 26 attributes creation and member selection to Parliament. The background chapters were not read in full. Turkish and English searches did not identify a later qualifying designation. A fresh request for the ministry-hosted plan returned Request Rejected, and one attempt to retrieve a text copy failed. The previously preserved official PDF remains a separate historical retrieval; the substantive third-party copy was used and did not compare its bytes with the official snapshot. The earlier review of the summit announcement, Gazette circular metadata and CMS explanation remains part of the source history; those records do not resolve the technical remit.",
       "status_confidence": "medium",
       "region": {
         "id": "142",
@@ -16719,7 +16720,7 @@
       "id": "BR",
       "name": "Brazil",
       "kind": "state",
-      "summary": "No qualifying institute or commitment identified. PBIA action 51 provides for a national centre researching AI risks, safety, transparency and reliability and supporting systems audits; its remit to evaluate advanced models remains unresolved. The separate CEBRI and ITS Rio AISO design is a non-governmental proposal, with no government adoption found. PL 2338/2023 still awaits a rapporteur opinion in the Chamber special committee.",
+      "summary": "No qualifying institute or commitment identified. PBIA action 51 provides for a national centre researching AI risks, safety, transparency and reliability and supporting systems audits; its remit to evaluate advanced models remains unresolved. The separate CEBRI and ITS Rio AISO design is a non-governmental proposal, with no government adoption found. The rapporteur of the general AI bill, PL 2338/2023, has presented a text, and the Chamber put the vote off to February 2027.",
       "check": {
         "last_checked": "2026-10-17",
         "method": "individual",
@@ -16853,7 +16854,8 @@
         "br-r6-executive-bill-record",
         "br-r6-anpd-sandbox",
         "br-camara-pl5960-2026",
-        "br-anpd-sandbox-concluded-2026"
+        "br-anpd-sandbox-concluded-2026",
+        "br-camara-vote-postponed-2026"
       ],
       "related_bodies": [
         {
@@ -16880,7 +16882,7 @@
         },
         {
           "name": "ANPD and the regulatory system discussed under PL 2338/2023",
-          "role": "ANPD handles data protection, and AI regulation is proposed. PL 2338/2023 awaits a rapporteur opinion. The government bill PL 6237/2025 joined to it proposes regulatory coordination and advisory committees. ANPD finished the tests of its first AI and data-protection sandbox, publishing the final monitoring report on 5 November 2026, and is preparing a second edition on the safe use of digital games by children and adolescents. No designation as a national institute to evaluate advanced models was established.",
+          "role": "ANPD handles data protection and enforces two 2026 decrees with rules on AI; a general AI law is proposed. The rapporteur of that bill, PL 2338/2023, has presented a text, and the Chamber of Deputies put the vote off to February 2027. The government bill PL 6237/2025 joined to it proposes regulatory coordination and advisory committees. ANPD finished the tests of its first AI and data-protection sandbox, publishing the final monitoring report on 5 November 2026, and is preparing a second edition on the safe use of digital games by children and adolescents. No designation as a national institute to evaluate advanced models was established.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -16888,12 +16890,15 @@
             "br-r6-executive-bill-record",
             "br-r6-executive-bill",
             "br-r6-anpd-sandbox",
-            "br-anpd-sandbox-concluded-2026"
+            "br-anpd-sandbox-concluded-2026",
+            "br-camara-vote-postponed-2026",
+            "br-decree-12880-2026",
+            "br-decree-12976-2026"
           ],
           "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
         }
       ],
-      "notes": "PBIA action 51 was read in Portuguese and in the official English version. Both describe research on risks, safety, transparency and reliability and support for systems audits and evaluation. This is a government centre commitment, but it does not settle the criterion of evaluating advanced models. The full CEBRI and ITS Rio AISO report describes an exploratory design to stimulate debate; no government appointment or adoption was found. The current Chamber record still shows PL 2338/2023 awaiting the special-committee rapporteur. The government's separate PL 6237/2025, submitted on 8 December 2025 and joined to that bill by order of 19 March 2026, was also read: it would provide for regulatory coordination, ANPD and sectoral-authority duties, and advisory committees. Article 8(X) concerns compliance audits, while article 8(XVIII) would let sectoral authorities and ANPD designate marketed general-purpose models and applications as materially relevant. Article 3(I) would permit support for infrastructure to assess model and application safety. These regulatory and enabling powers do not themselves designate a national institute to evaluate advanced models. ANPD's 19 August 2026 sandbox methodology describes testing transparency, explainability and personal-data protection in participant solutions. The reported August implementation of the PBIA centre remains unresolved because the Agência Gov source still returns an election-period unavailability notice, including through the single attempt to retrieve a text copy. The prior August implementation and Paris-summit sources remain cited for evidence history, not as new verification.\n\nOn 4 November 2026 the Chamber of Deputies' news agency reported a committee hearing on a deputy's bill, PL 5960/2025, which would create Insoed, a network of public and private laboratories to test, certify and create technical standards for AI and digital infrastructure. It is a parliamentary bill, not the government's own proposal.",
+      "notes": "PBIA action 51 was read in Portuguese and in the official English version. Both describe research on risks, safety, transparency and reliability and support for systems audits and evaluation. This is a government centre commitment, but it does not settle the criterion of evaluating advanced models. The full CEBRI and ITS Rio AISO report describes an exploratory design to stimulate debate; no government appointment or adoption was found. The rapporteur of PL 2338/2023 has presented a text, and the Chamber put the vote off to February 2027. The government's separate PL 6237/2025, submitted on 8 December 2025 and joined to that bill by order of 19 March 2026, was also read: it would provide for regulatory coordination, ANPD and sectoral-authority duties, and advisory committees. Article 8(X) concerns compliance audits, while article 8(XVIII) would let sectoral authorities and ANPD designate marketed general-purpose models and applications as materially relevant. Article 3(I) would permit support for infrastructure to assess model and application safety. These regulatory and enabling powers do not themselves designate a national institute to evaluate advanced models. ANPD's 19 August 2026 sandbox methodology describes testing transparency, explainability and personal-data protection in participant solutions. The reported August implementation of the PBIA centre remains unresolved because the Agência Gov source still returns an election-period unavailability notice, including through the single attempt to retrieve a text copy. The prior August implementation and Paris-summit sources remain cited for evidence history, not as new verification.\n\nOn 4 November 2026 the Chamber of Deputies' news agency reported a committee hearing on a deputy's bill, PL 5960/2025, which would create Insoed, a network of public and private laboratories to test, certify and create technical standards for AI and digital infrastructure. It is a parliamentary bill, not the government's own proposal.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Retrieve an accessible primary act for the reported PBIA centre launch and clarify duties concerning advanced models; check PL 2338/2023 and government bill 6237/2025 for later institutional acts."
@@ -31141,9 +31146,10 @@
           "counterparty": "Government of Canada, for the Canadian AI Safety Institute",
           "state": "announced",
           "date": "2026-10-13",
-          "scope": "Renewed partnership committing the institutes to cooperation on frontier AI risks, evaluations and safeguards, including information sharing and exploring staff exchanges and coordinated evaluations.",
+          "scope": "Renewed government partnership that recommits to cooperation between the two institutes; it covers information sharing on frontier AI risks and capabilities, evaluation practice, societal resilience and technical standards, and exploring staff exchanges and coordinated evaluations.",
           "source_ids": [
-            "gb-ca-renewal-2026"
+            "gb-ca-renewal-2026",
+            "r3-ca-uk-renewal-domestic"
           ],
           "participation": "named_implementer",
           "domestic_interagency": false,
@@ -33541,6 +33547,10 @@
           {
             "date": "2026-12-13",
             "scope": "The five documents of 7 December 2026 left for review are recorded as outputs: SGDSN published them among the evaluation reports of INESIA's day, and the institute's overview of that day cites each as a source of the evaluations it reports as INESIA's. Lineage checked: PANAME's arXiv paper of 4 December says only that INESIA supports the work, so credit begins on 7 December; the academic papers behind TrackLLM do not name the institute; no earlier version of the Capture The Flag report was found; the earlier master's report behind the refusal paper could not be read. The overview is a document of its own and is cited as context, not recorded as an output. Model access: no source says how the cyber report's OpenAI model without safeguards was obtained, so no access event; the notes say so. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the SGDSN's publications (newest 11 December), its press release of 7 December, the DGE's press releases (newest 14 December, none on the institute) and numerique.gouv.fr (newest 8 December). The CBRNE report of 11 December, 'Evaluating AI-enabled CBRNE misuse: evidence from biology and chemistry', is recorded as an output. No signed text of the cooperation with Mistral AI, no act appointing the director and no public release of the EVA tool were found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33847,6 +33857,28 @@
             "date": "2026-12-07"
           },
           "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "title": "Evaluating AI-enabled CBRNE misuse: evidence from biology and chemistry",
+          "date": "2026-12-11",
+          "type": "evaluation",
+          "source_ids": [
+            "fr-sgdsn-cbrne-evaluation-2026",
+            "fr-sgdsn-cbrne-evaluation-report-2026"
+          ],
+          "lineage": "cbrne-evaluation-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "SGDSN published the report on 11 December 2026 under the INESIA label; the report says its evaluation approach was developed within INESIA and names as contributors Inria and \"AIST\", which it does not spell out.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports tests of AI models for chemical and biological misuse: public knowledge benchmarks on 34 models and about 120 expert-designed questions put to 17 open-weight models in six languages, before and after safeguard removal.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-11"
+          },
+          "functions": [
+            "model_testing",
             "evaluation_methods"
           ]
         }
@@ -34241,28 +34273,30 @@
           "amount": 68473000,
           "currency": "EUR",
           "period": "2027 federal budget",
-          "description": "EUR 68.5m for the BMDS budget title \"Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz\" (2401 686 12) in the 2027 budget that the Bundestag passed on 27 November 2026 and that goes to the Bundesrat on 18 December 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
+          "description": "EUR 68.5m for the digital ministry's budget title \"Sovereign data infrastructure, data availability and artificial intelligence\" (2401 686 12) in the 2027 federal budget, passed by the Bundestag on 27 November 2026, not challenged by the Bundesrat on 18 December and promulgated on 21 December 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
           "source_ids": [
             "de-bt-9061-2026",
             "de-br-687-2026",
-            "de-br-kompakt-1071-haushalt-2027",
             "de-bt-wa-153-2026",
             "de-hib-653-2026",
             "de-bt-8727-2026",
-            "de-bmf-2027-draft-pr"
+            "de-bmf-2027-draft-pr",
+            "de-br-kompakt-1071-ergebnis",
+            "de-br-687-2026-beschluss",
+            "de-bgbl-2026-394"
           ],
           "confidence": "high",
-          "commitment": "proposed",
+          "commitment": "adopted",
           "funding_source": "national_government",
           "decision_date": "2026-11-27",
           "annual_amount": 68473000,
-          "annual_basis": "Amount for the whole budget title for 2027 as set by the Budget Committee and passed by the Bundestag; broader than the institute and not expenditure. The institute's share is not stated.",
+          "annual_basis": "Amount for the whole budget title for 2027 as set by the Budget Committee and adopted in the 2027 budget; broader than the institute and not expenditure. The institute's share is not stated.",
           "annual_basis_code": "other",
           "annual_period": {
             "start": "2027-01-01",
             "end": "2027-12-31"
           },
-          "notes": "The Budget Committee's recommendation (printed paper 21/9061 of 20 November 2026, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat must deal with the law by 18 December 2026 and has it on the agenda of its session that day, and its Finance Committee recommends letting it pass. The law is not adopted until the Bundesrat has dealt with it. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source and says organisational and budget questions that shape staffing are still being settled within government; its answer of 19 October 2026 leaves budget questions under discussion. The government draft, adopted by the cabinet on 6 July 2026, had EUR 81.2m for the title (2026: EUR 89m), as the Bundestag press service's summary of the draft gives it.",
+          "notes": "The cut from the draft follows the Budget Committee's recommendation of 12 November 2026 (printed paper 21/9061 of 20 November 2026, p. 325). The government's written answer of 5 October 2026 names this title as the institute's 2027 funding source; there and in its answer of 19 October 2026 the government says budget questions are still under discussion within government. The title had EUR 89m in 2026.",
           "coverage": "not_institute_specific",
           "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
         }
@@ -36551,7 +36585,7 @@
           "kind": "function",
           "code": "incident_response",
           "basis": "mandate",
-          "text": "Under the AI Act, relevant information about serious incidents is to be reported to it without undue delay.",
+          "text": "Is to receive serious-incident reports from providers of general-purpose AI models with systemic risk (AI Act, Art. 55).",
           "source_ids": [
             "r5-eu-ai-act-article74"
           ]
@@ -38826,7 +38860,7 @@
           "counterparty": "UK Government, for the UK AI Security Institute",
           "state": "announced",
           "date": "2026-10-13",
-          "scope": "Renewed partnership committing the institutes to cooperation on frontier AI risks, evaluations and safeguards, including information sharing and exploring staff exchanges and coordinated evaluations.",
+          "scope": "Renewed government partnership that recommits to cooperation between the two institutes; it covers information sharing on frontier AI risks and capabilities, evaluation practice, societal resilience and technical standards, and exploring staff exchanges and coordinated evaluations.",
           "source_ids": [
             "r3-ca-uk-renewal-domestic",
             "gb-ca-renewal-2026"
@@ -39296,7 +39330,7 @@
       "acronym": "J-AISI",
       "short_name": "J-AISI",
       "jurisdiction_id": "JP",
-      "host": "Information-technology Promotion Agency (IPA)",
+      "host": "Innovation Platform Agency (IPA)",
       "legal_form": "unit_in_existing_body",
       "mandate": "Studies AI safety evaluation methods and standards and cooperates internationally.",
       "website": "https://aisi.go.jp/",
@@ -39389,7 +39423,7 @@
           "id": "staff-e6a1c96602e6553b83decec5ffc934ba"
         }
       ],
-      "staffing_profile": "The government plans 13 secondments from ministries at assistant or section-chief level on 1-2 year terms. A governing-party (LDP) recommendation asks that the institute be allowed to pay above civil-service scales.",
+      "staffing_profile": "A Cabinet Office draft envisages 13 secondments from ministries, at assistant-director or unit-chief level, for around 1-2 years; the number is still being arranged. A governing-party (LDP) recommendation asks that the institute be allowed to pay above civil-service scales.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -39611,7 +39645,8 @@
         "jp-aisi-note-exploitbench-2026",
         "jp-cao-aisi-20240214",
         "catalogue-jp-dq-103",
-        "jp-bridge-plan-aisi-fy2024-supplementary"
+        "jp-bridge-plan-aisi-fy2024-supplementary",
+        "jp-ipa-brand-2026"
       ],
       "people": [
         {
@@ -40973,6 +41008,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: the institute's Korean news board, of which no current copy could be read (the newest copy ended at 2 December), and searches of MSIT and korea.kr releases for 9 to 12 December. No new output or act could be confirmed. Press and other secondary reports name a sixth AI safety forecast report of 10 December, a report on deepfakes of 11 December and a parliamentary hearing of 8 and 9 December, said to be co-organised by the institute; none was read on the institute's own pages, and they are left for the next check, as are a seminar announced for 15 December and a public hearing on the AI Basic Act on 18 December. The AI Safety and Trust Master Plan has not been published, and the seminar collection of 25 November is still unread. The English board was not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the institute's Korean news board (newest 17 December), with each item from 10 December opened; the site has no separate English board. The sixth AI Safety Forecast Report of 10 December is recorded as an output. The deepfake report with StealCut has not yet been published: the institute's page of 11 December says its main findings were shared at a seminar and the report will be published later. The parliamentary hearing of 8 and 9 December is not on the institute's pages. No report of the seminar of 15 December has appeared, and the AI Basic Act hearing of 18 December had not been held. The institute announces an AI safety challenge on 20 December and an AI Safety Week on 22 and 23 December 2026. The AI Safety and Trust Master Plan is still unpublished, and no ministry text was found for the AI Basic Act improvement plan that press dates to 17 December. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41282,6 +41321,26 @@
           "functions": [
             "risk_monitoring"
           ]
+        },
+        {
+          "date": "2026-12-10",
+          "type": "report",
+          "title": "AI Safety Forecast Report No. 6",
+          "source_ids": [
+            "kr-forecast-6-2026"
+          ],
+          "lineage": "ai-safety-forecast-report-6",
+          "attribution": "own_publication",
+          "attribution_note": "Announced as the institute’s own publication on its Korean news board.",
+          "qualifies_as": "none",
+          "qualification_note": "The announcement describes a foresight report based on news analysis and scenarios; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2026-12-10"
+          },
+          "functions": [
+            "foresight"
+          ]
         }
       ],
       "head": {
@@ -41305,13 +41364,14 @@
         "entries": [
           {
             "id": "np-kr-national-ai-committee-safety-and-trust-subcommittee",
-            "name": "국가인공지능위원회",
-            "name_en": "National AI Committee (Safety and Trust Subcommittee)",
+            "name": "국가인공지능전략위원회",
+            "name_en": "National AI Strategy Committee",
             "what": "national AI policy committee",
             "relation": "works_with",
-            "how": "Works with the institute through its Safety and Trust Subcommittee on policy development, coordination and institutional improvements.",
+            "how": "Works with the institute on policy through its Safety and Trust Subcommittee; the institute's undated page calls it the National AI Committee.",
             "source_ids": [
-              "kr-aisi-sub31"
+              "kr-aisi-sub31",
+              "kr-ai-basic-act"
             ]
           },
           {
@@ -41611,7 +41671,7 @@
           "kind": "function",
           "code": "foresight",
           "basis": "activity",
-          "text": "Its quarterly AI Safety Forecast Report projects future scenarios from 249 keywords and 970 connections extracted from 98 key news articles selected by PhD-level experts between May and July 2025.",
+          "text": "An issue of its quarterly AI Safety Forecast Report, announced in August 2025, projected future scenarios from 249 keywords and 970 connections extracted from 98 key news articles selected by PhD-level experts between May and July 2025.",
           "source_ids": [
             "kr-forecast-1-2025"
           ]
@@ -41880,7 +41940,7 @@
           "counterparty_type": "institute",
           "counterparty": "Korea AI Safety Institute",
           "state": "signed",
-          "scope": "Memorandum of understanding between the two institutes to strengthen cooperation centred on AI safety evaluation, announced on 19 January 2026 by the Korean institute; signing date not stated. No Singapore source mentions it.",
+          "scope": "Memorandum of understanding between the two institutes to strengthen cooperation centred on AI safety evaluation, announced on 19 January 2026 by the Korean institute, which says the two disclose it jointly and at the same time; signing date not stated.",
           "source_ids": [
             "kr-sg-mou-2026"
           ],
@@ -42213,7 +42273,7 @@
           "kind": "function",
           "code": "talent",
           "basis": "activity",
-          "text": "It says it has conducted workshops and red teaming challenges \"for knowledge sharing and capacity building in technical testing capabilities\".",
+          "text": "It says it has held workshops and red teaming challenges to build capacity in testing with partners in ASEAN and Asia-Pacific.",
           "source_ids": [
             "sg-site"
           ]
@@ -45892,7 +45952,7 @@
               "notes"
             ]
           ],
-          "gloss": "The Federal Office for Information Security (BSI) and the Federal Network Agency (BNetzA) form, in a first phase, the “virtual” nucleus of the AI security institute",
+          "gloss": "The Federal Office for Information Security (BSI) and the Federal Network Agency (BNetzA) form, in a first phase, the “virtual” nucleus of the AI safety and security institute",
           "accessed": "2026-10-19"
         },
         {
@@ -45961,7 +46021,7 @@
             ]
           ],
           "accessed": "2026-10-24",
-          "gloss": "In a second phase the AI security institute will be expanded further in scope and capacity."
+          "gloss": "In a second phase the AI safety and security institute will be expanded further in scope and capacity."
         },
         {
           "text": "Das Institut ist von Beginn an international anschlussfähig und wird eng mit vergleichbaren Einrichtungen anderer Staaten sowie mit multilateralen Strukturen zusammenarbeiten.",
@@ -46003,7 +46063,7 @@
               "description"
             ]
           ],
-          "gloss": "German AI security institute \"AISI Deutschland\" starts work",
+          "gloss": "German AI safety and security institute \"AISI Deutschland\" starts work",
           "accessed": "2026-10-17"
         },
         {
@@ -46039,7 +46099,7 @@
               "description"
             ]
           ],
-          "gloss": "In a first phase the Federal Office for Information Security (BSI) and the Federal Network Agency (BNetzA) form the \"virtual\" nucleus of the AI safety institute",
+          "gloss": "In a first phase the Federal Office for Information Security (BSI) and the Federal Network Agency (BNetzA) form the \"virtual\" nucleus of the AI safety and security institute",
           "accessed": "2026-10-17"
         },
         {
@@ -46053,7 +46113,7 @@
               "notes"
             ]
           ],
-          "gloss": "The German AI security institute will take an active part in the international network of AI safety institutes.",
+          "gloss": "The German AI safety and security institute will take an active part in the international network of AI safety institutes.",
           "accessed": "2026-10-17"
         },
         {
@@ -46147,7 +46207,7 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "gloss": "Rapid progress in artificial intelligence offers many opportunities but also brings new security risks: the newly opened AI security institute AISI Deutschland is in future to act as the central interface for analysing and countering these dangers."
+          "gloss": "Rapid progress in artificial intelligence offers many opportunities but also brings new security risks: the newly opened AI safety and security institute AISI Deutschland is in future to act as the central interface for analysing and countering these dangers."
         }
       ]
     },
@@ -49727,6 +49787,48 @@
           ],
           "gloss": "About 200 or more people (of whom 90 are specialists)",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "補佐又は係長級を想定（合計13名（調整中））",
+          "gloss": "assistant-director or unit-chief level is envisaged (13 in total, being arranged)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "出向期間は１～2年程度を想定する",
+          "gloss": "The secondment period is envisaged at around 1-2 years",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "国家公務員より高額かつ柔軟な年俸支出も可能となるようにすること",
+          "gloss": "allow annual salary payments higher and more flexible than for national civil servants",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-17"
         }
       ],
       "access_note": "The underlying official PDF was retrieved and visually checked. On printed page 3, 約200名人以上* and うち専門家は90人 appear in the UK staff-and-budget cell; its footnote dates the UK information to September 2025. The unusual printed string 約200名人以上 is preserved. The specialist count breaks between 90 and 人 across consecutive lines. On printed page 5, 早急に現行 ends one line and の30名から陣容を拡充し、60名体制を目指すこと。 begins the next; the quotation preserves their printed adjacency despite extraction mismatch. On printed page 6, 英国並みの ends one line and ２００人体制を目指して begins the next in the same highlighted sentence. On printed page 8, numbered item 2, 各省庁は、早ければ令和８年4月から、遅くとも7月頃までに、 is immediately followed on the next line by 出向者を出すことを調整する。 The complete quotations retain each qualifier or timing clause with its figure or action. These line breaks are documented visual-evidence exceptions, not permission to match fragments separately. Follow-up: printed page 7 places the AIST commission inside the AISI capability package, below the heading sentence on the JPY 8.8bn; AISIが自ら評価ツールを開発。 and the bracketed purposes AI評価手法の構築、専用テストベッド・計算資源の整備等 appear on the same page directly under that sentence. The quotation retains the line break after ガイドライン; both the rendered page and Poppler extraction were checked. On printed page 3, 令和6年補正：3.8億円 is in the Japan AISI column of the 予算 row. The follow-up visual and text checks were completed on 19 October 2026, local Vienna date; snapshot timestamps retain their UTC retrieval times.",
@@ -50635,7 +50737,7 @@
           "accessed": "2026-10-21"
         },
         {
-          "text": "This is done through the workshops and red teaming challenges that we have conducted for knowledge sharing and capacity building in technical testing capabilities.",
+          "text": "we work closely with partners in ASEAN and Asia-Pacific to build capacity in testing and support the understanding of how associated AI risks can manifest across different scenarios and linguistic contexts. This is done through the workshops and red teaming challenges that we have conducted",
           "supports": [
             [
               "institutes",
@@ -50649,7 +50751,7 @@
               "text"
             ]
           ],
-          "accessed": "2026-10-17"
+          "accessed": "2026-12-23"
         }
       ],
       "origin": "SG",
@@ -53882,6 +53984,13 @@
               },
               "closest_body",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-18",
@@ -53897,6 +54006,13 @@
               },
               "closest_body",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-18",
@@ -53937,6 +54053,13 @@
                 "id": "claims-d9a9c1b3131f4c309e57c519b1beb2c0"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "summary"
             ]
           ],
           "gloss": "The AI Evaluation Centre includes structures such as a system promotion committee and a technical review panel, will formulate the 'AI Product and System Evaluation System' and the 'AI Product and System Evaluation Guidelines', establish the evaluation methods and norms that our country's AI products and systems are to follow, and provide domestic AI product evaluation services with a view to protecting product users' rights; it will also successively establish certification bodies and testing laboratories next year (113) to provide AI evaluation and verification services, achieve the aim of promoting the positive development of the AI industry, ensure that AI technology can be used correctly, improve the performance and safety of domestic AI products, and take an important step towards developing a trustworthy AI environment in our country.",
@@ -53953,6 +54076,20 @@
             }
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "並已陸續展開初步測試，推動可信任AI相關應用與產品發展。",
+          "gloss": "and initial tests have begun step by step, to promote trustworthy AI applications and products.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ]
     },
@@ -53999,6 +54136,13 @@
               },
               "closest_body",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "summary"
             ]
           ],
           "gloss": "On 1 May, the Ministry of Digital Affairs' AI Product and System Evaluation Center (Artificial Intelligence Evaluation Center, hereafter AIEC) published its latest round of evaluation results for domestic and foreign open-source language models, using three indicators highly relevant to Taiwan, 'Taiwanese values', 'high school GSAT Chinese' and 'high school GSAT social studies', to examine how current AI models actually perform in Traditional Chinese comprehension, Taiwan's social and cultural context, and local knowledge.",
@@ -56764,14 +56908,14 @@
       "id": "lac-eaforum-map",
       "url": "https://forum.effectivealtruism.org/posts/3sL6iB6WzKHJciwta/latin-america-in-search-of-its-stake-in-ai-safety-a-map",
       "title": "Latin America in search of its stake in AI safety: A Map",
-      "publisher": "Tomás Aguirre, via EA Forum",
+      "publisher": "EA Forum",
       "type": "secondary",
       "accessed": "2026-10-16",
       "language": "en",
       "published": "2026-06-18",
       "archive_url": "https://web.archive.org/web/20260903123906/https://forum.effectivealtruism.org/posts/3sL6iB6WzKHJciwta/latin-america-in-search-of-its-stake-in-ai-safety-a-map",
       "origin": null,
-      "access_note": "The retrieved page identifies Tomás Aguirre as the author. The author's publishing jurisdiction was not established; the EA Forum host is not used as a substitute.",
+      "access_note": "The page's byline is a user name, not a full name, so no author is given. The author's publishing jurisdiction was not established; the EA Forum host is not used as a substitute.",
       "snapshot": {
         "retrieved": "2026-10-17T14:20:24Z",
         "sha256": "549eb1f4a879cf4c75bd26ce594136198413982f76169cd7a06edd8f6c6982ea",
@@ -60379,7 +60523,7 @@
               "host"
             ]
           ],
-          "gloss": "In a first phase, BSI and BNetzA form a “virtual” nucleus of the AI security institute and were entrusted with the corresponding tasks by BMI and BMDS.",
+          "gloss": "In a first phase, BSI and BNetzA form a “virtual” nucleus of the AI safety and security institute and were entrusted with the corresponding tasks by BMI and BMDS.",
           "accessed": "2026-10-19"
         },
         {
@@ -61636,6 +61780,229 @@
         "retrieved": "2026-12-12T13:40:18Z",
         "sha256": "0d067046800bbc31ff513fb4b1616fe132a2014633b2251555a437579ec357d4",
         "text_sha256": "2ae37b0b3786575e5bbdf2b15f22cf0d6447d08616c5910690fc5e12b0aa082a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-cbrne-evaluation-2026",
+      "url": "https://www.sgdsn.gouv.fr/publications/evaluer-detournement-de-lia-des-fins-nrbc-e-premiers-resultats-en-biologie-et-en-0",
+      "title": "Évaluer détournement de l'IA à des fins NRBC-E, premiers résultats en biologie et en chimie",
+      "title_en": "Evaluating the risk of AI misuse for CBRN-E purposes, first results in biology and chemistry",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-11",
+      "accessed": "2026-12-17",
+      "language": "fr",
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "cbrne-evaluation-2026",
+      "excerpts": [
+        {
+          "text": "11 décembre 2026",
+          "gloss": "11 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "Cette évaluation combine deux plateformes : EVA, qui exécute des tests de référence sur des connaissances publiques auprès de 34 modèles",
+          "gloss": "This evaluation combines two platforms: EVA, which runs public knowledge benchmarks on 34 models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "RTEP, qui soumet un ensemble confidentiel d’environ 120 questions conçues par des experts à 17 modèles à poids ouverts, dans six langues et sous trois conditions d'attaque.",
+          "gloss": "RTEP, which submits a confidential set of about 120 expert-designed questions to 17 open-weight models, in six languages and under three attack conditions.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "Des comparaisons faites avant et après la suppression de leurs garde-fous permettent d'isoler l'effet de cette suppression.",
+          "gloss": "Comparisons made before and after the removal of their safeguards isolate the effect of that removal.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T06:23:29Z",
+        "sha256": "f92335bc0c3037b9254cf8361c75f8f0e18bbec8e49b65f9e8d49d3b23206388",
+        "text_sha256": "0c443dafc294efdff00f8d9630635c57438106ef180ad513f4d54e0cf8f7bd02",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-cbrne-evaluation-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/CBRNE%20misuse.pdf",
+      "title": "Evaluating AI-enabled CBRNE misuse: evidence from biology and chemistry",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-11",
+      "accessed": "2026-12-17",
+      "language": "en",
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "cbrne-evaluation-2026",
+      "excerpts": [
+        {
+          "text": "Evaluating AI-enabled CBRNE misuse: evidence from biology and chemistry",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "We present an integrated evaluation approach, developed within INESIA, that separates what an AI model knows, what its safeguards let it disclose, and what it adds to information already available on the web.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "Contributors: AIST, Inria",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T06:23:30Z",
+        "sha256": "083e377f54bf4b5d11bc785433a422664ed2d965f115db184d10ebc06a525c92",
+        "text_sha256": "008f9a516a83f55981d0d9a5f15d511e6317baaa4331f42f3059710beb29f616",
         "text_scheme": 1
       }
     },
@@ -72553,7 +72920,7 @@
               "event"
             ]
           ],
-          "gloss": "decided to establish an AI security institute.",
+          "gloss": "decided to establish an AI safety and security institute.",
           "accessed": "2026-10-17"
         },
         {
@@ -72577,7 +72944,7 @@
         {
           "text": "Des Weiteren hat der Nationale Sicherheitsrat die Folgen fortgeschrittener KI-Modelle für die Cybersicherheit in Deutschland bewertet und beschlossen, ein KI-Sicherheitsinstitut zu gründen.",
           "accessed": "2026-10-17",
-          "gloss": "Furthermore, the National Security Council assessed the consequences of advanced AI models for cybersecurity in Germany and decided to establish an AI safety institute.",
+          "gloss": "Furthermore, the National Security Council assessed the consequences of advanced AI models for cybersecurity in Germany and decided to establish an AI safety and security institute.",
           "supports": [
             [
               "jurisdictions",
@@ -74148,6 +74515,31 @@
               },
               "closest_body",
               "gap"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a3752ffebbe754e59fec908533fa039b"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-14"
@@ -74181,6 +74573,42 @@
             ]
           ],
           "accessed": "2026-12-14"
+        },
+        {
+          "text": "yapay zekâ güvenlik değerlendirme",
+          "gloss": "AI safety evaluation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a3752ffebbe754e59fec908533fa039b"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "kapasitesi güçlendirilecektir. Bu kapasite; güvenlik,",
+          "gloss": "capacity will be strengthened. This capacity [covers] security,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a3752ffebbe754e59fec908533fa039b"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -80008,7 +80436,7 @@
       "id": "catalogue-gb-69",
       "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
       "title": "Adversarial machine learning: A taxonomy and terminology of attacks and mitigations",
-      "publisher": "AI Security Institute / credited authors",
+      "publisher": "NIST",
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "en",
@@ -84013,7 +84441,7 @@
       "id": "catalogue-ca-review-pdf",
       "url": "https://report.buildingsafeai.ca/caisi-2025-year-in-review",
       "title": "CAISI Research Program at CIFAR: 2025 Year in Review",
-      "publisher": "Canadian AI Safety Institute",
+      "publisher": "CIFAR",
       "type": "primary",
       "language": "en",
       "accessed": "2026-10-17",
@@ -100931,6 +101359,17 @@
                 "id": "agreements-8b43e005f085573a92243e7ef94a1427"
               },
               "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-70aac9854e0256138af30a11ab9aff1c"
+              },
+              "scope"
             ]
           ],
           "accessed": "2026-10-17"
@@ -100948,9 +101387,48 @@
                 "id": "agreements-8b43e005f085573a92243e7ef94a1427"
               },
               "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-70aac9854e0256138af30a11ab9aff1c"
+              },
+              "scope"
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "The partnership recommits to cooperation between the Canadian AI Safety Institute and the UK AI Security Institute as frontier AI capabilities continue to advance.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-70aac9854e0256138af30a11ab9aff1c"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-8b43e005f085573a92243e7ef94a1427"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -104173,7 +104651,13 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "url": "https://r.jina.ai/https://eur-lex.europa.eu/legal-content/EN/AUTO/?uri=CELEX:02024R1689-20260727"
+          "url": "https://r.jina.ai/https://eur-lex.europa.eu/legal-content/EN/AUTO/?uri=CELEX:02024R1689-20260727",
+          "anchors": [
+            {
+              "text": "providers of general-purpose AI models with systemic risk shall:",
+              "kind": "heading"
+            }
+          ]
         },
         {
           "text": "The AI Office shall be responsible for conformity assessments and tests of AI systems referred to in paragraph 1 of this Article that are classified as high-risk and subject to a third-party conformity assessment pursuant to Article 43",
@@ -105269,13 +105753,6 @@
               {
                 "id": "TW"
               },
-              "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TW"
-              },
               "related_bodies",
               {
                 "id": "related_bodies-ad99656201255d8690cf43829abf205b"
@@ -105291,6 +105768,54 @@
         "text_sha256": "acee78a6a22c0d4717c356eb6080de98726c68ee74b39c4ef3af900cae38f5ba",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "tw-moda-report-legislature-2026-10",
+      "url": "https://www-api.moda.gov.tw/File/Get/moda/zh-tw/KXkO5R5KZEr5ZLK",
+      "title": "立法院第 11 屆第 6 會期交通委員會 數位發展部業務概況報告（書面報告）",
+      "title_en": "Ministry of Digital Affairs: report on its work to the Transportation Committee, sixth session of the 11th Legislative Yuan (written report)",
+      "publisher": "Ministry of Digital Affairs",
+      "type": "primary",
+      "accessed": "2026-12-23",
+      "language": "zh",
+      "origin": "TW",
+      "published": "2026-10",
+      "snapshot": {
+        "retrieved": "2026-12-22T17:47:59Z",
+        "sha256": "3e5976cc0c44f629ba28e2806e8573a5b22cf72024ae7c4642eaf69251e40d89",
+        "text_sha256": "770a50a3ab90ab49dc928b79e116e10ef6e05a4bcf57283c0c33603dc9badf4c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "資安院持續研析國際資安政策及法制趨勢，涵蓋關鍵基礎設施防護、個資與資安跨域保護、AI 資安韌性及國際 AI 安全研究機構(AISI)發展",
+          "gloss": "NICS continues to study international cyber security policy and legal trends, covering critical infrastructure protection, protection across personal data and cyber security, the cyber resilience of AI and the development of international AI safety research institutes (AISI)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        },
+        {
+          "text": "完成 10 個國際 AISI 之組織類型研析與分類",
+          "gloss": "completed an analysis and classification of the organisation types of 10 international AISIs",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ]
     },
     {
       "id": "tw-aiec-service",
@@ -109988,7 +110513,7 @@
         },
         {
           "text": "I et fellesoppdrag med Nasjonal kommunikasjonsmyndighet (Nkom) og Datatilsynet skal KI Norge etablere og drive Norges regulatoriske sandkasse for kunstig intelligens, etter KI-loven.",
-          "gloss": "In a joint assignment with the National Communications Authority (Nkom) and the Data Protection Authority, KI Norge is to establish and run Norway's regulatory sandbox for artificial intelligence, under the AI Act.",
+          "gloss": "In a joint assignment with the National Communications Authority (Nkom) and the Data Protection Authority, KI Norge is to establish and run Norway's regulatory sandbox for artificial intelligence, under Norway's AI Act.",
           "supports": [
             [
               "institutes",
@@ -111128,7 +111653,7 @@
       "id": "j7-gb-lasr-launch",
       "url": "https://www.gov.uk/government/news/uk-and-its-allies-must-stay-one-step-ahead-in-new-ai-arms-race",
       "title": "UK and its allies must stay one step ahead in new AI arms race - GOV.UK",
-      "publisher": "Laboratory for AI Security Research",
+      "publisher": "Cabinet Office and Foreign, Commonwealth & Development Office",
       "type": "primary",
       "accessed": "2026-10-20",
       "language": "en",
@@ -117880,7 +118405,28 @@
         "sha256": "3f7b939448a49d49760cd5c75f6cd4808fde84c5ed0b8e22071087879f9093db",
         "text_sha256": "3498c58061681e89d3df16cf5f5e7b633be2ecddcf41e8a3127156dce09bf11b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "인공지능 발전과 신뢰 기반 조성 등을 위한 주요 정책 등에 관한 사항을 심의ㆍ의결하기 위하여 대통령 소속으로 국가인공지능전략위원회(이하 “위원회”라 한다)를 둔다.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-kr-national-ai-committee-safety-and-trust-subcommittee"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "A National AI Strategy Committee is set up under the President to deliberate and decide on the main policies for the development of AI and a foundation of trust."
+        }
+      ]
     },
     {
       "id": "kr-ai-basic-act-decree",
@@ -122151,7 +122697,7 @@
               "news"
             ]
           ],
-          "gloss": "From 2027, an increase of NOK 30 million is proposed to strengthen KI Norge's capacity to evaluate AI models and obtain knowledge about the consequences and risks of advanced artificial intelligence.",
+          "gloss": "From 2027, an increase of NOK 30 million is proposed to strengthen KI Norge with capacity to evaluate AI models and to obtain knowledge about the consequences and risks of advanced artificial intelligence.",
           "accessed": "2026-10-24"
         },
         {
@@ -123577,6 +124123,24 @@
             ]
           ],
           "accessed": "2026-11-25"
+        },
+        {
+          "text": "이 사실을 공동으로 대외에 동시에 공개한다",
+          "gloss": "disclose this fact jointly to the public at the same time",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-a2e6c97f5f3457b0b4e0ee60a952d502"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -123683,6 +124247,135 @@
         "retrieved": "2026-10-24T12:06:53Z",
         "sha256": "f78dc61a4e9d4ab82b8522cf0a5cb363edf327eae7a0d8b16717dca01cde8470",
         "text_sha256": "e7a57cfffc43a6fbeeb345e9d7a08730405e01d96ac324817c3042b8d1a74570",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-forecast-6-2026",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/139",
+      "title": "여섯 번째 AI 안전 예측 보고서 발표, 사이버보안 3대 지표 동시 1위 (Release of the Sixth AI Safety Forecast Report)",
+      "title_en": "Sixth AI Safety Forecast Report published; cybersecurity first on all three measures",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-17",
+      "language": "ko",
+      "origin": "KR",
+      "output_role": "document",
+      "output_lineage": "ai-safety-forecast-report-6",
+      "excerpts": [
+        {
+          "text": "'AI 안전 전망 보고서(AI Safety Forecast Report)' 제6호를 발간합니다.",
+          "gloss": "publishes the sixth edition of the 'AI Safety Forecast Report'.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "등록일 2026-12-10 14:27:16",
+          "gloss": "Posted 2026-12-10 14:27:16",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "세 시나리오는 상호 배타적이지 않으며, 시나리오별로 향후 6~12개월간 점검할 관찰 지표를 함께 제시했습니다.",
+          "gloss": "The three scenarios are not mutually exclusive, and each comes with indicators to watch over the next 6 to 12 months.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "정기 모니터링한 주요 뉴스 110건을 대상으로",
+          "gloss": "on 110 major news items from its regular monitoring",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-23"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T06:23:29Z",
+        "sha256": "270b56eb70ecc1d74691f5241586a4739382d82ec3dea03c698187ab925fc493",
+        "text_sha256": "d09fb47c051e44b9623c54c30c83c71e715a4a9bbd08f14d068e6ca5e4388523",
         "text_scheme": 1
       }
     },
@@ -124490,17 +125183,6 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "description"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
             ]
           ],
           "accessed": "2026-10-24"
@@ -142606,6 +143288,24 @@
             ]
           ],
           "accessed": "2026-12-09"
+        },
+        {
+          "text": "Berlin, den 12. November 2026 Der Haushaltsausschuss",
+          "gloss": "Berlin, 12 November 2026, the Budget Committee",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -142652,17 +143352,6 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "description"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
             ]
           ],
           "accessed": "2026-12-05"
@@ -142681,17 +143370,6 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "period"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
             ]
           ],
           "accessed": "2026-12-05"
@@ -142721,35 +143399,6 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "annual_amount"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-05"
-        },
-        {
-          "text": "Fristablauf: 18.12.26",
-          "gloss": "Deadline: 18 December 2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
             ]
           ],
           "accessed": "2026-12-05"
@@ -142759,113 +143408,6 @@
         "retrieved": "2026-12-05T17:06:29Z",
         "sha256": "0dde1b2806ce0a06a4eccf4dbf489c31c7a92d5a21355ecde2cf848773f0f795",
         "text_sha256": "4bdfe44a7542ad8a6f3d2df22760bd038a744f3fbe10462c43a701aaa8eaaf89",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "de-br-kompakt-1071-haushalt-2027",
-      "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/01a.html",
-      "title": "Haushalt 2027",
-      "title_en": "2027 budget",
-      "publisher": "Bundesrat",
-      "type": "primary",
-      "published": "2026-12-08",
-      "accessed": "2026-12-11",
-      "language": "de",
-      "origin": "DE",
-      "excerpts": [
-        {
-          "text": "Der vom Bundestag beschlossene Bundeshaushalt für das Jahr 2027 beschäftigt am 18. Dezember 2026 auch den Bundesrat.",
-          "gloss": "The 2027 federal budget passed by the Bundestag also comes before the Bundesrat on 18 December 2026.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "commitment"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "description"
-            ]
-          ],
-          "accessed": "2026-12-11"
-        },
-        {
-          "text": "Die Länder entscheiden, ob sie das Haushaltsgesetz 2027 billigen.",
-          "gloss": "The Länder decide whether to approve the 2027 budget law.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "commitment"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-11"
-        },
-        {
-          "text": "Der Finanzausschuss empfiehlt dem Bundesrat, nicht den Vermittlungsausschuss anzurufen und das Gesetz damit passieren zu lassen.",
-          "gloss": "The Finance Committee recommends that the Bundesrat not call the mediation committee and so let the law pass.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-11"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-11T05:39:27Z",
-        "sha256": "e4d7a7d0e1589843830e5c32ec09f1224de9cdc37706f99dbc184389d53ae948",
-        "text_sha256": "2618f16df0b88cca9ffc78736ba019f2e2341c520f49516547a659c6907aa994",
         "text_scheme": 1
       }
     },
@@ -143069,25 +143611,7 @@
               {
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-05"
-        },
-        {
-          "text": "06.07.2026",
-          "gloss": "6 July 2026 (the release's date)",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
+              "description"
             ]
           ],
           "accessed": "2026-12-05"
@@ -144841,7 +145365,7 @@
         },
         {
           "text": "３．資金の流れ移替え 内閣府 運営費交付金 経産省 委託・共同研究 IPA 民間企業 産業技術総合研究所",
-          "gloss": "3. Flow of funds: transfer, Cabinet Office; operating grant, METI; commission or joint research; IPA; private companies; National Institute of Advanced Industrial Science and Technology (AIST). Diagram labels: METI pays operating grants to IPA and to AIST in parallel.",
+          "gloss": "3. Flow of funds: transfer, Cabinet Office; operating grant, METI; commission or joint research; IPA; private companies; National Institute of Advanced Industrial Science and Technology (AIST).",
           "supports": [
             [
               "institutes",
@@ -144882,7 +145406,8 @@
         "sha256": "a3e1106d4048d5b75e99030dbf72105dfcabd2ea4b10ac1964b6bcac2a5d2e1b",
         "text_sha256": "d958f8cbd2f612eb1a9bb2606c35f24bc013711a29a8e2448ae12edeae584398",
         "text_scheme": 1
-      }
+      },
+      "access_note": "The diagram under the heading on the flow of funds shows METI paying operating grants to IPA and to AIST in parallel; the text copy holds only its labels."
     },
     {
       "id": "jp-cao-aisi-liaison-2-material-3-1",
@@ -147297,6 +147822,384 @@
         "retrieved": "2026-12-15T18:10:47Z",
         "sha256": "f9c3900ddd29dac3c773fca8764b10d2503ec981380d2c256115cdea6c38822b",
         "text_sha256": "e143506b039f5b107344fec43dcdeeb38323a65549114dd68c9cc0f2640f1e8d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-br-687-2026-beschluss",
+      "url": "https://www.bundesrat.de/SharedDocs/drucksachen/2026/0601-0700/687-26(B).pdf?__blob=publicationFile&v=1",
+      "title": "Beschluss des Bundesrates: Haushaltsgesetz 2027 (Drucksache 687/26 (Beschluss))",
+      "title_en": "Decision of the Bundesrat: 2027 budget law (printed paper 687/26 (decision))",
+      "publisher": "Bundesrat",
+      "type": "primary",
+      "published": "2026-12-18",
+      "accessed": "2026-12-22",
+      "language": "de",
+      "origin": "DE",
+      "snapshot": {
+        "retrieved": "2026-12-21T23:40:33Z",
+        "sha256": "8ce0120b25f22f8cd408866775bcabc55d5d9d440de97a16fa01743b3f29f1d5",
+        "text_sha256": "38335401d3b58c3a0af9ddf01c6de51305eff9c8a5690c4aca874226765e945a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Der Bundesrat hat in seiner 1071. Sitzung am 18. Dezember 2026 beschlossen, zu dem vom Deutschen Bundestag am 27. November 2026 verabschiedeten Gesetz einen Antrag gemäß Artikel 77 Absatz 2 des Grundgesetzes nicht zu stellen.",
+          "gloss": "At its 1071st session on 18 December 2026 the Bundesrat decided not to make a request under Article 77(2) of the Basic Law on the law passed by the German Bundestag on 27 November 2026.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "commitment"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "de-br-kompakt-1071-ergebnis",
+      "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/01a.html",
+      "title": "Bundeshaushalt 2027 passiert den Bundesrat",
+      "title_en": "2027 federal budget passes the Bundesrat",
+      "publisher": "Bundesrat",
+      "type": "primary",
+      "published": "2026-12-18",
+      "accessed": "2026-12-22",
+      "language": "de",
+      "origin": "DE",
+      "snapshot": {
+        "retrieved": "2026-12-21T23:40:34Z",
+        "sha256": "b4b8869db6bd9dccc7c5de32aa38eae9a65d5ecbccefe00b64456775b3598380",
+        "text_sha256": "7f83f41efce40315eb2ed2444bb8b230e2822847e4dc5bdd39951759684d6a38",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Der Bundesrat hat am 18. Dezember 2026 den Bundeshaushalt für das Jahr 2027, den der Deutsche Bundestag zuvor beschlossen hatte, gebilligt.",
+          "gloss": "On 18 December 2026 the Bundesrat approved the federal budget for 2027, which the German Bundestag had previously passed.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "commitment"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "de-bgbl-2026-394",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/394/VO.html",
+      "title": "Haushaltsgesetz 2027 (BGBl. 2026 I Nr. 394)",
+      "title_en": "2027 budget law (Federal Law Gazette 2026 I no. 394)",
+      "publisher": "Bundesgesetzblatt",
+      "type": "primary",
+      "published": "2026-12-21",
+      "accessed": "2026-12-22",
+      "language": "de",
+      "origin": "DE",
+      "snapshot": {
+        "retrieved": "2026-12-21T23:40:35Z",
+        "sha256": "b527e63e3a98cb3274bcb776c5f5d1733191637b0048eaae120ecabfc009db46",
+        "text_sha256": "b53e06a9137fd1cae6936ccca8da7c2edc5e3dc22174d89509e062ba78889c23",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "BGBl. 2026 I Nr. 394 vom 21.12.2026",
+          "gloss": "Federal Law Gazette 2026 I no. 394 of 21 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "commitment"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "jp-ipa-brand-2026",
+      "url": "https://www.ipa.go.jp/en/about/brand.html",
+      "title": "Shaping Evolution",
+      "publisher": "Innovation Platform Agency, Japan (IPA)",
+      "type": "primary",
+      "accessed": "2026-12-22",
+      "language": "en",
+      "origin": "JP",
+      "excerpts": [
+        {
+          "text": "Innovation Platform Agency, Japan (IPA)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "host"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "our English name will be changed from Information-technology Promotion Agency, Japan to Innovation Platform Agency, Japan",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "host"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T01:22:24Z",
+        "sha256": "79c043b975f3ded76d70b75d93dfaf717daaffa3695ac5e71184eb7c59b8ec25",
+        "text_sha256": "e6f75b013fbdaacc277bdb34276248a921d0a74834c3ee2b93571f55f97f63de",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-decree-12880-2026",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm",
+      "title": "Decreto nº 12.880, de 18 de março de 2026",
+      "publisher": "Presidência da República",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-03-18",
+      "archive_url": "https://web.archive.org/web/20261127061852/https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm",
+      "title_en": "Decree No. 12,880 of 18 March 2026",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "Parágrafo único. A ANPD regulamentará e fiscalizará o disposto neste artigo.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Sole paragraph. ANPD shall regulate and supervise the provisions of this article."
+        },
+        {
+          "text": "incluídos modelos de linguagem, agentes conversacionais e interfaces similares, deverão",
+          "gloss": "including language models, conversational agents and similar interfaces, must",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:38:39Z",
+        "sha256": "ecfeb0e0dc78ce49887bcc2b240f947c63bbb24ed8cbdd54607a25e97ef1955f",
+        "text_sha256": "2b2293e7a542f380b49b888e32a44733ca35945a802bf7ffd18db35cfd7d01f1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-decree-12976-2026",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12976.htm",
+      "title": "Decreto nº 12.976, de 20 de maio de 2026",
+      "publisher": "Presidência da República",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-05-21",
+      "archive_url": "https://web.archive.org/web/20261217044922/https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12976.htm",
+      "title_en": "Decree No. 12,976 of 20 May 2026",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "A regulação, a fiscalização e a apuração de infrações de que trata este Decreto competem à Agência Nacional de Proteção de Dados – ANPD, nos termos do disposto no art. 19-A do Decreto nº 8.771, de 11 de maio de 2016.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Regulating, supervising and investigating infringements covered by this decree is the task of the National Data Protection Agency (ANPD), under Article 19-A of Decree No. 8,771 of 11 May 2016."
+        },
+        {
+          "text": "são vedadas a geração e a modificação de conteúdo íntimo de terceiro mediante uso de inteligência artificial",
+          "gloss": "it is forbidden to generate or alter intimate content of a third party by using artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:38:39Z",
+        "sha256": "f3706f11766c68918b1a93173a07d70b847c243bb6e0058f13918493abe47d28",
+        "text_sha256": "6bcdd008d01dadbe4f5dd9cc2587bac60a390fe83ff4c35f4423efec0cca8801",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "br-camara-vote-postponed-2026",
+      "url": "https://www.camara.leg.br/radio/radioagencia/1331995-camara-adia-para-fevereiro-votacao-de-projeto-que-cria-marco-legal-da-inteligencia-artificial",
+      "title": "Câmara adia para fevereiro votação de projeto que cria marco legal da Inteligência Artificial",
+      "publisher": "Câmara dos Deputados",
+      "type": "primary",
+      "language": "pt",
+      "origin": "BR",
+      "published": "2026-12-21",
+      "title_en": "Chamber puts off to February the vote on the bill creating a legal framework for artificial intelligence",
+      "accessed": "2026-12-22",
+      "excerpts": [
+        {
+          "text": "o texto do projeto, com quase 50 páginas, foi apresentado pelo relator",
+          "gloss": "the text of the bill, almost 50 pages long, was presented by the rapporteur",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "ficou para fevereiro a votação, no Plenário da Câmara, do projeto (PL 2338/23)",
+          "gloss": "the vote on the bill (PL 2338/23) in the Chamber's plenary was put off to February",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-22T06:26:32Z",
+        "sha256": "9d74350605fc9d759f0b5cc71cbd3f046adf0acb7c0a98550a721acb3aef2d6f",
+        "text_sha256": "7a820d64c29e8f62e7fbadcad4e8c3159539f866205f63ea22edd63a6cdab2ef",
         "text_scheme": 1
       }
     }
