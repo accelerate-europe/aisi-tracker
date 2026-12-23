@@ -2040,9 +2040,8 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
                     if actual != in_numeral_order(list(dict.fromkeys(wanted)), fund_order):
                         errors.append(f"{jid}: funding {selector} citations differ from data")
                 statement = rendered.select_one(".source-statement")
-                expected_statement = expected_funding_statement(record)
-                needs_statement = bool(expected_statement) and expected_statement != expected_native_funding_value(record)
-                if bool(statement) != needs_statement:
+                expected_statement = expected_figure_note(record)
+                if bool(statement) != bool(expected_statement):
                     errors.append(f"{jid}: funding source statement missing or redundant")
                 elif statement:
                     text = copy.deepcopy(statement.select_one("p"))
@@ -2155,6 +2154,24 @@ def expected_funding_statement(record):
     symbols = {"GBP": r"£\s*", "JPY": r"¥\s*", "SGD": r"S\$\s*", "EUR": r"€\s*", "KRW": r"₩\s*", "USD": r"(?:US)?\$\s*", "CAD": r"(?:CA?|CDN)\$\s*", "AUD": r"A(?:U)?\$\s*"}
     currency = record.get("currency")
     return re.sub(symbols[currency], currency + " ", description) if currency in symbols else description
+
+
+def expected_figure_note(record):
+    """The text of the main page's "About this figure" fold: what the description adds to the value line, "" for none.
+    A component's label and the line for related funding give the whole description, so their records have no fold."""
+    statement, value = expected_funding_statement(record), expected_native_funding_value(record)
+    if not statement or statement == value or record.get("coverage") in ("component", "not_institute_specific"):
+        return ""
+    if not statement.lower().startswith(value.lower() + " "):
+        return statement
+    rest = statement[len(value) + 1:]
+    if period := re.fullmatch(r"(a year|per year|over \w+ years)(?: ongoing)?(?: from (\d{4}-\d{2}))?\.?", rest):
+        line = record["display"]["native_qualifiers"]  # the fold goes only where the value line shows the same period
+        span = "a year" in line if period[1].endswith(" year") else "multi-year" in line and any(re.match(r"\d{4}-\d{2} to \d{4}-\d{2}", q) for q in line)
+        if span and (period[2] is None or any(q.removeprefix("from ").startswith(period[2]) for q in line)):
+            return ""
+    bounded = re.match(r"[A-Za-z]*", rest)[0] in {"or", "and", "plus", "more", "less", "at", "up", "to", "minus", "each", "per"}
+    return statement if bounded or not rest[0].isalpha() else rest[0].upper() + rest[1:]
 
 
 def own_estimate(record) -> bool:
@@ -3055,7 +3072,7 @@ def check_glyphs(soup) -> list[str]:
 DASH_COLUMNS = ("inst", "since", "op", "eur", "staff")
 
 
-WORLD_LEGEND = 'A dash means no institute. Under Evaluation work, "since" is the date of the earliest technical work or joint testing we found.'
+WORLD_LEGEND = 'A dash means that no institute exists. Under Evaluation work, "since" is the date of the earliest technical work or joint testing we found.'
 
 
 def expected_status_qualifiers(j: dict) -> list[str]:
@@ -5101,7 +5118,7 @@ WIDTH_GEOMETRY = {
         (".region-head", "width"), (".source-footer-line", "max-width"), (".meta-item", "max-width"),
         ("table", "width"), ("th button", "width"), (".field", "max-width"),
         (".search .field", "width"), (".selectwrap .field", "width"), (".fn-scroll", "max-width"),
-        ('.fn-legend.fn-phone-only li[data-value="not_found"]', "max-width"),
+        ('.fn-legend li[data-value="not_found"]', "max-width"),
         (".fn-column-group:nth-last-child(2)::after", "width"), (".fn-cell", "width"),
         (".fn-phone-row", "width"), (".fn-phone-detail", "width"), (".fn-phone-detail", "max-width"),
         (".fn-function-label", "max-width"), (".fund-bar", "width"), (".fund-row", "width"), (".fund-detail", "width"),
@@ -13972,14 +13989,14 @@ const checkHeading = (detail, cell, country, institute, code, key) => {
   need(!detail.querySelector('.fn-function-head, .ev-status') && first?.matches('.ev-entry') && !!first.querySelector(':scope > .fn-claim'), key + ': inline claims repeat their title or status before the evidence');
   need(detail.getAttribute('role') === 'region' && !!button?.id && detail.getAttribute('aria-labelledby') === button.id, key + ': inline claims lost their accessible name');
 };
-const checkEntry = (item, q, key, preview, panelOrder, only) => {
+const checkEntry = (item, q, key, preview, panelOrder, only, several) => {
   const sentence = item?.querySelector(':scope > .meta-item > .claim-text'), cites = sentence?.querySelector('.cites');
   const assigned = sentence?.querySelector(':scope > .fn-assigned'), text = sentence?.cloneNode(true);
   text?.querySelector('.fn-assigned')?.remove(); text?.querySelector('.cites')?.remove();
   const lineKey = item?.closest('.ev-line')?.querySelector(':scope > .ev-key'), day = lineKey?.textContent ? lineKey : null;
   need(text?.textContent.replace(/\u00a0/g, ' ') === q.claim.text, key + ': claim text differs');
   need(!assigned, key + ': an entry repeats its status label; the function heading says assigned or active (owner, 16 Dec 2026)');
-  need(q.day && !only ? day?.textContent.replace(/\u00a0/g, ' ') === entryDate(q.day) : !day, key + ': entry date differs from its bound source, or repeats the status line\'s');
+  need(q.day && !only ? day?.textContent.replace(/\u00a0/g, ' ') === entryDate(q.day) : several ? day?.textContent === 'Source undated' : !day, key + ': entry date differs from its bound source, repeats the status line\'s, or an undated entry among several does not say so');
   const parts = [...item?.querySelectorAll(':scope > .meta-item') || []].map(n => n.firstElementChild);
   need(JSON.stringify(parts.map(n => n?.className)) === JSON.stringify([sentence?.className]) && !item?.querySelector('.fn-entry-date'), key + ': entry must read its cited sentence, with its date as the line\'s key');
   const links = [...cites?.querySelectorAll('a.cn') || []], institute = item?.closest('[data-institute]')?.dataset.institute;
@@ -14041,7 +14058,7 @@ const checkClaims = async (detail, cell, key) => {
   for (const id of cell.claim_ids) {
     const item = items.find(n => n.dataset.claim === id), q = quotes[id];
     if (!item || !q) { errors.push(key + ': claim missing ' + id); continue; }
-    const {fold, summary} = checkEntry(item, q, key, false, panelOrder, onlyEntry(cell));
+    const {fold, summary} = checkEntry(item, q, key, false, panelOrder, onlyEntry(cell), cell.claim_ids.length > 1);
     need(!detail.querySelector('.fn-basis, .fn-task'), key + ': replaced assignment/activity labels or task line remain');
     const name = summary?.getAttribute('aria-label') || '';
     const joined = ((data.dataset.display || {}).lead_ins?.[q.source.id] || {})[String(q.index)]; // a joined lead-in counts; context anchors do not (item 35)
@@ -15534,7 +15551,7 @@ def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]
 
 
 # The fold labels a state's page may use, each in one form; a new one is added here, never by a variant spelling.
-STATE_FOLD_LABELS = re.compile(r"Quote|Source statement|Note on this record|\d+ more sources?|Other (?:AI Act )?bodies \(\d+\)"
+STATE_FOLD_LABELS = re.compile(r"Quote|About this figure|Note on this record|\d+ more sources?|Other (?:AI Act )?bodies \(\d+\)"
                                r"|More evidence \(\d+\)|What we checked|Earlier and other (?:funding|staff) records \(\d+\)|Show earlier steps \(\d+\)")
 # An amount as the pages write it: a currency sign or code, a number and its unit.
 STATE_AMOUNT = re.compile(r"(?:US\$|S\$|A\$|C\$|CA\$|€|£|¥|₩|(?:EUR|USD|GBP|NOK|SEK|DKK|CHF|JPY|KRW|SGD|CAD|AUD|INR|MYR|KES|PLN|CZK|HUF) ?)\d[\d.,]*(?: ?(?:m|bn|k|million|billion))?")

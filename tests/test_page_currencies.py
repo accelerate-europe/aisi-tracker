@@ -80,7 +80,7 @@ def test_currency_gate_exclusions_are_narrow_and_do_not_cover_source_statements(
     evidence = '''<main><p class="claim-text">€1m <span class="quotation"><span class="quote-text" aria-description="USD 10m">EUR 5m</span></span></p>
       <a class="source-title" title="GBP 2m">GBP 2m</a><span class="source-title">JPY 8bn</span>
       <a class="cn" data-tip="USD 10m" aria-label="Source USD 10m">1</a>
-      <details class="source-statement"><summary>Source statement</summary><p>C$50m</p></details>
+      <details class="source-statement"><summary>About this figure</summary><p>C$50m</p></details>
       <p>NOK 45.1m; KES 2bn; CHF 1m</p></main>'''
     assert check_page_currencies(evidence) == []
     assert check_page_currencies(evidence.replace("€1m", "EUR 1m"))

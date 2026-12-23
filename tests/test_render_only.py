@@ -896,7 +896,7 @@ def test_funding_gate_rejects_a_source_statement_for_undisclosed_funding():
     data = {"sources": [], "jurisdictions": [{"id": "XX", "kind": "state", "status": "established", "source_ids": []}],
             "institutes": [{"id": "institute", "jurisdiction_id": "XX", "funding": [record], "staff": []}]}
     listing = '<div class="srcs"><ol></ol></div>'
-    statement = '<details class="source-statement"><summary>Source statement</summary><p>Generated negative.</p></details>'
+    statement = '<details class="source-statement"><summary>About this figure</summary><p>Generated negative.</p></details>'
     html = source_alignment_row(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="budget"><p>Not published</p>{statement}</div></li>' + STAFF_FOLD
     assert check_source_alignment(html.replace(statement, ""), data) == []
     assert check_source_alignment(html, data) == ["XX: a generated undisclosed-funding line is shown as a source statement"]
@@ -926,7 +926,7 @@ def test_component_name_check_accepts_published_currency_words_but_requires_the_
 
 def test_all_real_funding_disclosures_separate_native_figures_from_source_statements():
     from scripts.published import publish
-    from scripts.check_page import expected_shown_funding_value, rate_sources
+    from scripts.check_page import expected_figure_note, expected_shown_funding_value, rate_sources
 
     data = publish(json.loads((PAGE.parents[1] / "data/aisi.json").read_text()), strict=True)
     records = {record["id"]: record for institute in data["institutes"] for record in institute.get("funding", []) if record.get("amount") is not None}
@@ -946,18 +946,37 @@ def test_all_real_funding_disclosures_separate_native_figures_from_source_statem
         # Notes are prose(): currency symbols, and a date keeps to one line.
         assert len(metadata) == bool(record.get("notes")) and all(page_currency(record["notes"]) in tree_text(m).replace("\u00a0", " ") for m in metadata)
         statements = [child for child in tree["children"] if child["className"] == "more quiet source-statement"]
-        normalised = record.get("description", "")
-        for symbol, currency in (("£", "GBP"), ("¥", "JPY"), ("S$", "SGD"), ("€", "EUR"), ("₩", "KRW")):
-            normalised = re.sub(re.escape(symbol) + r"\s*", currency + " ", normalised)
-        assert len(statements) == int(bool(normalised) and normalised != record["display"]["native_value"])
+        note = expected_figure_note(record)
+        assert len(statements) == int(bool(note))
         if statements:
             assert statements[0]["tag"] == "details"
-            assert statements[0]["children"][0]["text"] == "Source statement"
+            assert statements[0]["children"][0]["text"] == "About this figure"
             assert not statements[0].get("open")
-            # Stored source wording survives; only currency symbols are normalised, and a date keeps to one line (prose()).
+            # Only currency symbols are normalised, and a date keeps to one line (prose()).
             statement = tree_text(statements[0]["children"][1])
-            assert statement.replace("\u00a0", " ") == page_currency(normalised)
+            assert statement.replace("\u00a0", " ") == page_currency(note)
             assert " (" + (record.get("period") or "") + ")" not in statement
+
+
+@pytest.mark.parametrize("coverage, native, line, description, note", [
+    ("whole_institute", "GBP 360m", [], "£360m allocated over 2026-27 to 2029-30.", "Allocated over 2026-27 to 2029-30."),
+    ("whole_institute", "up to USD 10m", [], "Up to USD 10m for the institute.", "For the institute."),
+    ("whole_institute", "~KRW 13bn", [], "KRW 12.875bn in 2026, the sum of both components.", "KRW 12.875bn in 2026, the sum of both components."),  # the fuller figure stays
+    ("whole_institute", "GBP 50m", [], "£50m or more was pledged.", "GBP 50m or more was pledged."),
+    ("whole_institute", "USD 10m", [], "USD 10m each.", "USD 10m each."),
+    ("whole_institute", "USD 10m", ["a year"], "USD 10m a year", None),
+    ("whole_institute", "USD 10m", ["announced"], "USD 10m a year", "A year"),  # a period stays where the value line lacks it
+    ("whole_institute", "AUD 29.8m", ["multi-year", "2025-26 to 2028-29"], "AUD 29.8m over four years from 2025-26", None),
+    ("whole_institute", "AUD 29.8m", ["multi-year"], "AUD 29.8m over four years from 2025-26", "Over four years from 2025-26"),
+    ("whole_institute", "AUD 7.9m", ["a year", "from 2029-30 (ongoing)"], "AUD 7.9m per year ongoing from 2029-30", None),
+    ("component", "GBP 240m", [], "£240m planned R&D allocation.", None),  # its label has the sentence
+    ("not_institute_specific", "MYR 15m", [], "The parent body receives MYR 15m.", None),  # so has the line for related funding
+])
+def test_a_figures_fold_gives_only_what_its_value_line_does_not(coverage, native, line, description, note):
+    record = {"id": "figure", "kind": "annual", "coverage": coverage, "amount": 1, "currency": re.search(r"[A-Z]{3}", native).group(), "confidence": "high",
+              "description": description, "display": {"native_value": native, "native_qualifiers": line}}
+    folds = [child for child in funding_record_tree(record)["children"] if "source-statement" in child["className"].split()]
+    assert [tree_text(fold["children"][1]).replace("\u00a0", " ") for fold in folds] == ([page_currency(note)] if note else [])
 
 
 @pytest.mark.parametrize(
@@ -979,7 +998,7 @@ def test_native_funding_gate_rejects_wrong_amount_and_wrong_field_evidence(
     record = {"id": "budget", "amount": amount, "amount_qualifier": qualifier, "currency": currency, "description": "A sourced statement.", "source_ids": ["amount", "statement"], "citations": {"amount": ["amount"], "description": ["statement"]}}
     data = {"dataset": {"exchange_rates": [{"currency": "USD", "eur_per_unit": 0.5}]}, "sources": [{"id": identity, "url": "https://example.org/" + identity} for identity in ("amount", "statement")], "jurisdictions": [{"id": "XX", "kind": "state", "status": "established", "source_ids": []}], "institutes": [{"id": "institute", "jurisdiction_id": "XX", "funding": [record], "staff": []}]}
     listing = '<div class="srcs"><ol><li data-source-id="amount"><a href="https://example.org/amount">Amount</a></li><li data-source-id="statement"><a href="https://example.org/statement">Statement</a></li></ol></div>'
-    html = source_alignment_row(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="budget"><p class="funding-native"><span class="budget-amount">{label}</span><span class="cites"><a class="cn" data-source-id="amount" href="https://example.org/amount">1</a></span></p><details class="source-statement"><summary>Source statement</summary><p>A sourced statement.<span class="cites"><a class="cn" data-source-id="statement" href="https://example.org/statement">2</a></span></p></details><p class="funding-metadata"></p></div></li>' + STAFF_FOLD
+    html = source_alignment_row(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="budget"><p class="funding-native"><span class="budget-amount">{label}</span><span class="cites"><a class="cn" data-source-id="amount" href="https://example.org/amount">1</a></span></p><details class="source-statement"><summary>About this figure</summary><p>A sourced statement.<span class="cites"><a class="cn" data-source-id="statement" href="https://example.org/statement">2</a></span></p></details><p class="funding-metadata"></p></div></li>' + STAFF_FOLD
     def errors(text):
         findings = check_source_alignment(text, data)
         assert not any("matched 0" in error for error in findings), findings

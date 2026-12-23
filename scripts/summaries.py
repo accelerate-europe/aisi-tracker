@@ -374,8 +374,10 @@ def pattern_6(institute: dict | None, status: str = "established") -> str | None
     (owner, 3 Dec 2026; recommendations excluded, owner, 8 Dec 2026), so it needs no modality; whether the institute is
     established is shown by the page's mark (owner, 8 Dec 2026). Below established, pattern 5 ends on the event's own sentence
     ("Government AI plan commits to ..."), where "It" would read as the plan or budget, so the subject is named
-    (owner, 1 Dec 2026)."""
+    (owner, 1 Dec 2026). A mandate that opens with "To" and a verb takes the frame that verb fits."""
     text = (institute or {}).get("mandate_short", "").strip()
+    if text.startswith("To "):
+        return f"It is to {text[3:]}" if status == "established" else f"The institute would {text[3:]}"
     frame = "It is tasked with" if status == "established" else "The institute would be tasked with"
     return f"{frame} {text[:1].lower()}{text[1:]}" if text else None
 

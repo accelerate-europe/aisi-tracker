@@ -385,7 +385,7 @@ FUNDING = ('<section class="state-section" id="funding"><h2>Funding and staff</h
 @pytest.mark.parametrize("head, text, fault", [
     ("", '<p class="funding-caption">For the budget title.</p>', None),
     ("", '<p class="funding-caption">€68.5m for the budget title.</p>', "repeats its figure €68.5m"),
-    ("", '<details><summary>Source statement</summary><p>€68.5m for the budget title.</p></details>', None),  # a closed fold
+    ("", '<details><summary>About this figure</summary><p>€68.5m for the budget title.</p></details>', None),  # a closed fold
     ('<div class="row"><div class="v">€68.5m</div></div>', "", "the head repeats €68.5m"),
 ])
 def test_each_figure_reads_once(built_state, head, text, fault):

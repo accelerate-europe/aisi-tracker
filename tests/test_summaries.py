@@ -504,3 +504,11 @@ def test_pattern_6_names_the_institute_below_established():
     assert summaries.summary_text(record, institute) == (
         "Planned 21 September 2026: Government AI plan commits to an institute. The institute would be tasked with"
         " evaluating the most advanced models.")
+
+
+@pytest.mark.parametrize("status, sentence", [
+    ("established", "It is to work on AI safety from 2027."),
+    ("proposed", "The institute would work on AI safety from 2027."),
+])
+def test_pattern_6_fits_a_mandate_that_opens_with_an_infinitive(status, sentence):
+    assert summaries.pattern_6({"mandate_short": "To work on AI safety from 2027."}, status) == sentence
