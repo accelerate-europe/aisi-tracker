@@ -172,7 +172,7 @@
       },
       {
         "id": "institute-functions",
-        "text": "Institutes' functions: For each function we track, we searched government texts about the institute and, where they exist, its founding texts, website and publications. Active: a source reports a named piece of work the institute did. Assigned: a founding text, law, plan or announcement gives it the task, or the institute describes it as its role. Proposed: the task stands only in a proposal or draft. A function can be both. 'Active since' is the date of the oldest text in which we found the work; the work itself may have started earlier. Where we found neither, the function is listed as not found; the institute may still have the role. Work and agreements count as active only from the day the body exists; an agreement signed earlier, or only announced, shows an assigned task."
+        "text": "Institutes' functions: For each function we track, we searched government texts about the institute and, where they exist, its founding texts, website and publications. Active: a source reports a named piece of work the institute did. Assigned: a founding text, law, plan or announcement gives it the task, or the institute describes it as its role. Proposed: the task stands only in a proposal or draft. A function can be both. 'Active since' is the date of our oldest source for the work; the work itself may have started earlier. Where we found neither, the function is listed as not found; the institute may still have the role. Work and agreements count as active only from the day the body exists; an agreement signed earlier, or only announced, shows an assigned task."
       },
       {
         "id": "function-coverage",
@@ -479,15 +479,15 @@
         "research": {
           "label": "Research",
           "short": "research",
-          "definition": "It conducts or funds research on a named AI-risk topic or programme that meets no other test.",
-          "summary": "Conducts or funds research on AI risks.",
+          "definition": "It conducts or funds research on AI safety or security, or on a named AI-risk topic or programme, or a text gives it that task, and the work meets no other test. Research on AI in general does not count.",
+          "summary": "Conducts or funds research on AI safety, AI security or AI risks, or has that task.",
           "group": "Testing and science"
         },
         "standards_guidance": {
           "label": "Standards and guidelines",
           "short": "standards",
-          "definition": "It publishes, or is tasked to develop, standards, codes or guidance addressed to AI developers, providers or deployers; no addressee or facilitating others' text does not count.",
-          "summary": "Issues or develops standards, codes or guidance for organisations that build or deploy AI.",
+          "definition": "It publishes standards, codes or guidance addressed to AI developers, providers or deployers, or a text gives it the task of developing AI standards, codes or guidance, with or without a named addressee. Rules only for its own staff or only for the government's own use, and only helping with others' texts, do not count.",
+          "summary": "Publishes standards or guidance for AI developers and deployers, or is to develop AI standards or guidance.",
           "group": "Rules"
         },
         "regulatory_enforcement": {
@@ -3888,6 +3888,16 @@
             "code": "standards_guidance",
             "bodies": [
               {
+                "id": "bodies-f3a0b3d40b65d0ed1d262252334bc8b5",
+                "name": "Laboratoire national de métrologie et d'essais",
+                "name_en": "National Metrology and Testing Laboratory",
+                "short": "LNE",
+                "website": "https://www.lne.fr/",
+                "member_id": "np-fr-lne",
+                "basis": "mandate",
+                "note": "It develops reference frameworks for evaluating AI systems, and has a framework of its own for certifying AI processes."
+              },
+              {
                 "id": "bodies-56efd0c31a0242168cb877f2bec811b4",
                 "body_id": "related_bodies-f610ed0737415b45919de7073ff161f1",
                 "name": "Commission nationale de l'informatique et des libertés (CNIL)",
@@ -3919,7 +3929,9 @@
               "fr-cnil-ai-model-gdpr-status",
               "fr-anssi-genai-security-guide",
               "fr-cgdd-frugal-ai-2024",
-              "fr-cnil-ai-recommendations-2025"
+              "fr-cnil-ai-recommendations-2025",
+              "fr-lne-data-ai-page",
+              "fr-lne-ai-evaluation-service"
             ]
           },
           {
@@ -5193,6 +5205,14 @@
             "code": "standards_guidance",
             "bodies": [
               {
+                "id": "bodies-170ff3f7793447fb21f18101e2ede86d",
+                "body_id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3",
+                "name": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
+                "name_en": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
+                "basis": "mandate",
+                "note": "Its statute gives it the task of drawing up practical guides for implementing ethical and trustworthy AI systems."
+              },
+              {
                 "id": "bodies-fd043dd65ead58438bacfd26c82d2c6d",
                 "name": "Ministerio para la Transformación Digital y de la Función Pública",
                 "name_en": "Ministry for Digital Transformation and the Civil Service",
@@ -5226,7 +5246,8 @@
               "es-mtdfp-ai-guide-2026",
               "es-aepd-agentic-ai-guidance-2026",
               "es-ccn-stic-863-2026",
-              "es-sandbox-results-2026"
+              "es-sandbox-results-2026",
+              "es-rd729-2023-aesia-statute"
             ]
           },
           {
@@ -9941,6 +9962,15 @@
                 "note": "On request, it gives organisations bound by the EU AI Act individual opinions on how the act applies to their case, normally within 30 days."
               },
               {
+                "id": "bodies-5243d570c838273ceebd44047f569763",
+                "name": "Główny Urząd Miar",
+                "name_en": "Central Office of Measures",
+                "short": "GUM",
+                "website": "https://www.gum.gov.pl/",
+                "basis": "mandate",
+                "note": "Its Artificial Intelligence Laboratory lists developing AI standards among its tasks."
+              },
+              {
                 "id": "bodies-3d972bea52cb5a47ba385551a7bef782",
                 "name": "Pełnomocnik Rządu do spraw Cyberbezpieczeństwa",
                 "name_en": "Government Plenipotentiary for Cybersecurity",
@@ -9960,7 +9990,8 @@
               "pl-ai-act1003-2026",
               "pl-cyber-plenipotentiary-ai-2026",
               "pl-il-ai-act-guide-2026",
-              "r5-eu-ai-act-article74"
+              "r5-eu-ai-act-article74",
+              "pl-gum-ai-laboratory"
             ]
           },
           {
@@ -23233,6 +23264,13 @@
             "code": "standards_guidance",
             "bodies": [
               {
+                "id": "bodies-8b72d0ebaaec4ea653a4a8292106308d",
+                "body_id": "related_bodies-b99e96dc6b88504faf9248e18a9b61eb",
+                "name": "AI Product and System Evaluation Center (AIEC)",
+                "basis": "mandate",
+                "note": "It was set up to build Taiwan's evaluation system for AI products and systems and to provide related guidance."
+              },
+              {
                 "id": "bodies-a0fff418e1874f9f94abf1294d4d8b1b",
                 "body_id": "related_bodies-edcf4d540a6a46df9fee7dfa2dbe5661",
                 "name": "Research Institute for Democracy, Society and Emerging Technology",
@@ -23269,7 +23307,8 @@
               "tw-dset-sanitized-corpus-2026",
               "tw-acs-ai-agents-2026",
               "tw-mol-ai-guidelines-2026",
-              "tw-bsmi-ai-standards-2026"
+              "tw-bsmi-ai-standards-2026",
+              "tw-aiec-evaluation-procedure-2025"
             ]
           },
           {
@@ -23695,6 +23734,13 @@
                 "note": "It says that it is committed to developing Malaysian standards for AI and adopting international ones, such as ISO/IEC 42001."
               },
               {
+                "id": "bodies-17182d4ceb3da648c169e36e88e40ebe",
+                "body_id": "related_bodies-82a98300434f584c997273949537a132",
+                "name": "AI Malaysia Berhad",
+                "basis": "mandate",
+                "note": "Its core responsibilities include developing governance frameworks, codes of ethics and standards for trusted AI governance."
+              },
+              {
                 "id": "bodies-bd817464705348c08a5a68d24eb9066d",
                 "body_id": "related_bodies-12b9fa56ceef4d39a146170ca934e943",
                 "name": "National Cyber Security Agency",
@@ -23727,7 +23773,6 @@
                 "note": "Its technology risk guidelines, revised in 2024, ask capital market firms that adopt AI to follow principles such as accountability, transparency and fairness."
               }
             ],
-            "note": "AI Malaysia Berhad is not listed because its announced task of developing governance frameworks, codes of ethics and standards does not say whom they are for.",
             "source_ids": [
               "my-digital-2026-07",
               "my-jsm-ai-standards",
@@ -52367,6 +52412,16 @@
           "source_ids": [
             "es-plan"
           ]
+        },
+        {
+          "id": "claims-716bb660f74fc8b1cbc92312cdca71b2",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "mandate",
+          "text": "It is to develop standards for safe testing environments.",
+          "source_ids": [
+            "es-plan"
+          ]
         }
       ],
       "ai_act_role": {
@@ -53020,7 +53075,7 @@
           "source_ids": [
             "no-altinget-holte-2026"
           ],
-          "confidence": "medium",
+          "confidence": "high",
           "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
         }
       ],
@@ -61610,25 +61665,39 @@
           "source_ids": [
             "my-hansard-dr-2026-11-24"
           ]
-        }
-      ],
-      "function_notes": [
-        {
-          "id": "function_notes-54aa2197d5525e8bb3053f750a5d1abe",
-          "code": "research",
-          "text": "The Minister of Digital named research on AI safety risks in general. We count research only when a text names a specific AI risk or a research programme.",
-          "source_ids": [
-            "my-hansard-dr-2026-11-24"
-          ]
         },
         {
-          "id": "function_notes-94b42449ff0b5c0f9d0a1c45ded34e13",
+          "id": "claims-9ed65513f7c8cc59e286e8cacd030286",
+          "kind": "function",
           "code": "standards_guidance",
-          "text": "The institute's overview says it develops standards and technical guidance for safer AI deployment. It offers developers and deployers test methods and benchmarks, but does not say that the standards or guidance are addressed to them, which is what we count.",
+          "basis": "mandate",
+          "text": "It is to develop the standards and technical guidance needed for safer AI deployment.",
           "source_ids": [
             "my-aisafe-overview"
           ]
         },
+        {
+          "id": "claims-f09a8d0fe24ae4b4f6b02275d81afe55",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "mandate",
+          "text": "Its planned governance, safety and regulatory support includes the development of standards.",
+          "source_ids": [
+            "my-digital-2026-07"
+          ]
+        },
+        {
+          "id": "claims-5ad6d24f8a6715aa8b69f64cd5434d1c",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "text": "The Minister of Digital, Gobind Singh Deo, told the Dewan Rakyat that it will focus on research into the safety risks of AI technology, alongside testing and assessing them.",
+          "source_ids": [
+            "my-hansard-dr-2026-11-24"
+          ]
+        }
+      ],
+      "function_notes": [
         {
           "id": "function_notes-84b3e8d153615c8f98153abd551c46a6",
           "code": "sandbox",
@@ -62006,24 +62075,35 @@
           "source_ids": [
             "in-ls-q1645-2026"
           ]
-        }
-      ],
-      "function_notes": [
+        },
         {
-          "id": "function_notes-d5c8a9c29a0e50428a634b94fa73f6f1",
-          "code": "research",
-          "text": "The call for partners says it was set up to advance research on AI governance and to pioneer approaches to AI safety. We count research only when a text names a specific AI risk or a research programme.",
+          "id": "claims-864713e38e826829fedb7c4eb57002de",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "mandate",
+          "text": "It is to develop standards, the Ministry of Electronics and Information Technology told parliament in July 2026.",
           "source_ids": [
-            "in-indiaai-partners-2025"
+            "in-ls-q1645-2026"
           ]
         },
         {
-          "id": "function_notes-2b3fea2f7a955a64bf2a3a9beab51284",
-          "code": "standards_guidance",
-          "text": "The ministry told parliament in July 2026 that it is to develop standards, but not for whom, and we count standards only when they are for developers, providers or users of AI. The government's guidelines of November 2025 recommend that it provide guidance notes and model codes on AI development and deployment, but a recommendation does not assign a task.",
+          "id": "claims-1f743943333ccbbe6f50fc01fcd3697b",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "text": "It is to undertake safety research, the Ministry of Electronics and Information Technology told parliament in July 2026.",
           "source_ids": [
-            "in-ls-q1645-2026",
-            "in-guidelines-2025"
+            "in-ls-q1645-2026"
+          ]
+        },
+        {
+          "id": "claims-df77a98bb229d74a4ff07fdc125a31d0",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "text": "It was announced in January 2025 to advance science-based and indigenous research on AI safety and governance.",
+          "source_ids": [
+            "in-pib-2026-07-27"
           ]
         }
       ]
@@ -62427,6 +62507,17 @@
             "ke-draft-policy-2026"
           ],
           "proposed": true
+        },
+        {
+          "id": "claims-67779a9c608ba56431f9f3d4eba6e9a7",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "text": "Under the draft policy, it would be the national technical institution responsible for AI safety research, among other tasks.",
+          "source_ids": [
+            "ke-draft-policy-2026"
+          ],
+          "proposed": true
         }
       ],
       "function_notes": [
@@ -62446,14 +62537,6 @@
           "source_ids": [
             "catalogue-agentic-report",
             "gb-joint-testing"
-          ]
-        },
-        {
-          "id": "function_notes-5df44ac8378357979838d6860cb2754d",
-          "code": "research",
-          "text": "The draft policy names AI safety research in general among its tasks. We count research only when a text names a specific AI risk or a research programme.",
-          "source_ids": [
-            "ke-draft-policy-2026"
           ]
         }
       ]
@@ -65132,6 +65215,17 @@
               "claims",
               {
                 "id": "claims-13e6bdd9512f4b9f804f7eb6078d01a5"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "es-isia"
+              },
+              "claims",
+              {
+                "id": "claims-716bb660f74fc8b1cbc92312cdca71b2"
               },
               "text"
             ]
@@ -73703,6 +73797,17 @@
                 "id": "claims-a867aab2cc294349922476268ff28da1"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "my-aisafe"
+              },
+              "claims",
+              {
+                "id": "claims-f09a8d0fe24ae4b4f6b02275d81afe55"
+              },
+              "text"
             ]
           ],
           "anchors": [
@@ -73915,6 +74020,26 @@
               "cells",
               {
                 "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-17182d4ceb3da648c169e36e88e40ebe"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-17182d4ceb3da648c169e36e88e40ebe"
               },
               "note"
             ]
@@ -75350,7 +75475,35 @@
         "text_sha256": "285184ce535eebff2b67d13cdb379cf796e542d22fcf3fe3ccebd66307c395dd",
         "text_scheme": 1
       },
-      "access_note": "Final offline snapshot review on 17 October 2026 retained the previously saved full Bernama article. Its heading is ASEAN AI Safety Network Secretariat To Be Based In Kuala Lumpur, and its body gives the secretariat location. The archive target uses bernama.com while the registered URL uses www.bernama.com; the automatic target check rejected this host variant, not the article content. The original and rendered requests failed and the separate archive lookup returned HTTP 404. The existing snapshot remains valid retained article bytes; the latest run did not create a replacement. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260207005350/https://bernama.com/en/news.php?id=2513540."
+      "access_note": "Final offline snapshot review on 17 October 2026 retained the previously saved full Bernama article. Its heading is ASEAN AI Safety Network Secretariat To Be Based In Kuala Lumpur, and its body gives the secretariat location. The archive target uses bernama.com while the registered URL uses www.bernama.com; the automatic target check rejected this host variant, not the article content. The original and rendered requests failed and the separate archive lookup returned HTTP 404. The existing snapshot remains valid retained article bytes; the latest run did not create a replacement. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260207005350/https://bernama.com/en/news.php?id=2513540.",
+      "excerpts": [
+        {
+          "text": "The Secretariat of the ASEAN Artificial Intelligence (AI) Safety Network will be based in Kuala Lumpur",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Digital Minister Gobind Singh Deo said the ASEAN Digital Ministers had endorsed the Declaration on the Establishment of the ASEAN AI Safety Network",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        }
+      ]
     },
     {
       "id": "mn-mddic-legal",
@@ -78105,23 +78258,6 @@
             ]
           ],
           "accessed": "2026-12-22"
-        },
-        {
-          "text": "Institutions such as the AI Safety Institute, referenced in the next section of this report, should provide guidance notes, model codes, or master circulars clarifying how existing laws apply to AI development and deployment.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "function_notes",
-              {
-                "id": "function_notes-2b3fea2f7a955a64bf2a3a9beab51284"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-12-23"
         }
       ],
       "origin": "IN",
@@ -79133,17 +79269,6 @@
                 "id": "in-2025-designated"
               },
               "by"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "function_notes",
-              {
-                "id": "function_notes-d5c8a9c29a0e50428a634b94fa73f6f1"
-              },
-              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -79912,9 +80037,9 @@
               {
                 "id": "ke-ai-safety-institute"
               },
-              "function_notes",
+              "claims",
               {
-                "id": "function_notes-5df44ac8378357979838d6860cb2754d"
+                "id": "claims-b0071e43d37c5656b5e927e68b1c4e3b"
               },
               "text"
             ],
@@ -79925,7 +80050,7 @@
               },
               "claims",
               {
-                "id": "claims-b0071e43d37c5656b5e927e68b1c4e3b"
+                "id": "claims-67779a9c608ba56431f9f3d4eba6e9a7"
               },
               "text"
             ]
@@ -154779,26 +154904,9 @@
               {
                 "id": "my-aisafe"
               },
-              "function_notes",
+              "claims",
               {
-                "id": "function_notes-94b42449ff0b5c0f9d0a1c45ded34e13"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-12-23"
-        },
-        {
-          "text": "Clear test methods and benchmarks to build towards",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "my-aisafe"
-              },
-              "function_notes",
-              {
-                "id": "function_notes-94b42449ff0b5c0f9d0a1c45ded34e13"
+                "id": "claims-9ed65513f7c8cc59e286e8cacd030286"
               },
               "text"
             ]
@@ -162534,6 +162642,17 @@
                 "id": "in-aisi"
               },
               "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-df77a98bb229d74a4ff07fdc125a31d0"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-21"
@@ -167310,9 +167429,20 @@
               {
                 "id": "in-aisi"
               },
-              "function_notes",
+              "claims",
               {
-                "id": "function_notes-2b3fea2f7a955a64bf2a3a9beab51284"
+                "id": "claims-864713e38e826829fedb7c4eb57002de"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-1f743943333ccbbe6f50fc01fcd3697b"
               },
               "text"
             ]
@@ -186039,9 +186169,9 @@
               {
                 "id": "my-aisafe"
               },
-              "function_notes",
+              "claims",
               {
-                "id": "function_notes-54aa2197d5525e8bb3053f750a5d1abe"
+                "id": "claims-5ad6d24f8a6715aa8b69f64cd5434d1c"
               },
               "text"
             ]
@@ -203124,6 +203254,52 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "3.º Elaborar guías prácticas para la implementación de sistemas de inteligencia artificial éticos y confiables.",
+          "gloss": "3. To draw up practical guides for implementing ethical and trustworthy artificial intelligence systems.",
+          "accessed": "2026-12-16",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "d) Al Departamento de sensibilización, formación, difusión, promoción y concienciación le corresponde:",
+              "gloss": "d) the Department for Awareness, Training, Dissemination and Promotion is responsible for:"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-170ff3f7793447fb21f18101e2ede86d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-170ff3f7793447fb21f18101e2ede86d"
+              },
+              "note"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -228750,6 +228926,38 @@
                 "id": "bodies-70d531146b0349a3923da77461a2a09e"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-8b72d0ebaaec4ea653a4a8292106308d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-8b72d0ebaaec4ea653a4a8292106308d"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -233022,6 +233230,38 @@
                 "id": "bodies-bee58b1da9ea5bf7bb2bfd48889b221b"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f3a0b3d40b65d0ed1d262252334bc8b5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f3a0b3d40b65d0ed1d262252334bc8b5"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -233111,6 +233351,22 @@
               "cells",
               {
                 "code": "certification"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f3a0b3d40b65d0ed1d262252334bc8b5"
               },
               "note"
             ]
@@ -237609,9 +237865,71 @@
                 "id": "bodies-acf3c50531415347ad47a1d92ed178df"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-5243d570c838273ceebd44047f569763"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "opracowywaniem standardów AI;",
+          "gloss": "developing AI standards;",
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Nasze zadania",
+              "kind": "heading",
+              "gloss": "Our tasks"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-5243d570c838273ceebd44047f569763"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-5243d570c838273ceebd44047f569763"
+              },
+              "note"
+            ]
+          ]
         }
       ]
     },
