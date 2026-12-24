@@ -3307,7 +3307,7 @@
               {
                 "id": "bodies-1a6b7975a1b45427bbcbc6f9d92b524e",
                 "name": "Medicines and Healthcare products Regulatory Agency",
-                "basis": "mandate",
+                "basis": "both",
                 "note": "Its AI Airlock, a regulatory sandbox for medical devices that use AI, has completed two testing phases with 11 innovators since 2024."
               }
             ],
@@ -5721,17 +5721,6 @@
           ]
         },
         {
-          "id": "claims-c4bbf808111b4925ba6250827e7964b6",
-          "kind": "function",
-          "code": "evaluation_methods",
-          "basis": "mandate",
-          "body_id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015",
-          "text": "Its Centre for AI Security and Safety builds tools and frameworks to test the security and safety of AI models.",
-          "source_ids": [
-            "no-simula-caiss"
-          ]
-        },
-        {
           "id": "claims-ee8d933a72c845869189f8fe89d329db",
           "kind": "function",
           "code": "research",
@@ -5896,9 +5885,8 @@
                 "id": "bodies-37522cd97b544c239daa04784340f9bb",
                 "body_id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015",
                 "name": "Simula Research Laboratory",
-                "basis": "mandate",
+                "basis": "both",
                 "short": "Simula",
-                "claim_id": "claims-b83e89981c524050ab4f1015d7a2633b",
                 "note": "Its joint centre with SimulaMet reported in August 2026 on tests of 21 language models; under pressure, even the strongest open model failed critically in about one in five responses."
               },
               {
@@ -5925,9 +5913,8 @@
                 "id": "bodies-2cba4541af594eaf94495bf5711bb028",
                 "body_id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015",
                 "name": "Simula Research Laboratory",
-                "basis": "mandate",
+                "basis": "both",
                 "short": "Simula",
-                "claim_id": "claims-c4bbf808111b4925ba6250827e7964b6",
                 "note": "Its joint centre with SimulaMet developed SimpleAudit, an open-source tool that tests AI models' safety by simulating a persistent user who rephrases and insists."
               }
             ],
@@ -10196,7 +10183,8 @@
           "source_ids": [
             "ie-ai-office-established-2026",
             "eu-ai-act-authorities-2026",
-            "ie-si405-2026"
+            "ie-si405-2026",
+            "ie-act31-2026"
           ],
           "authority_roles": [
             "market_surveillance",
@@ -10206,7 +10194,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
-          "designation_note": "The Regulation of Artificial Intelligence Act 2026 set it up as an independent statutory body, and it is the single point of contact; its market surveillance role rests on S.I. 405 of 2026."
+          "designation_note": "The Regulation of Artificial Intelligence Act 2026 set it up and designates it as the single point of contact. A ministerial regulation, S.I. 405 of 2026, designates it as a market surveillance authority."
         },
         {
           "name": "Minister for Enterprise, Tourism and Employment",
@@ -53173,6 +53161,18 @@
             "gb-no-ai-statement-2026"
           ]
         }
+      ],
+      "function_notes": [
+        {
+          "id": "function_notes-3f06a870eae71ffb61b5963860de1d4c",
+          "code": "model_testing",
+          "source_ids": [
+            "no-storting-votes-200447-2026",
+            "no-innst-16s-2026-27",
+            "no-prop1s-2026-27-dfd"
+          ],
+          "text": "Parliament adopted KI Norge's money for 2027 on 15 December 2026; the task itself stands only in the government's budget proposal."
+        }
       ]
     },
     {
@@ -58966,7 +58966,8 @@
         "kr-trend-26-02-2026",
         "kr-aisi-eng",
         "kr-seminar-8-2026",
-        "pl-nask-korea-aisi-2026"
+        "pl-nask-korea-aisi-2026",
+        "kr-boannews-support-desk-2026"
       ],
       "people": [
         {
@@ -59497,6 +59498,16 @@
           "text": "It is tasked by the AI Basic Act with support for securing the safety of AI systems under its Article 32.",
           "source_ids": [
             "kr-aibasic-art12"
+          ]
+        },
+        {
+          "id": "claims-f1c1bafaaf5e4efc59387ada7100d523",
+          "kind": "function",
+          "code": "regulatory_support",
+          "basis": "activity",
+          "text": "It is one of the expert bodies whose staff advise companies at the government's support desk for the AI Basic Act.",
+          "source_ids": [
+            "kr-boannews-support-desk-2026"
           ]
         },
         {
@@ -166969,6 +166980,17 @@
               },
               "testing_capacity",
               "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-3f06a870eae71ffb61b5963860de1d4c"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-24",
@@ -196195,6 +196217,17 @@
                 "id": "funding-0475119a71cc5e2099e293d3a48356b0"
               },
               "period"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-3f06a870eae71ffb61b5963860de1d4c"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-15"
@@ -196317,6 +196350,17 @@
               },
               "testing_capacity",
               "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-3f06a870eae71ffb61b5963860de1d4c"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-15"
@@ -196451,6 +196495,17 @@
               },
               "testing_capacity",
               "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-3f06a870eae71ffb61b5963860de1d4c"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-15"
@@ -199264,6 +199319,23 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Minister for Enterprise, Tourism and Employment, in exercise of the powers conferred on me by section 3 of the European Communities Act 1972",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-15"
         }
       ],
       "snapshot": {
@@ -208966,6 +209038,22 @@
                 "id": "bodies-1a6b7975a1b45427bbcbc6f9d92b524e"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-1a6b7975a1b45427bbcbc6f9d92b524e"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -224308,11 +224396,16 @@
               {
                 "id": "NO"
               },
-              "claims",
+              "function_coverage",
+              "cells",
               {
-                "id": "claims-c4bbf808111b4925ba6250827e7964b6"
+                "code": "evaluation_methods"
               },
-              "text"
+              "bodies",
+              {
+                "id": "bodies-2cba4541af594eaf94495bf5711bb028"
+              },
+              "note"
             ],
             [
               "jurisdictions",
@@ -224328,7 +224421,7 @@
               {
                 "id": "bodies-2cba4541af594eaf94495bf5711bb028"
               },
-              "note"
+              "name"
             ]
           ],
           "accessed": "2026-12-22",
@@ -224436,6 +224529,34 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "CAISS publish reports from their research, testing and evaluations of the security and safety of AI models and systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-37522cd97b544c239daa04784340f9bb"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "hosted at Simula Research Laboratory",
+              "kind": "definition"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -254240,6 +254361,34 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "The Office is designated as the single point of contact for the purposes of Article 70(2).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "instrument_status_checked": "2026-12-23"
@@ -254449,6 +254598,22 @@
                 "id": "bodies-37522cd97b544c239daa04784340f9bb"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-37522cd97b544c239daa04784340f9bb"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -254581,6 +254746,22 @@
                 "id": "bodies-2cba4541af594eaf94495bf5711bb028"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-2cba4541af594eaf94495bf5711bb028"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -254658,6 +254839,22 @@
                 "id": "related_bodies-74f2092fa4104fc3aefbf4e1abce5015"
               },
               "setup_kind"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-37522cd97b544c239daa04784340f9bb"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-22"
@@ -271583,6 +271780,51 @@
         "retrieved": "2026-12-23T16:50:14Z",
         "sha256": "e21fdccfd0e16f5b0e4313cdfecd1d8e049a789b5e5969a5e5bc8b2668870ef1",
         "text_sha256": "5f025708c0393730f5c1c30fa363f5ce862f771f005de0152092b66a89b86e1e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-boannews-support-desk-2026",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=141626",
+      "title": "과기정통부, ‘AI기본법 지원데스크’서 중소·스타트업 밀착 자문",
+      "title_en": "Science ministry gives small firms and start-ups close advice at the AI Basic Act support desk",
+      "publisher": "보안뉴스 (Boannews)",
+      "type": "secondary",
+      "published": "2026-01-22",
+      "accessed": "2026-12-24",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "전문기관의 법·제도 및 기술 분야 전문인력들이 참여해 정확하고 신속한 상담·안내를 제공하되, 상담 내용은 비공개가 원칙이다.",
+          "gloss": "Legal and technical specialists from the expert bodies take part and give accurate and quick advice and guidance; what is discussed is confidential as a rule.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-f1c1bafaaf5e4efc59387ada7100d523"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-24",
+          "anchors": [
+            {
+              "text": "전문기관은 한국지능정보사회진흥원, 인공지능안전연구소, 한국정보통신기술협회, 정보통신정책연구원 등이다.",
+              "kind": "definition",
+              "gloss": "The expert bodies include the National Information Society Agency, the AI Safety Institute, the Telecommunications Technology Association and the Korea Information Society Development Institute."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-24T13:48:39Z",
+        "sha256": "35c04f25f2752d949bdeef71499afffce30422a3e5d0d89bfc92fdcac8ec7e11",
+        "text_sha256": "0805f6f938fb39b6d7cee3e2e3e78109308774aabeee83320a0eb4343c7bf2d4",
         "text_scheme": 1
       }
     }
