@@ -172,7 +172,7 @@
       },
       {
         "id": "institute-functions",
-        "text": "Institutes' functions: For each function we track, we searched government texts about the institute and, where they exist, its founding texts, website and publications. Active: a source reports a named piece of work the institute did. Assigned: a founding text, law, plan or announcement gives it the task, or the institute describes it as its role. Proposed: the task stands only in a proposal or draft. A function can be both. 'Active since' is the date of our oldest source for the work; the work itself may have started earlier. Where we found neither, the function is listed as not found; the institute may still have the role. Work and agreements count as active only from the day the body exists; an agreement signed earlier, or only announced, shows an assigned task."
+        "text": "Institutes' functions: For each function we track, we searched government texts about the institute and, where they exist, its founding texts, website and publications. Active: a source reports a named piece of work the institute did. Assigned: a founding text, law, plan or announcement gives it the task, or the institute describes it as its role. Proposed: the task stands only in a proposal or draft. A function can be both active and assigned. 'Active since' is the date of our oldest source for the work; the work itself may have started earlier. Where we found none of these, the function is listed as not found; the institute may still have the role. Work and agreements count as active only from the day the body exists; an agreement signed earlier, or only announced, shows an assigned task."
       },
       {
         "id": "function-coverage",
