@@ -3825,7 +3825,7 @@
                 "note": "Its AI centre is developing tools to assess the risk that AI is used to manipulate information, in particular as a contribution to INESIA."
               }
             ],
-            "note": "PEReN's 2026 roadmap says it will develop shared methods, metrics and tools to measure the fairness, explainability and transparency of the systems it evaluates.",
+            "note": "PEReN's 2026 roadmap says it will develop shared methods, metrics and tools to measure the fairness, explainability and transparency of the systems evaluated.",
             "source_ids": [
               "fr-peren-roadmap-2026",
               "fr-cnil-paname-2026",
@@ -5694,7 +5694,7 @@
           "code": "model_testing",
           "basis": "mandate",
           "body_id": "related_bodies-33aa7a7f8c434cbebfe73e7b56db385c",
-          "text": "Its SEAL lab evaluates the capabilities and safety of large language models for uses in national security.",
+          "text": "Its SEAL lab evaluates the capabilities, safety and security of large language models for uses in national security.",
           "source_ids": [
             "no-ffi-seal"
           ]
@@ -5888,7 +5888,7 @@
                 "name_en": "Norwegian Defence Research Establishment",
                 "short": "FFI",
                 "claim_id": "claims-37334c2a0fbb4ba482c6217322ee9737",
-                "note": "Its AI lab evaluates the capabilities and safety of large language models for uses relevant to national security, especially in the Armed Forces."
+                "note": "Its AI lab evaluates the capabilities, safety and security of large language models for uses relevant to national security, especially in the Armed Forces."
               }
             ],
             "source_ids": [
@@ -10642,7 +10642,7 @@
                 "body_id": "related_bodies-9104d0ab1fcf448b8dec94b322b5f345",
                 "name": "Workplace Relations Commission",
                 "basis": "activity",
-                "note": "Its web page on the AI Act tells employers to identify AI tools that may be high-risk or banned and build human oversight into decisions."
+                "note": "Its web page on the AI Act tells employers to identify AI tools that may be high-risk or banned and build human oversight into decisions, and says that public guidance is still to come."
               }
             ],
             "sector_bodies": [
@@ -12843,7 +12843,7 @@
                 "name": "Digitaliseringsstyrelsen",
                 "name_en": "Danish Agency for Digital Government",
                 "basis": "mandate",
-                "note": "It supervises several of the AI Act's bans, including social scoring, under a 2025 law that an act adopted in December 2026 is to replace."
+                "note": "It supervises several of the AI Act's bans, including social scoring, under a 2025 law that an act adopted on 17 December 2026 is to replace."
               },
               {
                 "id": "bodies-ba87a09a470c48f38ce2d24e45129633",
@@ -12851,7 +12851,7 @@
                 "name": "Datatilsynet",
                 "name_en": "Danish Data Protection Agency",
                 "basis": "mandate",
-                "note": "It supervises two of the AI Act's bans under a 2025 law, which an act that parliament adopted on 17 December 2026 is to replace."
+                "note": "It supervises two of the AI Act's bans under a 2025 law that an act adopted on 17 December 2026 is to replace."
               },
               {
                 "id": "bodies-6b55a639dbf14b47b610a7998fc19990",
@@ -12859,7 +12859,7 @@
                 "name": "Domstolsstyrelsen",
                 "name_en": "Court Administration",
                 "basis": "mandate",
-                "note": "Under a 2025 law, due to be replaced by an act passed in December 2026, it checks that courts' non-judicial work avoids banned AI uses."
+                "note": "It checks that courts' non-judicial work avoids banned AI uses, under a 2025 law that an act adopted on 17 December 2026 is to replace."
               }
             ],
             "source_ids": [
@@ -15673,7 +15673,8 @@
           ],
           "designation_basis": "law",
           "kind": "ai_act_authority",
-          "id": "related_bodies-df4ae7e268805b7390d577eef564c628"
+          "id": "related_bodies-df4ae7e268805b7390d577eef564c628",
+          "designation_note": "from 1 January 2027"
         },
         {
           "id": "related_bodies-a2fe3a87f5f05a6599eff2794f21ad55",
@@ -22219,7 +22220,7 @@
           "id": "claims-a8350d8c00694e07854dd48af9c2396c",
           "kind": "function",
           "code": "research",
-          "basis": "mandate",
+          "basis": "activity",
           "body_id": "related_bodies-1bd7b9d42ab55f11b3c6c1b1e532ba59",
           "lead": true,
           "text": "CnAISDA says it conducts and supports research on \"all aspects of AI safety, from theoretical foundations to testing methods, audits, governance and social impacts\".",
@@ -22983,7 +22984,7 @@
         {
           "name": "Legal Bureau of the Legislative Yuan",
           "website": "https://www.ly.gov.tw/",
-          "role": "Its report on AI governance makes legislative proposals for members of parliament.",
+          "role": "Its report on AI governance gives members of parliament recommendations for legislation.",
           "counts_as_aisi": false,
           "source_ids": [
             "tw-ly-ai-governance-report-2025"
@@ -35743,15 +35744,9 @@
                 "name": "Cyber Security Council",
                 "basis": "activity",
                 "note": "Its national policy sets minimum security requirements for adopting AI in the UAE, including human oversight of critical decisions."
-              },
-              {
-                "id": "bodies-d4877cbbe16243f383fc906d9c21142a",
-                "body_id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af",
-                "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
-                "basis": "activity",
-                "note": "Its 2024 charter for developing and using AI calls for the highest safety standards, human oversight, and changing or removing systems that pose risks."
               }
             ],
+            "note": "The AI office is not listed because its 2024 charter, which calls for the highest safety standards and human oversight, is not addressed to those who develop, provide or deploy AI.",
             "source_ids": [
               "ae-csc-ai-security-policy",
               "ae-ai-charter-2024"
@@ -52876,7 +52871,7 @@
       },
       "testing_capacity": {
         "state": "planned",
-        "notes": "The budget release says the government will extend KI Norge's mandate to include AI safety work and proposes NOK 30 million to strengthen this work. Parliament adopted KI Norge's 2027 budget post, NOK 45.1m, on 15 December 2026. The adopted text gives only the amount; the model-evaluation task stands in the government's proposal.",
+        "notes": "The budget release says the government intends to expand KI Norge's mandate to include AI safety work and proposes NOK 30 million to strengthen this work. Parliament adopted KI Norge's 2027 budget post, NOK 45.1m, on 15 December 2026. The adopted text gives only the amount; the model-evaluation task stands in the government's proposal.",
         "source_ids": [
           "no-budget",
           "no-innst-16s-2026-27",
@@ -53021,12 +53016,11 @@
         {
           "total": null,
           "as_of": "2026-08-24",
-          "description": "12 to 15 people",
+          "description": "12 to 15 people, according to its director",
           "source_ids": [
             "no-altinget-holte-2026"
           ],
-          "confidence": "low",
-          "figure_source": "press_report",
+          "confidence": "medium",
           "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
         }
       ],
@@ -56948,7 +56942,7 @@
           "annual_basis": "Nominal FY2025 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile is cited.",
           "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6",
           "coverage": "whole_institute",
-          "notes": "The Cabinet Office assigns the whole JPY 8.8bn to strengthening the institute and calls it the institute's activity budget. On 22 January 2026 JPY 1.39bn was allocated to strengthening the institute through IPA, its host, and JPY 4.12bn to a project that also covers safety research in AI robotics, with grants to IPA and to AIST, a national research institute; separately, JPY 3.89bn pays for two surveys, of which only one, on evaluating AI safety, is listed among the uses of the JPY 8.8bn, so the parts do not add up to the total. The projects run into FY2026 only if carry-over is approved.",
+          "notes": "The Cabinet Office assigns the whole JPY 8.8bn to strengthening the institute and calls it the institute's activity budget. On 22 January 2026 JPY 1.39bn was allocated to strengthening the institute through IPA, its host, and JPY 4.12bn to a project that also covers safety research in AI robotics, with grants to IPA and to AIST, a national research institute; separately, JPY 3.89bn pays for two studies, of which only one, on evaluating AI safety, is listed among the uses of the JPY 8.8bn, so the parts do not add up to the total. The projects run into FY2026 only if carry-over is approved.",
           "annual_period": {
             "start": "2025-04-01",
             "end": "2026-03-31"
@@ -58433,7 +58427,7 @@
           "basis": "activity",
           "text": "It released an AI safety evaluation tool as open-source software.",
           "source_ids": [
-            "catalogue-jp-index"
+            "jp-aisi-evaluation-tool-2025"
           ]
         },
         {
@@ -58996,7 +58990,7 @@
           "counterparty": "Kakao",
           "state": "signed",
           "date": "2026-09-28",
-          "scope": "Memorandum of understanding on joint AI safety evaluation: the Korean technology company Kakao provides its AI models and agents for evaluation, the institute runs the evaluations and develops the methods, and the two review results jointly and agree what is disclosed.",
+          "scope": "Memorandum of understanding on joint AI safety evaluation: the Korean technology company Kakao provides its AI models and agents for evaluation, the institute runs the evaluations and develops the methods, and the two review results jointly and consult each other on what is disclosed.",
           "source_ids": [
             "kr-kakao-mou-2026"
           ],
@@ -60604,7 +60598,7 @@
         {
           "state": "signed",
           "date": "2026-04-01",
-          "scope": "Government memorandum of understanding; technical exchanges with the institute on emerging capabilities and risks, and joint safety evaluations. The government MOU states signed on 1 April 2026; Anthropic's 31 March announcement says signed that day. The reason for the discrepancy is not established.",
+          "scope": "Government memorandum of understanding; technical exchanges with the institute on emerging capabilities and risks, and joint safety evaluations. The government's text says that it was signed on 1 April 2026, Anthropic's announcement of 31 March that it was signed that day.",
           "source_ids": [
             "au-anthropic-mou-2026",
             "au-anthropic-news-2026"
@@ -60618,7 +60612,7 @@
         {
           "state": "announced",
           "date": "2026-10-06",
-          "scope": "Anthropic reported on 6 October 2026 that it was finalising a separate agreement with the Australian AI Safety Institute for independent model evaluations. Completion was not established by the report.",
+          "scope": "Anthropic reported on 6 October 2026 that it was finalising a separate agreement with the Australian AI Safety Institute for independent model evaluations. We found no report that it has been signed.",
           "source_ids": [
             "au-forbes-2026"
           ],
@@ -65509,7 +65503,7 @@
               "description"
             ]
           ],
-          "gloss": "extend KI Norge's mandate",
+          "gloss": "expand KI Norge's mandate",
           "accessed": "2026-10-17"
         },
         {
@@ -65586,7 +65580,7 @@
         },
         {
           "text": "Regjeringa vil utvide mandatet til KI Norge så det inkluderer arbeid med KI-sikkerheit, og foreslår 30 millionar kroner til å styrke arbeidet på dette feltet.",
-          "gloss": "The government will extend KI Norge's mandate to include AI safety work and proposes NOK 30 million to strengthen work in this field.",
+          "gloss": "The government intends to expand KI Norge's mandate to include AI safety work and proposes NOK 30 million to strengthen work in this field.",
           "supports": [
             [
               "institutes",
@@ -68302,7 +68296,7 @@
             ]
           ],
           "accessed": "2026-10-19",
-          "gloss": "AISI itself develops evaluation tools."
+          "gloss": "AISI is to develop evaluation tools itself."
         },
         {
           "text": "AI評価手法の構築、専用テストベッド・計算資源の整備等",
@@ -68349,7 +68343,7 @@
             ]
           ],
           "accessed": "2026-10-19",
-          "gloss": "Commissioned to AIST: research and development on the safety of robots that work alongside people and similar systems, drawing up guidelines, and further study towards international standardisation."
+          "gloss": "To be commissioned to AIST: research and development on the safety of robots that work alongside people and similar systems, drawing up guidelines, and further study towards international standardisation."
         },
         {
           "text": "自民党デジタル社会推進本部 AI・web3小委員会提言(R7.12.19)",
@@ -73005,7 +72999,7 @@
               "summary"
             ]
           ],
-          "gloss": "The AI Evaluation Centre includes structures such as a system promotion committee and a technical review panel, will formulate the 'AI Product and System Evaluation System' and the 'AI Product and System Evaluation Guidelines', establish the evaluation methods and norms that Taiwan's AI products and systems are to follow, and provide domestic AI product evaluation services with a view to protecting product users' rights; it will also successively establish certification bodies and testing laboratories next year (113) to provide AI evaluation and verification services, achieve the aim of promoting the positive development of the AI industry, ensure that AI technology can be used correctly, improve the performance and safety of domestic AI products, and take an important step towards developing a trustworthy AI environment in Taiwan.",
+          "gloss": "The AI Evaluation Centre includes structures such as a system promotion committee and a technical review panel, will formulate the 'AI Product and System Evaluation System' and the 'AI Product and System Evaluation Guidelines', establish the evaluation methods and norms that Taiwan's AI products and systems are to follow, and provide domestic AI product evaluation services with a view to protecting product users' rights; it will also successively establish certification bodies and testing laboratories next year (2024) to provide AI evaluation and verification services, achieve the aim of promoting the positive development of the AI industry, ensure that AI technology can be used correctly, improve the performance and safety of domestic AI products, and take an important step towards developing a trustworthy AI environment in Taiwan.",
           "anchors": [
             {
               "text": "數位發展部已展開AI評測工作，並在今(6)日於台北科技大學舉辦「AI產品與系統評測中心」啟動活動",
@@ -81553,7 +81547,7 @@
     {
       "id": "za-cabinet-2026",
       "url": "https://www.gov.za/sites/default/files/Fact%2013%20Statement%20Wednesday%2C%2013%20May%202026.pdf",
-      "title": "Statement on the Cabinet meeting of 13 May 2026",
+      "title": "Statement on the Special Cabinet meeting of 13 May 2026 and Cabinet meeting of 3 June 2026",
       "publisher": "Government of South Africa",
       "type": "primary",
       "accessed": "2026-10-16",
@@ -101689,12 +101683,12 @@
       "origin": "NL",
       "title_en": "Response to member Dassen's initiative paper on \"How politics should guide AI\" (Parliamentary Paper 36974, No. 3)",
       "snapshot": {
-        "retrieved": "2026-10-17T14:08:13Z",
-        "sha256": "09825b3b3d2d19e64316fea67a0962c1f11ee20bd465e2fa5fbabc8bb92dd581",
-        "text_sha256": "6a2a5e7accd0ffa5b9d8a5694c1767dec41c1f4650811748f282d642bad2d795",
+        "retrieved": "2026-10-21T15:26:38Z",
+        "sha256": "e209ff7bd5ea92ef100292238a3ac81ab2966370608296a925cd9c09d10a431d",
+        "text_sha256": "15e43a834355365b28b70a1105535829cc6bccd308aa9dbf285d06f1778a996b",
         "text_scheme": 1
       },
-      "access_note": "The quotations are bound to the Tweede Kamer open data copy of the letter, document 2026D46392 (Kamerstuk 36974, nr. 3, dated 25 September 2026), because the tweedekamer.nl document download timed out on 21 October 2026. The open data copy was retained privately and both quotations are verbatim in it. On 23 October 2026 the page title shows the dossier title (Initiatiefnota van het lid Dassen over kunstmatige intelligentie) but the page still lists this letter, and its document download now returns the letter with both quotations verbatim."
+      "access_note": "The quotations are bound to the Tweede Kamer open data copy of the letter, document 2026D46392 (Kamerstuk 36974, nr. 3, dated 25 September 2026), because the tweedekamer.nl document download timed out on 21 October 2026. The open data copy was retained privately; it is the copy the snapshot names, and all three quotations are verbatim in it. On 23 October 2026 the page title shows the dossier title (Initiatiefnota van het lid Dassen over kunstmatige intelligentie) but the page still lists this letter, and its document download returned the letter with the two quotations recorded then."
     },
     {
       "id": "gb-approach-2024",
@@ -110686,17 +110680,6 @@
               },
               "credit",
               "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "jp-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-4d8b728d6a0d474c9fcd75fff53ee246"
-              },
-              "text"
             ]
           ],
           "accessed": "2026-10-17",
@@ -112181,6 +112164,44 @@
         "retrieved": "2026-10-17T14:24:59Z",
         "sha256": "2d02212b0e40ee988851af03f9d0231f5e3e305abe8f758fbaa05fa52246755f",
         "text_sha256": "84edb0d4a44f9573ffc16c8096e35821058c3f75fba4a37b2e99e3d118852c37",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-aisi-evaluation-tool-2025",
+      "url": "https://aisi.go.jp/output/output_information/250912/",
+      "title": "AIセーフティ評価のための評価ツールをOSSとして公開",
+      "title_en": "AI Safety Evaluation Tool Released as Open Source Software (OSS)",
+      "publisher": "Japan AI Safety Institute",
+      "type": "primary",
+      "published": "2025-09-12",
+      "accessed": "2026-12-24",
+      "language": "en",
+      "origin": "JP",
+      "access_note": "The page is bilingual; language en records the English text quoted. It bears no date itself: the institute's list of outputs dates it 12 September 2025.",
+      "excerpts": [
+        {
+          "text": "An evaluation tool designed to conduct AI safety evaluations of AI systems has been released as Open Source Software (OSS)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-4d8b728d6a0d474c9fcd75fff53ee246"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-24"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-24T02:38:54Z",
+        "sha256": "7f670fcb54108ed8775082430721fa44fb2620f2bf95a21d8ba5d8be36cdf55b",
+        "text_sha256": "e067cfe8c38aad137323a6faf8c4d061091875111f7bd50ebcfdac644cd09f13",
         "text_scheme": 1
       }
     },
@@ -161884,7 +161905,7 @@
             ]
           ],
           "accessed": "2026-10-24",
-          "gloss": "the AI Safety Institute is responsible for carrying out the evaluations and refining the methodology, and both parties jointly review the results and agree the scope of disclosure"
+          "gloss": "the AI Safety Institute is responsible for carrying out the evaluations and refining the methodology, and both parties jointly review the results and consult on the scope of disclosure"
         },
         {
           "text": "특히, 국내 AI 안전성 전문 연구기관과의 협력을 통해 글로벌 수준의 AI 안전성 확보와 신뢰할 수 있는 AI 생태계 조성에도 기여할 것으로 기대된다.",
@@ -163405,7 +163426,7 @@
           "accessed": "2026-10-21"
         },
         {
-          "text": "There is the digital duty of care that is currently moving through its legislative framing , and the Australian AI Safety Institute at the Department of Industry, Science and Resources is providing technical information services to support th at legislation as it 's being developed.",
+          "text": "There is the digital duty of care that is currently moving through its legislative framing, and the Australian AI Safety Institute at the Department of Industry, Science and Resources is providing technical information services to support that legislation as it's being developed.",
           "supports": [
             [
               "institutes",
@@ -168835,7 +168856,8 @@
         "sha256": "a972b6133a3bbc9b09b5fa731285a0602008a9fea1d4e14e98db2ebc412c9ac1",
         "text_sha256": "08fe94c39a93b3eea24540b869ffb1cf80e9136d21cb1fc837202d4b191541d8",
         "text_scheme": 1
-      }
+      },
+      "access_note": "A column signed by KI Norge's director: the institute's own statement, printed by a news outlet, hence typed secondary."
     },
     {
       "id": "no-techwatch-2026-05",
@@ -192742,7 +192764,7 @@
         },
         {
           "text": "（※）「科学技術イノベーション創造推進費に関する基本方針」（平成 26 年５月 23 日 総合科学技術・イノベーション会議決定（最終改正︓令和４年 12 月 23 日））に基づき、上記配分額とは別に、自動運転・産業ロボット・ドローン等を対象に労働力不足となる分野における AI が認識・判断・行動を一貫して行う End-to-End 実証環境を設計するための調査及び国内外の民間企業が開発したフロンティア AI、エージェント AI およびフィジカル AI の安全性およびセキュリティを評価するための環境の在り方にかかる調査の経費を、事務局運営経費として計 38.9 億円充当する。",
-          "gloss": "(*) Under the basic policy on the promotion fund, separately from the allocations above, a total of JPY 3.89bn is assigned as secretariat operating costs to the costs of two surveys: one to design an end-to-end demonstration environment in which AI recognises, judges and acts, in labour-short fields such as automated driving, industrial robots and drones, and one on the environment for evaluating the safety and security of frontier, agent and physical AI developed by companies in Japan and abroad.",
+          "gloss": "(*) Under the basic policy on the promotion fund, separately from the allocations above, a total of JPY 3.89bn is assigned as secretariat operating costs to the costs of two studies: one to design an end-to-end demonstration environment in which AI recognises, judges and acts, in labour-short fields such as automated driving, industrial robots and drones, and one on the environment for evaluating the safety and security of frontier, agent and physical AI developed by companies in Japan and abroad.",
           "supports": [
             [
               "institutes",
@@ -192928,7 +192950,7 @@
       "excerpts": [
         {
           "text": "国内外の民間企業等が開発したAI（フロンティアAIやAIエージェント、フィジカルAI）の安全性・セキュリティを事前に評価するための調査",
-          "gloss": "A survey on evaluating in advance the safety and security of AI developed by companies in Japan and abroad (frontier AI, AI agents, physical AI).",
+          "gloss": "A study for evaluating in advance the safety and security of AI developed by companies in Japan and abroad (frontier AI, AI agents, physical AI).",
           "supports": [
             [
               "institutes",
@@ -192953,7 +192975,7 @@
         },
         {
           "text": "内閣府は、R7補正予算をAISIの活動予算として、経済産業省に移し替え",
-          "gloss": "The Cabinet Office transfers the FY2025 supplementary budget to METI as AISI's activity budget.",
+          "gloss": "The Cabinet Office is to transfer the FY2025 supplementary budget to METI as AISI's activity budget.",
           "supports": [
             [
               "institutes",
@@ -195208,7 +195230,8 @@
         "sha256": "fe2a17f745f3f75243fb03c1b23edbdd3230af0f71831da942595c92ed3c2f04",
         "text_sha256": "2f9b7f62233b303d0f9a156cea3507a847b97f6b215cc4c6c017cefc5d5e8675",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "it-dlgs179-2026-art16",
@@ -195298,7 +195321,8 @@
         "sha256": "4367d26107309e14fb58bafac4af06619bd240172779170be016baeb49afba4d",
         "text_sha256": "494a3efac0452942fc1c610870b5ec9d3d7300122bd16e41f2e77f98e883834f",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "it-dm173-2025",
@@ -195585,7 +195609,8 @@
         "sha256": "19af15bd476fa2d7cef1ca7e015c0bb29e5a19611a1cf0aee39e3f942cb1ed78",
         "text_sha256": "1327693fc3e18a8b47c740470c0aac3d1c8aa7da6c0f3c89bece0bcdab92a97a",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "it-agid-lg-adozione-ia-pa-2026",
@@ -195710,7 +195735,8 @@
         "sha256": "1c8de6c7d54b6c0322b3ff191a662c960faca6a69bdd8d4387087b9b46dc0191",
         "text_sha256": "b2145750ce39ff379861f29810cbd248c495e537c890e290c5ac0bfd258b24b8",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "it-dlgs179-2026-art30",
@@ -195786,7 +195812,8 @@
         "sha256": "10695b997dc155d38fa390d869ccddf92d8da981a95802824332ac601895588d",
         "text_sha256": "95f75aff1ee5b714b83ce0781ee4efde12885d91a8fabf96b703eef37ba6d579",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "it-dl34-2019-art36",
@@ -195910,7 +195937,8 @@
         "sha256": "6628b50031a6b1c6c8d9adfb5e53ea733cfa0461687a135eafcd644a7494d712",
         "text_sha256": "65a2f6f82598a6c981a7d08892131f0adb99d64ccd86812cb244eb6bef76a6bf",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "no-storting-sak-200447-2026",
@@ -199113,7 +199141,8 @@
         "sha256": "0fb3ba5ddffa851f6df24dd77ae358cb23a4bb041c65775ef82b5cf89f041661",
         "text_sha256": "0d69f416de56eb9eacd334b6d8dd91f7c6a1fcaba33e48b50a0f5144338468fe",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "ie-act31-2026-s9",
@@ -199259,7 +199288,8 @@
         "sha256": "fd31dbe1cdc8bbfdd9c2fda47d2e5b92a17254aca827461a882d30c2ea1e3be4",
         "text_sha256": "4e0f517c3229682193333fd8a57560b5535194c427caa9b0cdbd93e58422f9c4",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "ie-act31-2026-s59",
@@ -199303,7 +199333,8 @@
         "sha256": "77b1b78f456d48be1ec903b415dc51467e5717dbc19a501656098a3b8c706542",
         "text_sha256": "9dfa651f1cae48063c08c14172b3f140ee721ee96e68bb23c84cf079a49b41fa",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "ie-digital-ireland-2030",
@@ -200327,7 +200358,8 @@
         "sha256": "bc718eb1ad18dbd3427d01f66c5a9a888f28e117c7117f2f95160b7e464fd2c3",
         "text_sha256": "07487253c220b0cecdc01f5af29fcc2c7515a0c9abfdfeff1f09f756e255c2e7",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "be-apd-ai-brochure-2024",
@@ -200592,7 +200624,8 @@
         "sha256": "a47590b33a03183286694a57f61706f3a7c29d87c4c8a717ecf7b9e6af150edf",
         "text_sha256": "b5f9bbc9a63f87e603b85232e7b0da48c8bc3039a962c9a8617cdf73580472f2",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "at-kog-20c",
@@ -200786,7 +200819,8 @@
         "sha256": "32f9bbbb646259665695ad1a96385155aa81bfb5b0f4bf0dafd2eba4260899f8",
         "text_sha256": "aa542a81a68a9227702e58c067d7bd4668d60e01a458a7327949a95bc750d866",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "at-rtr-ki-servicestelle",
@@ -201598,7 +201632,8 @@
         "sha256": "fc612fbbbd45c4cefb920c3e41b893765c5431c6c1060915002d905a2eeea5ae",
         "text_sha256": "4bb7b8db19b1f81bf9b4925a6290b083c2d2b92e844cfc8806dc9f6a044dce7b",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "al-kuvendi-decision-62-2025",
@@ -201854,7 +201889,7 @@
             ]
           ],
           "accessed": "2026-12-16",
-          "gloss": "In this context it will develop shared methods, metrics and tools, in particular to measure the degrees of fairness, explainability and transparency of how the systems it evaluates work.",
+          "gloss": "In this context it will develop shared methods, metrics and tools, in particular to measure the degrees of fairness, explainability and transparency of how the evaluated systems work.",
           "anchors": [
             {
               "kind": "definition",
@@ -203096,7 +203131,8 @@
         "sha256": "0157dc55e914081e8703cdc58ea6150e5bbc4fc83f4dd6cc75e9d5c51e5f21a3",
         "text_sha256": "87cd69c1e5874e471775c7a16cfa026042d169a0cedaa9004c2e56050e515aac",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "es-rd210-2024-ministry-structure",
@@ -203185,7 +203221,8 @@
         "sha256": "45a8447f6e45935dbd68eda34b8bde6167f276c7dca90bcbdfc17a7aee60182c",
         "text_sha256": "e5cbdfbd60f00f577c9b6d2e204bb97670dce0fbc1d8500c3521a33e9c068994",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "es-orden-tdf-619-2024",
@@ -203313,7 +203350,8 @@
         "sha256": "7bfdd4370726272ea2bea3adf90c578f6430d41db0b4a8e77ea2e2c4867e7404",
         "text_sha256": "d018274b88d8f5f368dcd4b4193f43e0fa292411ecf996754cd7ddae7647ed27",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "es-cgpj-instruccion-2-2026",
@@ -203409,7 +203447,8 @@
         "sha256": "6af0a3c51c342617ca0121d538ae32d4246cdfc8946ad7318f5d394df84e710f",
         "text_sha256": "2d2ee3fc1d0d49a129ff49ecd458f6cf1be2eb380821ae8abe578503a2c5d12c",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "es-aesia-grok-bias-study-2026",
@@ -204740,7 +204779,8 @@
           ],
           "accessed": "2026-12-22"
         }
-      ]
+      ],
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "it-ai4i-ais-lab-2026",
@@ -205440,13 +205480,14 @@
         "sha256": "c4b59d2e528ae811c297328f88fcb8125f66e876e7b5e0e4d463ef284501588a",
         "text_sha256": "3937aa8ecddf4a0bc8f2e7f8dd20518d1d4b4116ed77fc7cbde0fe1bb4247e15",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "nl-ap-rdi-ai-safety-advice-2026",
       "url": "https://www.rdi.nl/site/binaries/site-content/collections/documents/2026/12/10/ambtsbericht-inrichting-ai-veiligheidstaak-in-relatie-tot-het-landschap-van-ai-toezicht-en-ai-expertise/2026-12-10-ambtsbericht-ap-en-rdi-ai-veiligheid.pdf",
       "title": "Ambtsbericht: Inrichting AI-veiligheidstaak in relatie tot het landschap van AI-toezicht en AI-expertise",
-      "title_en": "Official advice: organising the AI safety task in relation to the landscape of AI supervision and AI expertise",
+      "title_en": "Official report: organising the AI safety task in relation to the landscape of AI supervision and AI expertise",
       "publisher": "Autoriteit Persoonsgegevens and Rijksinspectie Digitale Infrastructuur",
       "published": "2026-12-10",
       "language": "nl",
@@ -205868,7 +205909,7 @@
         },
         {
           "text": "Met dit ambtsbericht verschaffen deze coördinerend toezichthouders relevante informatie aan de betrokken ministeries",
-          "gloss": "With this official advice, these coordinating supervisors provide relevant information to the ministries involved",
+          "gloss": "With this official report, these coordinating supervisors provide relevant information to the ministries involved",
           "supports": [
             [
               "jurisdictions",
@@ -207484,7 +207525,8 @@
         "sha256": "de09a6008519a46f855934dc0a982bcd68105d48691c81fbfc4d0294637e58eb",
         "text_sha256": "5f3731e08b387b97371c9804ccaf2009d3a23d542ee8aaa530094b8183015e9d",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "gb-cma-ai-agents-2026",
@@ -208795,7 +208837,8 @@
         "sha256": "a91173dc0032c58158488bdb30eef6f71a47da25e0df7de63d045ee501fa5ebd",
         "text_sha256": "243c131af5c1c67fc5d81141cbbb6099049ef79f32b98346936b92728c8d3710",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "gb-si-2026-1147-memorandum",
@@ -209500,7 +209543,8 @@
         "sha256": "999ccc42eb017c97638019285ee3678d72c018ccb11cc9f41a471951b4873aab",
         "text_sha256": "76f885f33d11c3847c125cf28e6264e7fa5d23c6416ef33623efbe7329867e1f",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "us-nsf-25-515",
@@ -209782,7 +209826,8 @@
         "sha256": "958095308bea8919679308cb4e499f7efe183120037a936d354677e76de32fee",
         "text_sha256": "84738cb18bf27694db25c3dd2c98b46c90e8c44467b1a574fa53cab9b0b6fff7",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "us-15usc278h-1",
@@ -209878,7 +209923,8 @@
         "sha256": "eb298d5774eba6b9cd27e87cb867a4ea5bcddae25966ecac12a1ae1d80cafd0d",
         "text_sha256": "3fa11e5a3ccc431c14a5db85ca2758714b829065140eb05f3bded90694b106b0",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "us-nist-ai-rmf",
@@ -210063,7 +210109,8 @@
         "sha256": "ab3734b47ac5f0816f9a0ea2d6dda9587ff04abde558a03cea0f443361784fb4",
         "text_sha256": "a535d150708465c43e2e32b87517aba6e32c2d6a2d49c6f003fd86cf232914b9",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "us-fda-pccp-2024",
@@ -210365,7 +210412,8 @@
         "sha256": "ec3e9bf342bc39778cca8845ee9f2bd61e8130517a799ddc95618997e8f7f8da",
         "text_sha256": "cdd122f3af7c06251aebb37b03eb1140859ccbafeb27b4c9c336431f5860987d",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "us-ftc-take-it-down",
@@ -211009,7 +211057,8 @@
         "sha256": "53866317f9a10a130872aacbcda4bec0f3c6e03ae8e68f34dd7591db9c74cae5",
         "text_sha256": "97c17727bd81d05340d660ec5861cae79bdc719836f672fd435665e39b83ba46",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "us-cdao-te-frameworks",
@@ -212581,7 +212630,7 @@
             ]
           ],
           "accessed": "2026-12-22",
-          "gloss": "When a business enters a prompt with personal information in a generative AI service, it should make sure this stays within what the specified purpose requires."
+          "gloss": "When a business enters a prompt with personal information in a generative AI service, it must make sure this stays within what the specified purpose requires."
         },
         {
           "text": "個人データを含むプロンプトの入力を行う場合には、当該生成AIサービスを提供する事業者が、当該個人データを機械学習に利用しないこと等を十分に確認することが必要です。",
@@ -221039,7 +221088,7 @@
             ]
           ],
           "accessed": "2026-12-22",
-          "gloss": "The amended review guideline is a subordinate rule with the concrete criteria by which the Commission judges whether advertising that uses recommendations or endorsements is unfair"
+          "gloss": "The amended review guideline is a subordinate rule with the concrete criteria by which the Commission judges whether labelling and advertising that use recommendations or endorsements are unfair"
         },
         {
           "text": "우선 AI로 생성한 가상인물이 추천·보증하는 경우 가상인물임을 표시하도록 하였다.",
@@ -222052,7 +222101,7 @@
             ]
           ],
           "accessed": "2026-12-22",
-          "gloss": "On 18 December it held the third expert committee of the ICT regulatory sandbox and granted five demonstration exemptions, among them the use of local governments' original CCTV video for training AI."
+          "gloss": "On 18 December it held the third meeting of the fast-track expert committee of the ICT regulatory sandbox and granted five demonstration exemptions, among them the use of local governments' original CCTV video for training AI."
         }
       ],
       "snapshot": {
@@ -224262,7 +224311,7 @@
             ]
           ],
           "accessed": "2026-12-22",
-          "gloss": "We focus especially on evaluating the capabilities and safety aspects of large language models for uses relevant to national security and especially the Armed Forces.",
+          "gloss": "We focus especially on evaluating the capabilities and the safety and security aspects of large language models for uses relevant to national security and especially the Armed Forces.",
           "anchors": [
             {
               "kind": "definition",
@@ -224273,7 +224322,7 @@
         },
         {
           "text": "FFI har forsket på KI over lang tid, med flere aktiviteter på både sikkerhet og evaluering av KI-modeller og applikasjoner.",
-          "gloss": "FFI has done research on AI for a long time, with several activities on both the safety and the evaluation of AI models and applications.",
+          "gloss": "FFI has done research on AI for a long time, with several activities on both the safety and security and the evaluation of AI models and applications.",
           "supports": [
             [
               "jurisdictions",
@@ -225273,8 +225322,8 @@
     {
       "id": "no-nim-ai-recommendations",
       "url": "https://www.nhri.no/anbefalinger/menneskerettigheter-og-nye-teknologier/",
-      "title": "Menneskerettigheter, ny teknologi og kunstig intelligens",
-      "title_en": "Human rights, new technology and artificial intelligence",
+      "title": "Kunstig intelligens",
+      "title_en": "Artificial intelligence",
       "publisher": "Norges institusjon for menneskerettigheter",
       "type": "primary",
       "language": "no",
@@ -227024,7 +227073,7 @@
             ]
           ],
           "accessed": "2026-12-22",
-          "gloss": "4. personal images in the advertisement that use deepfake technology or are generated by artificial intelligence",
+          "gloss": "4. that the advertisement uses deepfake technology or personal images generated by artificial intelligence",
           "anchors": [
             {
               "kind": "definition",
@@ -228509,7 +228558,7 @@
             ]
           ],
           "accessed": "2026-12-22",
-          "gloss": "and makes related legislative proposals for the members of this parliament to refer to in their parliamentary work.",
+          "gloss": "and makes related recommendations for legislation for the members of this parliament to refer to in their parliamentary work.",
           "anchors": [
             {
               "kind": "heading",
@@ -230044,7 +230093,8 @@
           ],
           "accessed": "2026-12-22"
         }
-      ]
+      ],
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "es-mtdfp-ai-guide-2026",
@@ -235873,7 +235923,8 @@
           ],
           "accessed": "2026-12-22"
         }
-      ]
+      ],
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "it-cnel-ai-act-opinion-2024",
@@ -239302,6 +239353,28 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Public guidance will be available as Ireland’s AI Act implementation framework matures",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-03db95bd415d52ef93cc1fa6c63955bf"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-24"
         }
       ]
     },
@@ -245467,7 +245540,7 @@
             ]
           ],
           "accessed": "2026-12-22",
-          "gloss": "Regulating, supervising and investigating infringements covered by this decree is the task of the National Data Protection Agency (ANPD), under Article 19-A of Decree No. 8,771 of 11 May 2016.",
+          "gloss": "Regulation, supervision and the investigation of infringements under this decree are the task of the National Data Protection Agency (ANPD), under Article 19-A of Decree No. 8,771 of 11 May 2016.",
           "anchors": [
             {
               "kind": "definition",
@@ -246786,26 +246859,6 @@
               {
                 "code": "standards_guidance"
               },
-              "bodies",
-              {
-                "id": "bodies-d4877cbbe16243f383fc906d9c21142a"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-d4877cbbe16243f383fc906d9c21142a"
-              },
               "note"
             ]
           ],
@@ -246848,32 +246901,6 @@
               {
                 "code": "standards_guidance"
               },
-              "bodies",
-              {
-                "id": "bodies-d4877cbbe16243f383fc906d9c21142a"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "country encourages modifying or removing systems that pose risks.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-d4877cbbe16243f383fc906d9c21142a"
-              },
               "note"
             ]
           ],
@@ -246891,10 +246918,6 @@
               "cells",
               {
                 "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-d4877cbbe16243f383fc906d9c21142a"
               },
               "note"
             ]
@@ -248206,7 +248229,7 @@
       "id": "my-jsm-ai-standards",
       "url": "https://aistandards.my/",
       "title": "MY-AI Standards",
-      "publisher": "Department of Standards Malaysia",
+      "publisher": "AI Malaysia Berhad (National AI Office)",
       "type": "primary",
       "language": "en",
       "origin": "MY",
@@ -252871,7 +252894,8 @@
           ],
           "accessed": "2026-12-22"
         }
-      ]
+      ],
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "at-rtr-ai-transparency-duties",
@@ -253899,7 +253923,8 @@
           ],
           "accessed": "2026-12-22"
         }
-      ]
+      ],
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "ie-finance-apr-ai-2026",
@@ -261217,7 +261242,8 @@
         "sha256": "810792903052f340215cf2622b9a61abe1e3b5da3c0a760cbb8cb4133874c4d6",
         "text_sha256": "f516ea4689f007e09a0176be8dac1c964c443248558e9103e3da39e8330361c6",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "nl-ai-act-consultation-memorandum-2026",
@@ -267986,7 +268012,8 @@
         "sha256": "38ad56831effc511710772fe19e7080f80b37ff724a6b824575bf6126e367747",
         "text_sha256": "53c25d79170966498ce4ac853c109131e9dfbd9188eb89f9a5a8b25a3bd1cc15",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "md-mded-ai-law-consultation-2026",
@@ -268902,6 +268929,17 @@
               "related_bodies",
               {
                 "id": "related_bodies-a6e07da58c8353baadda29f2efea1372"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-df4ae7e268805b7390d577eef564c628"
               },
               "designation_note"
             ],
@@ -270174,7 +270212,8 @@
         "sha256": "5254f67c2e8f44860d4b0988665c8ac6de53a235ff16decf662c9b0ea3515bdc",
         "text_sha256": "3f917a13abc91060e1021bc0ca2535cd6ca67d24b3b4bb27e2786ca9bb73e58b",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-12-23"
     },
     {
       "id": "lb-annahar-ministry-bill-2026",
