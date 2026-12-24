@@ -27,7 +27,7 @@ A claim sits in `jurisdictions[].claims[]` or `institutes[].claims[]`:
 | `body_id` | function on a jurisdiction | The `related_bodies` id the claim is about. A function claim on an institute is about the institute and has no `body_id`. |
 | `text` | all | One sentence saying no more than its quote. For a development, the clause that completes the one generated sentence of pattern 3 (lower-case start, no date). |
 | `act`, `date` | development | Who did what to which instrument ("the government adopted the national AI strategy to 2030") and the act's date. |
-| `source_ids` | all | The sources whose excerpts bind the claim. |
+| `source_ids` | all | The sources behind the claim. Its quotation comes from one of them; on a function claim others may stand beside it, listed in `citations.display`, and the page shows them all at the sentence. |
 
 Binding is as for any field today: an excerpt's `supports` names the leaf by stable selector, for example `["jurisdictions", {"id": "SI"}, "claims", {"id": "claims-…"}, "text"]` (authored form, `scripts/references.py:193-198`), published as an RFC 6901 pointer (`schema/aisi.schema.json:2354-2363`). Required leaves: `text` (exactly one excerpt), and for a development `act` and `date`.
 

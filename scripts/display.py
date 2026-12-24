@@ -1835,7 +1835,9 @@ def derive_display(published_data):
                             key != "eur_per_year_est"
                             or record.get("display", {}).get("annual_estimate", False)
                         )
-                    )
+                    ),
+                    # A function claim has one quotation, but its sentence may rest on more of its record's sources.
+                    record["source_ids"] if record.get("kind") == "function" else (),
                 )
 
     refresh_display(data)

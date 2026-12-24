@@ -2149,6 +2149,11 @@ def citation_fields(record, fields):
     return list(dict.fromkeys(sid for field in fields for sid in record.get("citations", {}).get(field, [])))
 
 
+def claim_citations(claim: dict) -> list[str]:
+    """The sources a function sentence shows: the quotation's, then the others its record lists."""
+    return list(dict.fromkeys([*citation_fields(claim, ["text"]), *claim.get("source_ids", [])]))
+
+
 def expected_funding_statement(record):
     description = record.get("description", "")
     symbols = {"GBP": r"£\s*", "JPY": r"¥\s*", "SGD": r"S\$\s*", "EUR": r"€\s*", "KRW": r"₩\s*", "USD": r"(?:US)?\$\s*", "CAD": r"(?:CA?|CDN)\$\s*", "AUD": r"A(?:U)?\$\s*"}
@@ -14003,7 +14008,7 @@ const checkEntry = (item, q, key, preview, panelOrder, only, several) => {
   // The record's source order; a source it does not list takes the next number within this opened function,
   // as citations() numbers it (panelOrder carries those additions from one entry to the next).
   const order = panelOrder || [...(orders[data.institutes.find(i => i.id === institute)?.jurisdiction_id] || [])];
-  const ids = [...new Set(q.claim.citations?.text || [])].filter(id => data.sources.some(s => s.id === id));
+  const ids = [...new Set([...(q.claim.citations?.text || []), ...(q.claim.source_ids || [])])].filter(id => data.sources.some(s => s.id === id));
   ids.forEach(id => { if (!order.includes(id)) order.push(id); });
   const cited = order.filter(id => ids.includes(id)).map(id => data.sources.find(s => s.id === id));
   need(JSON.stringify(links.map(a => a.href)) === JSON.stringify(cited.map(s => new URL(sourceHref(s), document.baseURI).href)) && links.every((a, n) =>
@@ -15890,7 +15895,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
                 claim = next((c for c in record.get("claims", []) if c["id"] == body.get("claim_id")), None)
                 want = body.get("note") or claim and claim["text"]  # the body's own sentence, else its claim's
                 if want:
-                    sentence(f"{code}: {name}", told, want, citation_fields(body, ["note"]) if body.get("note") else citation_fields(claim, ["text"]))
+                    sentence(f"{code}: {name}", told, want, citation_fields(body, ["note"]) if body.get("note") else claim_citations(claim))
                 elif sources(node) != sorted(citation_fields(body, ["name"])) or not sources(node):
                     faults.append(f"{code}: {name} cites {sources(node)}, the record {sorted(citation_fields(body, ['name']))}")
         for col, holder, kept in (("institute", institute, own.get(code) not in EV_WORDS), ("office", office, bool(roles))):
@@ -15937,7 +15942,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
                 if EV_WORDS.get(mark(parts["office"])) != EV_WORDS[roles[code]]:
                     faults.append(f"{code}: the EU AI Office has the mark {mark(parts['office'])!r}")
                 if shows:
-                    sentence(f"{code}: the EU AI Office", parts["office"].select_one(".who-said:not(.fn-office-note)"), shows["text"], citation_fields(shows, ["text"]))
+                    sentence(f"{code}: the EU AI Office", parts["office"].select_one(".who-said:not(.fn-office-note)"), shows["text"], claim_citations(shows))
     return faults[:6]
 
 

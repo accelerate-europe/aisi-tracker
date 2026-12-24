@@ -1270,7 +1270,7 @@ function linkedHost(src) { return new URL(sourceHref(src)).hostname; }
     ]
     sources = [
         {"id": "translated", "title": "L’annonce <originale>", "title_en": "The announcement", "language": "fr", "archive_url": "https://example.org/archive"},
-        {"id": "original", "title": "原文", "language": "zh"},
+        {"id": "original", "title": "الخبر", "language": "ar"},
         {"id": "english", "title": "Report", "language": "en"},
         {"id": "unknown", "title": "Title"},
     ]
@@ -1327,6 +1327,10 @@ console.log(JSON.stringify({names, list, institutes, rows, marks: cite(order),
         assert mark['dataset']['tip'] == shown + ' (Publisher)'
         assert mark['dataset']['tipSub'] == (src['title'] + ' · ' if src.get('title_en') else '') + 'example.org'
         assert ', Publisher, 2026-11-15' in text(item)
+        # Arabic, Persian or Hebrew in a title or publisher stays apart from the date after it (the national radio's name on Tunisia's page moved it).
+        foreign = item['children'][2] if src.get('title_en') else link if link.get('lang') else None
+        assert foreign is None or foreign['dir'] == 'auto'
+        assert [text(n) for n in item['children'] if n.get('tag') == 'bdi'] == ['Publisher']
         assert text(item).endswith('Last re-read 15 Nov 2026.')
     translated = rendered['list']['children'][0]
     assert [c.get('className', '').split(' ')[0] for c in translated['children']][-2:] == ['archive-copy', 'reread']  # a record's list ends the line with its archived copy

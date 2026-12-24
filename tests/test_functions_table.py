@@ -539,8 +539,8 @@ const archiveCopy=(node,s)=>{if(s.archive_url){node.appendChild(sepGap());node.a
 const S={other:{id:'other',publisher:'Other Publisher',title:'Other source',url:'https://example.org/other',published:'1999'},
   bound:{id:'bound',publisher:'Bound Publisher',title:'Original title',title_en:'Source title',url:'https://example.org/bound',archive_url:'https://example.org/archive'},
   later:{id:'later',publisher:'Later Publisher',title:'Later assignment',url:'https://example.org/later',published:'2025'}};
-const ENTRY_DAYS={},CLAIM_INDEX={a:{claim:{id:'a',basis:'activity',text:'It ran tests.',source_ids:['other','bound','later'],citations:{text:['other','bound','other']}},excerpts:[{source:S.bound,excerpt:{text:'Quote',failed:true}}]},
-  m:{claim:{id:'m',basis:'mandate',text:'It shall test.',source_ids:['other','bound'],citations:{text:['other','bound']}},excerpts:[{source:S.bound,excerpt:{text:'Task',failed:true}}]},
+const ENTRY_DAYS={},CLAIM_INDEX={a:{claim:{id:'a',basis:'activity',text:'It ran tests.',source_ids:['other','bound','later'],citations:{text:['bound'],display:['other','bound','other']}},excerpts:[{source:S.bound,excerpt:{text:'Quote',failed:true}}]},
+  m:{claim:{id:'m',basis:'mandate',text:'It shall test.',source_ids:['other','bound'],citations:{text:['bound'],display:['other','bound']}},excerpts:[{source:S.bound,excerpt:{text:'Task',failed:true}}]},
   m2:{claim:{id:'m2',basis:'mandate'},excerpts:[{source:S.later,excerpt:{text:'Later task'}}]}};
 HELPERS
 const order=['later','other','bound'], cite=citations(S,order.slice(),true);

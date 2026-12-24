@@ -869,6 +869,16 @@ def test_claim_and_function_sources_include_nested_links_and_field_citations(fie
     assert record_sources(record) == ["nested", "field-citation"]
 
 
+def test_a_function_claim_displays_all_its_sources_and_another_claim_only_the_quoted_ones():
+    data = document()
+    source(data, "quoted", "/institutes/0/claims/0/text")
+    source(data, "beside", "/institutes/0/claims/1/text")
+    data["institutes"][0]["claims"] = [{"kind": "function", "text": "It tests.", "source_ids": ["quoted", "beside"]}, {"kind": "development", "text": "It acts.", "source_ids": ["quoted", "beside"]}]
+    function, development = derive_display(data)["institutes"][0]["claims"]
+    assert (function["citations"]["text"], function["citations"]["display"]) == (["quoted"], ["quoted", "beside"])
+    assert development["citations"]["display"] == ["beside"]
+
+
 @pytest.mark.parametrize("side", ["institutes", "jurisdictions"])
 def test_claim_sources_enter_card_links_in_catalogue_order(side):
     data = document()

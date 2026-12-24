@@ -5124,7 +5124,7 @@
     },
     "citations": {
       "type": "object",
-      "description": "Generated source IDs per displayed field, derived only from excerpt supports bindings. Empty means no exact or descendant binding was recorded; it is never replaced with a record source list.",
+      "description": "Generated source IDs per displayed field, derived only from excerpt supports bindings. Empty means no exact or descendant binding was recorded; it is never replaced with a record source list. Only display, on a function claim, also lists the other sources of the claim, whose quotation comes from one of them.",
       "additionalProperties": {
         "$ref": "#/$defs/source_ids"
       }
@@ -5384,7 +5384,7 @@
         },
         "source_ids": {
           "$ref": "#/$defs/source_ids_required",
-          "description": "The sources whose excerpts bind the claim."
+          "description": "The sources behind the claim. Its quotation comes from one of them; on a function claim, others may stand beside it."
         },
         "citations": {
           "$ref": "#/$defs/citations"
