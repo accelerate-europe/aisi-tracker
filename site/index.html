@@ -5977,8 +5977,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var order = [], cite = citations(S, order, {}), groups = {};
       d.institutes.forEach(function (i) { var f = LEGAL_FORM[i.legal_form] ? i.legal_form : "unknown"; (groups[f] = groups[f] || []).push(i); });
       var box = $("setup"), left = el("div", "groups-short"), right = el("div", "groups-long");
-      // Larger groups first, ties by form label, Legal form not published last. The first (largest) group takes the long column.
-      Object.keys(groups).sort(function (a, b) { return (a === "unknown") - (b === "unknown") || groups[b].length - groups[a].length || (LEGAL_FORM[a] || SETUP_UNKNOWN).localeCompare(LEGAL_FORM[b] || SETUP_UNKNOWN); }).forEach(function (f) {
+      // Larger groups first, ties by form label, Legal form not published last. The first (largest) group takes the long column, which
+      // follows the short one on a phone and in the page's order, so it is built last: source numbers count 1, 2, 3 as they are read.
+      var forms = Object.keys(groups).sort(function (a, b) { return (a === "unknown") - (b === "unknown") || groups[b].length - groups[a].length || (LEGAL_FORM[a] || SETUP_UNKNOWN).localeCompare(LEGAL_FORM[b] || SETUP_UNKNOWN); });
+      forms.slice(1).concat(forms[0]).forEach(function (f) {
         // Members, circles and list alike, by status on the ladder, then by name (principle: Groups).
         var items = groups[f].map(function (i) { return [J[i.jurisdiction_id], i]; }).sort(function (a, b) { return ORDER.indexOf(a[0].status) - ORDER.indexOf(b[0].status) || a[0].name.localeCompare(b[0].name) || a[0].id.localeCompare(b[0].id); });
         var grp = el("div", "group-block"); grp.dataset.form = f;
@@ -5996,7 +5998,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           else li.appendChild(cite(fieldCitations(x[1], ["legal_form"])));
           li.appendChild(note); ul.appendChild(li);
         });
-        grp.appendChild(ul); (right.childElementCount ? left : right).appendChild(grp);
+        grp.appendChild(ul); (f === forms[0] ? right : left).appendChild(grp);
       });
       box.appendChild(left); box.appendChild(right);
       box.appendChild(sectionFoot(order.length ? groupSources(order, S) : null, "institutes.csv", "institutes (CSV)", "Institutes (CSV): the file with every institute field, legal form, host and reporting line among them"));
