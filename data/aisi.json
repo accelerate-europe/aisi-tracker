@@ -23884,7 +23884,7 @@
         {
           "id": "national_framework-a761dd6313475d4db944adeddad7cd6d",
           "date": "2026-07-28",
-          "text": "AI Malaysia, a national body under the Ministry of Digital, also serves as the national AI safety institute.",
+          "text": "In July 2026 the government launched AI Malaysia, a national body under the Ministry of Digital. The Malaysia AI Safety Institute is one of its functions.",
           "source_ids": [
             "my-digital-2026-07"
           ],
@@ -29348,7 +29348,7 @@
       "id": "TR",
       "name": "Türkiye",
       "kind": "state",
-      "summary": "No qualifying institute or commitment identified. Action 16 of the government's AI Action Plan for 2026 to 2030 says that capacity to evaluate the safety and security of AI systems will be strengthened within an existing public body, the AI institute of TÜBİTAK BİLGEM (part of the Scientific and Technological Research Council of Türkiye), and that high-impact systems will be assessed before going live and at major version updates.",
+      "summary": "No qualifying institute or commitment identified. The government's AI Action Plan for 2026 to 2030 says that the capacity to evaluate the safety and security of AI systems will be strengthened within an existing public institute.",
       "related_bodies": [
         {
           "name": "TÜBİTAK BİLGEM Artificial Intelligence Institute",
@@ -37528,7 +37528,7 @@
       "name": "Iran",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The National AI Development Law, passed by Iran's Parliament on 19 August 2026 and approved by the Guardian Council on 26 August, provides for a National AI Organisation under the President and a centre to evaluate the security of AI systems.",
+      "summary": "No qualifying institute identified. A law passed and approved in August 2026 provides for a centre to evaluate the security of AI systems.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Whether the National AI Organisation and its centre for evaluating the security of AI systems have been set up under the law of August 2026."
@@ -41021,7 +41021,7 @@
     {
       "id": "CV",
       "name": "Cabo Verde",
-      "summary": "No qualifying institute identified. The previous government announced a National AI Strategy and a Digital and AI Centre of Excellence for skills in April 2026, neither with the task of testing AI models; the new government's programme of July 2026 names neither.",
+      "summary": "No qualifying institute identified. In April 2026 the previous government announced a national AI strategy and a centre for digital and AI skills; its text does not mention testing AI models.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -43834,10 +43834,10 @@
         "wikidata-jurisdiction-identifiers"
       ],
       "closest_body": {
-        "name": "National Centre for AI Testing, Evaluation and Auditing",
+        "name": "National Centre for AI Testing, Evaluation and Auditing / National AI Regulatory Sandbox",
         "stage": "proposed",
         "gap": "remit",
-        "note": "Draft 6, linked from the public consultation, proposes a centre and a regulatory sandbox that would evaluate and certify AI models before they are released to the public or adopted by institutions. It covers imported and domestic models. The draft does not say that the centre would test advanced AI models for their risks.",
+        "note": "Draft 6, linked from the public consultation, proposes, as one initiative, a centre and a regulatory sandbox that would evaluate and certify AI models before they are released to the public or adopted by institutions. It covers imported and domestic models. The draft does not say that either would test advanced AI models for their risks.",
         "source_ids": [
           "mz-enia-draft-2026",
           "mz-enia-consultation-2026"
@@ -51987,7 +51987,7 @@
         {
           "id": "function_notes-97aaf682323457da9af8372d26591c1d",
           "code": "model_testing",
-          "text": "In BSI's project LLM-CyScore, done as part of BSI's tasks in setting up the institute, the Bundesdruckerei and BSI develop AI safety benchmarks for public administration and apply them to current language models.",
+          "text": "BSI's digest for November 2026, published on 4 December, says that in its project LLM-CyScore, part of BSI's tasks in setting up the institute, the Bundesdruckerei and BSI develop AI safety benchmarks for public administration and apply them to current language models.",
           "source_ids": [
             "de-bsi-digest-2026-11"
           ]
@@ -53068,9 +53068,10 @@
         {
           "total": null,
           "as_of": "2026-08-24",
-          "description": "12 to 15 people, according to its director",
+          "description": "12 to 15 people in August 2026, according to its director; its host agency's job advertisement, with a deadline of 4 October 2026, offered 16 permanent full-time posts",
           "source_ids": [
-            "no-altinget-holte-2026"
+            "no-altinget-holte-2026",
+            "no-nav-kin-advert-2026"
           ],
           "confidence": "high",
           "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
@@ -62516,7 +62517,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "mandate",
-          "text": "Under the draft policy, it would lead the development of national AI testing and evaluation protocols and of Kenyan and African AI benchmarks.",
+          "text": "Under the draft policy, it would provide evaluation tools and benchmarks to support regulators and public institutions.",
           "source_ids": [
             "ke-draft-policy-2026"
           ],
@@ -73887,6 +73888,17 @@
                 "id": "related_bodies-82a98300434f584c997273949537a132"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-a761dd6313475d4db944adeddad7cd6d"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-19"
@@ -80263,6 +80275,17 @@
                 "id": "ke-ai-safety-institute"
               },
               "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "claims",
+              {
+                "id": "claims-88946a9731bd51bf979eeebdda3aebeb"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -80334,23 +80357,6 @@
             ]
           ],
           "accessed": "2026-12-22"
-        },
-        {
-          "text": "Develop national AI testing and evaluation protocols National AI testing framework operational Number of protocols developed; number of systems tested annually 1–3 years 200 Exchequer Develop Kenyan and African AI benchmarks National benchmark suite established",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "claims",
-              {
-                "id": "claims-88946a9731bd51bf979eeebdda3aebeb"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-12-23"
         }
       ],
       "origin": "KE",
@@ -80827,6 +80833,14 @@
               },
               "closest_body",
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MZ"
+              },
+              "closest_body",
+              "note"
             ]
           ],
           "accessed": "2026-10-18",
@@ -103291,13 +103305,6 @@
               {
                 "id": "TR"
               },
-              "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TR"
-              },
               "related_bodies",
               {
                 "id": "related_bodies-a3752ffebbe754e59fec908533fa039b"
@@ -103371,13 +103378,6 @@
               },
               "closest_body",
               "gap"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TR"
-              },
-              "summary"
             ],
             [
               "jurisdictions",
@@ -169126,6 +169126,17 @@
                 "id": "no-ki-norge"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "staff",
+              {
+                "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
+              },
+              "description"
             ]
           ],
           "accessed": "2026-12-01"
@@ -169140,6 +169151,17 @@
                 "id": "no-ki-norge"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "staff",
+              {
+                "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
+              },
+              "description"
             ]
           ],
           "accessed": "2026-12-01"
@@ -169154,6 +169176,17 @@
                 "id": "no-ki-norge"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "staff",
+              {
+                "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
+              },
+              "description"
             ]
           ],
           "accessed": "2026-12-01"
@@ -169182,6 +169215,17 @@
                 "id": "no-ki-norge"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "staff",
+              {
+                "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
+              },
+              "description"
             ]
           ],
           "accessed": "2026-12-01"
@@ -263880,13 +263924,6 @@
               {
                 "id": "CV"
               },
-              "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CV"
-              },
               "related_bodies",
               {
                 "id": "related_bodies-c0c4ee8b4a0053d689f8a0f87e63e8ad"
@@ -263915,13 +263952,6 @@
               },
               "check",
               "why_none"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CV"
-              },
-              "summary"
             ],
             [
               "jurisdictions",
@@ -270440,13 +270470,6 @@
                 "id": "related_bodies-116cf40271465fc1820eb1bfa5d38cce"
               },
               "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IR"
-              },
-              "summary"
             ]
           ],
           "accessed": "2026-12-23"
@@ -270483,13 +270506,6 @@
                 "id": "related_bodies-116cf40271465fc1820eb1bfa5d38cce"
               },
               "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IR"
-              },
-              "summary"
             ]
           ],
           "accessed": "2026-12-23"
