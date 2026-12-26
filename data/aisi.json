@@ -62340,7 +62340,7 @@
       "jurisdiction_id": "KE",
       "host": "Not yet designated; the Ministry of Information, Communications and the Digital Economy leads the policy",
       "legal_form": "unknown",
-      "mandate": "Would conduct AI safety research, testing, evaluation, benchmarking, red-teaming, incident analysis and technical cooperation as a national technical institution; would support regulators without displacing their mandates (draft AI policy, section 3.7.5).",
+      "mandate": "Would lead research, oversight and capacity building in AI safety and governance (implementation roadmap of the AI Strategy 2025-2030). The draft AI policy of July 2026, which has not been adopted, would add testing, evaluation, benchmarking, red-teaming, incident analysis and support for regulators (section 3.7.5).",
       "website": null,
       "check": {
         "last_checked": "2026-10-16",
@@ -62474,7 +62474,7 @@
         "gb-joint-testing"
       ],
       "notes": "The 2025 strategy and July 2026 consultation draft plan a national institute. Section 8.5 of the June 2025 multilingual testing report explicitly credits 'Kenya AISI', rather than only Kenya. No government designation of that institute was located; the credit may identify the participating delegation, so neither network report is recorded as the institute's work. The sources do not specify a legal form for the planned institute. The July 2026 draft policy names the State Department responsible for Science, Research, Technology and Innovation as lead for establishing the institute, with the ICT ministry (MICDE) among the supporting bodies; the draft is not adopted, so the host entry is unchanged (noted 24 October 2026).",
-      "mandate_short": "Conducting AI safety research, testing, evaluation and red-teaming, and supporting regulators.",
+      "mandate_short": "Leading research, oversight and capacity building in AI safety and governance.",
       "placement": {
         "host_type": "unknown",
         "source_ids": [
@@ -80149,6 +80149,20 @@
                 "id": "ke-2025-roadmap"
               },
               "event"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-19"
@@ -80227,13 +80241,6 @@
                 "id": "ke-ai-safety-institute"
               },
               "name"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "mandate_short"
             ],
             [
               "jurisdictions",
@@ -80467,13 +80474,6 @@
                 "id": "claims-d38857cf4bde4164841919a81b93c441"
               },
               "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "mandate_short"
             ],
             [
               "institutes",
