@@ -708,20 +708,20 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .correction { color: var(--muted); display: inline-block; width: fit-content; min-height: var(--hit); }
 .card.mini { gap: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
 .card.mini p { font: var(--type-body); }
-.card.mini .body-group > .gl { font: var(--type-label); }
-.card.mini .body-group { display: flex; flex-direction: column; gap: var(--sp-1); }
-.card.mini .body-group ul { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
-.card.mini .body-group li { display: flex; flex-direction: column; font: var(--type-body); }
-.card.mini .body-group li > .claim:not(.claim + .claim, :first-child) { margin-top: var(--sp-2); } /* below a name; an item that opens with its claim sits under the heading like any other item */
-.card.mini .body-group .det { font: var(--type-meta); color: var(--ink); }
-.card.mini .body-group.closest .det { font: var(--type-body); color: var(--ink); } /* the closest body's text is read like the summary */
+:is(.card.mini, .state-part) .body-group > .gl { font: var(--type-label); }
+:is(.card.mini, .state-part) .body-group { display: flex; flex-direction: column; gap: var(--sp-1); }
+:is(.card.mini, .state-part) .body-group ul { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+:is(.card.mini, .state-part) .body-group li { display: flex; flex-direction: column; font: var(--type-body); }
+:is(.card.mini, .state-part) .body-group li > .claim:not(.claim + .claim, :first-child) { margin-top: var(--sp-2); } /* below a name; an item that opens with its claim sits under the heading like any other item */
+:is(.card.mini, .state-part) .body-group .det { font: var(--type-meta); color: var(--ink); }
+:is(.card.mini, .state-part) .body-group.closest .det { font: var(--type-body); color: var(--ink); } /* the closest body's text is read like the summary */
 .authority-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .authority-role { font-weight: var(--weight-emphasis); }
-.card.mini .body-group > .authority-roles > li { display: block; } /* a running line of names, not a stacked entry */
-.card.mini .body-group > .authority-more { margin-top: var(--sp-3); font-weight: var(--weight-emphasis); }
-.card.mini .body-group > details.more { margin-top: calc(var(--gap-row) - var(--sp-1)); }
-.card.mini .body-group > details.more > summary { font: var(--type-meta); color: var(--muted); } /* "Other AI Act bodies (N)": a quiet control inside the group, not a heading */
-.card.mini .body-group > details.more > ul { margin-top: var(--sp-2); }
+:is(.card.mini, .state-part) .body-group > .authority-roles > li { display: block; } /* a running line of names, not a stacked entry */
+:is(.card.mini, .state-part) .body-group > .authority-more { margin-top: var(--sp-3); font-weight: var(--weight-emphasis); }
+:is(.card.mini, .state-part) .body-group > details.more { margin-top: calc(var(--gap-row) - var(--sp-1)); }
+:is(.card.mini, .state-part) .body-group > details.more > summary { font: var(--type-meta); color: var(--muted); } /* "Other AI Act bodies (N)": a quiet control inside the group, not a heading */
+:is(.card.mini, .state-part) .body-group > details.more > ul { margin-top: var(--sp-2); }
 .card.mini > .body-group { margin-top: var(--sp-3); }
 
 /* Worldwide table */
