@@ -13522,7 +13522,8 @@
             "eu-ai-act-authorities-2026",
             "cz-ai-bill-text-2026",
             "cz-mpo-ai-council-bill-2026",
-            "r5-eu-ai-act-article74"
+            "r5-eu-ai-act-article74",
+            "cz-psp-ai-bill-print-387-2026"
           ],
           "authority_roles": [
             "market_surveillance",
@@ -13534,8 +13535,8 @@
           "id": "related_bodies-37a2089a60165502bdc297538657f264",
           "designation_note": "everything the bill does not give to another authority",
           "designation_step": {
-            "text": "bill approved by the government",
-            "date": "2026-11-09"
+            "text": "bill tabled in the Chamber of Deputies",
+            "date": "2026-12-17"
           }
         },
         {
@@ -13547,7 +13548,8 @@
             "cz-cas-ai-implementation-plan-2025",
             "eu-ai-act-authorities-2026",
             "cz-ai-bill-text-2026",
-            "cz-mpo-ai-council-bill-2026"
+            "cz-mpo-ai-council-bill-2026",
+            "cz-psp-ai-bill-print-387-2026"
           ],
           "authority_roles": [
             "notifying"
@@ -13558,8 +13560,8 @@
           "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1",
           "designation_note": "also sets up the AI regulatory sandbox",
           "designation_step": {
-            "text": "bill approved by the government",
-            "date": "2026-11-09"
+            "text": "bill tabled in the Chamber of Deputies",
+            "date": "2026-12-17"
           }
         },
         {
@@ -13570,7 +13572,8 @@
             "eu-ai-act-authorities-2026",
             "cz-ai-bill-text-2026",
             "cz-mpo-ai-council-bill-2026",
-            "r5-eu-ai-act-article74"
+            "r5-eu-ai-act-article74",
+            "cz-psp-ai-bill-print-387-2026"
           ],
           "authority_roles": [
             "market_surveillance"
@@ -13581,8 +13584,8 @@
           "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb",
           "designation_note": "the firms it oversees, in their licensed business",
           "designation_step": {
-            "text": "bill approved by the government",
-            "date": "2026-11-09"
+            "text": "bill tabled in the Chamber of Deputies",
+            "date": "2026-12-17"
           }
         },
         {
@@ -13593,7 +13596,8 @@
             "eu-ai-act-authorities-2026",
             "cz-ai-bill-text-2026",
             "r5-eu-ai-act-article74",
-            "cz-mpo-ai-council-bill-2026"
+            "cz-mpo-ai-council-bill-2026",
+            "cz-psp-ai-bill-print-387-2026"
           ],
           "authority_roles": [
             "market_surveillance"
@@ -13604,8 +13608,8 @@
           "id": "related_bodies-f069cd2f21c55525b352ecfed383c469",
           "designation_note": "high-risk AI in law enforcement, migration, asylum, border control, justice and elections",
           "designation_step": {
-            "text": "bill approved by the government",
-            "date": "2026-11-09"
+            "text": "bill tabled in the Chamber of Deputies",
+            "date": "2026-12-17"
           }
         },
         {
@@ -13616,7 +13620,8 @@
             "eu-ai-act-authorities-2026",
             "cz-ai-bill-text-2026",
             "cz-mpo-ai-council-bill-2026",
-            "r5-eu-ai-act-article74"
+            "r5-eu-ai-act-article74",
+            "cz-psp-ai-bill-print-387-2026"
           ],
           "designation_state": "proposed",
           "designation_basis": "none_yet",
@@ -13624,8 +13629,8 @@
           "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce",
           "designation_note": "keeps the list of public bodies that protect fundamental rights",
           "designation_step": {
-            "text": "bill approved by the government",
-            "date": "2026-11-09"
+            "text": "bill tabled in the Chamber of Deputies",
+            "date": "2026-12-17"
           }
         },
         {
@@ -13635,7 +13640,8 @@
           "source_ids": [
             "eu-ai-act-authorities-2026",
             "cz-ai-bill-text-2026",
-            "cz-mpo-ai-council-bill-2026"
+            "cz-mpo-ai-council-bill-2026",
+            "cz-psp-ai-bill-print-387-2026"
           ],
           "designation_state": "proposed",
           "designation_basis": "none_yet",
@@ -13643,8 +13649,8 @@
           "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848",
           "designation_note": "runs the AI regulatory sandbox and selects its participants",
           "designation_step": {
-            "text": "bill approved by the government",
-            "date": "2026-11-09"
+            "text": "bill tabled in the Chamber of Deputies",
+            "date": "2026-12-17"
           }
         }
       ],
@@ -13701,7 +13707,7 @@
             "code": "regulatory_enforcement",
             "bodies": [],
             "pending_law": {
-              "note": "A bill the government approved in November 2026 would make ČTÚ the main AI Act supervisor, with the other two offices supervising defined areas.",
+              "note": "A bill the government tabled in December 2026 would make ČTÚ the main AI Act supervisor, with the other two offices supervising defined areas.",
               "named_bodies": [
                 {
                   "body_id": "related_bodies-37a2089a60165502bdc297538657f264",
@@ -13727,7 +13733,8 @@
             "source_ids": [
               "cz-mpo-ai-council-bill-2026",
               "r5-eu-ai-act-article74",
-              "cz-ai-bill-text-2026"
+              "cz-ai-bill-text-2026",
+              "cz-psp-ai-bill-print-387-2026"
             ]
           },
           {
@@ -13751,7 +13758,7 @@
               }
             ],
             "pending_law": {
-              "note": "Under a November 2026 bill, ČTÚ would be AI Act contact point, ÚNMZ would approve bodies assessing AI, and the Defender would list fundamental-rights authorities.",
+              "note": "Under a bill tabled in December 2026, ČTÚ would be AI Act contact point, ÚNMZ would approve bodies assessing AI, and the Defender would list fundamental-rights authorities.",
               "named_bodies": [
                 {
                   "body_id": "related_bodies-37a2089a60165502bdc297538657f264",
@@ -13777,7 +13784,8 @@
               "cz-cas-ai-implementation-plan-2025",
               "cz-ai-commissioner-2025",
               "cz-mpo-ai-council-bill-2026",
-              "cz-ai-bill-text-2026"
+              "cz-ai-bill-text-2026",
+              "cz-psp-ai-bill-print-387-2026"
             ]
           },
           {
@@ -13841,7 +13849,7 @@
             "code": "incident_response",
             "bodies": [],
             "pending_law": {
-              "note": "A bill the government approved in November 2026 would have these three offices receive reports of serious incidents with high-risk AI in their fields.",
+              "note": "A bill the government tabled in December 2026 would have these three offices receive reports of serious incidents with high-risk AI in their fields.",
               "named_bodies": [
                 {
                   "body_id": "related_bodies-37a2089a60165502bdc297538657f264",
@@ -13866,15 +13874,15 @@
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for national AI incident reporting.",
             "source_ids": [
               "r5-eu-ai-act-article74",
-              "cz-mpo-ai-council-bill-2026",
-              "cz-ai-bill-text-2026"
+              "cz-ai-bill-text-2026",
+              "cz-psp-ai-bill-print-387-2026"
             ]
           },
           {
             "code": "certification",
             "bodies": [],
             "pending_law": {
-              "note": "A November 2026 government bill would have it check certain high-risk AI for law enforcement, immigration or asylum authorities against the AI Act's requirements.",
+              "note": "A government bill tabled in December 2026 would have it check certain high-risk AI for law enforcement, immigration or asylum authorities against the AI Act's requirements.",
               "named_bodies": [
                 {
                   "body_id": "related_bodies-f069cd2f21c55525b352ecfed383c469",
@@ -13887,15 +13895,15 @@
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for national AI certification and notified bodies.",
             "source_ids": [
               "r5-eu-ai-act-article74",
-              "cz-mpo-ai-council-bill-2026",
-              "cz-ai-bill-text-2026"
+              "cz-ai-bill-text-2026",
+              "cz-psp-ai-bill-print-387-2026"
             ]
           },
           {
             "code": "sandbox",
             "bodies": [],
             "pending_law": {
-              "note": "A bill the government approved in November 2026 would make ÚNMZ the founder and the Czech Standards Agency the operator of an AI regulatory sandbox.",
+              "note": "A bill the government tabled in December 2026 would make ÚNMZ the founder and the Czech Standards Agency the operator of an AI regulatory sandbox.",
               "named_bodies": [
                 {
                   "body_id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1",
@@ -13916,7 +13924,8 @@
             "source_ids": [
               "cz-cas-ai-implementation-plan-2025",
               "cz-mpo-ai-council-bill-2026",
-              "cz-ai-bill-text-2026"
+              "cz-ai-bill-text-2026",
+              "cz-psp-ai-bill-print-387-2026"
             ]
           }
         ]
@@ -179948,143 +179957,6 @@
                 "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "pending_law",
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "pending_law",
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "pending_law",
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "certification"
-              },
-              "pending_law",
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "pending_law",
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-37a2089a60165502bdc297538657f264"
-              },
-              "designation_step",
-              "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
-              },
-              "designation_step",
-              "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
-              },
-              "designation_step",
-              "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
-              },
-              "designation_step",
-              "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
-              },
-              "designation_step",
-              "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
-              },
-              "designation_step",
-              "text"
             ]
           ]
         },
@@ -180314,6 +180186,217 @@
                 "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
               },
               "designation_state"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        },
+        {
+          "text": "takzvaný regulační sandbox, tedy kontrolované prostředí pro testování systémů umělé inteligence",
+          "gloss": "the so-called regulatory sandbox, that is, a controlled environment for testing AI systems",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-22"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-11T04:52:50Z",
+        "sha256": "df775f8e856f0939f8bac1de7dca73d87cd1bf5bbb540079d7261094fcc801d1",
+        "text_sha256": "787131dc5877940e7d4f1c4811a08f9b1d4c2360892370a1e501ad354d5fe4c5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cz-psp-ai-bill-print-387-2026",
+      "url": "https://www.psp.cz/sqw/text/orig2.sqw?idd=284319",
+      "title": "Vládní návrh zákona o implementaci předpisu Evropské unie v oblasti umělé inteligence a o změně některých souvisejících zákonů (sněmovní tisk 387/0)",
+      "title_en": "Government bill on the implementation of a European Union regulation in the field of artificial intelligence and amending certain related acts (Chamber of Deputies print 387/0)",
+      "publisher": "Chamber of Deputies of the Parliament of the Czech Republic",
+      "type": "primary",
+      "published": "2026-12-17",
+      "accessed": "2026-12-26",
+      "language": "cs",
+      "origin": "CZ",
+      "excerpts": [
+        {
+          "text": "Doručeno poslancům: 17. prosince 2026 v 11:13",
+          "gloss": "Delivered to deputies: 17 December 2026 at 11:13",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37a2089a60165502bdc297538657f264"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
+              },
+              "designation_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_step",
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+              },
+              "designation_step",
+              "date"
             ],
             [
               "jurisdictions",
@@ -180379,7 +180462,14 @@
               },
               "pending_law",
               "note"
-            ],
+            ]
+          ],
+          "accessed": "2026-12-26"
+        },
+        {
+          "text": "Vládní návrh zákona o implementaci předpisu Evropské unie v oblasti\numělé inteligence a o změně některých souvisejících zákonů",
+          "gloss": "Government bill on the implementation of a European Union regulation in the field of artificial intelligence and amending certain related acts",
+          "supports": [
             [
               "jurisdictions",
               {
@@ -180390,7 +180480,7 @@
                 "id": "related_bodies-37a2089a60165502bdc297538657f264"
               },
               "designation_step",
-              "date"
+              "text"
             ],
             [
               "jurisdictions",
@@ -180402,7 +180492,7 @@
                 "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
               },
               "designation_step",
-              "date"
+              "text"
             ],
             [
               "jurisdictions",
@@ -180414,7 +180504,7 @@
                 "id": "related_bodies-7c7aca164a1655bf9374a262efa44ecb"
               },
               "designation_step",
-              "date"
+              "text"
             ],
             [
               "jurisdictions",
@@ -180426,7 +180516,7 @@
                 "id": "related_bodies-f069cd2f21c55525b352ecfed383c469"
               },
               "designation_step",
-              "date"
+              "text"
             ],
             [
               "jurisdictions",
@@ -180438,7 +180528,7 @@
                 "id": "related_bodies-c79efa6bbe3c5700af7dd798148992ce"
               },
               "designation_step",
-              "date"
+              "text"
             ],
             [
               "jurisdictions",
@@ -180450,56 +180540,81 @@
                 "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
               },
               "designation_step",
-              "date"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "takzvaný regulační sandbox, tedy kontrolované prostředí pro testování systémů umělé inteligence",
-          "gloss": "the so-called regulatory sandbox, that is, a controlled environment for testing AI systems",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
-              },
-              "designation_note"
+              "text"
             ],
             [
               "jurisdictions",
               {
                 "id": "CZ"
               },
-              "related_bodies",
+              "function_coverage",
+              "cells",
               {
-                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+                "code": "regulatory_enforcement"
               },
-              "designation_state"
+              "pending_law",
+              "note"
             ],
             [
               "jurisdictions",
               {
                 "id": "CZ"
               },
-              "related_bodies",
+              "function_coverage",
+              "cells",
               {
-                "id": "related_bodies-37b1b56e47d55cbfa9220fcac7a99848"
+                "code": "regulatory_support"
               },
-              "designation_note"
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "pending_law",
+              "note"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-26"
         }
       ],
       "snapshot": {
-        "retrieved": "2026-11-11T04:52:50Z",
-        "sha256": "df775f8e856f0939f8bac1de7dca73d87cd1bf5bbb540079d7261094fcc801d1",
-        "text_sha256": "787131dc5877940e7d4f1c4811a08f9b1d4c2360892370a1e501ad354d5fe4c5",
+        "retrieved": "2026-12-26T15:27:37Z",
+        "sha256": "5c49a0e1b47d4c600cf6c1f6bbbab72588a4ff7ce37383b78fcb80258b771b31",
+        "text_sha256": "b9048d3a2c6397918d36d777ae70ba6622ba2690041fbf0b48e97504d7eb0c2e",
         "text_scheme": 1
       }
     },
