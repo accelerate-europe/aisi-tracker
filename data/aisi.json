@@ -56259,6 +56259,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the institute page (newest listed item 20 November, page modified 30 November), the research programme's newsroom (newest 7 December), CIFAR news (newest 9 December) and ISED news found by search, whose listing could not be read (newest dated releases found 14 and 16 December, on an AI literacy course). Nothing on the institute dated from 15 December was found. NRC stories could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-26",
+            "scope": "Re-read the reports behind two entries on testing. In the network's joint multilingual exercise, Singapore's institute ran the tests, Japan and Australia ran their own, and Canada's institute contributed annotation and analysis for Cantonese, Farsi and Telugu, so this report no longer counts as model testing by the institute. The entry on model testing now rests on the National Research Council's paper of May 2026, whose project was conducted on the institute's behalf. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -56499,7 +56503,6 @@
             "safeguards"
           ],
           "functions": [
-            "model_testing",
             "international_cooperation"
           ]
         },
@@ -56721,7 +56724,7 @@
         "notes": "Cyber agency searched: Canadian Centre for Cyber Security (CCCS) and its parent Communications Security Establishment Canada (CSE), 2026-10-20 (en, fr). The CSE annual report names strategic direction for CAISI; no separate CCCS cooperation was found in its English or French about pages or targeted searches."
       },
       "testing_capacity": {
-        "notes": "Function statement, not counted as testing: 'We conduct projects supporting the government's priorities on AI safety, including joint testing with international counterparts' (ISED institute page). ISED says the institute 'directly conducts projects supporting the Government's priorities on AI safety through the National Research Council', a stream 'implemented through a Memorandum of Understanding (MOU) with the National Research Council (NRC)'. The National Research Council says its researchers took part in a joint testing exercise through the institute, evaluating AI agents and how well AI prevents harmful content in nine languages. No headcount or technical staff is published. Joint network testing reported, 2025-06-26 (multilingual exercise) and 2025-07-17 (agentic exercise); the multilingual report's Cantonese section, contributed by Canada AISI, says 'Our evaluation involved testing the two models using a translated subset of the original datasets', and the agentic report credits Canada with analysis. The renewed UK-Canada partnership of 13 October 2026 mentions 'exploring staff exchanges and coordinated evaluation activities'. The national AI strategy says Canada will invest $50 million to expand the institute's capabilities, including to conduct transparent evaluations of AI models.",
+        "notes": "Function statement, not counted as testing: 'We conduct projects supporting the government's priorities on AI safety, including joint testing with international counterparts' (ISED institute page). ISED says the institute 'directly conducts projects supporting the Government's priorities on AI safety through the National Research Council', a stream 'implemented through a Memorandum of Understanding (MOU) with the National Research Council (NRC)'. The National Research Council says its researchers took part in a joint testing exercise through the institute, evaluating AI agents and how well AI prevents harmful content in nine languages. No headcount or technical staff is published. Joint network testing reported, 2025-06-26 (multilingual exercise) and 2025-07-17 (agentic exercise); the multilingual report says 'Singapore AISI ran tests for all ten languages' and that each institute annotated the answers in its own languages, with sections on Cantonese, Farsi and Telugu contributed by Canada AISI, and the agentic report credits Canada with analysis. A National Research Council paper of May 2026 evaluates five leading large language models and says the project was conducted by the council on the institute's behalf. The renewed UK-Canada partnership of 13 October 2026 mentions 'exploring staff exchanges and coordinated evaluation activities'. The national AI strategy says Canada will invest $50 million to expand the institute's capabilities, including to conduct transparent evaluations of AI models.",
         "source_ids": [
           "r5-ca-ai-for-all",
           "ca-ised",
@@ -56730,13 +56733,15 @@
           "network-multilingual-2025",
           "catalogue-agentic-report",
           "gb-ca-renewal-2026",
-          "ca-nrc-ai-safety"
+          "ca-nrc-ai-safety",
+          "ca-nrc-autonomous-adversary-2026"
         ],
         "modes": [
           {
             "code": "via_other_bodies",
             "source_ids": [
-              "ca-nrc-ai-safety"
+              "ca-nrc-ai-safety",
+              "ca-nrc-autonomous-adversary-2026"
             ],
             "named_as": "Canadian Artificial Intelligence Safety Institute"
           }
@@ -56813,9 +56818,9 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "It tested two models on a translated subset of the original datasets in the network's joint multilingual testing exercise.",
+          "text": "On its behalf, the National Research Council evaluated five leading large language models.",
           "source_ids": [
-            "network-multilingual-2025"
+            "ca-nrc-autonomous-adversary-2026"
           ]
         },
         {
@@ -56843,7 +56848,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "activity",
-          "text": "It tested two models on a translated subset of the original datasets in the network's joint multilingual testing exercise.",
+          "text": "In the network's joint multilingual testing exercise, it was responsible for annotation and analysis in individual languages.",
           "source_ids": [
             "network-multilingual-2025"
           ]
@@ -97126,6 +97131,14 @@
             [
               "institutes",
               {
+                "id": "ca-caisi"
+              },
+              "testing_capacity",
+              "notes"
+            ],
+            [
+              "institutes",
+              {
                 "id": "sg-aisi"
               },
               "testing_capacity",
@@ -97139,19 +97152,8 @@
           "accessed": "2026-10-21"
         },
         {
-          "text": "Our evaluation involved testing the two models using a translated subset of the original datasets.",
+          "text": "The following language-specific sections have been contributed by the respective AISIs responsible for annotation and language-specific analysis.",
           "supports": [
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "claims",
-              {
-                "id": "claims-245b002026c242a8ab07de33f41e19a9"
-              },
-              "text"
-            ],
             [
               "institutes",
               {
@@ -215984,6 +215986,26 @@
           "text": "This project was conducted by the National Research Council of Canada, on behalf of the Canadian AI Safety Institute (CAISI).",
           "supports": [
             [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "testing_capacity",
+              "modes",
+              {
+                "code": "via_other_bodies"
+              },
+              "code"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "testing_capacity",
+              "notes"
+            ],
+            [
               "jurisdictions",
               {
                 "id": "CA"
@@ -216002,6 +216024,25 @@
           "text": "We conduct a systematic evaluation of five leading large language models",
           "supports": [
             [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "claims",
+              {
+                "id": "claims-245b002026c242a8ab07de33f41e19a9"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "testing_capacity",
+              "notes"
+            ],
+            [
               "jurisdictions",
               {
                 "id": "CA"
@@ -216014,7 +216055,13 @@
               "note"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "This project was conducted by the National Research Council of Canada, on behalf of the Canadian AI Safety Institute (CAISI).",
+              "kind": "definition"
+            }
+          ]
         }
       ],
       "snapshot": {
