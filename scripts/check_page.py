@@ -3077,7 +3077,7 @@ def check_glyphs(soup) -> list[str]:
 DASH_COLUMNS = ("inst", "since", "op", "eur", "staff")
 
 
-WORLD_LEGEND = 'A dash means that no institute exists. Under Evaluation work, "since" is the date of the earliest technical work or joint testing we found.'
+WORLD_LEGEND = 'A dash means that no institute exists. Under Evaluation work, "since" is the date of the earliest technical work or joint testing we found. Where it says "None found yet", we found no such work credited to the institute; any other work we found is on the state\'s page.'
 
 
 def expected_status_qualifiers(j: dict) -> list[str]:
