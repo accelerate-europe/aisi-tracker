@@ -3875,13 +3875,23 @@
                 "website": "https://www.cnrs.fr/",
                 "basis": "activity",
                 "note": "These bodies work with Inria and other partners on SAIF, an AI safety project aiming to guarantee the security and reliability of machine-learning systems."
+              },
+              {
+                "id": "bodies-a8717461820f4aff9bbbef5063bcc9a3",
+                "name": "Agence nationale de la recherche",
+                "name_en": "French National Research Agency",
+                "short": "ANR",
+                "website": "https://anr.fr/",
+                "basis": "activity",
+                "note": "With India's Department of Science and Technology, it opened a 2026 call for joint research that includes mathematics for safe, trustworthy and reliable AI."
               }
             ],
             "source_ids": [
               "fr-peren-roadmap-2026",
               "fr-inria-artishau-2024",
               "fr-cnrs-pepr-ia",
-              "fr-pepr-saif"
+              "fr-pepr-saif",
+              "in-dst-anr-ai-call-2026"
             ]
           },
           {
@@ -7890,10 +7900,20 @@
                 "website": "https://www.vinnova.se/",
                 "basis": "activity",
                 "note": "Its call, closed on 9 April 2026, budgeted SEK 50 million for projects securing AI systems against attacks or using AI against cyber threats."
+              },
+              {
+                "id": "bodies-392694f27842484f92d10eb25fc70f9f",
+                "body_id": "related_bodies-1f52650173ae5d75b0c31550171414fa",
+                "name": "Totalförsvarets forskningsinstitut",
+                "name_en": "Swedish Defence Research Agency",
+                "short": "FOI",
+                "basis": "activity",
+                "note": "In 2025 its work on generative AI focused on three articles that examine how the risks of this technology can be minimised."
               }
             ],
             "source_ids": [
-              "se-vinnova-ai-resilience-call-2026"
+              "se-vinnova-ai-resilience-call-2026",
+              "se-foi-generative-ai-2025"
             ]
           },
           {
@@ -9971,6 +9991,15 @@
                 "website": "https://www.gov.pl/web/instytut-lacznosci",
                 "basis": "activity",
                 "note": "Its August 2026 article on the EU AI Act advises organisations to list their generative AI tools and ask suppliers whether products comply."
+              },
+              {
+                "id": "bodies-715fd97fd8f74ac59738a6f682730778",
+                "name": "Polski Komitet Normalizacyjny",
+                "name_en": "Polish Committee for Standardization",
+                "short": "PKN",
+                "website": "https://www.pkn.pl/",
+                "basis": "mandate",
+                "note": "Its technical committee on AI has the task of developing AI standards."
               }
             ],
             "source_ids": [
@@ -9978,7 +10007,8 @@
               "pl-cyber-plenipotentiary-ai-2026",
               "pl-il-ai-act-guide-2026",
               "r5-eu-ai-act-article74",
-              "pl-gum-ai-laboratory"
+              "pl-gum-ai-laboratory",
+              "pl-pkn-kt338-plan-2024"
             ]
           },
           {
@@ -35551,7 +35581,7 @@
           "ae-dmo-ai-data-authority-2026",
           "ae-zawya-2026-primary-proposal"
         ],
-        "governance_note": "The June 2026 announcement creates the Artificial Intelligence and Data Authority as the single national body for data, AI and digital government, reporting to the Cabinet; its listed functions cover strategy, policy, standards and compliance across federal entities, not evaluation of advanced models. The Cyber Security Council's National AI Test and Validation Lab tests, validates and certifies models, agents and applications for security, safety and trustworthiness; its classification is set out in the closest-candidate note.",
+        "governance_note": "The June 2026 announcement reports that the establishment of the Artificial Intelligence and Data Authority was approved, as the single national body for data, AI and digital government, reporting to the Cabinet; its listed functions cover strategy, policy, standards and compliance across federal entities, not evaluation of advanced models. The Cyber Security Council's National AI Test and Validation Lab tests, validates and certifies models, agents and applications for security, safety and trustworthiness; its classification is set out in the closest-candidate note.",
         "passes": [
           {
             "date": "2026-12-08",
@@ -35666,7 +35696,7 @@
       ],
       "next_check": {
         "date": "2027-01-15",
-        "reason": "Whether the National AI Test and Validation Lab takes on evaluation of advanced models."
+        "reason": "Whether the National AI Test and Validation Lab takes on evaluation of advanced models; whether the text of a law setting up the Artificial Intelligence and Data Authority has been published, and what it says about the federal AI Office."
       },
       "region": {
         "id": "142",
@@ -140655,7 +140685,8 @@
         "sha256": "fda38ded4003971a2cd7ef304ed05381444213a41e5431cb38c118b25248efb3",
         "text_sha256": "d35c20ea18234f124eb7bb8b3fb4c88c5791def255963124ced72291ad9973a0",
         "text_scheme": 1
-      }
+      },
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/ai-kommissionens-fardplan-for-sverige_hdb312/html/."
     },
     {
       "id": "se-r4-ai-commission-roadmap-en",
@@ -148682,6 +148713,7 @@
       "accessed": "2026-10-21",
       "language": "en",
       "origin": "KZ",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.akorda.kz/en/president-kassym-jomart-tokayev-chairs-third-meeting-of-the-artificial-intelligence-development-council-294127.",
       "excerpts": [
         {
           "text": "Our common vision will be presented at the G20 Summit in Miami this December",
@@ -164631,6 +164663,14 @@
                 "code": "policy_advice"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "check",
+              "governance_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -171839,6 +171879,7 @@
       "published": "2026-11-02",
       "language": "en",
       "origin": "GB",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://questions-statements.parliament.uk/written-questions/detail/2026-10-22/37339.",
       "excerpts": [
         {
           "text": "The AI Security Institute spent £3.34 million on compute in the 2025-26 financial year (April 2025 to March 2026).",
@@ -178067,6 +178108,7 @@
       "accessed": "2026-11-10",
       "language": "en",
       "origin": "NL",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.techzine.eu/news/security/144207/eu-cybersecurity-agency-gains-access-to-mythos-5-after-a-3-month-delay/.",
       "excerpts": [
         {
           "text": "ENISA’s access is explicitly limited to defensive use.",
@@ -182744,6 +182786,7 @@
       "accessed": "2026-11-14",
       "language": "en",
       "origin": "SG",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.imda.gov.sg/-/media/Imda/Files/News-and-Events/Media-Room/Media-Releases/2022/06/Digital-Trust-Centre-Factsheet---ATxSG-1-Jun-2022.pdf.",
       "excerpts": [
         {
           "text": "NTU Professor Lam Kwok Yan, Associate Vice President (Strategy & Partnerships), who will lead the DTC as its Executive Director",
@@ -183007,6 +183050,7 @@
       "accessed": "2026-11-14",
       "language": "en",
       "origin": "IN",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.meity.gov.in/static/uploads/2026/05/5188ada2f926aebc544d26a28dc22413.pdf.",
       "excerpts": [
         {
           "text": "India AI is currently inviting applications for the below position purely on Contract/ Consolidated basis. Sr.No Name of the Post No. of Positions 1. Director – IndiaAI Safety Institute 1",
@@ -183388,6 +183432,7 @@
       "language": "en",
       "origin": "AU",
       "type": "primary",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.minister.industry.gov.au/charlton/media/speech-afr-ai-summit.",
       "excerpts": [
         {
           "text": "we are pleased to announce it is operational as of today",
@@ -183424,6 +183469,7 @@
       "language": "en",
       "origin": "AU",
       "type": "primary",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.industry.gov.au/sites/default/files/2026-10/disr-annual-report-2025-26.pdf.",
       "excerpts": [
         {
           "text": "formally launched it on 1 June 2026",
@@ -183482,6 +183528,7 @@
       "language": "en",
       "origin": "AU",
       "type": "primary",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.industry.gov.au/publications/best-practice-automated-evaluation-large-language-models.",
       "excerpts": [
         {
           "text": "Australia contributed to the guidance through the Australian AI Safety Institute, drawing on the experience of network members.",
@@ -183572,6 +183619,7 @@
       "accessed": "2026-11-19",
       "language": "en",
       "origin": "GB",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://committees.parliament.uk/publications/55827/standard/pdf.",
       "excerpts": [
         {
           "text": "It was published on 18 November 2026 by authority of the House of Commons.",
@@ -186889,6 +186937,7 @@
       "accessed": "2026-11-30",
       "language": "en",
       "origin": "CA",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://aisafety.ca/opportunities/rfp-ai-safety-evaluation-capacity/.",
       "excerpts": [
         {
           "text": "The Canadian AI Safety Institute (CAISI) Research Program at CIFAR is inviting proposals for Catalyst Projects related to evaluations in AI safety.",
@@ -188270,7 +188319,8 @@
         "sha256": "4b77df55ac8ba757149c7df1f5fa846e6b4367c414364a1a4d9befc93b253a72",
         "text_sha256": "451c836551d9e862d1f2b1f5f6963e31e47211c7bd638f54dc5e1fc7a99aba09",
         "text_scheme": 1
-      }
+      },
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.gov.il/he/pages/dec4255-2026."
     },
     {
       "id": "kh-mptc-draft-strategy-2025",
@@ -188644,6 +188694,7 @@
         "text_sha256": "4b7e154a80b81864d95095cbd4e8589978d710f7750567c87b2344604426f9f9",
         "text_scheme": 1
       },
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://colaboracion.dnp.gov.co/CDT/Conpes/Econ%C3%B3micos/4144.pdf.",
       "excerpts": [
         {
           "text": "Versión aprobada Bogotá, D.C., 14 de febrero de 2025",
@@ -188890,6 +188941,7 @@
         "text_sha256": "5035dcb4c5af51606ac372d992c512d674c642410eb95828b2f8c730ec925d58",
         "text_scheme": 1
       },
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.agenceecofin.com/actualites-numerique/0106-138889-algerie-une-strategie-nationale-d-ia-pour-accelerer-la-transformation-numerique.",
       "excerpts": [
         {
           "text": "L’Algérie est en train d’élaborer une stratégie nationale d’intelligence artificielle (IA).",
@@ -189865,6 +189917,7 @@
         "text_sha256": "cd2f477720067414194595b115058a32365a972acd32d16e367d9b44d20abecc",
         "text_scheme": 1
       },
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.aph.gov.au/DocumentStore.ashx?id=15f951dc-9d9c-4514-9818-af763854322e.",
       "excerpts": [
         {
           "text": "The Artificial Intelligence Safety Institute (AISI) did not have early access to OpenAI's GPT-6 Astra model and Anthropic's Fable 5.1 and Mythos 5.1 models.",
@@ -189911,6 +189964,7 @@
         "text_sha256": "bcaec0d81eb653ea1c1894dbd6857de3424f3e142c5bbdf1be65eaedb9991d74",
         "text_scheme": 1
       },
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.aph.gov.au/DocumentStore.ashx?id=d8c1810a-96df-44a7-9426-8b686a0ca85c.",
       "excerpts": [
         {
           "text": "The government has not signed an AI-related MoU with OpenAI or Google. The Australian Signals Directorate has provisioned access to restricted frontier capability, such as Mythos, to enable government testing of frontier capability supported by AISI.",
@@ -189943,6 +189997,7 @@
         "text_sha256": "cf928fbf55ef2c3f79a666987f0b2254a4148a0a3d3fab4e45aca08e68783d1b",
         "text_scheme": 1
       },
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.aph.gov.au/DocumentStore.ashx?id=9ef4c7b6-45dc-4f44-b8b6-bfe13a753e11.",
       "excerpts": [
         {
           "text": "Since commencing operations on 1 June 2026, the AI Safety Institute with technical partners has accessed hundreds of open-weight and closed-weight AI models and systems.",
@@ -194898,6 +194953,7 @@
       "published": "2026-12-04",
       "accessed": "2026-12-13",
       "language": "de",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/AISI/Blogeintraege/AISI-News_2026-11.html.",
       "excerpts": [
         {
           "text": "Ein Produkt des BSI im Rahmen des Aufbaus des AISI Deutschland.",
@@ -195263,6 +195319,7 @@
         "text_sha256": "2f735548227ff0261c0a475a0f066a7a42672807066df055b88922346f5ad5f9",
         "text_scheme": 1
       },
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XV&_iniciativas_id=121%2F000096.",
       "excerpts": [
         {
           "text": "Caducado",
@@ -195349,6 +195406,7 @@
         "text_sha256": "b248d1bdf454ef79758084b89e19e14fd455a685a86261b875449875ada70b49",
         "text_scheme": 1
       },
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-97-1.PDF.",
       "excerpts": [
         {
           "text": "1. Se designa a la AESIA como punto de contacto único de acuerdo con lo establecido en el artículo 70.2 del Reglamento (UE) 2024/1689, de 13 de junio.",
@@ -216406,6 +216464,7 @@
       "origin": "CA",
       "published": "2026-04-01",
       "accessed": "2026-12-22",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/pre-market-guidance-machine-learning-enabled-medical-devices.html.",
       "excerpts": [
         {
           "text": "This document provides guidance to manufacturers who are submitting a new or amendment application for Class II, III and IV MLMD under the Regulations.",
@@ -216664,6 +216723,7 @@
       "origin": "SG",
       "archive_url": "https://web.archive.org/web/20261010031205/https://www.imda.gov.sg/about-imda/emerging-technologies-and-research/artificial-intelligence",
       "accessed": "2026-12-22",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.imda.gov.sg/about-imda/emerging-technologies-and-research/artificial-intelligence.",
       "excerpts": [
         {
           "text": "This Challenge brought together more than 350 participants from 9 countries across Asia-Pacific to red team four LLMs (Aya, Claude, Llama, SEA-LION) for cultural bias stereotypes in both English and regional languages.",
@@ -216900,6 +216960,7 @@
       "origin": "SG",
       "published": "2026-10-14",
       "accessed": "2026-12-22",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/new-initiatives-to-strengthen-ai-safety-and-resilience.",
       "excerpts": [
         {
           "text": "The Agentic Testing Starter Kit provides a 4-step structured testing approach for agentic systems:",
@@ -218092,6 +218153,7 @@
       "published": "2026-07-20",
       "archive_url": "https://web.archive.org/web/20261217024842/https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-generative-ai",
       "accessed": "2026-12-22",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-generative-ai.",
       "excerpts": [
         {
           "text": "How personal data can be collected and used to develop Generative AI models;",
@@ -218744,6 +218806,7 @@
       "published": "2023-11-03",
       "archive_url": "https://web.archive.org/web/20261209033207/https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance",
       "accessed": "2026-12-22",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance.",
       "excerpts": [
         {
           "text": "The Advisory Council members for the term 2022-2025 are:",
@@ -222444,6 +222507,7 @@
       "origin": "KR",
       "title_en": "Certification of AI Trustworthiness (CAT)",
       "accessed": "2026-12-22",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://cs.tta.or.kr/tta/introduce/introCont.do?tnc_cls_no=T000101&tnc_lab=T000002&up_tnc_cls_no=T000014.",
       "excerpts": [
         {
           "text": "국내 기업의 인공지능 신뢰성 제고 및 경쟁력 강화를 위해, 국제표준 ISO/IEC 23894, ISO/IEC TR 24028, ISO/IEC 42001, ISO/IEC 38507 과의 표준 적합성을 검사하여 이에 적합한 경우 인증서 및 인증 마크를 부여합니다.",
@@ -225761,6 +225825,7 @@
       "origin": "NO",
       "published": "2026-11-13",
       "accessed": "2026-12-22",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.regjeringen.no/no/aktuelt/skal-vurdere-konsekvensen-av-ki-for-grunnleggende-sikkerhetsinteresser/id3192830/.",
       "excerpts": [
         {
           "text": "Gruppen skal levere sine forslag til regjeringen innen 1. mars 2027.",
@@ -225887,6 +225952,7 @@
       "origin": "NO",
       "published": "2026-10-30",
       "accessed": "2026-12-22",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.regjeringen.no/no/aktuelt/regjeringen-sender-forenklinger-i-ki-forordningen-pa-horing/id3187283/.",
       "excerpts": [
         {
           "text": "Departementet mottok omtrent 150 høringssvar, og jobber for tiden med lovproposisjonen om gjennomføring av KI-forordningen i norsk rett.",
@@ -225955,6 +226021,7 @@
       "origin": "NO",
       "published": "2026-08-04",
       "accessed": "2026-12-22",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.regjeringen.no/no/aktuelt/tung-vil-sende-ki-loven-med-endringer-pa-horing/id3169693/.",
       "excerpts": [
         {
           "text": "Eksisterende regelverk, som personvernregelverket, straffeloven og åndsverkloven, gjelder også ved utvikling og bruk av KI.",
@@ -227002,6 +227069,7 @@
       "origin": "CH",
       "published": "2025-11-18",
       "accessed": "2026-12-22",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.admin.ch/de/newnsb/5TQAtrQm-ZSJAINrnNrOA.",
       "excerpts": [
         {
           "text": "Dabei präsentieren die Kommissionen ein von ihnen in Auftrag gegebenes Rechtsgutachten",
@@ -231193,6 +231261,7 @@
       "origin": "IN",
       "published": "2023-07",
       "accessed": "2026-12-22",
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.tec.gov.in/pdf/SDs/TEC%20Standard%20for%20fairness%20assessment%20and%20rating%20of%20AI%20systems%20Final%20v5%202023_07_04.pdf.",
       "excerpts": [
         {
           "text": "This Standard enumerates detailed procedures for accessing and rating artificial intelligence systems for fairness.",
@@ -231670,7 +231739,7 @@
       "id": "in-dst-anr-ai-call-2026",
       "url": "https://anr.fr/fileadmin/aap/2026/aap-anr-dst-mia-2026.pdf",
       "title": "French Indian call for joint research and innovation project proposals in “Applied Mathematics and Artificial Intelligence”, 2026 edition",
-      "publisher": "Department of Science and Technology",
+      "publisher": "Agence nationale de la recherche (ANR) and Department of Science and Technology (DST)",
       "type": "primary",
       "language": "en",
       "origin": "IN",
@@ -231722,6 +231791,38 @@
                 "id": "bodies-7753f6533a5c4e2fbb885e86eace9011"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a8717461820f4aff9bbbef5063bcc9a3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a8717461820f4aff9bbbef5063bcc9a3"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22",
@@ -231750,6 +231851,22 @@
                 "id": "bodies-7753f6533a5c4e2fbb885e86eace9011"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a8717461820f4aff9bbbef5063bcc9a3"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -231770,6 +231887,22 @@
               "bodies",
               {
                 "id": "bodies-7753f6533a5c4e2fbb885e86eace9011"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a8717461820f4aff9bbbef5063bcc9a3"
               },
               "note"
             ]
@@ -238261,6 +238394,72 @@
       ]
     },
     {
+      "id": "pl-pkn-kt338-plan-2024",
+      "url": "https://pkn.pl/sites/default/files/plan_dzialania_kt_338.pdf",
+      "title": "Plan działania KT nr 338 ds. Sztucznej Inteligencji",
+      "title_en": "Action plan of technical committee 338 on Artificial Intelligence",
+      "publisher": "Polski Komitet Normalizacyjny",
+      "type": "primary",
+      "published": "2024-06-06",
+      "accessed": "2026-12-26",
+      "language": "pl",
+      "origin": "PL",
+      "excerpts": [
+        {
+          "text": "KT ds. SI ma za zadanie opracowywać normy i standardy związane z sztuczną inteligencją.",
+          "gloss": "The technical committee on AI has the task of developing standards related to artificial intelligence.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-715fd97fd8f74ac59738a6f682730778"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-715fd97fd8f74ac59738a6f682730778"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-26",
+          "anchors": [
+            {
+              "text": "Komitetu Technicznego ds. Sztucznej Inteligencji przy Polskim Komitecie Normalizacyjnym (KT ds. SI)",
+              "kind": "definition",
+              "gloss": "Technical Committee on Artificial Intelligence at the Polish Committee for Standardization (KT ds. SI)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-26T15:36:07Z",
+        "sha256": "cd6337887d8aaf3a1ff82a7e11b85290c1e274c1cbf75fb3b5ed5e66e6cff4b4",
+        "text_sha256": "a8916d5f2a66d866e90f88b641917e3d8de66b20a0886368c682e1adc449d51b",
+        "text_scheme": 1
+      }
+    },
+    {
       "id": "pl-ideas-ellis-research",
       "url": "https://ellis.ideas.edu.pl/research/",
       "title": "Research",
@@ -240637,6 +240836,65 @@
           "accessed": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "se-foi-generative-ai-2025",
+      "url": "https://www.foi.se/rest-api/report/FOI%20Memo%209223",
+      "title": "Generativ AI 2025: Hur möter vi hotet från AI-genererad media?",
+      "title_en": "Generative AI 2025: How do we meet the threat from AI-generated media?",
+      "publisher": "Totalförsvarets forskningsinstitut (FOI)",
+      "type": "primary",
+      "published": "2025-12",
+      "accessed": "2026-12-26",
+      "language": "sv",
+      "origin": "SE",
+      "excerpts": [
+        {
+          "text": "Under 2025 har verksamheten inom generativ AI på FOI varit fokuserad på att producera tre olika artiklar som på olika sätt undersöker hur riskerna med generativ AI kan minimeras.",
+          "gloss": "In 2025 the work on generative AI at FOI focused on producing three different articles that examine in different ways how the risks of generative AI can be minimised.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-392694f27842484f92d10eb25fc70f9f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-392694f27842484f92d10eb25fc70f9f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-26"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-26T15:36:07Z",
+        "sha256": "4e3d55513c7b3a0dd4891606bdbe7d0c2c874026d6138edcbb8809c089128067",
+        "text_sha256": "97b2976078bc6fc5f8530b361e2e31e9bec5641fff0d570056870daefc5ccfb1",
+        "text_scheme": 1
+      }
     },
     {
       "id": "se-ncsc-ai-attack-advice-2026",
