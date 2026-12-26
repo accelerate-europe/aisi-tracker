@@ -53098,15 +53098,15 @@
         {
           "total": null,
           "as_of": "2026-08-24",
-          "description": "12 to 15 people in August 2026, according to its director; its host agency's job advertisement, with a deadline of 4 October 2026, offered 16 permanent full-time posts",
+          "description": "12 to 15 people, according to its director",
           "source_ids": [
-            "no-altinget-holte-2026",
-            "no-nav-kin-advert-2026"
+            "no-altinget-holte-2026"
           ],
           "confidence": "high",
           "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
         }
       ],
+      "staffing_profile": "Its host agency's job advertisement, with a deadline of 4 October 2026, offered 16 permanent full-time posts.",
       "claims": [
         {
           "id": "claims-7fd387533a8f45fe918533a749033b3a",
@@ -169172,11 +169172,7 @@
               {
                 "id": "no-ki-norge"
               },
-              "staff",
-              {
-                "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
-              },
-              "description"
+              "staffing_profile"
             ]
           ],
           "accessed": "2026-12-01"
@@ -169197,11 +169193,7 @@
               {
                 "id": "no-ki-norge"
               },
-              "staff",
-              {
-                "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
-              },
-              "description"
+              "staffing_profile"
             ]
           ],
           "accessed": "2026-12-01"
@@ -169222,11 +169214,7 @@
               {
                 "id": "no-ki-norge"
               },
-              "staff",
-              {
-                "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
-              },
-              "description"
+              "staffing_profile"
             ]
           ],
           "accessed": "2026-12-01"
@@ -169261,11 +169249,7 @@
               {
                 "id": "no-ki-norge"
               },
-              "staff",
-              {
-                "id": "staff-a2a3ec64e2e4440497c92d90c838943a"
-              },
-              "description"
+              "staffing_profile"
             ]
           ],
           "accessed": "2026-12-01"
