@@ -1268,7 +1268,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
 .ev-key { font: var(--type-meta); }
 .ev-key:empty { display: none; }
 .ev-lines { margin-top: var(--sp-2); }
-.ev-lines > * + *, details.fn-earlier > .ev-line { margin-top: var(--sp-3); }
+.ev-lines > * + *, details.fn-earlier > .ev-line, details.work-more > .ev-line + .ev-line { margin-top: var(--sp-3); }
 .ev-line > .ev-val { margin: 0; }
 @media (width > 640px) {
   .ev-head, .ev-line { display: grid; grid-template-columns: var(--ev-rail) minmax(0, 1fr); column-gap: var(--sp-4); align-items: first baseline; }
