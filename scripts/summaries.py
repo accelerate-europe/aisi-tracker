@@ -319,18 +319,24 @@ def possessive(name: str) -> str:
     return name + ("'" if name.endswith("s") else "'s")
 
 
+def role_basis(body: dict, role: str) -> str | None:
+    """The kind of act that gives an AI Act authority this role: the role's own where it has one, else the body's."""
+    return body.get("designation_basis_by_role", {}).get(role, body.get("designation_basis"))
+
+
 def pattern_4(record: dict) -> str | None:
     authorities = [b for b in record.get("related_bodies", []) if b["kind"] == "ai_act_authority"]
     body = lead_authority(authorities)
     if body is None:
         return None
-    roles = words([ROLE_WORDS[r] for r in ROLE_WORDS if r in body["authority_roles"]])
     state = body.get("designation_state")
+    mixed = state == "designated" and "designation_basis_by_role" in body  # one basis for all roles would be untrue of some
+    roles = words([ROLE_WORDS[r] + (f" (designated by {BASIS_WORDS[role_basis(body, r)]})" if mixed else "") for r in ROLE_WORDS if r in body["authority_roles"]])
     whose = f"{possessive(state_name(record))} AI Act {roles}"
     if state == "designated":
         # The basis travels with the designation, so a page that lets this sentence stand for the body's entry loses nothing.
         basis = BASIS_WORDS.get(body.get("designation_basis"))
-        line = f"{body_name(body)} is {whose}" + (f", designated by {basis}" if basis else "")
+        line = f"{body_name(body)} is {whose}" + (f", designated by {basis}" if basis and not mixed else "")
     elif state == "proposed":
         line = f"{body_name(body)} is proposed as {whose}"
         if step := body.get("designation_step"):
@@ -418,7 +424,8 @@ def summary_leaves(record: dict, institute: dict | None, basis: int | None) -> l
     if authority is None:
         return []
     k = bodies.index(authority)
-    return [("jurisdiction", f"related_bodies/{k}/{key}") for key in ("designation_state", "designation_basis", "authority_roles", "designation_step")]
+    return [("jurisdiction", f"related_bodies/{k}/{key}") for key in ("designation_state", "designation_basis", "authority_roles", "designation_step",
+                                                                    *(f"designation_basis_by_role/{role}" for role in authority.get("designation_basis_by_role", {})))]
 
 
 def generate(record: dict, institute: dict | None, basis_event: dict | None, *, as_of: str) -> dict:

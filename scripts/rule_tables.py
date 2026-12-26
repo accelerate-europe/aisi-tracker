@@ -588,7 +588,7 @@ class Report:
                 if body.get("kind") != "ai_act_authority":
                     continue
                 lines.append(
-                    f"- {body['name']} (`{j['id']}/related_bodies/{body['id']}`): {body.get('designation_state', 'unresolved')}; {body.get('designation_basis', 'unresolved')}; roles: {', '.join(body.get('authority_roles', [])) or 'not coded'}. {body['role']} {body.get('designation_note', '')} {self.refs(body.get('source_ids', []))}"
+                    f"- {body['name']} (`{j['id']}/related_bodies/{body['id']}`): {body.get('designation_state', 'unresolved')}; {body.get('designation_basis', 'unresolved')}{''.join(f', {role} by {basis}' for role, basis in body.get('designation_basis_by_role', {}).items())}; roles: {', '.join(body.get('authority_roles', [])) or 'not coded'}. {body['role']} {body.get('designation_note', '')} {self.refs(body.get('source_ids', []))}"
                 )
             chunks.append(
                 "\n".join(lines)

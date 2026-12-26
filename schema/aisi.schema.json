@@ -879,7 +879,7 @@
             },
             "designation_bases": {
               "type": "object",
-              "description": "The words for how an AI Act authority was designated (related_bodies[].designation_basis), as the generated summaries and the page say them after \"designated by\" (scripts/summaries.py BASIS_WORDS).",
+              "description": "The words for how an AI Act authority was designated (related_bodies[].designation_basis and designation_basis_by_role), as the generated summaries and the page say them after \"designated by\" (scripts/summaries.py BASIS_WORDS).",
               "additionalProperties": {
                 "type": "string",
                 "minLength": 1
@@ -1162,7 +1162,19 @@
                     "cabinet_decision",
                     "ministerial_act",
                     "none_yet"
-                  ]
+                  ],
+                  "description": "The kind of act that designates an AI Act authority, for every role in authority_roles that designation_basis_by_role does not name; none_yet where no national designation act is identified."
+                },
+                "designation_basis_by_role": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": false,
+                  "properties": {
+                    "market_surveillance": {"$ref": "#/$defs/role_designation_basis"},
+                    "notifying": {"$ref": "#/$defs/role_designation_basis"},
+                    "single_point_of_contact": {"$ref": "#/$defs/role_designation_basis"}
+                  },
+                  "description": "On a designated AI Act authority, only for roles given by another kind of act than designation_basis: the role and that kind of act, each bound to an excerpt. Absent where one kind of act gives every role."
                 },
                 "setup_kind": {"$ref": "#/$defs/setup_kind", "description": "The kind of body institutes elsewhere were set up in, where this body is one; an excerpt supports it. In an EU member state the first of the AI Act authorities is taken as the AI supervisor, so ai_supervisor is authored there only where other bodies are the better answer, such as an agency beside a minister. Provisional (dataset.provisional)."},
                 "designation_note": {
@@ -1235,6 +1247,11 @@
                         {
                           "required": [
                             "designation_basis"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "designation_basis_by_role"
                           ]
                         },
                         {
@@ -3324,6 +3341,15 @@
     }
   },
   "$defs": {
+    "role_designation_basis": {
+      "enum": [
+        "law",
+        "decree",
+        "government_decision",
+        "cabinet_decision",
+        "ministerial_act"
+      ]
+    },
     "count_summary": {
       "anyOf": [
         {

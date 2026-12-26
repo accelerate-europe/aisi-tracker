@@ -628,6 +628,8 @@ def test_a_designated_authority_basis_and_an_authored_finding_need_their_own_quo
     required = method_checks.required_excerpt_pointers(d)
     assert "/jurisdictions/0/related_bodies/0/designation_basis" in required
     assert "/jurisdictions/0/related_bodies/1/designation_basis" not in required
+    bodies[0]["designation_basis_by_role"] = {"notifying": "decree"}
+    assert "/jurisdictions/0/related_bodies/0/designation_basis_by_role/notifying" in method_checks.required_excerpt_pointers(d)
     assert "/jurisdictions/0/summary" in required
     j["summary"] = "No qualifying institute identified."
     assert "/jurisdictions/0/summary" not in method_checks.required_excerpt_pointers(d)
@@ -890,6 +892,7 @@ def test_all_related_body_kinds_cannot_be_omitted(dataset):
 @pytest.mark.parametrize("field,value", [
     ("designation_state", "designated"),
     ("designation_basis", "law"),
+    ("designation_basis_by_role", {"notifying": "law"}),
     ("authority_roles", ["market_surveillance"]),
     ("designation_note", "National allocation unresolved."),
 ])
@@ -903,6 +906,20 @@ def test_other_body_cannot_carry_authority_metadata(dataset, field, value):
     validator = Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False))
     assert list(validator.iter_errors(d))
     assert any("authority metadata requires" in e for e in check_method_rules(d))
+
+
+@pytest.mark.parametrize("state,by_role,fault", [
+    ("designated", {"notifying": "decree"}, None),
+    ("designated", {"notifying": "law"}, "repeats designation_basis"),
+    ("designated", {"single_point_of_contact": "decree"}, "not designated for"),
+    ("proposed", {"notifying": "decree"}, "not designated for"),
+])
+def test_a_basis_by_role_names_a_role_held_and_another_basis(dataset, state, by_role, fault):
+    d = strict_dataset(dataset)
+    d["jurisdictions"][0]["related_bodies"][0].update(kind="ai_act_authority", designation_state=state, designation_basis="law",
+                                                      authority_roles=["market_surveillance", "notifying"], designation_basis_by_role=by_role)
+    errors = [e for e in check_method_rules(d) if "designation_basis_by_role " in e]
+    assert not errors if fault is None else any(fault in e for e in errors)
 
 
 def test_first_output_uses_first_eligible_institute_credit(dataset):

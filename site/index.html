@@ -3288,10 +3288,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (folded && folded.length) { var fold = el("details", "more"), s = el("summary", null, more); fold.appendChild(s); fold.appendChild(list(folded)); group.appendChild(fold); }
     return group;
   }
-  // How an AI Act authority is designated: by the act on record, proposed with its latest formal step, or not yet known.
-  function authorityStatus(b, bases) {
-    var step = b.designation_step;
-    return b.designation_state === "designated" ? ("designated by " + (bases[b.designation_basis] || "an act")).replace(/ /g, "\u00a0")
+  // How an AI Act authority is designated for a role: by the act on record (the role's own where another kind of act gives it), proposed with its latest formal step, or not yet known.
+  function authorityStatus(b, role, bases) {
+    var step = b.designation_step, own = b.designation_basis_by_role || {};
+    return b.designation_state === "designated" ? ("designated by " + (bases[own[role]] || bases[b.designation_basis] || "an act")).replace(/ /g, "\u00a0")
       : b.designation_state === "proposed" ? "proposed" + (step ? ", " + step.text + " on " + nonbreakingDates(fmtDate(step.date)) : "") : "we found no designation";
   }
   var ROLE_PLURAL = { single_point_of_contact: "single points of contact", market_surveillance: "market-surveillance authorities", notifying: "notifying authorities" };
@@ -3320,7 +3320,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     ROLE_ORDER.concat("").forEach(function (role) {
       var held = acts.filter(function (b) { var roles = b.authority_roles || []; return role ? roles.indexOf(role) >= 0 : !roles.length; }).sort(authorityOrder); if (!held.length) return;
       var runs = [], li = el("li", "running-text"), label = !role ? "Other AI Act bodies" : held.length > 1 ? ROLE_PLURAL[role] : display.authority_roles[role];
-      held.forEach(function (b) { var status = authorityStatus(b, display.designation_bases), run = runs.find(function (x) { return x.status === status; }); if (run) run.bodies.push(b); else runs.push({ status: status, bodies: [b] }); });
+      held.forEach(function (b) { var status = authorityStatus(b, role, display.designation_bases), run = runs.find(function (x) { return x.status === status; }); if (run) run.bodies.push(b); else runs.push({ status: status, bodies: [b] }); });
       var title = el("span", "authority-role", label.charAt(0).toUpperCase() + label.slice(1)); li.dataset.role = role;
       authorityLines(li, title, role, held, runs, cite);
       held.forEach(function (b) {

@@ -36,5 +36,6 @@ def test_every_basis_the_schema_allows_has_its_words():
 
     found = list(enums(schema))
     assert found  # the field is still declared with an enum
+    found.append(schema["$defs"]["role_designation_basis"]["enum"])
     for values in found:
         assert set(values) - {"none_yet"} == set(summaries.BASIS_WORDS)  # none_yet is no basis: such a body is not designated

@@ -9491,9 +9491,9 @@ def state_authority_faults(scope, bodies: list[dict]) -> list[str]:
     """A state page's AI Act authorities (owner, 22 Dec 2026), the whole list as the record gives it: a heading per role with the commonest
     designation and the sources all its bodies share; under it one line per body with its full name, a designation only where it is another,
     what it covers in one role (cover_role), and its further sources."""
-    def designation(b):
+    def designation(b, role):
         if b.get("designation_state") == "designated":
-            return "designated by " + (b.get("designation_basis") or "an act").replace("_", " ")
+            return "designated by " + (b.get("designation_basis_by_role", {}).get(role) or b.get("designation_basis") or "an act").replace("_", " ")
         step = b.get("designation_step")
         return ("proposed" + (f", {step['text']} on {expected_date(step['date'])}" if step else "")) if b.get("designation_state") == "proposed" else "we found no designation"
     marks = lambda node: {a.get("data-source-id") for a in node.select("a.cn")} if node is not None else None  # noqa: E731
@@ -9503,11 +9503,11 @@ def state_authority_faults(scope, bodies: list[dict]) -> list[str]:
         if not held:
             continue
         links = {b["id"]: set(b.get("display", {}).get("source_links", b.get("source_ids", []))) for b in held}
-        shared, most = set.intersection(*links.values()), Counter(designation(b) for b in held).most_common(1)[0][0]
+        shared, most = set.intersection(*links.values()), Counter(designation(b, role) for b in held).most_common(1)[0][0]
         lines = []
         for b in held:
             covers = b.get("designation_note") if cover_role(b) == role and not is_sentence(b.get("designation_note", ".")) else None
-            text = (b.get("name_en") or b["name"]) + (f" ({designation(b)})" if designation(b) != most else "") + (f": {page_currency(covers)}" if covers else "")
+            text = (b.get("name_en") or b["name"]) + (f" ({designation(b, role)})" if designation(b, role) != most else "") + (f": {page_currency(covers)}" if covers else "")
             lines.append((b["id"], " ".join(text.split()), links[b["id"]] - shared | set(citation_fields(b, ["designation_note"]) if covers else [])))
         want.append((role, f"{labels[len(held) > 1]} ({most})", shared, lines))
     shown = []

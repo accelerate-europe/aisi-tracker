@@ -126,6 +126,13 @@ def test_pattern_4_gives_the_basis_of_a_designation():
         "Beta is Freedonia's AI Act single point of contact, designated by decree. It is one of two AI Act bodies recorded for Freedonia.")
 
 
+def test_pattern_4_gives_each_role_its_own_basis_where_they_differ():
+    body = {**authority("Beta", ["market_surveillance", "single_point_of_contact"]), "designation_state": "designated", "designation_basis": "law",
+            "designation_basis_by_role": {"market_surveillance": "ministerial_act"}}
+    assert summaries.pattern_4(none_identified(related_bodies=[body])) == (
+        "Beta is Freedonia's AI Act single point of contact (designated by law) and market-surveillance authority (designated by ministerial act).")
+
+
 def test_pattern_4_proposed_step_and_unconfirmed():
     step = authority("Office", ["single_point_of_contact", "market_surveillance"], "proposed",
                      designation_step={"text": "bill tabled", "date": "2026-09-24"})

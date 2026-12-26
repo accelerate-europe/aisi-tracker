@@ -415,6 +415,13 @@ def test_a_state_pages_authorities_are_the_records_line_by_line(old, new):
     assert (faults == []) == (old == new), faults
 
 
+def test_an_authority_line_gives_the_basis_of_its_own_role():
+    bodies = [{**AUTHORITIES[0], "designation_basis_by_role": {"market_surveillance": "decree"}}, *AUTHORITIES[1:]]
+    page = AUTHORITY_PAGE.replace("Agency (AG) (designated by law): most", "Agency (AG): most", 1)  # there its basis is now the heading's
+    assert state_authority_faults(BeautifulSoup(f"<div>{page}</div>", "html.parser"), bodies) == []
+    assert state_authority_faults(BeautifulSoup(f"<div>{AUTHORITY_PAGE}</div>", "html.parser"), bodies)
+
+
 def test_each_agreement_says_what_its_own_date_is():
     line = '<div class="partner-line"><p class="partner-name">{}</p><p class="running-text"><span class="value-line">Tests models.</span> <span class="qualifiers">{} 5 May 2026<span class="cites">1</span></span></p></div>'
     institute = {"agreements": [{"counterparty": "A", "scope": "Tests models.", "state": "signed", "date": "2026-05-05", "date_basis": "announced"},
