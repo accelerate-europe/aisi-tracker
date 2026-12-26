@@ -215,16 +215,16 @@ def test_a_search_names_the_web_first_and_no_site_twice():
     assert summaries.check_topics({}, ["related_bodies"]) == ["other bodies that work on AI"]
 
 
-def test_later_searches_are_one_sentence_under_the_latest_date():
+def test_later_searches_stand_under_the_latest_date_one_sentence_each():
     record = checked_record(passes=[search_pass(), search_pass("2026-11-04", places=["gov.ie"], languages=["en"],
                                                              fields=["status", "staff", "outputs"]),
                                    search_pass("2026-11-04", places=["the register"], languages=["fr", "de", "en", "fr"],
                                                fields=["related_bodies"])])
     assert summaries.notes_text(record).split("\n\n") == [
         "Last full check: by 16 Oct 2026.",
-        "By 4 Nov 2026 we had searched gov.ie in English, for information on plans for an institute, staff and published work; the register in French, German "
-        "and English, for information on other bodies that work on AI; NASK's site and the official journals in Polish and English, "
-        "for information on head and budget.",
+        "By 4 Nov 2026 we had searched gov.ie in English, for information on plans for an institute, staff and published work. We had also searched the register in French, German "
+        "and English, for information on other bodies that work on AI. We had also searched NASK's site and the official journals in Polish "
+        "and English, for information on head and budget.",
     ]
     assert record["check"]["passes"][0]["date"] == "2026-11-02"  # no mutation of authored order
 

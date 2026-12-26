@@ -232,7 +232,7 @@ def check_topics(record: dict, fields: list[str]) -> list[str]:
 
 
 def notes_text(record: dict) -> str:
-    """How we checked: the full check, then every search since in one sentence under one date, the latest.
+    """How we checked: the full check, then every search since under one date, the latest, a sentence for each part.
     Each part keeps its own places, languages and topics, so no place reads as searched for more than it was; searches in the
     same languages for the same topics share a part. Parts run newest search first, ties in authored order. The next check is never said to the reader;
     each search keeps its own entry in check.passes."""
@@ -253,10 +253,11 @@ def notes_text(record: dict) -> str:
         for entry in later:
             parts.setdefault((tuple(entry["languages"]), tuple(entry["fields"])), []).extend(entry["places"])
         dates = list(dict.fromkeys(entry["date"] for entry in later))
-        when = f"On {card_date(dates[0])} we" if len(dates) == 1 else f"By {card_date(dates[0])} we had"
+        had = "" if len(dates) == 1 else "had "
+        when = f"{'By' if had else 'On'} {card_date(dates[0])} we {had}"
         said = [f"{words(search_places(places))} in {language_words(list(languages))}, for information on "
                 f"{words(check_topics(record, fields))}" for (languages, fields), places in parts.items()]
-        paragraphs.append(f"{when} searched {'; '.join(said)}.")
+        paragraphs.append(" ".join(f"{f'We {had}also ' if n else when}searched {part}." for n, part in enumerate(said)))
     return "\n\n".join(paragraphs)
 
 
