@@ -1156,7 +1156,7 @@ summary.dl-text { list-style: none; } summary.dl-text::-webkit-details-marker { 
 .section-foot .popover { top: auto; bottom: calc(100% + var(--sp-1)); }
 .all-publications { display: inline-flex; align-items: center; font: var(--type-meta); min-height: var(--hit); }
 .feed-link.ico::before, .foot-feed.ico::before { color: var(--muted); }
-.foot-feed { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--hit); margin-block: calc((1lh - var(--hit)) / 2); } /* the hit height without a taller line */
+.foot-feed { display: inline-flex; align-items: first baseline; gap: var(--sp-2); padding-block: calc((var(--hit) - 1lh) / 2); margin-block: calc((1lh - var(--hit)) / 2); } /* the hit height without a taller line, on the baseline of the links beside it */
 
 /* Downloads */
 .downloads { display: flex; flex-direction: column; gap: var(--gap-header); }
