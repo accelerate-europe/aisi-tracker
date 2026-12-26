@@ -116,7 +116,7 @@
       },
       {
         "id": "ai-act-authorities",
-        "text": "AI Act authorities: an act in force takes precedence over an inconsistent Commission list. Every EU or EEA authority record also cites the Commission list. The designation basis records a law, decree, government decision, cabinet decision or ministerial act; where no national designation act is identified, the basis is recorded as not yet identified. A pending proposal is not a designation in force. For the listed uses, Article 74(8) requires every member state to designate either its competent data protection supervisory authorities or another authority that meets the stated independence conditions; it does not automatically designate data protection authorities in all member states."
+        "text": "AI Act authorities: an act in force takes precedence over an inconsistent Commission list. Every EU or EEA authority record also cites the Commission list. The designation basis records a law, decree, government decision, cabinet decision or ministerial act; where no national designation act is identified, the basis is recorded as not yet identified. Where another kind of act gives one of a body's roles, that role's basis is recorded separately. A pending proposal is not a designation in force. For the listed uses, Article 74(8) requires every member state to designate either its competent data protection supervisory authorities or another authority that meets the stated independence conditions; it does not automatically designate data protection authorities in all member states."
       },
       {
         "id": "leadership",
@@ -2225,7 +2225,7 @@
         "title": "AI Act authorities",
         "summary": "Where a national act in force differs from the European Commission's list, we follow the national act. A pending proposal is not a designation.",
         "rules": {
-          "ai-act-authorities": "63e88a8edbd552ce7ae5871d68e4779ad2755c4dfd8d5239d1459c843d7348c1"
+          "ai-act-authorities": "81585edfeaf9eec2d9fe2f81f41915dd37bee84f2887c3d534843922b283bb03"
         }
       },
       {
@@ -10192,6 +10192,9 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
+          "designation_basis_by_role": {
+            "market_surveillance": "ministerial_act"
+          },
           "kind": "ai_act_authority",
           "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
           "designation_note": "The Regulation of Artificial Intelligence Act 2026 set it up and designates it as the single point of contact. A ministerial regulation, S.I. 405 of 2026, designates it as a market surveillance authority."
@@ -197887,6 +197890,18 @@
                 "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
               },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
+              },
+              "designation_basis_by_role",
+              "market_surveillance"
             ]
           ],
           "accessed": "2026-12-15",
@@ -199831,6 +199846,18 @@
                 "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
               },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
+              },
+              "designation_basis_by_role",
+              "market_surveillance"
             ]
           ],
           "accessed": "2026-12-15"
