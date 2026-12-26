@@ -28,7 +28,7 @@
     "repository": "https://github.com/accelerate-europe/aisi-tracker",
     "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.6.2, data as of 23 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
     "doi": "10.5281/zenodo.23600431",
-    "scope": "Status is tracked for all 193 UN member states, Taiwan (as a territory) and the EU AI Office. The Europe page counts the 27 EU member states, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland.",
+    "scope": "Status is tracked for all 193 UN member states, Taiwan (as a territory) and the EU AI Office. The European counts cover 44 states: the UN's European region (M49) and Cyprus.",
     "method": [
       {
         "id": "qualifying-body",
@@ -44,7 +44,7 @@
       },
       {
         "id": "european-population",
-        "text": "Population of European states: Eurostat, 1 January 2025. 'Under 10 million' means fewer than 10 million people."
+        "text": "Population from Eurostat: the EU member states, Iceland, Liechtenstein, Norway, Switzerland and the UK, 1 January 2025. 'Under 10 million' means fewer than 10 million people."
       },
       {
         "id": "missing-values",
@@ -52,7 +52,7 @@
       },
       {
         "id": "world-population-regions",
-        "text": "Population outside the 32 European states: World Bank, latest available year; Taiwan: its Ministry of the Interior. Regions: the UN's standard country grouping (M49). The UN does not list Taiwan separately, so we place it in Eastern Asia."
+        "text": "Population from the World Bank: all states not covered by Eurostat, latest available year; Taiwan: its Ministry of the Interior. Regions: the UN's standard country grouping (M49), except that the page counts Cyprus in Europe. The UN does not list Taiwan separately, so we place it in Eastern Asia."
       },
       {
         "id": "known-activity",
@@ -2138,10 +2138,10 @@
       {
         "id": "population-regions",
         "title": "Population and regions",
-        "summary": "Population comes from Eurostat for the 32 European states, the World Bank for the rest and Taiwan's Ministry of the Interior for Taiwan. Regions follow the UN's M49 grouping, with Taiwan placed in Eastern Asia.",
+        "summary": "Population comes from Eurostat for the EU member states, Iceland, Liechtenstein, Norway, Switzerland and the UK. For the other states it comes from the World Bank, and for Taiwan from its Ministry of the Interior. Regions follow the UN's M49 grouping, except that we count Cyprus in Europe and place Taiwan in Eastern Asia.",
         "rules": {
-          "european-population": "1030735eaa337d965e2b16c4f3de328c0b7f033d5df251d688f6e952062616dc",
-          "world-population-regions": "461634b026bf32b2a801dc8c5b0658681c1b2bb781204df1f3e23028b4a4bfcc"
+          "european-population": "07fc722e8a950bb2ba825ef33d69cb9dfbbd53c42d069c7dbfaa9dee2dcaa7ba",
+          "world-population-regions": "dda63a6c35aee33648ded5c2ca28913bbb11e8574ff27fae6763f709cba43079"
         }
       },
       {

@@ -2739,30 +2739,22 @@ def open_record(page, jid: str) -> None:
       .querySelector('.tgt[data-j="' + j + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))""", jid)
 
 
-def region_map_pool(data: dict, region: str) -> list[dict]:
-    """States on a region's map: the counted pool, plus for Europe the European states (UN M49) outside the 32, listed apart and never counted (owner, 5 Nov 2026)."""
-    extra = [j for j in data["jurisdictions"] if region == "Europe" and j["kind"] != "supranational" and not j["europe_scope"] and (j.get("region") or {}).get("name") == "Europe"]
-    return region_pool(data, region) + extra
-
-
 def region_partition_errors(data: dict) -> list[str]:
-    """Every state and territory is on exactly one listed region's map, so the regions together cover the World view's states."""
+    """Every state and territory is in exactly one listed region, so the regions' counts add up to the World view's."""
     seen: dict[str, list[str]] = {}
     for region in LIST_REGIONS:
-        for j in region_map_pool(data, region):
+        for j in region_pool(data, region):
             seen.setdefault(j["id"], []).append(region)
     states = [j["id"] for j in data["jurisdictions"] if j["kind"] != "supranational"]
     return [f"regions: {jid} is in {seen.get(jid, [])}, expected exactly one region" for jid in states if len(seen.get(jid, [])) != 1]
 
 
 def region_pool(data: dict, region: str) -> list[dict]:
-    """States a region counts: Europe is the 32-state scope; the others are UN regions without those states."""
+    """States of a region, on its map and in its counts: the UN's (M49), with Cyprus in Europe (owner, 26 Dec 2026: all 44 European states count)."""
     states = [j for j in data["jurisdictions"] if j["kind"] != "supranational"]
     if region == "World":
         return states
-    if region == "Europe":
-        return [j for j in states if j["europe_scope"]]
-    return [j for j in states if not j["europe_scope"] and (j.get("region") or {}).get("name") == region]
+    return [j for j in states if ("Europe" if j["id"] == "CY" else (j.get("region") or {}).get("name")) == region]
 
 
 def expected_headline(data: dict, region: str) -> str:
@@ -8360,7 +8352,6 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
         open: groups.filter(g => g.classList.contains('open') && g.querySelector('.region-head').getAttribute('aria-expanded') === 'true' && !g.querySelector('.region-rows').hidden).map(g => g.dataset.region),
         rows: Object.fromEntries(groups.map(g => [g.dataset.region, [...g.querySelectorAll(':scope > .region-rows .pick')].map(b => b.dataset.pick)])),
         none: Object.fromEntries(groups.map(g => { const box = g.querySelector('.region-none'); return [g.dataset.region, box ? { shown: box.getClientRects().length > 0, sub: box.querySelector('.region-sub')?.textContent.trim(), rows: [...box.querySelectorAll('.pick')].map(b => b.dataset.pick) } : null]; })),
-        apart: Object.fromEntries(groups.map(g => { const box = g.querySelector('.region-elsewhere'); return [g.dataset.region, box ? { shown: box.getClientRects().length > 0, sub: !!box.querySelector('.region-sub')?.textContent.trim(), rows: [...box.querySelectorAll('.pick')].map(b => b.dataset.pick) } : null]; })),
         briefs: Object.fromEntries(groups.map(g => [g.dataset.region, g.querySelector('.region-brief').getClientRects().length > 0])),
         counts: Object.fromEntries(groups.map(g => [g.dataset.region, g.querySelector('.region-head .rcount').textContent.trim()]).concat([['World', (document.querySelector('.region-world .region-head .rcount') || {}).textContent?.trim()]])),
         controls: groups.every(g => document.getElementById(g.querySelector('.region-head').getAttribute('aria-controls')) === g.querySelector('.region-rows')),
@@ -8402,17 +8393,13 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
                 errors.append(f"first screen {label}: {name} rows {got['rows'][name]} differ from the data {expected_region_rows(data, name)}")
             if got["briefs"][name] == (name in want_open):
                 errors.append(f"first screen {label}: {name} {'shows' if name in want_open else 'lacks'} its muted names line")
-        for name in LIST_REGIONS:  # states on the map but outside the counts: listed apart under their subheading, shown only in their region's view
-            apart = sorted((j for j in region_map_pool(data, name) if j not in region_pool(data, name)), key=lambda j: (STATUS_ORDER.index(j["status"]), j["name"], j["id"]))
-            want = {"shown": region == name, "sub": True, "rows": [j["id"] for j in apart]} if apart else None
-            if got["apart"][name] != want:
-                errors.append(f"first screen {label}: {name} lists {got['apart'][name]} apart, expected {want}")
-            # Europe names its counted states with none identified too (owner, 22 Dec 2026), only while it is the region in view.
+        for name in LIST_REGIONS:
+            # Europe names its states with none identified too (owner, 22 Dec 2026), only while it is the region in view.
             unfound = sorted((j for j in region_pool(data, name) if j["status"] == "none_identified"), key=lambda j: (j["name"], j["id"])) if name == "Europe" else []
             want = {"shown": region == name, "sub": STATUS_LABELS["none_identified"], "rows": [j["id"] for j in unfound]} if unfound else None
             if got["none"][name] != want:
                 errors.append(f"first screen {label}: {name} lists {got['none'][name]} with none identified, expected {want}")
-        pool = [j for j in region_map_pool(data, region) if region != "World" or j["status"] != "none_identified"]
+        pool = [j for j in region_pool(data, region) if region != "World" or j["status"] != "none_identified"]
         dots = got["dots"] or []
         if sorted(d[0] for d in dots) != sorted(j["id"] for j in pool):
             errors.append(f"first screen {label}: map dots differ from the region's states: extra {sorted({d[0] for d in dots} - {j['id'] for j in pool})}, missing {sorted({j['id'] for j in pool} - {d[0] for d in dots})}")
@@ -12155,7 +12142,7 @@ def check_record_work(browser, base_url: str, data: dict) -> list[str]:
     try:
         hydrated(page, base_url)
         for region in LIST_REGIONS:
-            states = [state for state in region_map_pool(data, region) if state["status"] == "established"]
+            states = [state for state in region_pool(data, region) if state["status"] == "established"]
             if not states:
                 continue
             map_ready(page)
@@ -12222,7 +12209,7 @@ def check_record_findings(browser, base_url: str, data: dict) -> list[str]:
             map_ready(page)
             page.locator(f'#region-chips button[data-region="{region}"]').click()
             map_ready(page)
-            pool = [state for state in region_map_pool(data, region) if not state.get("institute_id")]
+            pool = [state for state in region_pool(data, region) if not state.get("institute_id")]
             none = [state for state in pool if state["status"] == "none_identified"]
             led = [state for state in none if finding_development(state)]
             for state in [state for state in pool if state not in none] + led + [state for state in none if state not in led][:2]:
@@ -12267,7 +12254,7 @@ def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
         hydrated(page, base_url)
         news_rows = BeautifulSoup(page.locator("#development-list").inner_html(), "html.parser").select(".development-row")
         map_ready(page)
-        shown_region = {j["id"]: region for region in LIST_REGIONS for j in region_map_pool(data, region)}  # the EU has no dot, so no record
+        shown_region = {j["id"]: region for region in LIST_REGIONS for j in region_pool(data, region)}  # the EU has no dot, so no record
         for state in sorted((j for j in data["jurisdictions"] if j["id"] in shown_region), key=lambda j: LIST_REGIONS.index(shown_region[j["id"]])):
             group = state.get("display", {}).get("latest_development")
             if not group:

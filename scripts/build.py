@@ -102,7 +102,7 @@ FILES = {
 DIST = ROOT / "dist"
 ROSTER = ROOT / "data" / "reference" / "roster.csv"
 
-# The 32 states the Europe page counts: EU-27, Iceland, Liechtenstein, Norway, UK, Switzerland.
+# The 32 states of europe_scope, whose population comes from Eurostat: EU-27, Iceland, Liechtenstein, Norway, UK, Switzerland.
 EUROPE = set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split())
 
 
@@ -1414,7 +1414,7 @@ def main() -> None:
             shutil.rmtree(target)
         shutil.move(str(build), target)
     europe = [j for j in d["jurisdictions"] if j["europe_scope"]]
-    print(f"ok: v{m['version']}, {len(europe)} European states, {len(d['institutes'])} institutes, {len(d['sources'])} sources -> {target}")
+    print(f"ok: v{m['version']}, {len(europe)} states in europe_scope, {len(d['institutes'])} institutes, {len(d['sources'])} sources -> {target}")
 
 
 if __name__ == "__main__":

@@ -1003,7 +1003,7 @@
           },
           "europe_scope": {
             "type": "boolean",
-            "description": "True for the 32 states counted on the Europe page (EU-27, Iceland, Liechtenstein, Norway, UK, Switzerland)."
+            "description": "True for 32 European states: the EU-27, Iceland, Liechtenstein, Norway, the UK and Switzerland. Their population comes from Eurostat. The page's European counts hold every state of the UN's European region, and Cyprus."
           },
           "eu_member": {
             "type": "boolean"
