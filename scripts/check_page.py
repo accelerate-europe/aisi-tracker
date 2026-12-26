@@ -13587,8 +13587,8 @@ def function_summary(vocab: dict, counts: dict, total: int) -> str:
     def joined(items):
         return " and ".join(items) if len(items) < 3 else ", ".join(items[:-1]) + " and " + items[-1]
     if len(figures) == 1 and len(names) > 1:
-        return f"Most common: {joined(names)}{figures[0]}."
-    return f"Most common: {joined([n + f for n, f in zip(names, figures)])}."
+        return f"Most common tasks: {joined(names)}{figures[0]}."
+    return f"Most common tasks: {joined([n + f for n, f in zip(names, figures)])}."
 
 
 def function_rows(data: dict) -> list[dict]:

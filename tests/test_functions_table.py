@@ -53,7 +53,7 @@ def functions():
     html = '''<nav class="secnav"><a href="#functions" data-sections="functions testing set-up funding">Compare</a></nav>
     <div class="group"><nav class="group-nav" aria-label="Compare sections"><span class="group-links"><a href="#functions">Functions</a></span></nav>
     <section aria-labelledby="functions"><h2 id="functions">Functions</h2><div id="functions-table">
-    <p class="fn-summary">Most common: <span class="fn-name">testing</span><span class="fn-count"> (2 of the 2 institutes listed)</span>, <span class="fn-name">advice</span><span class="fn-count"> (1)</span> and <span class="fn-name">research</span><span class="fn-count"> (1)</span>.</p>
+    <p class="fn-summary">Most common tasks: <span class="fn-name">testing</span><span class="fn-count"> (2 of the 2 institutes listed)</span>, <span class="fn-name">advice</span><span class="fn-count"> (1)</span> and <span class="fn-name">research</span><span class="fn-count"> (1)</span>.</p>
     <span id="hint" class="vh">Scrolls sideways</span>
     <div class="fn-scroll" role="region" tabindex="0" aria-labelledby="functions" aria-describedby="hint">
     <table class="fn-table"><caption class="vh">Functions by institute</caption><colgroup></colgroup><colgroup span="2"></colgroup><colgroup span="3"></colgroup><colgroup></colgroup><thead><tr>
@@ -253,12 +253,12 @@ def test_function_quote_oracle_uses_original_indices_and_requires_one_binding(fu
 
 
 @pytest.mark.parametrize(("values", "expected"), [
-    ([15, 13, 12, 11], "Most common: a (15 of the 15 institutes listed), b (13) and c (12)."),
-    ([15, 13, 12, 12], "Most common: a (15 of the 15 institutes listed) and b (13)."),
-    ([15, 12, 12, 12], "Most common: a (15 of the 15 institutes listed)."),
-    ([12, 12, 12, 12], "Most common: a, b, c and d (each 12 of the 15 institutes listed)."),
-    ([12, 12, 12, 0], "Most common: a (12 of the 15 institutes listed), b (12) and c (12)."),
-    ([0, 1, 1, 2], "Most common: d (2 of the 15 institutes listed), b (1) and c (1)."),
+    ([15, 13, 12, 11], "Most common tasks: a (15 of the 15 institutes listed), b (13) and c (12)."),
+    ([15, 13, 12, 12], "Most common tasks: a (15 of the 15 institutes listed) and b (13)."),
+    ([15, 12, 12, 12], "Most common tasks: a (15 of the 15 institutes listed)."),
+    ([12, 12, 12, 12], "Most common tasks: a, b, c and d (each 12 of the 15 institutes listed)."),
+    ([12, 12, 12, 0], "Most common tasks: a (12 of the 15 institutes listed), b (12) and c (12)."),
+    ([0, 1, 1, 2], "Most common tasks: d (2 of the 15 institutes listed), b (1) and c (1)."),
     ([0, 0, 0, 0], ""),
 ])
 def test_function_summary_keeps_vocabulary_order_and_whole_ties(values, expected):
