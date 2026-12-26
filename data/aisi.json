@@ -62340,7 +62340,7 @@
       "jurisdiction_id": "KE",
       "host": "Not yet designated; the Ministry of Information, Communications and the Digital Economy leads the policy",
       "legal_form": "unknown",
-      "mandate": "Would lead research, oversight and capacity building in AI safety and governance (implementation roadmap of the AI Strategy 2025-2030). The draft AI policy of July 2026, which has not been adopted, would add testing, evaluation, benchmarking, red-teaming, incident analysis and support for regulators (section 3.7.5).",
+      "mandate": "Would lead research, oversight and capacity building in AI safety and governance (implementation roadmap of the AI Strategy 2025-2030). The draft AI policy of July 2026, which has not been adopted, would make it responsible for AI safety research, testing, evaluation, benchmarking, red-teaming, incident analysis and technical cooperation, and have it support regulators (section 3.7.5).",
       "website": null,
       "check": {
         "last_checked": "2026-10-16",
@@ -62733,6 +62733,16 @@
             "ke-draft-policy-2026"
           ],
           "proposed": true
+        },
+        {
+          "id": "claims-b4dfec6f3d0b44d7a487f0852d4aebfd",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "text": "Under the AI strategy's roadmap, it is to lead research in AI safety and governance.",
+          "source_ids": [
+            "ke-ai-roadmap-2025"
+          ]
         },
         {
           "id": "claims-67779a9c608ba56431f9f3d4eba6e9a7",
@@ -80163,6 +80173,17 @@
                 "id": "ke-ai-safety-institute"
               },
               "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "claims",
+              {
+                "id": "claims-b4dfec6f3d0b44d7a487f0852d4aebfd"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-19"
