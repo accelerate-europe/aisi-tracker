@@ -16429,10 +16429,12 @@ def state_body_faults(soup, record: dict, data: dict, tested: Counter) -> list[s
         if c is lead and c["id"] in blocks and blocks[c["id"]].find_parent(class_="body-group"):
             errors.append(f"{c['id']}: the finding's own claim stands among the bodies")
     alone = [key for key, _ in wanted if key != "closest"] == ["other"]
+    from method_checks import NONE_OPENING
+    opens = said and re.match(r"Closest body: |The closest body is ", NONE_OPENING.sub("", record.get("summary", ""), count=1).strip())  # the finding says the label itself
     for (key, group), (_, members) in zip(shown, wanted):
         heading = group.find(class_="gl", recursive=False)
-        # A group alone under the section's heading, and a closest body the finding names, need no label of their own.
-        if (heading is None or not heading.get_text(strip=True)) != bool(key == "other" and alone or key == "closest" and said or key == "authorities" and group.find_parent(id="coverage")):  # there the row names them
+        # A group alone under the section's heading, and a closest body whose finding opens with the label, need no label of their own.
+        if (heading is None or not heading.get_text(strip=True)) != bool(key == "other" and alone or key == "closest" and opens or key == "authorities" and group.find_parent(id="coverage")):  # there the row names them
             errors.append(f"the {key} group's label is missing or one too many")
         items = [li for li in group.select("li") if not li.find_parent(class_="authority-roles")]
         if key == "authorities":
