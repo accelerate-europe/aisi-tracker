@@ -21959,7 +21959,7 @@
       ],
       "next_check": {
         "date": "2027-02-01",
-        "reason": "Seek a national government act assigning CnAISDA the institute role; frontier AI safety evaluation research is documented and government support reported, but designation remains unresolved."
+        "reason": "Seek a national government act assigning CnAISDA the institute role; frontier AI safety evaluation research is documented and government support reported, but designation remains unresolved. Read the text of the draft AI law when it is put out for comment: does it give a body the task of evaluating advanced models?"
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -22008,6 +22008,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and Chinese, with the science and technology ministry's listing (newest dated item 10 November) and the National Development and Reform Commission's press conference transcript of 3 November. Left for review: a report by Guandian of 5 November that the China Academy of Information and Communications Technology organised its 2026 Q3 test of sycophancy risk in large models. The academy's original release was not found, so no new mandate or model access is claimed. Standards, prospective laws and sandboxes found did not establish a national evaluator or Network accession. No full review of official gazettes was made. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-29",
+            "scope": "Entered the draft AI law submitted to the National People's Congress Standing Committee on 28 December 2026, from the report on the congress's website. The report does not include the text of the draft, so whether it names a testing body is open. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -22258,7 +22262,8 @@
         "cn-most-ai-ethics-reply-2024",
         "cn-ndrc-ai-law-2026",
         "cn-cybersecurity-law-amendment-2025",
-        "cn-cac-generative-ai-measures-2023"
+        "cn-cac-generative-ai-measures-2023",
+        "cn-npc-draft-ai-law-2026"
       ],
       "notes": "CnAISDA, a network of research institutions, does research on evaluating the safety of frontier AI, and a text published by the Zhejiang Provincial Economic Information Centre reports government support for its formation. We found no government text that names it as China's AI safety institute.",
       "region": {
@@ -22652,6 +22657,22 @@
       },
       "national_framework": [
         {
+          "id": "national_framework-c85a357131d8ecb1dc5b0600a6285857",
+          "date": "2026-12-28",
+          "text": "The draft AI law submitted for its first reading would govern AI by category and level, with special rules for what it calls key AI, and set legal liability for failing safety duties and causing risks or serious harm, Xinhua reported.",
+          "source_ids": [
+            "cn-npc-draft-ai-law-2026"
+          ]
+        },
+        {
+          "id": "national_framework-e6ce08c2b620bda6d4c9a054dd1975da",
+          "date": "2026-11-03",
+          "text": "The government said it would speed up work on a basic, comprehensive AI law in the period of its new five-year plan.",
+          "source_ids": [
+            "cn-ndrc-ai-law-2026"
+          ]
+        },
+        {
           "id": "national_framework-e6ee5a216a014cd8a76a01adcd10dbb8",
           "date": "2026-07-15",
           "text": "Rules took effect for AI services that offer lasting emotional interaction, such as companionship; providers can be fined.",
@@ -22685,11 +22706,11 @@
         },
         {
           "id": "national_framework-96b6270b1d595b7780e5e366c21f0a4b",
-          "date": "2026-11-03",
-          "text": "China had no single, comprehensive AI law in February 2026; in November the government said it would speed up work on one under its new five-year plan.",
+          "date": "2026-12-28",
+          "text": "China has no single, comprehensive AI law yet: a draft was submitted to the Standing Committee of the National People's Congress for its first reading on 28 December 2026.",
           "source_ids": [
-            "cn-cms-ai-regulation-2026",
-            "cn-ndrc-ai-law-2026"
+            "cn-npc-draft-ai-law-2026",
+            "cn-cms-ai-regulation-2026"
           ],
           "opening": true
         },
@@ -38264,6 +38285,10 @@
           {
             "date": "2026-12-26",
             "scope": "Corrected the date of the scientific council, installed in June 2023. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-29",
+            "scope": "Corrected the month since which the higher education ministry has reported meetings on implementing the strategy: August 2026, not September. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38302,7 +38327,8 @@
         "dz-mesrs-first-meeting-2026",
         "dz-mesrs-third-meeting-2026",
         "dz-mesrs-sixth-meeting-2026",
-        "dz-radioalgerie-council-2023"
+        "dz-radioalgerie-council-2023",
+        "dz-mesrs-august-meeting-2026"
       ],
       "related_bodies": [
         {
@@ -38329,7 +38355,7 @@
           ]
         }
       ],
-      "notes": "Algerian Radio reported in December 2024 that the national AI strategy had been adopted; Agence Ecofin reported on 1 June 2026 that the government had examined a draft the week before. Since September 2026 the higher education ministry has reported meetings on implementing the strategy.",
+      "notes": "Algerian Radio reported in December 2024 that the national AI strategy had been adopted; Agence Ecofin reported on 1 June 2026 that the government had examined a draft the week before. Since August 2026 the higher education ministry has reported meetings on implementing the strategy.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Whether the implementation roadmap names a safety, testing or regulatory body."
@@ -252902,7 +252928,7 @@
               },
               "national_framework",
               {
-                "id": "national_framework-96b6270b1d595b7780e5e366c21f0a4b"
+                "id": "national_framework-e6ce08c2b620bda6d4c9a054dd1975da"
               },
               "text"
             ]
@@ -252920,7 +252946,7 @@
               },
               "national_framework",
               {
-                "id": "national_framework-96b6270b1d595b7780e5e366c21f0a4b"
+                "id": "national_framework-e6ce08c2b620bda6d4c9a054dd1975da"
               },
               "date"
             ]
@@ -252933,6 +252959,132 @@
         "retrieved": "2026-12-22T07:03:15Z",
         "sha256": "8632af9e36d9d947d7043f0e9e64de49a4034f61d628a8ef0636c71c9952c88f",
         "text_sha256": "95572d816401303b5b18b5dac0935a02612db7ed330ac34d7234c367df221c52",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cn-npc-draft-ai-law-2026",
+      "url": "http://www.npc.gov.cn/npc/c2/c30834/202612/t20261228_459499.html",
+      "title": "人工智能法草案提请全国人大常委会会议初次审议",
+      "publisher": "Xinhua News Agency",
+      "type": "primary",
+      "language": "zh",
+      "origin": "CN",
+      "published": "2026-12-28",
+      "title_en": "Draft AI law submitted to the National People's Congress Standing Committee for its first reading",
+      "accessed": "2026-12-29",
+      "access_note": "Xinhua's report on the website of the National People's Congress. It summarises the draft; the text of the draft is not on the page.",
+      "excerpts": [
+        {
+          "text": "《中华人民共和国人工智能法（草案）》12月28日提请十四届全国人大常委会第二十六次会议初次审议。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-96b6270b1d595b7780e5e366c21f0a4b"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-96b6270b1d595b7780e5e366c21f0a4b"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c85a357131d8ecb1dc5b0600a6285857"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c85a357131d8ecb1dc5b0600a6285857"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-29",
+          "gloss": "The draft Artificial Intelligence Law of the People's Republic of China was submitted on 28 December to the 26th session of the 14th National People's Congress Standing Committee for its first reading."
+        },
+        {
+          "text": "人工智能法是我国人工智能领域的基础性、综合性立法",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-96b6270b1d595b7780e5e366c21f0a4b"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-29",
+          "gloss": "The AI law is China's basic, comprehensive legislation in the field of AI"
+        },
+        {
+          "text": "建立分级分类治理机制以及科学有效、动态适应的监管体系，提出人工智能伦理准则和安全治理的一般规定，对关键人工智能的治理作出特别规定。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c85a357131d8ecb1dc5b0600a6285857"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-29",
+          "gloss": "It sets up a mechanism of governance by level and category and a scientific, effective and adaptive system of supervision, lays down AI ethics principles and general provisions on safety governance, and makes special provisions for the governance of key AI."
+        },
+        {
+          "text": "对不履行安全义务、导致安全风险或者严重后果以及从事危害人工智能自身安全等行为，明确法律责任。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c85a357131d8ecb1dc5b0600a6285857"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-29",
+          "gloss": "It sets out legal liability for failing safety duties and causing safety risks or serious consequences, and for acts that endanger the security of AI itself."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-29T11:06:08Z",
+        "sha256": "c2d9ff4be67e13810ceefa1355ecc641a4ee0ad1a1d6b8461ccabd0bd094ec6d",
+        "text_sha256": "74b6a41a4a8384d5cd8d10b520767a05dcc3b121bff31967e8dd490a3155733a",
         "text_scheme": 1
       }
     },
@@ -264658,6 +264810,40 @@
         "retrieved": "2026-12-23T10:54:17Z",
         "sha256": "07918c5ed2cbfe66cbb7df2fa8973dc5a27f25df49d7c3ee8675d28ce9eadd30",
         "text_sha256": "9a37a1bb235b356e710660bb968d56b55e2dd5a5424165a89b269bb0939ef366",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "dz-mesrs-august-meeting-2026",
+      "url": "https://www.mesrs.dz/2026/08/%d8%a7%d9%84%d8%b3%d9%8a%d8%af-%d9%83%d9%85%d8%a7%d9%84-%d8%a8%d8%af%d8%a7%d8%b1%d9%8a-%d9%8a%d8%aa%d8%b1%d8%a3%d8%b3-%d8%a3%d9%88%d9%84-%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9-%d8%aa%d9%86%d8%b3%d9%8a/",
+      "title": "السيد كمال بداري يترأس أول اجتماع تنسيقي لتنفيذ الخطة الاستراتيجية الوطنية للذكاء الاصطناعي وتعزيز السيادة التكنولوجية",
+      "publisher": "Ministry of Higher Education and Scientific Research, Algeria",
+      "type": "primary",
+      "language": "ar",
+      "origin": "DZ",
+      "title_en": "Kamel Baddari chairs the first coordination meeting to implement the national strategic plan for artificial intelligence and strengthen technological sovereignty",
+      "accessed": "2026-12-29",
+      "access_note": "The page gives no publication date; it reports a meeting of 5 August 2026. The ministry also calls the meeting of 8 September 2026 the first coordination meeting.",
+      "excerpts": [
+        {
+          "text": "ترأس وزير التعليم العالي والبحث العلمي، السيد كمال بداري، اليوم 05 أوت 2026، بمقر الوزارة، الاجتماع التنسيقي الأول مع ممثلي الوزارات، المُخصص لتنفيذ الخطة الاستراتيجية الوطنية في مجال الذكاء الاصطناعي",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DZ"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-29",
+          "gloss": "The Minister of Higher Education and Scientific Research, Kamel Baddari, chaired today, 5 August 2026, at the ministry, the first coordination meeting with representatives of the ministries, on implementing the national strategic plan for artificial intelligence"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-29T11:06:08Z",
+        "sha256": "bf5ccc91aa482a33b66dcddabcc434688685d67d63097849bc8e5c09c0edfe12",
+        "text_sha256": "8c6a3af86df741b637f0b4f56c4cbf4d748732545d931534e211635281c93895",
         "text_scheme": 1
       }
     },
