@@ -83,13 +83,13 @@ STATE_STYLE = """
 .who-name .fn-mark, .who-status .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
 .who-name, .who-status .who-word { font-weight: var(--weight-emphasis); }
 .who-name .who-word { font: var(--type-meta); color: var(--muted); margin-inline-start: var(--sp-2); white-space: nowrap; }
-.who-tag { font: var(--type-meta); border: var(--rule) solid var(--line); padding: 0 var(--sp-1); margin-inline-start: var(--sp-2); white-space: nowrap; }
+.who-tag { font: var(--type-meta); border: var(--rule) solid var(--line); padding: 0 var(--sp-1); margin-inline-start: var(--sp-2); display: inline-block; max-width: calc(100% - var(--sp-2)); } .who-tag .nobr-run { white-space: normal; } /* one box that wraps inside where its column is narrower */
 .who-none, .who-none .who-word { color: var(--muted); font-weight: 400; }
 .who-said { font: var(--type-meta); color: var(--muted); } .who-said a { color: var(--ink); }
 :is(.who-body, .who-bodies) + :is(.who-body, .who-bodies, .who-cell) { margin-top: var(--sp-3); }
 .who-sector:not(:first-child) { margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: var(--rule) dashed var(--line); } .who-box > .who-count { margin-top: var(--sp-4); } .who-pending > .who-name { font-weight: 400; } .who-label { font: var(--type-meta); font-weight: var(--weight-emphasis); }
 .who-table details { font: var(--type-meta); }
-@media (640px < width <= 1000px) { .who-table thead .who-institute { width: 19%; } } /* a name of one long word keeps to its column */
+@media (640px < width <= 1000px) { .who-table thead .who-institute { width: 19%; } .who-table .who-peer .nobr-run { white-space: normal; } } /* a name of one long word keeps to its column; so does a date in the narrow peer column */
 @media screen { :root[data-js] .who-box:not(.who-peers) .who-peer { display: none; } } :root:not([data-js]) .who-tool { display: none; } .state-section .who-box > .who-tool { max-width: var(--text-edge); } /* on paper the comparison stands open */
 .state-page .state-work > h3 { font: var(--type-label); margin: var(--sp-5) 0 var(--sp-2); } .state-page .state-work > h3:first-child { margin-top: 0; }
 .work-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); padding: var(--sp-3) 0; border-top: var(--rule) solid var(--line); scroll-margin-top: calc(var(--reading-top) + var(--sp-2)); }
