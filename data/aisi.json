@@ -12042,8 +12042,8 @@
         }
       ],
       "next_check": {
-        "date": "2027-10-16",
-        "reason": "Routine yearly re-check of a state where an institute is plausible (in Europe, the G20 or the OECD, or a signatory of the Bletchley Declaration)."
+        "date": "2027-05-31",
+        "reason": "The report of 30 November 2026 asks the Prime Minister's Office and the Ministry for Foreign Affairs to set out within six months which of its recommendations the government will take forward. Check whether they include the one on the National Cyber Security Centre."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -12068,6 +12068,10 @@
           {
             "date": "2026-12-22",
             "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-29",
+            "scope": "Entered the recommendation of the Foreign Minister's expert group on the National Cyber Security Centre, published on 30 November 2026, with its date and quotations. The status is now exploring, on an advisory recommendation, not a government decision. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -12098,7 +12102,6 @@
           "fi-ai-supervision-act1377-2025"
         ],
         "governance_note": "The AI supervision act allocates national AI Act responsibilities, including the single contact and sectoral supervision. These regulatory roles do not establish a qualifying model-evaluation institute.",
-        "why_none": "We found no Finnish law or government decision that gives a body the task of testing advanced AI models. What we did find: the Act on the Supervision of Certain Artificial Intelligence Systems (passed by Parliament, in force since January 2026), which names supervising authorities and makes the Transport and Communications Agency (Traficom) the single point of contact.",
         "log": [],
         "passes": [
           {
@@ -12149,7 +12152,9 @@
         "fi-vtt-ai-security-2025",
         "fi-tane-ai-equality-2025",
         "fi-src-aidemoc-2024",
-        "fi-dpo-ai-guidance"
+        "fi-dpo-ai-guidance",
+        "fi-um-ai-geopolitics-2026",
+        "fi-um-expert-group-2026"
       ],
       "region": {
         "id": "150",
@@ -12160,7 +12165,7 @@
           "un-m49"
         ]
       },
-      "status_confidence": "medium",
+      "status_confidence": "high",
       "iso3": "FIN",
       "m49": "246",
       "wikidata": "Q33",
@@ -12567,6 +12572,21 @@
           "source_ids": [
             "fi-vtt-ai-security-2025"
           ]
+        }
+      ],
+      "timeline": [
+        {
+          "id": "fi-advisory-recommendation-2026",
+          "date": "2026-11-30",
+          "event": "exploration_started",
+          "instrument": "advisory_report",
+          "description": "The foreign ministry publishes the report of an expert group that the Foreign Minister had asked for advice on AI. The report calls for examining the role and resources of the National Cyber Security Centre and the opportunity to strengthen its role as an AI safety institute. It does not ask for a new institute to be set up, and it leaves a thorough discussion of the safety of frontier AI models outside its scope.",
+          "short": "Foreign Minister's expert group calls for examining an AI safety institute role.",
+          "source_ids": [
+            "fi-um-ai-geopolitics-2026",
+            "fi-um-expert-group-2026"
+          ],
+          "news": "An expert group advising the Foreign Minister calls for examining the National Cyber Security Centre's resources and its possible role as an AI safety institute."
         }
       ]
     },
@@ -126867,14 +126887,6 @@
                 "id": "bodies-345f851fdcc25edea5788669a5235a67"
               },
               "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "FI"
-              },
-              "check",
-              "why_none"
             ]
           ],
           "accessed": "2026-12-22"
@@ -126898,14 +126910,6 @@
                 "id": "bodies-7134c930b34e4ea698010f9cafef2c95"
               },
               "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "FI"
-              },
-              "check",
-              "why_none"
             ]
           ],
           "accessed": "2026-12-22"
@@ -127203,21 +127207,6 @@
               "gloss": "Section 11: Notified body for certain high-risk AI systems"
             }
           ]
-        },
-        {
-          "text": "Eduskunnan päätöksen mukaisesti säädetään:",
-          "accessed": "2026-12-23",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "FI"
-              },
-              "check",
-              "why_none"
-            ]
-          ],
-          "gloss": "In accordance with the decision of Parliament, it is enacted:"
         }
       ],
       "origin": "FI",
@@ -127226,6 +127215,268 @@
         "retrieved": "2026-10-17T14:26:40Z",
         "sha256": "0449fb3f5273e2cf18121c780e522838313652725b052ff5abba0fe8591025ea",
         "text_sha256": "6c98870c80974808905f97f99a85b240007d824502089a48ce296ecb0f40b307",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fi-um-ai-geopolitics-2026",
+      "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/a8a5343f-b9b3-467b-a3fc-ea181860f828/content",
+      "title": "AI, Geopolitics, and Finland",
+      "publisher": "Ministry for Foreign Affairs of Finland",
+      "type": "primary",
+      "published": "2026-11-30",
+      "language": "en",
+      "origin": "FI",
+      "accessed": "2026-12-29",
+      "access_note": "Publications of the Ministry for Foreign Affairs 2026:9. The recommendation is number 7, on page 36; the limits of the report's scope are on page 9. The Finnish version, 2026:11, carries the same recommendation in slightly different words.",
+      "excerpts": [
+        {
+          "text": "30 November 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-29"
+        },
+        {
+          "text": "Minister for Foreign Affairs Elina Valtonen asked this group in September to set out how Finland should navigate the transformation that artificial intelligence represents.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-29"
+        },
+        {
+          "text": "The expert group has been tasked to look into the impact of artificial intelligence (AI) on Finland’s foreign and security policy.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-29"
+        },
+        {
+          "text": "This calls for examining the role and resources of the National Cyber Security Centre and the opportunity to strengthen its role as an AI safety institute.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-29"
+        },
+        {
+          "text": "A thorough discussion of the safety and security as well as regulation of frontier AI models falls outside the scope of the analysis",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-29"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-29T07:16:54Z",
+        "sha256": "9a96b50617dacd43cc190d0c398c2ccfe28af448f1983cb5ccce08bd77408b4d",
+        "text_sha256": "b06097b1011f234e3f9cfdc814a796f5f5df64ba5ca8e1652312e2f81e54755d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fi-um-expert-group-2026",
+      "url": "https://um.fi/current-affairs/-/asset_publisher/gc654PySnjTX/content/ulkoministeri-valtonen-asettaa-asiantuntijaryhman-selvittamaan-tekoalyn-ulko-ja-turvallisuuspoliittisia-vaikutuksia",
+      "title": "Foreign Minister Valtonen to appoint expert group to examine AI's foreign and security policy implications",
+      "publisher": "Ministry for Foreign Affairs of Finland",
+      "type": "primary",
+      "published": "2026-09-04",
+      "language": "en",
+      "origin": "FI",
+      "accessed": "2026-12-29",
+      "excerpts": [
+        {
+          "text": "Finland’s Minister for Foreign Affairs Elina Valtonen will appoint a working group of Finnish and international experts to examine the foreign and security policy implications of artificial intelligence (AI) for Finland.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "timeline",
+              {
+                "id": "fi-advisory-recommendation-2026"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-29"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-29T10:48:15Z",
+        "sha256": "49a7d27c3c65273ad7c76be88cc2f36d15c15dd0ad20bb6f1e89fca3f61dff3d",
+        "text_sha256": "5e132ea71ebe1a895c9371bee2864cdf88367cd6e6cc7985cffb705361097e13",
         "text_scheme": 1
       }
     },
