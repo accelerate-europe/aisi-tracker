@@ -15809,7 +15809,7 @@ def pending_names(record: dict, bodies: list[dict]) -> tuple[str, list[str]]:
 
 
 def who_table_faults(soup, record: dict, institute: dict | None, office: dict | None, vocab: dict) -> list[str]:
-    """Who does AISI work (state pages; owner, 22 Dec 2026): on every page whose state's bodies were searched, and on no other, one table with a row for each
+    """What others do, or what a state without an institute does (state pages; owner, 22 and 29 Dec 2026): on every page whose state's bodies were searched, and on no other, one table with a row for each
     searched function in the vocabulary's order. Read from the record alone: every body stands in its row once, in full, with its status
     mark and word, its site, its sentence, sources and quotation; a sector regulator stands apart under its label, a law not yet passed reads
     "Pending law", and where nobody is named the cell says so and what was read. The institute's word leads to its evidence on the page, the
