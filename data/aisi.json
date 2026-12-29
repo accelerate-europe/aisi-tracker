@@ -12581,7 +12581,7 @@
           "event": "exploration_started",
           "instrument": "advisory_report",
           "description": "The foreign ministry publishes the report of an expert group that the Foreign Minister had asked for advice on AI. The report calls for examining the role and resources of the National Cyber Security Centre and the opportunity to strengthen its role as an AI safety institute. It does not ask for a new institute to be set up, and it leaves a thorough discussion of the safety of frontier AI models outside its scope.",
-          "short": "Foreign Minister's expert group calls for examining an AI safety institute role.",
+          "short": "Expert group recommends examining National Cyber Security Centre's AI safety institute role.",
           "source_ids": [
             "fi-um-ai-geopolitics-2026",
             "fi-um-expert-group-2026"
