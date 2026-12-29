@@ -8095,8 +8095,8 @@
       },
       "institute_id": null,
       "next_check": {
-        "date": "2027-06-30",
-        "reason": "Consultation on legislation implementing the Council of Europe AI Convention, planned for spring 2027."
+        "date": "2027-04-01",
+        "reason": "The head of AI cybersecurity at the National Cyber Security Centre is due to start on 1 April 2027: check whether its laboratory tests AI models and whether a government decision sets it up. Also the consultation on legislation implementing the Council of Europe AI Convention, planned for spring 2027."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -8117,6 +8117,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English, German, French, Italian and Romansh, with the Federal Office of Communications' press release page (newest 4 November). Left for review: the Federal Council's update of 28 October moving the opening of the consultation on implementing the AI Convention to spring 2027, with the Federal Office of Justice preparing binding legislation and the Federal Office of Communications coordinating non-binding measures. No national model evaluator or frontier-developer agreement was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-29",
+            "scope": "Entered the National Cyber Security Centre as closest body, from its job advert of 24 December 2026 for a head of AI cybersecurity. Searches in German, French and English found no Federal Council decision, budget line or page of the office on the laboratory. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -8153,7 +8157,7 @@
           "negative-second-ch-2026"
         ],
         "governance_note": "The Federal Office of Justice describes the Swiss AI regulatory approach and preparation of a consultation draft. Absence of AI-specific legislation is context, not an explicit denial of an institute.",
-        "why_none": "We found no Swiss law or government decision that gives a body the task of testing advanced AI models. What we did find: a Federal Council mandate (February 2025) for the Federal Department of Justice and Police to draft new AI rules for consultation, which will allow Switzerland to ratify the Council of Europe AI Convention.",
+        "why_none": "We found no Swiss law or government decision that gives a body the task of testing advanced AI models. What we did find: a Federal Council mandate (February 2025) for the Federal Department of Justice and Police to draft new AI rules for consultation, which will allow Switzerland to ratify the Council of Europe AI Convention; and a job advert by the National Cyber Security Centre (December 2026) for a head of AI cybersecurity, who from April 2027 is to build up an AI cybersecurity laboratory and assess AI models and systems for cyber capabilities, security risks and safeguards.",
         "log": [],
         "passes": [
           {
@@ -8188,7 +8192,9 @@
         "ch-bakom-ai-regulation-status-2026",
         "ch-edoeb-ai-data-protection",
         "ch-bacs-ai-at-work-2026",
-        "ch-commissions-ai-release-2025"
+        "ch-commissions-ai-release-2025",
+        "ch-bacs-ai-head-advert-2026",
+        "ch-cybersecurity-ordinance-2025"
       ],
       "region": {
         "id": "150",
@@ -8250,7 +8256,9 @@
           "counts_as_aisi": false,
           "source_ids": [
             "ch-bacs-ai-at-work-2026",
-            "ch-bacs-ai-vulnerability-assessment-2026"
+            "ch-bacs-ai-vulnerability-assessment-2026",
+            "ch-bacs-ai-head-advert-2026",
+            "ch-cybersecurity-ordinance-2025"
           ],
           "kind": "other",
           "id": "related_bodies-b526f52583f149198700f754df91613b"
@@ -8279,6 +8287,18 @@
         }
       ],
       "claims": [
+        {
+          "id": "claims-db8f544d52f54cda95286806eb4a2a40",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "mandate",
+          "body_id": "related_bodies-b526f52583f149198700f754df91613b",
+          "lead": true,
+          "text": "The National Cyber Security Centre says in a job advert of December 2026 that its head of AI cybersecurity, a post that starts in April 2027, is to \"assess AI models and systems for cyber capabilities, security risks and safeguards\".",
+          "source_ids": [
+            "ch-bacs-ai-head-advert-2026"
+          ]
+        },
         {
           "id": "claims-e0e0d6c004fe4a778823a58b29454001",
           "kind": "function",
@@ -8462,8 +8482,10 @@
               }
             ],
             "source_ids": [
-              "ch-cyd-annual-report-2025"
-            ]
+              "ch-cyd-annual-report-2025",
+              "ch-bacs-ai-head-advert-2026"
+            ],
+            "note": "The National Cyber Security Centre (NCSC) is not listed because the post that is to assess AI models and build up its AI cybersecurity laboratory, advertised in December 2026, starts only in April 2027."
           },
           {
             "code": "evaluation_methods",
@@ -8726,7 +8748,17 @@
           ],
           "opening": true
         }
-      ]
+      ],
+      "closest_body": {
+        "name": "National Cyber Security Centre",
+        "stage": "exists",
+        "gap": "remit",
+        "source_ids": [
+          "ch-cybersecurity-ordinance-2025",
+          "ch-bacs-ai-head-advert-2026"
+        ],
+        "body_id": "related_bodies-b526f52583f149198700f754df91613b"
+      }
     },
     {
       "id": "IT",
@@ -227633,6 +227665,182 @@
         "retrieved": "2026-12-22T04:28:58Z",
         "sha256": "f9db22cf94e1a431ac165133833bc2501fb8409b275a314c140d5b4376e56ba2",
         "text_sha256": "ef26a776f6eeefc340417e3b563564675433edd984980cbf807a160e504f6d48",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ch-bacs-ai-head-advert-2026",
+      "url": "https://jobs.admin.ch/job-vacancies/head-of-artificial-intelligence-ai-cybersecurity-ncsc/972f5737-323c-4dc6-b6ad-ebbf3a47510a",
+      "title": "Head of Artificial Intelligence (AI) Cybersecurity NCSC",
+      "publisher": "Bundesamt für Cybersicherheit",
+      "type": "primary",
+      "language": "en",
+      "origin": "CH",
+      "published": "2026-12-24",
+      "accessed": "2026-12-29",
+      "access_note": "Job advert on the federal administration's jobs site. The date of publication is in the page's structured data. The advert does not mention general-purpose or frontier models; it asks for knowledge of large language models.",
+      "excerpts": [
+        {
+          "text": "Assess AI models and systems for cyber capabilities, security risks and safeguards",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "claims",
+              {
+                "id": "claims-db8f544d52f54cda95286806eb4a2a40"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-29"
+        },
+        {
+          "text": "strategically and technically establish and further develop the AI cybersecurity laboratory at the Zug site",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-29"
+        },
+        {
+          "text": "Starting date: 01.04.2027",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-29"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-29T16:47:30Z",
+        "sha256": "afdc0c26d1b505abcece423247fd6204d0025a563c786757f269d811cdd9e9c3",
+        "text_sha256": "c3a6b45fa03ce405726fe55f993c8da2ffd9783aa765580c49e3af96475d5fc0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ch-cybersecurity-ordinance-2025",
+      "url": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2025/169/20250401/de/pdf-a/fedlex-data-admin-ch-eli-cc-2025-169-20250401-de-pdf-a.pdf",
+      "title": "Verordnung über die Cybersicherheit (Cybersicherheitsverordnung, CSV)",
+      "title_en": "Cybersecurity Ordinance",
+      "publisher": "Schweizerischer Bundesrat",
+      "type": "primary",
+      "language": "de",
+      "origin": "CH",
+      "published": "2025-03-07",
+      "accessed": "2026-12-29",
+      "access_note": "SR 128.51, as in force since 1 April 2025. Articles 3 to 7 set out the office's tasks. The text does not mention artificial intelligence.",
+      "excerpts": [
+        {
+          "text": "die Aufgaben des Bundesamts für Cybersicherheit (BACS)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "closest_body",
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "closest_body",
+              "stage"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "closest_body",
+              "gap"
+            ]
+          ],
+          "accessed": "2026-12-29",
+          "gloss": "the tasks of the National Cyber Security Centre (NCSC)"
+        },
+        {
+          "text": "Unterstützung bei der technischen Bewältigung von Cybervorfällen",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "closest_body",
+              "gap"
+            ]
+          ],
+          "accessed": "2026-12-29",
+          "gloss": "support in the technical handling of cyber incidents"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-29T16:47:30Z",
+        "sha256": "77fd246bc04a1966ac5100dfed924d74888a3794446905f2c8fef56bd1bfa1b1",
+        "text_sha256": "c29741d0bfad48c83fe9c313d49da31e023776a730dcb66c370d6eba41d09760",
         "text_scheme": 1
       }
     },
