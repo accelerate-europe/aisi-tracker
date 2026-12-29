@@ -32370,7 +32370,7 @@
     {
       "id": "GT",
       "name": "Guatemala",
-      "summary": "No qualifying institute identified. A UNDP-supported landscape assessment gave Guatemala an initial score of 2.0 out of 5, and in November 2026 the planning secretariat Segeplan and the science secretariat SENACYT began drafting a national AI strategy with UNDP support.",
+      "summary": "No qualifying institute identified. A UNDP-supported landscape assessment gave Guatemala an initial score of 2.0 out of 5, and in November 2026 the government formally launched the drafting of a national AI strategy, led by the planning secretariat Segeplan and the science secretariat SENACYT with UNDP support.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -32394,6 +32394,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-29",
+            "scope": "The texts on the national AI strategy now speak of the formal launch of its drafting in November 2026. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32429,7 +32433,7 @@
           "gt-undp-aila-primary-proposal",
           "gt-agn-estrategia-ia-2026"
         ],
-        "governance_note": "GAE's government account describes a multisector AI-policy dialogue with UNDP support and UNDP's presentation of the AI Landscape Assessment. The government news agency reports that drafting of a national AI strategy began in November 2026 under Segeplan and SENACYT.",
+        "governance_note": "GAE's government account describes a multisector AI-policy dialogue with UNDP support and UNDP's presentation of the AI Landscape Assessment. The government news agency reports that the drafting of a national AI strategy, led by Segeplan and SENACYT, was formally launched in November 2026.",
         "why_none": "We found no Guatemalan law or government decision that gives a body the task of testing advanced AI models. What we did find: work on a national AI strategy (drafting launched in November 2026, led by the planning secretariat Segeplan and the science secretariat SENACYT, with UNDP support) and a multisector dialogue on AI (held with UNDP support, September 2025)."
       },
       "source_ids": [
@@ -32454,7 +32458,7 @@
         {
           "name": "SENACYT",
           "website": "https://www.senacyt.gob.gt/",
-          "role": "It is the National Secretariat of Science and Technology, which has led the drafting of the national AI strategy together with the planning secretariat Segeplan since November 2026.",
+          "role": "It is the National Secretariat of Science and Technology. Together with the planning secretariat Segeplan it leads the drafting of the national AI strategy, which was formally launched in November 2026.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-f9499c734ce859488fc0183a326320e4",
@@ -41731,6 +41735,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-29",
+            "scope": "Corrected the date of the central review of public bodies' AI purchases, which the minister announced in September 2026. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41761,16 +41769,18 @@
           "gh-cabinet-ai-2026",
           "gh-emerging-tech-bill-2026",
           "gh-budget-2027",
-          "gh-isd-ai-review-2026"
+          "gh-isd-ai-review-2026",
+          "gh-moc-speech-ai-forum-2026"
         ],
         "governance_note": "The $250 million AI centre was announced in April 2026 as a computing centre. The 2027 budget plans a National AI Centre that would offer computing, research laboratories, training and model testing; it does not say whether this is the same centre. Government accounts also describe the national AI strategy, a planned Responsible AI Office to oversee the strategy's implementation and an Emerging Technologies Bill being drafted; these are governance and development roles, and none of them is described as testing advanced AI models for their risks.",
-        "why_none": "We found no Ghanaian law or government decision that gives a body the task of testing advanced AI models. What we did find: a national AI strategy (launched in April 2026), a $250 million AI computing centre (announced in April 2026), a National AI Centre planned in the 2027 budget, which is to offer users computing, research laboratories and model testing (no task of testing advanced models for their risks is described, and the budget does not say whether it is the same centre), a central technical review of AI systems bought by public bodies (announced in October 2026), and a planned Responsible AI Office and Emerging Technologies Bill."
+        "why_none": "We found no Ghanaian law or government decision that gives a body the task of testing advanced AI models. What we did find: a national AI strategy (launched in April 2026), a $250 million AI computing centre (announced in April 2026), a National AI Centre planned in the 2027 budget, which is to offer users computing, research laboratories and model testing (no task of testing advanced models for their risks is described, and the budget does not say whether it is the same centre), a central technical review of AI systems bought by public bodies (announced in September 2026), and a planned Responsible AI Office and Emerging Technologies Bill."
       },
       "source_ids": [
         "gh-cabinet-ai-2026",
         "gh-emerging-tech-bill-2026",
         "gh-budget-2027",
-        "gh-isd-ai-review-2026"
+        "gh-isd-ai-review-2026",
+        "gh-moc-speech-ai-forum-2026"
       ],
       "region": {
         "id": "002",
@@ -264950,6 +264960,20 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "Announcing the directive at the U.S. Embassy AI Forum in Accra",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GH"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-23"
         }
       ],
       "published": "2026-10-02",
@@ -264957,6 +264981,53 @@
         "retrieved": "2026-12-23T11:36:23Z",
         "sha256": "597fda515b4c105d3456ba693d3f8ac7063f8eca78df1ed4060628c1255c36f3",
         "text_sha256": "decde272ed1dc1482c09461775342aa38f598e78207e2942cd82024df595dd54",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gh-moc-speech-ai-forum-2026",
+      "url": "https://moc.gov.gh/news-notices/minister-s-speech-us-embassy-ai-programme-2026-09/",
+      "title": "Minister’s Speech at the US Embassy AI Programme",
+      "publisher": "Ministry of Communication, Digital Technology and Innovations, Ghana",
+      "type": "primary",
+      "published": "2026-09-10",
+      "language": "en",
+      "origin": "GH",
+      "accessed": "2026-12-29",
+      "excerpts": [
+        {
+          "text": "Wednesday, September 9, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GH"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-29"
+        },
+        {
+          "text": "the Ministry has directed the Public Procurement Authority to route all AI solution procurement through this Ministry, so that the National Information Technology Agency leads the technical requirements scoping for every acquisition.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GH"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-29"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-29T07:13:09Z",
+        "sha256": "a32106901504ff2e3b38bf09d7b04b34703869c3ed2de21174111b6e76826ba2",
+        "text_sha256": "b027f4ee87d17694a1884729f294cd7a95568723bb57f9571b3b703807840d5f",
         "text_scheme": 1
       }
     },
