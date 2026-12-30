@@ -3998,7 +3998,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // bodies were searched (function_coverage). Columns: the state's institute where it has one, its other bodies, and for an EU member the
   // EU AI Office; a peer column opens with the button. Each cell gives who, the status word and one sentence with its source, once.
   var WHO = { peer: "AISIs with this role", show: "Show peer comparison", hide: "Hide peer comparison", evidence: "See the evidence", elsewhere: "Another body has this role", sector: "Sector regulators", pending: "Pending law",
-    more: "More evidence", checked: "What we checked", scope: "These are different public responsibilities, not a checklist. Most institutes are not regulators." };
+    more: "More evidence", checked: "What we checked", scope: "These are different public responsibilities, not a checklist. Most institutes are not regulators.", eu: "Of the EU's bodies, only the AI Office is covered here." };
   // The one sentence a function shows: the marked example, else the newest reported work, else the text that assigns it.
   function shownClaim(row) { return row.claim_ids.filter(function (id) { return CLAIM_INDEX[id].claim.lead; })[0] || row.newest || row.lead; }
   function whoWord(value) {
@@ -4106,6 +4106,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       table.appendChild(body);
     });
     box.appendChild(table); box.appendChild(el("p", "small running-text who-peer who-count", "The " + peers.total + " national institutes on record as established, where the role is " + ACTIVITY_WORDS.active + " or " + ACTIVITY_WORDS.assigned + ". The EU AI Office is not counted, because it is not a national institute."));
+    if (office) box.appendChild(el("p", "small running-text who-eu", WHO.eu)); // its column names one body, the state's all that were found (owner, 30 Dec 2026)
     out.push(box, el("p", "small running-text who-note", WHO.scope)); return out;
   }
   // How other institutes are set up (owner, 22 Dec 2026): facts only, on a page with the table whose state has no institute at work yet. A
