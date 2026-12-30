@@ -17,6 +17,7 @@ if __package__:
         materialise_facts,
         status_basis,
         component_indices,
+        comparison_date,
         current_allocation,
     )
     from .references import stable_selector, support_pointer
@@ -29,6 +30,7 @@ else:
         materialise_facts,
         status_basis,
         component_indices,
+        comparison_date,
         current_allocation,
     )
     from references import stable_selector, support_pointer
@@ -134,7 +136,7 @@ def migrate(document: dict, *, manifest: list[dict] | None = None) -> dict:
             elif funding.get(
                 "annual_basis_code"
             ) == "allocation_current_year" and funding.get("annual_profile"):
-                allocation = current_allocation(funding, data["dataset"]["as_of"])
+                allocation = current_allocation(funding, comparison_date(data))
                 profile = f"{fp}/annual_profile/{allocation}"
                 remove(funding, "annual_amount", fp, [f"{profile}/amount"])
                 remove(

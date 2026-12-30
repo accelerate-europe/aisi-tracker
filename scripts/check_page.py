@@ -11345,7 +11345,8 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
     """Both charts cover each established institute once, with each figure's complete accessible explanation."""
     soup = BeautifulSoup(html, "html.parser")
     errors = []
-    year = data["dataset"]["as_of"][:4]
+    # Rule annual-funding: the year after that of the exchange rates, worked out here apart from the generated comparison_year.
+    year = str(int(data["dataset"]["exchange_rates"][0]["period"]["end"][:4]) + 1)
     heading = soup.select_one("#fund-chart-h")
     if not heading or year not in heading.get_text():
         errors.append(f"funding chart heading must name the reference year {year}")

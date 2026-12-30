@@ -668,6 +668,7 @@
             "latest_change",
             "generic_sources",
             "counts",
+            "comparison_year",
             "rule_labels",
             "authority_roles",
             "designation_bases",
@@ -839,6 +840,10 @@
                   "type": "null"
                 }
               ]
+            },
+            "comparison_year": {
+              "type": "integer",
+              "description": "The reference year of the budget comparison: the year after that of dataset.exchange_rates, so it moves on once the ECB's average rates for the year before are recorded there, not with the data date. Rule annual-funding in dataset.method."
             },
             "counts": {
               "type": "object",

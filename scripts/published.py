@@ -312,9 +312,22 @@ def annual_estimate(funding):
     )
 
 
-def comparable_funding(records, as_of):
-    """Return the selected array index: committed periods overlapping as_of's year."""
-    year = as_of[:4]
+def comparison_date(data: dict) -> str | None:
+    """The day the budget comparison is made for: the data date, held at the last day of the comparison year once that
+    has passed. The comparison year is the year after that of the exchange rates on record (rule annual-funding), so
+    rates, compared budgets, ratios and the chart heading move to a new year together, when the ECB's averages
+    for the year before are recorded. A partial record without a rate period keeps the data date."""
+    metadata = data.get("dataset", {})
+    as_of = metadata.get("as_of")
+    ends = [rate["period"]["end"] for rate in metadata.get("exchange_rates", []) if "period" in rate]
+    if not as_of or not ends:
+        return as_of
+    return min(as_of, f"{int(max(ends)[:4]) + 1}-12-31")
+
+
+def comparable_funding(records, day):
+    """Return the selected array index: committed periods overlapping the year of day (comparison_date)."""
+    year = day[:4]
     candidates = [
         n
         for n, f in enumerate(records)
@@ -323,13 +336,13 @@ def comparable_funding(records, as_of):
         and f.get("annual_period")
         and f["annual_period"]["start"] <= f"{year}-12-31"
         and f["annual_period"]["end"] >= f"{year}-01-01"
-        and (not f.get("decision_date") or f["decision_date"] <= as_of)
+        and (not f.get("decision_date") or f["decision_date"] <= day)
         and f.get("commitment") in ("adopted", "announced")
     ]
 
     def rank(f):
         period = f["annual_period"]
-        return 0 if period["start"] > as_of else 1 if period["end"] < as_of else 2
+        return 0 if period["start"] > day else 1 if period["end"] < day else 2
 
     def compare(a, b):
         return (a > b) - (a < b)
@@ -708,15 +721,15 @@ def component_indices(records: list[dict], index: int) -> list[int]:
     return result
 
 
-def current_allocation(funding: dict, as_of: str) -> int:
+def current_allocation(funding: dict, day: str) -> int:
     matches = [
         n
         for n, p in enumerate(funding["annual_profile"])
-        if p["start"] <= as_of <= p["end"]
+        if p["start"] <= day <= p["end"]
     ]
     if len(matches) != 1:
         raise ValueError(
-            "funding: current fiscal profile must have exactly one allocation covering dataset.as_of"
+            f"funding: current fiscal profile must have exactly one allocation covering the reference date {day}"
         )
     return matches[0]
 
@@ -889,7 +902,7 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
                 "annual_basis_code"
             ) == "allocation_current_year" and funding.get("annual_profile"):
                 allocation = funding["annual_profile"][
-                    current_allocation(funding, result["dataset"]["as_of"])
+                    current_allocation(funding, comparison_date(result))
                 ]
                 derived(funding, "annual_amount", allocation["amount"], fwhere)
                 derived(
@@ -911,10 +924,10 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
             )
         # Ratios belong to a state's compared figure only (rule budget-ratios); the
         # selection is the one display.funding_selection uses.
-        as_of = result.get("dataset", {}).get("as_of")
+        day = comparison_date(result)
         compared = (
-            comparable_funding(records, as_of)
-            if as_of and jurisdiction.get("kind") == "state"
+            comparable_funding(records, day)
+            if day and jurisdiction.get("kind") == "state"
             else None
         )
         for n, funding in enumerate(records):
