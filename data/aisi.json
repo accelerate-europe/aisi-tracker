@@ -12644,15 +12644,18 @@
           "counts_as_aisi": false,
           "source_ids": [
             "dk-ai-act-2026",
+            "dk-ai-order-2026",
             "eu-ai-act-authorities-2026"
           ],
           "authority_roles": [
+            "market_surveillance",
             "single_point_of_contact"
           ],
           "designation_state": "designated",
           "designation_basis": "law",
           "kind": "ai_act_authority",
-          "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6"
+          "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
+          "designation_note": "Law 1514/2026 designates it as the single point of contact. A ministerial order, Order 1577/2026, designates it as a market surveillance authority for five of the AI Act's bans and for its transparency rules from 1 January 2027."
         },
         {
           "name": "Datatilsynet",
@@ -12660,22 +12663,17 @@
           "website": "https://www.datatilsynet.dk/",
           "counts_as_aisi": false,
           "source_ids": [
-            "dk-ai-order-draft-2026",
-            "dk-ai-order-consultation-2026",
+            "dk-ai-order-2026",
             "eu-ai-act-authorities-2026"
           ],
           "authority_roles": [
             "market_surveillance"
           ],
-          "designation_basis": "none_yet",
+          "designation_basis": "ministerial_act",
           "kind": "ai_act_authority",
           "id": "related_bodies-4783fb6b79775f88ba826c816866d991",
-          "designation_state": "proposed",
-          "designation_note": "two of the AI Act's bans",
-          "designation_step": {
-            "text": "draft order sent to consultation",
-            "date": "2026-11-02"
-          }
+          "designation_state": "designated",
+          "designation_note": "two of the AI Act's bans; from 1 January 2027"
         },
         {
           "name": "Domstolsstyrelsen",
@@ -12708,7 +12706,7 @@
       ],
       "next_check": {
         "date": "2027-01-20",
-        "reason": "To see whether the order naming the AI Act's other market surveillance authorities is out, how CAISA is funded after 2026 and what the government's Digitalisation Council recommends on AI."
+        "reason": "To see whether further orders name the AI Act's remaining authorities, how CAISA is funded after 2026 and what the government's Digitalisation Council recommends on AI."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -12740,7 +12738,7 @@
           },
           {
             "date": "2026-12-30",
-            "scope": "Read sections 1 to 20 of Law 1514/2026 on the AI Act, published on 30 December 2026 and in force from 31 December, which repeals Law 467/2025. Looked in Lovtidende (numbers 1506 to 1558 of 2026) for the order naming the other market surveillance authorities: not found. Status unchanged. Partial check, not a full record re-check."
+            "scope": "Read sections 1 to 20 of Law 1514/2026 on the AI Act, published on 30 December 2026 and in force from 31 December, which repeals Law 467/2025, and Order 1577/2026 under it, published the same day and in force from 1 January 2027, which names two market surveillance authorities. Looked in Lovtidende (numbers 1506 to 1632 of 2026) for other orders naming the AI Act's authorities: none found. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -12768,10 +12766,11 @@
         "language_note": "The recorded da query uses a national or official language selected for this country-specific check. Other national or official languages were not exhaustively searched. Search source_ids identify registered source URLs matched in the retrieved result set, which may include irrelevant hits. An empty list means no registered source URL was matched, not that the web response was empty. The earlier audit used independent_source_ids for substantive corroboration; governance_source_ids, where present, identifies the selected primary governance evidence. Preserved result batches, using 1-based positions in check.searches: DK-search = searches 1, 2 (en, da). Each multi-query batch has only a combined returned result set; its source_ids cannot be attributed to individual queries. Historical query dates are recorded as 17 October 2026 in the phase6 search-boundary ledger.",
         "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration.",
         "governance_source_ids": [
-          "dk-ai-act-2026"
+          "dk-ai-act-2026",
+          "dk-ai-order-2026"
         ],
-        "governance_note": "Law 1514/2026 makes the Danish Agency for Digital Government the central contact point for the AI Act and the Court Administration a market surveillance authority; it gives no body a qualifying model-evaluation mandate.",
-        "why_none": "We found no Danish law or government decision that gives a body the task of testing advanced AI models. What we did find: the Danish Agency for Digital Government's role as central contact point for the EU AI Act, and a regulatory sandbox it runs with the Data Protection Agency.",
+        "governance_note": "Law 1514/2026 makes the Danish Agency for Digital Government the central contact point for the AI Act and the Court Administration a market surveillance authority. Order 1577/2026 makes the Agency and the Danish Data Protection Agency market surveillance authorities for some of the AI Act's bans, and the Agency also for its transparency rules, from 1 January 2027. Neither the law nor the order gives a body a qualifying model-evaluation mandate.",
+        "why_none": "We found no Danish law or government decision that gives a body the task of testing advanced AI models. What we did find: the Danish Agency for Digital Government's role as central contact point for the EU AI Act, its supervision of several of the Act's bans from 1 January 2027, and a regulatory sandbox it runs with the Data Protection Agency.",
         "log": [],
         "passes": [
           {
@@ -12809,8 +12808,7 @@
       },
       "source_ids": [
         "dk-ai-act-2026",
-        "dk-ai-order-draft-2026",
-        "dk-ai-order-consultation-2026",
+        "dk-ai-order-2026",
         "ai-act-tracker",
         "fr-elysee-paris-call-2026",
         "dk-digst-ai-guides",
@@ -12917,6 +12915,22 @@
             "code": "regulatory_enforcement",
             "bodies": [
               {
+                "id": "bodies-d212f9c670e147e8a6066a175ecb46cc",
+                "body_id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
+                "name": "Digitaliseringsstyrelsen",
+                "name_en": "Danish Agency for Digital Government",
+                "basis": "mandate",
+                "note": "From 1 January 2027 it supervises several of the AI Act's bans, including social scoring, and the AI Act's transparency rules, under a ministerial order of December 2026."
+              },
+              {
+                "id": "bodies-ba87a09a470c48f38ce2d24e45129633",
+                "body_id": "related_bodies-4783fb6b79775f88ba826c816866d991",
+                "name": "Datatilsynet",
+                "name_en": "Danish Data Protection Agency",
+                "basis": "mandate",
+                "note": "From 1 January 2027 it supervises two of the AI Act's bans, under a ministerial order of December 2026."
+              },
+              {
                 "id": "bodies-6b55a639dbf14b47b610a7998fc19990",
                 "body_id": "related_bodies-e070cd5a05a05d84a3299044ee9d8314",
                 "name": "Domstolsstyrelsen",
@@ -12927,9 +12941,8 @@
             ],
             "source_ids": [
               "dk-ai-act-2026",
-              "dk-ai-order-draft-2026"
-            ],
-            "note": "The Danish Agency for Digital Government and the Danish Data Protection Agency are not listed because the ministerial order that is to name them under the act of December 2026 had not been published by 30 December 2026."
+              "dk-ai-order-2026"
+            ]
           },
           {
             "code": "regulatory_support",
@@ -129524,6 +129537,28 @@
                 "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-30"
@@ -129636,8 +129671,8 @@
           "accessed": "2026-12-30"
         },
         {
-          "text": "Forsknings-, uddannelses- og digitaliseringsministeren fastsætter efter forhandling med vedkommende minister regler om, hvilke myndigheder der skal varetage funktionen som national kompetent myndighed",
-          "gloss": "The minister for research, education and digitalisation, after negotiation with the minister concerned, lays down rules on which authorities are to act as national competent authority",
+          "text": "Markedsovervågningsmyndighederne kan udstede et midlertidigt forbud mod levering, markedsføring, udstilling eller anden tilgængeliggørelse af et AI-system, hvis AI-systemet vurderes at udgøre en risiko.",
+          "gloss": "The market surveillance authorities can issue a temporary ban on supplying, marketing, exhibiting or otherwise making available an AI system if the AI system is assessed as posing a risk.",
           "supports": [
             [
               "jurisdictions",
@@ -129648,6 +129683,26 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d212f9c670e147e8a6066a175ecb46cc"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-ba87a09a470c48f38ce2d24e45129633"
               },
               "note"
             ]
@@ -129655,8 +129710,8 @@
           "accessed": "2026-12-30"
         },
         {
-          "text": "hvilke myndigheder der skal varetage funktionen som national kompetent myndighed, herunder som bemyndigende myndighed, jf. artikel 28, stk. 1, i forordningen om kunstig intelligens, eller markedsovervågningsmyndighed",
-          "gloss": "which authorities are to act as national competent authority, including as notifying authority, see Article 28(1) of the regulation on artificial intelligence, or as market surveillance authority",
+          "text": "omsætning, ibrugtagning eller anvendelse af AI-systemer til evaluering eller klassificering af fysiske personer eller grupper af personer over en given periode på grundlag af deres sociale adfærd",
+          "gloss": "[the act's annex, Article 5(1)(c) of the AI Act:] the placing on the market, putting into service or use of AI systems for the evaluation or classification of natural persons or groups of persons over a certain period of time based on their social behaviour",
           "supports": [
             [
               "jurisdictions",
@@ -129667,6 +129722,10 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d212f9c670e147e8a6066a175ecb46cc"
               },
               "note"
             ]
@@ -129682,14 +129741,16 @@
       }
     },
     {
-      "id": "dk-ai-order-draft-2026",
-      "url": "https://hoeringsportalen.dk/Hearing/3c784f96-007a-457c-98a2-dc81d636c7c7/Documents/214588/Bekendtg%C3%B8relse%20om%20udpegning%20af%20markedsoverv%C3%A5gningsmyndigheder%20i%20henhold%20til%20AI-forordningen%20.pdf",
-      "title": "Udkast til bekendtgørelse om udpegning af markedsovervågningsmyndigheder for visse af de forbudte former for AI-praksis og gennemsigtighedsforpligtelserne i henhold til AI-loven",
-      "title_en": "Draft order designating market surveillance authorities for certain prohibited AI practices and the transparency obligations under the AI Act",
-      "publisher": "Digitaliseringsstyrelsen / Høringsportalen",
+      "id": "dk-ai-order-2026",
+      "url": "https://www.retsinformation.dk/eli/lta/2026/1577/pdf",
+      "title": "Bekendtgørelse nr. 1577 af 29/12/2026 om udpegning af markedsovervågningsmyndigheder for visse af de forbudte former for AI-praksis og gennemsigtighedsforpligtelserne i henhold til AI-loven",
+      "title_en": "Order no. 1577 of 29 December 2026 designating market surveillance authorities for certain prohibited AI practices and the transparency obligations under the AI Act",
+      "publisher": "Lovtidende A / Retsinformation",
       "type": "primary",
-      "published": "2026-11-02",
+      "published": "2026-12-30",
       "accessed": "2026-12-30",
+      "legal_text": true,
+      "instrument_status_checked": "2026-12-30",
       "language": "da",
       "origin": "DK",
       "excerpts": [
@@ -129697,6 +129758,60 @@
           "text": "Som markedsovervågningsmyndighed for tilsynet med visse af de forbudte former for AI-praksis udpeges",
           "gloss": "The following are designated as market surveillance authority for the supervision of certain prohibited AI practices",
           "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d212f9c670e147e8a6066a175ecb46cc"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-ba87a09a470c48f38ce2d24e45129633"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6"
+              },
+              "designation_note"
+            ],
             [
               "jurisdictions",
               {
@@ -129717,19 +129832,18 @@
               {
                 "id": "related_bodies-4783fb6b79775f88ba826c816866d991"
               },
-              "authority_roles"
+              "designation_basis"
             ],
             [
               "jurisdictions",
               {
                 "id": "DK"
               },
-              "function_coverage",
-              "cells",
+              "related_bodies",
               {
-                "code": "regulatory_enforcement"
+                "id": "related_bodies-4783fb6b79775f88ba826c816866d991"
               },
-              "note"
+              "authority_roles"
             ]
           ],
           "accessed": "2026-12-30"
@@ -129748,7 +129862,49 @@
               {
                 "code": "regulatory_enforcement"
               },
+              "bodies",
+              {
+                "id": "bodies-d212f9c670e147e8a6066a175ecb46cc"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d212f9c670e147e8a6066a175ecb46cc"
+              },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-30"
@@ -129757,6 +129913,38 @@
           "text": "Datatilsynet for så vidt angår artikel 5, stk. 1, litra d og g, i forordningen om kunstig intelligens",
           "gloss": "the Data Protection Agency as regards Article 5(1)(d) and (g) of the regulation on artificial intelligence",
           "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-ba87a09a470c48f38ce2d24e45129633"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-ba87a09a470c48f38ce2d24e45129633"
+              },
+              "note"
+            ],
             [
               "jurisdictions",
               {
@@ -129788,7 +129976,75 @@
               {
                 "id": "related_bodies-4783fb6b79775f88ba826c816866d991"
               },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4783fb6b79775f88ba826c816866d991"
+              },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4783fb6b79775f88ba826c816866d991"
+              },
+              "authority_roles"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Som markedsovervågningsmyndighed for tilsynet med gennemsigtighedsforpligtigelser for udbydere og idriftsættere i henhold til artikel 50 i forordningen om kunstig intelligens udpeges Digitaliseringsstyrelsen.",
+          "gloss": "The Agency for Digital Government is designated as market surveillance authority for the supervision of transparency obligations for providers and deployers under Article 50 of the regulation on artificial intelligence.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d212f9c670e147e8a6066a175ecb46cc"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Bekendtgørelsen træder i kraft den 1. januar 2027.",
+          "gloss": "The order enters into force on 1 January 2027.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d212f9c670e147e8a6066a175ecb46cc"
+              },
+              "note"
             ],
             [
               "jurisdictions",
@@ -129800,35 +130056,12 @@
               {
                 "code": "regulatory_enforcement"
               },
+              "bodies",
+              {
+                "id": "bodies-ba87a09a470c48f38ce2d24e45129633"
+              },
               "note"
-            ]
-          ],
-          "accessed": "2026-12-30"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-30T10:59:06Z",
-        "sha256": "b49c4a9953987f2e947acd70f2998ebac2dad25d71f8ea52fb8fd66b9a56d37c",
-        "text_sha256": "576d6be031a8ae1720990120c8d3bd5f97e6ef467ccddc1fe13d72aa96b862c3",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "dk-ai-order-consultation-2026",
-      "url": "https://hoeringsportalen.dk/Hearing/Details/71733",
-      "title": "Høring: Udkast til bekendtgørelse om udpegning af markedsovervågningsmyndigheder for visse af de forbudte former for AI-praksis og gennemsigtighedsforpligtelserne i henhold til AI-loven",
-      "title_en": "Consultation: draft order designating market surveillance authorities for certain prohibited AI practices and the transparency obligations under the AI Act",
-      "publisher": "Digitaliseringsstyrelsen / Høringsportalen",
-      "type": "primary",
-      "published": "2026-11-02",
-      "accessed": "2026-12-30",
-      "language": "da",
-      "origin": "DK",
-      "excerpts": [
-        {
-          "text": "Digitaliseringsstyrelsen sender hermed udkast til bekendtgørelse om udpegning af markedsovervågningsmyndigheder",
-          "gloss": "The Agency for Digital Government hereby sends out a draft order designating market surveillance authorities",
-          "supports": [
+            ],
             [
               "jurisdictions",
               {
@@ -129836,29 +130069,9 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-4783fb6b79775f88ba826c816866d991"
+                "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6"
               },
-              "designation_step",
-              "text"
-            ]
-          ],
-          "accessed": "2026-12-30"
-        },
-        {
-          "text": "Publiceringsdato 02-11-2026",
-          "gloss": "Date of publication 02-11-2026",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "DK"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-4783fb6b79775f88ba826c816866d991"
-              },
-              "designation_step",
-              "text"
+              "designation_note"
             ],
             [
               "jurisdictions",
@@ -129869,17 +130082,55 @@
               {
                 "id": "related_bodies-4783fb6b79775f88ba826c816866d991"
               },
-              "designation_step",
-              "date"
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Forsknings-, Uddannelses- og Digitaliseringsministeriet, den 29. december 2026",
+          "gloss": "Ministry of Research, Education and Digitalisation, 29 December 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d212f9c670e147e8a6066a175ecb46cc"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-ba87a09a470c48f38ce2d24e45129633"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
-        "retrieved": "2026-12-30T10:59:07Z",
-        "sha256": "3e39d2e0e079885d5cf737089d48ef3b64a34cd4c9daa561f3bacacc1718dc84",
-        "text_sha256": "00d2ca7d6ffbf9e62468e455544b5ff96ba49183b5ebd13eb166ea4d53d8e885",
+        "retrieved": "2026-12-30T16:55:15Z",
+        "sha256": "01f875059baecbb4da523bf7f1d927065d2533ca4daf47638f2d42c63fc0295d",
+        "text_sha256": "95acbc8fe7782d60a2f9e83f81e0b27a7ff265a2f9af88c31186b1f7555bd7b3",
         "text_scheme": 1
       }
     },
