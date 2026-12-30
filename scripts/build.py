@@ -1151,6 +1151,17 @@ def prerender(site: Path, state_pages: str = "all") -> None:
         fail([f"pre-rendering failed (scripts/prerender.py exit {result.returncode}): {result.stderr.strip()[-2000:]}"])
 
 
+def state_pdfs(site: Path) -> None:
+    """Print each state page to the PDF that its "Download as PDF" link names."""
+    env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}  # the script has its own locked environment
+    script = Path(__file__).resolve().parent / "state_pdfs.py"
+    result = subprocess.run(["uv", "run", "--locked", "-q", str(script), "--dist", str(site)], env=env, capture_output=True, text=True)
+    if result.stdout:
+        print(result.stdout, end="")
+    if result.returncode:
+        fail([f"printing the state pages failed (scripts/state_pdfs.py exit {result.returncode}): {result.stderr.strip()[-2000:]}"])
+
+
 def content_mark(text: str, version: str) -> str:
     """The dataset version and a short content hash. For the page data it is also the build mark: the page carries
     it in its data meta tag and reloads itself once when the data it loads carries another (a mixed release: for up
@@ -1406,6 +1417,8 @@ def main() -> None:
         (build / STATE_SCRIPT).parent.mkdir(exist_ok=True)
         (build / STATE_SCRIPT).write_text(state_script(page_source), encoding="utf-8")
         prerender(build, args.state_pages)
+        if args.state_pages == "all":
+            state_pdfs(build)
         # Listed last, so the sitemap covers every file written above; the page is its directory URL.
         built = ["" if p.name == "index.html" and p.parent == build else p.relative_to(build).as_posix() for p in build.rglob("*") if p.is_file()]
         (build / "sitemap.xml").write_text(sitemap_xml(d, built), encoding="utf-8")

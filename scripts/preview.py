@@ -22,8 +22,10 @@ from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
 if __package__:
+    from .agent_files import state_page, state_pdf
     from .wordmark import WORDMARK_CSS, WORDMARK_HTML
 else:
+    from agent_files import state_page, state_pdf
     from wordmark import WORDMARK_CSS, WORDMARK_HTML
 
 # Each preview text says what it stands in for and what happens to it at release (owner, 17 Nov 2026).
@@ -274,7 +276,7 @@ def banner(meta: dict, logical: str, mail: str, site_column: bool, title: str) -
 def mark_html(text: str, logical: str, meta: dict, mail: str, data_urls: tuple[str, str, str]) -> str:
     from bs4 import BeautifulSoup
 
-    soup = BeautifulSoup(text, "html.parser")
+    soup, short = BeautifulSoup(text, "html.parser"), commit_id(meta["commit"])
     if soup.head is None or soup.body is None:
         raise ValueError(f"{logical}: expected a complete HTML page")
     for tag in soup.select('link[rel="canonical"], meta[property="og:url"], meta[property="og:image"], meta[name="twitter:image"], script[type="application/ld+json"], meta[name="robots"]'):
@@ -301,6 +303,9 @@ def mark_html(text: str, logical: str, meta: dict, mail: str, data_urls: tuple[s
         news.insert_before(note)
     for node in soup.select('meta[name="aisi-page-data"]'):
         node["content"], node["data-package"], node["data-build"] = data_urls
+    # The line at the foot of every printed sheet, and so of the state pages' PDFs, which are printed from the marked pages.
+    if "--print-name: '" in (style := soup.html.get("style", "")):
+        soup.html["style"] = style.replace("--print-name: '", f"--print-name: 'Preview, not published \u00b7 build {short} \u00b7 ", 1)
     # The saved body is replaced during hydration. Both copies need the same first element. Pages with the site's
     # header use its column classes; the others get their main column.
     site_column = soup.find(class_="masthead") is not None
@@ -447,6 +452,8 @@ def transform(dist: Path, out: Path, *, branch: str, sha: str, run_url: str, bui
         target = Path(tmp) / "site"
         shutil.copytree(dist, target)
         (target / "sitemap.xml").unlink(missing_ok=True)
+        for path in target.glob(state_pdf("*")):  # printed from the live pages; state_pdfs.py prints them again from the marked ones
+            path.unlink()
         write_json(target / "data/aisi.json", transformed)
         (target / "data/page.json").write_text(page_text, encoding="utf-8")
         (target / "data/datapackage.json").write_text(package_text, encoding="utf-8")
@@ -649,6 +656,9 @@ def publish(tree: Path, transformed: Path | None, *, branch: str, sha: str, run_
         meta = read_json(transformed / "preview-build.json")
         if (meta["branch"], meta["commit"], meta["run_url"], meta["preview_url"]) != (branch, sha, run_url, preview_url):
             raise ValueError("transformed build provenance does not match the publish")
+        unprinted = [page.name for page in sorted(transformed.glob(state_page("*"))) if not page.with_suffix(".pdf").is_file() and f'href="{page.stem}.pdf"' in page.read_text(encoding="utf-8")]
+        if unprinted:
+            raise ValueError(f"{len(unprinted)} state pages link to a PDF that is not there (first: {unprinted[0]}): run scripts/state_pdfs.py on the marked site")
     tree.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="preview-publish-", dir=tree.parent) as tmp:
         candidate = Path(tmp) / "tree"

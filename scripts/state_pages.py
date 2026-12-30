@@ -13,12 +13,12 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 
 if __package__:
-    from .agent_files import FEED_PATH, PUBLIC_URL, PUBLICATIONS_FEED_PATH, PUBLICATIONS_PATH, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
+    from .agent_files import FEED_PATH, PUBLIC_URL, PUBLICATIONS_FEED_PATH, PUBLICATIONS_PATH, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed, state_pdf
     from .display import institute_names, publication_works
     from .method_copy import METHOD_TITLE, page_heading, rule_label
     from .summaries import long_date
 else:
-    from agent_files import FEED_PATH, PUBLIC_URL, PUBLICATIONS_FEED_PATH, PUBLICATIONS_PATH, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
+    from agent_files import FEED_PATH, PUBLIC_URL, PUBLICATIONS_FEED_PATH, PUBLICATIONS_PATH, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed, state_pdf
     from display import institute_names, publication_works
     from method_copy import METHOD_TITLE, page_heading, rule_label
     from summaries import long_date
@@ -28,6 +28,9 @@ ALL_STATES = "All states"  # the foot link to the tracker page's table of every 
 STATES_TABLE = "index.html#world"
 MAIN_PAGE = "Main page"  # the foot link back; it and the bar's title lead to the top of the tracker's page (owner, 22 Dec 2026)
 COMPARE = "Compare the institutes"  # in the bar and at the foot: the first comparison on the tracker's page
+PRINT_DOCUMENT = "AI safety and security institutions"  # what a state's printed page is called (owner, 30 Dec 2026)
+
+
 def version_line(dataset: dict) -> str:
     """The version, with the build on a development build, and the data date, as every page gives them."""
     stamp, version, as_of = build_stamp(dataset["version"]), dataset["version"], long_date(dataset["as_of"])
@@ -80,7 +83,7 @@ STATE_STYLE = """
 .who-table .who-institute { background: var(--surface); padding-inline: var(--sp-3); }
 .who-table td + .who-other, .who-table th + .who-other:not(:nth-child(2)) { padding-inline-start: var(--sp-4); }
 .who-table p { margin: 0; }
-.who-name .fn-mark, .who-status .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
+.who-name .fn-mark, .who-status .fn-mark { margin-inline-end: var(--sp-1); }
 .who-name, .who-status .who-word { font-weight: var(--weight-emphasis); }
 .who-name .who-word { font: var(--type-meta); color: var(--muted); margin-inline-start: var(--sp-2); white-space: nowrap; }
 .who-tag { font: var(--type-meta); border: var(--rule) solid var(--line); padding: 0 var(--sp-1); margin-inline-start: var(--sp-2); display: inline-block; max-width: calc(100% - var(--sp-2)); } .who-tag .nobr-run { white-space: normal; } /* one box that wraps inside where its column is narrower */
@@ -103,7 +106,7 @@ STATE_STYLE = """
   .who-table td[data-label]::before { content: attr(data-label); display: block; font: var(--type-meta); color: var(--muted); }
 }
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
-.state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: .09em; } /* the status mark follows the name by a period's gap, its centre at half the x-height, so it reads as the name's mark and not as a full stop */
+.state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: .09em; translate: none; } /* the status mark ends the name as a full stop ends a sentence: a period's gap, low on the line, not centred like a mark beside text (owner, 30 Dec 2026) */
 .state-page .state-name > .sw :is(.status-fill, .status-ring, .status-none, .status-level) { stroke-width: .05em; } /* the stroke scales with the heading; radius 42 of 50 keeps the outer edge inside the box at every width */
 .state-page .state-name > .sw .status-none-ground { stroke-width: .12em; }
 .state-page .funding-native, .state-page .funding-caption { margin-bottom: 0; }
@@ -124,14 +127,14 @@ STATE_STYLE = """
 .state-page .state-part > h3:first-child { margin-top: 0; }
 .state-page .state-part > h3 + * { margin-top: 0; }
 .state-page .setup-steps { list-style: none; margin: 0; padding: 0; }
-.state-page .setup-steps > li { position: relative; display: grid; grid-template-columns: var(--sp-5) minmax(0, 1fr); padding: 0 0 var(--sp-4); } /* the mark has its own column, so no mark reaches the date */
+.state-page .setup-steps > li { position: relative; display: grid; align-items: baseline; grid-template-columns: var(--sp-5) minmax(0, 1fr); padding: 0 0 var(--sp-4); } /* the mark has its own column, so no mark reaches the date; it stands on the step's first line: the legend's status mark, or a neutral dot */
 .state-page .setup-steps > li:last-child { padding-bottom: 0; }
 .state-page .steps-earlier { margin-bottom: var(--gap-row); } /* the earlier steps fold above the latest ones */
 .state-page .steps-earlier > .setup-steps { margin-top: var(--sp-3); }
-.state-page .setup-steps .step-mark { display: flex; align-items: center; height: calc(var(--size-body) * var(--leading-body)); } /* on the step's first line: the legend's status mark, or a neutral dot */
-.state-page .setup-steps .step-dot { width: var(--sp-2); height: var(--sp-2); margin-left: calc((13px - var(--sp-2)) / 2); border-radius: 50%; background: var(--muted); } /* centred under a 13px legend mark */
+.state-page .setup-steps .step-mark { font: var(--type-meta); } /* the date's size, beside which it stands */
+.state-page .setup-steps .step-dot { display: inline-block; width: var(--sp-2); height: var(--sp-2); margin-left: calc((var(--mark) - var(--sp-2)) / 2); border-radius: 50%; background: var(--muted); } /* centred under a status mark */
 .state-page .setup-steps .step-body { min-width: 0; }
-.state-page .setup-steps > li:not(:last-child)::after { content: ""; position: absolute; left: calc(6.5px - var(--rule) / 2); top: calc(var(--size-body) * var(--leading-body) / 2 + var(--sp-2)); bottom: calc(var(--sp-2) - var(--size-body) * var(--leading-body) / 2); width: var(--rule); background: var(--link-line); }
+.state-page .setup-steps > li:not(:last-child)::after { content: ""; position: absolute; left: calc((var(--mark) - var(--rule)) / 2); top: calc(var(--size-body) * var(--leading-body) / 2 + var(--sp-2)); bottom: calc(var(--sp-2) - var(--size-body) * var(--leading-body) / 2); width: var(--rule); background: var(--link-line); }
 .state-page :is(.setup-steps, .framework-lines) .development-label { display: inline-block; margin-inline-end: var(--sp-2); } /* the date and status open the line's own text (owner, 21 Dec 2026) */
 .state-page :is(.step-body, .framework-lines > li) > p { display: inline; }
 .state-page .setup-steps p, .state-page .partner-line p { margin: 0; }
@@ -177,9 +180,9 @@ STATE_STYLE = """
 .state-page :is(.state-rest, .state-bodies, .state-why, .state-sources, .cite) { max-width: var(--text-edge); } /* boxes and lists end at the one edge too (item 15c) */
 .state-page .state-sources > ol { margin-top: 0; }
 .state-page .state-sources > details { margin-top: var(--sp-3); }
-.state-page .state-checkline { color: var(--muted); margin: var(--sp-2) 0 0; }
+.state-page :is(.state-checkline, .state-pdf) { color: var(--muted); margin: var(--sp-2) 0 0; } .state-page .state-pdf { margin-top: var(--sp-4); }
 .state-page .state-head > .status-note { margin-top: var(--sp-1); max-width: var(--content-width); }
-.state-page .state-checkline a { color: inherit; white-space: nowrap; }
+.state-page :is(.state-checkline, .state-pdf) a { color: inherit; white-space: nowrap; }
 .state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
 .state-page .state-sources > .how .running-text { font: inherit; }
 .state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
@@ -189,6 +192,99 @@ STATE_STYLE = """
   .state-page .state-nav, .state-page .state-actions, .state-page .partner-chips, .who-tool { display: none !important; }
   :root[data-js] .state-page .partner-lines > .partner-line:not(.open) { display: flex; }
   .state-page details::details-content { content-visibility: visible; display: contents; }
+  /* Words that only lead to a place on the screen. */
+  .state-page :is(.archive-copy, .sep-gap:has(+ .archive-copy), .state-checkline, .state-pdf, .who-institute .who-said:has(> a[href^="#"]), a[href$="#definition"], .who-legend > a, a[href*="publications.html"]:not(.print-part, .development-text *), .quote, .source-statement, .reread-tail, .sep-gap:has(+ .reread-tail)), #coverage :is(.who-legend, .who-peer, .who-eu, .who-box .who-institute:not(:has(.fn-own-note))), .state-page footer .wordmark, .state-page #foot :is(.sep-gap, .meta-item:has(> a)) { display: none; }
+  /* One grid for the sheet: names and dates in the rail, then the text; inside the text, a cell's name or an entry's date, then its words. */
+  /* One vertical scale (owner, 30 Dec 2026): a heading to its own content, between entries, before a group, before a section. A list in small type takes the same steps, closer. */
+  .state-page, .state-page :is(.print-overview, .print-sources, .print-notes) { --gap-a: calc(1.5mm * var(--dense)); --gap-b: calc(3mm * var(--dense)); --gap-c: calc(6.5mm * var(--dense)); --gap-d: calc(10mm * var(--dense)); }
+  .state-page { --dense: 1; } .state-page :is(.print-overview, .print-notes) { --dense: .5; } .state-page .print-sources { --dense: .35; }
+  .state-page { --rail: 41mm; --cell: 25mm; --text-width: 100vw; --content-width: 100vw; --text-edge: 100vw; }
+  .state-page .topbar, .state-page .topbar .measure { min-height: 0; padding-block: 0; } .state-page .topbar { padding-top: 1mm; } /* the star stands above its line */ .state-page .masthead > .topbar .measure { display: flex; justify-content: space-between; align-items: baseline; } .state-page .print-address { margin: 0; max-width: none; text-align: end; font: 400 7pt/1.4 var(--head); color: var(--muted); } .state-page .print-address::before { content: var(--print-version); display: block; }
+  .state-page .print-part { font: var(--type-meta); color: var(--muted); margin-inline-start: 3mm; letter-spacing: 0; } .state-page :is(.print-part, .print-address a) { color: var(--muted); text-decoration: none; }
+  .state-page .masthead > .panel { padding-block: 4mm 0; } .state-page .masthead > .panel > .measure { padding-block-end: 0; gap: 0; } .state-page :is(main, footer) > .measure { padding-block: 0; } .state-page .state-name { margin-bottom: var(--gap-a); }
+  .state-page .state-section, .state-page .state-nav + .state-section { margin-top: var(--gap-d); padding-top: 0; border-top: 0; } /* sections are parted by space; a line belongs to a table (owner, 30 Dec 2026) */
+  .state-page .state-section > h2 { font-size: 14pt; line-height: 1.25; margin-bottom: var(--gap-a); }
+  .state-page .state-part > * + * { margin-top: var(--gap-b); } .state-page .state-part > h3 { margin: var(--gap-c) 0 var(--gap-a); } .state-page .state-part > h3:first-child, .state-page .state-part > h3 + * { margin-top: 0; }
+  /* Only a name or a date stands in the rail. Text without one starts at the edge; a section with neither has its own short heading there, beside the text (owner, 30 Dec 2026: no empty rail). */
+  .state-page #bodies:not(:has(.gl)) > .state-bodies { margin-inline-start: var(--rail); padding-top: 1mm; min-height: 7mm; } .state-page #bodies:not(:has(.gl)) { position: relative; } .state-page #bodies:not(:has(.gl)) > h2 { position: absolute; inset: 0 auto auto 0; margin: 0; }
+  .state-page .state-sources > .how { break-inside: avoid; break-after: avoid; }
+  /* The citation, the credits and the licences: one small grey paragraph at the very end. The credits stand in the room that the citation keeps for them, so they never open a sheet of their own. */
+  .state-page .state-section#cite-section { border: 0; margin-top: var(--gap-c); padding: 0 0 10mm; break-inside: avoid; } .state-page #cite-section > h2, .state-page .build-line { display: none; }
+  .state-page #cite-section > .cite { border: 0; padding: 0; margin: 0; } .state-page footer { margin-top: -10mm; padding: 0; border: 0; } .state-page .foot-id { display: block; } .state-page :is(.cite, #foot, #foot p) { font: 400 6.5pt/1.4 var(--body); color: var(--muted); max-width: none; } .state-page #foot > p { display: inline; clip-path: none; margin: 0 .3em 0 0; } .state-page #foot .meta-item { display: inline; } .state-page #foot .meta-item::after { content: ". "; white-space: normal; } .state-page .cite .url { white-space: nowrap; }
+  .state-page .state-key, .state-page .state-why > .body-group { margin-top: var(--gap-b); }
+  .state-page .card .row, .state-page :is(.state-why, .state-bodies) > .body-group:has(> .gl), .state-page .framework-lines > li, .state-page .authority-roles > li, .state-page #partners > .state-part { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: 0; }
+  .state-page .body-group > .gl { margin: 0; padding-inline-end: 4mm; } .state-page .body-group.closest { break-inside: avoid; } .state-page .body-group > .gl ~ * { grid-column: 2; margin-top: 0; } .state-page .body-group > .gl ~ * ~ * { margin-top: var(--gap-b); }
+  .state-page #bodies:has(.gl) .body-group:not(:has(> .gl)) > :is(ul, details) { margin-inline-start: var(--rail); } .state-page .state-bodies > .body-group { margin-top: 0; } .state-page .state-bodies > .body-group + .body-group { margin-top: var(--gap-b); } .state-page .body-group > ul { margin-top: 0; }
+  .state-page .framework-lines { gap: var(--gap-b); } .state-page .framework-lines > li > :not(.development-label) { grid-column: 2; display: block; }
+  .state-page .authority-roles { gap: var(--gap-b); margin: var(--gap-b) 0 0; } .state-page .authority-roles > li { break-inside: avoid; } .state-page .authority-roles > li > .authority-head { margin: 0; padding-inline-end: 4mm; break-inside: avoid; break-after: auto; } .state-page .authority-head .cites { display: block; top: 0; margin: 0; line-height: 1.4; } .state-page .authority-list { gap: 0; } .state-page .body-group > .authority-more + ul { gap: 0; } .state-page .body-group > .authority-more + ul > li { margin: 0; } .state-page .body-group > .authority-more + ul > li + li { margin-top: var(--gap-b); } .state-page .state-part > .body-group > .authority-more { margin: var(--gap-c) 0 var(--gap-a); font: var(--type-meta); color: var(--muted); break-after: avoid; } .state-page .state-part > .body-group > ul:not(.authority-roles) { margin: 0; padding: 0; list-style: none; } .state-page .body-group .det { display: block; } .state-page .body-group li { break-inside: avoid; }
+  .state-page .state-part > .body-group > .authority-roles { gap: var(--gap-b); margin: var(--gap-b) 0 0; } .state-page .state-part > .body-group > .authority-roles > li { display: grid; } .state-page .state-part > .body-group .authority-list { gap: 0; } /* under the table of functions the page's own rules for these lists carry more weight */
+  .state-page #partners > .state-part { row-gap: var(--gap-c); } .state-page #partners > .state-part > h3 { grid-column: 1; margin: 0; padding-inline-end: 4mm; } .state-page #partners > .state-part > :not(h3) { grid-column: 2; margin: 0; }
+  .state-page .partner-lines > .partner-line { gap: 0; } .state-page .partner-lines > .partner-line + .partner-line { margin-top: var(--gap-b); } .state-page .partner-line > .partner-name { break-after: avoid; } .state-page .partner-line > .partner-name:not(:first-child) { margin-top: var(--gap-b); } .state-page .partner-line > p { break-inside: avoid; } .state-page .partner-line > p:not(.partner-name) + p:not(.partner-name) { margin-top: var(--gap-a); }
+  .state-page :is(#partners > .state-part, .fund-record-group) > h3 { break-after: auto; } /* beside its text: "avoid" would tie the whole grid row together */
+  .state-page #outputs .development-list { grid-template-columns: var(--rail) minmax(0, 1fr); gap: var(--gap-b) 0; }
+  .state-page .setup-steps > li { grid-template-columns: var(--sp-5) calc(var(--rail) - var(--sp-5)) minmax(0, 1fr); padding-bottom: var(--gap-b); break-inside: avoid; }
+  .state-page .setup-steps > li > .step-body { display: contents; } .state-page .step-body > .development-label { grid-column: 2; margin-inline-end: var(--sp-3); padding-top: .15em; white-space: normal; } .state-page .step-body > :not(.development-label) { grid-column: 3; display: block; }
+  /* The table of functions is a list on the sheet: a function's name in the rail, then each column's cell after its name (data-label), so a full cell takes the width that empty ones would hold. */
+  .state-page .who-box > .who-table, .state-page .who-box > .who-table > tbody { display: block; } .who-box > .who-table > thead { display: none; }
+  /* A function is a table of its own whose head is its name: where it breaks, between two entries, the next sheet repeats the name; the head's last line takes its height back, so the name stands beside the first entry. In the table of functions a row stays whole where a sheet holds it; an institute's function, with its evidence, may break. */
+  .state-page .work-row, .who-box > .who-table > tbody > tr:not(.who-lane) { display: table; table-layout: fixed; box-sizing: border-box; width: 100%; height: 13mm; padding: 0; border-top: var(--rule) solid var(--line); break-inside: avoid; }
+  .state-page .work-row > .work-head, .who-box > .who-table > tbody > tr:not(.who-lane) > th { display: table-header-group; break-inside: avoid; } .state-page .work-row > .work-head > *, .who-box > .who-table > tbody > tr:not(.who-lane) > th > * { display: block; width: calc(var(--rail) - 4mm); } .state-page .work-row > .work-head > :first-child, .who-box > .who-table > tbody > tr:not(.who-lane) > th > :first-child { margin-top: var(--row-top, var(--gap-b)); } .state-page .work-row > .work-head > :last-child, .who-box > .who-table > tbody > tr:not(.who-lane) > th > :last-child { margin-bottom: -100mm; }
+  .state-page .work-row { height: 22mm; break-inside: auto; } .state-page .work-row:not(:has(.ev-line ~ .work-more > .ev-line:nth-of-type(5))) { break-inside: avoid; } /* whole up to five entries: the name and dates beside a shorter piece would be cut */ .state-page .work-row > .work-body { margin-inline-start: var(--rail); padding: var(--row-top, var(--gap-b)) 0 var(--gap-b); } .state-page .work-row > .work-body, .who-box > .who-table > tbody > tr > td[data-label] { box-decoration-break: clone; } /* the padding too, so a repeated name and its next entry share a line */
+  .who-box > .who-table > tbody > .who-lane { display: block; margin-top: var(--gap-c); padding: 0; border-top: 0; break-after: avoid; } .who-box > .who-table > tbody > .who-lane + tr { --row-top: var(--gap-a); border-top: 0; } .who-box > .who-table > tbody > .who-lane > td { display: none; }
+  .who-box > .who-table > tbody > tr > :is(th, td) { display: block; border: 0; padding: 0; width: auto; background: none; }
+  .who-box > .who-table > tbody > .who-lane > th { font: var(--type-label); }
+  .who-box > .who-table > tbody > tr > td[data-label] { position: relative; margin-inline-start: var(--rail); padding: var(--row-top, var(--gap-b)) 0 0 var(--cell); break-inside: auto; } .who-box > .who-table > tbody > tr > td[data-label]:not(:empty, .who-institute:not(:has(.fn-own-note))) ~ td[data-label] { padding-top: var(--gap-b); } .who-box > .who-table > tbody > tr > td[data-label]:nth-last-child(2) { padding-bottom: var(--gap-b); } /* the last cell, the comparison, stands at a glance on page 1 */
+  .who-box > .who-table > tbody > tr > td[data-label]:empty { display: none; }
+  .who-box > .who-table td[data-label]::before { content: attr(data-label); position: absolute; inset-inline-start: 0; width: calc(var(--cell) - 2mm); font: var(--type-meta); padding-top: .15em; color: var(--muted); }
+  .state-page .who-said { font: var(--type-body); color: var(--ink); } .state-page .who-tag { border: 0; padding: 0; }
+  .who-label, .who-box > .who-table > tbody > tr > .who-institute { break-after: avoid; } .who-body { break-inside: avoid; } :is(.who-body, .who-bodies) + :is(.who-body, .who-bodies, .who-cell) { margin-top: var(--gap-b); }
+  .setup-table thead :first-child:is(td) { width: var(--rail); } .setup-table tr { break-inside: avoid; } .state-part > p:has(+ .setup-table) { break-inside: avoid; break-after: avoid; } .setup-table tbody > tr:first-child { break-after: avoid; } .setup-table tbody > tr > * { padding-block: var(--gap-a); }
+  .state-page .work-head .sep-gap, .state-page .work-head .meta-item::after { display: none; } .state-page .work-head .meta-item { display: block; }
+  .state-page .ev-line { display: grid; grid-template-columns: var(--cell) minmax(0, 1fr); gap: 0; break-inside: avoid; } .state-page .ev-line > .ev-val { grid-column: 2; } .state-page .ev-line > .ev-key { padding-top: .15em; }
+  .state-page .work-body > :is(.fn-access, .fn-own-note) { margin-inline-start: var(--cell); }
+  .state-page .member-names:has(+ .member-details) { display: none; } .state-page .member-list > li { margin: 0; } .state-page .state-key details > :not(summary) { margin-block: var(--gap-a) 0; } /* the members' list names them again, with what they are */
+  .state-page .work-row .work-body > * + *, .state-page details.work-more > .ev-line { margin-top: var(--gap-b); }
+  /* A fold's name on paper is a label: before its text, or on a line over its list. */
+  .state-page details:is(.more, .quote) { margin-block: 0; } .state-page details > summary { font: var(--type-meta); color: var(--muted); min-height: 0; padding: 0; margin: 0; }
+  .state-page details.work-more > summary, .state-page .state-key details:is(.partner-how, .member-details) > summary { display: none; } /* its entries follow the first one; the row's name says what the head's are */
+  .state-page details:is(.quote, .source-statement, .record-note, .who-checked) > summary { break-after: auto; } /* beside its text: "avoid" would tie the whole row together */
+  .state-page details:is(.quote, .source-statement, .record-note) { display: grid; gap: 0; grid-template-columns: 11mm minmax(0, 1fr); margin-top: var(--gap-a); } .state-page details:is(.source-statement, .record-note) { grid-template-columns: var(--cell) minmax(0, 1fr); }
+  .state-page details:is(.source-statement, .record-note) > :not(summary) { margin: 0; font: var(--type-meta); color: var(--ink); } .state-page .fund-record-group .toggle-row { display: block; } .state-page .toggle-row:not(:has(> :not(.source-statement))) { display: none; }
+  .state-page details.quote .quote-body { margin: 0; font: var(--type-meta); } .state-page .quote-excerpt > .quotation { border: 0; padding: 0; } .state-page .quote-excerpt > .quotation > .quote-text { font: var(--type-meta); } .state-page .quote-source { margin-top: 0; }
+  .state-page details.who-checked { margin-top: var(--gap-a); } .state-page details.who-checked > :is(summary, p) { display: inline; font: var(--type-meta); color: var(--muted); } .state-page details.who-checked > summary { margin-inline-end: .5em; font-weight: var(--weight-emphasis); }
+  /* Resources: a record's group in the rail. */
+  .state-page .fund-record-group { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); } .state-page .fund-record-group > h3 { grid-column: 1; margin: 0; } .state-page .fund-record-group > :not(h3) { grid-column: 2; } .state-page .fund-detail-body { display: block; } .state-page .fund-detail-body .fund-record-group.fund-record-group > *, .state-page .fund-detail-body .fund-record-group .funding-record > * { margin-block: 0; } .state-page .fund-detail-body .fund-record-group.fund-record-group > :not(h3) ~ * { margin-top: var(--gap-b); }
+  .state-page .fund-detail-body .fund-record-group .funding-record > :is(.fund-budget-summary, .toggle-row, details) { margin-top: var(--gap-a); } .state-page .fund-detail-body .fund-record-group .toggle-row > details.more { margin: 0; } .state-page .fund-detail-body > .fund-record-group ~ .fund-record-group { margin-top: var(--gap-c); }
+  .state-page .fund-detail-body > .fund-earlier { margin-top: var(--gap-c); } .state-page .fund-detail-body .fund-earlier > summary { margin: 0 0 var(--gap-a); } .state-page .fund-detail-body > .staffing-note { margin: var(--gap-c) 0 0; } .state-page .funding-record { break-inside: avoid; }
+  /* Sources: small, in two columns, every number hanging. Nothing inside an entry is positioned: Chromium does not balance the columns on the list's last page around a positioned part. */
+  .state-page .state-sources { font-size: 7.5pt; line-height: 1.25; }
+  .state-page .state-sources > h3 { margin: var(--gap-b) 0 var(--gap-a); } .state-page .state-sources > .how { margin-bottom: var(--gap-b); font: var(--type-meta); }
+  .state-page .state-sources :is(.original, .reread), .state-page .state-sources > details { display: none; } /* what only the web page needs: original titles, reading dates, sources that no statement cites */
+  .state-page .state-sources ol { display: block; columns: 2; column-gap: 7mm; list-style: none; margin: 0; padding: 0; }
+  .state-page .state-sources li { padding-inline-start: 6.5mm; margin: 0 0 .9mm; max-width: none; break-inside: avoid; } .state-page .state-sources :is(li, li *), .state-page .state-sources li *::before, .state-page .state-sources li *::after { position: static; } .state-page .state-sources li::before { content: counter(list-item) "."; display: inline-block; width: 5mm; margin-inline: -6.5mm 1.5mm; text-align: end; }
+  /* Made for the sheet by printedState: the functions at a glance, the line that ends the first part, and the sources by statement. */
+  .state-page .print-overview table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.3; }
+  .state-page .print-overview :is(th, td) { text-align: start; vertical-align: baseline; font-weight: 400; padding: var(--gap-a) 3mm var(--gap-a) 0; border-bottom: var(--rule) solid var(--line); } .state-page .print-overview th:first-child { width: var(--rail); }
+  .state-page .print-overview thead th { font: var(--type-meta); color: var(--muted); border-color: var(--ink); padding-top: 0; vertical-align: bottom; } .state-page .print-overview .who-lane th { font-weight: 600; padding-top: var(--gap-c); border-bottom: 0; }
+  .state-page .print-overview thead .who-institute { width: 21mm; } .state-page .print-overview thead .who-office { width: 20mm; } .state-page .print-overview thead .who-peer { width: 16mm; } .state-page .print-overview :is(.who-institute, td) { background: none; } .state-page .print-overview tr { break-inside: avoid; }
+  .state-page .print-body { margin-inline-end: 1.8mm; } .state-page .print-body + .who-word { white-space: nowrap; } .state-page .print-overview .fn-mark { margin-inline-end: 1mm; } .state-page .print-overview .who-word { font-weight: 400; color: var(--muted); } .state-page .print-overview .who-peer { color: var(--muted); }
+  .state-page .print-overview th[scope="row"] { font: inherit; white-space: nowrap; } .state-page .print-overview :is(tbody, .print-notes) { break-inside: avoid; } /* where the key facts are long, whole groups go to the next page */ .state-page .state-part > p { max-width: none; } .state-page .print-notes p { margin: var(--gap-b) 0 0; font-size: 7.5pt; line-height: 1.35; max-width: none; }
+  .state-page .masthead > .panel > .measure::before { content: var(--print-document); font: 400 11pt/1.3 var(--head); margin-bottom: var(--gap-a); }
+  .state-page .state-status > *, .state-page .state-head:has(.state-key) > .status-note, .state-page #why > h2 { display: none; } .state-page .state-status::before { content: attr(data-print); } .state-page .state-status[data-print-confidence]::after { content: attr(data-print-confidence); font: var(--type-meta); color: var(--muted); margin-inline-start: 3mm; } .state-page .state-section#why { margin-top: var(--gap-b); } /* the title block is three lines: the document, the state, its status; the timeline carries what qualifies the status (owner, 30 Dec 2026) */
+  .state-page .who-pending a[href="#ai-act-authorities"]::after { content: ", named under AI Act authorities"; }
+  .state-page .who-sub { margin: 0 0 var(--gap-b); } .state-page #coverage :is(.who-sub, .who-opening) { break-after: avoid; } .state-page #coverage .who-opening { break-inside: avoid; } .state-page #coverage .who-opening + .who-opening { break-after: auto; } /* one opening paragraph goes with the first function, not alone at the foot of a page; two may stand there */
+  :root[data-print="statements"] :is(#cite-section, footer) { display: none; } .state-page .print-end { margin-top: var(--gap-d); break-before: avoid; break-inside: avoid; } .state-page .print-end p { font: 400 6.5pt/1.35 var(--body); color: var(--muted); margin: 0 0 var(--gap-b); padding: 0; border: 0; } /* they end the list instead */
+  .state-page .state-part > .fund-detail-body + .fund-detail-body { margin-top: var(--gap-c); } .state-page .fund-earlier > summary { font-weight: 600; color: var(--ink); }
+  .state-page:has(#who-table) #sources { break-before: page; margin-top: 0; }
+  :root[data-print="statements"] :is(.cites, .state-sources > :not(.print-sources)) { display: none; }
+  .state-page .print-sources { columns: 2; column-gap: 6mm; font-size: 7.2pt; line-height: 1.27; }
+  .state-page .print-sources *, .state-page .print-sources *::before, .state-page .print-sources *::after { position: static; } .state-page .print-sources .source-mark::before { position: relative; } .state-page .print-sources :is(h3, h4, p) { margin: 0; max-width: none; } .state-page .print-sources h3 { font: 600 10pt/1.25 var(--head); margin: var(--gap-d) 0 var(--gap-a); } .state-page .print-sources h3:first-child { margin-top: 0; } .state-page .print-sources h4 { font: 600 7.5pt/1.3 var(--head); margin: var(--gap-c) 0 var(--gap-a); } .state-page .print-sources h3 + h4 { margin-top: 0; }
+  .state-page .print-sources p { margin-bottom: var(--gap-b); color: var(--muted); break-inside: avoid; } .state-page .print-sources p > b { font-weight: 600; color: var(--ink); } .state-page .print-source:not(:last-child)::after { content: ";"; }
+  /* Three levels: the answer, the findings, and what supports them. A link is plain text on the sheet and still leads on in the PDF; */
+  .state-page .state-name { font-size: 30pt; } .state-page .state-status { font-size: 13pt; } .state-page .state-checkline { margin-top: 1mm; }
+  .state-page .print-gone { display: none; } .state-page .state-head > :is(.print-opening, .status-note) { margin-top: var(--gap-b); max-width: none; color: var(--ink); } .state-page .print-opening + .state-key { margin-top: var(--gap-c); } .state-page :is(.state-why > :is(.why-none, .why-fallback), .print-opening, .state-head > .status-note) { font-size: 11pt; line-height: 1.4; }
+  .state-page a { text-decoration: none; }
+  .state-page .who-table a.ext, .state-page .partner-name { font-weight: var(--weight-emphasis); }
 }
 """
 
@@ -320,15 +416,16 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     name = html.escape(record["name"])
     doi = "https://doi.org/" + dataset["doi"] if dataset.get("doi") else ""
     page_url = PUBLIC_URL + path
+    pdf = f'<a href="{posixpath.basename(state_pdf(record_id))}" download="{record_id}.pdf">Download as PDF</a>'
     cite = (
         f'<p class="cite running-text" id="cite">{html.escape(dataset["publisher"])} ({dataset["as_of"][:4]}). {name}. In: {html.escape(site_name)}, '
         f'version {html.escape(dataset["version"])}, data as of {html.escape(as_of)}. <a class="url" href="{html.escape(page_url, quote=True)}">{html.escape(page_url)}</a>'
         + (f'. <a class="url" href="{html.escape(doi, quote=True)}">{outside_text(doi)}</a>' if doi else "") + '</p>'
         # The citation names the version only; a development build also names its build, on its own line.
         + (f'<p class="small running-text build-line">{html.escape(version_line(dataset))}</p>' if build_stamp(dataset["version"]) else "")
-        + '<p class="state-actions">'
+        + '<p class="state-actions">' + pdf
         # data-command: the palette's row for the link (PALETTE_COMMANDS in site/index.html)
-        f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json" data-command="record-json">Download this record (JSON)</a>'
+        + f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json" data-command="record-json">Download this record (JSON)</a>'
         f'<a href="{html.escape(rendered["correctionHref"], quote=True)}" data-command="correction">{outside_text("Suggest a correction")}</a>'
         f'<a href="{DEPTH}index.html" data-command="back">{MAIN_PAGE}</a><a href="{DEPTH}index.html#functions">{COMPARE}</a>'
         f'<a href="{DEPTH}{STATES_TABLE}">{ALL_STATES}</a>'  # the list of every state is one step away from each page (hub, 17 Dec 2026)
@@ -337,24 +434,31 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     # A link from one part of the record to another (the check line to "How we checked") stays on the page.
     page_ids = frozenset(tag["id"] for part in [rendered["head"], *(section["html"] for section in rendered["sections"])]
                          for tag in BeautifulSoup(part, "html.parser").find_all(id=True))
+    # The PDF stands in the head too (30 Dec 2026): it ends the check line, or takes a line of its own under an institute's facts.
+    head, checked = re.subn(r'(<p class="small state-checkline">.*?)(?=</p>)', lambda line: f"{line[1]} \u00b7 {pdf}", fix_depth(rendered["head"], page_ids), count=1, flags=re.S)
+    if not checked:
+        head = head.removesuffix("</div>") + f'<p class="small state-pdf">{pdf}</p></div>'
     sections = [dict(section, html=fix_depth(section["html"], page_ids)) for section in rendered["sections"]] + [{"id": "cite-section", "nav": "Cite", "title": "Cite", "html": cite}]
     share = share_tags(title, path, image_alt_text(published, page_heading(site_source) or METHOD_TITLE))
     return page_frame(
         site_source, title=title, description=description, share=share, path=path, style_url=style_url,
         links=f'<link rel="alternate" type="application/json" href="{html.escape(api, quote=True)}" title="This record (JSON)">',
-        heading=f'{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}', head=fix_depth(rendered["head"], page_ids),
+        print_name=f"{PRINT_DOCUMENT}: {record['name']} \u00b7 {dataset['publisher']} \u00b7 {as_of}", print_version=f"{site_name}, v{version_line(dataset).removesuffix('.')[1:]}",
+        heading=f'{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}', head=head,
         main=section_row(record["name"], sections) + "".join(section_html(section) for section in sections),
         topbar=topbar, footer=footer, script_url=script_url, palette_url=palette_url)
 
 
 def page_frame(site_source: str, *, title: str, description: str, share: str, path: str, style_url: str, links: str, heading: str, head: str,
-               main: str, topbar: str, footer: str, script_url: str, palette_url: str) -> str:
+               main: str, topbar: str, footer: str, script_url: str, palette_url: str, print_name: str, print_version: str) -> str:
     """The frame every page in the state folder has: the main page's head, bar and footer around a name and its parts.
-    description, links, heading, head and main arrive as HTML."""
+    description, links, heading, head and main arrive as HTML. print_name: the line at the foot of every printed sheet;
+    print_version: the line beside the wordmark on the first (the print section in site/index.html)."""
+    printed = "; ".join(f"--print-{key}: '" + re.sub(r"(['\\])", r"\\\1", text) + "'" for key, text in (("name", print_name), ("version", print_version), ("document", PRINT_DOCUMENT)))
     theme = re.search(r'<script id="theme-boot">.*?</script>', site_source, re.S)
     fonts = re.findall(r'<link rel="preload"[^>]+as="font"[^>]*>', site_source)
     return (
-        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        f'<!doctype html><html lang="en" style="{html.escape(printed, quote=True)}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{html.escape(title)}</title>'
         f'<meta name="description" content="{description}">'

@@ -43,7 +43,7 @@ from urllib.parse import quote as url_quote, unquote, urljoin, urlsplit
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, is_state_page, state_index, state_page, state_pages_listed  # noqa: E402
+from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, is_state_page, state_index, state_page, state_pages_listed, state_pdf  # noqa: E402
 from browser_lock import browser_slot, lock_path  # noqa: E402
 from host_checks import INSTALL_CHROME, chrome_problem as missing_chrome, default_jobs as host_default_jobs, jobs_problem, memory_gib, playwright_version  # noqa: E402
 from display import GENERIC_FIELDS, money, page_data, record_sources as entry_sources, state_page_lists  # noqa: E402
@@ -6168,7 +6168,8 @@ PRINT_JS = """() => {
     }
     const s = getComputedStyle(e);
     if (/sticky|fixed/.test(s.position)) say('a head that sticks', e);
-    if ([...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) { const l = light(read(s.color).slice(0, 3)); if (1.05 / (l + .05) < 4.5) say('text too pale on white', e); }
+    // The owner exempted AE's wordmark as a logo on 30 Nov 2026, and it keeps its orange on paper: exempt here as in check_text_contrast.
+    if (!e.closest('.wordmark') && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) { const l = light(read(s.color).slice(0, 3)); if (1.05 / (l + .05) < 4.5) say('text too pale on white', e); }
     if (e.matches('input, select, textarea, nav, .btn, .cite-group, .list-more, [aria-pressed], .section-dl')) say('a control', e);
     if (e.matches('.info') && !getComputedStyle(e, '::after').content.includes((e.dataset.tip || '?').slice(0, 20))) say('an (i) without its text', e);
     if (e.matches('details:not([open])')) say('a closed fold', e);
@@ -6180,13 +6181,34 @@ PRINT_JS = """() => {
 }"""
 
 
+# The printed source list, after beforeprint. Paper has no citation numbers, so the words alone must say which source is meant.
+PRINT_SOURCES_JS = """() => {
+  const list = document.querySelector('.print-sources'); if (!list) return [];
+  const plain = n => n.textContent.replace(/\\u2060/g, '').replace(' (AI Act)', '').replace(/\\s+/g, ' ').trim(), errors = [], owner = new Map();
+  const titles = new Map([...document.querySelectorAll('#sources li[data-source-id]')].map(li => [li.dataset.sourceId, plain(li.querySelector('.source-title'))]));
+  let section = '', full = new Set(), named = new Set();
+  const close = () => { for (const id of named) if (!full.has(id)) errors.push(`${section}: ${id} never stands in full`); full = new Set(); named = new Set(); };
+  for (const n of list.querySelectorAll('h3, .print-source')) {
+    if (n.matches('h3')) { close(); section = plain(n); continue; }
+    const id = n.dataset.source, words = plain(n);
+    if (!titles.has(id)) { errors.push(`${section}: "${words}" names no source of the page`); continue; }
+    named.add(id); if (words.startsWith(titles.get(id)) && n.querySelector('a[href]')) full.add(id);
+    if (owner.has(words) && owner.get(words) !== id) errors.push(`${section}: "${words}" stands for ${owner.get(words)} and ${id}`);
+    owner.set(words, id);
+  }
+  close();
+  if (!owner.size && document.querySelector('main a.cn')) errors.push('the printed source list names no source');
+  return errors;
+}"""
+
+
 def check_print(browser, base_url: str) -> list[str]:
     """Principle Print: one policy on both page kinds, from closed folds and from either theme. A fill left in print is a mark that
     prints whether or not the reader prints backgrounds, so both settings give the same page."""
     errors: list[str] = []
     for theme in ("light", "dark"):
         for path in ("", state_page("DE"), state_page("NL")):
-            page = browser.new_page(viewport={"width": 703, "height": 1000})  # A4 with 12 mm margins
+            page = browser.new_page(viewport={"width": 665, "height": 990})  # A4 inside the margins of the @page rule
             try:
                 if path:
                     page.goto(urljoin(base_url, path), wait_until="load")
@@ -6200,6 +6222,7 @@ def check_print(browser, base_url: str) -> list[str]:
                 layout_settled(page)
                 where = f"print {theme} {path or 'main'}"
                 errors += [f"{where}: {fault}" for fault in page.evaluate(PRINT_JS)[:8]]
+                errors += [f"{where}: {fault}" for fault in page.evaluate(PRINT_SOURCES_JS)[:8]]
                 page.emulate_media(media="screen")
                 page.evaluate("() => window.dispatchEvent(new Event('afterprint'))")
                 layout_settled(page)
@@ -16828,7 +16851,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if len(icons) != 1 or target(icons[0].get("href")) != dist / "favicon.svg" or not (dist / "favicon.svg").is_file():
             problem("expected one favicon link resolving to favicon.svg")
         api = f"{api_root(data)}/jurisdictions/{record['id']}.json"
-        for selector in ('link[rel="alternate"][type="application/json"]', 'main .state-actions > a[download]'):
+        for selector in ('link[rel="alternate"][type="application/json"]', 'main .state-actions > a[download$=".json"]'):
             nodes = soup.select(selector)
             if len(nodes) != 1 or target(nodes[0].get("href")) != dist / api or not (dist / api).is_file():
                 problem(f"{selector} must appear once and resolve to {api}")
@@ -16920,13 +16943,13 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if len(soup.find_all(id=f"c-{code}")) != 1:
             problem(f"expected one #c-{code} record")
         links = soup.select("main .state-actions > a")
-        if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", "Main page", "Compare the institutes", "All states", "Full method"]:
-            problem("link line must contain download, Suggest a correction, Main page, Compare the institutes, All states, Full method in order")
-        elif target(links[4].get("href")) != dist / "index.html" or urlsplit(links[4].get("href")).fragment != "world":
+        if [a.get_text(strip=True) for a in links] != ["Download as PDF", "Download this record (JSON)", "Suggest a correction", "Main page", "Compare the institutes", "All states", "Full method"]:
+            problem("link line must contain both downloads, Suggest a correction, Main page, Compare the institutes, All states, Full method in order")
+        elif target(links[5].get("href")) != dist / "index.html" or urlsplit(links[5].get("href")).fragment != "world":
             problem("the All states link must lead to the table of all states")
         else:
-            if not links[0].has_attr("download") or target(links[-1].get("href")) != dist / "method.html":
-                problem("link line must download the record and link to the full method")
+            if not all(link.has_attr("download") for link in links[:2]) or target(links[0].get("href")) != dist / state_pdf(record["id"]) or target(links[-1].get("href")) != dist / "method.html":
+                problem("link line must download the page's PDF and the record and link to the full method")
         # The palette (owner, 14 Dec 2026): the tracker page's dialog, pointed at the site's root and at the palette file.
         dialog = soup.select_one("body > dialog#palette")
         if [link.get("data-command") for link in soup.select(".state-actions > a[data-command]")] != ["record-json", "correction", "back", "method"]:

@@ -26,7 +26,7 @@ def built_state(tmp_path):
     name = agent_files.state_page("GB")
     path = tmp_path / name
     path.parent.mkdir(parents=True)
-    for asset in ("favicon.svg", "method.html", "publications.html", "publications.xml", "feed.xml", "api/v2/jurisdictions/GB.json", "assets/style.css"):
+    for asset in ("favicon.svg", "method.html", "publications.html", "publications.xml", "feed.xml", "api/v2/jurisdictions/GB.json", "assets/style.css", agent_files.state_pdf("GB")):
         target = tmp_path / asset
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("fixture", encoding="utf-8")
@@ -67,7 +67,7 @@ def built_state(tmp_path):
       <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
       <section class="state-section" id="sources"><h2>Sources</h2><div class="state-sources"><div class="how" id="how"><p>How we checked</p><p class="running-text">Last full check: by 16 Oct 2026.</p></div></div></section>
       <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456"><span class="ext-tail">DOI</span></a></p>
-      <p class="state-actions"><a href="{api}" download data-command="record-json">Download this record (JSON)</a>
+      <p class="state-actions"><a href="gb.pdf" download="GB.pdf">Download as PDF</a><a href="{api}" download="GB.json" data-command="record-json">Download this record (JSON)</a>
       <a href="mailto:editor@example.org" data-command="correction">Suggest a correction</a>
       <a href="{back}" data-command="back">Main page</a><a href="{back}#functions">Compare the institutes</a>{'<a href="' + back + '#world">All states</a>' if listed else ''}<a href="{relative("method.html")}" data-command="method">Full method</a></p></section>
       </div></main><footer><div class="foot-id">{SAVED_WORDMARK}<div id="foot"><p>Code: MIT</p></div></div></footer>
