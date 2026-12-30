@@ -15858,7 +15858,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
     rows = table.select("tr[data-code]")
     country = record["name"]
     heads = {"institute": (institute or {}).get("short_name") or (institute or {}).get("name_en") or (institute or {}).get("name"), "office": "EU AI Office", "peer": "AISIs with this role",
-             "other": "Other national bodies" if institute else f"In {'the ' + country.removeprefix('The ') if re.search(IN_THE, country) else country}"}
+             "other": f"Other {'EU' if record['id'] == 'EU' else 'national'} bodies" if institute else f"In {'the ' + country.removeprefix('The ') if re.search(IN_THE, country) else country}"}
     if (drawn := [words(th) for th in table.select(":scope > thead th")]) != ["Function", *(heads[c] for c in columns)]:
         faults.append(f"the column heads read {drawn}")
     if len(soup.select("main #coverage .who-box button.who-toggle")) != 1:

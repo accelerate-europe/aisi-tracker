@@ -4226,9 +4226,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var m = R.m, cells = coverageCells(j), vocab = m.vocabularies.function || {}; if (!cells) return [];
     var cols = fnColumns(vocab), drawn = cols.columns.filter(function (code) { return cells[code]; }), eu = R.J.EU, office = j.eu_member && eu && eu.institute_id && R.I[eu.institute_id];
     var roles = office && fnRows(office, cols.codes), own = inst && fnRows(inst, cols.codes), peers = whoPeers(R, cols.codes, examples), name = inst && (inst.short_name || inst.name_en || inst.name);
-    var heads = (inst ? [{ key: "institute", label: name }] : []).concat([{ key: "other", label: inst ? "Other national bodies" : "In " + inState(j.name) }], office ? [{ key: "office", label: EU_ROLE.head, link: eu.page_path }] : [], [{ key: "peer", label: WHO.peer }]);
+    var kind = j.id === "EU" ? "EU" : "national"; // the EU's own bodies are not national ones
+    var heads = (inst ? [{ key: "institute", label: name }] : []).concat([{ key: "other", label: inst ? "Other " + kind + " bodies" : "In " + inState(j.name) }], office ? [{ key: "office", label: EU_ROLE.head, link: eu.page_path }] : [], [{ key: "peer", label: WHO.peer }]);
     function elsewhere(code) { return !fnCoded(own[code].value) && (cells[code].bodies.length || roles && fnCoded(roles[code].value)); } // the institute has nothing, another column does
-    var out = [], named = (inst ? [name, "other national bodies"] : ["national bodies"]).concat(office ? ["the EU AI Office"] : []), sub = andJoin(named);
+    var out = [], named = (inst ? [name, "other " + kind + " bodies"] : ["national bodies"]).concat(office ? ["the EU AI Office"] : []), sub = andJoin(named);
     out.push(el("p", "who-sub", sub.charAt(0).toUpperCase() + sub.slice(1)));
     var opening = (j.eu_member ? eu : j).national_framework || []; opening = opening.filter(function (line) { return line.opening; });
     opening.forEach(function (line) { var open = el("p", "running-text who-opening", prose(line.text)); open.appendChild(cite(fieldCitations(line, ["date", "text"]))); out.push(open); });
