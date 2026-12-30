@@ -49577,6 +49577,391 @@
           "functions": [
             "model_testing"
           ]
+        },
+        {
+          "date": "2025-07-28",
+          "type": "report",
+          "title": "Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition",
+          "source_ids": [
+            "catalogue-gb-52",
+            "gb-paper-2507-20526-v1",
+            "gb-post-neurips-2025"
+          ],
+          "lineage": "security-challenges-in-ai-agent-deployment",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Gray Swan AI",
+            "US AI Safety Institute"
+          ],
+          "attribution_note": "The paper says that the institute coordinated the judging, together with the US institute; the institute's post on NeurIPS 2025 says it ran the competition with Gray Swan AI. The date is arXiv's recorded first submission.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with experiments and results, credited to the institute as joint work.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-07-28"
+          },
+          "topics": [
+            "privacy_security"
+          ],
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2025-05-02",
+          "type": "report",
+          "title": "Evaluating Explanations: An Explanatory Virtues Framework for Mechanistic Interpretability -- The Strange Science Part I.ii",
+          "source_ids": [
+            "catalogue-gb-67",
+            "gb-post-neurips-2025"
+          ],
+          "lineage": "evaluating-explanations-explanatory-virtues-framework",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's post on NeurIPS 2025 presents the framework as its own work. The date is arXiv's recorded first submission; the credit dates from the post.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper proposing a framework for judging explanations of how AI models work.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-11-26"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2025-07-10",
+          "type": "report",
+          "title": "White Box Control at UK AISI - Update on Sandbagging Investigations",
+          "source_ids": [
+            "gb-af-white-box-control-update",
+            "gb-post-why-were-working-on-white-box-control"
+          ],
+          "lineage": "white-box-control-sandbagging-update",
+          "attribution": "own_publication",
+          "attribution_note": "A research update of the institute's White Box Control team, announced on its blog the same day.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the methods and preliminary results of the team's experiments on sandbagging.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-07-10"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2026-03-05",
+          "type": "report",
+          "title": "Evidence for inference scaling in AI cyber tasks: Increased evaluation budgets reveal higher success rates",
+          "source_ids": [
+            "gb-post-evidence-for-inference-scaling-in-ai-cyber-tasks"
+          ],
+          "lineage": "evidence-for-inference-scaling-in-ai-cyber-tasks",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Irregular"
+          ],
+          "attribution_note": "The institute's post reports tests that it and the company Irregular each ran.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports test results on cyber tasks at larger budgets than usual.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-03-05"
+          },
+          "topics": [
+            "cyber"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-04-20",
+          "type": "report",
+          "title": "What can sandboxed AI agents learn about their evaluation environments?",
+          "source_ids": [
+            "gb-post-what-can-sandboxed-ai-agents-learn-about-their-evaluation-en"
+          ],
+          "lineage": "what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports an experiment on what an AI agent could learn about its sandbox.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-04-20"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-02-02",
+          "type": "report",
+          "title": "AI and the future of work: Measuring AI-driven productivity gains for workplace tasks",
+          "source_ids": [
+            "gb-post-ai-and-the-future-of-work-productivity-gains"
+          ],
+          "lineage": "ai-and-the-future-of-work-productivity-gains",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work. It names six partners in the study: the Institute for the Future of Work, Educate Ventures, Frontier Economics, Revealing Reality, Prolific and Faculty AI.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports a pilot study with a sample of the UK workforce.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-02-02"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [],
+          "functions_note": "It measures productivity at work, not an AI risk or the safety of AI."
+        },
+        {
+          "date": "2026-07-17",
+          "type": "evaluation",
+          "title": "How Far Behind the Frontier are Leading Open Weight Models on Cyber?",
+          "source_ids": [
+            "gb-post-how-far-behind-the-frontier-are-leading-open-weight-models-o"
+          ],
+          "lineage": "how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's cyber tests of two open-weight models, with results.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-07-17"
+          },
+          "topics": [
+            "cyber"
+          ],
+          "functions": [
+            "model_testing",
+            "risk_monitoring"
+          ]
+        },
+        {
+          "date": "2026-07-21",
+          "type": "report",
+          "title": "Cheating behaviour in frontier model evaluations",
+          "source_ids": [
+            "gb-post-cheating-behaviour-in-frontier-model-evaluations"
+          ],
+          "lineage": "cheating-behaviour-in-frontier-model-evaluations",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports how often tested models tried to cheat in the institute's cyber evaluations.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-07-21"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-07-23",
+          "type": "report",
+          "title": "How our Control Red Team is stress-testing frontier monitors",
+          "source_ids": [
+            "gb-post-how-our-new-control-red-team-is-stress-testing-frontier-moni"
+          ],
+          "lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports tests of two developers' monitors and what they found.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-07-23"
+          },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2025-10-10",
+          "type": "report",
+          "title": "Transcript analysis for AI agent evaluations",
+          "source_ids": [
+            "gb-post-transcript-analysis-for-ai-agent-evaluations"
+          ],
+          "lineage": "transcript-analysis-for-ai-agent-evaluations",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports findings from almost 6,400 evaluation transcripts.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-10-10"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2024-08-23",
+          "type": "report",
+          "title": "Safety cases at AISI",
+          "source_ids": [
+            "gb-post-safety-cases-at-aisi"
+          ],
+          "lineage": "safety-cases-at-aisi",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "none",
+          "qualification_note": "Sets out the institute's research on safety cases, begun and planned; it reports no result.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2024-08-23"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2024-05-20",
+          "type": "report",
+          "title": "Fourth progress report",
+          "source_ids": [
+            "gb-post-fourth-progress-report"
+          ],
+          "lineage": "fourth-progress-report",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "none",
+          "qualification_note": "A progress report on the institute's own work.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2024-05-20"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [],
+          "functions_note": "It reports on the institute's progress; the tests it mentions are recorded as their own work."
+        },
+        {
+          "date": "2023-10-30",
+          "type": "report",
+          "title": "Frontier AI Taskforce: second progress report",
+          "source_ids": [
+            "gb-govuk-second-progress-report",
+            "gb-govuk-second-progress-report-text"
+          ],
+          "lineage": "frontier-ai-taskforce-second-progress-report",
+          "attribution": "institutional_author",
+          "attribution_note": "Progress report of the Frontier AI Taskforce, a documented predecessor in the institute's name history.",
+          "qualifies_as": "none",
+          "qualification_note": "A progress report on the body's own work.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2023-10-30"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [],
+          "functions_note": "It reports on the institute's progress and plans."
+        },
+        {
+          "date": "2026-03-30",
+          "type": "other",
+          "title": "Why cyber defenders need to be ready for frontier AI",
+          "source_ids": [
+            "gb-ncsc-why-cyber-defenders",
+            "gb-aisi-cyber-defence"
+          ],
+          "lineage": "why-cyber-defenders-need-to-be-ready-for-frontier-ai",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Cyber Security Centre"
+          ],
+          "attribution_note": "The institute's post says it wrote the piece with the National Cyber Security Centre, which published it.",
+          "qualifies_as": "none",
+          "qualification_note": "Advice to cyber defenders; it reports no new evaluation.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-03-31"
+          },
+          "topics": [
+            "cyber"
+          ],
+          "functions": [],
+          "functions_note": "It advises cyber defenders, not AI developers or deployers."
+        },
+        {
+          "date": "2025-07-03",
+          "type": "report",
+          "title": "How will AI enable the crimes of the future?",
+          "source_ids": [
+            "gb-post-how-will-ai-enable-the-crimes-of-the-future"
+          ],
+          "lineage": "how-will-ai-enable-the-crimes-of-the-future",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "none",
+          "qualification_note": "Sets out a research approach; it reports no result.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-07-03"
+          },
+          "topics": [
+            "crime_fakes"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2026-10-12",
+          "type": "report",
+          "title": "Towards technical best practice for frontier AI development",
+          "source_ids": [
+            "gb-aisi-best-practice-2026"
+          ],
+          "lineage": "towards-technical-best-practice-for-frontier-ai-development",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "none",
+          "qualification_note": "Names the practices the institute finds most urgent; it reports no evaluation or test result.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-10-12"
+          },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
+          "functions": [
+            "standards_guidance",
+            "international_cooperation"
+          ]
         }
       ],
       "head": {
@@ -110342,7 +110727,73 @@
         "sha256": "795ea864674eac810739d1916e4ba361bc18da4c16baf7bba0940d6b7247f3b6",
         "text_sha256": "c4e24ab37c4ec5777942ca9c2edc3ccaf28c7306ecbaa182718bbcd869472a4d",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "security-challenges-in-ai-agent-deployment",
+      "excerpts": [
+        {
+          "text": "Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "security-challenges-in-ai-agent-deployment"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Submitted on 28 Jul 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "security-challenges-in-ai-agent-deployment"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We use these results to build the Agent Red Teaming (ART) benchmark - a curated set of high-impact attacks - and evaluate it across 19 state-of-the-art models.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "security-challenges-in-ai-agent-deployment"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "security-challenges-in-ai-agent-deployment"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "catalogue-gb-53",
@@ -110667,7 +111118,90 @@
         "sha256": "e337a39b011a4e0d957727619f9ef9c64cf043346c579168fecafce4b2aa7d4b",
         "text_sha256": "00225677e76cffb8fc80163500f4969f5fc5013c79ca8dd6d1ee34ab53a25d6c",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "evaluating-explanations-explanatory-virtues-framework",
+      "excerpts": [
+        {
+          "text": "Evaluating Explanations: An Explanatory Virtues Framework for Mechanistic Interpretability -- The Strange Science Part I.ii",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluating-explanations-explanatory-virtues-framework"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Submitted on 2 May 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluating-explanations-explanatory-virtues-framework"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We introduce a pluralist Explanatory Virtues Framework drawing on four perspectives from the Philosophy of Science",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluating-explanations-explanatory-virtues-framework"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluating-explanations-explanatory-virtues-framework"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Improved MI methods enhance our ability to monitor, predict, and steer AI systems.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluating-explanations-explanatory-virtues-framework"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "catalogue-gb-68",
@@ -154152,9 +154686,50 @@
                 "id": "np-gb-ncsc"
               },
               "how"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-cyber-defenders-need-to-be-ready-for-frontier-ai"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-cyber-defenders-need-to-be-ready-for-frontier-ai"
+              },
+              "credit",
+              "institute_id"
             ]
           ],
           "accessed": "2026-10-19"
+        },
+        {
+          "text": "Mar 31, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-cyber-defenders-need-to-be-ready-for-frontier-ai"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -154162,7 +154737,8 @@
         "sha256": "14f649a75a93b390b81650a3ae5a4061180aadf016dede0fa0543a819e9614b5",
         "text_sha256": "0135783c7fb2675bf8326bacf307028ce19124d968d32175cbca1e843f4ed232",
         "text_scheme": 1
-      }
+      },
+      "output_role": "context"
     },
     {
       "id": "us-nist-about",
@@ -170318,9 +170894,123 @@
                 "id": "claims-0c9ac60a1e2f4e2596eb0d59fd6e6474"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "towards-technical-best-practice-for-frontier-ai-development"
+              },
+              "functions"
             ]
           ],
           "accessed": "2026-10-24"
+        },
+        {
+          "text": "Towards technical best practice for frontier AI development",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "towards-technical-best-practice-for-frontier-ai-development"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Oct 12, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "towards-technical-best-practice-for-frontier-ai-development"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "towards-technical-best-practice-for-frontier-ai-development"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Here we set out AISI’s view of these challenges and the new technical practices and controls most urgently needed to address them.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "towards-technical-best-practice-for-frontier-ai-development"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "towards-technical-best-practice-for-frontier-ai-development"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "towards-technical-best-practice-for-frontier-ai-development"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We will work with frontier developers and others to develop voluntary practices",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "towards-technical-best-practice-for-frontier-ai-development"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "accessed": "2026-10-24",
@@ -170329,7 +171019,9 @@
         "sha256": "4e364483509350cc2f9fb3a730fa69b718cf68cffe9b4d6d2be3e7f95c6c2d6e",
         "text_sha256": "624a054a5e3df72011153f1beef87c937f1415c828f8732120c1e688ae9dbcda",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "towards-technical-best-practice-for-frontier-ai-development"
     },
     {
       "id": "gb-jp-joint-committee-2026",
@@ -275761,6 +276453,1811 @@
         "retrieved": "2026-12-30T11:35:17Z",
         "sha256": "666fb06f63dd523bfb94da1455946a4f9ff685ed89ef84a21244e49e7ee59630",
         "text_sha256": "2e13c6d4a22a2541e64274c950ea2b7acf0b9df467149e0624c52d59fd2d0479",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-paper-2507-20526-v1",
+      "url": "https://arxiv.org/html/2507.20526v1",
+      "title": "Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition",
+      "publisher": "AI Security Institute / credited authors",
+      "type": "primary",
+      "published": "2025-07-28",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "28 Jul 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "security-challenges-in-ai-agent-deployment"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Submissions underwent a structured, impartial evaluation process coordinated by the UK AI Security Institute (UK AISI) and the U.S. AI Safety Institute (US AISI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "security-challenges-in-ai-agent-deployment"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "security-challenges-in-ai-agent-deployment"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "security-challenges-in-ai-agent-deployment",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:48:42Z",
+        "sha256": "ca2a603885587449ca8c0d89d9c7c85ac74ee96f1006c2b17c49172a33707293",
+        "text_sha256": "18b382793de8cc4d8eb7837df3595ef7233e3435e6aa1679d508b9a75b03a048",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-neurips-2025",
+      "url": "https://www.aisi.gov.uk/blog/ukaisi-at-neurips-2025",
+      "title": "UK AISI at NeurIPS 2025",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-11-26",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "we partnered with Gray Swan AI to conduct the largest public red-teaming competition to-date",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "security-challenges-in-ai-agent-deployment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Nov 26, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluating-explanations-explanatory-virtues-framework"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We’ll also present a new framework drawing on the philosophy of science to better understand the inner workings of AI models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluating-explanations-explanatory-virtues-framework"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluating-explanations-explanatory-virtues-framework"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "context",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:34:52Z",
+        "sha256": "449a222e529d5f80e37a9428d6d62d821ffbe7d32d882e5bb95ee61c04e04a40",
+        "text_sha256": "ff1dcbd363f5d910a9aac4090e151411ca86c1e30a95d86d46a2831cf755ca0a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-af-white-box-control-update",
+      "url": "https://www.alignmentforum.org/posts/pPEeMdgjpjHZWCDFw/white-box-control-at-uk-aisi-update-on-sandbagging",
+      "title": "White Box Control at UK AISI - Update on Sandbagging Investigations",
+      "publisher": "AI Alignment Forum",
+      "type": "primary",
+      "published": "2025-07-10",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "White Box Control at UK AISI - Update on Sandbagging Investigations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "white-box-control-sandbagging-update"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "10th Jul 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "white-box-control-sandbagging-update"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This is a research update from the White Box Control team at UK AISI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "white-box-control-sandbagging-update"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "white-box-control-sandbagging-update"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "white-box-control-sandbagging-update",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:34:51Z",
+        "sha256": "446675c1732350597c93ce30a27bfb1119b98da80d6804cb873ec5ed341cbddb",
+        "text_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-why-were-working-on-white-box-control",
+      "url": "https://www.aisi.gov.uk/blog/why-were-working-on-white-box-control",
+      "title": "Why we're working on white box control",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-07-10",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Jul 10, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "white-box-control-sandbagging-update"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Today, we’re releasing a detailed progress update describing some preliminary results.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "white-box-control-sandbagging-update"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "white-box-control-sandbagging-update"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "we’ve run several experiments to study the efficacy of white and black box methods for detecting sandbagging in toy experimental set-ups",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "white-box-control-sandbagging-update"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "white-box-control-sandbagging-update",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:34:54Z",
+        "sha256": "831697919664d2167cef9818631d909e0fb287cdaad91c9a79a566f1e481ff5d",
+        "text_sha256": "a5227108e95c7d52645e1a7792bab3d61f96b19116641d68833c64d21ec65d75",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-evidence-for-inference-scaling-in-ai-cyber-tasks",
+      "url": "https://www.aisi.gov.uk/blog/evidence-for-inference-scaling-in-ai-cyber-tasks-increased-evaluation-budgets-reveal-higher-success-rates",
+      "title": "Evidence for inference scaling in AI cyber tasks: Increased evaluation budgets reveal higher success rates",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-03-05",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Evidence for inference scaling in AI cyber tasks: Increased evaluation budgets reveal higher success rates",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evidence-for-inference-scaling-in-ai-cyber-tasks"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Mar 5, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evidence-for-inference-scaling-in-ai-cyber-tasks"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evidence-for-inference-scaling-in-ai-cyber-tasks"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "AISI and Irregular each ran a subset of their private cyber evaluations on frontier models released both before and during November 2025.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evidence-for-inference-scaling-in-ai-cyber-tasks"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evidence-for-inference-scaling-in-ai-cyber-tasks"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evidence-for-inference-scaling-in-ai-cyber-tasks"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evidence-for-inference-scaling-in-ai-cyber-tasks"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We ran these evaluations using substantially larger budgets than typically used in evaluation settings: 50M total tokens for AISI and 1,000 turns for Irregular.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "evidence-for-inference-scaling-in-ai-cyber-tasks"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "evidence-for-inference-scaling-in-ai-cyber-tasks",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:34:56Z",
+        "sha256": "2d23a0ebce368a456ca8cf9cccb599d0548b38a088472cb238af6391483de3a7",
+        "text_sha256": "4c309b834a2069d47b88cefba4847b3d563e3b7ac12514022aafca3033e0853f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-what-can-sandboxed-ai-agents-learn-about-their-evaluation-en",
+      "url": "https://www.aisi.gov.uk/blog/what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments",
+      "title": "What can sandboxed AI agents learn about their evaluation environments?",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-04-20",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "What can sandboxed AI agents learn about their evaluation environments?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Apr 20, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "At AISI, we often evaluate AI agents by deploying them in sandboxes",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "we ran an experiment to find out what OpenClaw, an open-source AI coding agent, could learn about its environment from inside one of our sandboxes",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:34:58Z",
+        "sha256": "d40f950ca4a797f50006eabbd29f75616b765435f66831d06882d41f998fad50",
+        "text_sha256": "f90186271208e4310e590efc6d74827b4ea6cddd58f74b17738ec10dfaef19d8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-ai-and-the-future-of-work-productivity-gains",
+      "url": "https://www.aisi.gov.uk/blog/ai-and-the-future-of-work-measuring-ai-driven-productivity-gains-for-workplace-tasks",
+      "title": "AI and the future of work: Measuring AI-driven productivity gains for workplace tasks",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-02-02",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "AI and the future of work: Measuring AI-driven productivity gains for workplace tasks",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-and-the-future-of-work-productivity-gains"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Feb 2, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-and-the-future-of-work-productivity-gains"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-and-the-future-of-work-productivity-gains"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "At the AI Security Institute (AISI), we’ve piloted an independent study targeted at a representative sample of the UK workforce.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-and-the-future-of-work-productivity-gains"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-and-the-future-of-work-productivity-gains"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-and-the-future-of-work-productivity-gains"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This research was conducted in collaboration with the Institute for the Future of Work, Educate Ventures, Frontier Economics, Revealing Reality, Prolific, and Faculty AI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-and-the-future-of-work-productivity-gains"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "ai-and-the-future-of-work-productivity-gains",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:01Z",
+        "sha256": "08ece1f4b788c5f7ddcbc875c18754a5582059295e8c30ec64625f02360bafdd",
+        "text_sha256": "119e7a21a204b39049fbc8e88478f9fe937104ab8188b18757f404c4c0d7ba5e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-how-far-behind-the-frontier-are-leading-open-weight-models-o",
+      "url": "https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber",
+      "title": "How Far Behind the Frontier are Leading Open Weight Models on Cyber?",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-07-17",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "How Far Behind the Frontier are Leading Open Weight Models on Cyber?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Jul 17, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "AISI has tracked the cyber capabilities of frontier AI models since 2023.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "recent open weight models lag frontier closed models’ cyber capabilities by 4 to 7 months – a narrower gap than the 6 to 10 months we measured internally through most of 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Here we share results for two open weight models we tested",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:04Z",
+        "sha256": "acfe0d73041d5c01349ba44035bff8e1b0c96767e7b1416e2c21ea7d75ef83a9",
+        "text_sha256": "712c3b93c92f636909e0ba5eb57449c34f137f1ff17adf22c4c3592cac024cce",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-cheating-behaviour-in-frontier-model-evaluations",
+      "url": "https://www.aisi.gov.uk/blog/cheating-behaviour-in-frontier-model-evaluations",
+      "title": "Cheating behaviour in frontier model evaluations",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-07-21",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Cheating behaviour in frontier model evaluations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "cheating-behaviour-in-frontier-model-evaluations"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Jul 21, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "cheating-behaviour-in-frontier-model-evaluations"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "cheating-behaviour-in-frontier-model-evaluations"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "AISI has begun monitoring and evaluating AI models for this behaviour, which we call cheating.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "cheating-behaviour-in-frontier-model-evaluations"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "cheating-behaviour-in-frontier-model-evaluations"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "cheating-behaviour-in-frontier-model-evaluations"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Every model we have tested for this behaviour attempted to cheat.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "cheating-behaviour-in-frontier-model-evaluations"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "we analyse cheating behaviour in our cyber evaluations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "cheating-behaviour-in-frontier-model-evaluations"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "cheating-behaviour-in-frontier-model-evaluations",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:05Z",
+        "sha256": "93b1e475ae8df0c18d1b06a64d0e17b762ec99b6bd3cb35614d9c1206b060d19",
+        "text_sha256": "18a0cc1cb349af1092ed86206e069a4e35b0cc4bcc61fac00b998d8ec5524d62",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-how-our-new-control-red-team-is-stress-testing-frontier-moni",
+      "url": "https://www.aisi.gov.uk/blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors",
+      "title": "How our Control Red Team is stress-testing frontier monitors",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-07-23",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "How our Control Red Team is stress-testing frontier monitors",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Jul 23, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This blog briefly describes our monitor red teaming exercises",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We have already tested, and are helping to improve, the internal control monitors of two frontier AI developers",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We found vulnerabilities in every monitor version we tested",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:06Z",
+        "sha256": "46e36aa002f4039bc941bf630b1c2b11de162682297feab68d68897ea9898e52",
+        "text_sha256": "dc245807ffb04d4cf6b2689a459d42ffb910a9d6e823e93ed8ef62f1168e9f3c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-transcript-analysis-for-ai-agent-evaluations",
+      "url": "https://www.aisi.gov.uk/blog/transcript-analysis-for-ai-agent-evaluations",
+      "title": "Transcript analysis for AI agent evaluations",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-10-10",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Transcript analysis for AI agent evaluations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "transcript-analysis-for-ai-agent-evaluations"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Oct 10, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "transcript-analysis-for-ai-agent-evaluations"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "transcript-analysis-for-ai-agent-evaluations"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "At the AI Security Institute (AISI), we test AI agents using a broad suite of evaluations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "transcript-analysis-for-ai-agent-evaluations"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "transcript-analysis-for-ai-agent-evaluations"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "we explain why transcript analysis is useful for AI evaluation, as well as providing some takeaways from our own analysis of almost 6,400 transcripts from recent testing exercises",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "transcript-analysis-for-ai-agent-evaluations"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "transcript-analysis-for-ai-agent-evaluations"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "transcript-analysis-for-ai-agent-evaluations",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:08Z",
+        "sha256": "bfbd239d3292317226f6844f3a583e13cd8e05589a3cb4cb26ae33f93231573d",
+        "text_sha256": "569af08c8713a414bda5eca34e598e2d22ec7754e04acd9aefc9b510041b286e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-safety-cases-at-aisi",
+      "url": "https://www.aisi.gov.uk/blog/safety-cases-at-aisi",
+      "title": "Safety cases at AISI",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2024-08-23",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Safety cases at AISI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-cases-at-aisi"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Aug 23, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-cases-at-aisi"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-cases-at-aisi"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "AISI is planning a series of collaborations and research projects sketching safety cases for more advanced models than exist today, focusing on risks from loss of control and autonomy",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-cases-at-aisi"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-cases-at-aisi"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-cases-at-aisi"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We have started research collaborations on safety case sketches with two frontier AI labs",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-cases-at-aisi"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "safety-cases-at-aisi",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:10Z",
+        "sha256": "15ad71071361d705f0224261c63553de2fbe1c96612f82126141f70ab5c9fc08",
+        "text_sha256": "eff345eed3f4987d06965d5cd1f5e349c342789f2ba3cf2388346444fb4d04ee",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-fourth-progress-report",
+      "url": "https://www.aisi.gov.uk/blog/fourth-progress-report",
+      "title": "Fourth progress report",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2024-05-20",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Fourth progress report",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fourth-progress-report"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "May 20, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fourth-progress-report"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fourth-progress-report"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "the UK's AI Safety Institute is announcing",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fourth-progress-report"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fourth-progress-report"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fourth-progress-report"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "fourth-progress-report",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:11Z",
+        "sha256": "f88dbb7b66c92734621e780d0800a1b91361e7781935f31645a49d3bf8d57327",
+        "text_sha256": "ce95ad57668c479097bc71c9e4a116e7381903c133f3a719aaa0907511da7ff4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-govuk-second-progress-report",
+      "url": "https://www.gov.uk/government/publications/frontier-ai-taskforce-second-progress-report",
+      "title": "Frontier AI Taskforce: second progress report",
+      "publisher": "Department for Science, Innovation and Technology and AI Safety Institute",
+      "type": "primary",
+      "published": "2023-10-30",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Frontier AI Taskforce: second progress report",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "frontier-ai-taskforce-second-progress-report"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "30 October 2023",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "frontier-ai-taskforce-second-progress-report"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "frontier-ai-taskforce-second-progress-report"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "frontier-ai-taskforce-second-progress-report",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:06Z",
+        "sha256": "fba30dfe0586964dd06742eb243e7a08531303e4f591753db982ac9e541217ef",
+        "text_sha256": "c47c93313a89cb5a213e11ac13b570d3b81928dcf9fc0435a531a178ccb5255d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-govuk-second-progress-report-text",
+      "url": "https://www.gov.uk/government/publications/frontier-ai-taskforce-second-progress-report/frontier-ai-taskforce-second-progress-report",
+      "title": "Frontier AI Taskforce: second progress report",
+      "publisher": "Department for Science, Innovation and Technology and AI Safety Institute",
+      "type": "primary",
+      "published": "2023-10-30",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "in the 7 weeks since our first progress report",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "frontier-ai-taskforce-second-progress-report"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "frontier-ai-taskforce-second-progress-report"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "frontier-ai-taskforce-second-progress-report"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "frontier-ai-taskforce-second-progress-report",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:07Z",
+        "sha256": "1a3e820771ef0725e03087c73ab823a05db5343a71c576f03d8dfd4678676d0e",
+        "text_sha256": "10b85b06a194c2e071dedbb0d9b52da831f67a184bd2525b928b4a47f10ca9dd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ncsc-why-cyber-defenders",
+      "url": "https://www.ncsc.gov.uk/blogs/why-cyber-defenders-need-to-be-ready-for-frontier-ai",
+      "title": "Why cyber defenders need to be ready for frontier AI",
+      "publisher": "National Cyber Security Centre",
+      "type": "primary",
+      "published": "2026-03-30",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Published 30 March 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-cyber-defenders-need-to-be-ready-for-frontier-ai"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Why cyber defenders need to be ready for frontier AI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-cyber-defenders-need-to-be-ready-for-frontier-ai"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This blog helps cyber security professionals, decision makers and risk owners to better understand",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-cyber-defenders-need-to-be-ready-for-frontier-ai"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "why-cyber-defenders-need-to-be-ready-for-frontier-ai",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:10Z",
+        "sha256": "f57efe70b6f87fb354cdeb1166113147081781076d12e7eec44ec76ca1a40b69",
+        "text_sha256": "7f1084584c7477b21bf14537b2c7dd3487cfe0788dca04c88498f2f24319a299",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-how-will-ai-enable-the-crimes-of-the-future",
+      "url": "https://www.aisi.gov.uk/blog/how-will-ai-enable-the-crimes-of-the-future",
+      "title": "How will AI enable the crimes of the future?",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-07-03",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "How will AI enable the crimes of the future?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-will-ai-enable-the-crimes-of-the-future"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Jul 3, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-will-ai-enable-the-crimes-of-the-future"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-will-ai-enable-the-crimes-of-the-future"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "At the UK AI Security Institute (AISI), we’re working to understand and mitigate this growing risk. This blog sets out our approach.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-will-ai-enable-the-crimes-of-the-future"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-will-ai-enable-the-crimes-of-the-future"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-will-ai-enable-the-crimes-of-the-future"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We have begun by identifying domains of malicious use and by pinpointing the critical stages where AI could amplify criminal success",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-will-ai-enable-the-crimes-of-the-future"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "how-will-ai-enable-the-crimes-of-the-future",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:15Z",
+        "sha256": "5b1803f481d6f2cff463e41b371989eb072faff62f6278352829e95c029cabe2",
+        "text_sha256": "ca1da588347d9f17b35a440ef540adb5996e0008a796193051fd62865713c743",
         "text_scheme": 1
       }
     }
