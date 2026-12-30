@@ -5,6 +5,7 @@ import hashlib
 import html
 import importlib
 import json
+import posixpath
 import subprocess
 import sys
 from contextlib import nullcontext
@@ -197,17 +198,20 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     assert soup.select_one('meta[property="og:image:alt"]')["content"] == 'Tracker heading. Test publisher, compiled by Tester.'
     api = "../api/v2/jurisdictions/GB.json"
     assert soup.select_one('link[rel="alternate"][type="application/json"]')["href"] == api
-    assert soup.select_one('a[download]')["href"] == api
+    assert soup.select_one('a[download$=".json"]')["href"] == api
     # Back to the top of the tracker's page, and to its first comparison, from the bar and the foot (owner, 22 Dec 2026).
     assert soup.select_one(".navtitle")["href"] == soup.find("a", string="Main page")["href"] == "../index.html"
     assert [a["href"] for a in soup.find_all("a", string="Compare the institutes")] == ["../index.html#functions"] * 2
     assert soup.find("a", string="Full method")["href"] == "../method.html"
     links = soup.select("main #cite-section > .state-actions > a")
     listed = ["All states"] if agent_files.state_pages_listed() else []  # listed, the foot links to the table of all states
-    assert [a.get_text() for a in links] == ["Download this record (JSON)", "Suggest a correction", "Main page", "Compare the institutes", *listed, "Full method"]
+    assert [a.get_text() for a in links] == ["Download as PDF", "Download this record (JSON)", "Suggest a correction", "Main page", "Compare the institutes", *listed, "Full method"]
     if listed:
-        assert links[4]["href"] == "../index.html#world"
-    assert links[1]["href"] == rendered["correctionHref"]
+        assert links[5]["href"] == "../index.html#world"
+    assert links[0]["href"] == posixpath.basename(agent_files.state_pdf("GB")) and links[2]["href"] == rendered["correctionHref"]
+    # The foot line of every printed sheet and the line at the head of the first, as the CSS strings that the print section reads.
+    assert soup.html["style"].startswith(f"--print-name: 'AI safety and security institutions: {record['name']} \u00b7 ")
+    assert "; --print-version: 'AI Security Institutes tracker, version 2.1.0-dev" in soup.html["style"] and "; --print-document: 'AI safety and security institutions'" in soup.html["style"]
     heading, *sections = soup.select("h1, h2, h3, h4, h5, h6")
     assert heading.get_text() == f'{record["name"]}: {status}' and next(heading.stripped_strings) == record["name"]
     assert heading.select_one(f":scope > .sw.st-{record['status']} svg circle")
@@ -397,7 +401,7 @@ def test_address_rule_controls_paths_depth_style_and_preview(monkeypatch, tmp_pa
             assert agent_files.state_page("gB") == "places/records/gb.html"
             assert state_pages.DEPTH == "../../"
             assert state_pages.STYLE == "places/records/style.css"
-            files = eval(compile(ast.Expression(changed.value), "check_preview.py", "eval"), {"state_page": agent_files.state_page})
+            files = eval(compile(ast.Expression(changed.value), "check_preview.py", "eval"), {"state_page": agent_files.state_page, "state_pdf": agent_files.state_pdf})
             assert "places/records/*.html" in files
             test_write_state_pages_sizes_and_shared_style(tmp_path, published_state, page_parts)
             assert "url(../../assets/fonts/example.woff2)" in state_pages.state_style(SITE_SOURCE)

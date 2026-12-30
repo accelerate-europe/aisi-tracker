@@ -37,4 +37,6 @@ Run `uv run --locked scripts/preview.py transform` with those arguments, then `u
 
 The preview checker also visits the state pages selected by `STATE_SAMPLE` in `scripts/state_pages.py`, alongside the tracker, method and API index. These static pages receive the same banner, link and text comparisons; hydration and blocked page-data checks apply only to the tracker.
 
+The transform leaves out the PDFs of the live state pages. Print them again from the marked pages before the check and the publish, which refuses a page whose PDF is missing (`uv run --locked scripts/state_pdfs.py --dist OUT --address FROZEN_URL`); each then opens with the band, says "Preview, not published" with the build at the foot of every sheet, and links to the frozen copy.
+
 `uv run --locked pytest tests/test_preview.py -q` checks the transform, schema compatibility, path rules, frozen identity, retention and publish races without starting a browser. `uv run --locked scripts/preview.py publish TREE --transformed OUT` applies to an existing tree; omit `--transformed` to record a failed build. Its other required arguments are listed by `uv run --locked scripts/preview.py publish --help`. The `push` subcommand adds the clone and lease loop used by CI.

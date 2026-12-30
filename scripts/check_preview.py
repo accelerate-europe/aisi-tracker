@@ -25,7 +25,7 @@ from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 from browser_lock import browser_slot
-from agent_files import state_page
+from agent_files import state_page, state_pdf
 from state_pages import STATE_SAMPLE
 from check_page import LOCALE, NOT_RUN, browser_env, chrome_problem, find_chrome
 from preview import NOTICE, REPLACED, replaced_selector, SOURCE_REPO, data_date, frozen_url, index_html, not_found_html, read_json, vienna
@@ -331,6 +331,7 @@ CHANGED_FILES = {
     "sitemap.xml": "removed: it lists live addresses",
     "preview-build.json": "added: the preview's own provenance",
     state_page("*"): "the marks every page gets: band, noindex, no canonical, sharing address or image, citation replaced",
+    state_pdf("*"): "printed again from the marked page: band, preview line at the foot, links to the frozen copy",
     "404.html": "never served inside a folder; its root links made relative",
 }
 
