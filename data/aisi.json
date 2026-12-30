@@ -21678,7 +21678,23 @@
             "scope": "Attempted preservation of cited source copies and checked saved-copy hashes; failures remain in source access notes. This source-evidence work is not a full factual recheck of the record."
           }
         ],
-        "last_checked_basis": "historical_upper_bound"
+        "last_checked_basis": "historical_upper_bound",
+        "passes": [
+          {
+            "date": "2026-12-30",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "the Official Journal",
+              "the EU institutions' and agencies' own sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "eu-decision",
@@ -21691,7 +21707,33 @@
         "fix-output-network-agentic-arxiv",
         "eu-midday-briefing-2026-09-11",
         "eu-tnw-enisa-mythos-2026",
-        "eu-techzine-enisa-mythos-2026"
+        "eu-techzine-enisa-mythos-2026",
+        "eu-jrc-highlights-2024-digital",
+        "eu-digital-europe-programme-2026-12",
+        "r5-eu-ai-act-article74",
+        "eu-horizon-wp-digital-2026",
+        "eu-cordis-agi-safety",
+        "eu-eccc-call-2026-03",
+        "eu-fra-high-risk-ai-2025",
+        "eu-decision-2026-2274",
+        "eu-edpb-guidelines-3-2026",
+        "eu-ema-ai-guidance",
+        "eu-easa-ai-concept-paper-2",
+        "eu-esma-ai-statement-2024",
+        "eu-edps-ai-act-role",
+        "eu-ai-board-page",
+        "eu-eba-work-programme-2027",
+        "eu-enisa-ai-topic",
+        "eu-enisa-threat-landscape",
+        "eu-edps-techsonar-2025",
+        "eu-esrb-warning-2026-3",
+        "eu-europol-innovation-lab",
+        "eu-enisa-foresight-2030",
+        "eu-decision-2021-156-ege",
+        "eu-ege-gcsa-ai-statement-2026",
+        "eu-eesc-pro-worker-ai-2025",
+        "eu-sci-panel-special-2026",
+        "eu-edps-sandbox-exit-2026"
       ],
       "memberships": [
         {
@@ -21761,7 +21803,11 @@
             "eu-midday-briefing-2026-09-11",
             "eu-tnw-enisa-mythos-2026",
             "eu-techzine-enisa-mythos-2026",
-            "eu-enisa-about"
+            "eu-enisa-about",
+            "eu-digital-europe-programme-2026-12",
+            "eu-enisa-ai-topic",
+            "eu-enisa-threat-landscape",
+            "eu-enisa-foresight-2030"
           ],
           "kind": "other",
           "id": "related_bodies-37c9ea7f5e1b74ab17d6fcc2295fb100"
@@ -21786,7 +21832,399 @@
           ],
           "opening": true
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-30",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-0d339edadb4945f0a8052ac130b29546",
+                "name": "Joint Research Centre (JRC)",
+                "website": "https://joint-research-centre.ec.europa.eu/",
+                "basis": "mandate",
+                "note": "The Commission's research centre carries out research to evaluate a variety of AI models and helps to classify those with systemic risks."
+              }
+            ],
+            "note": "An EU funding decision of December 2026 sets aside EUR 7.5 million for an EU capacity for outside testing of the most advanced AI models, with a focus on cyber capabilities.",
+            "searched": "ENISA's advisory of November 2026 on AI models for code review; the AI Act; searches for tests of AI models by EU bodies.",
+            "source_ids": [
+              "eu-jrc-highlights-2024-digital",
+              "eu-digital-europe-programme-2026-12"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-af6d0256eb4a4cf29cf2d0cf29895339",
+                "name": "Scientific panel of independent experts under the EU AI Act",
+                "website": "https://digital-strategy.ec.europa.eu/en/policies/ai-act-governance-and-enforcement",
+                "basis": "mandate",
+                "note": "The panel's tasks under the EU AI Act include helping to develop tools, methods and benchmarks for evaluating general-purpose AI."
+              }
+            ],
+            "searched": "The Commission's standardisation request on AI; the Joint Research Centre's publications; searches for AI test methods and benchmarks by EU bodies.",
+            "source_ids": [
+              "r5-eu-ai-act-article74"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-554bb46f838a48bb8e08976378677ba4",
+                "name": "European Commission",
+                "website": "https://commission.europa.eu/",
+                "basis": "activity",
+                "note": "Its research programme for 2026 and 2027 offers funding for work on making the most advanced AI models safe, which may include detecting and limiting their misbehaviour."
+              },
+              {
+                "id": "bodies-3c2a83345d3047b89af2ad75500afbc2",
+                "name": "European Research Council (ERC)",
+                "website": "https://erc.europa.eu/",
+                "basis": "activity",
+                "note": "It funds a project from 2025 to 2030 that aims to develop safety mechanisms for artificial general intelligence."
+              },
+              {
+                "id": "bodies-d0b504b892d94a5cbcad17f1ca8b61ba",
+                "name": "European Cybersecurity Competence Centre (ECCC)",
+                "website": "https://cybersecurity-centre.europa.eu/",
+                "basis": "activity",
+                "note": "Its call for research projects of March 2026 set aside EUR 21.2 million for work on making AI systems resilient against attacks."
+              },
+              {
+                "id": "bodies-46952cf6d16846c3b2d51c249dde623b",
+                "name": "European Union Agency for Fundamental Rights (FRA)",
+                "website": "https://fra.europa.eu/",
+                "basis": "activity",
+                "note": "Its 2025 report examines the risks to fundamental rights from AI used in asylum, education, employment, law enforcement and public benefits."
+              }
+            ],
+            "searched": "The EU agencies' work programmes; the Horizon Europe work programme 2026 to 2027; searches for EU research on AI safety and AI risks.",
+            "source_ids": [
+              "eu-horizon-wp-digital-2026",
+              "eu-cordis-agi-safety",
+              "eu-eccc-call-2026-03",
+              "eu-fra-high-risk-ai-2025"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-f9b639fa1d6f4f8491200ee9eab40385",
+                "body_id": "related_bodies-37c9ea7f5e1b74ab17d6fcc2295fb100",
+                "name": "European Union Agency for Cybersecurity (ENISA)",
+                "basis": "mandate",
+                "note": "An EU funding decision of December 2026 says it should publish and maintain guidance on using AI models and systems securely."
+              },
+              {
+                "id": "bodies-fa6d76518885421cb0983d7690212154",
+                "name": "European Committee for Standardization (CEN)",
+                "website": "https://www.cencenelec.eu/",
+                "basis": "mandate",
+                "note": "The European Commission has asked it to draft harmonised standards that support the EU AI Act."
+              },
+              {
+                "id": "bodies-2f3a0a678f174329bf535c8564975849",
+                "name": "European Committee for Electrotechnical Standardization (CENELEC)",
+                "website": "https://www.cencenelec.eu/",
+                "basis": "mandate",
+                "note": "The European Commission has asked it to draft harmonised standards that support the EU AI Act."
+              },
+              {
+                "id": "bodies-a45611fc1a564370b5ffb0c21046d62c",
+                "name": "European Data Protection Board (EDPB)",
+                "website": "https://www.edpb.europa.eu/",
+                "basis": "activity",
+                "note": "In July 2026 it adopted, for public consultation, guidelines on collecting data from the web to develop generative AI."
+              }
+            ],
+            "sector_bodies": [
+              {
+                "id": "bodies-747e16143e43404c9b9d83d521fe7055",
+                "name": "European Medicines Agency (EMA)",
+                "website": "https://www.ema.europa.eu/",
+                "basis": "mandate",
+                "note": "It publishes guidance on using AI safely and effectively in developing and regulating medicines."
+              },
+              {
+                "id": "bodies-fa7e1f306f6b489f84adbd8c35bde055",
+                "name": "European Union Aviation Safety Agency (EASA)",
+                "website": "https://www.easa.europa.eu/",
+                "basis": "activity",
+                "note": "Its paper of March 2024 gives guidance on developing and using machine learning in aviation, including systems that work in a team with people."
+              },
+              {
+                "id": "bodies-d0968b2cb54a4c709fdb55a41f7edccd",
+                "name": "European Securities and Markets Authority (ESMA)",
+                "website": "https://www.esma.europa.eu/",
+                "basis": "activity",
+                "note": "Its statement of May 2024 gives investment firms initial guidance on using AI when they serve private investors."
+              }
+            ],
+            "searched": "The Commission's standardisation request on AI; the EDPS's orientations on generative AI for EU institutions; the EU agencies' sites; searches for AI guidance by EU bodies.",
+            "source_ids": [
+              "eu-digital-europe-programme-2026-12",
+              "eu-decision-2026-2274",
+              "eu-edpb-guidelines-3-2026",
+              "eu-ema-ai-guidance",
+              "eu-easa-ai-concept-paper-2",
+              "eu-esma-ai-statement-2024"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-7da4ae7f8eae4ae0b5c1f81aa7ad740a",
+                "name": "European Data Protection Supervisor (EDPS)",
+                "website": "https://www.edps.europa.eu/",
+                "basis": "mandate",
+                "note": "It supervises AI covered by the EU AI Act in the EU's own institutions, bodies and agencies, and can, under certain conditions, fine them for breaches."
+              }
+            ],
+            "searched": "The AI Act; the Commission's cases under the Digital Services Act; searches for other EU bodies that enforce AI rules.",
+            "source_ids": [
+              "r5-eu-ai-act-article74",
+              "eu-edps-ai-act-role"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-73e17ba07cef4ad4aab92dc00df66153",
+                "name": "European Artificial Intelligence Board",
+                "website": "https://digital-strategy.ec.europa.eu/en/policies/ai-board",
+                "basis": "mandate",
+                "note": "The board, made up of representatives of the member states, advises and assists the Commission and the states in applying the EU AI Act."
+              },
+              {
+                "id": "bodies-6139c30ce58e4153831ad92eceea8bca",
+                "name": "Advisory forum under the EU AI Act",
+                "website": "https://digital-strategy.ec.europa.eu/en/policies/ai-act-governance-and-enforcement",
+                "basis": "mandate",
+                "note": "The forum is to give the Commission and the European Artificial Intelligence Board technical expertise and advice on the EU AI Act."
+              },
+              {
+                "id": "bodies-e0b2ac84e7a64681902a26f4850d8b55",
+                "name": "Scientific panel of independent experts under the EU AI Act",
+                "website": "https://digital-strategy.ec.europa.eu/en/policies/ai-act-governance-and-enforcement",
+                "basis": "mandate",
+                "note": "The panel advises and supports the EU AI Office in enforcing the EU AI Act's rules on general-purpose AI."
+              },
+              {
+                "id": "bodies-d6aa71c68e4b4c01af5c855ad09e22a9",
+                "name": "Joint Research Centre (JRC)",
+                "website": "https://joint-research-centre.ec.europa.eu/",
+                "basis": "mandate",
+                "note": "It works with the EU AI Office on general-purpose AI and helps to classify the AI models with systemic risks."
+              }
+            ],
+            "sector_bodies": [
+              {
+                "id": "bodies-3b16c25e1695450c8d87971edbeebff5",
+                "name": "European Banking Authority (EBA)",
+                "website": "https://www.eba.europa.eu/",
+                "basis": "mandate",
+                "note": "Its work programme for 2027 says it will continue to help put the EU AI Act into practice in banking and payments."
+              }
+            ],
+            "searched": "The AI Act; the Agency for Fundamental Rights' programme 2026 to 2028; the EBA's work programme 2027; searches for EU bodies that support AI regulators.",
+            "source_ids": [
+              "r5-eu-ai-act-article74",
+              "eu-ai-board-page",
+              "eu-jrc-highlights-2024-digital",
+              "eu-eba-work-programme-2027"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-3ef3604dae0c47eda2c6e4c9e3b83359",
+                "body_id": "related_bodies-37c9ea7f5e1b74ab17d6fcc2295fb100",
+                "name": "European Union Agency for Cybersecurity (ENISA)",
+                "basis": "mandate",
+                "note": "It says it continues to monitor the risks of new technologies such as AI through its part in an EU cybersecurity cooperation group, and covers AI in its yearly threat report."
+              },
+              {
+                "id": "bodies-f7d3f4a500be4262aeb6a01c87a4238f",
+                "name": "European Data Protection Supervisor (EDPS)",
+                "website": "https://www.edps.europa.eu/",
+                "basis": "both",
+                "note": "Its yearly TechSonar report monitors new technologies and their effects on privacy; the edition of 2025 to 2026 deals mainly with AI."
+              }
+            ],
+            "sector_bodies": [
+              {
+                "id": "bodies-60bbc19ae5b841959524a0129b33bada",
+                "name": "European Systemic Risk Board (ESRB)",
+                "website": "https://www.esrb.europa.eu/",
+                "basis": "mandate",
+                "note": "In a warning of June 2026 it says it will monitor the most advanced AI models and their effect on the financial system."
+              },
+              {
+                "id": "bodies-3cb310c51b494dc68abc494db3b65428",
+                "name": "European Banking Authority (EBA)",
+                "website": "https://www.eba.europa.eu/",
+                "basis": "mandate",
+                "note": "Its work programme for 2027 says it will continue to monitor the risks that advanced AI models with cyber capabilities bring for the financial sector."
+              },
+              {
+                "id": "bodies-07e87d2595e44522b89be6c200a632be",
+                "name": "European Union Agency for Law Enforcement Cooperation (Europol)",
+                "website": "https://www.europol.europa.eu/",
+                "basis": "mandate",
+                "note": "The observatory in its Innovation Lab monitors new technologies, AI among them, and what risks they bring for law enforcement."
+              }
+            ],
+            "note": "The scientific panel under the EU AI Act has the task of alerting the EU AI Office to possible systemic risks of general-purpose AI; the Act does not say that it monitors them continuously.",
+            "searched": "The AI Act's rules on the scientific panel; the proposal for a new Cybersecurity Act; the EU agencies' sites; searches for monitoring of AI capabilities or risks by EU bodies.",
+            "source_ids": [
+              "eu-enisa-ai-topic",
+              "eu-enisa-threat-landscape",
+              "eu-edps-techsonar-2025",
+              "eu-esrb-warning-2026-3",
+              "eu-eba-work-programme-2027",
+              "eu-europol-innovation-lab",
+              "r5-eu-ai-act-article74"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [
+              {
+                "id": "bodies-14722767625841dcb5024c47096ec270",
+                "name": "European Data Protection Supervisor (EDPS)",
+                "website": "https://www.edps.europa.eu/",
+                "basis": "both",
+                "note": "Its TechSonar report projects how new technologies may develop over the coming years; the edition of 2025 to 2026 deals mainly with AI."
+              },
+              {
+                "id": "bodies-92a807ea80a8491a81b270c1fd1c6eed",
+                "body_id": "related_bodies-37c9ea7f5e1b74ab17d6fcc2295fb100",
+                "name": "European Union Agency for Cybersecurity (ENISA)",
+                "basis": "activity",
+                "note": "Its study of March 2024 projects the main cyber security threats for 2030 and ranks the abuse of AI ninth among them."
+              }
+            ],
+            "searched": "The EU agencies' sites; searches for forecasts or scenarios on AI by EU bodies.",
+            "source_ids": [
+              "eu-edps-techsonar-2025",
+              "eu-enisa-foresight-2030"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-3729b7948b054c80975954e7bafc1365",
+                "name": "European Artificial Intelligence Board",
+                "website": "https://digital-strategy.ec.europa.eu/en/policies/ai-board",
+                "basis": "mandate",
+                "note": "The board, made up of representatives of the member states, advises them on AI innovation policy, international partnerships on AI and other strategic questions."
+              },
+              {
+                "id": "bodies-67813033d61e4ad6b078bf2492c1ad54",
+                "name": "European Group on Ethics in Science and New Technologies (EGE)",
+                "website": "https://research-and-innovation.ec.europa.eu/strategy/support-policy-making/scientific-support-eu-policies/european-group-ethics_en",
+                "basis": "both",
+                "note": "It advises the Commission on the ethics of new technologies; a joint statement of November 2026 deals with the safety and security of AI."
+              },
+              {
+                "id": "bodies-e0e80e498e1741058f21a194bf9c729a",
+                "name": "Group of Chief Scientific Advisors",
+                "website": "https://scientificadvice.eu/",
+                "basis": "both",
+                "note": "It says it has long advised the Commission on concerns about AI, such as discrimination; a joint statement of November 2026 deals with AI safety and security."
+              },
+              {
+                "id": "bodies-cb27984732d24a2793013201cbfcc03f",
+                "name": "European Economic and Social Committee (EESC)",
+                "website": "https://www.eesc.europa.eu/",
+                "basis": "activity",
+                "note": "It adopted an opinion in January 2025 on the benefits and risks of AI at work, with recommendations to the EU and the member states."
+              },
+              {
+                "id": "bodies-32225ff442764696ba9adb5be77c72ce",
+                "name": "European Union Agency for Fundamental Rights (FRA)",
+                "website": "https://fra.europa.eu/",
+                "basis": "activity",
+                "note": "Its 2025 report advises the Commission to consider tightening an exemption from the EU AI Act's rules for high-risk AI if providers interpret it too broadly."
+              },
+              {
+                "id": "bodies-556935a1b33e44beb5248c4a5d7b13ce",
+                "name": "Scientific panel of independent experts under the EU AI Act",
+                "website": "https://digital-strategy.ec.europa.eu/en/policies/ai-act-governance-and-enforcement",
+                "basis": "activity",
+                "note": "Its chair and vice-chair gave the Commission recommendations in October 2026 on the safety and security of the most advanced AI, after recent cases of loss of control."
+              }
+            ],
+            "searched": "The European Parliament's panel on science and technology; the Committee of the Regions' opinion of December 2025; searches for bodies that advise the EU on AI policy.",
+            "source_ids": [
+              "eu-ai-board-page",
+              "eu-decision-2021-156-ege",
+              "eu-ege-gcsa-ai-statement-2026",
+              "eu-eesc-pro-worker-ai-2025",
+              "eu-fra-high-risk-ai-2025",
+              "eu-sci-panel-special-2026"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-15909752e38d449794a93ef6bf091782",
+                "name": "European Data Protection Supervisor (EDPS)",
+                "website": "https://www.edps.europa.eu/",
+                "basis": "mandate",
+                "note": "It is to receive reports of serious incidents with high-risk AI that EU institutions use, from December 2027 or, for AI in products, August 2028."
+              }
+            ],
+            "searched": "The AI Act; ENISA's AI pages; searches for a role of other EU bodies in AI incidents.",
+            "source_ids": [
+              "r5-eu-ai-act-article74"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [
+              {
+                "id": "bodies-570553c9ee5b422a897b63e3737debd5",
+                "name": "European Data Protection Supervisor (EDPS)",
+                "website": "https://www.edps.europa.eu/",
+                "basis": "mandate",
+                "note": "Where an outside check is needed, it is to assess high-risk biometric AI that EU institutions plan to use, from December 2027."
+              }
+            ],
+            "searched": "The AI Act; ENISA's work on cyber security certification; searches for EU bodies that certify AI.",
+            "source_ids": [
+              "eu-edps-ai-act-role",
+              "r5-eu-ai-act-article74"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-e86906cf70054651b58eedb4010ab0f6",
+                "name": "European Data Protection Supervisor (EDPS)",
+                "website": "https://www.edps.europa.eu/",
+                "basis": "activity",
+                "note": "It ran a first pilot sandbox from March to November 2026 with a recruitment system of the European Commission; whether it will offer one in future is open."
+              }
+            ],
+            "searched": "The AI Act's rule on a sandbox for EU institutions; searches for AI regulatory sandboxes run by EU bodies.",
+            "source_ids": [
+              "eu-edps-sandbox-exit-2026"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "US",
@@ -155555,6 +155993,38 @@
                 "id": "bodies-89bc22a34faf41098d87570d1bd40d69"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-15909752e38d449794a93ef6bf091782"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-15909752e38d449794a93ef6bf091782"
+              },
+              "note"
             ]
           ]
         },
@@ -157465,6 +157935,70 @@
                 "id": "bodies-2078f5ecc3a3446a9c37c22f9c4cd9ab"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-15909752e38d449794a93ef6bf091782"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-15909752e38d449794a93ef6bf091782"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-570553c9ee5b422a897b63e3737debd5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-570553c9ee5b422a897b63e3737debd5"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -158357,6 +158891,38 @@
                 "id": "bodies-2078f5ecc3a3446a9c37c22f9c4cd9ab"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-15909752e38d449794a93ef6bf091782"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-15909752e38d449794a93ef6bf091782"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -158605,6 +159171,38 @@
               "bodies",
               {
                 "id": "bodies-b7f9034ee5ec4ad2a4d72a5d54a9fd53"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-570553c9ee5b422a897b63e3737debd5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-570553c9ee5b422a897b63e3737debd5"
               },
               "note"
             ]
@@ -159508,6 +160106,38 @@
               "bodies",
               {
                 "id": "bodies-319eb18c69524420adce5f708849f244"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-570553c9ee5b422a897b63e3737debd5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-570553c9ee5b422a897b63e3737debd5"
               },
               "note"
             ]
@@ -160564,6 +161194,326 @@
             ]
           ],
           "accessed": "2026-12-30"
+        },
+        {
+          "text": "contributing to the development of tools and methodologies for evaluating capabilities of general-purpose AI models and systems, including through benchmarks;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-af6d0256eb4a4cf29cf2d0cf29895339"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-af6d0256eb4a4cf29cf2d0cf29895339"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "The scientific panel shall advise and support the AI Office, in particular with regard to the following tasks:",
+              "kind": "provision"
+            }
+          ]
+        },
+        {
+          "text": "Where Union institutions, bodies, offices or agencies fall within the scope of this Regulation, the European Data Protection Supervisor shall act as the competent authority for their supervision.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7da4ae7f8eae4ae0b5c1f81aa7ad740a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7da4ae7f8eae4ae0b5c1f81aa7ad740a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "The Board shall advise and assist the Commission and the Member States in order to facilitate the consistent and effective application of this Regulation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-73e17ba07cef4ad4aab92dc00df66153"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-73e17ba07cef4ad4aab92dc00df66153"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "A European Artificial Intelligence Board (the ‘Board’) is hereby established.",
+              "kind": "provision"
+            }
+          ]
+        },
+        {
+          "text": "An advisory forum shall be established to provide technical expertise and advise the Board and the Commission, and to contribute to their tasks under this Regulation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-6139c30ce58e4153831ad92eceea8bca"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-6139c30ce58e4153831ad92eceea8bca"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "supporting the implementation and enforcement of this Regulation as regards general-purpose AI models and systems, in particular by:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-e0b2ac84e7a64681902a26f4850d8b55"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-e0b2ac84e7a64681902a26f4850d8b55"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "The scientific panel shall advise and support the AI Office, in particular with regard to the following tasks:",
+              "kind": "provision"
+            }
+          ]
+        },
+        {
+          "text": "alerting the AI Office of possible systemic risks at Union level of general-purpose AI models",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "The scientific panel shall advise and support the AI Office, in particular with regard to the following tasks:",
+              "kind": "provision"
+            }
+          ]
+        },
+        {
+          "text": "references to national competent authorities or market surveillance authorities in this Regulation shall be construed as references to the European Data Protection Supervisor",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-15909752e38d449794a93ef6bf091782"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-15909752e38d449794a93ef6bf091782"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "as regards AI systems put into service or used by Union institutions, agencies, offices and bodies",
+              "kind": "provision"
+            }
+          ]
+        },
+        {
+          "text": "shall act as a notified body",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-570553c9ee5b422a897b63e3737debd5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-570553c9ee5b422a897b63e3737debd5"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "where the high-risk AI system is intended to be put into service by law enforcement, immigration or asylum authorities or by Union institutions, bodies, offices or agencies",
+              "kind": "provision"
+            }
+          ]
         }
       ],
       "legal_text": true,
@@ -201738,6 +202688,82 @@
             ]
           ],
           "accessed": "2026-11-30"
+        },
+        {
+          "text": "The chair and vice-chair of the panel presented key recommendations to the Executive Vice-President and the AI Office in relation to frontier AI safety and security.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-556935a1b33e44beb5248c4a5d7b13ce"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-556935a1b33e44beb5248c4a5d7b13ce"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "in view of recent incidents of loss of control",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-556935a1b33e44beb5248c4a5d7b13ce"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-556935a1b33e44beb5248c4a5d7b13ce"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -310288,6 +311314,3169 @@
         "retrieved": "2026-12-30T12:03:58Z",
         "sha256": "7a37136bae56c3ab3d7beada7ff6aed7473df96f0d048df5d2fd8aa965281bc1",
         "text_sha256": "cde2a9be7a846a013faf6a543fda0217a5d924d2435eb0680f5ad4d760711f2b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-jrc-highlights-2024-digital",
+      "url": "https://joint-research-centre.ec.europa.eu/jrc-highlights-report-2024/digital_en",
+      "title": "Digital: JRC Highlights Report 2024",
+      "publisher": "European Commission, Joint Research Centre",
+      "type": "primary",
+      "published": "2025-04-04",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "It undertakes scientific research to evaluate a variety of AI models and helps on the classification of the AI models with systemic risks.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-0d339edadb4945f0a8052ac130b29546"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-0d339edadb4945f0a8052ac130b29546"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d6aa71c68e4b4c01af5c855ad09e22a9"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d6aa71c68e4b4c01af5c855ad09e22a9"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "The JRC also collaborates with the AI Office on General-Purpose AI.",
+              "kind": "provision"
+            }
+          ]
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:09Z",
+        "sha256": "4257807ba82a5d63fb79edfe9902d2b6f9c71aac7908ab069b9ca87ee16eeed6",
+        "text_sha256": "16f5425f2b96dce12e1a128ab809ee7b23ef91007a73bbb30090f78572a6b3c9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-digital-europe-programme-2026-12",
+      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/135743",
+      "title": "Digital Europe Programme work programme, annex to Commission Implementing Decision C(2026) 8665",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-12-04",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Set-up and operation of an EU capacity for the external evaluation of frontier AI model capabilities and risk mitigation measures, with a focus on cyber capabilities.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "a sustainable, state-of-the-art EU-based evaluation capacity that can demonstrably continue to provide the above-mentioned services and perform the specified activities long beyond the end of the funding period. Type of action Lump sum grant Indicative budget EUR 7.5 million",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Based on its experience with the testing platform, ENISA should develop, release and maintain guidance and advisories on securely using available AI models and systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f9b639fa1d6f4f8491200ee9eab40385"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-f9b639fa1d6f4f8491200ee9eab40385"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:10Z",
+        "sha256": "212b4429965621cf2096beec1d5506955007891575a92497ea9b801d93a3768e",
+        "text_sha256": "eda8117e0b67a646e8b1bf1f9fd51fa4ed48ed054cc005c305ea7216ab5846b5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-horizon-wp-digital-2026",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-7-digital-industry-and-space_horizon-2026-2027_en.pdf",
+      "title": "Horizon Europe Work Programme 2026-2027: 7. Digital, Industry and Space",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-09-29",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Potential research areas to be considered include addressing misalignment, particularly the unintentional misalignment of large AI models.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-554bb46f838a48bb8e08976378677ba4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-554bb46f838a48bb8e08976378677ba4"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Work in this area could explore methods to detect and mitigate sophisticated misbehaviour, such as alignment faking, reward hacking of human oversight, and encoded reasoning in chain-of-thought (CoT).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-554bb46f838a48bb8e08976378677ba4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-554bb46f838a48bb8e08976378677ba4"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Enhanced safety of advanced AI systems based on frontier AI models",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-554bb46f838a48bb8e08976378677ba4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-554bb46f838a48bb8e08976378677ba4"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:09Z",
+        "sha256": "d433805ec9ec72615335e96664728c978f27b4ccf37c4e614164fddf1a4bb152",
+        "text_sha256": "bcb7648d1f5c6576226951ccc3cd3d7f70efdb43860b9d8776a7ae84431d14c1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-cordis-agi-safety",
+      "url": "https://cordis.europa.eu/project/id/101222135",
+      "title": "Safety Mechanisms for Artificial General Intelligence (AGI)",
+      "publisher": "European Union, CORDIS",
+      "type": "primary",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "The ERC-funded AGI-Safety project aims to develop pioneering AGI safety mechanisms based on cybersecurity principles.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-3c2a83345d3047b89af2ad75500afbc2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-3c2a83345d3047b89af2ad75500afbc2"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Start date 1 September 2025 End date 31 August 2030",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-3c2a83345d3047b89af2ad75500afbc2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-3c2a83345d3047b89af2ad75500afbc2"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:09Z",
+        "sha256": "cbd915dfabf3d7b0462a21f7540e8a88cfafbd267f181a6ef83012d1eb93b991",
+        "text_sha256": "ab34f71cdc3c65e6e6f6379ddf04b4065b0087a5efdf961f856e6b93afff91ac",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-eccc-call-2026-03",
+      "url": "https://cybersecurity-centre.europa.eu/news/new-eccc-call-proposals-under-horizon-europe-programme-open-applications-2026-03-13_en",
+      "title": "New ECCC call for proposals under the Horizon Europe Programme is open for applications",
+      "publisher": "European Cybersecurity Industrial, Technology and Research Competence Centre",
+      "type": "primary",
+      "published": "2026-03-13",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "This topic aims to strengthen the resilience of AI systems and algorithms against various threats and attacks, such as enhancing their resilience against adversarial attacks, backdoor injections, and data poisoning.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-d0b504b892d94a5cbcad17f1ca8b61ba"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-d0b504b892d94a5cbcad17f1ca8b61ba"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "(HORIZON-CL3-2026-02-CS-ECCC-02, Budget EUR 21.2 million)",
+              "kind": "provision"
+            }
+          ]
+        },
+        {
+          "text": "Enhancing the Security, Privacy and Robustness of AI Models and Systems (SecureAI) (HORIZON-CL3-2026-02-CS-ECCC-02, Budget EUR 21.2 million)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-d0b504b892d94a5cbcad17f1ca8b61ba"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-d0b504b892d94a5cbcad17f1ca8b61ba"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:09Z",
+        "sha256": "f2c2facad34b3ad8ff175885ea75579442d2db30349622ee2cc475255bb0f7e1",
+        "text_sha256": "a99cd8d276bfc4686d325dd3a5c8e3f992f122188386be78dae3fc2aca7ba5aa",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-fra-high-risk-ai-2025",
+      "url": "https://fra.europa.eu/sites/default/files/fra_uploads/fra-2025-assessing-high-risk-ai-fundamental-rights-risks_en.pdf",
+      "title": "Assessing High-risk Artificial Intelligence: Fundamental rights risks",
+      "publisher": "European Union Agency for Fundamental Rights",
+      "type": "primary",
+      "published": "2025",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "The present report covers different AI use cases in the areas of asylum, education, employment, law enforcement and public benefits.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-46952cf6d16846c3b2d51c249dde623b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-46952cf6d16846c3b2d51c249dde623b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Assessing High-risk Artificial Intelligence: Fundamental Rights Risks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-46952cf6d16846c3b2d51c249dde623b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-46952cf6d16846c3b2d51c249dde623b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "the Commission should consider amending Article 6(3) by deleting any of the conditions laid out therein, in line with its powers under Article 6(7) of the AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-32225ff442764696ba9adb5be77c72ce"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-32225ff442764696ba9adb5be77c72ce"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Should providers interpret the filter in a contradictory manner or in too broad a manner",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-32225ff442764696ba9adb5be77c72ce"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-32225ff442764696ba9adb5be77c72ce"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "those AI systems that are self-assessed as falling under the filter conditions, and thereby not considered high risk",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-32225ff442764696ba9adb5be77c72ce"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-32225ff442764696ba9adb5be77c72ce"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:09Z",
+        "sha256": "90a752e4d557d5b25a123a4dbc92d9d2c0af08ad8e0a29a187993be2ef407290",
+        "text_sha256": "d52d3ee610af2e93ed3f3ed4db1e87cb3aadd73a8b1965668b23692223247622",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-decision-2026-2274",
+      "url": "https://publications.europa.eu/resource/cellar/05805dc1-c76c-11f1-a77b-01aa75ed71a1.0006.03/DOC_1",
+      "title": "Commission Implementing Decision (EU) 2026/2274",
+      "publisher": "European Union, Official Journal",
+      "type": "primary",
+      "published": "2026-10-14",
+      "language": "en",
+      "origin": "EU",
+      "legal_text": true,
+      "instrument_status_checked": "2026-12-30",
+      "excerpts": [
+        {
+          "text": "the Commission made a request to the European Committee for Standardisation (CEN) and the European Committee for Electrotechnical Standardisation (Cenelec) for the drafting of harmonised standards and standardisation deliverables in support of Regulation (EU) 2024/1689.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fa6d76518885421cb0983d7690212154"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-fa6d76518885421cb0983d7690212154"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2f3a0a678f174329bf535c8564975849"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2f3a0a678f174329bf535c8564975849"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:09Z",
+        "sha256": "fd86b2160326d3af7f438e80abcb0649e87eac21dafb9bdc03175e60cc453961",
+        "text_sha256": "616cd7a75cd79c1aba6b09ea279c773865e4c20e02b9d5cafafbe7b6036000b0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-edpb-guidelines-3-2026",
+      "url": "https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_2020603_webscraping_v1_en_0.pdf",
+      "title": "Guidelines 03/2026 on web scraping in the context of generative AI",
+      "publisher": "European Data Protection Board",
+      "type": "primary",
+      "published": "2026-07-07",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "These guidelines aim to clarify the legal and technical implications of web scraping for generative artificial intelligence (AI) development under the GDPR.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a45611fc1a564370b5ffb0c21046d62c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a45611fc1a564370b5ffb0c21046d62c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "adoption of the guidelines for public consultation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a45611fc1a564370b5ffb0c21046d62c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a45611fc1a564370b5ffb0c21046d62c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "Adopted on 07 July 2026",
+              "kind": "provision"
+            }
+          ]
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:10Z",
+        "sha256": "f27807865e3df3ec8866ef1f23f327225bbd48b0ea9f750957193ed1468ece11",
+        "text_sha256": "2c6d20f9cac842f4f1c111ec0b2673ee455b9622093bc054aed2a9c1d9e45ac1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-ema-ai-guidance",
+      "url": "https://www.ema.europa.eu/en/about-us/how-we-work/data-regulation-big-data-other-sources/artificial-intelligence/artificial-intelligence-guidance",
+      "title": "Artificial intelligence guidance",
+      "publisher": "European Medicines Agency",
+      "type": "primary",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "The European Medicines Agency (EMA) publishes guidance helping stakeholders in medicine development and regulation to adapt to and use artificial intelligence (AI) safely and effectively.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-747e16143e43404c9b9d83d521fe7055"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-747e16143e43404c9b9d83d521fe7055"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:17Z",
+        "sha256": "86d786a4de6b9a0b74fd86aa4ec6cda9c4ff1274e9256e0febd365dfcbdc24dc",
+        "text_sha256": "5724e9a569916792a42a7d79234838614bf4d76506e4f4a1ce35f3cb9861d43d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-easa-ai-concept-paper-2",
+      "url": "https://www.easa.europa.eu/en/document-library/general-publications/easa-artificial-intelligence-concept-paper-issue-2",
+      "title": "EASA Artificial Intelligence Concept Paper Issue 2: Guidance for Level 1 & 2 machine-learning applications",
+      "publisher": "European Union Aviation Safety Agency",
+      "type": "primary",
+      "published": "2024-03",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "this new issue provides comprehensive guidance for the development and deployment of Level 2 AI-based systems.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-fa7e1f306f6b489f84adbd8c35bde055"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-fa7e1f306f6b489f84adbd8c35bde055"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Guidance for Level 1&2 machine learning applications, March 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-fa7e1f306f6b489f84adbd8c35bde055"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-fa7e1f306f6b489f84adbd8c35bde055"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Level 2 AI introduces the groundbreaking concept of 'human-AI teaming' (HAT)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-fa7e1f306f6b489f84adbd8c35bde055"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-fa7e1f306f6b489f84adbd8c35bde055"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "the safe and trustworthy development and implementation of AI technologies in aviation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-fa7e1f306f6b489f84adbd8c35bde055"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-fa7e1f306f6b489f84adbd8c35bde055"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:19Z",
+        "sha256": "ba7b70e897d5a4441152af297e226b00d5627e506530bc066a3001673509b57b",
+        "text_sha256": "36a7b85303a8198b51796b8302c308f06b8daa525ce83bd9c68d484251be15fd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-esma-ai-statement-2024",
+      "url": "https://www.esma.europa.eu/sites/default/files/2024-05/ESMA35-335435667-5924__Public_Statement_on_AI_and_investment_services.pdf",
+      "title": "Public Statement: On the use of Artificial Intelligence (AI) in the provision of retail investment services",
+      "publisher": "European Securities and Markets Authority",
+      "type": "primary",
+      "published": "2024-05-30",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "ESMA has decided to publish this Statement to provide some initial guidance to investment firms",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-d0968b2cb54a4c709fdb55a41f7edccd"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-d0968b2cb54a4c709fdb55a41f7edccd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "30 May 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-d0968b2cb54a4c709fdb55a41f7edccd"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-d0968b2cb54a4c709fdb55a41f7edccd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "utilising AI, in light of their key obligations under MiFID II",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-d0968b2cb54a4c709fdb55a41f7edccd"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-d0968b2cb54a4c709fdb55a41f7edccd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "in the provision of retail investment services",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-d0968b2cb54a4c709fdb55a41f7edccd"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-d0968b2cb54a4c709fdb55a41f7edccd"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:25Z",
+        "sha256": "759ec492ac46fd611e21066c0f25103b5b278ce36b27552a4d586a62a92c7079",
+        "text_sha256": "cc74fe387e2d60e4a7c673afdadccdbb4b38d1d0dbd261d02fdc94217d8a17db",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-edps-ai-act-role",
+      "url": "https://www.edps.europa.eu/our-work/our-role-under-ai-act_en",
+      "title": "Our role under the AI Act",
+      "publisher": "European Data Protection Supervisor",
+      "type": "primary",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Under the AI Act, the EDPS acts as the market surveillance authority and notified body of EUIs that fall within the scope of the AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7da4ae7f8eae4ae0b5c1f81aa7ad740a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7da4ae7f8eae4ae0b5c1f81aa7ad740a"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-570553c9ee5b422a897b63e3737debd5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-570553c9ee5b422a897b63e3737debd5"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "is entitled, under certain conditions, to impose administrative fines, on those failing to comply with the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7da4ae7f8eae4ae0b5c1f81aa7ad740a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7da4ae7f8eae4ae0b5c1f81aa7ad740a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:26Z",
+        "sha256": "0010b746d188c4a63cc88c0dda47414a5e70cad390fbe3676be3d6fbbbb57008",
+        "text_sha256": "979f6329d63e370c756cc2aafcbde53bc840531db728d90f09e270f3285cf3cf",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-ai-board-page",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-board",
+      "title": "AI Board",
+      "publisher": "European Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "The AI Board includes representatives from each EU Member State",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-73e17ba07cef4ad4aab92dc00df66153"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-73e17ba07cef4ad4aab92dc00df66153"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-3729b7948b054c80975954e7bafc1365"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-3729b7948b054c80975954e7bafc1365"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "giving advice to Member States on AI innovation policies, the international AI partnerships and other strategic AI related matters.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-3729b7948b054c80975954e7bafc1365"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-3729b7948b054c80975954e7bafc1365"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:27Z",
+        "sha256": "ef03e06ac687b4b82f874985ce60ebed23a26e25b8796185a29880d6a4721891",
+        "text_sha256": "4bfcfd56be9bb0636b13a4f21459cffa9aa5476f27ff9884b84fdd4832014dd2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-eba-work-programme-2027",
+      "url": "https://www.eba.europa.eu/sites/default/files/2026-09/f6561915-4192-4d73-88ac-10f8bc09abca/EBA%20Work%20programme%202027.pdf",
+      "title": "EBA Work Programme 2027",
+      "publisher": "European Banking Authority",
+      "type": "primary",
+      "published": "2026-09",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "The EBA will continue to contribute to the implementation of the AI Act in the EU banking and payments sector",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-3b16c25e1695450c8d87971edbeebff5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-3b16c25e1695450c8d87971edbeebff5"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "The EBA will continue to monitor the risks stemming from the progressive diffusion of Advanced AI models with cyber capabilities, DLT (including tokenisation) and their impact on the financial sector",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-3cb310c51b494dc68abc494db3b65428"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-3cb310c51b494dc68abc494db3b65428"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:30Z",
+        "sha256": "23f7f6f7b5b86b07c28cf2befaae91e911b9309487d4fc99e0f59e30aa962075",
+        "text_sha256": "4d908e9bfa2f540aec3e893ccbd55da3bf23a1adabb7be0171e67d1ae9e9ddc0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-enisa-ai-topic",
+      "url": "https://www.enisa.europa.eu/topics/artificial-intelligence-and-next-gen-technologies",
+      "title": "Artificial Intelligence and Next Gen Technologies",
+      "publisher": "European Union Agency for Cybersecurity",
+      "type": "primary",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "ENISA continues to monitor and assess the specific risks associated with emerging technologies through its membership in the NIS Cooperation Group.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-3ef3604dae0c47eda2c6e4c9e3b83359"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-3ef3604dae0c47eda2c6e4c9e3b83359"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "Artificial Intelligence and Next Gen Technologies",
+              "kind": "heading"
+            }
+          ]
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:28Z",
+        "sha256": "2ad5cc8d3f5b658bb73c689abe46b95c93ae610ca2c4aaa7cf5047e8644b102d",
+        "text_sha256": "7b1c1fd5ce48b413d70d4579de3cf3259902ecb46b181c94637e9f67b2012474",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-enisa-threat-landscape",
+      "url": "https://www.enisa.europa.eu/topics/cyber-threats/threat-landscape",
+      "title": "ENISA Threat Landscape",
+      "publisher": "European Union Agency for Cybersecurity",
+      "type": "primary",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Emerging AI models are expected to be increasingly used to support malicious operations.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-3ef3604dae0c47eda2c6e4c9e3b83359"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-3ef3604dae0c47eda2c6e4c9e3b83359"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "The ENISA Threat Landscape (ETL) report is the annual report of the European Union Agency for Cybersecurity",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-3ef3604dae0c47eda2c6e4c9e3b83359"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-3ef3604dae0c47eda2c6e4c9e3b83359"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:29Z",
+        "sha256": "806472740bb888b3ad025c5f9e1c01cd6c27e4787e3ced0224fbae80141425bc",
+        "text_sha256": "6a717e206e18809a4dc46504082bb8b5711b5d053ff1f4fee51ff726d6d88253",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-edps-techsonar-2025",
+      "url": "https://www.edps.europa.eu/system/files/2025-11/25-11-25_techsonar-2025-2026_en.pdf",
+      "title": "TechSonar Report 2025-2026",
+      "publisher": "European Data Protection Supervisor",
+      "type": "primary",
+      "published": "2025-11",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "The EDPS TechSonar is a foresight initiative that monitors emerging technologies and technology-related developments referred to as trends",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-f7d3f4a500be4262aeb6a01c87a4238f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-f7d3f4a500be4262aeb6a01c87a4238f"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-14722767625841dcb5024c47096ec270"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-14722767625841dcb5024c47096ec270"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "In this edition of the TechSonar, we continue to focus primarily on AI-related technologies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-f7d3f4a500be4262aeb6a01c87a4238f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-f7d3f4a500be4262aeb6a01c87a4238f"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-14722767625841dcb5024c47096ec270"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-14722767625841dcb5024c47096ec270"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "leads to the creation of an annual report",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-f7d3f4a500be4262aeb6a01c87a4238f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-f7d3f4a500be4262aeb6a01c87a4238f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Its objective is to succinctly characterise each trend, project its potential evolution over the coming years and evaluate which positive or negative impacts it can have on privacy",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-f7d3f4a500be4262aeb6a01c87a4238f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-f7d3f4a500be4262aeb6a01c87a4238f"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-14722767625841dcb5024c47096ec270"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-14722767625841dcb5024c47096ec270"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:39:07Z",
+        "sha256": "49df0fcb483d36922b2a0273aa44545ebb26b459f2148c7d957468333e50f42c",
+        "text_sha256": "c2be61959679bcce5632770c13312aad28924dc5b074d8c1b6bea920f4e01659",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-esrb-warning-2026-3",
+      "url": "https://publications.europa.eu/resource/cellar/a811a084-80b1-11f1-bf5e-01aa75ed71a1.0006.03/DOC_1",
+      "title": "Warning of the European Systemic Risk Board of 25 June 2026 on systemic cyber risks stemming from frontier artificial intelligence models (ESRB/2026/3)",
+      "publisher": "European Union, Official Journal",
+      "type": "primary",
+      "published": "2026-07-16",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "The ESRB will also monitor the use and development of FAIMs and their impact on the financial sector from a systemic risk perspective.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-60bbc19ae5b841959524a0129b33bada"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-60bbc19ae5b841959524a0129b33bada"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "Leading artificial intelligence (AI) providers have developed Frontier AI Models (FAIMs)",
+              "kind": "provision"
+            }
+          ]
+        },
+        {
+          "text": "the ESRB will reassess developments in each quarterly risk assessment at the General Board level",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-60bbc19ae5b841959524a0129b33bada"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-60bbc19ae5b841959524a0129b33bada"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "of 25 June 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-60bbc19ae5b841959524a0129b33bada"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-60bbc19ae5b841959524a0129b33bada"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:29Z",
+        "sha256": "09f5e81db79d65ca0d7f7ea17cff08c7a67ddd29d32f99ca2d4c1c70ea4d926f",
+        "text_sha256": "46881b8af95332ea2367cbcabe09fdca9ce1267745992eb92ac0d659d7d1408c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-europol-innovation-lab",
+      "url": "https://www.europol.europa.eu/how-we-work/innovation-lab",
+      "title": "Innovation Lab",
+      "publisher": "Europol",
+      "type": "primary",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "The Observatory function monitors key emerging technologies and evaluates their implications for law enforcement, focusing on risks, threats, and opportunities.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-07e87d2595e44522b89be6c200a632be"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-07e87d2595e44522b89be6c200a632be"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Using a holistic foresight methodology, the Observatory collaborates with Member State experts on AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-07e87d2595e44522b89be6c200a632be"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-07e87d2595e44522b89be6c200a632be"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:39:13Z",
+        "sha256": "9be845820a734fc4623af54775efdca946cdb7c0d592e2a1cc4c1cf2c5b32334",
+        "text_sha256": "4e496713d0b93b3831f7ae92965ac2dbbc0e2c5ae98e186d3b5be17b9c5e6653",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-enisa-foresight-2030",
+      "url": "https://www.enisa.europa.eu/sites/default/files/2024-11/Foresight%20Cybersecurity%20Threats%20for%202030-Update-fullreport_en_0.pdf",
+      "title": "Foresight Cybersecurity Threats for 2030: Update",
+      "publisher": "European Union Agency for Cybersecurity",
+      "type": "primary",
+      "published": "2024-03",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "represents a comprehensive analysis and assessment of emerging cybersecurity threats projected for the year 2030.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-92a807ea80a8491a81b270c1fd1c6eed"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-92a807ea80a8491a81b270c1fd1c6eed"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "9. Abuse of AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-92a807ea80a8491a81b270c1fd1c6eed"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-92a807ea80a8491a81b270c1fd1c6eed"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "March 2024",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-92a807ea80a8491a81b270c1fd1c6eed"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-92a807ea80a8491a81b270c1fd1c6eed"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "\"Abuse of AI\" has seen an increase in likelihood, suggesting the potential for AI-driven cyberattacks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-92a807ea80a8491a81b270c1fd1c6eed"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-92a807ea80a8491a81b270c1fd1c6eed"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:34Z",
+        "sha256": "7b06f34b0acca9fc23c9ae4a91edf21821cb65d5d7912f6db2fc3c41f218f6fe",
+        "text_sha256": "e11d965447d85b213ccd8e622edcd623f069fb7b1413b37bc4720c559240c37b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-decision-2021-156-ege",
+      "url": "https://publications.europa.eu/resource/cellar/e185d59b-6b42-11eb-aeb5-01aa75ed71a1.0006.03/DOC_1",
+      "title": "Commission Decision (EU) 2021/156 renewing the mandate of the European Group on Ethics in Science and New Technologies",
+      "publisher": "European Union, Official Journal",
+      "type": "primary",
+      "published": "2021-02-10",
+      "language": "en",
+      "origin": "EU",
+      "legal_text": true,
+      "instrument_status_checked": "2026-12-30",
+      "excerpts": [
+        {
+          "text": "The task of the EGE shall be to provide the Commission with independent advice on questions where ethical, societal and fundamental rights dimensions intersect with the development of science and new technologies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67813033d61e4ad6b078bf2492c1ad54"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67813033d61e4ad6b078bf2492c1ad54"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:35Z",
+        "sha256": "68a654c4717dd93d87a1a049ee4e5f6cbf223733bd83e056aadcd074ed5dd100",
+        "text_sha256": "6aec54b93a6c7ee1bcf70ede9e3edc5eda1ff39e39ba9b5d562f1e1ddc3b5a5b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-ege-gcsa-ai-statement-2026",
+      "url": "https://scientificadvice.eu/scientific-outputs/the-next-phase-of-artificial-intelligence-governing-for-safety-security-and-human-agency-joint-ege-gcsa-statement/",
+      "title": "The next phase of artificial intelligence: Governing for safety, security and human agency. Joint EGE GCSA Statement",
+      "publisher": "Scientific Advice Mechanism to the European Commission",
+      "type": "primary",
+      "published": "2026-11-16",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "The GCSA and the EGE have a long-standing commitment to advising the Commission on how such concerns should be addressed.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67813033d61e4ad6b078bf2492c1ad54"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67813033d61e4ad6b078bf2492c1ad54"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-e0e80e498e1741058f21a194bf9c729a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-e0e80e498e1741058f21a194bf9c729a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "the Group of Chief Scientific Advisors and the European Group on Ethics in Science and New Technologies argue that AI presents distinctive challenges for public policy",
+              "kind": "provision"
+            }
+          ]
+        },
+        {
+          "text": "Joint EGE GCSA Statement Statement 16 November 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67813033d61e4ad6b078bf2492c1ad54"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67813033d61e4ad6b078bf2492c1ad54"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-e0e80e498e1741058f21a194bf9c729a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-e0e80e498e1741058f21a194bf9c729a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Governing for safety, security and human agency",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67813033d61e4ad6b078bf2492c1ad54"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-67813033d61e4ad6b078bf2492c1ad54"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-e0e80e498e1741058f21a194bf9c729a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-e0e80e498e1741058f21a194bf9c729a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "AI raises many other concerns that deserve urgent attention. They include discrimination and other violations of fundamental rights, privacy, copyright, working conditions and employment",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-e0e80e498e1741058f21a194bf9c729a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-e0e80e498e1741058f21a194bf9c729a"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:36Z",
+        "sha256": "0a2d202e67eeee5c8123f0940b987da19de8b80f13ef2d4f9c8ea4fcfc0c1a97",
+        "text_sha256": "810d7a9576d28fa0e444227200cdea71962476cff225e84992c9d297c0a14cb5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-eesc-pro-worker-ai-2025",
+      "url": "https://publications.europa.eu/resource/cellar/03e5f15c-05f6-11f0-b1a3-01aa75ed71a1.0006.03/DOC_1",
+      "title": "Opinion of the European Economic and Social Committee: Pro-worker AI",
+      "publisher": "European Union, Official Journal",
+      "type": "primary",
+      "published": "2025-03-21",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Pro-worker AI: levers for harnessing the potential and mitigating the risks of AI in connection with employment and labour market policies (own-initiative opinion)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb27984732d24a2793013201cbfcc03f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb27984732d24a2793013201cbfcc03f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Adopted at plenary session 22.1.2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb27984732d24a2793013201cbfcc03f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb27984732d24a2793013201cbfcc03f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "The EESC strongly recommends that EU public policies and the Member States develop AI modules in education and training and make awareness-raising materials on AI available to citizens.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb27984732d24a2793013201cbfcc03f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb27984732d24a2793013201cbfcc03f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:39Z",
+        "sha256": "e63884d9250121cf1e256bea305be8e983a2cce251ae344717c457de74eb79ff",
+        "text_sha256": "d2efb9708bbb4ff2cca5f40a7c4dcbc278bbeb3c380202860f6ef2df581dabc8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-edps-sandbox-exit-2026",
+      "url": "https://www.edps.europa.eu/press-publications/press-news/press-releases/2026/edps-publishes-first-exit-report-ai-regulatory-sandbox-pilot-project_en",
+      "title": "EDPS publishes first Exit Report on AI regulatory sandbox pilot project",
+      "publisher": "European Data Protection Supervisor",
+      "type": "primary",
+      "published": "2026-12-22",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "The European Data Protection Supervisor (EDPS) has closed its first AI regulatory sandbox pilot project and published its Exit Report today.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-e86906cf70054651b58eedb4010ab0f6"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-e86906cf70054651b58eedb4010ab0f6"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "The EDPS supported a prospective provider from the EU public administration, the European Commission, in the development of an innovative AI system in the area of employment/recruitment",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-e86906cf70054651b58eedb4010ab0f6"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-e86906cf70054651b58eedb4010ab0f6"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Press release 22 Dec. 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-e86906cf70054651b58eedb4010ab0f6"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-e86906cf70054651b58eedb4010ab0f6"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "which ran for nine months from March to November 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-e86906cf70054651b58eedb4010ab0f6"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-e86906cf70054651b58eedb4010ab0f6"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "to assess whether it can offer an AI regulatory sandbox for the EU public administration in the future, which remains a possibility under Article 57(3) of the AI Act, rather than an obligation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-e86906cf70054651b58eedb4010ab0f6"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-e86906cf70054651b58eedb4010ab0f6"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "accessed": "2026-12-30",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:35:43Z",
+        "sha256": "7ae7bfc62dec48045aee49f2abb2e7834261f478fdc52b1e307d3dc307827f71",
+        "text_sha256": "1d78baa6caf8cdc712a23d34da824cd01430175a66b14a9831bf4717a573e086",
         "text_scheme": 1
       }
     }
