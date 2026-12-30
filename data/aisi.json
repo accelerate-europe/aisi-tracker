@@ -50593,6 +50593,25 @@
             ]
           },
           {
+            "id": "gb-access-claude-mythos-preview",
+            "model": "Claude Mythos Preview",
+            "developer": "Anthropic",
+            "date": "2026-04-07",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "Claude 3.5 Sonnet",
+            "epoch_model_date": "2024-06-20",
+            "epoch_notable_model": "Claude Opus 4.5",
+            "epoch_notable_date": "2025-11-24",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "r3-gb-evaluating-whether-ai-models-would-sabotage-ai-safety-research",
+              "gb-post-how-fast-is-autonomous-ai-cyber-capability-advancing",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ]
+          },
+          {
             "id": "gb-access-claude-opus-4-7",
             "model": "Claude Opus 4.7",
             "developer": "Anthropic",
@@ -50796,7 +50815,7 @@
             "named_as": "Taskforce"
           }
         ],
-        "notes": "Event dates are the model's public release date in Epoch AI's data unless the source dates the access itself; for every event except Gemini 4 Argon the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. Not counted: Kimi K3 (Moonshot, July 2026), as the access route is not stated; the Llama 3.1-405B network pilot (October to November 2024), as its weights are public. The developer agreements are the commitments of Anthropic, Google DeepMind and OpenAI to give the institute's predecessor 'deep model access', announced in 2023. The institute says it has independently evaluated more than 55 models before release, working with industry; the post names no models, so they are not counted as access events. Gemini 4 Argon is dated 13 October 2026, Epoch AI's release date; Google announced it on 30 September 2026, when it was rolling out to a set of trusted cyber defenders through Google's Fairwind Program, with an initial cohort of cyber defenders and trusted testers, and release to developers, enterprises and consumers, starting with paid API customers and Google AI Ultra subscribers, was to follow. The sources do not date the institute's access. A written answer of 2 November 2026 says all the institute's current collaboration agreements are with developers based in the UK and the US; one of 6 November says its evaluations are governed by agreements with the developers and their results are not typically published. A House of Commons committee report of 18 November 2026 says the institute has no guaranteed statutory right of access to models and that access before release is voluntary; it recommends a statutory AI regulator separate from the institute. The institute's Director wrote to a House of Commons committee on 15 September 2026 that Anthropic had made clear, when it released Mythos 5.1, that no organisation outside the US had access to the model. Anthropic's letter of 22 October 2026 to a House of Commons committee says that, while the US government considered a new framework for pre-deployment testing and access, it could not give the institute access to Mythos 5.1 without safeguards before deployment and offered access with safeguards; it says it has since been able to give the institute access without safeguards to its latest models before deployment. Anthropic's witness told the committee on 13 October 2026 that the institute decided not to use the restricted access and has access to the model now. GPT-6.2 Astra is dated 10 November 2026, the first day of the institute's evaluation of a pre-deployment version from 10 to 13 November that its Zero Energy report describes; OpenAI released the model on 17 November 2026. Claude Mythos 5.2 is dated 9 November 2026, the date of Anthropic's announcement, as Epoch AI's data did not yet list it.",
+        "notes": "Event dates are the model's public release date in Epoch AI's data unless the source dates the access itself; for every event except Gemini 4 Argon the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. Not counted: Kimi K3 (Moonshot, July 2026), as the access route is not stated; the Llama 3.1-405B network pilot (October to November 2024), as its weights are public. The developer agreements are the commitments of Anthropic, Google DeepMind and OpenAI to give the institute's predecessor 'deep model access', announced in 2023. The institute says it has independently evaluated more than 55 models before release, working with industry; the post names no models, so they are not counted as access events. Claude Mythos Preview is dated 7 April 2026, the date Epoch AI gives; Anthropic did not plan to make it generally available. Gemini 4 Argon is dated 13 October 2026, Epoch AI's release date; Google announced it on 30 September 2026, when it was rolling out to a set of trusted cyber defenders through Google's Fairwind Program, with an initial cohort of cyber defenders and trusted testers, and release to developers, enterprises and consumers, starting with paid API customers and Google AI Ultra subscribers, was to follow. The sources do not date the institute's access. A written answer of 2 November 2026 says all the institute's current collaboration agreements are with developers based in the UK and the US; one of 6 November says its evaluations are governed by agreements with the developers and their results are not typically published. A House of Commons committee report of 18 November 2026 says the institute has no guaranteed statutory right of access to models and that access before release is voluntary; it recommends a statutory AI regulator separate from the institute. The institute's Director wrote to a House of Commons committee on 15 September 2026 that Anthropic had made clear, when it released Mythos 5.1, that no organisation outside the US had access to the model. Anthropic's letter of 22 October 2026 to a House of Commons committee says that, while the US government considered a new framework for pre-deployment testing and access, it could not give the institute access to Mythos 5.1 without safeguards before deployment and offered access with safeguards; it says it has since been able to give the institute access without safeguards to its latest models before deployment. Anthropic's witness told the committee on 13 October 2026 that the institute decided not to use the restricted access and has access to the model now. GPT-6.2 Astra is dated 10 November 2026, the first day of the institute's evaluation of a pre-deployment version from 10 to 13 November that its Zero Energy report describes; OpenAI released the model on 17 November 2026. Claude Mythos 5.2 is dated 9 November 2026, the date of Anthropic's announcement, as Epoch AI's data did not yet list it.",
         "source_ids": [
           "depth-us-kimi",
           "sg-pilot-2024",
@@ -139476,6 +139495,36 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "As part of an ongoing collaboration with Anthropic, we used our methods to test the research sabotage propensity of pre-release snapshots of Claude Mythos Preview and Opus 4.7, alongside Opus 4.6 and Sonnet 4.6.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
+              },
+              "model"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "origin": "GB",
@@ -159732,6 +159781,30 @@
                 "id": "gb-access-claude-mythos-5-2"
               },
               "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
+              },
+              "epoch_model_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -160612,6 +160685,30 @@
               "access_events",
               {
                 "id": "gb-access-claude-mythos-5-2"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
               },
               "epoch_model_date"
             ]
@@ -161508,6 +161605,30 @@
                 "id": "us-access-claude-opus-4-5"
               },
               "model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
+              },
+              "epoch_notable_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -162257,6 +162378,62 @@
             ]
           ],
           "accessed": "2026-12-03"
+        },
+        {
+          "text": "We do not plan to make Claude Mythos Preview generally available",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Claude Mythos Preview,Anthropic,2026-04-07",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
+              },
+              "model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
+              },
+              "developer"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -279602,6 +279779,24 @@
                 "lineage": "how-fast-is-autonomous-ai-cyber-capability-advancing"
               },
               "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Since our blog post describing our pre-deployment testing of Mythos Preview, we received access to a newer checkpoint.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-preview"
+              },
+              "kind"
             ]
           ],
           "accessed": "2026-12-30"
