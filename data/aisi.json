@@ -2334,7 +2334,7 @@
         ]
       },
       "gdp": {
-        "value": 3039861000000,
+        "value": 3044594000000,
         "currency": "GBP",
         "year": 2025,
         "source_ids": [
@@ -18671,7 +18671,7 @@
         ]
       },
       "gdp": {
-        "value": 3243465000000,
+        "value": 3245257000000,
         "currency": "CAD",
         "year": 2025,
         "source_ids": [
@@ -19981,7 +19981,7 @@
         ]
       },
       "gdp": {
-        "value": 2663342600000000,
+        "value": 2676674800000000,
         "currency": "KRW",
         "year": 2025,
         "source_ids": [
@@ -21363,7 +21363,7 @@
         ]
       },
       "gdp": {
-        "value": 2778897000000,
+        "value": 2788754000000,
         "currency": "AUD",
         "year": 2025,
         "source_ids": [
@@ -36880,6 +36880,10 @@
           {
             "date": "2026-12-30",
             "scope": "Reread two press reports on the launch of the roadmap in January 2026 in their saved copies: they describe the Jazari Institutes as a network to be created and report the launch of its core only. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Read the digital ministry's report of 8 September 2026 on the general assemblies of four Jazari Institutes: the approval of their founding agreements was published in August 2026. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36919,6 +36923,7 @@
       },
       "source_ids": [
         "ma-meatechwatch-2026",
+        "ma-mmsp-jazari-2026",
         "ma-fnh-2026",
         "r4-ma-ai-conference-report",
         "ma-le360-ai-minister-2026"
@@ -36926,11 +36931,11 @@
       "related_bodies": [
         {
           "name": "Jazari Institutes",
-          "role": "They are to form a national network of AI centres for training, research and incubation.",
+          "role": "A network of AI institutes for research, training and innovation. The approval of four institutes' founding agreements was published in August 2026.",
           "counts_as_aisi": false,
           "source_ids": [
-            "ma-fnh-2026",
-            "ma-meatechwatch-2026"
+            "ma-mmsp-jazari-2026",
+            "ma-fnh-2026"
           ],
           "kind": "other",
           "id": "related_bodies-704bbdb741dc5abf9f31e797cdc98492"
@@ -72812,19 +72817,19 @@
       "title": "GDP (current LCU) (NY.GDP.MKTP.CN), 2025, for Australia, Canada, Korea, United Kingdom and United States",
       "publisher": "World Bank",
       "type": "primary",
-      "published": "2026-10-08",
-      "accessed": "2026-10-21",
+      "published": "2026-12-16",
+      "accessed": "2026-12-30",
       "language": "en",
       "origin": "World Bank",
       "snapshot": {
-        "retrieved": "2026-10-21T11:07:57Z",
-        "sha256": "f4e73385e0bde8a5d2f02e2334fffc9609439db460e44b7a0ec655e424af9f9d",
-        "text_sha256": "f4e73385e0bde8a5d2f02e2334fffc9609439db460e44b7a0ec655e424af9f9d",
+        "retrieved": "2026-12-30T11:11:36Z",
+        "sha256": "423aec0678e931af8848bed2417ec38e9a2c3b84aea31bc832da762e7207b6ef",
+        "text_sha256": "423aec0678e931af8848bed2417ec38e9a2c3b84aea31bc832da762e7207b6ef",
         "text_scheme": 1
       },
       "excerpts": [
         {
-          "text": "{\"indicator\":{\"id\":\"NY.GDP.MKTP.CN\",\"value\":\"GDP (current LCU)\"},\"country\":{\"id\":\"AU\",\"value\":\"Australia\"},\"countryiso3code\":\"AUS\",\"date\":\"2025\",\"value\":2778897000000",
+          "text": "{\"indicator\":{\"id\":\"NY.GDP.MKTP.CN\",\"value\":\"GDP (current LCU)\"},\"country\":{\"id\":\"AU\",\"value\":\"Australia\"},\"countryiso3code\":\"AUS\",\"date\":\"2025\",\"value\":2788754000000",
           "supports": [
             [
               "jurisdictions",
@@ -72853,7 +72858,7 @@
           ]
         },
         {
-          "text": "{\"indicator\":{\"id\":\"NY.GDP.MKTP.CN\",\"value\":\"GDP (current LCU)\"},\"country\":{\"id\":\"CA\",\"value\":\"Canada\"},\"countryiso3code\":\"CAN\",\"date\":\"2025\",\"value\":3243465000000",
+          "text": "{\"indicator\":{\"id\":\"NY.GDP.MKTP.CN\",\"value\":\"GDP (current LCU)\"},\"country\":{\"id\":\"CA\",\"value\":\"Canada\"},\"countryiso3code\":\"CAN\",\"date\":\"2025\",\"value\":3245257000000",
           "supports": [
             [
               "jurisdictions",
@@ -72882,7 +72887,7 @@
           ]
         },
         {
-          "text": "{\"indicator\":{\"id\":\"NY.GDP.MKTP.CN\",\"value\":\"GDP (current LCU)\"},\"country\":{\"id\":\"GB\",\"value\":\"United Kingdom\"},\"countryiso3code\":\"GBR\",\"date\":\"2025\",\"value\":3039861000000",
+          "text": "{\"indicator\":{\"id\":\"NY.GDP.MKTP.CN\",\"value\":\"GDP (current LCU)\"},\"country\":{\"id\":\"GB\",\"value\":\"United Kingdom\"},\"countryiso3code\":\"GBR\",\"date\":\"2025\",\"value\":3044594000000",
           "supports": [
             [
               "jurisdictions",
@@ -72911,7 +72916,7 @@
           ]
         },
         {
-          "text": "{\"indicator\":{\"id\":\"NY.GDP.MKTP.CN\",\"value\":\"GDP (current LCU)\"},\"country\":{\"id\":\"KR\",\"value\":\"Korea, Rep.\"},\"countryiso3code\":\"KOR\",\"date\":\"2025\",\"value\":2663342600000000",
+          "text": "{\"indicator\":{\"id\":\"NY.GDP.MKTP.CN\",\"value\":\"GDP (current LCU)\"},\"country\":{\"id\":\"KR\",\"value\":\"Korea, Rep.\"},\"countryiso3code\":\"KOR\",\"date\":\"2025\",\"value\":2676674800000000",
           "supports": [
             [
               "jurisdictions",
@@ -77668,15 +77673,15 @@
       "publisher": "Diario Crónica",
       "type": "secondary",
       "published": "2026-06-14",
-      "accessed": "2026-10-16",
+      "accessed": "2026-12-30",
       "language": "es",
       "archive_url": "https://web.archive.org/web/20261016234839/https://www.diariocronica.com.ar/noticias/2026/06/14/149011-presentan-un-proyecto-para-convertir-a-argentina-en-un-polo-global-de-ia",
       "origin": "AR",
       "title_en": "Proposal presented to turn Argentina into a global AI hub",
       "snapshot": {
-        "retrieved": "2026-10-17T14:20:24Z",
-        "sha256": "3e951022c1ddb3a84d9295d9d61228b6a7f15ef6e788a0fa2d825964f1ccd600",
-        "text_sha256": "4cf33bbbde5b0e90d22e90b25bc3c2b8f9dd40eb6f28828a9b538bc028986438",
+        "retrieved": "2026-12-30T11:10:24Z",
+        "sha256": "c84502dd8a7ee2f0286a90999ec88020dad5c8a1aed0cc32ef2d70a418415779",
+        "text_sha256": "aa6f25a4def675ee84457b1c26643a9dc8873b022a271ab435c6313d66e8db30",
         "text_scheme": 1
       },
       "excerpts": [
@@ -77709,8 +77714,8 @@
           "accessed": "2026-12-23"
         },
         {
-          "text": "domingo 14 de junio de 2026",
-          "gloss": "Sunday 14 June 2026",
+          "text": "Domingo, 14 de junio de 2026 16:14",
+          "gloss": "Sunday, 14 June 2026, 16:14",
           "supports": [
             [
               "jurisdictions",
@@ -77720,7 +77725,7 @@
               "summary"
             ]
           ],
-          "accessed": "2026-12-23"
+          "accessed": "2026-12-30"
         }
       ]
     },
@@ -79056,23 +79061,86 @@
               {
                 "id": "MA"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-704bbdb741dc5abf9f31e797cdc98492"
-              },
-              "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "MA"
-              },
               "summary"
             ]
           ],
           "accessed": "2026-12-30"
         }
       ]
+    },
+    {
+      "id": "ma-mmsp-jazari-2026",
+      "url": "https://www.mmsp.gov.ma/fr/actualites/les-assembl%C3%A9es-g%C3%A9n%C3%A9rales-de-quatre-instituts-%C2%AB-jazari-%C2%BB-se-sont-tenues-le-8-septembre-2026-%C3%A0-rabat-sous-la-pr%C3%A9sidence-de-madame-la-ministre-amal-el-fallah-seghrouchni",
+      "title": "Les assemblées générales de quatre Instituts « JAZARI » se sont tenues le 8 septembre 2026 à Rabat, sous la présidence de Madame la Ministre Amal El Fallah Seghrouchni.",
+      "title_en": "The general assemblies of four JAZARI Institutes were held in Rabat on 8 September 2026, chaired by the minister, Amal El Fallah Seghrouchni",
+      "publisher": "Ministère de l’Intelligence artificielle, de la Transformation numérique et de la Réforme de l’Administration",
+      "type": "primary",
+      "published": "2026-09-08",
+      "accessed": "2026-12-30",
+      "language": "fr",
+      "origin": "MA",
+      "excerpts": [
+        {
+          "text": "la publication au Bulletin officiel, en août 2026, des décisions portant approbation des conventions constitutives de ces instituts",
+          "gloss": "the publication in the official gazette, in August 2026, of the decisions approving the founding agreements of these institutes",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-704bbdb741dc5abf9f31e797cdc98492"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Il s’agit de JAZARI ROOT, de l’Institut JAZARI pour l’éducation et l’innovation technologique, de l’Institut JAZARI Industrie X.0 et de l’Institut JAZARI des smart cities.",
+          "gloss": "They are JAZARI ROOT, the JAZARI Institute for Education and Technological Innovation, the JAZARI Industry X.0 Institute and the JAZARI Institute for Smart Cities.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-704bbdb741dc5abf9f31e797cdc98492"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "JAZARI ROOT constitue la plateforme technologique et stratégique de la future constellation des Instituts JAZARI. Il a vocation à fédérer les efforts de recherche, de formation, de développement technologique et d’innovation dans le domaine de l’intelligence artificielle.",
+          "gloss": "JAZARI ROOT is the technological and strategic platform of the future constellation of JAZARI Institutes. It is meant to bring together the efforts in research, training, technological development and innovation in artificial intelligence.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-704bbdb741dc5abf9f31e797cdc98492"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:17:09Z",
+        "sha256": "41607f13cf397b609398eceb88272c8a86289507529f8b3ec735bc8cf0843e74",
+        "text_sha256": "d0f8dd5aaf90d726521c8111f7ddd5df6ce0e8d803bd321a2a18add9cae20cc0",
+        "text_scheme": 1
+      }
     },
     {
       "id": "tn-lapresse-2026",
@@ -82771,7 +82839,8 @@
           ],
           "accessed": "2026-12-21"
         }
-      ]
+      ],
+      "access_note": "Since December 2026 the address leads to the home page of the WHO site; the archived copy is cited. The ministry's own copy, marked 2022, carries both quotations but differs in its implementation table."
     },
     {
       "id": "tz-ai-strategy-draft-2025",
@@ -120153,7 +120222,7 @@
       "title": "Legge 23 settembre 2025, n. 132, articolo 20",
       "publisher": "Ministero dell’Economia e delle Finanze",
       "type": "primary",
-      "accessed": "2026-10-17",
+      "accessed": "2026-12-30",
       "legal_text": true,
       "instrument_status_checked": "2026-11-20",
       "published": "2025-09-25",
@@ -120177,7 +120246,7 @@
           "gloss": "Market surveillance authority and single point of contact."
         },
         {
-          "text": "ferma restando l'attribuzione alla Banca d'Italia, alla CONSOB e all'IVASS del ruolo di autorità di vigilanza del mercato ai sensi e secondo quanto previsto dall' articolo 74",
+          "text": "ferma restando l'attribuzione alla Banca d'Italia, alla CONSOB e all'IVASS del ruolo di autorità di vigilanza del mercato ai sensi e secondo quanto previsto dall'articolo 74",
           "gloss": "without prejudice to the attribution to the Banca d'Italia, CONSOB and IVASS of the role of market surveillance authority under and as provided by Article 74",
           "supports": [
             [
@@ -120214,7 +120283,7 @@
               "designation_note"
             ]
           ],
-          "accessed": "2026-11-07"
+          "accessed": "2026-12-30"
         },
         {
           "text": "designata quale autorità di notifica ai sensi dell'articolo 70 del medesimo regolamento",
@@ -180326,7 +180395,7 @@
       "publisher": "Câmara dos Deputados",
       "type": "primary",
       "published": "2026-11-04",
-      "accessed": "2026-11-10",
+      "accessed": "2026-12-30",
       "language": "pt",
       "origin": "BR",
       "excerpts": [
@@ -180359,8 +180428,8 @@
           "accessed": "2026-12-22"
         },
         {
-          "text": "Projeto de Lei 5960/2025, que institui o Marco de Fomento à Economia Digital no Brasil",
-          "gloss": "Bill 5960/2025, which establishes the Framework for the Promotion of the Digital Economy in Brazil",
+          "text": "Projeto de Lei 5960/25, que institui o Marco de Fomento à Economia Digital no Brasil",
+          "gloss": "Bill 5960/25, which establishes the Framework for the Promotion of the Digital Economy in Brazil",
           "supports": [
             [
               "jurisdictions",
@@ -180370,7 +180439,7 @@
               "notes"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-30"
         },
         {
           "text": "Prevista pelo projeto, a Rede de Institutos de Ciência e Tecnologia para a Economia Digital (Insoed)",
@@ -180388,9 +180457,9 @@
         }
       ],
       "snapshot": {
-        "retrieved": "2026-11-10T22:13:10Z",
-        "sha256": "f42093aed80245290a92b1e65936afd3a798c0a312173fb2c28cda8d2ccd9b52",
-        "text_sha256": "304b5e64e66fcab7751325ec25903ca2ed9fd537948b71fb12531e8bb2acb987",
+        "retrieved": "2026-12-30T11:10:22Z",
+        "sha256": "bca5f8c3b5dc9ba5276f5fa8bc8d0dea12bbb6adf75db095050619afbb35174d",
+        "text_sha256": "c8300f8f8f8b646864376d6cb1bb81dcb2346b130b5ff16d0025b01c4ff96d79",
         "text_scheme": 1
       }
     },
@@ -186638,12 +186707,12 @@
       "title_en": "The state budget for 2027",
       "publisher": "Stortinget",
       "type": "primary",
-      "accessed": "2026-11-25",
+      "accessed": "2026-12-30",
       "language": "no",
       "origin": "NO",
       "excerpts": [
         {
-          "text": "7. oktober la finansminister Jens Stoltenberg frem nasjonalbudsjettet og et forslag til Stortinget om statsbudsjett for 2027.",
+          "text": "7. oktober 2026 la finansminister Jens Stoltenberg frem nasjonalbudsjettet og et forslag til Stortinget om statsbudsjett for 2027.",
           "supports": [
             [
               "jurisdictions",
@@ -186657,14 +186726,14 @@
               "date"
             ]
           ],
-          "accessed": "2026-11-25",
-          "gloss": "On 7 October the Minister of Finance, Jens Stoltenberg, presented the national budget and a proposal to the Storting for the state budget for 2027."
+          "accessed": "2026-12-30",
+          "gloss": "On 7 October 2026 the Minister of Finance, Jens Stoltenberg, presented the national budget and a proposal to the Storting for the state budget for 2027."
         }
       ],
       "snapshot": {
-        "retrieved": "2026-11-25T15:12:21Z",
-        "sha256": "602720022ffe541e7569881f4083bd25142ed6d6ffc9ccfe8cf809786c460cc6",
-        "text_sha256": "02603ee43345dff18ea3298738e705385c779928fff425e6adfdebe21788c46d",
+        "retrieved": "2026-12-30T11:10:20Z",
+        "sha256": "46b8fa7aa6baffad53040640e11e6f3f797a2b48b67434ac08b88f7b0605e203",
+        "text_sha256": "64fd053e0467dcae9456d9ff3ffeadf6a4bf9490ccee2272d8777100cba3dfd8",
         "text_scheme": 1
       }
     },
@@ -226976,7 +227045,7 @@
     },
     {
       "id": "ch-cyd-superintelligence-report-2025",
-      "url": "https://www.cydcampus.admin.ch/dam/de/sd-web/i5s7sxvDek7D/ar_W_T_Superintelligence_public_.pdf",
+      "url": "https://cyber-defence-campus.github.io/projects/publications/pdf/2025-08_superintelligence-an-initial-assessment.pdf",
       "title": "Superintelligence: An Initial Assessment and Trend Analysis",
       "publisher": "Cyber-Defence Campus",
       "type": "primary",
@@ -226984,7 +227053,7 @@
       "origin": "CH",
       "published": "2025-08-19",
       "archive_url": "https://web.archive.org/web/20251027115556if_/https://www.cydcampus.admin.ch/dam/de/sd-web/i5s7sxvDek7D/ar_W_T_Superintelligence_public_.pdf",
-      "accessed": "2026-12-22",
+      "accessed": "2026-12-30",
       "excerpts": [
         {
           "text": "The roadmap at Figure 8 describes how AI will evolve in three phases. First, current AI is characterized by very powerful but often energy-consuming models. Then, by 2030, there will be a probable transition to AGI.",
@@ -227001,7 +227070,7 @@
               "text"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-30"
         },
         {
           "text": "Then, by 2030, there will be a probable transition to AGI.",
@@ -227023,7 +227092,7 @@
               "note"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-30"
         },
         {
           "text": "Finally, there is the speculative horizon of ASI planned for post-2030, which poses risks of loss of control.",
@@ -227045,7 +227114,7 @@
               "note"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-30"
         },
         {
           "text": "Thun, August 19, 2025",
@@ -227067,7 +227136,7 @@
               "note"
             ]
           ],
-          "accessed": "2026-12-22"
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
