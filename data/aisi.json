@@ -24429,6 +24429,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Read Article 13 of the Law on Artificial Intelligence, on the conformity assessment of high-risk systems. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -24455,7 +24459,7 @@
           "vn-mst-ai-law-2026"
         ],
         "governance_note": "The ministry explains the AI Law; the law's Article 13 sets out how high-risk systems are assessed; the reviewed account identifies regulation rather than an institute evaluating advanced models for their capabilities or behaviour risks.",
-        "why_none": "We found no Vietnamese law or government decision that gives a body the task of testing advanced AI models. What we did find: a Law on Artificial Intelligence (passed by the National Assembly, December 2025, in force since March 2026), which sorts AI systems into three risk levels and bans uses such as faking or simulating real people or events to manipulate people deliberately and systematically, causing serious harm."
+        "why_none": "We found no Vietnamese law or government decision that gives a body the task of testing advanced AI models. What we did find: a Law on Artificial Intelligence (passed by the National Assembly, December 2025, in force since March 2026), which sorts AI systems into three risk levels, requires a conformity assessment, in some cases by the provider itself, before high-risk systems are used, and bans uses such as faking or simulating real people or events to manipulate people deliberately and systematically, causing serious harm."
       },
       "source_ids": [
         "vn-mst-ai-law-2026",
@@ -24796,7 +24800,7 @@
       "related_bodies": [
         {
           "name": "National Information and Communications Technology Authority (NICTA)",
-          "role": "The communications regulator. A draft national AI policy of November 2026 proposes to extend its mandate to AI: risk classification, approval of high-risk uses, compliance monitoring, incident reports and enforcement.",
+          "role": "The communications regulator. A draft national AI policy of November 2026 proposes to extend its mandate to AI: risk classification, approval of high-risk uses, compliance monitoring, incident reports and enforcement. NICTA would also coordinate supervised testing of AI uses with sector regulators.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -24824,6 +24828,10 @@
           {
             "date": "2026-10-17",
             "scope": "Attempted preservation of cited source copies and checked saved-copy hashes; failures remain in source access notes. This source-evidence work is not a full factual recheck of the record."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the draft national AI policy of November 2026 in its saved copy for the supervised testing it would have the regulator coordinate. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -25987,7 +25995,7 @@
       "related_bodies": [
         {
           "name": "Digital RMI project",
-          "role": "It is a government programme for telecommunications reform, digital government, cybersecurity and digital skills.",
+          "role": "A June 2021 plan describes it as a government project, supported by the World Bank, for telecommunications reform, digital government, cybersecurity and digital skills.",
           "counts_as_aisi": false,
           "source_ids": [
             "mh-recheck2-digital-rmi-2021"
@@ -26030,6 +26038,10 @@
           {
             "date": "2026-10-24",
             "scope": "Re-ran searches in English for a government-designated institute that evaluates advanced models, or a commitment, proposal or study naming one. No qualifying institute or commitment was identified; no Marshall Islands result was returned; results concerned other island jurisdictions. Kept low: no primary source from the jurisdiction describing its AI governance set-up was found; the cited ICT and digital documents mention AI only in passing or not at all. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the Digital RMI project's plan of June 2021 in its saved copy. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -26822,7 +26834,7 @@
         {
           "name": "Department of Communications and Digital Transformation",
           "website": "https://digital.gov.vu/",
-          "role": "In 2021 the Council of Ministers approved turning the Office of the Government Chief Information Officer into the department; under the Digital Transformation Act 2025 it oversees the implementation of the Digital Transformation Masterplan and is to develop and enforce national AI frameworks; no AI evaluation role was found.",
+          "role": "In 2021 the Council of Ministers approved turning the Office of the Government Chief Information Officer into the department; under the Digital Transformation Act 2025 it oversees the implementation of the Digital Transformation Masterplan, is to develop and enforce national AI frameworks, and is to assess and certify government ICT systems against technical and security standards. Its Director decides on permits for AI services. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "vu-dailypost-2026-08-primary-proposal",
@@ -26867,6 +26879,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the Digital Transformation Act No. 42 of 2025 in its saved copy for the department's powers over ICT systems and AI services. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -26900,7 +26916,7 @@
           "vu-dailypost-2026-08-primary-proposal"
         ],
         "governance_note": "The government's account states that Vanuatu is procuring development of its National AI Strategy and asks regional assistance to complement national work already underway. The governance finding rests on that country-specific procurement, not on participation in the Pacific principles or the Standards Australia regional project.",
-        "why_none": "We found no law or government decision in Vanuatu that gives a body the task of testing advanced AI models. What we did find: a National AI Strategy (development being procured by the government) and the Digital Technologies and AI Principles for the Pacific (adopted by regional ICT ministers, supported by the government in 2026)."
+        "why_none": "We found no law or government decision in Vanuatu that gives a body the task of testing advanced AI models. What we did find: a Digital Transformation Act (in force since December 2025), under which a government department is to develop and enforce national AI frameworks, a National AI Strategy (development being procured by the government), and the Digital Technologies and AI Principles for the Pacific (adopted by regional ICT ministers, supported by the government in 2026)."
       },
       "source_ids": [
         "vu-dailypost-2026-08-primary-proposal",
@@ -27497,6 +27513,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Read the presidential decree of February 2026 that set up the Digital Development Council. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -27523,7 +27543,7 @@
           "az-techaz-primary-proposal"
         ],
         "governance_note": "The primary strategy account assigns AI information-security risk analysis in state bodies; that remit does not establish evaluation of the safety of advanced models.",
-        "why_none": "We found no Azerbaijani law or government decision that gives a body the task of testing advanced AI models. What we did find: an Artificial Intelligence Strategy for 2025 to 2028 (approved by the President, March 2025) and a presidential task for the State Service for Special Communications and Information Security to analyse information security risks where state bodies use AI.",
+        "why_none": "We found no Azerbaijani law or government decision that gives a body the task of testing advanced AI models. What we did find: an Artificial Intelligence Strategy for 2025 to 2028 (approved by the President, March 2025), a Digital Development Council that coordinates state policy on digitalisation and AI (presidential decree, February 2026) and a presidential task for the State Service for Special Communications and Information Security to analyse information security risks where state bodies use AI.",
         "passes": [
           {
             "date": "2026-11-17",
@@ -27547,7 +27567,8 @@
       },
       "source_ids": [
         "az-techaz-primary-proposal",
-        "az-techaz"
+        "az-techaz",
+        "az-digital-council-decree-2026"
       ],
       "region": {
         "id": "142",
@@ -28169,7 +28190,7 @@
           },
           {
             "date": "2026-12-30",
-            "scope": "Reread the ministry's briefing on its AI department and the decree of 18 December 2026 in their saved copies. Status unchanged. Partial check, not a full record re-check."
+            "scope": "Reread the ministry's briefing on its AI department and the decree of 18 December 2026 in their saved copies, and read three accounts of the date and publication of the AI Law. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -28287,7 +28308,10 @@
         "kz-akorda-ai-council-2026-10",
         "kz-harvard-hsil-2026",
         "kz-maidd-ai-law-in-force-2026",
-        "kz-decree-1607-2026"
+        "kz-decree-1607-2026",
+        "kz-ai-law-cdb-2025",
+        "kz-kazpravda-ai-law-signed-2025",
+        "kz-pavlodar-ai-law-publication"
       ],
       "notes": "The AI Law of 17 November 2025 took effect on 18 January 2026, 60 days after its official publication, and sorts AI systems into minimal, medium and high risk. High-risk systems must pass an independent check before they can enter the list of trusted AI systems.",
       "region": {
@@ -28494,13 +28518,14 @@
       "related_bodies": [
         {
           "name": "Sub-Council for Artificial Intelligence and Applied Research (SCIA)",
-          "role": "It is a sub-council that serves as a platform to align national efforts on AI and emerging technologies. At its launch in April 2026 its members were to collaborate on the main strategic documents, the transposition of the AI Act into national legislation and the designation of an authority to implement and monitor AI policy; the draft AI law of November 2026 names ARCOM as that authority.",
+          "role": "It is a consultative sub-council that serves as a platform to align national efforts on AI and emerging technologies. At its launch in April 2026 its members were to collaborate on the main strategic documents, the transposition of the AI Act into national legislation and the designation of an authority to implement and monitor AI policy; the draft AI law of November 2026 names ARCOM as that authority. The draft national AI programme for 2027-2030 would have the sub-council make methodological recommendations on evaluating AI systems, without power to approve, certify or authorise them.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-1d596937d56158c08af7c384243663b8",
           "source_ids": [
             "md-eu4digital",
-            "md-draft-ai-law-2026"
+            "md-draft-ai-law-2026",
+            "md-draft-ai-programme-2026"
           ]
         },
         {
@@ -28555,6 +28580,10 @@
           {
             "date": "2026-12-26",
             "scope": "The sub-council's tasks are now dated, and the authority named in the draft law is given. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the draft national AI programme for 2027-2030 and the EU4Digital report on the sub-council in their saved copies. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29126,6 +29155,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the December 2024 report to the parliamentary committee in its saved copy: the study is first of all about whether to use AI; a university conference also looked at how to regulate it. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29199,7 +29232,7 @@
           "sm-programma-economico-2027"
         ],
         "governance_note": "A December 2024 record of the Great and General Council says the government is studying AI with the University of San Marino, including investment in the sector, and calls this an ongoing study of whether to use the technology. It names no body to evaluate advanced models. The government's 2027 economic programme reports an AI pilot project at the Labour Office, run through San Marino Innovation.",
-        "why_none": "We found no law or government decision in San Marino that gives a body the task of testing advanced AI models. What we did find: in December 2024 the government said it was studying AI with the University of San Marino, also with a view to investment; its 2027 economic programme reports an AI pilot project at the Labour Office."
+        "why_none": "We found no law or government decision in San Marino that gives a body the task of testing advanced AI models. What we did find: a government study of AI with the University of San Marino, first of all on whether to use the technology and also with a view to investment (reported to a parliamentary committee, December 2024), and an AI pilot project at the Labour Office (reported in the government's 2027 economic programme)."
       },
       "source_ids": [
         "sm-gov-home",
@@ -29290,6 +29323,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Read a press report of August 2025 on an interdepartmental commission for the regulation of AI. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29323,14 +29360,14 @@
           "tj-recheck2-strategy-2040"
         ],
         "governance_note": "The national AI strategy's institutional, coordination and standards provisions were retrieved; the teaching institute and regional centre are not established as evaluators of advanced models.",
-        "why_none": "We found no Tajik law or government decision that gives a body the task of testing advanced AI models. What we did find: a Strategy for the Development of Artificial Intelligence to 2040 (adopted by the government, 2022), which plans a Law on Artificial Intelligence and an Artificial Intelligence Council. A news report of February 2025 mentions a Council on Artificial Intelligence under a Tajik ministry."
+        "why_none": "We found no Tajik law or government decision that gives a body the task of testing advanced AI models. What we did find: a Strategy for the Development of Artificial Intelligence to 2040 (adopted by the government, 2022), which plans a Law on Artificial Intelligence and an Artificial Intelligence Council; and an Interdepartmental Commission for the Regulation of Artificial Intelligence (set up by the Agency of Innovation and Digital Technologies under the President, according to a press report of August 2025)."
       },
       "source_ids": [
         "tj-president-home",
         "tj-recheck2-strategy-2040",
         "tj-recheck2-teaching-institute",
         "tj-recheck2-regional-ai-centre",
-        "tj-the-tech-uae-2025"
+        "tj-kazinform-ai-commission-2025"
       ],
       "notes": "The AI strategy to 2040, as amended in January 2025, says that Tajikistan has not yet named a single state body responsible for AI.",
       "kind": "state",
@@ -33838,6 +33875,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Read the National Assembly's minutes of 19 August 2026 for the vote on Bill 588 and reread the strategy's red-team passage in the saved gazette. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33890,7 +33931,8 @@
         "pa-mobiletime-ley",
         "r4-pa-data-safety",
         "pa-gaceta-30520a",
-        "pa-panamaamerica-veto-2026"
+        "pa-panamaamerica-veto-2026",
+        "pa-asamblea-acta-2026-08-19"
       ],
       "related_bodies": [
         {
@@ -33922,7 +33964,7 @@
         {
           "name": "Instituto Nacional de Ciberseguridad (INC, planned)",
           "name_en": "National Cybersecurity Institute (INC, planned)",
-          "role": "The adopted strategy plans a national cybersecurity institute with an AI-security specialisation, including monitoring adversarial attacks on national AI models. We found no text that gives it the task of testing advanced AI models. Under the strategy, the government is also to set up a national red team; the strategy does not assign this to INC.",
+          "role": "The adopted strategy plans a national cybersecurity institute with an AI-security specialisation, including monitoring adversarial attacks on national AI models. We found no text that gives it the task of testing advanced AI models. Under the strategy, the government is also to set up a national red team to test critical infrastructure against AI-driven attacks; the adopted text does not assign this to INC.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -33955,7 +33997,7 @@
           ]
         }
       ],
-      "notes": "The National Assembly reported in August 2026 that Bill 588, on the adaptive governance of AI, had had its third debate. The President partially vetoed the bill on 28 September 2026 and returned it to the Assembly; no record that it has since become law was found.",
+      "notes": "The National Assembly passed Bill 588, on the adaptive governance of AI, in third debate on 19 August 2026. The President partially vetoed the bill on 28 September 2026 and returned it to the Assembly; no record that it has since become law was found.",
       "next_check": {
         "date": "2027-01-16",
         "reason": "Check whether any implementing act gives INC the task of evaluating AI models; the current strategy names a cybersecurity institute with an AI-security specialisation. Read the current AI governance bill for any qualifying institute provision."
@@ -34373,6 +34415,10 @@
           {
             "date": "2026-11-10",
             "scope": "Re-read Resolution 0001/2025 for the agency's role: Art. 19 bars requiring disclosure of source code, architecture, weights or training data, which does not show that the agency cannot evaluate models. Narrowed the role and notes to say that no mandate for it to evaluate advanced models was identified. Wording correction only; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Read the gazette contents entry for Legislative Decree No. 674 in its saved copy and a press report on the decree; the decree's own pages, image scans read in full in November 2026, were not reread. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34406,7 +34452,7 @@
           "sv-ania-resolucion-2025"
         ],
         "governance_note": "The retrieved ANIA resolution describes the decentralised National AI Agency and its governance remit, without an identified mandate to evaluate advanced models for their capabilities or behaviour risks.",
-        "why_none": "We found no Salvadoran law or government decision that gives a body the task of testing advanced AI models. What we did find: a law to promote AI (February 2025), a National AI Agency (created by the law), and rules on registering AI systems and on a supervised sandbox (issued by the agency)."
+        "why_none": "We found no Salvadoran law or government decision that gives a body the task of testing advanced AI models. What we did find: a law to promote AI and create a National AI Agency (February 2025), rules on registering AI systems and on a supervised sandbox (issued by the agency), and a decree with special provisions for national AI and robotics projects (published in the Official Gazette, September 2026)."
       },
       "source_ids": [
         "sv-ania-resolucion-2025",
@@ -34613,6 +34659,10 @@
           {
             "date": "2026-12-26",
             "scope": "Added the national AI strategy of 2024 and the digital agency's task under Law 20.212. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Read Decree No. 276/025 of December 2025 on regulatory sandboxes. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34660,13 +34710,14 @@
         {
           "name": "AGESIC",
           "website": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento",
-          "role": "It is Uruguay's agency for electronic government and the information society. Law 20.212 of 2023 gives it the task of designing and developing a national strategy on data and AI and of making recommendations to public and private bodies on AI systems. It has added AI to its cybersecurity work and is considering changes to the national cybersecurity framework. As of 29 June 2026 it had not yet revised specific cybersecurity guidelines or recommendations.",
+          "role": "It is Uruguay's agency for electronic government and the information society. Law 20.212 of 2023 gives it the task of designing and developing a national strategy on data and AI and of making recommendations to public and private bodies on AI systems. Under a decree of December 2025 it approves regulatory sandboxes, especially for data and AI projects, on the report of a committee that its representative chairs and that assesses and monitors them. It has added AI to its cybersecurity work and is considering changes to the national cybersecurity framework. As of 29 June 2026 it had not yet revised specific cybersecurity guidelines or recommendations.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-5484fbbdceb95e68b966eecd24350a3f",
           "source_ids": [
             "uy-busqueda-agesic",
-            "uy-law-20212-art-74"
+            "uy-law-20212-art-74",
+            "uy-decreto-276-2025"
           ]
         },
         {
@@ -36326,6 +36377,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the government decision of June 2026 in its saved copy for the task it gives the National AI Directorate. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36473,12 +36528,13 @@
       "related_bodies": [
         {
           "name": "National AI Directorate",
-          "role": "It coordinates the national AI programme, including compute, research, skills and applications, as a Prime Minister's Office body.",
+          "role": "It coordinates the national AI programme, including compute, research, skills and applications, as a Prime Minister's Office body. A government decision of June 2026 tasks it with setting up and heading a team whose work includes developing safety metrics and testing and evaluation tools for AI. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "il-globes-2026",
             "il-r6-ai-action-frontiers",
-            "il-r6-national-ai-launch"
+            "il-r6-national-ai-launch",
+            "il-dec4255-2026"
           ],
           "kind": "other",
           "id": "related_bodies-8ae64c9fe45a50c794b32a8b01445424"
@@ -36725,6 +36781,10 @@
           {
             "date": "2026-12-26",
             "scope": "Read the government's guide to its AI governance framework (March 2026) and added the Software Engineering Competence Center as a related body. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Read the National Council's policy on the use of AI by government bodies, in effect since October 2026. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36821,12 +36881,13 @@
         },
         {
           "name": "National Council for Artificial Intelligence, Quantum Computing and Emerging Technologies (until January 2026: National Council for AI)",
-          "role": "It was established in 2019, and its scope was widened in January 2026, when it took its present name. It is the highest body responsible for steering AI policy and its governance in Egypt. Its functions include setting ethical principles, governance policies and standards for AI use.",
+          "role": "It was established in 2019, and its scope was widened in January 2026, when it took its present name. It is the highest body responsible for steering AI policy and its governance in Egypt. Its functions include setting ethical principles, governance policies and standards for AI use. Under its policy on the use of AI by government bodies, in effect since October 2026, entities that the Council designates are to carry out external reviews, audits and assessments of government bodies' AI systems; systems that need such a review may not operate without approval from the Council or an entity it authorises.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-8bd4fa1e9442568783b918c2680beea0",
           "source_ids": [
-            "eg-mcit-ai-council"
+            "eg-mcit-ai-council",
+            "eg-responsible-ai-policy-government-2026"
           ]
         },
         {
@@ -40321,6 +40382,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Read the ministry's list of the bodies it supervises for the digital agency's AI task. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40370,12 +40435,12 @@
           "name": "Agence des Systèmes d'Information et du Numérique (ASIN)",
           "name_en": "Information Systems and Digital Agency (ASIN)",
           "website": "https://asin.bj/",
-          "role": "It contributes to implementing projects, according to the national AI and big-data strategy.",
+          "role": "Its tasks include integrating AI into public services in support of the national AI strategy, according to the Ministry of Digital Transformation and Innovation.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-9391ab7a436c5aeebe1fcdc16e388ddc",
           "source_ids": [
-            "bj-sniam-2023"
+            "bj-mtdi-bodies-2026"
           ]
         },
         {
@@ -40447,6 +40512,10 @@
           {
             "date": "2026-12-15",
             "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (1 December 2026). Applied: the summary gives the minister's policy statement to the ITU's PP-26 conference that an AI policy is being developed, in place of the August 2025 account. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the minister's 2026 statement to the International Telecommunication Union in its saved copy: the AI policy is still being developed. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40476,7 +40545,7 @@
           "bw-dailynews-ai-policy-2025"
         ],
         "governance_note": "The government's news service quotes the responsible assistant minister on finalising national AI policy and shaping governance and data-ethics frameworks.",
-        "why_none": "We found no law or government decision in Botswana that gives a body the task of testing advanced AI models. What we did find: a National AI Policy (under finalisation, the Assistant Minister of Communications and Innovation said in August 2025), following an AI readiness assessment with UNESCO.",
+        "why_none": "We found no law or government decision in Botswana that gives a body the task of testing advanced AI models. What we did find: a National AI Policy (still being developed, the Minister of Communications and Innovation said in a 2026 statement to the International Telecommunication Union), following an AI readiness assessment with UNESCO.",
         "passes": [
           {
             "date": "2026-12-01",
@@ -40505,12 +40574,12 @@
       "related_bodies": [
         {
           "name": "Ministry of Communications and Innovation",
-          "role": "Its assistant minister said in August 2025 that the government is working on finalising a national AI policy.",
+          "role": "Its minister said in a 2026 statement to the International Telecommunication Union that Botswana is developing an AI policy.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-7fa822db376e5c6bbbfbf949ab39ea47",
           "source_ids": [
-            "bw-dailynews-ai-policy-2025"
+            "bw-itu-pp26-statement-2026"
           ]
         },
         {
@@ -43165,6 +43234,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the Executive Mansion's report on Executive Order 163 in its saved copy: the order is in force for one year. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -43242,7 +43315,7 @@
         {
           "name": "Office of Technology, Digitalization and Innovation (OTDI)",
           "website": "https://otdi.gov.lr/",
-          "role": "It was created within the Office of the President by Executive Order 163 of April 2026 to coordinate digital transformation. We found no text that gives it the task of testing advanced AI models; we read two reports of the order, not the order itself.",
+          "role": "It was created within the Office of the President by Executive Order 163 of April 2026, which is in force for one year, to coordinate digital transformation. We found no text that gives it the task of testing advanced AI models; we read two reports of the order, not the order itself.",
           "counts_as_aisi": false,
           "source_ids": [
             "lr-allafrica-summit-2026",
@@ -45358,6 +45431,10 @@
           {
             "date": "2026-12-23",
             "scope": "The new name of the university's AI centre. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the university's page on its AI centre: the page is headed with the centre's new name; the list of centres keeps the old one. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -45396,7 +45473,7 @@
         {
           "name": "Somali National University Artificial Intelligence Center (SNUAIC)",
           "website": "https://snu.edu.so/centers/somali-national-artificial-intelligence-centre/",
-          "role": "It is Somali National University's centre for AI research, education, innovation and policy, which the university's page still called the Somali National Artificial Intelligence Center (SNAIC) in October 2026. We found no text that gives it the task of testing advanced AI models.",
+          "role": "It is Somali National University's centre for AI research, education, innovation and policy; the university's list of centres still calls it the Somali National Artificial Intelligence Centre (SNAIC). We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-so-snu-ai-centre",
@@ -46798,7 +46875,7 @@
     {
       "id": "ZW",
       "name": "Zimbabwe",
-      "summary": "No qualifying institute identified. The National AI Strategy 2026-2030 was launched in March 2026; its planned AI Strategy Implementation Office is to commission and oversee independent audits of AI systems. We found no task of testing advanced AI models in the strategy.",
+      "summary": "No qualifying institute identified. The National AI Strategy 2026-2030 was launched in March 2026; its planned AI Strategy Implementation Office is to audit AI systems for bias and performance, and to commission and oversee independent audits. We found no task of testing advanced AI models in the strategy.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -46822,6 +46899,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the AI strategy's list of the Implementation Office's tasks in its saved copy. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -46886,7 +46967,7 @@
         },
         {
           "name": "AI Strategy Implementation Office (Ministry of ICT)",
-          "role": "It is a planned office to oversee the rollout of the national AI strategy. Under the strategy, it would also commission and oversee independent audits of AI systems. We found no source saying that it has been set up.",
+          "role": "It is a planned office to oversee the rollout of the national AI strategy. Under the strategy, it would also audit AI systems for bias and performance, and commission and oversee independent audits. We found no source saying that it has been set up.",
           "counts_as_aisi": false,
           "source_ids": [
             "zw-businesstimes-2025",
@@ -75947,6 +76028,36 @@
           ],
           "accessed": "2026-10-17",
           "gloss": "This Law takes effect on 1 March 2026, except for the matters specified in Article 35."
+        },
+        {
+          "text": "Hệ thống trí tuệ nhân tạo có rủi ro cao phải được đánh giá sự phù hợp theo quy định của Luật này trước khi đưa vào sử dụng hoặc khi có thay đổi đáng kể trong quá trình sử dụng.",
+          "gloss": "High-risk AI systems must undergo a conformity assessment under this Law before being put into use or when there is a significant change during use.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Đối với các hệ thống trí tuệ nhân tạo có rủi ro cao khác: nhà cung cấp tự đánh giá sự phù hợp hoặc thuê tổ chức đánh giá sự phù hợp",
+          "gloss": "For other high-risk AI systems: the provider carries out the conformity assessment itself or hires a conformity assessment body",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VN"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -76696,6 +76807,23 @@
             ]
           ],
           "accessed": "2026-12-26"
+        },
+        {
+          "text": "The new SCIA consultative structure is a transformation of the previous Sub-Council for Artificial Intelligence and Data Governance",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MD"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1d596937d56158c08af7c384243663b8"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ]
     },
@@ -81401,9 +81529,9 @@
           "gloss": "Supervised testing, validation, regulatory learning",
           "anchors": [
             {
-              "text": "Sandbox Regulatório Nacional de IA",
+              "text": "Centro Nacional de Testes, Avaliação e Auditoria de IA / Sandbox Regulatório Nacional de IA",
               "kind": "heading",
-              "gloss": "National AI Regulatory Sandbox"
+              "gloss": "National Centre for AI Testing, Evaluation and Auditing / National AI Regulatory Sandbox"
             }
           ]
         }
@@ -90650,6 +90778,17 @@
               },
               "check",
               "governance_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5ad9b88ac7dc5ef792a22d0bea69fb11"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-10-18"
@@ -94910,24 +95049,6 @@
       },
       "excerpts": [
         {
-          "text": "Elle contribue à la mise en œuvre des projets",
-          "gloss": "It contributes to the implementation of projects",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "BJ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-9391ab7a436c5aeebe1fcdc16e388ddc"
-              },
-              "role"
-            ]
-          ],
-          "accessed": "2026-12-21"
-        },
-        {
           "text": "En attendant la mise en place d’un organe de régulation de l’IA",
           "gloss": "Pending the setting up of an AI regulatory body",
           "supports": [
@@ -94976,21 +95097,18 @@
       },
       "excerpts": [
         {
-          "text": "Government is working on finalising a National Artificial Intelligence (AI) Policy, Assistant Minister of Communications and Innovation",
+          "text": "this came after an AI Readiness Foundation initiative together with UNESCO",
           "supports": [
             [
               "jurisdictions",
               {
                 "id": "BW"
               },
-              "related_bodies",
-              {
-                "id": "related_bodies-7fa822db376e5c6bbbfbf949ab39ea47"
-              },
-              "role"
+              "check",
+              "why_none"
             ]
           ],
-          "accessed": "2026-11-11"
+          "accessed": "2026-12-30"
         }
       ]
     },
@@ -95038,6 +95156,25 @@
                 "id": "BW"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BW"
+              },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7fa822db376e5c6bbbfbf949ab39ea47"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-15"
@@ -95051,6 +95188,25 @@
                 "id": "BW"
               },
               "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BW"
+              },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7fa822db376e5c6bbbfbf949ab39ea47"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-15"
@@ -95084,6 +95240,25 @@
                 "id": "BW"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BW"
+              },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7fa822db376e5c6bbbfbf949ab39ea47"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-15"
@@ -104314,6 +104489,57 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "The Republic of the Marshall Islands (RMI) Government, with the support of the World Bank, has prepared the Digital RMI Project",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MH"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7d734d29691e5dc8925294f3605fe96f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Component 1. Public Private Partnership and Market Structure Reform",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MH"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7d734d29691e5dc8925294f3605fe96f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Component 2. Digital Government Platforms, Cybersecurity and Digital Skills",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MH"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7d734d29691e5dc8925294f3605fe96f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "origin": "MH",
@@ -129514,6 +129740,23 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "NICTA, under its proposed AI mandate, will coordinate supervised testing with relevant sector regulators.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5b0e3c1fa7d44e0e9d3c6a2f81b7c940"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -133823,9 +134066,9 @@
           ]
         },
         {
-          "text": "Agencija je pristojna za nadzor nad skladnostjo visokotveganih sistemov UI, urejenih z zakonodajo Unije iz oddelka A Priloge I Uredbe 2024/1689/EU, z zahtevami Uredbe 2024/1689/EU, nad skladnostjo visokotveganih sistemov UI iz 2. in 4. točke ter pod (a) in (d) 5. točke Priloge III",
-          "gloss": "The Agency is responsible for supervising the compliance of high-risk AI systems governed by the Union legislation in Section A of Annex I to Regulation 2024/1689/EU with the requirements of that Regulation, and the compliance of high-risk AI systems in points 2 and 4 and under (a) and (d) of point 5 of Annex III",
-          "accessed": "2026-12-23",
+          "text": "nad skladnostjo visokotveganih sistemov UI iz 2. in 4. točke ter pod (a) in (d) 5. točke Priloge III Uredbe 2024/1689/EU z zahtevami Uredbe 2024/1689/EU in nad 50. členom Uredbe 2024/1689/EU.",
+          "gloss": "the compliance of high-risk AI systems in points 2 and 4 and under (a) and (d) of point 5 of Annex III to Regulation 2024/1689/EU with the requirements of that Regulation, and Article 50 of that Regulation.",
+          "accessed": "2026-12-30",
           "supports": [
             [
               "jurisdictions",
@@ -133838,6 +134081,13 @@
               },
               "text"
             ]
+          ],
+          "anchors": [
+            {
+              "text": "Agencija je pristojna za nadzor nad skladnostjo visokotveganih sistemov UI, urejenih z zakonodajo Unije iz oddelka A Priloge I Uredbe 2024/1689/EU, z zahtevami Uredbe 2024/1689/EU,",
+              "kind": "provision",
+              "gloss": "The Agency is responsible for supervising the compliance of high-risk AI systems governed by the Union legislation in Section A of Annex I to Regulation 2024/1689/EU with the requirements of that Regulation,"
+            }
           ]
         },
         {
@@ -140597,6 +140847,40 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "Somali National Artificial Intelligence Centre (SNAIC)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f0bd9c01e61350f0acc8a9b4bd1b91f0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Somali National University Artificial Intelligence Center (SNUAIC)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f0bd9c01e61350f0acc8a9b4bd1b91f0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -141787,6 +142071,23 @@
             ]
           ],
           "accessed": "2026-12-21"
+        },
+        {
+          "text": "a group of ethical hackers tasked with continuously testing the resilience of critical infrastructure against AI-driven attacks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5ad9b88ac7dc5ef792a22d0bea69fb11"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ]
     },
@@ -166279,6 +166580,14 @@
               },
               "check",
               "governance_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SM"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-10-24",
@@ -176874,7 +177183,54 @@
         "sha256": "48c7123d829932d6af0ad7fef85430cabbcb98be547b240d59575d9abd14e3e4",
         "text_sha256": "2aa75749a014b2d4ef525d9e087370d844dd9e6c3bc92c37438224d722d88ffe",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Decreto No. 674.- Disposiciones Especiales para la",
+          "gloss": "Decree No. 674: Special provisions for the",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SV"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Ejecución de los Proyectos Nacionales de Inteligencia Artificial,",
+          "gloss": "Execution of the National Artificial Intelligence Projects,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SV"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Robótica y Otras Tecnologías Similares",
+          "gloss": "Robotics and Other Similar Technologies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SV"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "no-doffin-2026-116502",
@@ -189259,7 +189615,45 @@
         "text_sha256": "451c836551d9e862d1f2b1f5f6963e31e47211c7bd638f54dc5e1fc7a99aba09",
         "text_scheme": 1
       },
-      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.gov.il/he/pages/dec4255-2026."
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.gov.il/he/pages/dec4255-2026.",
+      "excerpts": [
+        {
+          "text": "להטיל על המטה לבינה מלאכותית להקים צוות בראשותו",
+          "gloss": "to task the AI Directorate with setting up a team headed by it",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8ae64c9fe45a50c794b32a8b01445424"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "פיתוח רוחבי וענפי של פרקטיקות מיטביות, הנחיות רגולטוריות, מדדי בטיחות, כלי בדיקה והערכה, מנגנוני ניהול וניטור סיכונים וכלים נוספים",
+          "gloss": "cross-sector and sector-specific development of best practices, regulatory guidelines, safety metrics, testing and evaluation tools, mechanisms for managing and monitoring risks, and further tools",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8ae64c9fe45a50c794b32a8b01445424"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "kh-mptc-draft-strategy-2025",
@@ -189574,9 +189968,99 @@
                 "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "to assess, arrange for audit, and certify all ICT systems across government for compliance with approved technical and security standards",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "an artificial intelligence (AI) and AI-related data services permit",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "The Director may after receiving an application under section 14:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "grant an ICT service permit with or without conditions",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Commencement: 17/12/2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ]
     },
@@ -266416,6 +266900,23 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "Executive Order No. 163 takes effect immediately and will remain in force for one year, during which the government will pursue legislation to institutionalize digital governance reforms.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4e3258f3b6a75d0ab176058e6de3bc79"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -267958,6 +268459,30 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "Conduct audits of AI systems for bias and performance.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-920e476ea45b5dc88b7165140d8efc30"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZW"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -270687,6 +271212,24 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "formularea de recomandări metodologice privind evaluarea sistemelor IA, fără efect de aprobare, certificare sau autorizare",
+          "gloss": "making methodological recommendations on the evaluation of AI systems, without the effect of approval, certification or authorisation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MD"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1d596937d56158c08af7c384243663b8"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -273177,39 +273720,6 @@
       }
     },
     {
-      "id": "tj-the-tech-uae-2025",
-      "url": "https://the-tech.kz/?p=24978",
-      "title": "Tajikistan and the UAE discussed cooperation in the field of artificial intelligence",
-      "publisher": "The Tech (Kazakhstan)",
-      "type": "secondary",
-      "published": "2025-02-11",
-      "language": "en",
-      "origin": "KZ",
-      "accessed": "2026-12-23",
-      "excerpts": [
-        {
-          "text": "The event was attended by the leadership of the Council on Artificial Intelligence under the Ministry of Tajikistan",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "TJ"
-              },
-              "check",
-              "why_none"
-            ]
-          ],
-          "accessed": "2026-12-23"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-23T10:55:43Z",
-        "sha256": "10bc6a4106b8435980d57065ac9d16aad5486e59b99a25bcd838838b2541a5e2",
-        "text_sha256": "534fcd7eef2daad6614a3e7508d3d5c4363174e8c1e8a41852d9da0c45704b17",
-        "text_scheme": 1
-      }
-    },
-    {
       "id": "tm-turkmenportal-forum-2026",
       "url": "https://turkmenportal.com/en/news/107135-undp-and-the-ministry-of-communications-of-turkmenistan-advance-artificial-intelligence-and-innovation-at-the-digital-forum-of-turkmenistan-2026",
       "title": "UNDP and the Ministry of Communications of Turkmenistan Advance Artificial Intelligence and Innovation at the Digital Forum of Turkmenistan 2026",
@@ -275169,6 +275679,482 @@
         "retrieved": "2026-12-30T11:04:11Z",
         "sha256": "b1e347e5fa6061486aced5d8363714aa04e4fe5e2904a746bfe225b5458d9ff8",
         "text_sha256": "0de2e370cc1b6dd2874da39e414878f192933467f575873d81fcfda229340005",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "az-digital-council-decree-2026",
+      "url": "https://mincom.gov.az/storage/pages/3990/azerbaycan-respublikasinda-reqemsallasma-elektron-hokumet-suni-intellekt-ve-innovasiya-sahelerinde-fealiyyetin-tekmillesdirilmesi-ile-bagli-bezi-tedbirler-haqqinda.pdf",
+      "title": "Azərbaycan Respublikasında rəqəmsallaşma, elektron hökumət, süni intellekt və innovasiya sahələrində fəaliyyətin təkmilləşdirilməsi ilə bağlı bəzi tədbirlər haqqında",
+      "title_en": "On certain measures to improve activity in digitalisation, e-government, artificial intelligence and innovation in the Republic of Azerbaijan",
+      "publisher": "Ministry of Digital Development and Transport, Azerbaijan (presidential decree)",
+      "type": "primary",
+      "published": "2026-02-27",
+      "accessed": "2026-12-30",
+      "language": "az",
+      "origin": "AZ",
+      "legal_text": true,
+      "instrument_status_checked": "2026-12-30",
+      "excerpts": [
+        {
+          "text": "1. Azərbaycan Respublikasının Rəqəmsal İnkişaf Şurası (bundan sonra – Şura) yaradılsın.",
+          "gloss": "1. The Digital Development Council of the Republic of Azerbaijan (hereinafter the Council) shall be established.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AZ"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "rəqəmsallaşma, elektron hökumət, süni intellekt və innovasiya sahələrində (bundan sonra – rəqəmsal inkişaf)",
+          "gloss": "in digitalisation, e-government, artificial intelligence and innovation (hereinafter digital development)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AZ"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "dövlət proqramlarında nəzərdə tutulmuş tədbirlərin icrasına nəzarəti və dövlət orqanları (qurumları) arasında siyasətin əlaqələndirilməsini təmin etsin",
+          "gloss": "[the Council shall] ensure oversight of the implementation of the measures provided for in state programmes and the coordination of policy among state bodies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AZ"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:14:36Z",
+        "sha256": "9e239e26754babb989057a089e08143d894e8bb8380f076f8eda7a8c07f088d6",
+        "text_sha256": "f8eb569a984d3128033d5eaeeaa6ab43f1d1d9eed12db53053cfe6e7195cbee6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "bj-mtdi-bodies-2026",
+      "url": "https://innovation.gouv.bj/le-ministere/directions-et-organismes.md",
+      "title": "Directions et organismes sous tutelle",
+      "title_en": "Directorates and supervised bodies",
+      "publisher": "Ministère de la Transformation Digitale et de l'Innovation, Bénin",
+      "type": "primary",
+      "accessed": "2026-12-30",
+      "language": "fr",
+      "origin": "BJ",
+      "access_note": "Text version of the ministry's page https://innovation.gouv.bj/le-ministere/directions-et-organismes. The page gives no date.",
+      "excerpts": [
+        {
+          "text": "Intégration de l'intelligence artificielle dans les services publics, en appui à la Stratégie Nationale d'IA",
+          "gloss": "Integration of artificial intelligence into public services, in support of the National AI Strategy",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BJ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9391ab7a436c5aeebe1fcdc16e388ddc"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "ASIN — Agence des Systèmes d'Information et du Numérique",
+              "kind": "heading",
+              "gloss": "ASIN, Information Systems and Digital Agency"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:14:36Z",
+        "sha256": "1e58fc1577f9748918ea86f0ba16f8882858e64cdaf7874405c5ad827c6948ad",
+        "text_sha256": "2a376ecb6bedba450d75a40a48e186f89a3a02d0e6ee35fafdda52ede1868743",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eg-responsible-ai-policy-government-2026",
+      "url": "https://mcit.gov.eg/Upcont/Documents/Publications_22112026000_Policy_on_the_Responsible_Use_of_AI_in_Egyptian_Government_Entities.pdf",
+      "title": "Policy on the Responsible Use of Artificial Intelligence in Egyptian Government Entities",
+      "publisher": "National Council for Artificial Intelligence, Quantum Computing, and Emerging Technologies, Egypt",
+      "type": "primary",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "EG",
+      "access_note": "The document gives no publication date; its file name carries 22 November 2026.",
+      "excerpts": [
+        {
+          "text": "The entities designated by the National Council for Artificial Intelligence shall conduct external reviews, audits, and assessments of AI systems and uses in accordance with the Council’s mandate and the applicable approved controls and procedures.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8bd4fa1e9442568783b918c2680beea0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Effective Date 1 October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8bd4fa1e9442568783b918c2680beea0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Systems or uses requiring external review or approval shall not be put into operation, or allowed to continue operating, unless approval has been obtained from the National Council for Artificial Intelligence or, as applicable, from entities authorized by the Council to perform such functions.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8bd4fa1e9442568783b918c2680beea0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:14:36Z",
+        "sha256": "a46d610e672354ea693cee980c297ecc0fff300e3f1f63964335d104174e9087",
+        "text_sha256": "bdf20f04f7dd331fbc60850b17585851e8a54e8fbc4d4cf9ee83ec7d1fa295ad",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kz-ai-law-cdb-2025",
+      "url": "https://cdb.kz/sistema/pravovaya-baza/ob-iskusstvennom-intellekte-zakon-230-viii-230/",
+      "title": "Об искусственном интеллекте (Закон 230-VIII)",
+      "title_en": "On Artificial Intelligence (Law 230-VIII)",
+      "publisher": "cdb.kz (legal database)",
+      "type": "secondary",
+      "published": "2025-11-17",
+      "accessed": "2026-12-30",
+      "language": "ru",
+      "origin": "KZ",
+      "legal_text": true,
+      "instrument_status_checked": "2026-12-30",
+      "excerpts": [
+        {
+          "text": "Закон Республики Казахстан от 17 ноября 2025 года № 230-VIII ЗРК",
+          "gloss": "Law of the Republic of Kazakhstan of 17 November 2025, No. 230-VIII ZRK",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KZ"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:14:37Z",
+        "sha256": "0d175f7e8c677e35def497c3b4a0aa9d2931923c4ed4475162e2e2845b58a405",
+        "text_sha256": "3113109629fa609d770c58585c46ffd2a3c36bd2ba115550eccad62a41f82bb3",
+        "text_scheme": 1
+      },
+      "access_note": "Law text as republished by a private legal database. The page shows the edition of 17 November 2025, without later amendments; used only for the date and number of the law."
+    },
+    {
+      "id": "kz-kazpravda-ai-law-signed-2025",
+      "url": "https://kazpravda.kz/n/prezident-podpisal-zakon-ob-iskusstvennom-intellekte/",
+      "title": "Президент подписал закон об искусственном интеллекте",
+      "title_en": "President signs law on artificial intelligence",
+      "publisher": "Kazakhstanskaya Pravda",
+      "type": "secondary",
+      "published": "2025-11-17",
+      "accessed": "2026-12-30",
+      "language": "ru",
+      "origin": "KZ",
+      "excerpts": [
+        {
+          "text": "Глава государства Касым-Жомарт Токаев подписал Закон Республики Казахстан «Об искусственном интеллекте», сообщает Kazpravda.kz со ссылкой на Акорду",
+          "gloss": "Head of State Kassym-Jomart Tokayev signed the Law of the Republic of Kazakhstan \"On Artificial Intelligence\", Kazpravda.kz reports, citing Akorda",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KZ"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:14:37Z",
+        "sha256": "b2b3815beb1ef9a82d70649e53bc91e4f1a26b2e2fc2111412c6d5104fd9cb72",
+        "text_sha256": "0ae8149b92b6d3d46775ed87de147a7d392221583a5dd1f9c24e070c0ebe7832",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kz-pavlodar-ai-law-publication",
+      "url": "https://pavlodar.com/zakon/info?dok=07005",
+      "title": "Закон Республики Казахстан от 17.11.2025 N 230-VIII \"Об искусственном интеллекте\"",
+      "title_en": "Law of the Republic of Kazakhstan of 17.11.2025 No. 230-VIII \"On Artificial Intelligence\"",
+      "publisher": "pavlodar.com (legal reference site)",
+      "type": "secondary",
+      "accessed": "2026-12-30",
+      "language": "ru",
+      "origin": "KZ",
+      "access_note": "A private legal reference site; used only for the date and place of the first publication of the law. The page gives no publication date of its own.",
+      "excerpts": [
+        {
+          "text": "\"Казахстанская правда\" от 18 ноября 2025 г. N 222",
+          "gloss": "\"Kazakhstanskaya Pravda\" of 18 November 2025, No. 222 (first publication)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KZ"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:14:37Z",
+        "sha256": "c1944505abab54e69851e951371f5b034bcd480e2ff0b6edc2ea2628da6d379d",
+        "text_sha256": "a8d5bb1d57fdc11994901cc8aead12d6bd2d9a14dd87ca4d9a25bcdb2c0137c4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "pa-asamblea-acta-2026-08-19",
+      "url": "https://s3-legispan.asamblea.gob.pa/legispan/ACTAS/2020/2026/PLENO/2026_8_19_A_PLENO.pdf",
+      "title": "Acta en la primera legislatura del tercer periodo de sesiones ordinarias del periodo constitucional 2024-2029, correspondiente al 19 de agosto de 2026",
+      "title_en": "Minutes of the plenary sitting of 19 August 2026",
+      "publisher": "Asamblea Nacional de Panamá",
+      "type": "primary",
+      "published": "2026-08-19",
+      "accessed": "2026-12-30",
+      "language": "es",
+      "origin": "PA",
+      "excerpts": [
+        {
+          "text": "Cuarenta y seis (46) votos a favor. Cero (0) en contra. Cero (0) abstención. Ha sido aprobado.",
+          "gloss": "Forty-six (46) votes in favour. None (0) against. No (0) abstentions. It has been passed.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PA"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Queda abierto el tercer debate del Proyecto de Ley 588, Que establece la Gobernanza adaptativa de la inteligencia artificial de panamá.",
+          "gloss": "The third debate on Bill 588, which establishes the adaptive governance of artificial intelligence in Panama, is open.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PA"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Acta de la sesión ordinaria correspondiente al 19 de agosto de 2026",
+          "gloss": "Minutes of the ordinary sitting of 19 August 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PA"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:14:38Z",
+        "sha256": "6dda2aa581d8e4efe848a9b1c5fd5be31d3029502747fc33c2af5c9f3d79fc2c",
+        "text_sha256": "db3cd6e503c9b209bece3fd35dc7262b47e855a2cb3ab37936f2aedc1428298d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "tj-kazinform-ai-commission-2025",
+      "url": "https://qazinform.com/news/tajikistan-aims-to-create-regional-center-for-artificial-intelligence-of-central-asian-countries-28fdd1",
+      "title": "Tajikistan aims to create Regional Center for Artificial Intelligence of Central Asian Countries",
+      "publisher": "Kazinform",
+      "type": "secondary",
+      "published": "2025-08-16",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "KZ",
+      "excerpts": [
+        {
+          "text": "The Agency for Innovation and Digital Technologies under the President of the Republic of Tajikistan has established an Interdepartmental Commission for the Regulation of Artificial Intelligence, Khovar reports.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TJ"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:14:38Z",
+        "sha256": "cab9566347b512ad03ea71ec6e3d5c95009f9a79feaab77db0356ec1cd87af84",
+        "text_sha256": "546cb2feb92bdd5bccfc17cf8a771a41862151eb1522232bebc0531035c5539e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "uy-decreto-276-2025",
+      "url": "https://www.impo.com.uy/bases/decretos/276-2025",
+      "title": "Decreto N° 276/025: Reglamentación de los arts. 74 y 75 de la Ley 20.212, relativos a la promoción de proyectos innovadores, en especial en el área de uso de datos e inteligencia artificial",
+      "title_en": "Decree No. 276/025: Regulation of Articles 74 and 75 of Law 20.212, on promoting innovative projects, especially in the use of data and artificial intelligence",
+      "publisher": "IMPO (official publisher, Uruguay)",
+      "type": "primary",
+      "published": "2025-12-10",
+      "accessed": "2026-12-30",
+      "language": "es",
+      "origin": "UY",
+      "legal_text": true,
+      "instrument_status_checked": "2026-12-30",
+      "excerpts": [
+        {
+          "text": "Créase el Comité Técnico de Evaluación de Entornos Controlados, el que estará integrado por un representante de la Agencia para el Desarrollo del Gobierno de Gestión Electrónica y la Sociedad de la Información y del Conocimiento, que lo presidirá",
+          "gloss": "The Technical Committee for the Evaluation of Controlled Environments is created, composed of a representative of AGESIC, who shall chair it",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "UY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5484fbbdceb95e68b966eecd24350a3f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Monitorear el cumplimiento de las condiciones exigidas a los entornos controlados de prueba",
+          "gloss": "To monitor compliance with the conditions required of the controlled test environments",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "UY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5484fbbdceb95e68b966eecd24350a3f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "la promoción de proyectos innovadores, en especial en el área de uso de datos e inteligencia artificial",
+          "gloss": "the promotion of innovative projects, especially in the use of data and artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "UY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5484fbbdceb95e68b966eecd24350a3f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "para su evaluación, y posterior aprobación mediante resolución fundada por parte de la Agencia para el Desarrollo del Gobierno de Gestión Electrónica y la Sociedad de la Información y del Conocimiento",
+          "gloss": "for its assessment, and later approval by reasoned resolution of the Agency for the Development of Electronic Government and the Information and Knowledge Society (AGESIC)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "UY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5484fbbdceb95e68b966eecd24350a3f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:14:39Z",
+        "sha256": "37ae24bd5676eb8e65f719b0a0696301901f2fe121a68437f2e02bcfdc71f1da",
+        "text_sha256": "354c4fa803c0083a260d77fa990d2c4edbc048db428fa6141b1bdc9c9cfda330",
         "text_scheme": 1
       }
     }
