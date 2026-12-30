@@ -15170,7 +15170,8 @@
           "counts_as_aisi": false,
           "source_ids": [
             "lu-bill8476-authority-allocations",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "lu-law-606-medicines-agency-2026"
           ],
           "authority_roles": [
             "market_surveillance",
@@ -15179,7 +15180,8 @@
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-6619ef64a8905825891d4e69de0f0fd2"
+          "id": "related_bodies-6619ef64a8905825891d4e69de0f0fd2",
+          "designation_note": "A law of 1 December 2026 creates the agency; it takes effect on 1 June 2027."
         },
         {
           "name": "Autorité de contrôle judiciaire",
@@ -15426,7 +15428,8 @@
         "lu-mfin-ai-board-release-2026",
         "lu-ai-finance-board-2026",
         "r5-eu-ai-act-article74",
-        "lu-cnpd-sandkescht"
+        "lu-cnpd-sandkescht",
+        "lu-law-606-medicines-agency-2026"
       ],
       "region": {
         "id": "150",
@@ -16854,7 +16857,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-6aacc17652764fbcb76bba62b4595bcd",
-          "designation_note": "An act of December 2026 moved this role from the ministry responsible for the information society."
+          "designation_note": "An act of December 2026 moved this role from the ministry responsible for the information society. The Ministry of the Economy, Labour and Sport takes over the tasks within three months."
         }
       ],
       "next_check": {
@@ -17368,7 +17371,7 @@
                 "name": "Ministry responsible for artificial intelligence",
                 "basis": "mandate",
                 "claim_id": "claims-dc034473328a4d099dd667fe6e0fab00",
-                "note": "This has been the Ministry of the Economy, Labour and Sport since December 2026; it approves and monitors the bodies that check high-risk AI for biometrics."
+                "note": "This is now the Ministry of the Economy, Labour and Sport, which takes over by March 2027; it approves and monitors the bodies that check high-risk AI for biometrics."
               },
               {
                 "id": "bodies-a1f6098bd68f40d8aace8d00b631f7c8",
@@ -18704,6 +18707,91 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454"
+        },
+        {
+          "id": "related_bodies-61f98c8ed1f241128f0a60f511c22e35",
+          "name": "Inspecția Muncii",
+          "name_en": "Labour Inspectorate",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "designation_note": "AI in products under EU product safety rules",
+          "source_ids": [
+            "ro-memorandum-ai-act-authorities-2026",
+            "eu-ai-act-authorities-2026"
+          ]
+        },
+        {
+          "id": "related_bodies-86af908beeaf462ca5ce1935f2821cff",
+          "name": "Autoritatea Națională pentru Protecția Consumatorilor",
+          "name_en": "National Authority for Consumer Protection",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "designation_note": "AI in products under EU product safety rules",
+          "source_ids": [
+            "ro-memorandum-ai-act-authorities-2026",
+            "eu-ai-act-authorities-2026"
+          ]
+        },
+        {
+          "id": "related_bodies-16e6d46a4adc42968892353b66f523cc",
+          "name": "Autoritatea Navală Română",
+          "name_en": "Romanian Naval Authority",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "designation_note": "AI in products under EU product safety rules",
+          "source_ids": [
+            "ro-memorandum-ai-act-authorities-2026",
+            "eu-ai-act-authorities-2026"
+          ]
+        },
+        {
+          "id": "related_bodies-00ff7286de3f43f1ae4b22dea565cfa0",
+          "name": "Inspecția de Stat pentru Controlul Cazanelor, Recipientelor sub Presiune și Instalațiilor de Ridicat",
+          "name_en": "State Inspectorate for the Control of Boilers, Pressure Vessels and Lifting Installations",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "designation_note": "AI in products under EU product safety rules",
+          "source_ids": [
+            "ro-memorandum-ai-act-authorities-2026",
+            "eu-ai-act-authorities-2026"
+          ]
+        },
+        {
+          "id": "related_bodies-d8ed79a1b7514dad9ac7822ea29c5a8b",
+          "name": "Agenția Națională a Medicamentului și a Dispozitivelor Medicale din România",
+          "name_en": "National Agency for Medicines and Medical Devices of Romania",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
+          "designation_note": "AI in products under EU product safety rules",
+          "source_ids": [
+            "ro-memorandum-ai-act-authorities-2026",
+            "eu-ai-act-authorities-2026"
+          ]
         }
       ],
       "next_check": {
@@ -19384,7 +19472,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-8c4595e6d7515664b50c7ddcd5cab3a8",
-          "designation_note": "coordination of market surveillance by sector, and the transparency duties"
+          "designation_note": "coordination of market surveillance by sector, the transparency duties, and AI in critical digital infrastructure and radio equipment"
         },
         {
           "name": "Innovation Agency",
@@ -19435,7 +19523,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "AI in data protection and biometrics",
+          "designation_note": "AI in areas such as biometrics, law enforcement and migration",
           "source_ids": [
             "lt-infoerdve-ai-law-2026",
             "lt-infolex-ai-law-2026",
@@ -19454,12 +19542,138 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "AI in employment",
+          "designation_note": "AI in employment, lifts and cableways",
           "source_ids": [
             "lt-infoerdve-ai-law-2026",
             "lt-infolex-ai-law-2026",
             "eu-ai-act-authorities-2026",
             "lt-law-ai-act-implementation-2026"
+          ]
+        },
+        {
+          "id": "related_bodies-f9ecedf964f54e8a85856688d76c6307",
+          "name": "Valstybinė akreditavimo sveikatos priežiūros veiklai tarnyba prie Sveikatos apsaugos ministerijos",
+          "name_en": "State Accreditation Service for Health Care Activities",
+          "website": "https://vaspvt.lrv.lt/lt/",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "designated",
+          "designation_basis": "law",
+          "designation_note": "AI in medical devices",
+          "source_ids": [
+            "lt-law-ai-act-implementation-2026",
+            "eu-ai-act-authorities-2026"
+          ]
+        },
+        {
+          "id": "related_bodies-c5f8ce12cbf74e99bf4b58493031041e",
+          "name": "Valstybinė vartotojų teisių apsaugos tarnyba",
+          "name_en": "State Consumer Rights Protection Authority",
+          "website": "https://vvtat.lrv.lt/lt/",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "designated",
+          "designation_basis": "law",
+          "designation_note": "AI in products such as toys and gas appliances",
+          "source_ids": [
+            "lt-law-ai-act-implementation-2026",
+            "eu-ai-act-authorities-2026"
+          ]
+        },
+        {
+          "id": "related_bodies-3542dc46e97f4e119dbe74ff20f762a5",
+          "name": "Nacionalinė švietimo agentūra",
+          "name_en": "National Education Agency",
+          "website": "https://www.nsa.smsm.lt/",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "designated",
+          "designation_basis": "law",
+          "designation_note": "AI in schools and other education outside universities",
+          "source_ids": [
+            "lt-law-ai-act-implementation-2026",
+            "eu-ai-act-authorities-2026"
+          ]
+        },
+        {
+          "id": "related_bodies-efa4cb19983f4a3cba81ea7f45e0e659",
+          "name": "Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos",
+          "name_en": "Social Services Supervision Department",
+          "website": "https://sppd.lrv.lt/lt/",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "designated",
+          "designation_basis": "law",
+          "designation_note": "AI in social services and benefits",
+          "source_ids": [
+            "lt-law-ai-act-implementation-2026",
+            "eu-ai-act-authorities-2026"
+          ]
+        },
+        {
+          "id": "related_bodies-283c3f1e20384148857fba87de4618a7",
+          "name": "Studijų kokybės vertinimo centras",
+          "name_en": "Centre for Quality Assessment in Higher Education",
+          "website": "https://skvc.lrv.lt/lt/",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "designated",
+          "designation_basis": "law",
+          "designation_note": "AI in higher education",
+          "source_ids": [
+            "lt-law-ai-act-implementation-2026",
+            "eu-ai-act-authorities-2026"
+          ]
+        },
+        {
+          "id": "related_bodies-e675b881876c4deb950dfde4105121cc",
+          "name": "Valstybinė energetikos reguliavimo taryba",
+          "name_en": "National Energy Regulatory Council",
+          "website": "https://www.vert.lt/",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "designated",
+          "designation_basis": "law",
+          "designation_note": "AI in the supply of water, gas, heating and electricity",
+          "source_ids": [
+            "lt-law-ai-act-implementation-2026",
+            "eu-ai-act-authorities-2026"
+          ]
+        },
+        {
+          "id": "related_bodies-2dceb51c9af542c4a92632ba26bae806",
+          "name": "Lietuvos transporto saugos administracija",
+          "name_en": "Lithuanian Transport Safety Administration",
+          "website": "https://ltsa.lrv.lt/lt/",
+          "kind": "ai_act_authority",
+          "counts_as_aisi": false,
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "designated",
+          "designation_basis": "law",
+          "designation_note": "AI in road traffic and in recreational boats",
+          "source_ids": [
+            "lt-law-ai-act-implementation-2026",
+            "eu-ai-act-authorities-2026"
           ]
         }
       ],
@@ -19672,17 +19886,17 @@
                 "id": "bodies-e2e3e320db8a4cd485fb40a25766d0eb",
                 "name": "Valstybinė akreditavimo sveikatos priežiūros veiklai tarnyba prie Sveikatos apsaugos ministerijos",
                 "name_en": "State Accreditation Service for Health Care Activities",
-                "website": "https://vaspvt.lrv.lt/lt/",
                 "basis": "mandate",
-                "note": "It is to enforce the rules for high-risk AI in medical devices, which apply from August 2028."
+                "note": "It is to enforce the rules for high-risk AI in medical devices, which apply from August 2028.",
+                "body_id": "related_bodies-f9ecedf964f54e8a85856688d76c6307"
               },
               {
                 "id": "bodies-9b3d2132cb644f0d90b11c228abf189b",
                 "name": "Valstybinė vartotojų teisių apsaugos tarnyba",
                 "name_en": "State Consumer Rights Protection Authority",
-                "website": "https://vvtat.lrv.lt/lt/",
                 "basis": "mandate",
-                "note": "It is to enforce the rules for high-risk AI in products such as toys and gas appliances, which apply from August 2028."
+                "note": "It is to enforce the rules for high-risk AI in products such as toys and gas appliances, which apply from August 2028.",
+                "body_id": "related_bodies-c5f8ce12cbf74e99bf4b58493031041e"
               },
               {
                 "id": "bodies-fb0ed015cb194c1d83d5c2a7e92df497",
@@ -19696,25 +19910,25 @@
                 "id": "bodies-de19763fe61543199ecc3d8576c41085",
                 "name": "Nacionalinė švietimo agentūra",
                 "name_en": "National Education Agency",
-                "website": "https://www.nsa.smsm.lt/",
                 "basis": "mandate",
-                "note": "It is to enforce the rules for high-risk AI used in schools and other education outside universities, which apply from December 2027."
+                "note": "It is to enforce the rules for high-risk AI used in schools and other education outside universities, which apply from December 2027.",
+                "body_id": "related_bodies-3542dc46e97f4e119dbe74ff20f762a5"
               },
               {
                 "id": "bodies-0a100cae841a437397fc0b417e4abd08",
                 "name": "Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos",
                 "name_en": "Social Services Supervision Department",
-                "website": "https://sppd.lrv.lt/lt/",
                 "basis": "mandate",
-                "note": "It is to enforce the rules for high-risk AI used in social services and benefits, which apply from December 2027."
+                "note": "It is to enforce the rules for high-risk AI used in social services and benefits, which apply from December 2027.",
+                "body_id": "related_bodies-efa4cb19983f4a3cba81ea7f45e0e659"
               },
               {
                 "id": "bodies-c1625976221c432aadaf4099e964810c",
                 "name": "Studijų kokybės vertinimo centras",
                 "name_en": "Centre for Quality Assessment in Higher Education",
-                "website": "https://skvc.lrv.lt/lt/",
                 "basis": "mandate",
-                "note": "It is to enforce the rules for high-risk AI used in higher education, which apply from December 2027."
+                "note": "It is to enforce the rules for high-risk AI used in higher education, which apply from December 2027.",
+                "body_id": "related_bodies-283c3f1e20384148857fba87de4618a7"
               },
               {
                 "id": "bodies-6baa1240b932401ead5e571e94a15663",
@@ -19728,9 +19942,9 @@
                 "id": "bodies-e256a30bb5a743d9b6e24f308ad8c92d",
                 "name": "Valstybinė energetikos reguliavimo taryba",
                 "name_en": "National Energy Regulatory Council",
-                "website": "https://www.vert.lt/",
                 "basis": "mandate",
-                "note": "It is to enforce the rules for high-risk AI used in supplying water, gas, heating and electricity, which apply from December 2027."
+                "note": "It is to enforce the rules for high-risk AI used in supplying water, gas, heating and electricity, which apply from December 2027.",
+                "body_id": "related_bodies-e675b881876c4deb950dfde4105121cc"
               },
               {
                 "id": "bodies-3735b6c1d3884c1bb2bcbbc52ed51b42",
@@ -19744,9 +19958,9 @@
                 "id": "bodies-81506b21a7724a339f1ddf9668090b32",
                 "name": "Lietuvos transporto saugos administracija",
                 "name_en": "Lithuanian Transport Safety Administration",
-                "website": "https://ltsa.lrv.lt/lt/",
                 "basis": "mandate",
-                "note": "It is to enforce the rules for high-risk AI used in managing road traffic, from December 2027, and in recreational boats, from August 2028."
+                "note": "It is to enforce the rules for high-risk AI used in managing road traffic, from December 2027, and in recreational boats, from August 2028.",
+                "body_id": "related_bodies-2dceb51c9af542c4a92632ba26bae806"
               }
             ],
             "note": "In their own fields, all these authorities also supervise the EU AI Act's bans, under a law in force since December 2026.",
@@ -19919,9 +20133,9 @@
                 "id": "bodies-c5f2b5f753c748058e6055788d06eeb2",
                 "name": "Valstybinė vartotojų teisių apsaugos tarnyba",
                 "name_en": "State Consumer Rights Protection Authority",
-                "website": "https://vvtat.lrv.lt/lt/",
                 "basis": "mandate",
-                "note": "It is to receive reports of serious incidents with high-risk AI in products such as toys and gas appliances, from August 2028."
+                "note": "It is to receive reports of serious incidents with high-risk AI in products such as toys and gas appliances, from August 2028.",
+                "body_id": "related_bodies-c5f8ce12cbf74e99bf4b58493031041e"
               },
               {
                 "id": "bodies-500d3ffc3d0d40cb9f01c1ba8d8bb086",
@@ -19935,25 +20149,25 @@
                 "id": "bodies-808cd686b2a645a1a9b4c5299402f064",
                 "name": "Nacionalinė švietimo agentūra",
                 "name_en": "National Education Agency",
-                "website": "https://www.nsa.smsm.lt/",
                 "basis": "mandate",
-                "note": "It is to receive reports of serious incidents with high-risk AI used in schools and other education outside universities, from December 2027."
+                "note": "It is to receive reports of serious incidents with high-risk AI used in schools and other education outside universities, from December 2027.",
+                "body_id": "related_bodies-3542dc46e97f4e119dbe74ff20f762a5"
               },
               {
                 "id": "bodies-46f4881a2d9f47c5976948868858acda",
                 "name": "Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos",
                 "name_en": "Social Services Supervision Department",
-                "website": "https://sppd.lrv.lt/lt/",
                 "basis": "mandate",
-                "note": "It is to receive reports of serious incidents with high-risk AI used in social services and benefits, from December 2027."
+                "note": "It is to receive reports of serious incidents with high-risk AI used in social services and benefits, from December 2027.",
+                "body_id": "related_bodies-efa4cb19983f4a3cba81ea7f45e0e659"
               },
               {
                 "id": "bodies-3453d0932f8243eebbdf9c7ebaeb3de7",
                 "name": "Studijų kokybės vertinimo centras",
                 "name_en": "Centre for Quality Assessment in Higher Education",
-                "website": "https://skvc.lrv.lt/lt/",
                 "basis": "mandate",
-                "note": "It is to receive reports of serious incidents with high-risk AI used in higher education, from December 2027."
+                "note": "It is to receive reports of serious incidents with high-risk AI used in higher education, from December 2027.",
+                "body_id": "related_bodies-283c3f1e20384148857fba87de4618a7"
               },
               {
                 "id": "bodies-7eed08e81c444eaba0be58068d3e1f04",
@@ -19967,9 +20181,9 @@
                 "id": "bodies-643f4849f5ab40fa8504594fb2d62323",
                 "name": "Valstybinė energetikos reguliavimo taryba",
                 "name_en": "National Energy Regulatory Council",
-                "website": "https://www.vert.lt/",
                 "basis": "mandate",
-                "note": "It is to receive reports of serious incidents with high-risk AI used in supplying water, gas, heating and electricity, from December 2027."
+                "note": "It is to receive reports of serious incidents with high-risk AI used in supplying water, gas, heating and electricity, from December 2027.",
+                "body_id": "related_bodies-e675b881876c4deb950dfde4105121cc"
               },
               {
                 "id": "bodies-ef14aa9edb7147289612fcda9d8d8221",
@@ -19983,9 +20197,9 @@
                 "id": "bodies-154047c490ef42289fbb0e0780c23622",
                 "name": "Lietuvos transporto saugos administracija",
                 "name_en": "Lithuanian Transport Safety Administration",
-                "website": "https://ltsa.lrv.lt/lt/",
                 "basis": "mandate",
-                "note": "It is to receive reports of serious incidents with high-risk AI used in managing road traffic, from December 2027, and in recreational boats, from August 2028."
+                "note": "It is to receive reports of serious incidents with high-risk AI used in managing road traffic, from December 2027, and in recreational boats, from August 2028.",
+                "body_id": "related_bodies-2dceb51c9af542c4a92632ba26bae806"
               }
             ],
             "note": "Under the EU AI Act, member states choose who receives reports of serious incidents with AI in medical devices; no text read shows whom Lithuania has chosen.",
@@ -20452,7 +20666,8 @@
         "lv-law-financial-dora-ai-2025",
         "lv-ptac-statute-ai-2025",
         "lv-ikvd-statute-ai-2026",
-        "lv-law-campaign-ai-amendment-2024"
+        "lv-law-campaign-ai-amendment-2024",
+        "lv-mic-sandbox-first-decisions"
       ],
       "region": {
         "id": "150",
@@ -20486,11 +20701,11 @@
           "id": "claims-7b25fd5a6fa3419d89caa9b84da9f18a",
           "kind": "function",
           "code": "sandbox",
-          "basis": "mandate",
+          "basis": "activity",
           "body_id": "related_bodies-dfe423ca3f655331836f4c5ef5c43a20",
-          "text": "The Artificial Intelligence Centre Law tasks it with organising, with the competent institutions, a special regulatory environment in which rules different from those in force may apply, so that AI systems can be developed, tested and improved.",
+          "text": "It has adopted administrative acts that set the conditions for developing and testing two AI systems made in Latvia in a controlled environment, supervised by the competent institutions.",
           "source_ids": [
-            "lv-likumi-ai-centre"
+            "lv-mic-sandbox-first-decisions"
           ]
         },
         {
@@ -20838,13 +21053,14 @@
                 "id": "bodies-4020021cd96348dbb9a6108cbf12019a",
                 "body_id": "related_bodies-dfe423ca3f655331836f4c5ef5c43a20",
                 "name": "Artificial Intelligence Centre (MIC)",
-                "basis": "mandate",
+                "basis": "activity",
                 "claim_id": "claims-7b25fd5a6fa3419d89caa9b84da9f18a",
-                "note": "By law it is to organise, with the competent authorities, an environment for developing and testing AI systems in which some legal rules may be set aside."
+                "note": "By law it runs a test environment with the competent authorities; it has admitted two AI systems, and the developer of one says it has already improved its system there."
               }
             ],
             "source_ids": [
-              "lv-likumi-ai-centre"
+              "lv-likumi-ai-centre",
+              "lv-mic-sandbox-first-decisions"
             ]
           }
         ]
@@ -92761,17 +92977,6 @@
         {
           "text": "Centrs sadarbībā ar kompetentajām institūcijām organizē speciālo regulatīvo vidi, kurā var darboties no spēkā esošiem normatīvajiem aktiem atšķirīgi noteikumi, lai nodrošinātu mākslīgā intelekta sistēmu izstrādi, pārbaudi un attīstību.",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "claims",
-              {
-                "id": "claims-7b25fd5a6fa3419d89caa9b84da9f18a"
-              },
-              "text"
-            ],
             [
               "jurisdictions",
               {
@@ -298780,6 +298985,74 @@
               "gloss": "In the act implementing the EU regulation laying down harmonised rules on artificial intelligence"
             }
           ]
+        },
+        {
+          "text": "Akti o notranji organizaciji in sistemizaciji delovnih mest Ministrstva za notranje zadeve in javno upravo, Ministrstva za gospodarstvo, delo in šport ter Urada Vlade Republike Slovenije za informacijsko varnost se s tem zakonom uskladijo v treh mesecih od njegove uveljavitve.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6aacc17652764fbcb76bba62b4595bcd"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-8d77f40934fd4bbda925924e8cd99237"
+              },
+              "note"
+            ]
+          ],
+          "gloss": "The acts on the internal organisation and posts of the Ministry of the Interior and Public Administration, the Ministry of the Economy, Labour and Sport and the Government Information Security Office are brought into line with this act within three months of its entry into force.",
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "V tem roku Ministrstvo za gospodarstvo, delo in šport ter Urad Vlade Republike Slovenije za informacijsko varnost od Ministrstva za notranje zadeve in javno upravo prevzameta naloge v skladu s tem zakonom",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6aacc17652764fbcb76bba62b4595bcd"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-8d77f40934fd4bbda925924e8cd99237"
+              },
+              "note"
+            ]
+          ],
+          "gloss": "Within this period the Ministry of the Economy, Labour and Sport and the Government Information Security Office take over the tasks under this act from the Ministry of the Interior and Public Administration",
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -304331,6 +304604,17 @@
                 "id": "bodies-43d541d63f044be084909db9f1090e58"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8c4595e6d7515664b50c7ddcd5cab3a8"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -304789,6 +305073,17 @@
                 "id": "bodies-43d541d63f044be084909db9f1090e58"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8c4595e6d7515664b50c7ddcd5cab3a8"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-30",
@@ -304828,6 +305123,39 @@
                 "id": "bodies-e2e3e320db8a4cd485fb40a25766d0eb"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f9ecedf964f54e8a85856688d76c6307"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f9ecedf964f54e8a85856688d76c6307"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f9ecedf964f54e8a85856688d76c6307"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -304906,6 +305234,39 @@
                 "id": "bodies-c5f2b5f753c748058e6055788d06eeb2"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c5f8ce12cbf74e99bf4b58493031041e"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c5f8ce12cbf74e99bf4b58493031041e"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c5f8ce12cbf74e99bf4b58493031041e"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -305101,6 +305462,39 @@
                 "id": "bodies-808cd686b2a645a1a9b4c5299402f064"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3542dc46e97f4e119dbe74ff20f762a5"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3542dc46e97f4e119dbe74ff20f762a5"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3542dc46e97f4e119dbe74ff20f762a5"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -305179,6 +305573,39 @@
                 "id": "bodies-46f4881a2d9f47c5976948868858acda"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-efa4cb19983f4a3cba81ea7f45e0e659"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-efa4cb19983f4a3cba81ea7f45e0e659"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-efa4cb19983f4a3cba81ea7f45e0e659"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -305257,6 +305684,39 @@
                 "id": "bodies-3453d0932f8243eebbdf9c7ebaeb3de7"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-283c3f1e20384148857fba87de4618a7"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-283c3f1e20384148857fba87de4618a7"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-283c3f1e20384148857fba87de4618a7"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -305335,6 +305795,17 @@
                 "id": "bodies-7eed08e81c444eaba0be58068d3e1f04"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d7ef6c2937f15d7caf4381ab50134730"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -305413,6 +305884,39 @@
                 "id": "bodies-643f4849f5ab40fa8504594fb2d62323"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e675b881876c4deb950dfde4105121cc"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e675b881876c4deb950dfde4105121cc"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e675b881876c4deb950dfde4105121cc"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -305491,6 +305995,17 @@
                 "id": "bodies-ef14aa9edb7147289612fcda9d8d8221"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a6ec2edc791056ee86a4ef920073cb15"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -305537,6 +306052,17 @@
                 "id": "bodies-ef14aa9edb7147289612fcda9d8d8221"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a6ec2edc791056ee86a4ef920073cb15"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-30",
@@ -305608,6 +306134,39 @@
                 "id": "bodies-154047c490ef42289fbb0e0780c23622"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2dceb51c9af542c4a92632ba26bae806"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2dceb51c9af542c4a92632ba26bae806"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2dceb51c9af542c4a92632ba26bae806"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -305654,6 +306213,17 @@
                 "id": "bodies-154047c490ef42289fbb0e0780c23622"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2dceb51c9af542c4a92632ba26bae806"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-30",
@@ -309511,6 +310081,17 @@
                 "id": "bodies-6be9782664e1401f948da2dfc58363e2"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a7fd99e27add5a04be794afd5b5d0c43"
+              },
+              "designation_state"
             ]
           ],
           "accessed": "2026-12-30",
@@ -310923,6 +311504,61 @@
                 "code": "incident_response"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-61f98c8ed1f241128f0a60f511c22e35"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-86af908beeaf462ca5ce1935f2821cff"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-16e6d46a4adc42968892353b66f523cc"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-00ff7286de3f43f1ae4b22dea565cfa0"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d8ed79a1b7514dad9ac7822ea29c5a8b"
+              },
+              "designation_state"
             ]
           ],
           "gloss": "The draft act will also cover the designation of the authorities and institutions referred to in the previous paragraphs as market surveillance authorities and as notifying authority respectively.",
@@ -310972,6 +311608,206 @@
           ],
           "gloss": "the designation of the National Authority for Management and Regulation in Communications as market surveillance authority and single point of contact for the AI Regulation",
           "accessed": "2026-12-17"
+        },
+        {
+          "text": "desemnarea autorităților din Anexa la prezentul Memorandum ca autorități de supraveghere a pieței pentru sistemele de AI cu grad ridicat de risc aflate în legătură cu produsele care fac obiectul de reglementare al actelor normative unionale",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-61f98c8ed1f241128f0a60f511c22e35"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-61f98c8ed1f241128f0a60f511c22e35"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-86af908beeaf462ca5ce1935f2821cff"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-86af908beeaf462ca5ce1935f2821cff"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-16e6d46a4adc42968892353b66f523cc"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-16e6d46a4adc42968892353b66f523cc"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-00ff7286de3f43f1ae4b22dea565cfa0"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-00ff7286de3f43f1ae4b22dea565cfa0"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d8ed79a1b7514dad9ac7822ea29c5a8b"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d8ed79a1b7514dad9ac7822ea29c5a8b"
+              },
+              "designation_note"
+            ]
+          ],
+          "gloss": "to designate the authorities in the annex to this memorandum as market surveillance authorities for high-risk AI systems linked to products covered by the EU acts",
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "- Inspecția Muncii - Autoritatea Națională pentru Protecția Consumatorilor - Autoritatea Navală Română - Inspecția de Stat pentru Controlul Cazanelor, Recipientelor sub Presiune și Instalațiilor de Ridicat",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-61f98c8ed1f241128f0a60f511c22e35"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-86af908beeaf462ca5ce1935f2821cff"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-16e6d46a4adc42968892353b66f523cc"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-00ff7286de3f43f1ae4b22dea565cfa0"
+              },
+              "designation_state"
+            ]
+          ],
+          "gloss": "Labour Inspectorate; National Authority for Consumer Protection; Romanian Naval Authority; State Inspectorate for the Control of Boilers, Pressure Vessels and Lifting Installations",
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "Autorități de supraveghere a pieței potrivit secțiunii A din Anexa I la Regulamentul privind AI:",
+              "kind": "heading",
+              "gloss": "Market surveillance authorities under Section A of Annex I to the AI Regulation:"
+            }
+          ]
+        },
+        {
+          "text": "- Agenția Națională a Medicamentului și a Dispozitivelor Medicale din România",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d8ed79a1b7514dad9ac7822ea29c5a8b"
+              },
+              "designation_state"
+            ]
+          ],
+          "gloss": "National Agency for Medicines and Medical Devices of Romania",
+          "accessed": "2026-12-30",
+          "anchors": [
+            {
+              "text": "Autorități de supraveghere a pieței potrivit secțiunii A din Anexa I la Regulamentul privind AI:",
+              "kind": "heading",
+              "gloss": "Market surveillance authorities under Section A of Annex I to the AI Regulation:"
+            }
+          ]
         }
       ]
     },
@@ -315925,6 +316761,139 @@
         "retrieved": "2026-12-30T14:05:27Z",
         "sha256": "d12d151139b5e75da0c9c0eea6d9b9c01ddbb0699e53763ee65f6a1a5f659fb0",
         "text_sha256": "b23ac57c4130dc09e0f86afb2ce699861ffef2e65e17f1849942af94640587a7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lv-mic-sandbox-first-decisions",
+      "url": "https://ailatvia.lv/mic-pirmie-admin-akti/",
+      "title": "MIC pieņem pirmos administratīvos aktus par augsta riska MI sistēmu izstrādi speciālajā regulatīvajā vidē",
+      "title_en": "The AI Centre adopts its first administrative acts on developing high-risk AI systems in the special regulatory environment",
+      "publisher": "Mākslīgā intelekta centrs",
+      "type": "primary",
+      "accessed": "2026-12-30",
+      "language": "lv",
+      "origin": "LV",
+      "excerpts": [
+        {
+          "text": "Mākslīgā intelekta centrs (MIC) ir pieņēmis administratīvos aktus, kas nosaka nosacījumus divu Latvijā izstrādātu mākslīgā intelekta sistēmu izstrādei un pārbaudei kontrolētā vidē kompetento iestāžu uzraudzībā.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-4020021cd96348dbb9a6108cbf12019a"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "claims",
+              {
+                "id": "claims-7b25fd5a6fa3419d89caa9b84da9f18a"
+              },
+              "text"
+            ]
+          ],
+          "gloss": "The Artificial Intelligence Centre (MIC) has adopted administrative acts that set the conditions for developing and testing two AI systems made in Latvia in a controlled environment, supervised by the competent authorities.",
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "MI centra smilškaste mums sniedz gan skaidrību par dokumentāciju, gan ļoti praktisku ieguvumu. Jau pirmajās nedēļās sadarbībā ar MIC un Datu valsts inspekciju mēs būtiski pilnveidojām platformas arhitektūru.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-4020021cd96348dbb9a6108cbf12019a"
+              },
+              "note"
+            ]
+          ],
+          "gloss": "The AI centre's sandbox gives us both clarity about documentation and a very practical gain. Already in the first weeks, working with MIC and the Data State Inspectorate, we substantially improved the platform's architecture.",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T17:50:42Z",
+        "sha256": "caf1d94d40f5eb096ee156068fba7ec2423c9296706a805923be2ae0001cefdb",
+        "text_sha256": "16d7db14f40b45c316447f93578eb05bc9940e4e4d6118e4a99b56db3fcb32fa",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lu-law-606-medicines-agency-2026",
+      "url": "https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2026/12/01/a606/jo/fr/pdfa/eli-etat-leg-loi-2026-12-01-a606-jo-fr-pdfa.pdf",
+      "title": "Loi du 1er décembre 2026 portant création d’un établissement public nommé « Agence luxembourgeoise des médicaments et produits de santé »",
+      "title_en": "Law of 1 December 2026 creating the Luxembourg Agency for Medicines and Health Products",
+      "publisher": "Journal officiel du Grand-Duché de Luxembourg",
+      "type": "primary",
+      "published": "2026-12-15",
+      "accessed": "2026-12-30",
+      "legal_text": true,
+      "language": "fr",
+      "origin": "LU",
+      "excerpts": [
+        {
+          "text": "Il est créé un établissement public sous la dénomination « Agence luxembourgeoise des médicaments et produits de santé »",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6619ef64a8905825891d4e69de0f0fd2"
+              },
+              "designation_note"
+            ]
+          ],
+          "gloss": "A public body is created under the name \"Luxembourg Agency for Medicines and Health Products\"",
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "La présente loi entre en vigueur le premier jour du sixième mois qui suit celui de sa publication au Journal officiel du Grand-Duché de Luxembourg.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6619ef64a8905825891d4e69de0f0fd2"
+              },
+              "designation_note"
+            ]
+          ],
+          "gloss": "This law enters into force on the first day of the sixth month after that of its publication in the Official Journal of the Grand Duchy of Luxembourg.",
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T17:51:15Z",
+        "sha256": "fd57c9da1dce4e69de952e53d712538660831ad6c5381046afd5548daa6bb8be",
+        "text_sha256": "82f45fb7ae735cce026851ed9bb591344a3941dbdcc61ea1bb2b9752e9fd2435",
         "text_scheme": 1
       }
     }
