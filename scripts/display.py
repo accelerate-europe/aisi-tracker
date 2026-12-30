@@ -1298,6 +1298,8 @@ def setup_steps(jurisdiction, union, institutes=()):
         del step["sources"]
         actor_once(step, union)
         step["status"] = max(after[i] for i in (step["id"], *step["also"]))[1]  # after the step's latest event in the authored order
+    if len(steps) == 1:  # one event is no list: on paper its full account opens the page instead (the Print principle)
+        steps[0]["account"] = next(e["description"] for e in events if e["id"] == steps[0]["id"])
     return steps
 
 

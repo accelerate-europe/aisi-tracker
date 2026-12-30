@@ -208,6 +208,8 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     assert [a.get_text() for a in links] == ["Download as PDF", "Download this record (JSON)", "Suggest a correction", "Main page", "Compare the institutes", *listed, "Full method"]
     if listed:
         assert links[5]["href"] == "../index.html#world"
+    # The PDF stands in the head too, on the check line or under an institute's facts.
+    assert [a["href"] for a in soup.select("header .state-head > :is(.state-checkline, .state-pdf) > a[download]")] == ["gb.pdf"]
     assert links[0]["href"] == posixpath.basename(agent_files.state_pdf("GB")) and links[2]["href"] == rendered["correctionHref"]
     # The foot line of every printed sheet and the line at the head of the first, as the CSS strings that the print section reads.
     assert soup.html["style"].startswith(f"--print-name: 'AI safety and security institutions: {record['name']} \u00b7 ")

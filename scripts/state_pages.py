@@ -180,9 +180,9 @@ STATE_STYLE = """
 .state-page :is(.state-rest, .state-bodies, .state-why, .state-sources, .cite) { max-width: var(--text-edge); } /* boxes and lists end at the one edge too (item 15c) */
 .state-page .state-sources > ol { margin-top: 0; }
 .state-page .state-sources > details { margin-top: var(--sp-3); }
-.state-page .state-checkline { color: var(--muted); margin: var(--sp-2) 0 0; }
+.state-page :is(.state-checkline, .state-pdf) { color: var(--muted); margin: var(--sp-2) 0 0; } .state-page .state-pdf { margin-top: var(--sp-4); }
 .state-page .state-head > .status-note { margin-top: var(--sp-1); max-width: var(--content-width); }
-.state-page .state-checkline a { color: inherit; white-space: nowrap; }
+.state-page :is(.state-checkline, .state-pdf) a { color: inherit; white-space: nowrap; }
 .state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
 .state-page .state-sources > .how .running-text { font: inherit; }
 .state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
@@ -193,7 +193,7 @@ STATE_STYLE = """
   :root[data-js] .state-page .partner-lines > .partner-line:not(.open) { display: flex; }
   .state-page details::details-content { content-visibility: visible; display: contents; }
   /* Words that only lead to a place on the screen. */
-  .state-page :is(.archive-copy, .sep-gap:has(+ .archive-copy), .state-checkline, .who-institute .who-said:has(> a[href^="#"]), a[href$="#definition"], .who-legend > a, a[href*="publications.html"]:not(.print-part, .development-text *), .quote, .source-statement, .reread-tail, .sep-gap:has(+ .reread-tail)), #coverage :is(.who-legend, .who-peer, .who-eu, .who-box .who-institute:not(:has(.fn-own-note))), .state-page footer .wordmark, .state-page #foot :is(.sep-gap, .meta-item:has(> a)) { display: none; }
+  .state-page :is(.archive-copy, .sep-gap:has(+ .archive-copy), .state-checkline, .state-pdf, .who-institute .who-said:has(> a[href^="#"]), a[href$="#definition"], .who-legend > a, a[href*="publications.html"]:not(.print-part, .development-text *), .quote, .source-statement, .reread-tail, .sep-gap:has(+ .reread-tail)), #coverage :is(.who-legend, .who-peer, .who-eu, .who-box .who-institute:not(:has(.fn-own-note))), .state-page footer .wordmark, .state-page #foot :is(.sep-gap, .meta-item:has(> a)) { display: none; }
   /* One grid for the sheet: names and dates in the rail, then the text; inside the text, a cell's name or an entry's date, then its words. */
   /* One vertical scale (owner, 30 Dec 2026): a heading to its own content, between entries, before a group, before a section. A list in small type takes the same steps, closer. */
   .state-page, .state-page :is(.print-overview, .print-sources, .print-notes) { --gap-a: calc(1.5mm * var(--dense)); --gap-b: calc(3mm * var(--dense)); --gap-c: calc(6.5mm * var(--dense)); --gap-d: calc(10mm * var(--dense)); }
@@ -415,16 +415,16 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     name = html.escape(record["name"])
     doi = "https://doi.org/" + dataset["doi"] if dataset.get("doi") else ""
     page_url = PUBLIC_URL + path
+    pdf = f'<a href="{posixpath.basename(state_pdf(record_id))}" download="{record_id}.pdf">Download as PDF</a>'
     cite = (
         f'<p class="cite running-text" id="cite">{html.escape(dataset["publisher"])} ({dataset["as_of"][:4]}). {name}. In: {html.escape(site_name)}, '
         f'version {html.escape(dataset["version"])}, data as of {html.escape(as_of)}. <a class="url" href="{html.escape(page_url, quote=True)}">{html.escape(page_url)}</a>'
         + (f'. <a class="url" href="{html.escape(doi, quote=True)}">{outside_text(doi)}</a>' if doi else "") + '</p>'
         # The citation names the version only; a development build also names its build, on its own line.
         + (f'<p class="small running-text build-line">{html.escape(version_line(dataset))}</p>' if build_stamp(dataset["version"]) else "")
-        + '<p class="state-actions">'
-        f'<a href="{posixpath.basename(state_pdf(record_id))}" download="{record_id}.pdf">Download as PDF</a>'
+        + '<p class="state-actions">' + pdf
         # data-command: the palette's row for the link (PALETTE_COMMANDS in site/index.html)
-        f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json" data-command="record-json">Download this record (JSON)</a>'
+        + f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json" data-command="record-json">Download this record (JSON)</a>'
         f'<a href="{html.escape(rendered["correctionHref"], quote=True)}" data-command="correction">{outside_text("Suggest a correction")}</a>'
         f'<a href="{DEPTH}index.html" data-command="back">{MAIN_PAGE}</a><a href="{DEPTH}index.html#functions">{COMPARE}</a>'
         f'<a href="{DEPTH}{STATES_TABLE}">{ALL_STATES}</a>'  # the list of every state is one step away from each page (hub, 17 Dec 2026)
@@ -433,13 +433,17 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     # A link from one part of the record to another (the check line to "How we checked") stays on the page.
     page_ids = frozenset(tag["id"] for part in [rendered["head"], *(section["html"] for section in rendered["sections"])]
                          for tag in BeautifulSoup(part, "html.parser").find_all(id=True))
+    # The PDF stands in the head too (30 Dec 2026): it ends the check line, or takes a line of its own under an institute's facts.
+    head, checked = re.subn(r'(<p class="small state-checkline">.*?)(?=</p>)', lambda line: f"{line[1]} \u00b7 {pdf}", fix_depth(rendered["head"], page_ids), count=1, flags=re.S)
+    if not checked:
+        head = head.removesuffix("</div>") + f'<p class="small state-pdf">{pdf}</p></div>'
     sections = [dict(section, html=fix_depth(section["html"], page_ids)) for section in rendered["sections"]] + [{"id": "cite-section", "nav": "Cite", "title": "Cite", "html": cite}]
     share = share_tags(title, path, image_alt_text(published, page_heading(site_source) or METHOD_TITLE))
     return page_frame(
         site_source, title=title, description=description, share=share, path=path, style_url=style_url,
         links=f'<link rel="alternate" type="application/json" href="{html.escape(api, quote=True)}" title="This record (JSON)">',
         print_name=f"{PRINT_DOCUMENT}: {record['name']} \u00b7 {dataset['publisher']} \u00b7 {as_of}", print_version=f"{site_name}, v{version_line(dataset).removesuffix('.')[1:]}",
-        heading=f'{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}', head=fix_depth(rendered["head"], page_ids),
+        heading=f'{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}', head=head,
         main=section_row(record["name"], sections) + "".join(section_html(section) for section in sections),
         topbar=topbar, footer=footer, script_url=script_url, palette_url=palette_url)
 

@@ -6176,7 +6176,8 @@ PRINT_JS = """() => {
     }
     const s = getComputedStyle(e);
     if (/sticky|fixed/.test(s.position)) say('a head that sticks', e);
-    if ([...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) { const l = light(read(s.color).slice(0, 3)); if (1.05 / (l + .05) < 4.5) say('text too pale on white', e); }
+    // AE's wordmark is a logo and keeps its orange on paper too: exempt here as in check_text_contrast (principle Type).
+    if (!e.closest('.wordmark') && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) { const l = light(read(s.color).slice(0, 3)); if (1.05 / (l + .05) < 4.5) say('text too pale on white', e); }
     if (e.matches('input, select, textarea, nav, .btn, .cite-group, .list-more, [aria-pressed], .section-dl')) say('a control', e);
     if (e.matches('.info') && !getComputedStyle(e, '::after').content.includes((e.dataset.tip || '?').slice(0, 20))) say('an (i) without its text', e);
     if (e.matches('details:not([open])')) say('a closed fold', e);

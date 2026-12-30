@@ -843,7 +843,7 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 }
 @media (forced-colors: active) { :is(.fn-cell, .fn-phone-row, button.fn-function-label, .fund-row)[aria-expanded="true"]::after, :is(.suggest li, .palette-option)[aria-selected="true"]::after { background: CanvasText; forced-color-adjust: none; } }
 .fn-mark { display: inline-block; flex: 0 0 auto; width: var(--fn-mark); height: var(--fn-mark); border-radius: 50%; color: var(--st-est-edge); }
-@supports (width: round(1px, 1px)) { .fn-mark { width: round(var(--fn-mark), 1px); height: round(var(--fn-mark), 1px); } } /* a box is drawn on whole pixels, so a fraction would make some dots oval */
+@supports (width: round(1px, 1px)) { .fn-mark { --drawn: round(var(--fn-mark), 1px); width: var(--drawn); height: var(--drawn); } } /* a box is drawn on whole pixels, so a fraction would make some dots oval */
 .fn-activity { background: currentColor; }
 .fn-mandate { border: var(--rule-strong) solid currentColor; } .fn-proposed { border: var(--rule-strong) dotted currentColor; }
 .fn-not_coded, .fn-table td[data-value="not_coded"]::before { height: .12rem; border-radius: 0; background: var(--muted); }
@@ -1291,12 +1291,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
 @media (width <= 640px) { .ev-key { display: block; } .ev-status { margin-top: var(--sp-1); } }
 /* Print (principle: Print): one section for this page and the state pages, last, so it wins by order. Colours change through the tokens. */
 /* The sheet: margins, and one quiet line at its foot: the page's name (--print-name on the root) and the sheet's number. */
-@page { margin: 15mm 17mm 20mm;
-  @bottom-left { content: var(--print-name, "AI Security Institutes worldwide"); font: 400 6.5pt "Inter", sans-serif; color: #6B6660; vertical-align: top; padding-top: 7mm; white-space: nowrap; }
-  @bottom-right { content: counter(page); font: 400 6.5pt "Inter", sans-serif; color: #6B6660; vertical-align: top; padding-top: 7mm; white-space: nowrap; }
+@page { margin: 15mm 17mm 20mm; }
+@page {
+  @bottom-left { content: var(--print-name, "AI Security Institutes worldwide"); font: 400 6.5pt "Inter", sans-serif; color: var(--print-foot); vertical-align: top; padding-top: 7mm; white-space: nowrap; }
+  @bottom-right { content: counter(page); font: 400 6.5pt "Inter", sans-serif; color: var(--print-foot); vertical-align: top; padding-top: 7mm; white-space: nowrap; }
 }
 @media print {
-  :root { font-size: 9.5pt; --size-title: 26pt; --size-meta: 8pt; --leading-body: 1.4; text-rendering: geometricPrecision; }
+  :root { font-size: 9.5pt; --print-foot: #6B6660; --size-title: 26pt; --size-meta: 8pt; --leading-body: 1.4; text-rendering: geometricPrecision; }
   .gutter { padding-inline: 0; } /* the sheet has its own margins */ /* every size and distance is in rem, so the sheet has one scale */
   :root, :root[data-theme] { color-scheme: light;
     --ground: #FFFFFF; --surface: #FFFFFF; --paper: #FFFFFF; --ink: #1A1A1A; --muted: #4A4A4A; --link-line: #8F8880; --line: #C9C4BD;
@@ -1882,7 +1883,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     box.appendChild(grid);
     var notes = box.appendChild(el("div", "print-notes small")), legend = document.querySelector("#coverage .who-legend"), count = document.querySelector("#coverage .who-count");
     if (legend) notes.appendChild(legend.cloneNode(true)); if (count) notes.appendChild(el("p", null, printedText(heads[heads.length - 1]) + " (AISI: AI security institute): " + printedText(count).replace(/^The/, "the")));
-    var year = Number((/data as of \d+ \w+ (\d{4})/.exec(document.getElementById("cite").textContent) || [])[1]), later = table.querySelector(".who-office") && (table.textContent.match(/[A-Z][a-z]+\s(20\d\d)/g) || []).some(function (date) { return Number(date.slice(-4)) > year; }); // the AI Act's duties begin at different dates
+    var year = Number((/data as of \d+ \w+ (\d{4})/.exec(document.documentElement.style.getPropertyValue("--print-version")) || [])[1]), later = table.querySelector(".who-office") && (table.textContent.match(/[A-Z][a-z]+\s(20\d\d)/g) || []).some(function (date) { return Number(date.slice(-4)) > year; }); // the AI Act's duties begin at different dates
     var covered = document.querySelector("#coverage .who-eu"), last = [];
     if (cut || later) last.push("All bodies" + (later ? ", and the dates from which some duties apply," : "") + " are under \u201c" + printedText(document.querySelector("#coverage > h2, #coverage h2")) + "\u201d.");
     if (covered) last.push(printedText(covered)); if (last.length) notes.appendChild(el("p", null, last.join(" ")));
@@ -1897,13 +1898,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if ((box = at(".authority-head"))) return printedText(box);
     if ((box = at(".body-group li"))) return printedText(box.querySelector(".body-name") || box, ".det, .designation-note, details").replace(/[\s:]+$/, "");
     if ((box = at(".authority-list > li"))) return printedText(box, ".designation-note, .det").replace(/[\s:]+$/, "");
-    if ((box = at(".funding-record")) && box.querySelector(".budget-amount")) return printedText(box.querySelector(".budget-amount"));
+    if ((box = at("[data-record='funding']")) && box.querySelector(".budget-amount")) return printedText(box.querySelector(".budget-amount"));
     if ((box = at(".setup-table p")) && box.firstElementChild) return printedText(box.firstElementChild).replace(/:$/, "");
     if ((box = at(".partner-line")) && (box = [].filter.call(box.querySelectorAll(".partner-name"), function (name) { return name.contains(cites) || name.compareDocumentPosition(cites) & 4; }).pop())) return printedText(box); // a line can name a ministry, then its institute
     if ((box = at(".step-body")) && box.querySelector(".development-date")) return printedText(box.querySelector(".development-date"));
     if ((box = at(".state-head .row"))) return printedText(box.firstElementChild);
     // The words since the block's start, or since the citation before this one.
-    var block = at("p, li, td, .claim, .funding-caption, .fund-value, .qualifiers, .v") || cites.parentNode, before = [].filter.call(block.querySelectorAll(".cites"), function (c) { return c.compareDocumentPosition(cites) & 4; }).pop();
+    var block = at("p, li, td, .claim, .fund-value, .qualifiers, .v") || cites.parentNode, before = [].filter.call(block.querySelectorAll(".cites"), function (c) { return c.compareDocumentPosition(cites) & 4; }).pop();
     function since(start) {
       var range = document.createRange(), part = el("div"); range.setStart(start ? start.parentNode : block, start ? [].indexOf.call(start.parentNode.childNodes, start) + 1 : 0); range.setEndBefore(cites); part.appendChild(range.cloneContents());
       return printedText(part, "summary, .fn-mark").replace(/^[\s.,;:)\u00b7]*(?:and |or )?/, "");
@@ -1962,7 +1963,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       document.querySelector(".state-status").after(opening); section.classList.add("print-gone"); added.push(opening, { remove: function () { section.classList.remove("print-gone"); } });
     }
     if (table) { var overview = printedOverview(table), why = document.getElementById("why"); if (why) why.after(overview); else document.querySelector("main .state-section").before(overview); added.push(overview); }
-    var address = document.querySelector("#cite .url").cloneNode(true), place = el("p", "print-address", "Sources and quotations: "); address.textContent = address.textContent.replace(/^https:\/\//, ""); place.appendChild(address); document.querySelector(".topbar .measure").appendChild(place); added.push(place);
+    // The page's address as its citation gives it; a preview has no citation, so its own.
+    var given = document.querySelector("#cite .url"), address = el("a"), place = el("p", "print-address", "Sources and quotations: "); address.href = given ? given.href : location.origin + location.pathname; address.textContent = address.href.replace(/^https?:\/\//, ""); place.appendChild(address); document.querySelector(".topbar .measure").appendChild(place); added.push(place);
     var list = printedSources(sources.querySelectorAll("li[data-source-id]")); sources.appendChild(list); root.dataset.print = "statements"; added.push(list, { remove: function () { delete root.dataset.print; } }); // the styles then leave out the numbers
     // A list that is cut says so beside its heading; one without a note is complete (owner, 30 Dec 2026). A fold's count goes: on paper its items stand there.
     var outputs = document.getElementById("outputs"), all = outputs && [].filter.call(outputs.querySelectorAll("a"), function (a) { return /^All \d+ publications$/.test(printedText(a)); })[0];
@@ -4249,8 +4251,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       table.appendChild(body);
     });
     box.appendChild(table); box.appendChild(el("p", "small running-text who-peer who-count", "The " + peers.total + " national institutes on record as established, where the role is " + ACTIVITY_WORDS.active + " or " + ACTIVITY_WORDS.assigned + ". The EU AI Office is not counted, because it is not a national institute."));
-    if (office) box.appendChild(el("p", "small running-text who-eu", WHO.eu)); // its column names one body, the state's all that were found (owner, 30 Dec 2026)
-    out.push(box, el("p", "small running-text who-note", WHO.scope)); return out;
+    out.push(box); if (office) out.push(el("p", "small running-text who-eu", WHO.eu)); // its column names one body, the state's all that were found (owner, 30 Dec 2026)
+    out.push(el("p", "small running-text who-note", WHO.scope)); return out;
   }
   // How other institutes are set up (owner, 22 Dec 2026): facts only, on a page with the table whose state has no institute at work yet. A
   // column is a kind of set-up, drawn only where the state has a body of that kind; a network needs two of them.
@@ -4350,6 +4352,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (e.row) { body = e.row(); body.classList.add("step-body"); if (e.anchor) li.id = e.anchor; } // a line of news sets no status: a dot too
       mark.appendChild(e.status ? statusSwatch(e.status) : el("i", "step-dot")); li.appendChild(mark); li.appendChild(body); if (e.row) { delete li.dataset.event; ol.appendChild(li); return; }
       text.textContent = prose(e.text); // the line names who acted (display.actor_once)
+      if (steps.length === 1 && e.account) li.dataset.print = prose(e.account); // the page's opening on paper (printedState)
       text.appendChild(cite(e.cited)); body.appendChild(updateDateline(e.date, e.named ? NAMED_LABEL[e.named] : e.event ? STEP_LABEL[e.event] : STATE_WORDS.next, e.latest)); body.appendChild(text);
       ol.appendChild(li);
     });
@@ -4579,9 +4582,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     status.dataset.print = j.kind === "supranational" && inst ? (inst.name_en || inst.name) + " " + LABEL[j.status].toLowerCase() : STATUS_ON_PAPER[j.status]; // the EU's body is no national institute, so it goes by its name
     if (dated) status.dataset.print += " " + printedText(dated).slice(statusWords.textContent.length).trim();
     var sureness = status.querySelector(".conf"); if (sureness) status.dataset.printConfidence = sureness.textContent;
-    // A timeline of one event is no list: on paper the event's full account opens the page instead (printedState).
-    var drawnSteps = card.querySelectorAll(".setup-steps > li"), soleEvent = drawnSteps.length === 1 && (j.timeline || []).filter(function (e) { return e.id === drawnSteps[0].dataset.event; })[0];
-    if (soleEvent) drawnSteps[0].dataset.print = prose(soleEvent.description);
     head.appendChild(status);
     if (statusNoted) head.appendChild(statusNoted);
     // The check line opens Sources on every page, without a heading (owner, 13 Dec 2026): the last full check, then the record's

@@ -33,6 +33,13 @@ from browser_lock import browser_slot
 from check_page import LOCALE, NOT_RUN, browser_env, chrome_problem, find_chrome
 
 TIMEOUT_MS = 60_000
+# Read as the browser starts to print, after the page's own script has made its paper form (printedState in site/index.html).
+PAPER_JS = """() => window.addEventListener('beforeprint', () => {
+  const all = selector => [...document.querySelectorAll(selector)], cited = all('.state-head a.cn, main a.cn').length;
+  window.paper = [[all('.cites, .cite-group, .cn').some(n => n.getClientRects().length), 'citation numbers stand in the text'],
+    [!all('.print-sources > h3').length || cited && !all('.print-source').length, 'the sources are not listed by section']].filter(([wrong]) => wrong).map(([, fault]) => fault);
+})"""
+SEARCH_HEADING = "How we searched"  # the source list's last part, on every state's paper; the web page has no such heading
 
 
 def fixed_weights(css: str) -> str:
@@ -118,11 +125,24 @@ def finished(raw: bytes, as_of: str) -> bytes:
     return out.getvalue()
 
 
+def lists_sources(pdf: pikepdf.Pdf) -> bool:
+    """Whether the file's own table of contents holds the source list."""
+    with pdf.open_outline() as outline:
+        entries = list(outline.root)
+        while entries:
+            entry = entries.pop()
+            if entry.title.strip() == SEARCH_HEADING:
+                return True
+            entries += entry.children
+    return False
+
+
 def print_pages(dist: Path, chrome: str, record_ids: list[str], as_of: str, address: str) -> dict[str, int]:
-    """Write each record's PDF; their sizes by path."""
+    """Write each record's PDF; their sizes by path. A page whose script failed, or whose paper form is not complete, stops the
+    build: the file would be the web page's text with numbers that lead nowhere."""
     from playwright.sync_api import sync_playwright
 
-    sizes = {}
+    sizes, faults = {}, []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=chrome, env=browser_env())
         try:
@@ -130,15 +150,23 @@ def print_pages(dist: Path, chrome: str, record_ids: list[str], as_of: str, addr
             context.set_default_timeout(TIMEOUT_MS)
             context.route("**/*", serve(dist, address))
             page = context.new_page()
+            page.emulate_media(media="print")
+            page.on("pageerror", lambda error: faults.append(f"{urlsplit(page.url).path}: {error}"))
             for record_id in record_ids:
                 page.goto(address + state_page(record_id))
                 page.evaluate("document.fonts.ready")
-                data = finished(page.pdf(format="A4", tagged=True, outline=True), as_of)
-                path = state_pdf(record_id)
+                page.evaluate(PAPER_JS)
+                data, path = finished(page.pdf(format="A4", tagged=True, outline=True), as_of), state_pdf(record_id)
+                faults += [f"{path}: {fault}" for fault in page.evaluate("window.paper || ['the page was not prepared for print']")]
+                with pikepdf.open(io.BytesIO(data)) as pdf:
+                    if not lists_sources(pdf):
+                        faults.append(f"{path}: the file's contents have no {SEARCH_HEADING!r}")
                 (dist / path).write_bytes(data)
                 sizes[path] = len(data)
         finally:
             browser.close()
+    if faults:
+        raise SystemExit("state PDFs: " + "\n".join([f"{len(faults)} faults", *faults[:20]]))
     return sizes
 
 
