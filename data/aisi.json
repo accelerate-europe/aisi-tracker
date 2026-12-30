@@ -50442,6 +50442,34 @@
           ],
           "functions": [],
           "functions_note": "Not function evidence: it sets out a research approach, not completed work."
+        },
+        {
+          "date": "2024-10-11",
+          "type": "report",
+          "title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents",
+          "source_ids": [
+            "catalogue-gb-78",
+            "gb-grayswan-agentharm"
+          ],
+          "lineage": "agentharm-benchmark",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Gray Swan AI"
+          ],
+          "attribution_note": "Gray Swan AI's post of 14 October 2024 says it proposes the benchmark in collaboration with the institute. The date is arXiv's recorded first submission; the credit dates from that post.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with experiments and results, credited to the institute as joint work.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2024-10-14"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         }
       ],
       "head": {
@@ -60679,6 +60707,56 @@
           ],
           "functions": [
             "model_testing"
+          ]
+        },
+        {
+          "date": "2026-05-19",
+          "type": "report",
+          "title": "International Trends in the Definition of AI Incidents and Incident Reporting Systems (AI Safety Trend Analysis Report 26-01)",
+          "source_ids": [
+            "kr-board-102"
+          ],
+          "lineage": "ai-safety-trend-analysis-report-26-01",
+          "attribution": "own_publication",
+          "attribution_note": "Announced as the institute's own publication on its Korean news board.",
+          "qualifies_as": "none",
+          "qualification_note": "Compares definitions and reporting rules across countries; it reports no evaluation or test result.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2026-05-19"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "risk_monitoring"
+          ]
+        },
+        {
+          "date": "2026-02-16",
+          "type": "other",
+          "title": "Building Safer AI for All Languages: A Collective Pathway to Inclusive Human Development",
+          "source_ids": [
+            "kr-board-95",
+            "kr-undp-building-safer-ai"
+          ],
+          "lineage": "building-safer-ai-for-all-languages",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "United Nations Development Programme"
+          ],
+          "attribution_note": "The institute says it wrote the article jointly with the United Nations Development Programme. The institute posted its Korean translation on 19 March 2026.",
+          "qualifies_as": "none",
+          "qualification_note": "An article on how AI performs less well and less safely in languages with little training data; it reports no evaluation or test result of its own.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2026-02-16"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "international_cooperation"
           ]
         }
       ],
@@ -112350,7 +112428,73 @@
         "sha256": "41ddac1c6779405777b2268858a9d1b1e0de210ffccc224797a4d52c3a08e89f",
         "text_sha256": "b04ef499fb6cb2c3127ea5c6d29cdcb26d47357f3c7bb47b389faf7128ba1958",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "agentharm-benchmark",
+      "excerpts": [
+        {
+          "text": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "agentharm-benchmark"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Submitted on 11 Oct 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "agentharm-benchmark"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We evaluate a range of leading LLMs, and find (1) leading LLMs are surprisingly compliant with malicious agent requests without jailbreaking",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "agentharm-benchmark"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "agentharm-benchmark"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "catalogue-jp-index",
@@ -282186,6 +282330,414 @@
         "retrieved": "2026-12-30T11:35:14Z",
         "sha256": "26643ae06707c1cd903357d3c2fa8db5f3d5e70798ab381bf086fc0fa17ca865",
         "text_sha256": "08ac4ce67321d3171c2ca2b36960a16a31e7b4082ada8d7fd5d0d766954aef94",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-grayswan-agentharm",
+      "url": "https://www.grayswan.ai/blog/agentharm",
+      "title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents | Gray Swan Blog",
+      "publisher": "Gray Swan AI",
+      "type": "primary",
+      "published": "2024-10-14",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "October 14, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "agentharm-benchmark"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "we propose a new benchmark called AgentHarm, in collaboration with the UK AI Safety Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "agentharm-benchmark"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "agentharm-benchmark"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "context",
+      "snapshot": {
+        "retrieved": "2026-12-30T12:47:33Z",
+        "sha256": "ed454fd0676d271fde884c41ea8e5166df7d1df80173a89aba9ece4163ce0454",
+        "text_sha256": "6e65286ad1f61f34fde17e4b289cf32fa7e8bf768916ebf0086a944969725b2c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-board-102",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/102",
+      "title": "[AI 안전 동향 분석 시리즈] (26-01) AI사고 정의 및 보고체계 국제동향",
+      "title_en": "[AI Safety Trend Analysis Series] (26-01) International trends in the definition and reporting of AI incidents",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2026-05-19",
+      "accessed": "2026-12-30",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "등록일 2026-05-19 18:53:19",
+          "gloss": "Posted 2026-05-19 18:53:19",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-01"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-01"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "인공지능안전연구소는 AI 안전 분야 중 특정 주제 또는 이슈를 선정하여 정리한 보고서 유형인 'AI 안전 동향 분석 시리즈'를 발간합니다. 그 첫 번째로서 AI사고의 정의 및 AI사고 보고체계에 관한 국제적 동향을 정리했습니다.",
+          "gloss": "The AI Safety Institute publishes the 'AI Safety Trend Analysis Series', reports that each set out a selected topic or issue in AI safety. As its first issue, it sets out international trends in the definition of AI incidents and in AI incident reporting systems.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-01"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-01"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-01"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-01"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This report provides a comparative analysis of AI incident definitions and reporting frameworks across major jurisdictions and international organizations",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-01"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "[AI 안전 동향 분석 시리즈] (26-01) AI사고 정의 및 보고체계 국제동향",
+          "gloss": "[AI Safety Trend Analysis Series] (26-01) International trends in the definition and reporting of AI incidents",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-01"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "ai-safety-trend-analysis-report-26-01",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:15Z",
+        "sha256": "1be691735d5d005597de36793ebc8a5a5539e12056ade2a3318d3ef3ee1c8c19",
+        "text_sha256": "3bd14deb46192bfa5f7a1792a3d787a65c15da5a54227efc716f2b2217fbfe6d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-board-95",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/95",
+      "title": "모든 언어를 위한 안전한 AI 구축 — 한국 AISI·UNDP 공동 블로그 국문 번역본 공개",
+      "title_en": "Building safe AI for all languages: Korean translation of the joint blog post by the Korean AISI and UNDP released",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2026-03-19",
+      "accessed": "2026-12-30",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "등록일 2026-03-19 17:00:00",
+          "gloss": "Posted 2026-03-19 17:00:00",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-safer-ai-for-all-languages"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "인공지능안전연구소(AISI)와 유엔개발계획(UNDP)이 공동 집필한 블로그 포스트의 한국어 번역본을 공개합니다.",
+          "gloss": "The AI Safety Institute (AISI) publishes the Korean translation of a blog post written jointly with the United Nations Development Programme (UNDP).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-safer-ai-for-all-languages"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-safer-ai-for-all-languages"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-safer-ai-for-all-languages"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Building Safer AI for All Languages: A Collective Pathway to Inclusive Human Development",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-safer-ai-for-all-languages"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "building-safer-ai-for-all-languages",
+      "snapshot": {
+        "retrieved": "2026-12-30T12:47:33Z",
+        "sha256": "e1d816c808bebb6bd2254ef181426934bdbf462b9decaf48c80c0adabfdf834e",
+        "text_sha256": "27ac4fd595d1eb7167b7bf098176380983fd8be6012daf52ceb556099df0774c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-undp-building-safer-ai",
+      "url": "https://www.undp.org/digital/blog/building-safer-ai-all-languages-collective-pathway-inclusive-human-development",
+      "title": "Building Safer AI for All Languages: A Collective Pathway to Inclusive Human Development",
+      "publisher": "United Nations Development Programme",
+      "type": "primary",
+      "published": "2026-02-16",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "UNDP",
+      "excerpts": [
+        {
+          "text": "February 16, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-safer-ai-for-all-languages"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-safer-ai-for-all-languages"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Korea AI Safety Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-safer-ai-for-all-languages"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "there remain stark discrepancies between high and low-resource languages",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-safer-ai-for-all-languages"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Linguistically diverse AI systems tend to be slower, less responsive to model safeguards",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-safer-ai-for-all-languages"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "building-safer-ai-for-all-languages",
+      "snapshot": {
+        "retrieved": "2026-12-30T13:10:19Z",
+        "sha256": "4fb9cf85bf0d917acad27755516c61f5c47803c2d4e10d75ecbf96264cd5966c",
+        "text_sha256": "e1b31918231bd1e55e76f13173065aaa2dda76ee5899bbedad261e1cdc509913",
         "text_scheme": 1
       }
     }
