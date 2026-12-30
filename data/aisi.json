@@ -74906,7 +74906,7 @@
     {
       "id": "id-komdigi-roadmap-2026",
       "url": "https://jdih.komdigi.go.id/berita/view/113",
-      "title": "Inter-ministerial plenary on the draft Presidential Regulation on the National AI Roadmap 2026-2029",
+      "title": "Pemerintah Bahas Peta Jalan Kecerdasan Artifisial Indonesia 2026–2029 dalam Rapat Lintas Kementerian",
       "publisher": "Ministry of Communication and Digital Affairs (Komdigi)",
       "type": "primary",
       "published": "2026-02-12",
@@ -74951,7 +74951,8 @@
           "accessed": "2026-10-18",
           "gloss": "Emphasised the importance of alignment between the AI Roadmap Presidential Regulation and the AI Ethics Presidential Regulation being drafted."
         }
-      ]
+      ],
+      "title_en": "Government discusses Indonesia's Artificial Intelligence Roadmap 2026-2029 in a cross-ministry meeting"
     },
     {
       "id": "id-aisii",
@@ -75833,10 +75834,9 @@
     {
       "id": "pg-dict-strategy-2026",
       "url": "https://www.ict.gov.pg/wp-content/uploads/2026/03/National-Sovereign-AI-Strategy-v15.pdf",
-      "title": "National Sovereign Artificial Intelligence and Digital Transformation Strategy (consultation draft)",
+      "title": "National Sovereign Artificial Intelligence and Digital Transformation Strategy",
       "publisher": "Department of Information and Communications Technology, Papua New Guinea",
       "type": "primary",
-      "published": "2026-03",
       "accessed": "2026-10-16",
       "language": "en",
       "origin": "PG",
@@ -75846,7 +75846,8 @@
         "text_sha256": "27a33235bd27a2dd1dc2ed7803950d4f6ba7ce3f61c18d385ce3247bd7a4c773",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20260519012049if_/https://www.ict.gov.pg/wp-content/uploads/2026/03/National-Sovereign-AI-Strategy-v15.pdf"
+      "archive_url": "https://web.archive.org/web/20260519012049if_/https://www.ict.gov.pg/wp-content/uploads/2026/03/National-Sovereign-AI-Strategy-v15.pdf",
+      "access_note": "The document gives no publication date; its web address contains 2026/03. News from the ministry of 26 November 2026 says the revised policy supersedes all previous draft AI policies and strategies; we found no record that this strategy was adopted."
     },
     {
       "id": "fj-un-statement-2026",
@@ -77245,7 +77246,6 @@
       "title_en": "Artificial intelligence: freedom to innovate and opportunities for Chile. Public brief and frequently asked questions on replacement amendment No. 779-374",
       "publisher": "Ministerio de Ciencia, Tecnología, Conocimiento e Innovación",
       "type": "primary",
-      "published": "2026-12-14",
       "language": "es",
       "origin": "CL",
       "accessed": "2026-12-23",
@@ -77374,7 +77374,8 @@
         "sha256": "05209eb79066445f97ba279d2280746430a4049d109d25936d9772cda2beb536",
         "text_sha256": "2da011ee673c48c700c5c215d567a19b94eb200fb962f4dfe648be19b01bba70",
         "text_scheme": 1
-      }
+      },
+      "access_note": "The document gives no publication date; it says it was updated on 14 December 2026."
     },
     {
       "id": "cl-camara-sala-2025-10",
@@ -77602,7 +77603,6 @@
       "title_en": "Sixth Committee: report on bills, 2026-2027 session",
       "publisher": "Cámara de Representantes de Colombia",
       "type": "primary",
-      "published": "2026-10-23",
       "language": "es",
       "origin": "CO",
       "accessed": "2026-12-23",
@@ -77655,7 +77655,8 @@
         "sha256": "4a37d0c95e8104a29d5ca0a5cf045b98f5c53af5960e188d5571b1ba2847f9f1",
         "text_sha256": "ed00d98c17f0193806b0d5a89249db7d0219800c266a5ed067b0353e6e942aa6",
         "text_scheme": 1
-      }
+      },
+      "access_note": "The report gives no publication date; it says it was last updated on 23 October 2026."
     },
     {
       "id": "pe-catalogo-ia",
@@ -78256,7 +78257,7 @@
     {
       "id": "mx-mobiletime-2026-09",
       "url": "https://mobiletime.la/noticias/08/09/2026/estrategia-nacional-inteligencia-artificial/",
-      "title": "Estrategia nacional de inteligencia artificial",
+      "title": "México avanza en su estrategia nacional de inteligencia artificial",
       "publisher": "Mobile Time Latinoamérica",
       "type": "secondary",
       "published": "2026-09-08",
@@ -78264,7 +78265,7 @@
       "accessed": "2026-10-16",
       "archive_url": "https://web.archive.org/web/20261016235640/https://mobiletime.la/noticias/08/09/2026/estrategia-nacional-inteligencia-artificial/",
       "origin": "BR",
-      "title_en": "National artificial intelligence strategy",
+      "title_en": "Mexico moves forward with its national artificial intelligence strategy",
       "snapshot": {
         "retrieved": "2026-10-17T14:20:26Z",
         "sha256": "c94aeea70fe9e5670d62bd87870255fc6a5bd97ac1dfee32314092225bda2748",
@@ -79304,7 +79305,6 @@
       "title": "Experts Urge Jordan to Update National AI Strategy After Strong Showing in Global Responsible AI Index",
       "publisher": "Jordan News",
       "type": "secondary",
-      "published": "2026-08-18",
       "accessed": "2026-10-16",
       "archive_url": "https://web.archive.org/web/20261017001443/https://www.jordannews.jo/Section-109/News/Experts-Urge-Jordan-to-Update-National-AI-Strategy-After-Strong-Showing-in-Global-Responsible-AI-Index-54401",
       "language": "en",
@@ -79314,7 +79314,8 @@
         "sha256": "39ea2e0087bce726b87ab5cde8ea06be7c6fcf537694f72161126303a9ba96a3",
         "text_sha256": "c327266a75fafd3edf121e24706ef9cdda7587e3c86e2ff51cb68cc7243a80a6",
         "text_scheme": 1
-      }
+      },
+      "access_note": "The page gives no publication date; it says it was last updated on 18 August 2026."
     },
     {
       "id": "pk-regulations-ai",
@@ -79323,10 +79324,9 @@
       "publisher": "Regulations.AI",
       "type": "secondary",
       "accessed": "2026-10-16",
-      "access_note": "The policy PDF on moitt.gov.pk did not load; summary tracker used.",
+      "access_note": "The policy PDF on moitt.gov.pk did not load; summary tracker used. The page gives no publication date; it says it was updated on 20 September 2026.",
       "archive_url": "https://web.archive.org/web/20261017001634/https://regulations.ai/regulations/RAI-PK-NA-NAINAXX-2025",
       "language": "en",
-      "published": "2026-09-20",
       "origin": "CH",
       "snapshot": {
         "retrieved": "2026-10-17T14:20:31Z",
@@ -82495,7 +82495,7 @@
     {
       "id": "sn-snia-2023",
       "url": "https://www.vie-publique.sn/docs/87957d65-ca04-4fbb-ac05-7fdc8ac12263/srategie-nationale-intelligence-artificielle.pdf",
-      "title": "Stratégie nationale de l'intelligence artificielle",
+      "title": "Stratégie nationale et feuille de route du Sénégal sur l’Intelligence Artificielle (version résumée)",
       "publisher": "Government of Senegal",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -82518,7 +82518,7 @@
         }
       ],
       "origin": "SN",
-      "title_en": "National Artificial Intelligence Strategy",
+      "title_en": "National Strategy and Roadmap of Senegal on Artificial Intelligence (summary version)",
       "access_note": "Excerpt review on 17 October 2026: the quoted strategy sentence matches the independent pdftotext extraction of the retained original PDF. The default pypdf extractor raises UnicodeDecodeError; the alternative PDF view verifies the unchanged quotation. The earlier result from a text copy was resolved without a new retrieval. No visual check of original typography is claimed in this pass. Archive review on 2026-10-17: the declared Wayback link is retained but its contents remain unverified because the raw capture could not be retrieved.",
       "snapshot": {
         "retrieved": "2026-10-17T14:21:03Z",
@@ -82719,7 +82719,7 @@
       "publisher": "Information Services Department, Ghana",
       "type": "primary",
       "accessed": "2026-10-17",
-      "published": "2026",
+      "published": "2026-04-01",
       "archive_url": "https://web.archive.org/web/20261017004415/https://www.isd.gov.gh/ghana-approves-250-million-ai-centre-strategy-launch-set-for-april/",
       "language": "en",
       "excerpts": [
@@ -87383,10 +87383,9 @@
       "title": "Malta - Artificial Intelligence Regulations (LN 226/2025)",
       "publisher": "regulations.ai",
       "type": "secondary",
-      "published": "2025-10-10",
       "accessed": "2026-10-16",
       "language": "en",
-      "access_note": "Secondary tracker; direct requests to mdia.gov.mt returned HTTP 403 and legislation.mt was not opened.",
+      "access_note": "Secondary tracker; direct requests to mdia.gov.mt returned HTTP 403 and legislation.mt was not opened. The page gives no publication date; it says it was updated on 20 September 2026.",
       "archive_url": "https://web.archive.org/web/20261017013018/https://regulations.ai/regulations/RAI-MT-NA-22AIRXX-2025",
       "origin": "CH",
       "snapshot": {
@@ -88055,7 +88054,7 @@
       "id": "si-gov-novice-2026-03-05",
       "url": "https://www.gov.si/novice/2026-03-05-vlada-sprejela-nacionalno-strategijo-umetne-inteligence-do-2030-za-suvereno-in-zaupanja-vredno-ui/",
       "title": "Vlada sprejela nacionalno strategijo umetne inteligence do 2030 - za suvereno in zaupanja vredno UI",
-      "publisher": "Government of the Republic of Slovenia",
+      "publisher": "Ministry of Digital Transformation, Slovenia",
       "type": "primary",
       "published": "2026-03-05",
       "accessed": "2026-10-16",
@@ -90240,7 +90239,7 @@
     {
       "id": "tt-uwi-validation",
       "url": "https://sta.uwi.edu/UWIToday/archive/march_2026/article8.asp",
-      "title": "UWI hosts National Validation Workshop for responsible AI roadmap",
+      "title": "Charting a Responsible Course for AI in Trinidad and Tobago",
       "publisher": "The University of the West Indies, St Augustine",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -92180,7 +92179,7 @@
     {
       "id": "dz-elbilad-2026",
       "url": "https://www.elbilad.net/national/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A-%D9%8A%D8%AA%D8%B1%D8%A3%D8%B3-%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D8%A7%D9%84%D8%AA%D9%86%D8%B3%D9%8A%D9%82%D9%8A-%D8%A7%D9%84%D8%A3%D9%88%D9%84-%D8%A7%D9%84%D9%85%D8%AE%D8%B5%D8%B5-%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D8%A7%D9%84%D8%AE%D8%B7%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D8%AC%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-145225",
-      "title": "First coordination meeting on implementing the national AI strategy",
+      "title": "وزير التعليم العالي يترأس أعمال الاجتماع التنسيقي الأول المخصص لتنفيذ الخطة الاستراتجية الوطنية في مجال الذكاء الاصطناعي",
       "publisher": "El Bilad",
       "type": "secondary",
       "published": "2026-08-05",
@@ -92214,7 +92213,8 @@
           ],
           "accessed": "2026-12-21"
         }
-      ]
+      ],
+      "title_en": "Minister of Higher Education chairs the first coordination meeting on implementing the national strategic plan for artificial intelligence"
     },
     {
       "id": "iq-cmc-draft-2026",
@@ -92897,7 +92897,7 @@
       "id": "mv-seemv-ram-2025",
       "url": "https://see.mv/97862",
       "title": "Maldives launches AI assessment report after ten months of work",
-      "publisher": "See.mv",
+      "publisher": "Sun English Edition",
       "type": "secondary",
       "published": "2025-07-31",
       "accessed": "2026-10-16",
@@ -92937,10 +92937,9 @@
       "title": "Maldives AI Regulation Overview",
       "publisher": "Regulations.AI",
       "type": "secondary",
-      "published": "2026-09-13",
       "accessed": "2026-10-16",
       "language": "en",
-      "access_note": "Aggregator summary; used only for the draft status of the masterplan, not confirmed against an official text.",
+      "access_note": "Aggregator summary; used only for the draft status of the masterplan, not confirmed against an official text. The page gives no publication date; it says it was updated on 13 September 2026.",
       "archive_url": "https://web.archive.org/web/20261017025458/https://regulations.ai/regulations/RAI-MV-NA-SUMMARY-2026",
       "origin": "CH",
       "snapshot": {
@@ -95035,7 +95034,6 @@
       "title": "Stratégie nationale d'intelligence artificielle et des mégadonnées 2023-2027",
       "publisher": "Ministère du Numérique et de la Digitalisation, Bénin",
       "type": "primary",
-      "published": "2023-02",
       "language": "fr",
       "accessed": "2026-10-16",
       "archive_url": "https://web.archive.org/web/20250922231525if_/https://asin.bj/doc/13/download",
@@ -95076,7 +95074,8 @@
           ],
           "accessed": "2026-12-22"
         }
-      ]
+      ],
+      "access_note": "The document gives no publication date; it says the Council of Ministers adopted the strategy on 18 January 2023."
     },
     {
       "id": "bw-dailynews-ai-policy-2025",
@@ -103484,7 +103483,8 @@
           ],
           "accessed": "2026-12-22"
         }
-      ]
+      ],
+      "published": "2026-03-05"
     },
     {
       "id": "mc-recheck2-data-programme",
@@ -103831,7 +103831,7 @@
     {
       "id": "tm-recheck2-ai-centre-purpose",
       "url": "https://www.turkmengaz.gov.tm/news-detail/3394",
-      "title": "AI pilot projects in the oil and gas sector and a planned AI competence centre",
+      "title": "Türkmenistanyň nebitgaz pudagynda emeli aň ulgamy synagdan geçiriler",
       "publisher": "Turkmengaz State Concern",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -103937,7 +103937,8 @@
           ],
           "accessed": "2026-12-22"
         }
-      ]
+      ],
+      "title_en": "An artificial intelligence system will be tested in Turkmenistan's oil and gas sector"
     },
     {
       "id": "tm-recheck2-ai-strategy-workshop",
@@ -129615,7 +129616,8 @@
         "sha256": "75f4550846bc36e694cd6a29a633526bbcc7cb8874f5aec7b10479875cf20579",
         "text_sha256": "fbf0f9ea04f6dda92fde2fda1ddf584b1254274c79f0e376af9008615047a8a4",
         "text_scheme": 1
-      }
+      },
+      "published": "2025-02-12"
     },
     {
       "id": "negative-second-be-2026",
@@ -129627,13 +129629,14 @@
       "accessed": "2026-10-17",
       "language": "fr",
       "origin": "BE",
-      "access_note": "Review of excerpts in a text copy on 17 October 2026: The ministerial text calls the proposal a basis for developing a national AI strategy with the federated entities. Its prospective wording is retained. The direct cached response was unavailable (http_error). The quoted passages were checked in the retained text copy; no obvious spoken accessibility expansion was observed. Original displayed typography was not independently verified, so it remains flagged as evidence checked only in a text copy. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://matz.belgium.be/fr/actualites/agir-sur-lia-plutot-que-la-subir-la-belgique-se-dote-dune-strategie-20.",
+      "access_note": "Review of excerpts in a text copy on 17 October 2026: The ministerial text calls the proposal a basis for developing a national AI strategy with the federated entities. Its prospective wording is retained. The direct cached response was unavailable (http_error). The quoted passages were checked in the retained text copy; no obvious spoken accessibility expansion was observed. Original displayed typography was not independently verified, so it remains flagged as evidence checked only in a text copy. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://matz.belgium.be/fr/actualites/agir-sur-lia-plutot-que-la-subir-la-belgique-se-dote-dune-strategie-20. The date was read on the page itself on 26 December 2026; the text copy does not show it.",
       "snapshot": {
         "retrieved": "2026-10-17T14:27:11Z",
         "sha256": "56f5d7eb4c8d30e227ac696c3a1a52a960f783b0551bfd7901d60ca75acdedd0",
         "text_sha256": "c4ac64c66df722420ff06c119db38a0df703e36a8393ce0826d09bc696dfdcac",
         "text_scheme": 1
-      }
+      },
+      "published": "2026-09-16"
     },
     {
       "id": "negative-second-pg-2026",
@@ -129663,7 +129666,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "published": "2026-09-25"
     },
     {
       "id": "pg-dict-ai-policy-2026-11",
@@ -129938,24 +129942,26 @@
         "sha256": "07aa400a1564f257870ded0f151f9414ffc90905790a8f97030dc869f89e70dc",
         "text_sha256": "96a33a36fbf28818462e633f1f72952db48e89700c2586bf8381632dbafa72f0",
         "text_scheme": 1
-      }
+      },
+      "published": "2026-05-27"
     },
     {
       "id": "negative-second-mk-2026",
       "url": "https://mdt.gov.mk/mk-MK/odnosi-so-javnost/soopstenija/vardziski-zabrzana-digitalizacija-i-primena-na-vestackata-intelegencija-se-klucni-za-razvoj-na-biznis-sektorot",
-      "title": "Варџиски : Забрзана дигитализација и примена на вештачката интелегенција се клучни за развој на бизнис секторот - Соопштенија - Односи со јавност - Министерство за дигитална трансформација - Република Северна Македонија",
+      "title": "Варџиски : Забрзана дигитализација и примена на вештачката интелегенција се клучни за развој на бизнис секторот",
       "publisher": "Ministry of Digital Transformation, North Macedonia",
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "mk",
       "origin": "MK",
-      "title_en": "Vardziski: accelerated digitalisation and application of artificial intelligence are key to business sector development | Announcements | Public relations | Ministry of Digital Transformation | Republic of North Macedonia",
+      "title_en": "Vardziski: accelerated digitalisation and application of artificial intelligence are key to business sector development",
       "snapshot": {
         "retrieved": "2026-10-17T14:27:12Z",
         "sha256": "9cf557d7cf917ed34b3f52cb52ed092a8b4b8ec9c668a33aacabc07ad4159905",
         "text_sha256": "a61c82bee8cf50f92cf9db3845005f1bbaa962939e9993cb71d959dbd582a69e",
         "text_scheme": 1
-      }
+      },
+      "published": "2026-05-13"
     },
     {
       "id": "negative-second-ar-2026",
@@ -129972,7 +129978,8 @@
         "sha256": "b3794cbc1b1651985c805bd9d08e472a194d2f602e06dc55f21fd82fc34377ed",
         "text_sha256": "00ebf681b563a4a2f5e68b1fb7af1d02cab0cb0bedb5016d26cadbcf9009778f",
         "text_scheme": 1
-      }
+      },
+      "published": "2026-06-24"
     },
     {
       "id": "negative-second-bz-2026",
@@ -130096,7 +130103,7 @@
     {
       "id": "negative-second-cr-2026",
       "url": "https://www.micitt.go.cr/el-sector-informa/micitt-presento-estrategia-nacional-de-inteligencia-artificial-enia",
-      "title": "MICITT presentó Estrategia Nacional de Inteligencia Artificial (ENIA) | Ministerio de Ciencia, Innovación, Tecnología y Telecomunicaciones",
+      "title": "MICITT presentó Estrategia Nacional de Inteligencia Artificial (ENIA)",
       "publisher": "Ministerio de Ciencia, Innovación, Tecnología y Telecomunicaciones",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -130122,13 +130129,14 @@
         }
       ],
       "origin": "CR",
-      "title_en": "MICITT presented the National Artificial Intelligence Strategy (ENIA) | Ministry of Science, Innovation, Technology and Telecommunications",
+      "title_en": "MICITT presented the National Artificial Intelligence Strategy (ENIA)",
       "snapshot": {
         "retrieved": "2026-10-17T14:27:16Z",
         "sha256": "543250a72472ea264255cf89ace26828f3b6c40ecf999a68983cfe7e881cd817",
         "text_sha256": "aab783467c28c752dd2616ca3eac09834e8311cc055ab822f668ee7023e1d72b",
         "text_scheme": 1
-      }
+      },
+      "published": "2024-10-24"
     },
     {
       "id": "negative-second-cu-2026",
@@ -130537,7 +130545,7 @@
     {
       "id": "negative-second-jo-2026",
       "url": "https://modee.gov.jo/EN/ListDetails/International_Indicators_Of_Artificial_Intelligence/1044/5",
-      "title": "Artificial intelligence policy information",
+      "title": "International Indicators Of Artificial Intelligence",
       "publisher": "Ministry of Digital Economy and Entrepreneurship",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -130745,13 +130753,14 @@
         "sha256": "69f6eee7c551f1fe2b1f102e1cac2cb096544f76e383e1efb32773a9f6661ecd",
         "text_sha256": "c090c8c8935d5d7de6e951013c1efbff1d0d6fb23171d14dc2f88aa9e57e6297",
         "text_scheme": 1
-      }
+      },
+      "published": "2026-10-01"
     },
     {
       "id": "negative-second-bt-2026",
       "url": "https://tech.gov.bt/wp-content/uploads/2025/03/Annexure-1-Gen-AI-usage-Guideline.pdf",
       "title": "Guideline for Generative Artificial Intelligence Usage in the Civil Service",
-      "publisher": "GovTech Agency, Royal Government of Bhutan",
+      "publisher": "Royal Civil Service Commission and GovTech Agency, Royal Government of Bhutan",
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "en",
@@ -130768,19 +130777,20 @@
     {
       "id": "negative-second-kw-2026",
       "url": "https://www.citra.gov.kw/sites/ar/Pages/GCDetails.aspx?GCID=24",
-      "title": "الهيئة العامة للاتصالات وتقنية المعلومات استشارات عامة",
+      "title": "طلب استشارة عامة الدليل الإرشادي لتبني الذكاء الاصطناعي في دولة الكويت",
       "publisher": "Communication and Information Technology Regulatory Authority",
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "ar",
       "origin": "KW",
-      "title_en": "Public Authority for Communications and Information Technology: public consultations",
+      "title_en": "Request for public consultation: guide to adopting artificial intelligence in the State of Kuwait",
       "snapshot": {
         "retrieved": "2026-10-17T14:27:48Z",
         "sha256": "b2a4eeb868af4718c69ef788cab7eaebdd53663f4dfc9d433615de3826a5dd9e",
         "text_sha256": "db17b24335b48c20f7bda448850059f52c9ee12ef8db240da5f01d27747d5554",
         "text_scheme": 1
-      }
+      },
+      "published": "2026-02-19"
     },
     {
       "id": "negative-second-sy-2026",
@@ -130911,7 +130921,7 @@
     {
       "id": "negative-second-mr-2026",
       "url": "https://mtnima.gov.mr/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88/",
-      "title": "وزير التحول الرقمي: الذكاء الاصطناعي وسيلة لتحقيق العدالة الاجتماعية وتعزيز الكفاءة في جميع القطاعات – وزارة التحول الرقمي وعصرنة الادارة",
+      "title": "وزير التحول الرقمي: الذكاء الاصطناعي وسيلة لتحقيق العدالة الاجتماعية وتعزيز الكفاءة في جميع القطاعات",
       "publisher": "Ministry of Digital Transformation and Administrative Modernisation, Mauritania",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -130975,14 +130985,15 @@
         }
       ],
       "origin": "MR",
-      "title_en": "Minister of Digital Transformation: artificial intelligence is a means to achieve social justice and improve efficiency in all sectors | Ministry of Digital Transformation and Administrative Modernisation",
+      "title_en": "Minister of Digital Transformation: artificial intelligence is a means to achieve social justice and improve efficiency in all sectors",
       "access_note": "Private copy held from the live page (earlier requests timed out).",
       "snapshot": {
         "retrieved": "2026-10-19T00:08:02Z",
         "sha256": "c10d2123b4978722b2ea507bd8962b7e16286f5670a82adf71ee87915ffacee0",
         "text_sha256": "7312683446ae1bc875e90a9d07a6f47ba63162888d500181efcab74bd7168980",
         "text_scheme": 1
-      }
+      },
+      "published": "2024-11-02"
     },
     {
       "id": "negative-second-mw-2026",
@@ -141880,12 +141891,13 @@
           ],
           "accessed": "2026-12-22"
         }
-      ]
+      ],
+      "published": "2026-08-20"
     },
     {
       "id": "am-r4-ai-institute-homepage",
       "url": "https://ai.gov.am/en",
-      "title": "Ministry of the Republic of Armenia",
+      "title": "AI Virtual Institute",
       "publisher": "Ministry of High-Tech Industry and Artificial Intelligence, Armenia",
       "language": "en",
       "type": "primary",
@@ -142345,7 +142357,8 @@
         "sha256": "ca2e4cf3aa27de657635c2e30d6aa75110cb915c93bb4ec27101e755c4dd4b09",
         "text_sha256": "1f4165dedcaada3e9700eb8a2372476f74463d97ccc308cb593db9d9727c7d05",
         "text_scheme": 1
-      }
+      },
+      "published": "2025-09"
     },
     {
       "id": "r4-ao-minttics-consultation",
@@ -149167,7 +149180,8 @@
         "sha256": "557309ad61e87bf18a22c1c5509b46b0a3aa16953e95a400bb27d18d7b9d9a94",
         "text_sha256": "982c51d43da6adddf2375e3d9a9c418f3f57922242212802b0601aaebad8436c",
         "text_scheme": 1
-      }
+      },
+      "published": "2025-08"
     },
     {
       "id": "il-r6-atih-catalogue",
@@ -149308,7 +149322,8 @@
         "sha256": "62b2ccf03e1d20c9baf03da4068bd11424b8dff84725f372032af433cc57ca68",
         "text_sha256": "89f06de4c2e07ec4694bb08a02ed36131dc5a5bbcd6a2656428a37215695be90",
         "text_scheme": 1
-      }
+      },
+      "published": "2026-08"
     },
     {
       "id": "tw-r6-aiec-sovereign",
@@ -149966,7 +149981,8 @@
         "sha256": "77bac081ed31056255e9b06c8b6dc6240659ea9422cf5f89cdb7c9ea9ddcf655",
         "text_sha256": "4008321952a1549ff0c4290894a09ffc12b7b97208ec14dc1518b6ead9b82d19",
         "text_scheme": 1
-      }
+      },
+      "published": "2026-08-14"
     },
     {
       "id": "sk-r6-simulab-call",
@@ -150652,12 +150668,13 @@
         "sha256": "4f15307ff71d3e830baf04e69b7a66c2754246e637d64afb49164c5c80af165a",
         "text_sha256": "ff17fd3173012ae64586468a9985ec80b45b94a25d158ae876fb7e08b05c5144",
         "text_scheme": 1
-      }
+      },
+      "published": "2024-11-13"
     },
     {
       "id": "tr-r6-yze-en",
       "url": "https://en.bilgem.tubitak.gov.tr/en/yze/",
-      "title": "YZE - TÜBİTAK BİLGEM",
+      "title": "Artificial Intelligence Institute",
       "publisher": "TÜBİTAK BİLGEM",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -157063,7 +157080,7 @@
     {
       "id": "ca-cse-annual-en",
       "url": "https://www.cse-cst.gc.ca/en/accountability/transparency/reports/communications-security-establishment-canada-annual-report-2024-2025",
-      "title": "Communications Security Establishment Canada Annual Report 2024-2025 - Communications Security Establishment Canada",
+      "title": "Communications Security Establishment Canada Annual Report 2024-2025",
       "publisher": "Communications Security Establishment Canada (CSE)",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -157771,7 +157788,7 @@
     {
       "id": "us-securebio-about",
       "url": "https://securebio.org/",
-      "title": "Securing the future against catastrophic pandemics – SecureBio",
+      "title": "Securing the future against catastrophic pandemics",
       "publisher": "SecureBio",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -189053,8 +189070,8 @@
     {
       "id": "sd-cabinet-bills-2026",
       "url": "https://sudan.gov.sd/%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%B1%D8%B1/",
-      "title": "مجلس الوزراء يدين الاعتداءات المتكررة",
-      "title_en": "The Council of Ministers condemns the repeated attacks",
+      "title": "مجلس الوزراء يدين الاعتداءات المتكررة على المنشآت الخدمية عبر المسيرات التي تنطلق من داخل دولة إثيوبيا",
+      "title_en": "The Council of Ministers condemns the repeated attacks on service facilities by drones launched from inside the State of Ethiopia",
       "publisher": "Government of Sudan",
       "type": "primary",
       "accessed": "2026-12-01",
@@ -189133,7 +189150,8 @@
         "sha256": "654f37a658a8e31913277d4b9906c89714a987621aca1ce3cb78f99b9b3f6dfd",
         "text_sha256": "224014ccadf5c9ca62bdf0df91ba65c52dde0226be411b6d2af10953e584b9a7",
         "text_scheme": 1
-      }
+      },
+      "published": "2026-11-01"
     },
     {
       "id": "gb-hansard-lords-ai-2026-11-30",
@@ -189615,7 +189633,7 @@
         "text_sha256": "451c836551d9e862d1f2b1f5f6963e31e47211c7bd638f54dc5e1fc7a99aba09",
         "text_scheme": 1
       },
-      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.gov.il/he/pages/dec4255-2026.",
+      "access_note": "The page needs JavaScript. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.gov.il/he/pages/dec4255-2026.",
       "excerpts": [
         {
           "text": "להטיל על המטה לבינה מלאכותית להקים צוות בראשותו",
@@ -212663,7 +212681,7 @@
     {
       "id": "us-uscc-recommendations-2026",
       "url": "https://www.uscc.gov/recommendations",
-      "title": "Recommendations | U.S.-China Economic and Security Review Commission",
+      "title": "Recommendations",
       "publisher": "U.S.-China Economic and Security Review Commission",
       "type": "primary",
       "language": "en",
@@ -218717,7 +218735,7 @@
     {
       "id": "sg-aivf-about",
       "url": "https://aiverifyfoundation.sg/about-aivf/about-the-foundation/",
-      "title": "About us – AI Verify Foundation",
+      "title": "About the Foundation",
       "publisher": "AI Verify Foundation",
       "type": "primary",
       "language": "en",
@@ -218790,7 +218808,7 @@
     {
       "id": "sg-csa-coding-handbook-2026",
       "url": "https://www.csa.gov.sg/resources/publications/security-assessment-handbook-for-agentic-ai-coding-assistants/",
-      "title": "Security Assessment Handbook for Agentic AI Coding Assistants | Cyber Security Agency of Singapore",
+      "title": "Security Assessment Handbook for Agentic AI Coding Assistants",
       "publisher": "Cyber Security Agency of Singapore",
       "type": "primary",
       "language": "en",
@@ -219155,7 +219173,7 @@
     {
       "id": "sg-csa-llm-challenge-2024",
       "url": "https://www.csa.gov.sg/news-events/events/global-challenge-for-safe-and-secure-large-language-models-llms/",
-      "title": "Global Challenge for Safe and Secure Large Language Models (LLMs) | Cyber Security Agency of Singapore",
+      "title": "Global Challenge for Safe and Secure Large Language Models (LLMs)",
       "publisher": "Cyber Security Agency of Singapore",
       "type": "primary",
       "language": "en",
@@ -219380,7 +219398,7 @@
     {
       "id": "sg-aivf-genai-framework",
       "url": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/",
-      "title": "MGF for GenAI - AI Verify Foundation",
+      "title": "Model AI Governance Framework for Generative AI",
       "publisher": "AI Verify Foundation",
       "type": "primary",
       "language": "en",
@@ -219502,7 +219520,7 @@
     {
       "id": "sg-csa-securing-ai",
       "url": "https://www.csa.gov.sg/resources/publications/guidelines-and-companion-guide-on-securing-ai-systems/",
-      "title": "Guidelines and Companion Guide on Securing AI Systems | Cyber Security Agency of Singapore",
+      "title": "Guidelines and Companion Guide on Securing AI Systems",
       "publisher": "Cyber Security Agency of Singapore",
       "type": "primary",
       "language": "en",
@@ -272088,7 +272106,8 @@
         "sha256": "563a1df7936c8701b3fbfa5cf9999a2210c6ab32e894b86214c707b1dcc26e36",
         "text_sha256": "e7e816d7a6be4b3dc12ec8ca9e00efbe579650cf2bbfac98c0dbf666aef08b88",
         "text_scheme": 1
-      }
+      },
+      "published": "2026-12"
     },
     {
       "id": "lt-infoerdve-ai-law-2026",
