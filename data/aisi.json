@@ -15419,11 +15419,11 @@
           "id": "related_bodies-46e57771fd775b47bb07c62d2b598b8b"
         },
         {
-          "name": "Ministry responsible for the information society",
+          "name": "Ministry responsible for artificial intelligence",
           "counts_as_aisi": false,
           "source_ids": [
-            "si-ai-authorities-government",
-            "si-ai-act-ziudhpui-2025",
+            "si-ziudhpui-consolidated-2026",
+            "si-zdu-1r-2026",
             "eu-ai-act-authorities-2026"
           ],
           "authority_roles": [
@@ -15432,7 +15432,8 @@
           "designation_state": "designated",
           "designation_basis": "law",
           "kind": "ai_act_authority",
-          "id": "related_bodies-c69081fe97585e2dba9848d1177add8c"
+          "id": "related_bodies-6aacc17652764fbcb76bba62b4595bcd",
+          "designation_note": "An act of December 2026 moved this role from the ministry responsible for the information society."
         }
       ],
       "next_check": {
@@ -15470,6 +15471,10 @@
           {
             "date": "2026-12-26",
             "scope": "Added the planned national reference function for AI quality from the National Strategy on AI 2030. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "The notifying authority for biometrics after the act of December 2026 amending the State Administration Act. Status unchanged. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -15689,14 +15694,14 @@
           ]
         },
         {
-          "id": "claims-5b8ab961592c4b8ba3ffeb7c68dfd3a1",
+          "id": "claims-dc034473328a4d099dd667fe6e0fab00",
           "kind": "function",
           "code": "regulatory_support",
           "basis": "mandate",
-          "body_id": "related_bodies-c69081fe97585e2dba9848d1177add8c",
-          "text": "ZIUDHPUI makes it the notifying authority for high-risk AI systems used for biometrics (AI Act, Annex III, point 1).",
+          "body_id": "related_bodies-6aacc17652764fbcb76bba62b4595bcd",
+          "text": "ZIUDHPUI, as amended in December 2026, makes it the notifying authority for high-risk AI systems used for biometrics (AI Act, Annex III, point 1).",
           "source_ids": [
-            "si-ai-act-ziudhpui-2025",
+            "si-ziudhpui-consolidated-2026",
             "eu-ai-act-2024-1689-adopted"
           ]
         }
@@ -16966,22 +16971,6 @@
           ]
         },
         {
-          "id": "related_bodies-8e5c4319b5175c85912fd2e61a260fde",
-          "name": "Militārās izlūkošanas un drošības dienests",
-          "name_en": "Defence Intelligence and Security Service",
-          "kind": "ai_act_authority",
-          "counts_as_aisi": false,
-          "authority_roles": [
-            "market_surveillance"
-          ],
-          "designation_state": "designated",
-          "designation_basis": "cabinet_decision",
-          "source_ids": [
-            "lv-cabinet-ai-authorities-2025",
-            "eu-ai-act-authorities-2026"
-          ]
-        },
-        {
           "id": "related_bodies-53e971da9beb55dbad2a6ff35ea083b7",
           "name": "Satversmes aizsardzības birojs",
           "name_en": "Constitution Protection Bureau",
@@ -17063,6 +17052,10 @@
           {
             "date": "2026-12-26",
             "scope": "Added the Bank of Latvia as market-surveillance authority for finance, from the law of September 2025. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Took out the Defence Intelligence and Security Service, which no longer has a role under the AI Act according to the responsible ministry. Status unchanged. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -17140,7 +17133,7 @@
           "lv-r6-centre-overview",
           "lv-r6-centre-defence"
         ],
-        "governance_note": "The current consolidated law and Latvian and English ministry accounts establish national governance, applied risk management and sandbox testing. They do not establish the qualifying remit to evaluate advanced models; confidence is medium following both language searches.",
+        "governance_note": "The current consolidated law and Latvian and English ministry accounts establish national governance, applied risk management and sandbox testing. They do not establish the qualifying remit to evaluate advanced models; confidence is medium following both language searches. The Cabinet's decision of February 2025 also names the military intelligence service (MIDD) as a market surveillance authority; the responsible ministry says it no longer has this role.",
         "why_none": "We found no Latvian law or government decision that gives a body the task of testing advanced AI models. What we did find: the Artificial Intelligence Centre Law (passed by Parliament, March 2025), which creates a centre joining government, science and industry and tasks it, among other things, with identifying security risks of AI solutions, and rules for its regulatory sandbox for AI solutions (approved by the Cabinet, January 2026).",
         "log": []
       },
@@ -17155,7 +17148,8 @@
         "lv-r6-centre-overview",
         "lv-r6-centre-defence",
         "fr-elysee-paris-call-2026",
-        "lv-financial-ai-law-2025"
+        "lv-financial-ai-law-2025",
+        "lv-varam-ai-act-page"
       ],
       "region": {
         "id": "150",
@@ -124549,17 +124543,6 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-8e5c4319b5175c85912fd2e61a260fde"
-              },
-              "designation_basis"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-53e971da9beb55dbad2a6ff35ea083b7"
               },
               "designation_basis"
@@ -124605,17 +124588,6 @@
               "related_bodies",
               {
                 "id": "related_bodies-b9986e6251c5575f8fbd1de0dfe97863"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-8e5c4319b5175c85912fd2e61a260fde"
               },
               "designation_state"
             ],
@@ -124732,17 +124704,6 @@
               },
               "related_bodies",
               {
-                "id": "related_bodies-8e5c4319b5175c85912fd2e61a260fde"
-              },
-              "designation_basis"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "related_bodies",
-              {
                 "id": "related_bodies-53e971da9beb55dbad2a6ff35ea083b7"
               },
               "designation_basis"
@@ -124832,17 +124793,6 @@
               "related_bodies",
               {
                 "id": "related_bodies-b9986e6251c5575f8fbd1de0dfe97863"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-8e5c4319b5175c85912fd2e61a260fde"
               },
               "designation_state"
             ],
@@ -134836,46 +134786,6 @@
           ],
           "accessed": "2026-10-17",
           "gloss": "The notifying authority for high-risk AI systems in products governed by Union legislation in Annex I Section A points 11 and 12 is the Republic of Slovenia's Agency for Medicinal Products and Medical Devices."
-        },
-        {
-          "text": "Priglasitveni organ za visokotvegane sisteme UI iz 1. točke Priloge III Uredbe 2024/1689/EU je ministrstvo, pristojno za informacijsko družbo (v nadaljnjem besedilu: ministrstvo).",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-c69081fe97585e2dba9848d1177add8c"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-c69081fe97585e2dba9848d1177add8c"
-              },
-              "designation_basis"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "claims",
-              {
-                "id": "claims-5b8ab961592c4b8ba3ffeb7c68dfd3a1"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-17",
-          "gloss": "The notifying authority for high-risk AI systems in Annex III point 1 is the ministry responsible for the information society (hereinafter: the ministry)."
         },
         {
           "text": "Priglasitveni organ za visokotvegane sisteme umetne inteligence (v nadaljnjem besedilu: UI) v proizvodih",
@@ -207223,7 +207133,7 @@
               },
               "claims",
               {
-                "id": "claims-5b8ab961592c4b8ba3ffeb7c68dfd3a1"
+                "id": "claims-dc034473328a4d099dd667fe6e0fab00"
               },
               "text"
             ],
@@ -280896,6 +280806,148 @@
         "retrieved": "2026-12-30T11:35:14Z",
         "sha256": "26643ae06707c1cd903357d3c2fa8db5f3d5e70798ab381bf086fc0fa17ca865",
         "text_sha256": "08ac4ce67321d3171c2ca2b36960a16a31e7b4082ada8d7fd5d0d766954aef94",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "si-zdu-1r-2026",
+      "url": "https://pisrs.si/pregledPredpisa?sop=2026-01-3335",
+      "title": "Zakon o spremembah in dopolnitvah Zakona o državni upravi (ZDU-1R)",
+      "title_en": "Act amending the State Administration Act",
+      "publisher": "Pravno-informacijski sistem Republike Slovenije",
+      "type": "primary",
+      "published": "2026-12-24",
+      "accessed": "2026-12-30",
+      "language": "sl",
+      "origin": "SI",
+      "excerpts": [
+        {
+          "text": "v 4. členu besedilo »ministrstvo, pristojno za informacijsko družbo« nadomesti z besedilom »ministrstvo, pristojno za umetno inteligenco«;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6aacc17652764fbcb76bba62b4595bcd"
+              },
+              "designation_note"
+            ]
+          ],
+          "gloss": "in Article 4, the words \"ministry responsible for the information society\" are replaced by \"ministry responsible for artificial intelligence\";",
+          "anchors": [
+            {
+              "text": "V Zakonu o izvajanju uredbe (EU) o določitvi harmoniziranih pravil o umetni inteligenci",
+              "kind": "provision",
+              "gloss": "In the act implementing the EU regulation laying down harmonised rules on artificial intelligence"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T13:02:01Z",
+        "sha256": "d6754f607ffef4db2565827faae59b0f598dea981f46e54896165ea8105ff0eb",
+        "text_sha256": "1e91a6f6bd80bb351ca3a179e41e10b975dc4ce267a44a49e9ea8d451f7a3ad8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lv-varam-ai-act-page",
+      "url": "https://www.varam.gov.lv/lv/maksliga-intelekta-mi-akts",
+      "title": "Mākslīgā intelekta (MI) akts",
+      "title_en": "The Artificial Intelligence (AI) Act",
+      "publisher": "Viedās administrācijas un reģionālās attīstības ministrija",
+      "type": "primary",
+      "accessed": "2026-12-30",
+      "language": "lv",
+      "origin": "LV",
+      "excerpts": [
+        {
+          "text": "MIDD šo funkciju vairs nepilda, nav iesaistāms MI akta piemērošanā un tam nav tiesiska pamata veikt tirgus uzraudzības iestādes pienākumus.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "check",
+              "governance_note"
+            ]
+          ],
+          "gloss": "MIDD no longer performs this function, is not to be involved in applying the AI Act and has no legal basis to act as a market surveillance authority."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T13:02:01Z",
+        "sha256": "9e3c7ec11a4b20c9644fe0160ac010680d5ee1a96c30cedb621e4f85c0afee32",
+        "text_sha256": "8ea36975a17f882ae04a1fc68525171edb50374199ca68c2392ed0efdf15b477",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "si-ziudhpui-consolidated-2026",
+      "url": "https://pisrs.si/pregledNpb?idPredpisa=ZAKO9225&idPredpisaChng=ZAKO9697",
+      "title": "Zakon o izvajanju uredbe (EU) o določitvi harmoniziranih pravil o umetni inteligenci (ZIUDHPUI), neuradno prečiščeno besedilo št. 1",
+      "title_en": "Act implementing the EU AI Act (ZIUDHPUI), unofficial consolidated text No. 1",
+      "publisher": "Pravno-informacijski sistem Republike Slovenije",
+      "type": "primary",
+      "accessed": "2026-12-30",
+      "language": "sl",
+      "origin": "SI",
+      "excerpts": [
+        {
+          "text": "je ministrstvo, pristojno za umetno inteligenco (v nadaljnjem besedilu: ministrstvo).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6aacc17652764fbcb76bba62b4595bcd"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6aacc17652764fbcb76bba62b4595bcd"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "claims",
+              {
+                "id": "claims-dc034473328a4d099dd667fe6e0fab00"
+              },
+              "text"
+            ]
+          ],
+          "gloss": "[the notifying authority for the high-risk AI systems in point 1 of Annex III to Regulation (EU) 2024/1689] is the ministry responsible for artificial intelligence (hereinafter: the ministry).",
+          "anchors": [
+            {
+              "text": "Priglasitveni organ za visokotvegane sisteme UI iz 1. točke",
+              "kind": "provision",
+              "gloss": "The notifying authority for the high-risk AI systems in point 1 [of Annex III to Regulation (EU) 2024/1689]"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T13:03:37Z",
+        "sha256": "048091b63286c0ab8156bebe472e5cadf28367e02ea62fee25f7a27063d34bbf",
+        "text_sha256": "f65c609348364b68c390c77311d48f6c48857a1a6afa8b01d2c66b1e9df2f083",
         "text_scheme": 1
       }
     }
