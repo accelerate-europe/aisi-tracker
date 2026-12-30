@@ -2291,7 +2291,7 @@
           },
           "outputs": {
             "type": "array",
-            "description": "Published artefacts credited to the institute or a documented former name, excluding talks, blog posts and news items.",
+            "description": "Published artefacts credited to the institute or a documented former name. A post on a blog or news page counts only when it presents the institute's own work; talks and news about the institute do not count.",
             "items": {
               "type": "object",
               "additionalProperties": false,
