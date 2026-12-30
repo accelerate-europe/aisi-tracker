@@ -80,7 +80,7 @@ STATE_STYLE = """
 .who-table .who-institute { background: var(--surface); padding-inline: var(--sp-3); }
 .who-table td + .who-other, .who-table th + .who-other:not(:nth-child(2)) { padding-inline-start: var(--sp-4); }
 .who-table p { margin: 0; }
-.who-name .fn-mark, .who-status .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
+.who-name .fn-mark, .who-status .fn-mark { margin-inline-end: var(--sp-1); }
 .who-name, .who-status .who-word { font-weight: var(--weight-emphasis); }
 .who-name .who-word { font: var(--type-meta); color: var(--muted); margin-inline-start: var(--sp-2); white-space: nowrap; }
 .who-tag { font: var(--type-meta); border: var(--rule) solid var(--line); padding: 0 var(--sp-1); margin-inline-start: var(--sp-2); display: inline-block; max-width: calc(100% - var(--sp-2)); } .who-tag .nobr-run { white-space: normal; } /* one box that wraps inside where its column is narrower */
@@ -103,7 +103,7 @@ STATE_STYLE = """
   .who-table td[data-label]::before { content: attr(data-label); display: block; font: var(--type-meta); color: var(--muted); }
 }
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
-.state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: .09em; } /* the status mark follows the name by a period's gap, its centre at half the x-height, so it reads as the name's mark and not as a full stop */
+.state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: .09em; translate: none; } /* the status mark ends the name as a full stop ends a sentence: a period's gap, low on the line, not centred like a mark beside text (owner, 30 Dec 2026) */
 .state-page .state-name > .sw :is(.status-fill, .status-ring, .status-none, .status-level) { stroke-width: .05em; } /* the stroke scales with the heading; radius 42 of 50 keeps the outer edge inside the box at every width */
 .state-page .state-name > .sw .status-none-ground { stroke-width: .12em; }
 .state-page .funding-native, .state-page .funding-caption { margin-bottom: 0; }
@@ -124,12 +124,12 @@ STATE_STYLE = """
 .state-page .state-part > h3:first-child { margin-top: 0; }
 .state-page .state-part > h3 + * { margin-top: 0; }
 .state-page .setup-steps { list-style: none; margin: 0; padding: 0; }
-.state-page .setup-steps > li { position: relative; display: grid; grid-template-columns: var(--sp-5) minmax(0, 1fr); padding: 0 0 var(--sp-4); } /* the mark has its own column, so no mark reaches the date */
+.state-page .setup-steps > li { position: relative; display: grid; align-items: baseline; grid-template-columns: var(--sp-5) minmax(0, 1fr); padding: 0 0 var(--sp-4); } /* the mark has its own column, so no mark reaches the date; it stands on the step's first line: the legend's status mark, or a neutral dot */
 .state-page .setup-steps > li:last-child { padding-bottom: 0; }
 .state-page .steps-earlier { margin-bottom: var(--gap-row); } /* the earlier steps fold above the latest ones */
 .state-page .steps-earlier > .setup-steps { margin-top: var(--sp-3); }
-.state-page .setup-steps .step-mark { display: flex; align-items: center; height: calc(var(--size-body) * var(--leading-body)); } /* on the step's first line: the legend's status mark, or a neutral dot */
-.state-page .setup-steps .step-dot { width: var(--sp-2); height: var(--sp-2); margin-left: calc((13px - var(--sp-2)) / 2); border-radius: 50%; background: var(--muted); } /* centred under a 13px legend mark */
+.state-page .setup-steps .step-mark { font: var(--type-meta); } /* the date's size, beside which it stands */
+.state-page .setup-steps .step-dot { display: inline-block; width: var(--sp-2); height: var(--sp-2); margin-left: calc((13px - var(--sp-2)) / 2); border-radius: 50%; background: var(--muted); } /* centred under a 13px legend mark */
 .state-page .setup-steps .step-body { min-width: 0; }
 .state-page .setup-steps > li:not(:last-child)::after { content: ""; position: absolute; left: calc(6.5px - var(--rule) / 2); top: calc(var(--size-body) * var(--leading-body) / 2 + var(--sp-2)); bottom: calc(var(--sp-2) - var(--size-body) * var(--leading-body) / 2); width: var(--rule); background: var(--link-line); }
 .state-page :is(.setup-steps, .framework-lines) .development-label { display: inline-block; margin-inline-end: var(--sp-2); } /* the date and status open the line's own text (owner, 21 Dec 2026) */

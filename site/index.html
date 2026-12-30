@@ -510,6 +510,9 @@ abbr.g.val { text-decoration: none; }
 
 /* Status symbols and map */
 .sw { width: 13px; height: 13px; display: inline-block; flex: none; }
+/* A mark beside text stands on the text's line, its centre at half the height of the capitals. It moves by its own height, so the rule holds for every mark, text size and medium. A mark alone in a cell or a strip is centred there; the one that ends a state's name stands like its full stop (scripts/state_pages.py). */
+.sw, .fn-mark, .step-dot, .key-swatch { vertical-align: baseline; align-self: baseline; translate: 0 calc(50% - .5cap); }
+:is(.fn-cell, .fn-pips, .marks) > :is(.sw, .fn-mark) { align-self: auto; translate: none; }
 .sw svg { display: block; width: 100%; height: 100%; overflow: visible; } /* non-scaling ring strokes reach beyond the viewBox at this size */
 .status-fill { fill: var(--st-est); stroke: var(--st-est-edge); stroke-width: 1; }
 .status-level { fill: var(--st-est); stroke: none; }
@@ -839,7 +842,8 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
   content: ""; position: absolute; inset: var(--sp-1) auto var(--sp-1) 0; width: var(--rule-strong); border: 0; background: var(--focus); z-index: 2; pointer-events: none;
 }
 @media (forced-colors: active) { :is(.fn-cell, .fn-phone-row, button.fn-function-label, .fund-row)[aria-expanded="true"]::after, :is(.suggest li, .palette-option)[aria-selected="true"]::after { background: CanvasText; forced-color-adjust: none; } }
-.fn-mark { display: inline-block; flex: 0 0 auto; width: var(--fn-mark); height: var(--fn-mark); vertical-align: middle; border-radius: 50%; color: var(--st-est-edge); }
+.fn-mark { display: inline-block; flex: 0 0 auto; width: var(--fn-mark); height: var(--fn-mark); border-radius: 50%; color: var(--st-est-edge); }
+@supports (width: round(1px, 1px)) { .fn-mark { width: round(var(--fn-mark), 1px); height: round(var(--fn-mark), 1px); } } /* a box is drawn on whole pixels, so a fraction would make some dots oval */
 .fn-activity { background: currentColor; }
 .fn-mandate { border: var(--rule-strong) solid currentColor; } .fn-proposed { border: var(--rule-strong) dotted currentColor; }
 .fn-not_coded, .fn-table td[data-value="not_coded"]::before { height: .12rem; border-radius: 0; background: var(--muted); }
@@ -848,7 +852,6 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 .fn-summary .fn-count { color: var(--muted); }
 .fn-legend { list-style: none; padding: 0; font: var(--type-meta); color: var(--muted); display: flex; flex-direction: row; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); }
 .fn-legend li { display: flex; align-items: baseline; gap: var(--sp-2); white-space: nowrap; }
-.fn-legend .fn-mark { align-self: center; }
 .fn-legend li[data-value="not_found"] { white-space: normal; max-width: 100%; } /* a sentence, longer than a phone is wide in either view */
 .fn-table .fn-detail-row > td { padding: 0; text-align: left; }
 .fn-detail { position: sticky; left: 0; padding: var(--sp-4); box-sizing: border-box; white-space: normal; overflow-wrap: anywhere; background: var(--paper); font: var(--type-body); }
@@ -1027,7 +1030,7 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 .fund-key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); align-items: first baseline; }
 .fund-axis .fund-key { grid-column: 2 / -1; font: var(--type-meta); margin-top: var(--sp-1); padding-inline: var(--sp-2); }
 .key-item { display: inline-flex; align-items: baseline; gap: var(--sp-2); white-space: nowrap; }
-.key-swatch { display: inline-block; flex: none; width: var(--sp-6); height: var(--sp-3); align-self: center; } /* a piece of each bar style, solid and hatched */
+.key-swatch { display: inline-block; flex: none; width: var(--sp-6); height: var(--sp-3); } /* a piece of each bar style, solid and hatched */
 .fund-chart-rows { list-style: none; padding: 0; margin: 0; row-gap: 0; }
 .fund-item { position: relative; min-width: 0; }
 .fund-row { grid-column: 1 / -1; grid-row: 1; position: relative; padding: 0; min-height: var(--close-size); width: 100%; border: 0; border-bottom: var(--rule) solid transparent; border-radius: 0; background: transparent; color: var(--ink); cursor: pointer; }
