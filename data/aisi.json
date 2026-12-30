@@ -3425,7 +3425,10 @@
         "fr-cnil-ai-recommendations-2025",
         "fr-cea-caisar",
         "fr-peren-activity-report-2025",
-        "fr-dge-about"
+        "fr-dge-about",
+        "fr-senate-ddadue-bill-2026",
+        "fr-senate-ddadue-dossier-2025",
+        "r5-eu-ai-act-article74"
       ],
       "region": {
         "id": "150",
@@ -4047,6 +4050,7 @@
                 }
               ]
             },
+            "note": "The government's scheme of September 2025 foresees the consumer protection directorate DGCCRF as coordinator of the market surveillance authorities and as France's single contact point for the EU AI Act.",
             "searched": "The DGE's page on the government's AI Act governance scheme; searches for national support to AI regulators.",
             "source_ids": [
               "fr-dge-ai-governance-plan-2025",
@@ -4123,8 +4127,52 @@
           {
             "code": "incident_response",
             "bodies": [],
+            "pending_law": {
+              "note": "A bill that the Senate adopted and sent to the National Assembly in February 2026 would have these and other authorities enforce the duty to report serious incidents with high-risk AI.",
+              "named_bodies": [
+                {
+                  "name": "Commission nationale de l'informatique et des libertés",
+                  "name_en": "National Commission for Information Technology and Civil Liberties",
+                  "short": "CNIL"
+                },
+                {
+                  "name": "Autorité de contrôle prudentiel et de résolution",
+                  "name_en": "Prudential Supervision and Resolution Authority",
+                  "short": "ACPR"
+                },
+                {
+                  "name": "Agence nationale des fréquences",
+                  "name_en": "National Frequency Agency",
+                  "short": "ANFR"
+                },
+                {
+                  "body_id": "related_bodies-93e10608781c52f29e09e3c702d3f13c",
+                  "name": "Ministre chargé des transports",
+                  "name_en": "Minister responsible for transport"
+                },
+                {
+                  "body_id": "related_bodies-01cac79d68a1576dbc66fe1e08d97e79",
+                  "name": "Conseil d'État",
+                  "name_en": "Council of State"
+                },
+                {
+                  "body_id": "related_bodies-b82c636a549e5ab08ae7b1d3a744b104",
+                  "name": "Cour de cassation",
+                  "name_en": "Court of Cassation"
+                },
+                {
+                  "body_id": "related_bodies-a7c2e5c4b9ee5515b38ca398b1caaa31",
+                  "name": "Cour des comptes",
+                  "name_en": "Court of Audit"
+                }
+              ]
+            },
             "searched": "The government's AI Act governance scheme and the DDADUE bill; CERT-FR's page on its missions; searches for national AI incident reporting.",
-            "source_ids": []
+            "source_ids": [
+              "fr-senate-ddadue-bill-2026",
+              "fr-senate-ddadue-dossier-2025",
+              "r5-eu-ai-act-article74"
+            ]
           },
           {
             "code": "certification",
@@ -4323,7 +4371,8 @@
         "de-bundesdruckerei-moeve-2026",
         "de-cispa-research",
         "de-svrv-ai-agents-2026",
-        "de-dlr-ai-safety-security"
+        "de-dlr-ai-safety-security",
+        "r5-eu-ai-act-article74"
       ],
       "region": {
         "id": "150",
@@ -4725,7 +4774,7 @@
                 "name": "Bundesnetzagentur",
                 "name_en": "Federal Network Agency",
                 "basis": "mandate",
-                "note": "It supervises compliance with the EU AI Act, except where Germany's implementing act provides otherwise, and is responsible for fines within its remit.",
+                "note": "It supervises compliance with the EU AI Act, except where Germany's implementing act provides otherwise, and is responsible for fines within its remit; rules for high-risk AI apply in stages from December 2027.",
                 "member_id": "np-de-bnetza"
               },
               {
@@ -4735,12 +4784,14 @@
                 "name_en": "Federal Financial Supervisory Authority (BaFin)",
                 "short": "BaFin",
                 "basis": "mandate",
-                "note": "It is responsible under the EU AI Act for AI systems directly linked to regulated financial activity at firms it oversees, and can fine breaches."
+                "note": "It is responsible under the EU AI Act for AI systems directly linked to regulated financial activity at firms it oversees, and can fine breaches; rules for high-risk AI apply from December 2027."
               }
             ],
+            "note": "The authorities that already check regulated products under federal or state law are also to check high-risk AI linked to those products, from August 2028.",
             "source_ids": [
               "de-ki-mig-2026",
-              "de-bafin-ai-powers-press-2026"
+              "de-bafin-ai-powers-press-2026",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -4901,6 +4952,7 @@
                 "note": "Each is to receive, in its own area, providers' reports of serious incidents with high-risk AI systems, which are regulated in stages from December 2027."
               }
             ],
+            "note": "The authorities that already check regulated products under federal or state law are also to receive reports of serious incidents with high-risk AI linked to those products, from August 2028; for medical devices, no text read shows whom Germany has chosen.",
             "source_ids": [
               "de-ki-mig-2026",
               "r5-eu-ai-act-article74"
@@ -5353,8 +5405,13 @@
           {
             "code": "incident_response",
             "bodies": [],
+            "note": "The bill of May 2026 that would have named the market surveillance authorities under the EU AI Act lapsed when parliament was dissolved in October 2026.",
             "searched": "The lapsed bill on the good use and governance of AI; AESIA's statute, its complaint form and its agreement with the Institute of Women; the IA360 plan; searches for national AI incident reporting.",
-            "source_ids": []
+            "source_ids": [
+              "es-congreso-121-000096-2026",
+              "es-rd-806-2026",
+              "es-bocg-a-97-1-2026"
+            ]
           },
           {
             "code": "certification",
@@ -6415,7 +6472,8 @@
           "source_ids": [
             "nl-ai-act-consultation-memorandum-2026",
             "eu-ai-act-authorities-2026",
-            "nl-ai-act-consultation-page-2026"
+            "nl-ai-act-consultation-page-2026",
+            "eu-regulation-2026-1744"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -6424,7 +6482,7 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-17d0607befa25360834af4aadcb017a3",
-          "designation_note": "high-risk AI in toys, gas appliances, consumer machinery and consumer protective equipment",
+          "designation_note": "high-risk AI in toys, gas appliances, consumer machinery and consumer protective equipment (draft of April 2026; the EU has since moved machinery out of the AI Act's main rules for high-risk products)",
           "designation_step": {
             "text": "draft law put out to consultation",
             "date": "2026-04-20"
@@ -6438,7 +6496,8 @@
           "source_ids": [
             "nl-ai-act-consultation-memorandum-2026",
             "eu-ai-act-authorities-2026",
-            "nl-ai-act-consultation-page-2026"
+            "nl-ai-act-consultation-page-2026",
+            "eu-regulation-2026-1744"
           ],
           "designation_state": "proposed",
           "authority_roles": [
@@ -6447,7 +6506,7 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-04913bffd1cb580fb11eb7e8a0f08d68",
-          "designation_note": "high-risk AI in lifts, pressure and explosion-proof equipment, and machinery and protective equipment for professional use",
+          "designation_note": "high-risk AI in lifts, pressure and explosion-proof equipment, and machinery and protective equipment for professional use (draft of April 2026; the EU has since moved machinery out of the AI Act's main rules for high-risk products)",
           "designation_step": {
             "text": "draft law put out to consultation",
             "date": "2026-04-20"
@@ -6540,7 +6599,7 @@
       ],
       "next_check": {
         "date": "2027-01-12",
-        "reason": "The Senate's committee for economic affairs was scheduled to discuss on 15 December 2026 the procedure for the economy ministry's 2027 budget, to which the House had added amendment 37020-XIII no. 82; no decision was published by 22 December 2026. Check the outcome and record any Senate vote date. Also the cabinet's choice among the amendment's proposals and its letter on the follow-up exploration of an AI safety institute, expected in spring 2027."
+        "reason": "The Senate's committee for economic affairs was scheduled to discuss on 15 December 2026 the procedure for the economy ministry's 2027 budget, to which the House had added amendment 37020-XIII no. 82; no decision was published by 22 December 2026. Check the outcome and record any Senate vote date. Also the cabinet's choice among the amendment's proposals and its letter on the follow-up exploration of an AI safety institute, expected in spring 2027. Look also for the state secretary's planning letter on digital affairs, which is reported to plan sending the AI Act implementation bill to parliament in the second quarter of 2027."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -6609,6 +6668,10 @@
           {
             "date": "2026-12-23",
             "scope": "The date of the TNO study and the wording on the regulators' appraisals. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Read Regulation (EU) 2026/1744 and the consultation page of the draft law implementing the AI Act; the notes on two authorities now say that the EU has since taken machinery out of the rules the draft was written for. No changed version of the draft was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -6794,7 +6857,8 @@
         "nl-ser-ai-work-2025",
         "nl-ncsc-safe-ai-use",
         "nl-aiv-ai-foreign-policy-2025",
-        "nl-college-ai-authority"
+        "nl-college-ai-authority",
+        "eu-regulation-2026-1744"
       ],
       "region": {
         "id": "150",
@@ -7786,7 +7850,8 @@
         "se-vinnova-ai-resilience-call-2026",
         "se-ai-act-assignment-extended-2026",
         "se-ncsc-ai-attack-advice-2026",
-        "se-foi-ai-model-evaluation-2026"
+        "se-foi-ai-model-evaluation-2026",
+        "se-ncsc-ai-attacks-forecast-2026"
       ],
       "region": {
         "id": "150",
@@ -8035,9 +8100,20 @@
           },
           {
             "code": "foresight",
-            "bodies": [],
-            "searched": "The government's AI strategy, its action plan and assignments; the cyber security centre's threat report 2026/27; searches for national AI forecasts and scenarios.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-1805aea22b0240f98ce04c7137d8afa0",
+                "name": "Nationellt cybersäkerhetscenter",
+                "name_en": "National Cyber Security Centre",
+                "short": "NCSC",
+                "website": "https://www.ncsc.se/",
+                "basis": "activity",
+                "note": "In November 2026 it repeated its forecast that AI-supported and automated cyber attacks will probably become more common and more advanced."
+              }
+            ],
+            "source_ids": [
+              "se-ncsc-ai-attacks-forecast-2026"
+            ]
           },
           {
             "code": "policy_advice",
@@ -10098,9 +10174,7 @@
                 "website": "https://uodo.gov.pl/",
                 "basis": "mandate",
                 "note": "It is to give Poland's AI market surveillance authority, or participants in its regulatory sandbox, opinions on regulatory expectations for processing personal data there."
-              }
-            ],
-            "sector_bodies": [
+              },
               {
                 "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca",
                 "name": "Komisja Nadzoru Finansowego (KNF)",
@@ -10175,6 +10249,14 @@
                 "website": "https://pie.net.pl/",
                 "basis": "activity",
                 "note": "Its June 2025 recommendations for the government's update of Poland's AI policy include ongoing monitoring of AI development and its use in economic sectors."
+              },
+              {
+                "id": "bodies-2648e681c27c496890c0eb683f45dcb2",
+                "name": "Rada Cyfryzacji",
+                "name_en": "Digitalisation Council",
+                "website": "https://www.gov.pl/web/cyfryzacja/rada-do-spraw-cyfryzacji",
+                "basis": "activity",
+                "note": "It gave, as an advisory body, an opinion on the digital affairs ministry's draft AI policy for Poland to 2030, naming its strengths and gaps."
               }
             ],
             "note": "The digital affairs ministry says it does not plan the Office for AI Security that the Digitalisation Council had recommended considering as a counterpart of the UK institute.",
@@ -11489,7 +11571,8 @@
         "at-ita-genai-democracy-2025",
         "at-ait-robustifai-2025",
         "at-forwit-ai-advice-2024",
-        "at-rtr-ai-cyber-study-2025"
+        "at-rtr-ai-cyber-study-2025",
+        "at-bka-ai-supervision-2026"
       ],
       "region": {
         "id": "150",
@@ -11699,15 +11782,6 @@
                 "name_en": "RTR AI Service Desk",
                 "basis": "both",
                 "note": "It supports the implementation of the EU's AI Act and offers an open-source chatbot for questions about the Act."
-              },
-              {
-                "id": "bodies-cc31f34946c75e19b8faff0c8e5c3a33",
-                "name": "Gleichbehandlungsanwaltschaft",
-                "name_en": "Ombud for Equal Treatment",
-                "short": "GAW",
-                "website": "https://www.gleichbehandlungsanwaltschaft.gv.at/",
-                "basis": "mandate",
-                "note": "Under the AI Act, it is to help monitor high-risk AI as the body for equal treatment, especially for suspected discrimination; those rules start in December 2027."
               }
             ],
             "pending_law": {
@@ -11725,6 +11799,7 @@
                 }
               ]
             },
+            "note": "The Ombud for Equal Treatment is to help monitor high-risk AI from December 2027 as one of the bodies that protect fundamental rights under the EU AI Act; that role alone does not count as support for regulators.",
             "source_ids": [
               "at-rtr-ki-servicestelle",
               "at-gaw-report-2024-25",
@@ -12224,7 +12299,8 @@
         "fi-src-aidemoc-2024",
         "fi-dpo-ai-guidance",
         "fi-um-ai-geopolitics-2026",
-        "fi-um-expert-group-2026"
+        "fi-um-expert-group-2026",
+        "r5-eu-ai-act-article74"
       ],
       "region": {
         "id": "150",
@@ -12553,6 +12629,7 @@
                 "note": "These bodies are to receive providers' reports of serious incidents with high-risk AI in their fields, once the rules apply from December 2027."
               }
             ],
+            "note": "Under the EU AI Act, member states choose who receives reports of serious incidents with AI in medical devices; no text read shows whom Finland has chosen.",
             "source_ids": [
               "fi-ai-supervision-act1377-2025",
               "r5-eu-ai-act-article74"
@@ -12737,7 +12814,8 @@
           "website": "https://www.caisa.dk/",
           "counts_as_aisi": false,
           "source_ids": [
-            "dk-caisa-research-tracks"
+            "dk-caisa-research-tracks",
+            "dk-caisa-scenarios-2026"
           ],
           "kind": "other",
           "id": "related_bodies-a463b464e5ca57e5af5a6936a7e4bf28",
@@ -12859,7 +12937,8 @@
         "dk-research-agreements-2026-2029",
         "dk-digitalisation-council-ai-2024",
         "dk-nfa-technology-at-work",
-        "dk-dff-thematic-call-2026"
+        "dk-dff-thematic-call-2026",
+        "dk-caisa-scenarios-2026"
       ],
       "region": {
         "id": "150",
@@ -13004,9 +13083,20 @@
           },
           {
             "code": "foresight",
-            "bodies": [],
-            "searched": "The government's AI strategy; the National Centre for AI in Society's page on its scenario seminar of spring 2026; the ministries' and agencies' AI pages; searches for national AI forecasts and scenarios.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-6b0cd107425e464b8ff40b81641c2703",
+                "body_id": "related_bodies-a463b464e5ca57e5af5a6936a7e4bf28",
+                "name": "Det Nationale Center for Kunstig Intelligens i Samfundet",
+                "name_en": "National Centre for AI in Society",
+                "short": "CAISA",
+                "basis": "both",
+                "note": "Its researchers analysed four scenarios for AI in society up to 2040 in spring 2026, and it says it will keep developing such scenarios."
+              }
+            ],
+            "source_ids": [
+              "dk-caisa-scenarios-2026"
+            ]
           },
           {
             "code": "policy_advice",
@@ -13026,8 +13116,11 @@
           {
             "code": "incident_response",
             "bodies": [],
+            "note": "The act of December 2026 has the minister for digital affairs set the rules on reporting serious incidents; they will not cover AI used by the courts and the Court Administration.",
             "searched": "Law 467/2025 and Law 1514/2026; the National Centre for AI in Society's project on AI incidents; searches for national AI incident reporting.",
-            "source_ids": []
+            "source_ids": [
+              "dk-ai-act-2026"
+            ]
           },
           {
             "code": "certification",
@@ -125965,6 +126058,44 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "nehmen auch die Aufgaben als zuständige Marktüberwachungsbehörden gemäß der Verordnung (EU) 2024/1689 wahr, wenn KI-Systeme betroffen sind, die mit solchen Produkten in Zusammenhang stehen",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "also perform the tasks of competent market surveillance authorities under Regulation (EU) 2024/1689 where AI systems linked to such products are concerned",
+          "anchors": [
+            {
+              "text": "Die Behörden, die durch Bundes- oder Landesrecht zu Marküberwachungsbehörden zur Ausführung der in Anhang I Abschnitt A der Verordnung (EU) 2024/1689 genannten Harmonisierungsrechtsvorschriften bestimmt wurden",
+              "kind": "provision",
+              "gloss": "The authorities designated by federal or state law as market surveillance authorities for the harmonisation legislation listed in Section A of Annex I to Regulation (EU) 2024/1689"
+            }
+          ]
         }
       ],
       "origin": "DE",
@@ -132800,7 +132931,7 @@
               {
                 "code": "regulatory_support"
               },
-              "sector_bodies",
+              "bodies",
               {
                 "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca"
               },
@@ -133670,7 +133801,7 @@
               {
                 "code": "regulatory_support"
               },
-              "sector_bodies",
+              "bodies",
               {
                 "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca"
               },
@@ -133693,7 +133824,7 @@
               {
                 "code": "regulatory_support"
               },
-              "sector_bodies",
+              "bodies",
               {
                 "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca"
               },
@@ -133716,7 +133847,7 @@
               {
                 "code": "regulatory_support"
               },
-              "sector_bodies",
+              "bodies",
               {
                 "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca"
               },
@@ -137824,6 +137955,25 @@
               "authority_roles"
             ]
           ]
+        },
+        {
+          "text": "La DGCCRF est chargée de la coordination des autorités de surveillance du marché et jouera à ce titre le rôle de point de contact unique en application de l’article 70.2 du règlement.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "The DGCCRF is in charge of coordinating the market surveillance authorities and in this capacity will act as single point of contact under Article 70(2) of the regulation."
         }
       ],
       "origin": "FR",
@@ -156025,6 +156175,31 @@
                 "id": "bodies-15909752e38d449794a93ef6bf091782"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ]
         },
@@ -157999,6 +158174,38 @@
                 "id": "bodies-570553c9ee5b422a897b63e3737debd5"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4387feca67046c0baa3c3996fdd9257"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c18046e7bb304a8790852344f535b754"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -158921,6 +159128,46 @@
               "bodies",
               {
                 "id": "bodies-15909752e38d449794a93ef6bf091782"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4387feca67046c0baa3c3996fdd9257"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
               },
               "note"
             ]
@@ -160296,6 +160543,30 @@
                 "code": "incident_response"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -160344,6 +160615,30 @@
               "jurisdictions",
               {
                 "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
               },
               "function_coverage",
               "cells",
@@ -160533,7 +160828,7 @@
               {
                 "code": "regulatory_support"
               },
-              "sector_bodies",
+              "bodies",
               {
                 "id": "bodies-6d244fb67c3c5da4b6ea8d906e0e88ca"
               },
@@ -211354,6 +211649,18 @@
               },
               "eu_position",
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -211387,6 +211694,18 @@
               },
               "eu_position",
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -211397,6 +211716,25 @@
               "gloss": "Concluded (lapsed)"
             }
           ]
+        },
+        {
+          "text": "Presentado el 28/05/2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "Tabled on 28 May 2026"
         }
       ]
     },
@@ -211444,6 +211782,25 @@
             ]
           ],
           "accessed": "2026-12-15"
+        },
+        {
+          "text": "Se designa a la AESIA como autoridad de vigilancia del mercado de los siguientes sistemas de IA",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "AESIA is designated market surveillance authority for the following AI systems"
         }
       ]
     },
@@ -211489,6 +211846,18 @@
               },
               "eu_position",
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15"
@@ -211515,6 +211884,18 @@
               },
               "eu_position",
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15"
@@ -258247,36 +258628,6 @@
       },
       "excerpts": [
         {
-          "text": "wurde die Gleichbehandlungsanwaltschaft als zuständige Stelle für den Bereich Gleichbehandlung benannt.",
-          "gloss": "[Under Article 77 of the AI Act,] the Ombud for Equal Treatment was named as the body responsible for equal treatment.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-cc31f34946c75e19b8faff0c8e5c3a33"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-22",
-          "anchors": [
-            {
-              "text": "KI-Systemen mitwirken, insbesondere wenn ein Verdacht auf Diskriminierung besteht",
-              "kind": "definition",
-              "gloss": "[It is to take part in supervising high-risk] AI systems, in particular where discrimination is suspected"
-            }
-          ]
-        },
-        {
           "text": "Die GAW fordert gesetzliche Regelungen zur strukturierten Zusammenarbeit zwischen der GAW und der nach der KI-Verordnung zuständigen Marktüberwachungsbehörde",
           "gloss": "The Ombud calls for statutory rules on structured cooperation between the Ombud and the market surveillance authority responsible under the AI Act",
           "supports": [
@@ -258305,29 +258656,6 @@
               "gloss": "legislative recommendations and exchange with the ministries responsible"
             }
           ]
-        },
-        {
-          "text": "Laut KI-Verordnung (Art. 77) wurde die Gleichbehandlungsanwaltschaft als zuständige Stelle für den Bereich Gleichbehandlung benannt. Sie soll bei der Überwachung von Hochrisiko- KI-Systemen mitwirken, insbesondere wenn ein Verdacht auf Diskriminierung besteht.",
-          "gloss": "Under the AI Act (Art. 77), the Ombud for Equal Treatment was named as the body responsible for equal treatment. It is to take part in the monitoring of high-risk AI systems, in particular where discrimination is suspected.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-cc31f34946c75e19b8faff0c8e5c3a33"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-22"
         },
         {
           "text": "Die GAW fordert gesetzliche Regelungen zur strukturierten Zusammenarbeit zwischen der GAW und der nach der KI-Verordnung zuständigen Marktüberwachungsbehörde, um Diskriminierung effektiv zu bekämpfen.",
@@ -258397,6 +258725,25 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Laut KI-Verordnung (Art. 77) wurde die Gleichbehandlungsanwaltschaft als zuständige Stelle für den Bereich Gleichbehandlung benannt. Sie soll bei der Überwachung von Hochrisiko- KI-Systemen mitwirken, insbesondere wenn ein Verdacht auf Diskriminierung besteht.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "gloss": "Under the AI Act (Art. 77), the Ombud for Equal Treatment was named as the body responsible for equal treatment. It is to take part in the monitoring of high-risk AI systems, in particular where discrimination is suspected."
         }
       ]
     },
@@ -261192,22 +261539,6 @@
               {
                 "id": "AT"
               },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-cc31f34946c75e19b8faff0c8e5c3a33"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
               "related_bodies",
               {
                 "id": "related_bodies-9706bfd827b4509083c74003f224d561"
@@ -261293,6 +261624,18 @@
                 "code": "certification"
               },
               "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
               "note"
             ]
           ],
@@ -269112,6 +269455,123 @@
               "gloss": "Digitalisation Council"
             }
           ]
+        },
+        {
+          "text": "Rada Cyfryzacji, działając jako organ doradczy przedstawia niniejszą opinię do projektu Polityki rozwoju sztucznej inteligencji w Polsce do 2030 roku",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2648e681c27c496890c0eb683f45dcb2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2648e681c27c496890c0eb683f45dcb2"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "The Digitalisation Council, acting as an advisory body, presents this opinion on the draft Policy for the development of artificial intelligence in Poland to 2030"
+        },
+        {
+          "text": "Rada pozytywnie ocenia następujące elementy projektu Polityki AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2648e681c27c496890c0eb683f45dcb2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2648e681c27c496890c0eb683f45dcb2"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "The Council assesses the following elements of the draft AI policy positively"
+        },
+        {
+          "text": "Najważniejsze ryzyka, braki i obszary wymagające doprecyzowania",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2648e681c27c496890c0eb683f45dcb2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2648e681c27c496890c0eb683f45dcb2"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "The most important risks, gaps and areas that need more detail"
         }
       ]
     },
@@ -273692,6 +274152,19 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -273847,6 +274320,19 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -273906,6 +274392,19 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
               },
               "pending_law",
               "note"
@@ -273971,6 +274470,19 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -274002,6 +274514,19 @@
                 "id": "related_bodies-174e9fedd58b5141bc386ae6184b7ac0"
               },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -274064,6 +274589,19 @@
                 "id": "related_bodies-93e10608781c52f29e09e3c702d3f13c"
               },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -274172,6 +274710,46 @@
               "designation_note"
             ]
           ]
+        },
+        {
+          "text": "La Commission nationale de l’informatique et des libertés contrôle le respect du chapitre III, des sections 1 à 3 du chapitre IX et de l’article 86 du règlement (UE) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "The National Commission for Information Technology and Civil Liberties monitors compliance with chapter III, sections 1 to 3 of chapter IX and Article 86 of Regulation (EU) 2024/1689"
+        },
+        {
+          "text": "Tout manquement aux obligations mentionnées aux articles 72 et 73 du même règlement est passible d’une amende administrative",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "Any breach of the obligations in Articles 72 and 73 of the same regulation is punishable by an administrative fine"
         }
       ]
     },
@@ -274231,6 +274809,19 @@
               "cells",
               {
                 "code": "regulatory_support"
+              },
+              "pending_law",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
               },
               "pending_law",
               "note"
@@ -293153,6 +293744,44 @@
             ]
           ],
           "accessed": "2026-12-30"
+        },
+        {
+          "text": "Forsknings-, uddannelses- og digitaliseringsministeren fastsætter regler om indgivelse af indberetninger af alvorlige hændelser i henhold til artikel 73 i forordningen om kunstig intelligens.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "The minister for research, education and digital affairs sets rules on submitting reports of serious incidents under Article 73 of the AI Act."
+        },
+        {
+          "text": "Stk. 1 finder ikke anvendelse for Domstolsstyrelsens og domstolenes anvendelse af AI-systemer, jf. § 3, stk. 3 og 4.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "Paragraph 1 does not apply to the use of AI systems by the Court Administration and the courts, see section 3(3) and (4)."
         }
       ],
       "snapshot": {
@@ -314477,6 +315106,328 @@
         "retrieved": "2026-12-30T13:35:43Z",
         "sha256": "7ae7bfc62dec48045aee49f2abb2e7834261f478fdc52b1e307d3dc307827f71",
         "text_sha256": "1d78baa6caf8cdc712a23d34da824cd01430175a66b14a9831bf4717a573e086",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-regulation-2026-1744",
+      "url": "https://publications.europa.eu/resource/cellar/b459c07f-86fb-11f1-bf5e-01aa75ed71a1.0006.03/DOC_1",
+      "title": "Regulation (EU) 2026/1744 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 (Digital Omnibus on AI)",
+      "publisher": "European Union, Official Journal",
+      "type": "primary",
+      "published": "2026-07-24",
+      "language": "en",
+      "origin": "EU",
+      "accessed": "2026-12-30",
+      "legal_text": true,
+      "instrument_status_checked": "2026-12-30",
+      "excerpts": [
+        {
+          "text": "Annex I is amended as follows: (a) in Section A, point 1 is deleted; (b) in Section B, the following point is added: ‘21. Regulation (EU) 2023/1230 of the European Parliament and of the Council of 14 June 2023 on machinery",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-17d0607befa25360834af4aadcb017a3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-04913bffd1cb580fb11eb7e8a0f08d68"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T14:05:27Z",
+        "sha256": "9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db",
+        "text_sha256": "41dc97d0efb77ae0f17f2ecbb200d6757e82a16fa1ba94571627e9d9741af9d8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "dk-caisa-scenarios-2026",
+      "url": "https://www.caisa.dk/nyhed/caisa-seminar-forar-2026",
+      "title": "CAISA analyserer fremtidsscenarier for AI’s samfundsmæssige betydning",
+      "title_en": "CAISA analyses scenarios for what AI will mean for society",
+      "publisher": "Det Nationale Center for Kunstig Intelligens i Samfundet",
+      "type": "primary",
+      "language": "da",
+      "origin": "DK",
+      "accessed": "2026-12-30",
+      "excerpts": [
+        {
+          "text": "analyserede CAISA’s forskere fire scenarier, der hver repræsenterer en distinkt udviklingsbane",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b0cd107425e464b8ff40b81641c2703"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b0cd107425e464b8ff40b81641c2703"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "CAISA's researchers analysed four scenarios, each representing a distinct path of development"
+        },
+        {
+          "text": "Hvordan vil kunstig intelligens forme samfundet frem mod 2040",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b0cd107425e464b8ff40b81641c2703"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b0cd107425e464b8ff40b81641c2703"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "How will artificial intelligence shape society up to 2040"
+        },
+        {
+          "text": "CAISA vil løbende arbejde videre med at udvikle og analysere fremtidsscenarier for AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b0cd107425e464b8ff40b81641c2703"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b0cd107425e464b8ff40b81641c2703"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "CAISA will continue to develop and analyse future scenarios for AI"
+        },
+        {
+          "text": "CAISA-seminar forår 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b0cd107425e464b8ff40b81641c2703"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b0cd107425e464b8ff40b81641c2703"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "CAISA seminar, spring 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T14:05:27Z",
+        "sha256": "65b12191322843ef1090ce7572a00ba0da9457b3223f7e6791ced4ff93d82778",
+        "text_sha256": "3ae6b30db3adffd5e59aaad4c0fa1e5dfdc86d1a2c2d96e18521a3a0534e16b6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-ncsc-ai-attacks-forecast-2026",
+      "url": "https://www.ncsc.se/sv/aktuellt/ai-assisterade-cyberangrepp/",
+      "title": "AI-assisterade cyberangrepp och vikten av grundläggande cybersäkerhetsarbete",
+      "title_en": "AI-assisted cyber attacks and the importance of basic cyber security work",
+      "publisher": "Nationellt cybersäkerhetscenter",
+      "type": "primary",
+      "published": "2026-11-27",
+      "language": "sv",
+      "origin": "SE",
+      "accessed": "2026-12-30",
+      "excerpts": [
+        {
+          "text": "NCSC bedömer att händelseutvecklingen är i linje med tidigare bedömning i år om att AI-stödda och automatiserade angrepp sannolikt kommer att bli vanligare och mer kvalificerade.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-1805aea22b0240f98ce04c7137d8afa0"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-1805aea22b0240f98ce04c7137d8afa0"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "NCSC assesses that events are in line with its earlier assessment this year that AI-supported and automated attacks will probably become more common and more advanced."
+        },
+        {
+          "text": "27 nov. 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-1805aea22b0240f98ce04c7137d8afa0"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-1805aea22b0240f98ce04c7137d8afa0"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "27 November 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T14:05:27Z",
+        "sha256": "d12d151139b5e75da0c9c0eea6d9b9c01ddbb0699e53763ee65f6a1a5f659fb0",
+        "text_sha256": "b23ac57c4130dc09e0f86afb2ce699861ffef2e65e17f1849942af94640587a7",
         "text_scheme": 1
       }
     }
