@@ -620,7 +620,7 @@ def records_open(monkeypatch):
     monkeypatch.setattr(check_page, "hydrated", lambda page, url: None)
     monkeypatch.setattr(check_page, "map_ready", lambda page: None)
     monkeypatch.setattr(check_page, "open_record", lambda page, jid: None)
-    monkeypatch.setattr(check_page, "region_map_pool", lambda data, region: data["jurisdictions"] if region == check_page.LIST_REGIONS[0] else [])
+    monkeypatch.setattr(check_page, "region_pool", lambda data, region: data["jurisdictions"] if region == check_page.LIST_REGIONS[0] else [])
 
 
 def test_latest_gate_cannot_pass_without_a_comparison(monkeypatch):

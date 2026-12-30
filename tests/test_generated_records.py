@@ -485,3 +485,13 @@ def test_migrated_unquoted_free_text_is_an_error(migrated):
     errors = method_checks.migrated_unquoted_errors(d)
     assert any("related body with no source in a migrated record" in e for e in errors), errors
     assert all(d["jurisdictions"][0]["id"] not in w for w in method_checks.unquoted_warnings(method_checks.unquoted_claims(d)))
+
+
+def test_the_finding_cites_the_basis_of_each_role():
+    """A finding that names a role's own legal basis cites the act for it."""
+    from scripts.summaries import summary_leaves
+
+    body = {"kind": "ai_act_authority", "name": "Office", "authority_roles": ["market_surveillance", "single_point_of_contact"], "designation_state": "designated",
+            "designation_basis": "law", "designation_basis_by_role": {"market_surveillance": "ministerial_act"}}
+    record = {"id": "XX", "status": "none_identified", "claims": [], "related_bodies": [body]}
+    assert ("jurisdiction", "related_bodies/0/designation_basis_by_role/market_surveillance") in summary_leaves(record, None, None)
