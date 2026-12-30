@@ -50559,7 +50559,7 @@
             ]
           }
         ],
-        "notes": "Further own testing: joint pre-deployment evaluations with the US institute of the upgraded Claude 3.5 Sonnet (November 2024) and OpenAI o1 (December 2024), a joint assessment of Kimi K3 with the US institute (July 2026) and its own evaluation of GPT-6 Astra (September 2026). The institute applies no fixed threshold for the models it counts as frontier or near frontier and decides case by case (written answer of 6 November 2026). It does not test models specifically for child safety risks, and does not report on models' compliance with the Online Safety Act or on whether frontier AI models reproduce copyrighted works, publicly funded research outputs, personal data or intellectual property (written answers of 16 and 18 November 2026).",
+        "notes": "Further own testing: joint pre-deployment evaluations with the US institute of the upgraded Claude 3.5 Sonnet (November 2024) and OpenAI o1 (December 2024), a joint assessment of Kimi K3 with the US institute (July 2026) and its own evaluation of GPT-6 Astra (September 2026). It has also tested the systems with which two developers monitor their own AI agents, one at Google DeepMind and one at Anthropic (July 2026). The institute applies no fixed threshold for the models it counts as frontier or near frontier and decides case by case (written answer of 6 November 2026). It does not test models specifically for child safety risks, and does not report on models' compliance with the Online Safety Act or on whether frontier AI models reproduce copyrighted works, publicly funded research outputs, personal data or intellectual property (written answers of 16 and 18 November 2026).",
         "source_ids": [
           "us-claude35-2024",
           "fix-output-us-entry-14",
@@ -50569,7 +50569,8 @@
           "catalogue-us-artifact-o1",
           "gb-pq-41245-2026",
           "gb-pq-40485-2026",
-          "gb-pq-41248-2026"
+          "gb-pq-41248-2026",
+          "gb-post-how-our-new-control-red-team-is-stress-testing-frontier-moni"
         ]
       },
       "model_access": {
@@ -60820,13 +60821,15 @@
             "named_as": "KR AISI"
           }
         ],
-        "notes": "Kakao says it carried out a joint safety evaluation of its own language model with the institute in 2025: '카카오는 지난해 인공지능안전연구소와 함께 자체 언어모델 'Kanana-1.5-9.8B'를 대상으로 공동 안전성 평가를 진행했으며' (last year Kakao, together with the AI Safety Institute, carried out a joint safety evaluation of its own language model Kanana-1.5-9.8B). Article 10(1) of the Enforcement Decree of the AI Basic Act lists '인공지능안전 관련 평가 시스템의 구축 및 운영' (building and operating AI safety evaluation systems) among the institute's tasks. Joint network testing reported, 2025-06-26 (multilingual exercise) and 2025-07-17 (agentic exercise). On 3 November 2026 the institute said it had evaluated the harmfulness of two open-weight models against versions with their refusal training removed; it keeps the detailed results private and published only the SHA-256 hash of the report.",
+        "notes": "The institute says it carried out safety evaluations of 42 Korean and foreign AI models from January 2025 to April 2026 and published the list of models (13 May 2026). On 29 December 2025 it said it had evaluated Kakao's Kanana with the Telecommunications Technology Association, in Korea's first AI safety evaluation. Kakao says it carried out a joint safety evaluation of its own language model with the institute in 2025: '카카오는 지난해 인공지능안전연구소와 함께 자체 언어모델 'Kanana-1.5-9.8B'를 대상으로 공동 안전성 평가를 진행했으며' (last year Kakao, together with the AI Safety Institute, carried out a joint safety evaluation of its own language model Kanana-1.5-9.8B). Article 10(1) of the Enforcement Decree of the AI Basic Act lists '인공지능안전 관련 평가 시스템의 구축 및 운영' (building and operating AI safety evaluation systems) among the institute's tasks. Joint network testing reported, 2025-06-26 (multilingual exercise) and 2025-07-17 (agentic exercise). On 3 November 2026 the institute said it had evaluated the harmfulness of two open-weight models against versions with their refusal training removed; it keeps the detailed results private and published only the SHA-256 hash of the report.",
         "source_ids": [
           "kr-kakao-mou-2026",
           "kr-ai-basic-act-decree",
           "network-multilingual-2025",
           "catalogue-agentic-report",
-          "kr-uncensored-eval-2026"
+          "kr-uncensored-eval-2026",
+          "kr-board-101",
+          "kr-board-86"
         ]
       },
       "model_access": {
@@ -278401,6 +278404,14 @@
                 "lineage": "safety-evaluations-of-42-models-2026"
               },
               "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "testing_capacity",
+              "notes"
             ]
           ],
           "accessed": "2026-12-30"
@@ -278419,6 +278430,14 @@
                 "lineage": "safety-evaluations-of-42-models-2026"
               },
               "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "testing_capacity",
+              "notes"
             ]
           ],
           "accessed": "2026-12-30"
@@ -279795,6 +279814,14 @@
                 "lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors"
               },
               "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "testing_capacity",
+              "notes"
             ]
           ],
           "accessed": "2026-12-30"
@@ -279812,6 +279839,34 @@
                 "lineage": "how-our-new-control-red-team-is-stress-testing-frontier-monitors"
               },
               "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "we tested an asynchronous reasoning monitor",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "we tested successive versions of a synchronous internal agentic coding monitor",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "testing_capacity",
+              "notes"
             ]
           ],
           "accessed": "2026-12-30"
@@ -282738,6 +282793,71 @@
         "retrieved": "2026-12-30T13:10:19Z",
         "sha256": "4fb9cf85bf0d917acad27755516c61f5c47803c2d4e10d75ecbf96264cd5966c",
         "text_sha256": "e1b31918231bd1e55e76f13173065aaa2dda76ee5899bbedad261e1cdc509913",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-board-86",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/86",
+      "title": "카카오 Kanana 안전성 평가 결과 공개",
+      "title_en": "Results of the safety evaluation of Kakao's Kanana published",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2025-12-29",
+      "accessed": "2026-12-30",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "인공지능안전연구소(소장 김명주)는 카카오의 AI 모델인 Kanana를 대상으로 국내 첫 AI 안전성 평가를 실시하였다고 밝혔다.",
+          "gloss": "The AI Safety Institute (director Kim Myung-joo) said it had carried out the country's first AI safety evaluation, on Kakao's AI model Kanana.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "이번 평가는 한국정보통신기술협회(회장 손승현, 이하 ‘TTA’)과 함께 했다.",
+          "gloss": "The evaluation was done together with the Telecommunications Technology Association (TTA).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "등록일 2025-12-29 12:00:01",
+          "gloss": "Posted 2025-12-29 12:00:01",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T13:08:50Z",
+        "sha256": "4836083433cbf5d0c1e95d2f2aaf96b20cf924267b0c32b537abe5dc85874323",
+        "text_sha256": "4aab4140648f4946f1b6ce9d727d8d32d1a43335379d3aa7801902fa718c063a",
         "text_scheme": 1
       }
     }
