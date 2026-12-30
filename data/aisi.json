@@ -16293,7 +16293,7 @@
                 "note": "It is to receive reports of serious incidents with high-risk AI in areas such as jobs, education and policing, once EU rules for it apply from December 2027."
               }
             ],
-            "note": "The existing market surveillance authorities for regulated products are to receive reports of serious incidents with high-risk AI linked to those products, from August 2028; for medical devices, no text read shows whom Greece has chosen.",
+            "note": "Existing product authorities are to receive reports of serious incidents with high-risk AI linked to regulated products from August 2028; for medical devices, no text read shows whom Greece has chosen.",
             "source_ids": [
               "gr-law5321-2026-authorities",
               "r5-eu-ai-act-article74"
@@ -93882,14 +93882,46 @@
             ]
           ],
           "accessed": "2026-12-30",
-          "gloss": "This regular overview gives members of the National Council and staff of its Chancellery a short synthesis of important information on artificial intelligence",
-          "anchors": [
-            {
-              "text": "riaditeľka Parlamentného inštitútu",
-              "kind": "provision",
-              "gloss": "director of the Parliamentary Institute [one of the authors]"
-            }
-          ]
+          "gloss": "This regular overview gives members of the National Council and staff of its Chancellery a short synthesis of important information on artificial intelligence"
+        },
+        {
+          "text": "riaditeľka Parlamentného inštitútu",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-629ee672996b48ada21c864a4e45894f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-629ee672996b48ada21c864a4e45894f"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "director of the Parliamentary Institute [one of the authors]"
         }
       ]
     },
@@ -132021,7 +132053,7 @@
             ]
           ],
           "accessed": "2026-12-16",
-          "gloss": "the State Service of Education Quality, the Data State Inspectorate, the State Security Service, the Military Intelligence and Security Service and the Constitution Protection Bureau – will carry out AI Act market surveillance in the AI Act market surveillance areas identified in the information report"
+          "gloss": "the State Education Quality Service, the Data State Inspectorate, the State Security Service, the Military Intelligence and Security Service and the Constitution Protection Bureau – will carry out AI Act market surveillance in the AI Act market surveillance areas identified in the information report"
         },
         {
           "text": "Noteikt Patērētāju tiesību aizsardzības centru par MI akta vienoto kontaktpunktu saziņai ar sabiedrību un partneriem dalībvalstu un Eiropas Savienības līmenī.",
@@ -156436,6 +156468,22 @@
                 "id": "bodies-1ea3451fa412439489a263cfedc8aed6"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-693b3a359eac473e8678b4257e02c404"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-19"
@@ -161114,6 +161162,22 @@
               "bodies",
               {
                 "id": "bodies-b7f9034ee5ec4ad2a4d72a5d54a9fd53"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-693b3a359eac473e8678b4257e02c404"
               },
               "note"
             ]
@@ -298940,7 +299004,7 @@
             ]
           ],
           "accessed": "2026-12-16",
-          "gloss": "2. Critical infrastructure | SAB, VDD | Constitution Protection Bureau (SAB) and State Security Service (VDD). 3. Education and vocational training | Ministry of Education (State Service of Education Quality) | State Service of Education Quality",
+          "gloss": "2. Critical infrastructure | SAB, VDD | Constitution Protection Bureau (SAB) and State Security Service (VDD). 3. Education and vocational training | Ministry of Education (State Education Quality Service) | State Education Quality Service",
           "anchors": [
             {
               "kind": "heading",
@@ -299878,12 +299942,46 @@
             {
               "text": "Financier: Ministry of Justice and Digital Affairs",
               "kind": "membership"
-            },
-            {
-              "text": "Government commissioned work",
-              "kind": "provision"
             }
           ]
+        },
+        {
+          "text": "Government commissioned work",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-0c022a36b8df4d6d966897a1461c6302"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-0c022a36b8df4d6d966897a1461c6302"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "accessed": "2026-12-30",
@@ -301345,14 +301443,46 @@
             ]
           ],
           "accessed": "2026-12-30",
-          "gloss": "The Institute for Language and Speech Processing plays a central role in AIXPERT.",
-          "anchors": [
-            {
-              "text": "Τύπος Ευρωπαϊκό έργο",
-              "kind": "provision",
-              "gloss": "Type: European project"
-            }
-          ]
+          "gloss": "The Institute for Language and Speech Processing plays a central role in AIXPERT."
+        },
+        {
+          "text": "Τύπος Ευρωπαϊκό έργο",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-952f3891b2dc4b37b9c1e1eee4b0a9eb"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-952f3891b2dc4b37b9c1e1eee4b0a9eb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "Type: European project"
         },
         {
           "text": "ικανό να αντιμετωπίσει κρίσιμες προκλήσεις που σχετίζονται με τη μεροληψία, την αδιαφάνεια, την αυτονομία και την ανθεκτικότητα των συστημάτων",
@@ -302498,14 +302628,46 @@
             ]
           ],
           "accessed": "2026-12-30",
-          "gloss": "The management board of the Croatian Science Foundation",
-          "anchors": [
-            {
-              "text": "donio odluku o započinjanju procesa ugovaranja za 89 projektnih prijedloga podnesenih na natječaj „Istraživački projekti“ (IP-2026)",
-              "kind": "provision",
-              "gloss": "decided to start contracting for 89 project proposals submitted to the call Research Projects (IP-2026)"
-            }
-          ]
+          "gloss": "The management board of the Croatian Science Foundation"
+        },
+        {
+          "text": "donio odluku o započinjanju procesa ugovaranja za 89 projektnih prijedloga podnesenih na natječaj „Istraživački projekti“ (IP-2026)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-344a86fdde464d2ca825146c07795aeb"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-344a86fdde464d2ca825146c07795aeb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "decided to start contracting for 89 project proposals submitted to the call Research Projects (IP-2026)"
         },
         {
           "text": "Distribuirano usklađivanje vođeno lokalizacijom za robusnu i provjerljivu sigurnost velikih jezičnih modela i sigurno generiranje koda",
@@ -303581,14 +303743,46 @@
             ]
           ],
           "accessed": "2026-12-30",
-          "gloss": "carrying out standardisation tasks related to the use of artificial intelligence; adopting international and European standards and issuing them in Hungary",
-          "anchors": [
-            {
-              "text": "Megalakulás 2026-10-12",
-              "kind": "provision",
-              "gloss": "Formed: 12 October 2026"
-            }
-          ]
+          "gloss": "carrying out standardisation tasks related to the use of artificial intelligence; adopting international and European standards and issuing them in Hungary"
+        },
+        {
+          "text": "Megalakulás 2026-10-12",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-4be01006bd7f401abd1efb16f21e4a17"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-4be01006bd7f401abd1efb16f21e4a17"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "Formed: 12 October 2026"
         }
       ],
       "accessed": "2026-12-30",
@@ -306208,14 +306402,26 @@
             ]
           ],
           "accessed": "2026-12-30",
-          "gloss": "3. Activities to run the AI regulatory sandbox are also carried out, in their own fields, by",
-          "anchors": [
-            {
-              "text": "Valstybinė duomenų apsaugos inspekcija, kiek tai susiję su Reglamento (ES) 2024/1689 57 straipsnio 10 dalyje",
-              "kind": "provision",
-              "gloss": "the State Data Protection Inspectorate, as regards Article 57(10) of Regulation (EU) 2024/1689"
-            }
-          ]
+          "gloss": "3. Activities to run the AI regulatory sandbox are also carried out, in their own fields, by"
+        },
+        {
+          "text": "Valstybinė duomenų apsaugos inspekcija, kiek tai susiję su Reglamento (ES) 2024/1689 57 straipsnio 10 dalyje",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "the State Data Protection Inspectorate, as regards Article 57(10) of Regulation (EU) 2024/1689"
         },
         {
           "text": "Nacionalinis kibernetinio saugumo centras prie Krašto apsaugos ministerijos, kiek tai susiję",
@@ -308189,14 +308395,46 @@
             ]
           ],
           "accessed": "2026-12-30",
-          "gloss": "To carry out legal research on the risks of discrimination that AI systems already create.",
-          "anchors": [
-            {
-              "text": "Pētījuma pasūtītājs: Latvijas Republikas Tiesībsargs",
-              "kind": "provision",
-              "gloss": "Study commissioned by: Ombudsman of the Republic of Latvia"
-            }
-          ]
+          "gloss": "To carry out legal research on the risks of discrimination that AI systems already create."
+        },
+        {
+          "text": "Pētījuma pasūtītājs: Latvijas Republikas Tiesībsargs",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6ea3fcddf224a459e189ea60a35e814"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-e6ea3fcddf224a459e189ea60a35e814"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "Study commissioned by: Ombudsman of the Republic of Latvia"
         },
         {
           "text": "Nodošanas datums: 30.01.2026",
@@ -309617,14 +309855,46 @@
             ]
           ],
           "accessed": "2026-12-30",
-          "gloss": "A set of yes-or-no, scale or multiple-choice questions, validated every year",
-          "anchors": [
-            {
-              "text": "Pontuação de avaliação",
-              "kind": "provision",
-              "gloss": "Evaluation score"
-            }
-          ]
+          "gloss": "A set of yes-or-no, scale or multiple-choice questions, validated every year"
+        },
+        {
+          "text": "Pontuação de avaliação",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-95a21c8e6142442fb9c37cf953ef2efb"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-95a21c8e6142442fb9c37cf953ef2efb"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "Evaluation score"
         },
         {
           "text": "Data: março de 2026",
@@ -310234,14 +310504,46 @@
             ]
           ],
           "accessed": "2026-12-30",
-          "gloss": "enriched the forward-looking view that is now presented to the legislator",
-          "anchors": [
-            {
-              "text": "INQUIETAÇÕES SOCIAIS, PROPOSTAS ÉTICAS E ORIENTAÇÕES POLÍTICAS",
-              "kind": "heading",
-              "gloss": "SOCIAL CONCERNS, ETHICAL PROPOSALS AND POLICY GUIDANCE"
-            }
-          ]
+          "gloss": "enriched the forward-looking view that is now presented to the legislator"
+        },
+        {
+          "text": "INQUIETAÇÕES SOCIAIS, PROPOSTAS ÉTICAS E ORIENTAÇÕES POLÍTICAS",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-695231ebf0064a7cb4a6d91d5dc9709c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "sector_bodies",
+              {
+                "id": "bodies-695231ebf0064a7cb4a6d91d5dc9709c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "SOCIAL CONCERNS, ETHICAL PROPOSALS AND POLICY GUIDANCE"
         }
       ],
       "accessed": "2026-12-30",
@@ -310906,14 +311208,30 @@
             ]
           ],
           "accessed": "2026-12-30",
-          "gloss": "The bodies within the Ministry of the Economy, Labour and Sport are:",
-          "anchors": [
-            {
-              "text": "3. Tržni inšpektorat Republike Slovenije",
-              "kind": "provision",
-              "gloss": "3. Market Inspectorate of the Republic of Slovenia"
-            }
-          ]
+          "gloss": "The bodies within the Ministry of the Economy, Labour and Sport are:"
+        },
+        {
+          "text": "3. Tržni inšpektorat Republike Slovenije",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7baab15b30594f729e37342935e6aa15"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "3. Market Inspectorate of the Republic of Slovenia"
         },
         {
           "text": "druge naloge inšpekcije za informacijsko družbo, ki jih določa zakon",
@@ -310998,14 +311316,46 @@
             ]
           ],
           "accessed": "2026-12-30",
-          "gloss": "The bodies within the Ministry of the Interior and Public Administration are:",
-          "anchors": [
-            {
-              "text": "Inšpektorat za javni sektor",
-              "kind": "provision",
-              "gloss": "Public Sector Inspectorate"
-            }
-          ]
+          "gloss": "The bodies within the Ministry of the Interior and Public Administration are:"
+        },
+        {
+          "text": "Inšpektorat za javni sektor",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-2ea59e938a5c4be5a044467c0fff7b1b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-2ea59e938a5c4be5a044467c0fff7b1b"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "Public Sector Inspectorate"
         }
       ],
       "accessed": "2026-12-30",
