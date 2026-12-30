@@ -15767,7 +15767,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "AI that courts use in their judicial work; from 1 January 2027",
+          "designation_note": "some high-risk AI listed in the AI Act that courts use in their judicial work; from 1 January 2027",
           "source_ids": [
             "sk-ai-act-343-2026",
             "eu-ai-act-authorities-2026"
@@ -15876,6 +15876,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread section 7 of Act No. 343/2026 and its footnote 50 in the saved copy: the justice ministry's role covers only the high-risk AI the footnote names. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -17211,14 +17215,16 @@
       "institute_id": null,
       "related_bodies": [
         {
-          "name": "Commissioner of Electronic Communications",
+          "name": "Commissioner of Communications",
           "website": "https://ocecpr.ee.cy/",
           "counts_as_aisi": false,
           "source_ids": [
             "cy-commissioner-ai-authorities",
             "cy-cabinet-ai-authority-decision-2025",
             "cy-dmrid-authority-designation-2025",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "cy-ai-act-bill-text-2026",
+            "cy-r6-ai-act-bill-consultation"
           ],
           "designation_state": "designated",
           "authority_roles": [
@@ -17229,7 +17235,7 @@
           "designation_basis": "cabinet_decision",
           "kind": "ai_act_authority",
           "id": "related_bodies-44979f109a605db6a0580c59b50e66e1",
-          "designation_note": "The European Commission's list, which calls the office the Commissioner of Communications, still marks the national decision as pending."
+          "designation_note": "A draft AI law, put out for consultation in August 2026, would put this role into law. The European Commission's list still marks the national decision as pending."
         },
         {
           "name": "Commissioner for Personal Data Protection",
@@ -17327,6 +17333,10 @@
           {
             "date": "2026-12-23",
             "scope": "The adopted national AI strategy, 120 pages, was searched in full for bodies that test, evaluate or certify AI, and its sections on compliance, national centres and testbeds, and security were read. It replaces the draft of July 2026 as the source for the certification lab and the committee on misinformation and security. The status is unchanged. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Read the draft AI law put out for consultation in August 2026 and reread, in their saved copies, the Commissioner's own AI site and the European Commission's list (copy of 10 November 2026) for the office's name and role. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -27564,6 +27574,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread measure 1.1.4 of the Federation's development strategy in its saved copy: the planned institute would be funded mainly, not only, from the Federation's budget. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -27627,7 +27641,7 @@
       "related_bodies": [
         {
           "name": "Federation of Bosnia and Herzegovina AI institute envisaged in the 2021-2027 development strategy",
-          "role": "Measure 1.1.4 envisages a federally funded institute researching AI applications with academic, business and public-sector partners. We found no text that gives it the task of testing advanced AI models.",
+          "role": "Measure 1.1.4 envisages an institute, funded mainly from the Federation's budget, researching AI applications with academic, business and public-sector partners. We found no text that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "source_ids": [
             "ba-recheck2-federation-strategy"
@@ -28040,11 +28054,11 @@
       "name": "Kazakhstan",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The Kazakhstan AI Safety Institute described advanced-AI safety research on its website, which is now offline and is the only source for this work. We found no government designation of it and could not confirm that it still operates. AI-system audits are left to independent auditors. A decree of 18 December 2026 on cybersecurity orders the Government to set up a cyber range (a closed environment for security tests) for validating and certifying AI models and AI protection tools; it names no body to run it.",
+      "summary": "No qualifying institute identified. The Kazakhstan AI Safety Institute described advanced-AI safety research on its website, which is now offline and is the only source for this work. We found no government designation of it and could not confirm that it still operates. AI-system audits are left to independent auditors. A decree of 18 December 2026 on cybersecurity orders the Government to set up a cyber range (a closed environment for security tests) for validating and certifying AI models and AI protection tools, without naming a body to run it, and research and expert groups at the National Development Institute for cybersecurity to work on the cybersecurity of AI models and agents used in the public sector.",
       "related_bodies": [
         {
           "name": "Department of Artificial Intelligence and Data Management, Ministry of AI and Digital Development",
-          "role": "It is responsible for AI regulation, data and coordination of the National AI Platform. It is a ministry unit. The ministry's October 2026 briefing separates rule-making from audits conducted by independent specialists and organisations.",
+          "role": "It is the ministry's specialised unit for AI and data. It supports the ministry's regulation of AI and coordinates the National AI Platform. The ministry's October 2026 briefing separates rule-making from audits conducted by independent specialists and organisations.",
           "counts_as_aisi": false,
           "source_ids": [
             "kz-maidd-brief",
@@ -28111,6 +28125,10 @@
           {
             "date": "2026-12-23",
             "scope": "Corrections from the country check of December 2026, which compared the texts of this record with their sources and searched for newer acts, were entered. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the ministry's briefing on its AI department and the decree of 18 December 2026 in their saved copies. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36822,7 +36840,7 @@
       "name": "Morocco",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The Maroc IA 2030 roadmap creates Jazari AI centres of excellence for training and applied research, not model evaluation.",
+      "summary": "No qualifying institute identified. The Maroc IA 2030 roadmap provides for a network of AI centres of excellence, the Jazari Institutes, for training and applied research. We found no text that gives them the task of testing advanced AI models.",
       "next_check": {
         "date": "2027-07-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -36858,6 +36876,10 @@
           {
             "date": "2026-12-26",
             "scope": "Added the new title of the digital ministry's portfolio since October 2026. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread two press reports on the launch of the roadmap in January 2026 in their saved copies: they describe the Jazari Institutes as a network to be created and report the launch of its core only. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36904,10 +36926,11 @@
       "related_bodies": [
         {
           "name": "Jazari Institutes",
-          "role": "They form a national network of AI centres for training, research and incubation.",
+          "role": "They are to form a national network of AI centres for training, research and incubation.",
           "counts_as_aisi": false,
           "source_ids": [
-            "ma-fnh-2026"
+            "ma-fnh-2026",
+            "ma-meatechwatch-2026"
           ],
           "kind": "other",
           "id": "related_bodies-704bbdb741dc5abf9f31e797cdc98492"
@@ -38313,6 +38336,10 @@
           {
             "date": "2026-12-29",
             "scope": "Corrected the month since which the higher education ministry has reported meetings on implementing the strategy: August 2026, not September. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-30",
+            "scope": "Reread the state broadcaster's report on the AI council in its saved copy: the council examines opportunities for international cooperation. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38357,7 +38384,7 @@
       "related_bodies": [
         {
           "name": "National Scientific Council on AI",
-          "role": "It assesses resources and proposes training plans and international cooperation. It is an advisory body under the higher education and knowledge economy ministers.",
+          "role": "It assesses resources, proposes training plans and examines opportunities for international cooperation. It is an advisory body under the higher education and knowledge economy ministers.",
           "counts_as_aisi": false,
           "source_ids": [
             "dz-radioalgerie-2024"
@@ -79020,6 +79047,30 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "These institutes are designed to act as hubs for training, applied research, experimentation, and incubation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-704bbdb741dc5abf9f31e797cdc98492"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MA"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ]
     },
@@ -80138,6 +80189,31 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "la stratégie s’appuie sur la création d’un réseau national de centres d’excellence baptisés «Jazari Institutes»",
+          "gloss": "the strategy rests on the creation of a national network of centres of excellence called \"Jazari Institutes\"",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-704bbdb741dc5abf9f31e797cdc98492"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MA"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "origin": "MA",
@@ -91860,6 +91936,24 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "la proposition de plans de formation et l'examen des opportunités de coopération internationale",
+          "gloss": "proposing training plans and examining opportunities for international cooperation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e1591f0594185156b2de4648e454b308"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "origin": "DZ",
@@ -103039,6 +103133,24 @@
           ],
           "gloss": "Develop innovative AI solutions through an institute and platform.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Institut bi bio osnovan i primarno finansiran iz federalnog budžeta, ali i dodatno podržan od privrede, EU fondova i međunarodnih institucija.",
+          "gloss": "The institute would be founded and primarily financed from the Federation budget, but also additionally supported by business, EU funds and international institutions.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1f8f9d411d6c5414b030d8e34ad609ba"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "origin": "BA",
@@ -117118,23 +117230,6 @@
           "accessed": "2026-11-10"
         },
         {
-          "text": "Commissioner of Communications",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
-              },
-              "designation_note"
-            ]
-          ],
-          "accessed": "2026-11-10"
-        },
-        {
           "text": "Hungary Tudományos és Technológiai Minisztérium",
           "accessed": "2026-11-10",
           "gloss": "Hungary Ministry of Science and Technology",
@@ -118020,6 +118115,24 @@
               "designation_state"
             ]
           ]
+        },
+        {
+          "text": "ΕΠΙΤΡΟΠΟΣ ΕΠΙΚΟΙΝΩΝΙΩΝ | Commissioner of Communications",
+          "gloss": "Commissioner of Communications (the page prints both forms)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "access_note": "The retrieved Commission table covers EU Member States. Its country rows were checked again on 10 November 2026 (list of 9 November) for Norway, Iceland and Liechtenstein; none of those three appears. This absence cross-check does not establish their national designations. The page gives no publication date; the copy read was last updated on 9 November 2026, and the live page later showed 25 November 2026.",
@@ -120325,7 +120438,26 @@
         "sha256": "b0ee4e02d859b5a13b4aeca7b26c1b6925864346aa5d0eb4ffc723e54fd54a26",
         "text_sha256": "149781543a6e28dfa14dc4db02576c274949f29cfe6a6a728a0e138739f39e86",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "The Commissioner of Communications serves as Cyprus’s designated Notifying Authority and Market Surveillance Authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "gr-law5321-2026-authorities",
@@ -133825,17 +133957,6 @@
         {
           "text": "The Commissioner of Electronic Communications has been designated as:",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
-              },
-              "name"
-            ],
             [
               "jurisdictions",
               {
@@ -148453,7 +148574,45 @@
         "sha256": "5aba2f22891f7ee0a189590d3f4f061aeffcc13889784be1d00157662cd214f2",
         "text_sha256": "0ef54ab3c71bc77eaed1b5938df2bf8e6d4fb99df3379ff2e634ff66b9bb4c1a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "μέσω της πλατφόρμας «η-Διαβούλευση» μέχρι 16 Σεπτεμβρίου 2026",
+          "gloss": "through the \"e-Consultation\" platform until 16 September 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Αναρτήθηκε 16 Αυγ 2026",
+          "gloss": "Posted 16 Aug 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "cn-r6-ndrc-research-commentary",
@@ -149225,6 +149384,78 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "Министерство выступает государственным институтом, через который реализуются предусмотренные законодательством полномочия по регулированию искусственного интеллекта, включая вопросы его безопасного применения.",
+          "gloss": "The Ministry is the state institution through which the statutory powers to regulate artificial intelligence are exercised, including questions of its safe use.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5934f4cbf85a539ba754b8f582779a44"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Его наличие означает, что работа по вопросам ИИ и данных обеспечивается специализированным подразделением внутри уполномоченного государственного органа.",
+          "gloss": "Its existence means that work on AI and data is carried out by a specialised unit within the authorised state body.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5934f4cbf85a539ba754b8f582779a44"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Департамент контролирует организационно-техническую работу оператора и координирует порядок функционирования Национальной платформы ИИ",
+          "gloss": "The Department oversees the operator's organisational and technical work and coordinates the functioning of the National AI Platform",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5934f4cbf85a539ba754b8f582779a44"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Департамент является ключевым исполнительным элементом государственного института регулирования ИИ",
+          "gloss": "the Department is a key executive element of the state institution for regulating AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5934f4cbf85a539ba754b8f582779a44"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -189751,11 +189982,11 @@
     {
       "id": "tl-dl-46-2023",
       "url": "https://timor-leste.gov.tl/wp-content/uploads/2023/07/DL-46-2023-27-julho-organica-IX-Governo1.pdf",
-      "title": "Decreto-Lei n.º 46/2023, de 27 de julho: Orgânica do IX Governo Constitucional",
-      "title_en": "Decree-Law No. 46/2023 of 27 July: Organic Law of the IX Constitutional Government",
+      "title": "Decreto-Lei n.º 46/2023, de 28 de julho: Orgânica do IX Governo Constitucional",
+      "title_en": "Decree-Law No. 46/2023 of 28 July: Organic Law of the IX Constitutional Government",
       "publisher": "Government of Timor-Leste",
       "type": "primary",
-      "published": "2023-07-27",
+      "published": "2023-07-28",
       "accessed": "2026-12-02",
       "language": "pt",
       "origin": "TL",
@@ -270466,6 +270697,24 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "Čl. 74 ods. 8 a body 1 a 6 až 8 Prílohy III nariadenia (EÚ) 2024/1689 v platnom znení.",
+          "gloss": "Article 74(8) and points 1 and 6 to 8 of Annex III of Regulation (EU) 2024/1689 as amended.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a2fe3a87f5f05a6599eff2794f21ad55"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -271682,6 +271931,34 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "создание на базе Национального института развития в сфере обеспечения кибербезопасности специализированных научно-исследовательских и экспертных групп,",
+          "gloss": "creation, at the National Development Institute in the field of cybersecurity, of specialised research and expert groups",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KZ"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "деятельность которых будет направлена на обеспечение кибербезопасности моделей и агентов искусственного интеллекта, внедряемых в государственном секторе",
+          "gloss": "whose work will aim at ensuring the cybersecurity of AI models and agents introduced in the public sector",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KZ"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -274226,6 +274503,62 @@
         "retrieved": "2026-12-26T16:47:03Z",
         "sha256": "b2b228b18741fcef5ca39e68535a572622a2b34644b3e8e7fb98e2ac001ccee2",
         "text_sha256": "9764a89d9ba8e1319b0836947536626460db216eabf441c37d538dd1e4114aa5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cy-ai-act-bill-text-2026",
+      "url": "https://e-consultation.gov.cy/wp-content/uploads/2026/08/%CE%A0%CF%81%CF%8C%CF%84%CE%B1%CF%83%CE%B7-%CE%BD%CE%BF%CE%BC%CE%BF%CF%83%CF%87%CE%AD%CE%B4%CE%B9%CE%BF%CF%85-%CE%A4%CE%9D-%CE%B3%CE%B9%CE%B1-%CE%B5%CF%86%CE%B1%CF%81%CE%BC%CE%BF%CE%B3%CE%AE-%CE%9A%CE%B1%CE%BD%CE%BF%CE%BD%CE%B9%CF%83%CE%BC%CE%BF%CF%85-2024_1689_12.08.2026.pdf",
+      "title": "Ο περί της εφαρμογής του Κανονισμού (ΕΕ) 2024/1689 για τη θέσπιση εναρμονισμένων κανόνων για την Τεχνητή Νοημοσύνη Νόμος του 2026",
+      "title_en": "Law of 2026 on the application of Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (draft)",
+      "publisher": "Commissioner of Communications, Cyprus e-Consultation",
+      "type": "primary",
+      "accessed": "2026-12-30",
+      "language": "el",
+      "origin": "CY",
+      "access_note": "The document gives no publication date; its file name carries 12 August 2026. It is attached to the consultation posted on 16 August 2026.",
+      "excerpts": [
+        {
+          "text": "«Επίτροπος» σημαίνει τον Επίτροπο Επικοινωνιών",
+          "gloss": "\"Commissioner\" means the Commissioner of Communications",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Ο Επίτροπος, ως Κοινοποιούσα Αρχή και ως Αρχή Εποπτείας της Αγοράς, η οποία ενεργεί ως το Ενιαίο Σημείο Επαφής για τον Κανονισμό",
+          "gloss": "The Commissioner, as Notifying Authority and as Market Surveillance Authority, which acts as the Single Point of Contact for the Regulation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:04:11Z",
+        "sha256": "b1e347e5fa6061486aced5d8363714aa04e4fe5e2904a746bfe225b5458d9ff8",
+        "text_sha256": "0de2e370cc1b6dd2874da39e414878f192933467f575873d81fcfda229340005",
         "text_scheme": 1
       }
     }
