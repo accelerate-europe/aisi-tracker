@@ -370,7 +370,7 @@ CHOSEN = {FOLDED: "#bodies details.more > ul", TRANSLATED: "#bodies .claim .quot
 BODY_FAULTS = [
     ("KZ", "closest body gone", drops("#why .body-group.closest"), "bodies stand in"),
     ("KZ", "closest body elsewhere", closest_moved, "does not stand in No institute"),
-    ("CY", "groups in another order", groups_swapped, "bodies stand in"),
+    ("LU", "groups in another order", groups_swapped, "bodies stand in"),
     ("IT", "sections in another order", sections_swapped, "the sections stand in"),
     ("KZ", "another reason", rewords(".closest-reason"), "reason does not say"),
     ("KZ", "reason gone", drops(".closest-reason"), "does not follow its recorded gap"),
@@ -379,7 +379,7 @@ BODY_FAULTS = [
     ("KZ", "label too many", adds("#bodies .body-group", '<p class="gl">Other bodies</p>'), "one too many"),
     ("LU", "proposed authorities called named", rewords(".authority-note", "Named to enforce the EU AI Act; that role alone does not count as an AI security institute."), "the line under AI Act authorities"),
     ("CY", "designated authorities called proposed", rewords(".authority-note", "Proposed to enforce the EU AI Act; that role alone would not count as an AI security institute."), "the line under AI Act authorities"),
-    ("CY", "an authority gone", drops("#bodies .authority-roles .authority"), "not one body on the line"),
+    ("CY", "an authority gone", drops("#coverage .authority-roles .authority"), "not one body on the line"),
     ("KZ", "another body", rewords("#bodies .body-name"), "a body is named"),
     ("IT", "another link", relabels("#bodies .body-name a", "href", "https://example.org/"), "does not link to its recorded site"),
     ("VN", "another role", rewords("#bodies .det"), "Something else."),
