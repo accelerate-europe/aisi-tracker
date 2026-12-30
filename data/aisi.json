@@ -3424,7 +3424,8 @@
         "fr-cnrs-pepr-ia",
         "fr-cnil-ai-recommendations-2025",
         "fr-cea-caisar",
-        "fr-peren-activity-report-2025"
+        "fr-peren-activity-report-2025",
+        "fr-dge-about"
       ],
       "region": {
         "id": "150",
@@ -4018,13 +4019,12 @@
             "code": "regulatory_support",
             "bodies": [
               {
-                "id": "bodies-1ef8446fc6794382be315ee3b4b7e377",
-                "body_id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9",
-                "name": "Direction générale des entreprises (DGE)",
-                "name_en": "Directorate-General for Enterprise (DGE)",
-                "short": "DGE",
+                "id": "bodies-ddf9fa5d1bd244f2aa3c013991ca6cc1",
+                "name": "Ministre chargé de l’Économie et des Finances",
+                "name_en": "Minister for the Economy and Finance",
+                "website": "https://www.economie.gouv.fr/",
                 "basis": "mandate",
-                "note": "It is the ministry department responsible for the EU AI Act: it supports its implementation and represents France on the European AI Board."
+                "note": "The Directorate-General for Enterprise (DGE), which works for the minister, is responsible for the EU AI Act, supports its implementation and represents France on the European AI Board."
               },
               {
                 "id": "bodies-62bcd816bcbf40a8a3af44f63101b56a",
@@ -4053,7 +4053,8 @@
               "fr-peren-roadmap-2026",
               "fr-peren-activity-report-2025",
               "fr-senate-ddadue-bill-2026",
-              "fr-senate-ddadue-dossier-2025"
+              "fr-senate-ddadue-dossier-2025",
+              "fr-dge-about"
             ]
           },
           {
@@ -5106,7 +5107,8 @@
         "es-ccn-stic-863-2026",
         "es-ccn-stic-2011-2026",
         "es-bsc-esbbq-2026",
-        "es-tcu-bsc-2025"
+        "es-tcu-bsc-2025",
+        "es-rd676-2025-presidency-structure"
       ],
       "region": {
         "id": "150",
@@ -5288,11 +5290,12 @@
                 "note": "It is to coordinate ministries and public administrations, as the national reference body on AI, to ensure they meet national and European AI rules."
               },
               {
-                "id": "bodies-34e4132a1f244f53b91c09f761994256",
-                "name": "Dirección General de Inteligencia Artificial",
-                "name_en": "Directorate-General for Artificial Intelligence",
+                "id": "bodies-c1481d3d3af34293b8d92332c5ad2cc5",
+                "name": "Ministerio para la Transformación Digital y de la Función Pública",
+                "name_en": "Ministry for Digital Transformation and the Civil Service",
+                "website": "https://digital.gob.es/",
                 "basis": "mandate",
-                "note": "It monitors and coordinates the implementation of AI rules, working with other ministries where their responsibilities may be affected."
+                "note": "Its Directorate-General for Artificial Intelligence monitors and coordinates the implementation of AI rules, working with other ministries where their responsibilities may be affected."
               },
               {
                 "id": "bodies-e5ac2690ae22562c9affec66620ec55e",
@@ -5319,16 +5322,17 @@
             "code": "foresight",
             "bodies": [
               {
-                "id": "bodies-86b9d296f5b15e8cbe2161a96870838b",
-                "name": "Oficina Nacional de Prospectiva y Estrategia",
-                "name_en": "National Office of Foresight and Strategy",
-                "website": "https://futuros.gob.es/",
+                "id": "bodies-1ff208fa0e304cb3bffd38bd63c9f84e",
+                "name": "Presidencia del Gobierno",
+                "name_en": "Presidency of the Government",
+                "website": "https://www.lamoncloa.gob.es/",
                 "basis": "activity",
-                "note": "Its 2025 report sets out three scenarios for how AI could affect inequality in labour income, which differ in which workers it helps or replaces."
+                "note": "A 2025 report by its National Office of Foresight and Strategy sets out three scenarios for how AI could affect inequality in labour income, which differ in which workers it helps or replaces."
               }
             ],
             "source_ids": [
-              "es-hispania-2040-report"
+              "es-hispania-2040-report",
+              "es-rd676-2025-presidency-structure"
             ]
           },
           {
@@ -5375,11 +5379,12 @@
             "code": "sandbox",
             "bodies": [
               {
-                "id": "bodies-0a105746de245a62a9bd22f5307b2efb",
-                "name": "Dirección General de Inteligencia Artificial",
-                "name_en": "Directorate-General for Artificial Intelligence",
+                "id": "bodies-97d8a2f2699a463596654e3d98d37215",
+                "name": "Ministerio para la Transformación Digital y de la Función Pública",
+                "name_en": "Ministry for Digital Transformation and the Civil Service",
+                "website": "https://digital.gob.es/",
                 "basis": "activity",
-                "note": "It designed and ran Spain's first AI sandbox pilot, from April 2025 to June 2026, which eleven of twelve selected high-risk AI systems completed."
+                "note": "Its Directorate-General for Artificial Intelligence designed and ran Spain's first AI sandbox pilot, from April 2025 to June 2026, which eleven of twelve selected high-risk AI systems completed."
               },
               {
                 "id": "bodies-c6f90feddb075162a996bcb96f483e4a",
@@ -129331,7 +129336,7 @@
               },
               "bodies",
               {
-                "id": "bodies-1ef8446fc6794382be315ee3b4b7e377"
+                "id": "bodies-ddf9fa5d1bd244f2aa3c013991ca6cc1"
               },
               "name"
             ],
@@ -129347,7 +129352,7 @@
               },
               "bodies",
               {
-                "id": "bodies-1ef8446fc6794382be315ee3b4b7e377"
+                "id": "bodies-ddf9fa5d1bd244f2aa3c013991ca6cc1"
               },
               "note"
             ]
@@ -205093,7 +205098,7 @@
               },
               "bodies",
               {
-                "id": "bodies-34e4132a1f244f53b91c09f761994256"
+                "id": "bodies-c1481d3d3af34293b8d92332c5ad2cc5"
               },
               "name"
             ],
@@ -205109,7 +205114,7 @@
               },
               "bodies",
               {
-                "id": "bodies-34e4132a1f244f53b91c09f761994256"
+                "id": "bodies-c1481d3d3af34293b8d92332c5ad2cc5"
               },
               "note"
             ]
@@ -205140,7 +205145,7 @@
               },
               "bodies",
               {
-                "id": "bodies-34e4132a1f244f53b91c09f761994256"
+                "id": "bodies-c1481d3d3af34293b8d92332c5ad2cc5"
               },
               "note"
             ]
@@ -231122,7 +231127,7 @@
               },
               "bodies",
               {
-                "id": "bodies-0a105746de245a62a9bd22f5307b2efb"
+                "id": "bodies-97d8a2f2699a463596654e3d98d37215"
               },
               "name"
             ],
@@ -231138,7 +231143,7 @@
               },
               "bodies",
               {
-                "id": "bodies-0a105746de245a62a9bd22f5307b2efb"
+                "id": "bodies-97d8a2f2699a463596654e3d98d37215"
               },
               "note"
             ]
@@ -231161,7 +231166,7 @@
               },
               "bodies",
               {
-                "id": "bodies-0a105746de245a62a9bd22f5307b2efb"
+                "id": "bodies-97d8a2f2699a463596654e3d98d37215"
               },
               "note"
             ]
@@ -231184,7 +231189,7 @@
               },
               "bodies",
               {
-                "id": "bodies-0a105746de245a62a9bd22f5307b2efb"
+                "id": "bodies-97d8a2f2699a463596654e3d98d37215"
               },
               "note"
             ]
@@ -231207,7 +231212,7 @@
               },
               "bodies",
               {
-                "id": "bodies-0a105746de245a62a9bd22f5307b2efb"
+                "id": "bodies-97d8a2f2699a463596654e3d98d37215"
               },
               "note"
             ]
@@ -232126,7 +232131,7 @@
               },
               "bodies",
               {
-                "id": "bodies-86b9d296f5b15e8cbe2161a96870838b"
+                "id": "bodies-1ff208fa0e304cb3bffd38bd63c9f84e"
               },
               "name"
             ],
@@ -232142,7 +232147,7 @@
               },
               "bodies",
               {
-                "id": "bodies-86b9d296f5b15e8cbe2161a96870838b"
+                "id": "bodies-1ff208fa0e304cb3bffd38bd63c9f84e"
               },
               "note"
             ]
@@ -232174,7 +232179,7 @@
               },
               "bodies",
               {
-                "id": "bodies-86b9d296f5b15e8cbe2161a96870838b"
+                "id": "bodies-1ff208fa0e304cb3bffd38bd63c9f84e"
               },
               "note"
             ]
@@ -232196,7 +232201,7 @@
               },
               "bodies",
               {
-                "id": "bodies-86b9d296f5b15e8cbe2161a96870838b"
+                "id": "bodies-1ff208fa0e304cb3bffd38bd63c9f84e"
               },
               "note"
             ]
@@ -232218,7 +232223,7 @@
               },
               "bodies",
               {
-                "id": "bodies-86b9d296f5b15e8cbe2161a96870838b"
+                "id": "bodies-1ff208fa0e304cb3bffd38bd63c9f84e"
               },
               "note"
             ]
@@ -232240,7 +232245,7 @@
               },
               "bodies",
               {
-                "id": "bodies-86b9d296f5b15e8cbe2161a96870838b"
+                "id": "bodies-1ff208fa0e304cb3bffd38bd63c9f84e"
               },
               "note"
             ]
@@ -276174,6 +276179,163 @@
         "retrieved": "2026-12-30T11:14:39Z",
         "sha256": "37ae24bd5676eb8e65f719b0a0696301901f2fe121a68437f2e02bcfdc71f1da",
         "text_sha256": "354c4fa803c0083a260d77fa990d2c4edbc048db428fa6141b1bdc9c9cfda330",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-dge-about",
+      "url": "https://www.entreprises.gouv.fr/la-dge",
+      "title": "La Direction générale des Entreprises",
+      "title_en": "The Directorate-General for Enterprise",
+      "publisher": "Direction générale des Entreprises (DGE)",
+      "type": "primary",
+      "accessed": "2026-12-30",
+      "language": "fr",
+      "origin": "FR",
+      "excerpts": [
+        {
+          "text": "Au service du ministre chargé de l’Économie et des Finances, la Direction générale des Entreprises (DGE) conçoit et met en œuvre les politiques publiques qui concourent au développement des entreprises.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-ddf9fa5d1bd244f2aa3c013991ca6cc1"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-ddf9fa5d1bd244f2aa3c013991ca6cc1"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "In the service of the minister responsible for the Economy and Finance, the Directorate-General for Enterprise (DGE) designs and carries out the public policies that help businesses develop."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:37:44Z",
+        "sha256": "c1c4a7cdf6a5937166627f7b0346469cc05adea698214d583d4203ceaec4d892",
+        "text_sha256": "6a52df14a14add2034cac2e87ec2f815319cc62341c4fc19debdcd1f2e39b6de",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-rd676-2025-presidency-structure",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-15653",
+      "title": "Real Decreto 676/2025, de 28 de julio, por el que se aprueba la estructura de la Presidencia del Gobierno",
+      "title_en": "Royal Decree 676/2025 of 28 July approving the structure of the Presidency of the Government",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "published": "2025-07-29",
+      "accessed": "2026-12-30",
+      "language": "es",
+      "origin": "ES",
+      "legal_text": true,
+      "excerpts": [
+        {
+          "text": "dependerán directamente de la persona titular de la Dirección Adjunta del Gabinete del Presidente del Gobierno los siguientes Departamentos cuyos titulares tendrán rango de Director General: a) El Departamento de Prospectiva Estratégica y Asesoramiento Científico.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-1ff208fa0e304cb3bffd38bd63c9f84e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-1ff208fa0e304cb3bffd38bd63c9f84e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "the following departments, headed by directors-general, report directly to the deputy head of the Cabinet of the President of the Government: a) the Department of Strategic Foresight and Scientific Advice."
+        },
+        {
+          "text": "contará con las siguientes unidades con nivel orgánico de Subdirección General: a) La Oficina Nacional de Prospectiva y Estrategia se encargará de analizar de forma multidisciplinar y empírica los retos y oportunidades a los que se enfrentará España en las próximas décadas",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-1ff208fa0e304cb3bffd38bd63c9f84e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-1ff208fa0e304cb3bffd38bd63c9f84e"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-30",
+          "gloss": "it will have the following units: a) the National Office of Foresight and Strategy is to analyse, in a multidisciplinary and empirical way, the challenges and opportunities Spain will face in the coming decades"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-30T11:40:30Z",
+        "sha256": "42c63104f4036f73080bf8741d6dfac5e78c5ecae8cdcdb0a0ae1bbfacec50c3",
+        "text_sha256": "3a1c6192a89b3baf3f3ad8fa30356a86f559a18a2748f0b858d4f821c4e37733",
         "text_scheme": 1
       }
     }
