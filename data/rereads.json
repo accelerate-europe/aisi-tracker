@@ -22,7 +22,8 @@
   "20261221T040011Z-5b941b",
   "20261228T040016Z-4c317b",
   "20261230T111145Z-06aec0",
-  "20261230T111710Z-3ff5da"
+  "20261230T111710Z-3ff5da",
+  "20261230T131950Z-4f11b7"
  ],
  "sources": {
   "gb-rename": {
@@ -10037,6 +10038,46 @@
     "last_attempt": "2026-12-28"
    }
   },
+  "catalogue-gb-51": {
+   "sha256:60d848411cdebb705f35d876867f16240eb420b06bffee98c81d7de3e3f187ab": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
+   "sha256:84a4089f05e6173499a0eb54aa0aed2cd16b08c62a88b7f3eecba5bc3d897073": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
+   "sha256:a472a3744ac30e1ef4e75f06f43c0575110d21bc3aa910552fd11c7378f16a3e": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   }
+  },
+  "catalogue-gb-52": {
+   "sha256:18a0f2a88af2d75556ab16ee16787aabc00fd7e783bc68ebf9bd476e2572e025": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
+   "sha256:1d856739e31efc90a76860151e416f2d9814cae378b454ed69bb143700b34c5d": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
+   "sha256:870fd6dcc1dc8a74b5e7aa0dff8758423976e517892421e0803048f4ac9a8cdb": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   }
+  },
   "catalogue-gb-54": {
    "sha256:4237e7cda5e42fd58b9f3dc0e6c372a3843c564abcc0d8a6ff74b962af2fa2b0": {
     "state": "confirmed",
@@ -10077,6 +10118,32 @@
     "last_attempt": "2026-12-28"
    }
   },
+  "catalogue-gb-67": {
+   "sha256:2becb27276e074294a53d3ac7d2cfc6ce4d3cf48edd7b6435b4818a6d11c78f2": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
+   "sha256:4cdc7ea0c3982413c1d03b2afbfd565e52b75e65a692fc6b06bb814966f45799": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
+   "sha256:bdeb9a87dc9d567e8ddd796fd19493e2cf6fe86654e1e476c6e68d5acaec34d0": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
+   "sha256:ea20ce7866b09335124842c39ab2e2e537bb84bc3dce79a67f0c4ac7667b360c": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   }
+  },
   "catalogue-gb-72": {
    "sha256:1cf5af68d7909e09fd1b6fa2384c0c1000cc63b157b00833d607f84d2b686a52": {
     "state": "confirmed",
@@ -10115,6 +10182,26 @@
     "last_found": "2026-12-28",
     "since": null,
     "last_attempt": "2026-12-28"
+   }
+  },
+  "catalogue-gb-76": {
+   "sha256:862852f6c49372662a9cb281257bd31e72e9812ff9b1e0d70d0022e53c42886f": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
+   "sha256:dc5fdc66cbfa5dd519f1e39a3b6a7572f7773ce8d81283b0b8da182833db16c9": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
+   "sha256:f96534895ca1ee6e0cfcea07749f7e22715e9cae9236e52a0272320f44fb262f": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
    }
   },
   "catalogue-gb-77": {
@@ -11762,13 +11849,13 @@
    }
   },
   "it-law132-article20": {
-   "sha256:1baab579ef73defe1be28bf9560a0c46d884e4f52568b45bfb0b1c8d6f8ff0ab": {
+   "sha256:6b99a7e69f2f20e2774f7bce2beca087a81acfa677383588388fc40c94bd366c": {
     "state": "confirmed",
     "last_found": "2026-12-30",
     "since": null,
     "last_attempt": "2026-12-30"
    },
-   "sha256:6b99a7e69f2f20e2774f7bce2beca087a81acfa677383588388fc40c94bd366c": {
+   "sha256:c4b0ded530607fa4a96999c179153dbb96d786ab1e414cc75f9ffb0ed63252d8": {
     "state": "confirmed",
     "last_found": "2026-12-30",
     "since": null,
@@ -14036,12 +14123,6 @@
     "since": "2026-11-23",
     "last_attempt": "2026-12-28"
    },
-   "sha256:20d7b60141c546dc591c2379c384b4e4b0c3f7110a8931f6f91272e41a2b0e8d": {
-    "state": "blocked_or_failed",
-    "last_found": "2026-11-16",
-    "since": "2026-11-23",
-    "last_attempt": "2026-12-28"
-   },
    "sha256:2c6bbefe503c0c7aa8307de2a2083e8a099c6b983b6838344d5e4f79f3fa8c98": {
     "state": "blocked_or_failed",
     "last_found": "2026-11-16",
@@ -14288,6 +14369,12 @@
    }
   },
   "fix-output-uk-extra-35": {
+   "sha256:1c5ce2965e1355b2b00f0f0000b7c764e1cf9732ed7cb3d60805a3af88249e61": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
    "sha256:3be4884d204a0f3bec5e884ca5c9e7409cd0584f9e2842ce2744279efdfb3a58": {
     "state": "confirmed",
     "last_found": "2026-12-28",
@@ -14996,6 +15083,12 @@
    }
   },
   "r3-gb-evaluating-whether-ai-models-would-sabotage-ai-safety-research": {
+   "sha256:25eac6812bbb831fd38b95a99658c8d2c4df8b4d9cf074e0c8b97c287f33f147": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
    "sha256:823c938a1aa2afbd16a37a86a44f7c2513c3aaf987bfc76e17ab20cc4b2f784c": {
     "state": "confirmed",
     "last_found": "2026-12-28",
@@ -15184,11 +15277,23 @@
     "since": null,
     "last_attempt": "2026-12-28"
    },
+   "sha256:453bb1b96a5918e24583f497510c41fad0f736367839cae2baf1f1b77618e5d4": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
+   },
    "sha256:7802015a7444cbdfe436cabc598d5097ee9ea1d6075bfb85a25c4962e4a79ad8": {
     "state": "confirmed",
     "last_found": "2026-12-28",
     "since": null,
     "last_attempt": "2026-12-28"
+   },
+   "sha256:8d75ebd37d7d26227892e8f6083bb6750a86377b19db382a8b7d82ff021c0aec": {
+    "state": "confirmed",
+    "last_found": "2026-10-17",
+    "since": null,
+    "last_attempt": "2026-10-17"
    }
   },
   "r3-gb-auditing-games-for-sandbagging-detection": {
@@ -17850,6 +17955,12 @@
    }
   },
   "gb-aisi-cyber-defence": {
+   "sha256:237c79c3adc18124e629fde64f2c5fca8e3f70bbb8adb9795b15a1ffce36a564": {
+    "state": "confirmed",
+    "last_found": "2026-10-19",
+    "since": null,
+    "last_attempt": "2026-10-19"
+   },
    "sha256:a2377684a1ab307190d11238a5e2e496084d86dad77172f0f57b49a582c7391f": {
     "state": "confirmed",
     "last_found": "2026-12-28",
@@ -18584,6 +18695,12 @@
     "since": null,
     "last_attempt": "2026-12-28"
    },
+   "sha256:7d60170efc61c20fde3496aa647891ba81ab59a6e9f6c824b864cd05c3baff93": {
+    "state": "confirmed",
+    "last_found": "2026-11-16",
+    "since": null,
+    "last_attempt": "2026-11-16"
+   },
    "sha256:8045d295997ed5098e9e09851ab298fc65f436aadf52784e3d93b6dc2c9430e6": {
     "state": "confirmed",
     "last_found": "2026-12-28",
@@ -18655,6 +18772,12 @@
     "last_found": "2026-12-28",
     "since": null,
     "last_attempt": "2026-12-28"
+   },
+   "sha256:e7bdc1a7676471964391c4741b9900fbca17431be11bff092df0421e2181d244": {
+    "state": "confirmed",
+    "last_found": "2026-11-16",
+    "since": null,
+    "last_attempt": "2026-11-16"
    },
    "sha256:f84e8fe681eee690ace4a9c13758e9d3b52167b3ceb298a2716b61429ea1e1d3": {
     "state": "confirmed",
@@ -20532,17 +20655,41 @@
    }
   },
   "gb-aisi-best-practice-2026": {
+   "sha256:2c5140f67b4c00b2a698eea40b524afbd82deee37fee7123b75f7ddecca4b4c3": {
+    "state": "confirmed",
+    "last_found": "2026-10-24",
+    "since": null,
+    "last_attempt": "2026-10-24"
+   },
    "sha256:353879c06debd660518c140c465df6c166f8692399cefd10583303589be9db30": {
     "state": "confirmed",
     "last_found": "2026-12-28",
     "since": null,
     "last_attempt": "2026-12-28"
    },
+   "sha256:5d155fa6e524229d3960439d040bbb71d28c57aaaf4fdfa5cf21fa3e770098ab": {
+    "state": "confirmed",
+    "last_found": "2026-10-24",
+    "since": null,
+    "last_attempt": "2026-10-24"
+   },
+   "sha256:5e26d9c25ede370cec0168d7bdb1858f2d1b62af38789b5c52c36f155ce3d190": {
+    "state": "confirmed",
+    "last_found": "2026-10-24",
+    "since": null,
+    "last_attempt": "2026-10-24"
+   },
    "sha256:8e8a97af5b87e1b982613ec2b37d86e7ceaaa889209fd86e29af1f4516aa4c26": {
     "state": "confirmed",
     "last_found": "2026-12-28",
     "since": null,
     "last_attempt": "2026-12-28"
+   },
+   "sha256:c2e7a6b0e3a7ad3f6d774504500c2486fa8e9de97463bc978d1cf4de3381ffa5": {
+    "state": "confirmed",
+    "last_found": "2026-10-24",
+    "since": null,
+    "last_attempt": "2026-10-24"
    }
   },
   "gb-jp-joint-committee-2026": {
@@ -23528,6 +23675,24 @@
    }
   },
   "kr-forecast-1-2025": {
+   "sha256:4268002430e359091400b2e4cc29d021119c94d076af822c771c37e9f1fe379b": {
+    "state": "confirmed",
+    "last_found": "2026-11-25",
+    "since": null,
+    "last_attempt": "2026-11-25"
+   },
+   "sha256:6ec9962ce46b0ec83d991964c06c8c352d9584e5b8a75ad61152451b397aac4e": {
+    "state": "confirmed",
+    "last_found": "2026-11-25",
+    "since": null,
+    "last_attempt": "2026-11-25"
+   },
+   "sha256:b609eb12933a651160a93958905211f874de9b48c6a5ba2f0e54461fa1aa85ab": {
+    "state": "confirmed",
+    "last_found": "2026-11-25",
+    "since": null,
+    "last_attempt": "2026-11-25"
+   },
    "sha256:cabfe76543d2d14db9f0da452aaa26a074e8623efa65192254c9cb173531015c": {
     "state": "confirmed",
     "last_found": "2026-12-28",
@@ -41663,6 +41828,968 @@
     "last_attempt": "2026-12-30"
    },
    "sha256:8e853b31f7059af6a38d7b333ee935e27c225f657962b1c32d727bf60d63e8a2": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "kr-board-83": {
+   "sha256:0912b9b0b29185fcc7525270a291429c63f3a3bf89e008c7ecbe2496d3cd4a15": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:1686db349b6bd19b182bd74a7fb9cf759c99bd6653c9999c198054a2a17bdf00": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:1953d500a805afff16d105fcdaa8c6924d49ac44c925585b6f0d3f495340ff78": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:9f0736a528b7d846cf60ccdcf38b6fd9ef77e9a448b91f107f729e2f72bc9f5e": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:c46b368a698d95c4da05e977b4b0bdea91e299c02ec9e0ee28f59b051030d756": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "kr-board-91": {
+   "sha256:265894008301eb44a9877179da12d4ef23038efaa521e8e8cc1b9f3ba7dcf94e": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:5ae7c3e739b8899fae8863e78627c681ae12491b925862733ed9ed050722cc83": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:da90732f779651075d3e4cd32256f1d31ba823f42b330254111f10ffe02a722b": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:e9290d665301b1ef9a947d056a587cd80997f2171204da69bbe1c78fcbd63860": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "kr-board-100": {
+   "sha256:4cc35c3d35b8697eeda69800ff07fb4e1df940124cf1a790b801ad19b4785089": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:a26ec333985f0061643c09d51b04e59a20132e0cb985f850de92dd88065e7389": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:c7a2e15b9ef90ce92a20351450c4308740eae6101640753ccfaeaaa658fbe916": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:e9565abfbe27969b833dd5450361697f478764746a01392212db101f2b7207b4": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "kr-board-101": {
+   "sha256:034d2df117f148803508d8e4c534a73a347076f58f2181ed6ab912173adb9cfe": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:8588ba014f5a46b61804b49a529e76d920b2439fea792b74db020ece038bee1f": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:9fdc581affade9ae458251e49a0324446c34de33d38f80182e13b47cdbac0eca": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:be124fc0d3140edb96c4ee9b49aff9a14fe800c921772cdd836016e7f9afe84b": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:efdff4bc821557df702ddf68646b32625b4bdcf7bda9e526720b1decd686d2a4": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "us-consortium-tool-use-2025": {
+   "sha256:288f08d5ed83fa796722b569d7b42fdc11e692a081b7d0d31fb97622eee1d43c": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:34bb1f2efe54b286f1fd4a1ba7f849942390e9e10289bbe3132d0019bf40cfd5": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:a64a6403396994ff5b32c2724e0ebeaae592353ef897e1fadd23439c45d14be1": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "us-blog-measurement-science-2025": {
+   "sha256:17bf19d36f0fb806b78abb3b8948cf3d4b4c62fb10d3f1fa3b85f8073a6babd9": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:23e43507866107f4d1e9b31ad201d01d4533bb3deeca39c87a8e64ac8891ea0f": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:7f3b2744e8080ee55413d66f905009c117997275600f97d3afdaaeb0e6b7b458": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:fd7224d31512d7bfcdc17dfa5376a0abdb7cf8bdb31a4a65148f79b5d4a8714c": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-paper-2507-20526-v1": {
+   "sha256:4dde0b36d13a7d36b8bcfcc5821ec2e1e48f8593001527906481401e882b817f": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:b3068420c2fc14dd4eb5173312df1058400a37157b75b740be5af281ae8fbfb1": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-neurips-2025": {
+   "sha256:0ec70d9986589963c4fbffc54ab572a929223458a261e7370b932c1390a908de": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:2014320195a26de9d54824b63cdf6a28eaecc1948faeed9f38dc226bf4271a87": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:e46983e4706dae4925ebad4d0e12e59be8a91f6e2526868331497e14ff8328b0": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-af-white-box-control-update": {
+   "sha256:4070378e34ff7eeb37360d57dc4e19dc45b198da3680aa770ac1812211634fb7": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:4467966ca90e9376e9f987f329b901f2fb601cc940d7e1fd12e2ca74314cb530": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:8bfadcb9d9504c69fa4fa94f38189897cb2f108284c367e6d71c7701030fdf8e": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-why-were-working-on-white-box-control": {
+   "sha256:46b01f7c038ae995799415a16db9de54a061f11bf826dfc23f31fe78d18cd37b": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:961c043a76e1253448dc041617bb627787d9722c18423ea61a82d694f559c1a3": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:c261b664ea4d5b9a235338ac19cd6b8be8e880ee1e5eee6bfcf594be996b4b40": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-evidence-for-inference-scaling-in-ai-cyber-tasks": {
+   "sha256:1f160bb85eb2a4cba86f2a2355b0499338759d0d44813a05e1502e730107a3f1": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:78bad9cd6114b96e32dcc60771eeaf6ab66aaf163b3001b12c21253b48cce716": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:c3f073c6f42ae2f15e52ff899f2369d7626b92ecaea33ee019f93f59cb07620f": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:f86ff81e7af291a5c216e40087387900dfed48a4e2cf4decde11a28d203f4d6d": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-what-can-sandboxed-ai-agents-learn-about-their-evaluation-en": {
+   "sha256:2a8bd9eb19c38def15e40c607173ff7b83a991c5e199edc2fec46580138cc967": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:bed4c3bca87f98ceaf02d1d06a7b5b8f919de6fab0ee34bb04335521bd9aad6c": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:f716578f3375bbfad42554d2221cc0300492a280410694a0e6b1aab07818f804": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:f9382ad58f89c2c2aada3be4627f67e25a30258e52113eda7628afa3ce055bf1": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-ai-and-the-future-of-work-productivity-gains": {
+   "sha256:343484841a3e82d45891374979146812c4e02ed4c8994414f6b10db7394722d5": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:b13ec0723636560ac665f51d86fc323a6a53f285537cbfc51d87033e3101dfcf": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:bda1397a582b1e76b4ce572983a25ea242a896b3c927dbbec1a2d818460f7bec": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:c5915a3a5a9c5a26abb3da5483873b8884d88f88437180023c99c97355802b41": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-how-far-behind-the-frontier-are-leading-open-weight-models-o": {
+   "sha256:087205c6d29b9bd8c3825f158a1c5c2b2980707ed31dccd4b8ef840ed367024c": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:46d82e77d30cbba0dc0059a0a11492b458d4f41b58693e29cf9b461ea21749dc": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:5eaa06c7a4ed3b61a9ff81f3d5607b2c31ef9061a2806475ad4b38c36ea69119": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:6d650b2254bb740cc25d37a800c7318fbd3c81faaa4291971ffa9719eaa1f29e": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:a05506e04ed39c8cb5bb626b991783ceca50dd4cf0cfb45d1a29186722babc28": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-cheating-behaviour-in-frontier-model-evaluations": {
+   "sha256:7db04f94c71d4591ad0a55944c7039d2a5d7db0df4a0f195395b138fbbce81bf": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:88ce4d1760bb8bc10412db7684fb5b117e5409a6d12b1c162e3f2e99ec2c63cb": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:d5e405b78f15c3936b9e583745461e290c83e44a7aa2f6746926b78e78046707": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:e96bd887eb47931b2e7a1b28c8f817f1c0a12a7eede75b1f6f1c6b922ad97f11": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:fe4dafe1be792d4447d9bc4d96bae3529a640d62a5406740b816d7c19db5f658": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-how-our-new-control-red-team-is-stress-testing-frontier-moni": {
+   "sha256:39999f4a0bd5c63d698f19c013891f16cbde24b171e082c803ea1b4bc0babb4b": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:4d0000b66d5c2496b39c091ef54ff79f1daea8296e3a53f0a756ef633c4a7770": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:beb13bf1d6277cb15fc31b17772b6ee754350244c51ec978de71131d5999de67": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:c9ae23371448b4e2b4168bc562c63c551b3dd50675b34c3defa083082d8dc267": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:cf2fdb392e7ac15634a909a507468a52120160ddfcaa17d2162cd8249a23d5bc": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-transcript-analysis-for-ai-agent-evaluations": {
+   "sha256:36265f488aaa36a2fbb412b2216ab8ca6cd4c6f213d75dcc7c60d86cf9f8e7d3": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:871cafab683404ee0e27b2e7b2a43ad720535383a62eb568969c5b7faa46d905": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:a760951f68a03ed2bd5913fe0321f178223e47794aadc6407a1da8bbd5b15cb7": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:ed7d7b0b82e959a404a9674b6b4abeeffcfc47641796ffd50a34b863e6c37b96": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-safety-cases-at-aisi": {
+   "sha256:02a1996c145cd078660068d336cef6dfecf5c54a2893fc25ce22696490a2c9ea": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:31b4bb3f031728d0acc0ec245b5d2da0e356a337803e08b81a72cba85751eb7b": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:51b6d150f8ae9379181d0ba8aa31aff26dcefe84f5d589c1df74feba872959ff": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:9a96b7d97848dbc977e3b8ff4aa7cf28f55630ffe87c66b34b6194be39e86fdf": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-fourth-progress-report": {
+   "sha256:1ae8a114818089527d8dc1f63b5ef0a8d4b268bfc0d8b450b8f7a0a22b38645f": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:904467e63391fc3f2a1c7220bb19f6e41233c8d52db69577b25d739f35faa497": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:949169bb2f0da1c14e1fda0d91ba330af8e5efcdcb09a4eaed98e7d9f698a315": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-govuk-second-progress-report": {
+   "sha256:8c8a95034243124b8c4df86353d22e679dc71ecc1c2283a2a343c453aaf2adbd": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:be7a1bc1a57c48b86e3d05a01146c1025dd339033b30352736fe788c904b51b1": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-govuk-second-progress-report-text": {
+   "sha256:68625deda8f54c6f2db6f027e6879dcd717c018981a0994a95c94b81601662b7": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-ncsc-why-cyber-defenders": {
+   "sha256:655695db72eec5821535b1e59486e00478de81d85874fb6e7c1809c683f7a171": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:a19d19193927f70a0cef8efab1bd146e1f943f198eb5be5d1a967c45acf0760a": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:a715a9aabec514a1b09a47c00caf5befdb8981e85820afd939ccb11c123bf31b": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-how-will-ai-enable-the-crimes-of-the-future": {
+   "sha256:073ed933bc76ebf525a54d30a325f822c09176093e101a845e5a4f19f1bb21c5": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:3a868b95483f0d736782da87ddacbb49f9aa6454165269bb797fb31c138d9b50": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:7e498a2eea22ed340ea87c1964a67b56dc0090114e8fb6d37411e5f9add32219": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:eb946ff863052702a45a95eba516098f0416a36187dc1b4b50bee64fa926c6a6": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-paper-2501-17315-v1": {
+   "sha256:bec3bd4656ca32492d904e9feacea4367c59a35dbda4dcc997d853aa633f12f7": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-eleuther-deep-ignorance": {
+   "sha256:2dfaafa3e685bce741df176dc8aa366019ec6cacda44af70da4cc8a443aa0ade": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:cb347411e3129dc416a4a4069d5207c149513aa4bf0a758b82eb0d5e0587ebec": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-research-seven-simple-steps": {
+   "sha256:5fa4f07a4c0b7e5029be773278662840d395750b206bd31b8f4d65835059b7af": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-paper-2604-09563": {
+   "sha256:c953f9a83b7dbc2a8cf3f23b595d2a6c0e6afb95a10d24f6c15b02abd991e299": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-paper-2604-09563-v1": {
+   "sha256:2335136edf0a683b22f860c9ecdcd10e582958b3429ade99d323dc003bee3e08": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-should-ai-systems-behave-like-people": {
+   "sha256:1c7114117c3a0900beaa280c2892b3d04fc684ccf4ada8ea25d1a754e9f69079": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:795d70c33ee4b723ca25321b0828451a59a31705bf5c37f00ead57c16ec1c30d": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:9b7551efd37226d164bb9170709289454487b44367ceac6613ea035dd5bb9216": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:f8138dc7844e25b04ea2e1d9f37d5eecdba1ffd99c6406b4c2a59929e64b3344": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-our-evaluation-of-claude-mythos-previews-cyber-capabilities": {
+   "sha256:32cce0faa711da71c09ee030db8cacebbf04907371724e82bca93b84b1d08808": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:6f78e0c07336f417edd57191970e357e14a561d79898448081bd92513bed8ce3": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:b306f172dada940e22dd9b485a5b48a63b73e979da242eabef4b9bc27b05761b": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:d6fa3f5de2333cdd0c3613204e82f2b8431c934f537300dfdb29cd2d65c65feb": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-our-evaluation-of-openais-gpt-5-5-cyber-capabilities": {
+   "sha256:068ba629f3a63201416c1a56fa925257c921708f4fcc1ec136281a550f411729": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:46854ee8a4e985520652f83c0b9c167aa549519f1f73db0306fadea4a5f34981": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:73fca73742d7b01c6cb7bd18adea065a0b15ce2ecedab7b3decc9e52d4f9a93f": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:fac61044a01ed12ba374759df642bea8bc3e4015e5907edca99488bbce30a073": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-how-fast-is-autonomous-ai-cyber-capability-advancing": {
+   "sha256:0a2f0babe42aa367f53b2ea40ea557a4b3c6b4eb51c4841ac708dc96471789b2": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:128c7b1637612fd8b23152fe749d7fbc7dba201b6df58791e7821113ffaedfef": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:314fa43f8b4419bddd4e735a46bc07438f643acf7a44f57645c351d21a1ecd21": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:8963e2e31ee064db6355115c6f8b00d7506a2955eb8b920ac54959d335077b5d": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:bfcf599c06c5bed990b0d34e08d953ff91d1f08e428a4059a076ea767c82af72": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-more-compute-more-capability": {
+   "sha256:3112f83166e4c83a65702e02ee2f164ea5cb0f621554ff41b9635e35f1ca7dd4": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:3a5a6813f535fc8d337e62a39e1d2e5b5ae772956ee2849703bf3aae6a3bb81a": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:690dad6b30dd7b9b89b6790dcf2b57e1ead2ad2a91f804ca0a9f6a88693192d2": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:834a1e5f3c6812127eb7ac49ce99a29711c46cd9936c4b9e3bc154070650c35b": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:c4e62963c81fdc3ac7ad7e10acb936bb648851595cd9f9814a260ac10e77b9a1": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-finding-cloud-misconfigurations-with-frontier-ai-a-case-stud": {
+   "sha256:1fa49abe75f76cbfdfb186be576ccaf6aa4c6d741a49867db8e198e1e8a9fc39": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:254783ec2293d09e2c297ed432154efd90751cbeb50439b89a2e32f2215a5034": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:36fde25e9c26dc0d7cfb2d7ac451c4e6e044ca3a818ea12efbbafdb94205256b": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:4c61ff97e80171836eb565d8c5aab5dbb6344b69c7eb4871c821bfe1b24c665f": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-building-a-more-secure-environment-for-evaluating-dangerous": {
+   "sha256:4eeba4d6aeab5a02d6b4bd4b973795ba58ccfaed943062e1932777b3fc138040": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:8e1bb7b5b60038592640bccb1dd9559e00113326080290249e6957dc425d7658": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:bde060ca59bf0965081ad667bf536f9cb594cb9522dff87ca921b17e8a21f45e": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:f0559cd7023c039347f02c1e6cd808e2aeab25536542e192b0f902610deebb01": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-managing-risks-from-open-weight-ai-systems": {
+   "sha256:3069e5596a7470a8daa0bdefba0f0136657077645c18482f34b64db08eaa573b": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:513c9b48c50046439918e2d96887629dc939ff4d60104e2d09cb0f4380a90ae0": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:8113d50630ff9281650bc84f974194a296b9e3324c95539f94f4f8243500c9bc": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:d24ef4f816288a535fd3be5b7a1ba29653fe5ddc0990d7e00631968bd777cdf4": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-govuk-third-progress-report": {
+   "sha256:e02455e12ba1184c00ebf1bd152aa4da3e673faad7eb667bd7ee8a29e10caa13": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:ff4e28be87d4021b5a7af1ad0d4f7c5932a4cfa806ef0a004200362413d2957e": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-govuk-third-progress-report-text": {
+   "sha256:f8c22370aef275feb91e369e037687ce691b91e70c5f78ca11852a690b75725a": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-thorn-recommended-practice": {
+   "sha256:29ef526855966e911e9fee73302d548736c45bdb2ae2a262cd4cb13ee3abceb3": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:5982582270d75355eae5df55f501ea6c89c4077f59236b9d8211f6d77b6ca97b": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-tackling-ai-generated-csam": {
+   "sha256:22b46e7e658134df170b6ac8d8742b44d1c3874f8840e9ad89842aed3156ee4e": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:e4f7387034da9eb7174bc673541552e872f08d1b1891a743c72031c45507a294": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-ncsc-from-bugs-to-bypasses": {
+   "sha256:38169486f09f0122849d06bb7592b7346682f95accc89ebc495727a73f027a55": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:4dd5760fe4abc9233e72451243ce3c7d3a767b21fc0317b3d07095330fba624e": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:9c8058ecd0cdedaea975d3d8b2b386e8da54d2c26a5aee0601956430fa82b741": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:c3f668bca59c81f9c42155c94e4201fc9998e57c1549b8466d74d88ad2c0f8a6": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-from-bugs-to-bypasses": {
+   "sha256:4e357e29d3059955ffdd2aeed0a949888c45f48fc1455b6d0871298391bec688": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "gb-post-addressing-the-gap-between-ai-capabilities-and-mitigations": {
+   "sha256:345c59d530ce5e81be30387c025691e1c9e48ffd2f5b2ce83f6a8a12baa9ebd9": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:38eb233caa634004530f4f25a592dc211dd5dd7a7cbc275f5c04a027cc571800": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:4d7298a2955d0573367df37ea80bed13677ce5eefa6427efbf905ab690fb5675": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:524b7b4923e4f4217457baa1952e28a10b045d4cb4e3e7a68f916831dc7e3a08": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "si-zdu-1r-2026": {
+   "sha256:1d9852c4f8d0262f3c7862d9c3d184e1bbcba094f03c0ff547bb5b10ce8410da": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:a0aea22f8f0e06cecb185d51a6c409342e00a31d2ea1f57c37e78f9bed71a906": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "lv-varam-ai-act-page": {
+   "sha256:4a118be13afc017d74f1a697c5beb68356bf89870a411dbacfe0e939677ea37c": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   }
+  },
+  "si-ziudhpui-consolidated-2026": {
+   "sha256:3a95128baab1c16998ac0ba07816444c4c26e084b016aa9f427cdf07fa04db02": {
+    "state": "confirmed",
+    "last_found": "2026-12-30",
+    "since": null,
+    "last_attempt": "2026-12-30"
+   },
+   "sha256:caa9c46b61aefcdc4517afdf5cf26840e4a552f790fd43993361a7f1d79a2af6": {
     "state": "confirmed",
     "last_found": "2026-12-30",
     "since": null,
