@@ -49962,6 +49962,372 @@
             "standards_guidance",
             "international_cooperation"
           ]
+        },
+        {
+          "date": "2025-01-28",
+          "type": "report",
+          "title": "A sketch of an AI control safety case",
+          "source_ids": [
+            "catalogue-gb-76",
+            "gb-paper-2501-17315-v1",
+            "r3-gb-how-to-evaluate-control-measures-for-ai-agents"
+          ],
+          "lineage": "a-sketch-of-an-ai-control-safety-case",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's post on control measures lists it among its own contributions as \"our paper\". The paper also lists authors at Redwood Research. The date is arXiv's recorded first submission; the credit dates from the post.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper developing a safety argument for the control of AI agents.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-04-11"
+          },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
+          "functions": [
+            "standards_guidance"
+          ]
+        },
+        {
+          "date": "2025-08-08",
+          "type": "report",
+          "title": "Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs",
+          "source_ids": [
+            "catalogue-gb-51",
+            "gb-eleuther-deep-ignorance"
+          ],
+          "lineage": "deep-ignorance-filtering-pretraining-data",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "EleutherAI",
+            "University of Oxford"
+          ],
+          "attribution_note": "EleutherAI's announcement says the work was done in collaboration with the institute and the University of Oxford. The date is arXiv's recorded first submission; the credit dates from that announcement.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with experiments and results, credited to the institute as joint work.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-08-12"
+          },
+          "topics": [
+            "bio_chemical",
+            "safeguards"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2026-02-13",
+          "type": "report",
+          "title": "Seven simple steps for log analysis in AI systems",
+          "source_ids": [
+            "gb-research-seven-simple-steps",
+            "gb-paper-2604-09563",
+            "gb-paper-2604-09563-v1",
+            "fix-output-uk-extra-35"
+          ],
+          "lineage": "seven-simple-steps-for-log-analysis-in-ai-systems",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's post on Inspect Scout calls it \"our new paper\". The title page also lists an author at the US institute, CAISI. The date is arXiv's recorded first submission; the credit dates from the post.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper on a method for analysing the logs of AI evaluations.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-02-25"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2024-09-25",
+          "type": "report",
+          "title": "Should AI systems behave like people?",
+          "source_ids": [
+            "gb-post-should-ai-systems-behave-like-people"
+          ],
+          "lineage": "should-ai-systems-behave-like-people",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work. The polling company Deltapoll ran the survey with it.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the design and results of a survey on humanlike AI.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2024-09-25"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2026-04-13",
+          "type": "evaluation",
+          "title": "Our evaluation of Claude Mythos Preview’s cyber capabilities",
+          "source_ids": [
+            "gb-post-our-evaluation-of-claude-mythos-previews-cyber-capabilities"
+          ],
+          "lineage": "our-evaluation-of-claude-mythos-previews-cyber-capabilities",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's cyber tests of one model, with results.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-04-13"
+          },
+          "topics": [
+            "cyber"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-04-30",
+          "type": "evaluation",
+          "title": "Our evaluation of OpenAI's GPT-5.5 cyber capabilities",
+          "source_ids": [
+            "gb-post-our-evaluation-of-openais-gpt-5-5-cyber-capabilities"
+          ],
+          "lineage": "our-evaluation-of-openais-gpt-5-5-cyber-capabilities",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's cyber tests of one model, with results.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-04-30"
+          },
+          "topics": [
+            "cyber"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-05-13",
+          "type": "report",
+          "title": "How fast is autonomous AI cyber capability advancing?",
+          "source_ids": [
+            "gb-post-how-fast-is-autonomous-ai-cyber-capability-advancing"
+          ],
+          "lineage": "how-fast-is-autonomous-ai-cyber-capability-advancing",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports measured task lengths and the institute's estimate of how fast they grow.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-05-13"
+          },
+          "topics": [
+            "cyber"
+          ],
+          "functions": [
+            "model_testing",
+            "risk_monitoring"
+          ]
+        },
+        {
+          "date": "2026-07-02",
+          "type": "report",
+          "title": "More compute, more capability: Why AI agent evaluations need to account for test-time compute",
+          "source_ids": [
+            "gb-post-more-compute-more-capability"
+          ],
+          "lineage": "more-compute-more-capability",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports test results at large compute budgets and what they mean for evaluation.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-07-02"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2026-07-07",
+          "type": "report",
+          "title": "Finding Cloud Misconfigurations with Frontier AI: A Case Study",
+          "source_ids": [
+            "gb-post-finding-cloud-misconfigurations-with-frontier-ai-a-case-stud"
+          ],
+          "lineage": "finding-cloud-misconfigurations-with-frontier-ai-a-case-study",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Case study with the method and the findings of the institute's own test.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-07-07"
+          },
+          "topics": [
+            "cyber"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-10-01",
+          "type": "report",
+          "title": "Building a more secure environment for evaluating dangerous capabilities",
+          "source_ids": [
+            "gb-post-building-a-more-secure-environment-for-evaluating-dangerous"
+          ],
+          "lineage": "building-a-more-secure-environment-for-evaluating-dangerous-capabilities",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "none",
+          "qualification_note": "Describes the institute's own security measures; it reports no evaluation or test result.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-10-01"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [],
+          "functions_note": "It describes security measures for the institute's own evaluations."
+        },
+        {
+          "date": "2025-08-29",
+          "type": "report",
+          "title": "Managing risks from increasingly capable open-weight AI systems",
+          "source_ids": [
+            "gb-post-managing-risks-from-open-weight-ai-systems"
+          ],
+          "lineage": "managing-risks-from-open-weight-ai-systems",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "none",
+          "qualification_note": "Discusses existing methods and open problems in managing the risks of open-weight models.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-08-29"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2024-02-05",
+          "type": "report",
+          "title": "UK AI Safety Institute: third progress report",
+          "source_ids": [
+            "gb-govuk-third-progress-report",
+            "gb-govuk-third-progress-report-text"
+          ],
+          "lineage": "uk-ai-safety-institute-third-progress-report",
+          "attribution": "institutional_author",
+          "attribution_note": "Progress report of the institute, written in its own voice.",
+          "qualifies_as": "none",
+          "qualification_note": "A progress report on the body's own work.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2024-02-05"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [],
+          "functions_note": "It reports on the institute's progress and plans."
+        },
+        {
+          "date": "2025-12-17",
+          "type": "guidance",
+          "title": "UK AISI / Thorn Recommended Practice for AI-G CSEA Prevention",
+          "source_ids": [
+            "gb-thorn-recommended-practice",
+            "gb-post-tackling-ai-generated-csam"
+          ],
+          "lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Thorn"
+          ],
+          "attribution_note": "The title names both; the institute's post says it was produced jointly with Thorn.",
+          "qualifies_as": "none",
+          "qualification_note": "Guidance for others; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-12-17"
+          },
+          "topics": [
+            "crime_fakes"
+          ],
+          "functions": [
+            "standards_guidance"
+          ]
+        },
+        {
+          "date": "2025-09-02",
+          "type": "guidance",
+          "title": "From bugs to bypasses: adapting vulnerability disclosure for AI safeguards",
+          "source_ids": [
+            "gb-ncsc-from-bugs-to-bypasses",
+            "gb-post-from-bugs-to-bypasses"
+          ],
+          "lineage": "from-bugs-to-bypasses",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Cyber Security Centre"
+          ],
+          "attribution_note": "The text speaks for both bodies; the institute lists it on its own blog.",
+          "qualifies_as": "none",
+          "qualification_note": "Guidance for others; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-09-02"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "standards_guidance"
+          ]
+        },
+        {
+          "date": "2025-03-11",
+          "type": "report",
+          "title": "How we’re addressing the gap between AI capabilities and mitigations",
+          "source_ids": [
+            "gb-post-addressing-the-gap-between-ai-capabilities-and-mitigations"
+          ],
+          "lineage": "addressing-the-gap-between-ai-capabilities-and-mitigations",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published it on its own blog as its own work.",
+          "qualifies_as": "none",
+          "qualification_note": "Sets out a research approach; it reports no result.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-03-11"
+          },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
+          "functions": [],
+          "functions_note": "Not function evidence: it sets out a research approach, not completed work."
         }
       ],
       "head": {
@@ -110710,7 +111076,73 @@
         "sha256": "cd8b003d0fe474a63047e6f59fcbc105a43a8fbfcc161b99b9ee5f858210914d",
         "text_sha256": "fd8b6e9c14a5e915aad47594bcce6085bbe57533bd3770f996129eabd903667b",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "deep-ignorance-filtering-pretraining-data",
+      "excerpts": [
+        {
+          "text": "Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "deep-ignorance-filtering-pretraining-data"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Submitted on 8 Aug 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "deep-ignorance-filtering-pretraining-data"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "we investigate whether filtering text about dual-use topics from training data can prevent unwanted capabilities and serve as a more tamper-resistant safeguard",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "deep-ignorance-filtering-pretraining-data"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "deep-ignorance-filtering-pretraining-data"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "catalogue-gb-52",
@@ -111465,7 +111897,73 @@
         "sha256": "d4a4cfbbbbdb071710d4877b18b0eaab1a37c6e26cc80719d6a1e520798c9b94",
         "text_sha256": "2f6d15da78dd653f72eea44a7a6a5f30eb4fe957361772b2204507d1c7651758",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "a-sketch-of-an-ai-control-safety-case",
+      "excerpts": [
+        {
+          "text": "A sketch of an AI control safety case",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-sketch-of-an-ai-control-safety-case"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Submitted on 28 Jan 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-sketch-of-an-ai-control-safety-case"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We sketch how developers could construct a \"control safety case\", which is a structured argument that models are incapable of subverting control measures in order to cause unacceptable outcomes.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-sketch-of-an-ai-control-safety-case"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-sketch-of-an-ai-control-safety-case"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "catalogue-gb-77",
@@ -135256,14 +135754,76 @@
               },
               "credit",
               "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "seven-simple-steps-for-log-analysis-in-ai-systems"
+              },
+              "credit",
+              "date"
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Our new paper details seven simple steps for conducting rigorous transcript analysis using Inspect Scout.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "seven-simple-steps-for-log-analysis-in-ai-systems"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "seven-simple-steps-for-log-analysis-in-ai-systems"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "seven-simple-steps-for-log-analysis-in-ai-systems"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "seven-simple-steps-for-log-analysis-in-ai-systems"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "origin": "GB",
-      "output_role": "document",
-      "output_lineage": "inspect-scout",
+      "output_role": "context",
       "snapshot": {
         "retrieved": "2026-10-17T14:02:45.553643+00:00",
         "sha256": "5147707768a40391c05ea1e7b258b1035a84df53bdce5c0c541eb1e55fdbb2a5",
@@ -139769,6 +140329,18 @@
               },
               "credit",
               "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-sketch-of-an-ai-control-safety-case"
+              },
+              "credit",
+              "date"
             ]
           ]
         },
@@ -139800,11 +140372,68 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Recent AISI contributions to this agenda include:",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-sketch-of-an-ai-control-safety-case"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-sketch-of-an-ai-control-safety-case"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "our paper outlining a structured evidence-based argument",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-sketch-of-an-ai-control-safety-case"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-sketch-of-an-ai-control-safety-case"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "origin": "GB",
-      "output_role": "document",
-      "output_lineage": "how-to-evaluate-control-measures-for-llm-agents-a-trajectory-from-today-to-superintelligence",
+      "output_role": "context",
       "snapshot": {
         "retrieved": "2026-10-17T14:02:45.958115+00:00",
         "sha256": "db7355296deceee945c906437e7c0ba4935ef747f39582a52d8171408cc43c52",
@@ -278258,6 +278887,1816 @@
         "retrieved": "2026-12-30T11:35:15Z",
         "sha256": "5b1803f481d6f2cff463e41b371989eb072faff62f6278352829e95c029cabe2",
         "text_sha256": "ca1da588347d9f17b35a440ef540adb5996e0008a796193051fd62865713c743",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-paper-2501-17315-v1",
+      "url": "https://arxiv.org/html/2501.17315v1",
+      "title": "A sketch of an AI control safety case",
+      "publisher": "AI Security Institute / credited authors",
+      "type": "primary",
+      "published": "2025-01-28",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Affiliation: Redwood Research",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-sketch-of-an-ai-control-safety-case"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "a-sketch-of-an-ai-control-safety-case",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:48:41Z",
+        "sha256": "e43991b6dedb523fbd63407bb1eca77baffa591fee85d8040960d66d0ed674f9",
+        "text_sha256": "b2fc75cded9db2372383988d35b054ce5ff01f2d7dd1049fe3687cf28dd49f2b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-eleuther-deep-ignorance",
+      "url": "https://blog.eleuther.ai/deep-ignorance/",
+      "title": "Pretraining Data Filtering for Open-Weight AI Safety",
+      "publisher": "EleutherAI",
+      "type": "primary",
+      "published": "2025-08-12",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "Aug 12, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "deep-ignorance-filtering-pretraining-data"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This work was done in collaboration with the UK AI Security Institute and the University of Oxford",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "deep-ignorance-filtering-pretraining-data"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "deep-ignorance-filtering-pretraining-data"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "context",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:34:49Z",
+        "sha256": "4819f621a73e26c89bf7c7c0f6061ec8e20821d9adfff22bad3046cf6ab9a37c",
+        "text_sha256": "bf6c0b14dca392b7f6f95adea9a0344297eddff422434917374207eb84753e5c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-research-seven-simple-steps",
+      "url": "https://www.aisi.gov.uk/research/seven-simple-steps-for-log-analysis-in-ai-systems",
+      "title": "Seven simple steps for log analysis in AI systems",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-02-25",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Seven simple steps for log analysis in AI systems",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "seven-simple-steps-for-log-analysis-in-ai-systems"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "seven-simple-steps-for-log-analysis-in-ai-systems",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:34:53Z",
+        "sha256": "dcb644e0fd4b60fcf704e05dd559e22c0b6eafe5aafd8c6d9d4cdb464498452c",
+        "text_sha256": "13ddf5d1ce87eb975c66051258d31fdf722ebb454a3b83191a851b96ddc29b6e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-paper-2604-09563",
+      "url": "https://arxiv.org/abs/2604.09563",
+      "title": "Seven simple steps for log analysis in AI systems",
+      "publisher": "AI Security Institute / credited authors",
+      "type": "primary",
+      "published": "2026-02-13",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Submitted on 13 Feb 2026 (v1)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "seven-simple-steps-for-log-analysis-in-ai-systems"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "seven-simple-steps-for-log-analysis-in-ai-systems",
+      "snapshot": {
+        "retrieved": "2026-12-30T12:12:56Z",
+        "sha256": "2ad9b305ecd9f5eb3ebefd9fee12e917cd7aa4701c303048556a4426d7ad60db",
+        "text_sha256": "02f101553bf36c54aae76c38e82b09dced31b740af5b11fca8f7ebc1f7669cd4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-paper-2604-09563-v1",
+      "url": "https://arxiv.org/html/2604.09563v1",
+      "title": "Seven simple steps for log analysis in AI systems",
+      "publisher": "AI Security Institute / credited authors",
+      "type": "primary",
+      "published": "2026-02-13",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Affiliation: US Center for AI Standards and Innovation (CAISI)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "seven-simple-steps-for-log-analysis-in-ai-systems"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "seven-simple-steps-for-log-analysis-in-ai-systems",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:48:43Z",
+        "sha256": "5ade9da482719f724b61ee46b778be161beaf391a1a7813a034bec2e287f7189",
+        "text_sha256": "9f2cf190aca2aeeff83bf005b7f9272b69847733d3b785a269fbba272e1d3915",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-should-ai-systems-behave-like-people",
+      "url": "https://www.aisi.gov.uk/blog/should-ai-systems-behave-like-people",
+      "title": "Should AI systems behave like people?",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2024-09-25",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Should AI systems behave like people?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "should-ai-systems-behave-like-people"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Sep 25, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "should-ai-systems-behave-like-people"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "should-ai-systems-behave-like-people"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Whilst respondents in our survey expressed differing views, overall, they are somewhat sceptical of anthropomorphic AI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "should-ai-systems-behave-like-people"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "should-ai-systems-behave-like-people"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "should-ai-systems-behave-like-people"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "should-ai-systems-behave-like-people"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "the UK AI Safety Institute, working with polling company Deltapoll",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "should-ai-systems-behave-like-people"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "should-ai-systems-behave-like-people",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:34:55Z",
+        "sha256": "16a9cb05b143b94f12c7d0fdb0a7b018bd0f9e13e616dbb6ec718a54da5d0d91",
+        "text_sha256": "dbf52b7e95918eea912b0ea2c00382c13082e8ad0de72d16a494e8886e51b2e6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-our-evaluation-of-claude-mythos-previews-cyber-capabilities",
+      "url": "https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities",
+      "title": "Our evaluation of Claude Mythos Preview’s cyber capabilities",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-04-13",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Our evaluation of Claude Mythos Preview’s cyber capabilities",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-claude-mythos-previews-cyber-capabilities"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Apr 13, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-claude-mythos-previews-cyber-capabilities"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-claude-mythos-previews-cyber-capabilities"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "The AI Security Institute (AISI) conducted evaluations of Anthropic’s Claude Mythos Preview (announced on 7th April) to assess its cybersecurity capabilities.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-claude-mythos-previews-cyber-capabilities"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-claude-mythos-previews-cyber-capabilities"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-claude-mythos-previews-cyber-capabilities"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Mythos Preview succeeds 73% of the time",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-claude-mythos-previews-cyber-capabilities"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "our-evaluation-of-claude-mythos-previews-cyber-capabilities",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:34:57Z",
+        "sha256": "d62bf91b5d903339ee59b70ab2961dc082bd23dd1027fa3f86ce5e642e622004",
+        "text_sha256": "eb0ca4d1d922de6d64c1b8fe5fc8fd407b7c554f7c30085a68fcf8b9e344b8e9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-our-evaluation-of-openais-gpt-5-5-cyber-capabilities",
+      "url": "https://www.aisi.gov.uk/blog/our-evaluation-of-openais-gpt-5-5-cyber-capabilities",
+      "title": "Our evaluation of OpenAI's GPT-5.5 cyber capabilities",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-04-30",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Our evaluation of OpenAI's GPT-5.5 cyber capabilities",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-openais-gpt-5-5-cyber-capabilities"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Apr 30, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-openais-gpt-5-5-cyber-capabilities"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-openais-gpt-5-5-cyber-capabilities"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "a second model, from a different developer, now reaches a similar level of performance on our cyber evaluations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-openais-gpt-5-5-cyber-capabilities"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-openais-gpt-5-5-cyber-capabilities"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-openais-gpt-5-5-cyber-capabilities"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "On the Expert-level tasks, GPT-5.5 achieves an average pass rate of 71.4%",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "our-evaluation-of-openais-gpt-5-5-cyber-capabilities"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "our-evaluation-of-openais-gpt-5-5-cyber-capabilities",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:34:59Z",
+        "sha256": "27e8cc44dea8a1c25f54620ae9296b792c7f3a3c7c79f51ffb996e7837330a44",
+        "text_sha256": "5c8c60910b2ead73ca0b2019cf62e6f4dbf39f4ad635c1890422000aab7ef6d3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-how-fast-is-autonomous-ai-cyber-capability-advancing",
+      "url": "https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing",
+      "title": "How fast is autonomous AI cyber capability advancing?",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-05-13",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "How fast is autonomous AI cyber capability advancing?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-fast-is-autonomous-ai-cyber-capability-advancing"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "May 13, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-fast-is-autonomous-ai-cyber-capability-advancing"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-fast-is-autonomous-ai-cyber-capability-advancing"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We track the rate of cyber progress to help inform how governments prepare for frontier AI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-fast-is-autonomous-ai-cyber-capability-advancing"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-fast-is-autonomous-ai-cyber-capability-advancing"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "The length of tasks frontier models can autonomously complete in our narrow cyber suite has been doubling every few months.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-fast-is-autonomous-ai-cyber-capability-advancing"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "how-fast-is-autonomous-ai-cyber-capability-advancing"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "how-fast-is-autonomous-ai-cyber-capability-advancing",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:00Z",
+        "sha256": "ad658ead0870276e28e3ecbd90d12c4f73bf3941369afc733b98892b68adab40",
+        "text_sha256": "ed3c55848adc9630cbb8eec2b3b57bfa1466a35665d5954dbae5834303aaa2f0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-more-compute-more-capability",
+      "url": "https://www.aisi.gov.uk/blog/more-compute-more-capability-why-ai-agent-evals-need-to-account-for-test-time-compute",
+      "title": "More compute, more capability: Why AI agent evaluations need to account for test-time compute",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-07-02",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "More compute, more capability: Why AI agent evaluations need to account for test-time compute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "more-compute-more-capability"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Jul 2, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "more-compute-more-capability"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "more-compute-more-capability"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Our Science of Evaluation team has since run frontier models at large test-time budgets across several agentic benchmarks",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "more-compute-more-capability"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "more-compute-more-capability"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "more-compute-more-capability"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We find that fixed-budget evaluations can systematically underestimate frontier agentic capability, especially for newer models.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "more-compute-more-capability"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "more-compute-more-capability"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We are developing methods to forecast high-budget performance from cheaper runs.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "more-compute-more-capability"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "more-compute-more-capability",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:02Z",
+        "sha256": "56e36dc0e4012c759a2d81a927091c068686a7d13f201fbe5bb72aaec072ff7e",
+        "text_sha256": "e398ac11d95023ac43e484d041a6ea64ec102013d5938f0088c1aa7d50426278",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-finding-cloud-misconfigurations-with-frontier-ai-a-case-stud",
+      "url": "https://www.aisi.gov.uk/blog/finding-cloud-misconfigurations-with-frontier-ai-a-case-study",
+      "title": "Finding Cloud Misconfigurations with Frontier AI: A Case Study",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-07-07",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Finding Cloud Misconfigurations with Frontier AI: A Case Study",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "finding-cloud-misconfigurations-with-frontier-ai-a-case-study"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Jul 7, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "finding-cloud-misconfigurations-with-frontier-ai-a-case-study"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "finding-cloud-misconfigurations-with-frontier-ai-a-case-study"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "AISI tested whether models could find misconfigurations in our own cloud environment",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "finding-cloud-misconfigurations-with-frontier-ai-a-case-study"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "finding-cloud-misconfigurations-with-frontier-ai-a-case-study"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "finding-cloud-misconfigurations-with-frontier-ai-a-case-study"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We found and fixed several real issues",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "finding-cloud-misconfigurations-with-frontier-ai-a-case-study"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "finding-cloud-misconfigurations-with-frontier-ai-a-case-study",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:03Z",
+        "sha256": "fd3a39bfcd9640230ef277e979e326c29570f0550673f1e904f1ae6a6e0a7089",
+        "text_sha256": "8be175c9100fa0f3fda082ad3da7c9ca316b51a64d140e7b67315e04dbe8eaa5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-building-a-more-secure-environment-for-evaluating-dangerous",
+      "url": "https://www.aisi.gov.uk/blog/building-a-more-secure-environment-for-evaluating-dangerous-capabilities",
+      "title": "Building a more secure environment for evaluating dangerous capabilities",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-10-01",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Building a more secure environment for evaluating dangerous capabilities",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-a-more-secure-environment-for-evaluating-dangerous-capabilities"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Oct 1, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-a-more-secure-environment-for-evaluating-dangerous-capabilities"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-a-more-secure-environment-for-evaluating-dangerous-capabilities"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Multiple AISI teams have been committed to this effort with support from NCSC",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-a-more-secure-environment-for-evaluating-dangerous-capabilities"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-a-more-secure-environment-for-evaluating-dangerous-capabilities"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "In this blog we set out what we have changed, why, and what remains to be done",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "building-a-more-secure-environment-for-evaluating-dangerous-capabilities"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "building-a-more-secure-environment-for-evaluating-dangerous-capabilities",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:07Z",
+        "sha256": "45a33af6494c0fa5d952ae7446429556394d839fe80870ef4b0bbc0c62ebdeb1",
+        "text_sha256": "bcd2b2ef34f072eb3dcc519432b9bc1da2f872cb58065f1c764391d8f588d364",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-managing-risks-from-open-weight-ai-systems",
+      "url": "https://www.aisi.gov.uk/blog/managing-risks-from-increasingly-capable-open-weight-ai-systems",
+      "title": "Managing risks from increasingly capable open-weight AI systems",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-08-29",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Managing risks from increasingly capable open-weight AI systems",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "managing-risks-from-open-weight-ai-systems"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Aug 29, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "managing-risks-from-open-weight-ai-systems"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "managing-risks-from-open-weight-ai-systems"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "AISI looks forward to continued collaboration and partnerships in this space.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "managing-risks-from-open-weight-ai-systems"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "managing-risks-from-open-weight-ai-systems"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "we discuss existing methods and open problems for open-weight model risk management",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "managing-risks-from-open-weight-ai-systems"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "managing-risks-from-open-weight-ai-systems"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "managing-risks-from-open-weight-ai-systems",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:09Z",
+        "sha256": "b428c5ca8c888fc5d16f3c3249eabe41633a546b908285ef932f50b0c30031bd",
+        "text_sha256": "388059d3d7508de8b6533be2348cda541ab25a2dc3f82a256d20ef50c8e3d6f7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-govuk-third-progress-report",
+      "url": "https://www.gov.uk/government/publications/uk-ai-safety-institute-third-progress-report",
+      "title": "UK AI Safety Institute: third progress report",
+      "publisher": "Department for Science, Innovation and Technology and AI Safety Institute",
+      "type": "primary",
+      "published": "2024-02-05",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "UK AI Safety Institute: third progress report",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "uk-ai-safety-institute-third-progress-report"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "5 February 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "uk-ai-safety-institute-third-progress-report"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "uk-ai-safety-institute-third-progress-report"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "uk-ai-safety-institute-third-progress-report",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:08Z",
+        "sha256": "a57b320900f2ce7cd3743432c1d70b72fd61ac1832bd073d40df0904c608bb2b",
+        "text_sha256": "bfff81bb2ff41ba1927b8f8531d643305e2725e870dd97b567f7774210b67270",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-govuk-third-progress-report-text",
+      "url": "https://www.gov.uk/government/publications/uk-ai-safety-institute-third-progress-report/ai-safety-institute-third-progress-report",
+      "title": "UK AI Safety Institute: third progress report",
+      "publisher": "Department for Science, Innovation and Technology and AI Safety Institute",
+      "type": "primary",
+      "published": "2024-02-05",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "this is our third progress report",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "uk-ai-safety-institute-third-progress-report"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "uk-ai-safety-institute-third-progress-report"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "uk-ai-safety-institute-third-progress-report"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "uk-ai-safety-institute-third-progress-report",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:09Z",
+        "sha256": "ab891a020f224ea620169f626161aa9cb27ccdadbf36e16525b7ebae46a23a7d",
+        "text_sha256": "abf7e6fa885076c51768e370666490f028b5f2dd5f8c926079cf3ae301d40541",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-thorn-recommended-practice",
+      "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6942c6a3b2e9e0f27fa37f51_Thorn_UK%20AISI%20Recommended%20Practice.pdf",
+      "title": "UK AISI / Thorn Recommended Practice for AI-G CSEA Prevention",
+      "publisher": "AI Security Institute and Thorn",
+      "type": "primary",
+      "published": "2025-12-17",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "UK AISI / Thorn Recommended Practice for AI-G CSEA Prevention",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This is a voluntary recommended practice that articulates best practices for AI-G CSEA prevention.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:08Z",
+        "sha256": "adb87dc1b0a6500df47ceefefaf5f9b2244aeee0ccddb9067769d6d429f9862f",
+        "text_sha256": "2357b9bc7945e472452210d9526cd9d749ddb5e4b56be35bfdb77648314769e6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-tackling-ai-generated-csam",
+      "url": "https://www.aisi.gov.uk/blog/our-approach-to-tackling-ai-generated-child-sexual-abuse-material",
+      "title": "Our approach to tackling AI-generated child sexual abuse material",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-12-17",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Dec 17, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "The safety protocol published today has been jointly produced by AISI and Thorn",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "thorn-uk-aisi-recommended-practice-ai-csea-prevention",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:12Z",
+        "sha256": "fd1d7ec0e21d22833a58836a0698b40608d026629978bcf481e3b439dcadbe33",
+        "text_sha256": "07c7c1d3a83449887aa8a7af1db620b833dd2465144df3f980939d563aed2a32",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-ncsc-from-bugs-to-bypasses",
+      "url": "https://www.ncsc.gov.uk/blog-post/from-bugs-to-bypasses-adapting-vulnerability-disclosure-for-ai-safeguards",
+      "title": "From bugs to bypasses: adapting vulnerability disclosure for AI safeguards",
+      "publisher": "National Cyber Security Centre",
+      "type": "primary",
+      "published": "2025-09-02",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "From bugs to bypasses: adapting vulnerability disclosure for AI safeguards",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "from-bugs-to-bypasses"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We, the NCSC and the AI Security Institute (AISI) have been considering how traditional cyber management tools might help mitigate the possibility of safeguard bypasses",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "from-bugs-to-bypasses"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "from-bugs-to-bypasses"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "We have developed some suggested best practice principles for using SBBPs and SBDPs",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "from-bugs-to-bypasses"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "from-bugs-to-bypasses"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Developers should launch the programme only after conducting internal reviews and fixing any discovered weaknesses",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "from-bugs-to-bypasses"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "from-bugs-to-bypasses",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:09Z",
+        "sha256": "e643f1754e1ae75b6b2111e65aff7aa97475da6ed481a476d530e7f0a6c04f96",
+        "text_sha256": "d9cf952810866219fe4cb832dfbfb4c0a4cd0471d9d4b43db1bbdd8a19999273",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-from-bugs-to-bypasses",
+      "url": "https://www.aisi.gov.uk/blog/from-bugs-to-bypasses-adapting-vulnerability-disclosure-for-ai-safeguards",
+      "title": "From bugs to bypasses: adapting vulnerability disclosure for AI safeguards",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-09-02",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Sep 2, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "from-bugs-to-bypasses"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "from-bugs-to-bypasses"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "from-bugs-to-bypasses",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:13Z",
+        "sha256": "5caa0b5e6a7623957dc22eedc95d4d755f3e3cd43dd259f753312b2f2ac71bca",
+        "text_sha256": "6de3117e801ce305780c307b08ee36ff8e2fa8b2708630e7c9b1e75fb8aec437",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-post-addressing-the-gap-between-ai-capabilities-and-mitigations",
+      "url": "https://www.aisi.gov.uk/blog/aisis-research-direction-for-technical-solutions",
+      "title": "How we’re addressing the gap between AI capabilities and mitigations",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-03-11",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "How we’re addressing the gap between AI capabilities and mitigations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "addressing-the-gap-between-ai-capabilities-and-mitigations"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Mar 11, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "addressing-the-gap-between-ai-capabilities-and-mitigations"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "addressing-the-gap-between-ai-capabilities-and-mitigations"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "the AI Security Institute (AISI) is working to mitigate and control",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "addressing-the-gap-between-ai-capabilities-and-mitigations"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "addressing-the-gap-between-ai-capabilities-and-mitigations"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This blog outlines our approach to technical solutions for misuse and loss of control.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "addressing-the-gap-between-ai-capabilities-and-mitigations"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "addressing-the-gap-between-ai-capabilities-and-mitigations",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:14Z",
+        "sha256": "26643ae06707c1cd903357d3c2fa8db5f3d5e70798ab381bf086fc0fa17ca865",
+        "text_sha256": "08ac4ce67321d3171c2ca2b36960a16a31e7b4082ada8d7fd5d0d766954aef94",
         "text_scheme": 1
       }
     }
