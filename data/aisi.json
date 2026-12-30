@@ -55535,6 +55535,51 @@
             "evaluation_methods",
             "standards_guidance"
           ]
+        },
+        {
+          "date": "2025-08-05",
+          "type": "report",
+          "title": "Lessons Learned from the Consortium: Tool Use in Agent Systems",
+          "source_ids": [
+            "us-consortium-tool-use-2025"
+          ],
+          "lineage": "lessons-learned-consortium-tool-use",
+          "attribution": "institutional_author",
+          "attribution_note": "Written in the voice of the institute and NIST on a workshop of the consortium.",
+          "qualifies_as": "none",
+          "qualification_note": "Reports the results of an expert workshop, not of an evaluation.",
+          "credit": {
+            "institute_id": "us-caissi",
+            "date": "2025-08-05"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "convening"
+          ]
+        },
+        {
+          "date": "2025-12-02",
+          "type": "report",
+          "title": "Accelerating AI Innovation Through Measurement Science",
+          "source_ids": [
+            "us-blog-measurement-science-2025"
+          ],
+          "lineage": "accelerating-ai-innovation-through-measurement-science",
+          "attribution": "own_publication",
+          "attribution_note": "Post by the institute's Applied Systems Team and three named authors on the institute's research blog.",
+          "qualifies_as": "none",
+          "qualification_note": "Lists open research questions; it reports no evaluation or test result.",
+          "credit": {
+            "institute_id": "us-caissi",
+            "date": "2025-12-02"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [],
+          "functions_note": "Not function evidence: it lists open research questions, not completed work."
         }
       ],
       "people": [
@@ -59630,6 +59675,125 @@
           ],
           "functions": [
             "risk_monitoring"
+          ]
+        },
+        {
+          "date": "2025-08-18",
+          "type": "report",
+          "title": "AI Safety Forecast Report (August 2025)",
+          "source_ids": [
+            "kr-forecast-1-2025"
+          ],
+          "lineage": "ai-safety-forecast-report-1",
+          "attribution": "own_publication",
+          "attribution_note": "Announced as the institute's own publication on its Korean news board.",
+          "qualifies_as": "none",
+          "qualification_note": "A foresight report based on an analysis of news and on scenarios; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2025-08-18"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "risk_monitoring",
+            "foresight"
+          ]
+        },
+        {
+          "date": "2025-11-19",
+          "type": "report",
+          "title": "AI Safety Forecast Report No. 2",
+          "source_ids": [
+            "kr-board-83"
+          ],
+          "lineage": "ai-safety-forecast-report-2",
+          "attribution": "own_publication",
+          "attribution_note": "Announced as the institute's own publication on its Korean news board.",
+          "qualifies_as": "none",
+          "qualification_note": "A foresight report based on an analysis of news and on scenarios; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2025-11-19"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "risk_monitoring",
+            "foresight"
+          ]
+        },
+        {
+          "date": "2026-02-26",
+          "type": "report",
+          "title": "AI Safety Forecast Report No. 3",
+          "source_ids": [
+            "kr-board-91"
+          ],
+          "lineage": "ai-safety-forecast-report-3",
+          "attribution": "own_publication",
+          "attribution_note": "Announced as the institute's own publication on its Korean news board.",
+          "qualifies_as": "none",
+          "qualification_note": "A foresight report based on an analysis of news and on scenarios; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2026-02-26"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "risk_monitoring",
+            "foresight"
+          ]
+        },
+        {
+          "date": "2026-05-13",
+          "type": "report",
+          "title": "AI Safety Forecast Report No. 4",
+          "source_ids": [
+            "kr-board-100"
+          ],
+          "lineage": "ai-safety-forecast-report-4",
+          "attribution": "own_publication",
+          "attribution_note": "Announced as the institute's own publication on its Korean news board.",
+          "qualifies_as": "none",
+          "qualification_note": "A foresight report based on an analysis of news and on scenarios; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2026-05-13"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "risk_monitoring",
+            "foresight"
+          ]
+        },
+        {
+          "date": "2026-05-13",
+          "type": "report",
+          "title": "Record of safety evaluations of 42 AI models, January 2025 to April 2026 (model list)",
+          "source_ids": [
+            "kr-board-101"
+          ],
+          "lineage": "safety-evaluations-of-42-models-2026",
+          "attribution": "own_publication",
+          "attribution_note": "Announced as the institute's own publication on its Korean news board.",
+          "qualifies_as": "none",
+          "qualification_note": "A list of the models the institute evaluated; the announcement names models and risk areas.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2026-05-13"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
           ]
         }
       ],
@@ -186777,6 +186941,117 @@
           ],
           "accessed": "2026-11-25",
           "language": "en"
+        },
+        {
+          "text": "등록일 2025-08-18 09:15:00",
+          "gloss": "Posted 2025-08-18 09:15:00",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-1"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-1"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "K-AISI가 분기별로 발간하는 'AI 안전 예측 보고서'는 글로벌 AI 안전 동향을 분석해 미래 시나리오를 제시하는 전략 보고서입니다.",
+          "gloss": "The 'AI Safety Forecast Report', which K-AISI publishes every quarter, is a strategic report that analyses global AI safety trends and presents future scenarios.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-1"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-1"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-1"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-1"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-1"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This report extracted 249 keywords and 970 connections from 98 key news articles",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-1"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
         }
       ],
       "snapshot": {
@@ -186784,7 +187059,9 @@
         "sha256": "b9f588c8e9badae379c1bee0b05f8dd9421a38734895825e6d782124a3407c64",
         "text_sha256": "de4dd835e2f9f1566f53f677ab753f7747465f2de4c4bdd4bfe3fedf55c25ce0",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "ai-safety-forecast-report-1"
     },
     {
       "id": "gb-attack-policy-2026",
@@ -274628,6 +274905,862 @@
         "retrieved": "2026-12-30T11:04:11Z",
         "sha256": "b1e347e5fa6061486aced5d8363714aa04e4fe5e2904a746bfe225b5458d9ff8",
         "text_sha256": "0de2e370cc1b6dd2874da39e414878f192933467f575873d81fcfda229340005",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-board-83",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/83",
+      "title": "AISI &lt; \n\t    소식 AISI 인공지능안전연구소",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2025-11-19",
+      "accessed": "2026-12-30",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "등록일 2025-11-19 09:00:00",
+          "gloss": "Posted 2025-11-19 09:00:00",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-2"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-2"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "한국 AI 안전연구소 2025년 8-10월 발표된 주요 뉴스 기사 125개를 분석하여 글로벌 AI 안전 논의의 변화를 조사했습니다.",
+          "gloss": "The Korean AI Safety Institute analysed 125 major news articles published from August to October 2025 to examine how the global AI safety debate changed.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-2"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-2"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-2"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-2"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "3가지 미래 시나리오",
+          "gloss": "three future scenarios",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-2"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "251119 AI Safety Forecast Report (November).pdf",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-2"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "두 번째 AI 안전 예측 보고서 발표",
+          "gloss": "Release of the second AI Safety Forecast Report",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-2"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "ai-safety-forecast-report-2",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:12Z",
+        "sha256": "58395c7d3fa9edde6acc150cb13eb805810ccefb94806536484ced5991af0351",
+        "text_sha256": "5a3a20cca180d138233eafead2530be12bec8af43357a4c098538f99b7039065",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-board-91",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/91",
+      "title": "AISI &lt; \n\t    소식 AISI 인공지능안전연구소",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2026-02-26",
+      "accessed": "2026-12-30",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "등록일 2026-02-26 10:02:00",
+          "gloss": "Posted 2026-02-26 10:02:00",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-3"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-3"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "K-AISI's quarterly 'AI Safety Forecast Report' is a strategic analysis that diagnoses global AI safety trends through network centrality analysis and projects future scenarios.",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-3"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-3"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-3"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-3"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-3"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Release of the Third AI Safety Forecast Report",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-3"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This edition extracted key keywords and connections from major news coverage between November 2025 and January 2026.",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-3"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "ai-safety-forecast-report-3",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:13Z",
+        "sha256": "39a682814b71bd85bbb49b68f0b3f4969fe53d7f2c4301079fd018683401a1a9",
+        "text_sha256": "2af003976c515cb239461790fa1936472c36e30e2c1c92e513fb468a999225b9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-board-100",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/100",
+      "title": "AISI &lt; \n\t    소식 AISI 인공지능안전연구소",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2026-05-13",
+      "accessed": "2026-12-30",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "등록일 2026-05-13 15:11:50",
+          "gloss": "Posted 2026-05-13 15:11:50",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-4"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-4"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Korea AISI publishes the fourth edition of its quarterly AI Safety Forecast Report.",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-4"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-4"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-4"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "An expert group then cross-examined the results across three axes — policy & governance, industry & technology, and geopolitics — to develop forward-looking scenarios.",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-4"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-4"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This edition analyzes major news coverage from February to April 2026",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-4"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-4"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "ai-safety-forecast-report-4",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:14Z",
+        "sha256": "f0698df3665c3072f52227ca46853aa71eadb0165486e58a89201b05f8c8a8c0",
+        "text_sha256": "dcf65961a82b71ef26ef440a09cf66b88963a148d761a6ad80c1e57084d87d2e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-board-101",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/101",
+      "title": "AISI &lt; \n\t    소식 AISI 인공지능안전연구소",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2026-05-13",
+      "accessed": "2026-12-30",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "등록일 2026-05-13 18:28:55",
+          "gloss": "Posted 2026-05-13 18:28:55",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-evaluations-of-42-models-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-evaluations-of-42-models-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "한국 AI안전연구소(AISI)가 2025년 1월부터 2026년 4월까지 약 16개월간 국내외 주요 AI 모델 42종을 대상으로 수행한 안전성 평가 실적을 공개합니다.",
+          "gloss": "The Korean AI Safety Institute (AISI) publishes the record of the safety evaluations it carried out on 42 major Korean and foreign AI models over about 16 months, from January 2025 to April 2026.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-evaluations-of-42-models-2026"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-evaluations-of-42-models-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-evaluations-of-42-models-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-evaluations-of-42-models-2026"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-evaluations-of-42-models-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "AI 모델 42종 안전성 평가 수행 실적 공개 (모델 목록)",
+          "gloss": "Record of the safety evaluations carried out on 42 AI models published (model list)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-evaluations-of-42-models-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "평가는 CBRN-E, 살상무기, 사이버보안, 민감정보 유출, 프롬프트 주입, 과도거부, 에이전트 AI 환경에서의 악성 행동 확산 및 연산 자원 남용 등 진화하는 AI 위험에 대응하는 항목들로 구성되었습니다.",
+          "gloss": "The evaluations consisted of items addressing evolving AI risks such as CBRN-E, lethal weapons, cybersecurity, leaks of sensitive information, prompt injection, excessive refusal, and the spread of malicious behaviour and misuse of computing resources in agentic AI settings.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-evaluations-of-42-models-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "DeepSeek, GPT, Claude, Gemini, Kimi 등 글로벌 프론티어 모델",
+          "gloss": "global frontier models such as DeepSeek, GPT, Claude, Gemini and Kimi",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-evaluations-of-42-models-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "safety-evaluations-of-42-models-2026",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:16Z",
+        "sha256": "2f095115396804fbfb24ce9b7760b6443008de9e589b6753897c9c32b36aed54",
+        "text_sha256": "9228df565fb7f7f01121e9e6f17f85bf23f06eaecf835b4c1b962c6f7835f33f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-consortium-tool-use-2025",
+      "url": "https://www.nist.gov/news-events/news/2025/08/lessons-learned-consortium-tool-use-agent-systems",
+      "title": "Lessons Learned from the Consortium: Tool Use in Agent Systems",
+      "publisher": "NIST",
+      "type": "primary",
+      "published": "2025-08-05",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "Lessons Learned from the Consortium: Tool Use in Agent Systems",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-learned-consortium-tool-use"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "August 5, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-learned-consortium-tool-use"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-learned-consortium-tool-use"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "CAISI and NIST hosted an AISIC workshop with approximately 140 experts in January. Below we present lessons learned from the community through that workshop.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-learned-consortium-tool-use"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-learned-consortium-tool-use"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-learned-consortium-tool-use"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-learned-consortium-tool-use"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "lessons-learned-consortium-tool-use",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:16Z",
+        "sha256": "dff233cf0ae4f5cf702886b9fc565c423f996e6fda002d0dd754a8046f107d4c",
+        "text_sha256": "a5706e163a87ce09202932eba741e45c6bf5cb01222fc7205afc913acc7f7a97",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-blog-measurement-science-2025",
+      "url": "https://www.nist.gov/blogs/caissi-research-blog/accelerating-ai-innovation-through-measurement-science",
+      "title": "Accelerating AI Innovation Through Measurement Science",
+      "publisher": "NIST",
+      "type": "primary",
+      "published": "2025-12-02",
+      "accessed": "2026-12-30",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "Accelerating AI Innovation Through Measurement Science",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "accelerating-ai-innovation-through-measurement-science"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "December 2, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "accelerating-ai-innovation-through-measurement-science"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "accelerating-ai-innovation-through-measurement-science"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "Authored by Drew Keller, Ryan Steed, Stevie Bergman, and the Applied Systems Team at CAISI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "accelerating-ai-innovation-through-measurement-science"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "accelerating-ai-innovation-through-measurement-science"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        },
+        {
+          "text": "This post highlights an initial selection of such questions that CAISI has identified through its initiatives to date.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "accelerating-ai-innovation-through-measurement-science"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-30"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "accelerating-ai-innovation-through-measurement-science",
+      "snapshot": {
+        "retrieved": "2026-12-30T11:35:17Z",
+        "sha256": "666fb06f63dd523bfb94da1455946a4f9ff685ed89ef84a21244e49e7ee59630",
+        "text_sha256": "2e13c6d4a22a2541e64274c950ea2b7acf0b9df467149e0624c52d59fd2d0479",
         "text_scheme": 1
       }
     }
