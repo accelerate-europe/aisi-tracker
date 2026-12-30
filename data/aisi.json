@@ -17343,11 +17343,19 @@
               },
               {
                 "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8",
-                "name": "Ministrstvo za gospodarstvo, delo in šport",
-                "name_en": "Ministry of the Economy, Labour and Sport",
-                "website": "https://www.gov.si/drzavna-uprava/ministrstva/ministrstvo-za-gospodarstvo-delo-in-sport/",
+                "body_id": "related_bodies-8868e4fb69c75cf8bf341e09fb6469b2",
+                "name": "Ministry responsible for the market",
                 "basis": "mandate",
-                "note": "The ministry, responsible for AI since December 2026, designates the bodies that check high-risk AI for biometrics and in products such as lifts and radio equipment."
+                "claim_id": "claims-4d9378d0dc5c448e9002244b69e6cdc7",
+                "note": "This is the Ministry of the Economy, Labour and Sport; it approves and monitors the bodies that check high-risk AI in products such as lifts and radio equipment."
+              },
+              {
+                "id": "bodies-8d77f40934fd4bbda925924e8cd99237",
+                "body_id": "related_bodies-6aacc17652764fbcb76bba62b4595bcd",
+                "name": "Ministry responsible for artificial intelligence",
+                "basis": "mandate",
+                "claim_id": "claims-dc034473328a4d099dd667fe6e0fab00",
+                "note": "This has been the Ministry of the Economy, Labour and Sport since December 2026; it approves and monitors the bodies that check high-risk AI for biometrics."
               },
               {
                 "id": "bodies-a1f6098bd68f40d8aace8d00b631f7c8",
@@ -142729,22 +142737,6 @@
               {
                 "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
               },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
-              },
               "note"
             ]
           ],
@@ -142798,22 +142790,6 @@
                 "id": "claims-4d9378d0dc5c448e9002244b69e6cdc7"
               },
               "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
-              },
-              "name"
             ],
             [
               "jurisdictions",
@@ -159392,38 +159368,6 @@
             [
               "jurisdictions",
               {
-                "id": "SI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
                 "id": "SK"
               },
               "function_coverage",
@@ -159498,6 +159442,22 @@
               "bodies",
               {
                 "id": "bodies-570553c9ee5b422a897b63e3737debd5"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-8d77f40934fd4bbda925924e8cd99237"
               },
               "note"
             ]
@@ -160276,7 +160236,7 @@
             [
               "jurisdictions",
               {
-                "id": "SI"
+                "id": "SK"
               },
               "function_coverage",
               "cells",
@@ -160285,9 +160245,9 @@
               },
               "bodies",
               {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
+                "id": "bodies-e0b077340543480dab7f15c399b26c84"
               },
-              "name"
+              "note"
             ],
             [
               "jurisdictions",
@@ -160308,7 +160268,7 @@
             [
               "jurisdictions",
               {
-                "id": "SK"
+                "id": "SI"
               },
               "function_coverage",
               "cells",
@@ -160317,7 +160277,7 @@
               },
               "bodies",
               {
-                "id": "bodies-e0b077340543480dab7f15c399b26c84"
+                "id": "bodies-8d77f40934fd4bbda925924e8cd99237"
               },
               "note"
             ]
@@ -161441,22 +161401,6 @@
               {
                 "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
               },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
-              },
               "note"
             ]
           ],
@@ -161465,22 +161409,6 @@
         {
           "text": "on the harmonisation of the laws of the Member States relating to the making available on the market of radio equipment",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
-              },
-              "name"
-            ],
             [
               "jurisdictions",
               {
@@ -298588,23 +298516,7 @@
               },
               "bodies",
               {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
+                "id": "bodies-8d77f40934fd4bbda925924e8cd99237"
               },
               "note"
             ]
@@ -299129,23 +299041,7 @@
               },
               "bodies",
               {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
+                "id": "bodies-8d77f40934fd4bbda925924e8cd99237"
               },
               "note"
             ]
@@ -311393,7 +311289,7 @@
               {
                 "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
               },
-              "name"
+              "note"
             ],
             [
               "jurisdictions",
@@ -311407,7 +311303,7 @@
               },
               "bodies",
               {
-                "id": "bodies-436a3a8fbde34234a1f13a0ae97a7bd8"
+                "id": "bodies-8d77f40934fd4bbda925924e8cd99237"
               },
               "note"
             ]
