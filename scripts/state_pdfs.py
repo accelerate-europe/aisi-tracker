@@ -33,14 +33,16 @@ from fontTools.varLib import instancer
 from agent_files import PUBLIC_URL, state_page, state_pdf
 from browser_lock import browser_slot
 from check_page import LOCALE, NOT_RUN, browser_env, chrome_problem, find_chrome
+from printed_words import SHOWN_JS, lost_words, words
 
 TIMEOUT_MS = 60_000
 # Read as the browser starts to print, after the page's own script has made its paper form (printedState in site/index.html).
-PAPER_JS = """() => window.addEventListener('beforeprint', () => {
+PAPER_JS = f"""() => window.addEventListener('beforeprint', () => {{
   const all = selector => [...document.querySelectorAll(selector)], cited = all('.state-head a.cn, main a.cn').length;
   window.paper = [[all('.cites, .cite-group, .cn').some(n => n.getClientRects().length), 'citation numbers stand in the text'],
     [!all('.print-sources > h3').length || cited && !all('.print-source').length, 'the sources are not listed by section']].filter(([wrong]) => wrong).map(([, fault]) => fault);
-})"""
+  window.shown = {SHOWN_JS};
+}})"""
 # The sources start on a new sheet, so a few lines before them can stand alone on theirs. Such a page is printed again with
 # its spaces at these shares of their size (--dense in scripts/state_pages.py), and the first file without such a sheet is taken.
 SPACINGS = (0.85, 0.7, 0.6)
@@ -145,6 +147,15 @@ def lists_sources(pdf: pikepdf.Pdf) -> bool:
     return False
 
 
+def file_text(data: bytes) -> str:
+    """The words a reader's search finds in the file, page by page."""
+    pdf = pypdfium2.PdfDocument(data)
+    try:
+        return "\n".join(page.get_textpage().get_text_range() for page in pdf)
+    finally:
+        pdf.close()
+
+
 def ends_nearly_empty(data: bytes) -> bool:
     """Whether the sheet before the source list holds only a few lines."""
     pdf = pypdfium2.PdfDocument(data)
@@ -175,7 +186,7 @@ def printed(page) -> bytes:
 
 def print_pages(dist: Path, chrome: str, record_ids: list[str], as_of: str, address: str) -> dict[str, int]:
     """Write each record's PDF; their sizes by path. A page whose script failed, or whose paper form is not complete, stops the
-    build: the file would be the web page's text with numbers that lead nowhere."""
+    build: the file would be the web page's text with numbers that lead nowhere. So does a file that lacks a word its page shows."""
     from playwright.sync_api import sync_playwright
 
     sizes, faults = {}, []
@@ -194,6 +205,11 @@ def print_pages(dist: Path, chrome: str, record_ids: list[str], as_of: str, addr
                 page.evaluate(PAPER_JS)
                 data, path = finished(printed(page), as_of), state_pdf(record_id)
                 faults += [f"{path}: {fault}" for fault in page.evaluate("window.paper || ['the page was not prepared for print']")]
+                shown = page.evaluate("window.shown || ''")
+                if not words(shown):
+                    faults.append(f"{path}: the page gave no text to compare the file with")
+                elif lost := lost_words(shown, file_text(data)):
+                    faults.append(f"{path}: {lost.total()} words the page shows are not in the file: {', '.join(list(lost)[:12])}")
                 with pikepdf.open(io.BytesIO(data)) as pdf:
                     if not lists_sources(pdf):
                         faults.append(f"{path}: the file's contents have no {SEARCH_HEADING!r}")
