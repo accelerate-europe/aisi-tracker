@@ -15831,7 +15831,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
     mark and word, its site, its sentence, sources and quotation; a sector regulator stands apart under its label, a law not yet passed reads
     "Pending law", and where nobody is named the cell says so and what was read. The institute's word leads to its evidence on the page. On an
     EU member's page the column "At EU level" (owner, 30 Dec 2026; eu: the EU's record) names the EU AI Office first, with its own row's word and
-    sentence, then every body of the EU's list with its mark, word and site and, where it has one, the label of its reach (reaches: the vocabulary), and a link to the same row on the EU's page, where their sentences
+    sentence, then every body of the EU's list with its mark, word and site and, where it has one, the label of its reach (reaches: the vocabulary), and the introduction leads once to the EU's page, where their sentences
     and sources stand. Every head, label and note is compared too, so that no part of a row can be lost."""
     def words(node):
         plain = copy.copy(node)
@@ -15883,6 +15883,9 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
         faults.append(f"the column heads read {drawn}")
     if len(soup.select("main #coverage .who-box button.who-toggle")) != 1:
         faults.append("the table has no one button for its peer column")
+    there = f"{PUBLIC_URL}{state_page('EU')}#coverage"
+    if [urljoin(PUBLIC_URL + state_page(record["id"]), a["href"]) for a in soup.select("main #coverage .who-more a[href]")] != [there] * bool(roles):
+        faults.append(f"the introduction does not lead once to the EU's page, {there}")
     legend = " ".join(words(n) for n in soup.select("main #coverage > .who-legend, main #coverage .state-part > .who-legend"))
     if any(word not in legend for word in ("Active", "Assigned", "Not found", *(["Proposed"] if "proposed" in [*(own[c] for c in cells if c in own), *(roles[c] for c in cells if c in roles)] else []), *(["Pending law"] if any("pending_law" in c for c in cells.values()) else []), *(["\u2013: another body"] if table.select("td.who-institute > .who-none:not(.who-status)") else []))):
         faults.append(f"the legend reads {legend!r}")
@@ -15971,10 +15974,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
                 faults.append(f"{code}: at EU level the sector regulators' label does not follow the record")
             if [words(w) for w in here.select(".who-status")] != (["Not yet coded"] if roles[code] == "not_coded" else ["Not found"] * (not names)):
                 faults.append(f"{code}: at EU level 'Not found' does not follow the {len(names)} bodies named")
-            row_there = f"{PUBLIC_URL}{state_page('EU')}#{'who' if held else 'fn'}-{code}"
-            if [urljoin(PUBLIC_URL + state_page(record["id"]), a["href"]) for a in here.select(".who-more a[href]")] != [row_there] * bool(others):
-                faults.append(f"{code}: at EU level the cell does not lead to the EU's page, {row_there}")
-            told = here.select(".who-said:not(.fn-office-note, .who-more)")
+            told = here.select(".who-said:not(.fn-office-note)")
             if len(told) != held:
                 faults.append(f"{code}: at EU level {len(told)} sentences stand, expected the EU AI Office's {int(held)}")
             elif held:

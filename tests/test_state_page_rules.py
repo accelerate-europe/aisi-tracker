@@ -94,19 +94,18 @@ def who_cite(source):
     return f'<span class="cites"><a class="cn" data-source-id="{source}" href="#">1</a></span>'
 
 
-WHO_PAGE = f"""<main><h3 id="ai-act-authorities">AI Act authorities</h3><div id="fn-enforcement"></div><section id="coverage"><p class="who-legend">Active Assigned Not found Pending law</p><div class="who-box"><button class="who-toggle">Show</button>
+WHO_PAGE = f"""<main><h3 id="ai-act-authorities">AI Act authorities</h3><div id="fn-enforcement"></div><section id="coverage"><p class="who-more">What each body at EU level does is on <a href="eu.html#coverage">the EU's page</a>.</p><p class="who-legend">Active Assigned Not found Pending law</p><div class="who-box"><button class="who-toggle">Show</button>
 <table class="who-table"><thead><tr><th>Function</th><th>FRA</th><th>Other national bodies</th><th>At EU level</th><th>AISIs with this role</th></tr></thead><tbody>
 <tr data-code="research"><th>Research</th><td data-col="institute" data-label="FRA"></td><td data-col="other" data-label="Other national bodies">
 <p class="who-name" data-body="b1"><span class="fn-mark fn-activity"></span><a href="https://cn.example/">National Centre (CN)</a> <span class="who-tag">FRA member</span> <span>Active</span></p>
 <div class="who-said">It leads the programme.{who_cite("s1")}</div>
 <p class="who-cell">It has two sites.{who_cite("s2")}</p><div class="who-sector"><p class="who-label">Sector regulators</p>
 <p class="who-name" data-body="b2"><span class="fn-mark fn-mandate"></span>Bank <span>Assigned</span></p><div class="who-said">It guides banks.{who_cite("s6")}</div></div><details class="who-checked"><summary>What we checked</summary><p>Two sites.</p></details></td>
-<td data-col="eu" data-label="At EU level"><p class="who-name" data-body="u1"><span class="fn-mark fn-activity"></span><a href="https://rc.example/">Research Council (RC)</a> <span class="who-word">Active</span></p>
-<p class="who-said who-more"><a href="eu.html#fn-research">More on the EU's page</a></p></td><td data-col="peer" data-label="AISIs with this role"></td></tr>
+<td data-col="eu" data-label="At EU level"><p class="who-name" data-body="u1"><span class="fn-mark fn-activity"></span><a href="https://rc.example/">Research Council (RC)</a> <span class="who-word">Active</span></p></td><td data-col="peer" data-label="AISIs with this role"></td></tr>
 <tr data-code="enforcement"><th>Enforcement</th><td data-col="institute" data-label="FRA"><span class="fn-mark fn-mandate"></span><span class="who-word">Assigned</span><a href="#fn-enforcement">See the evidence</a></td>
 <td data-col="other" data-label="Other national bodies"><div class="who-pending"><span>Pending law</span><p class="who-name">Regulator, Watch (W), Court <a href="#ai-act-authorities">and 2 more</a></p> A bill would name it.{who_cite("s3")}</div></td>
 <td data-col="eu" data-label="At EU level"><p class="who-name" data-body="office"><span class="fn-mark fn-activity"></span><a href="eu.html">EU AI Office</a> <span class="who-word">Active</span></p><div class="who-said">It opened a case.{who_cite("s5")}</div>
-<div class="who-sector"><p class="who-label">Sector regulators</p><p class="who-name" data-body="u2"><span class="fn-mark fn-mandate"></span>Bank Board <span class="who-word">Assigned</span></p></div><p class="who-said who-more"><a href="eu.html#who-enforcement">More on the EU's page</a></p></td>
+<div class="who-sector"><p class="who-label">Sector regulators</p><p class="who-name" data-body="u2"><span class="fn-mark fn-mandate"></span>Bank Board <span class="who-word">Assigned</span></p></div></td>
 <td data-col="peer" data-label="AISIs with this role"></td></tr></tbody></table></div></section></main>"""
 
 
@@ -138,9 +137,8 @@ WHO_PAGE = f"""<main><h3 id="ai-act-authorities">AI Act authorities</h3><div id=
     ("Research Council (RC)", "RC", "at EU level: 'RC Active' does not give 'Research Council' in full"),
     ('data-body="u1"', 'data-body="b1"', "at EU level the table has 1 bodies"),
     ('<p class="who-name" data-body="u1">', '<span class="who-status who-none">Not found</span><p class="who-name" data-body="u1">', "at EU level 'Not found'"),
-    ("eu.html#fn-research", "../eu.html#fn-research", "does not lead to the EU's page"),
-    ("eu.html#who-enforcement", "eu.html#fn-enforcement", "does not lead to the EU's page"),  # the Office's evidence, not the row of all the EU's bodies
-    ('</p>\n<p class="who-said who-more">', '</p><div class="who-said">It funds a project.</div><p class="who-said who-more">', "at EU level 1 sentences stand"),
+    ("eu.html#coverage", "../eu.html#coverage", "does not lead once to the EU's page"),
+    ('Research Council (RC)</a> <span class="who-word">Active</span></p>', 'Research Council (RC)</a> <span class="who-word">Active</span></p><div class="who-said">It funds a project.</div>', "at EU level 1 sentences stand"),
     ('<div class="who-sector"><p class="who-label">Sector regulators</p><p class="who-name" data-body="u2">', '<div><p class="who-name" data-body="u2">', "at EU level the sector regulators' label"),
     ("It opened a case.", "It fined one firm.", "the EU AI Office has the sentence"),
     ("<p>Two sites.</p>", "<p>One site.</p>", "what was read does not follow"),
@@ -181,7 +179,9 @@ def test_a_note_stands_in_its_own_row():
     from scripts.check_page import who_table_faults
     office = {**WHO_OFFICE, "function_notes": [{"code": "research", "text": "It may fund some."}]}
     note = '<p class="fn-office-note">It may fund some.<span class="cites">3</span></p></td>'
-    research, enforcement = (f'<a href="eu.html#{row}">More on the EU\'s page</a></p></td>' for row in ("fn-research", "who-enforcement"))
+    research, enforcement = (f'data-body="{body}"><span class="fn-mark fn-{role}"></span>{name} <span class="who-word">{word}</span></p>{end}' for body, role, name, word, end in (
+        ("u1", "activity", '<a href="https://rc.example/">Research Council (RC)</a>', "Active", "</td>"), ("u2", "mandate", "Bank Board", "Assigned", "</div></td>")))
+    assert research in WHO_PAGE and enforcement in WHO_PAGE
     right, wrong = (WHO_PAGE.replace(end, end.removesuffix("</td>") + note) for end in (research, enforcement))
     faults = [who_table_faults(BeautifulSoup(page, "html.parser"), WHO_RECORD, WHO_INSTITUTE, office, WHO_VOCAB, WHO_EU) for page in (right, wrong)]
     assert faults[0] == [] and len(faults[1]) == 2 and all("the office's notes read" in f for f in faults[1]), faults
