@@ -50721,6 +50721,253 @@
           "functions": [
             "research"
           ]
+        },
+        {
+          "date": "2025-10-26",
+          "type": "report",
+          "title": "Breaking agent backbones: Evaluating the security of backbone LLMs in AI agents",
+          "source_ids": [
+            "gb-listed-2510-22620",
+            "gb-listed-2510-22620-paper"
+          ],
+          "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Lakera AI",
+            "ETH Zürich",
+            "University of Oxford"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-10-26"
+          },
+          "topics": [
+            "privacy_security"
+          ],
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2025-10-05",
+          "type": "report",
+          "title": "Inoculation Prompting: Eliciting traits from LLMs during training can suppress them at test-time",
+          "source_ids": [
+            "gb-listed-2510-04340",
+            "gb-listed-2510-04340-paper"
+          ],
+          "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "University College London",
+            "Center on Long-Term Risk",
+            "McGill University"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-10-05"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2025-10-26",
+          "type": "report",
+          "title": "Open technical problems in open-weight AI model risk management",
+          "source_ids": [
+            "gb-listed-2608-07514",
+            "gb-listed-2608-07514-paper"
+          ],
+          "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "MIT",
+            "ERA Fellowship",
+            "Demos",
+            "Stanford University",
+            "AI Sequrity Company",
+            "Mila",
+            "Université de Montréal",
+            "LawZero",
+            "Center for AI Safety",
+            "Dalhousie University",
+            "Vector Institute",
+            "FAR.AI",
+            "Hugging Face",
+            "Princeton University",
+            "Carnegie Mellon University",
+            "University of Oxford"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations. The date is that of the institute's listing, which is older than the copy on arXiv; that copy says that the paper had been published in a journal in March 2026. The version listed in 2025 could not be opened, so the credit dates from the arXiv copy, which names the institute; arXiv records 1 July 2026 as its day of submission, although its number is of August 2026.",
+          "qualifies_as": "none",
+          "qualification_note": "Position paper, which sets out an argument, recommendations or open questions.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-07-01"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2025-11-28",
+          "type": "report",
+          "title": "Does self-evaluation enable wireheading in language models?",
+          "source_ids": [
+            "gb-listed-2511-23092",
+            "gb-listed-2511-23092-paper"
+          ],
+          "lineage": "does-self-evaluation-enable-wireheading-in-language-models",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Ateneo de Manila University"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside Ateneo de Manila University. The date is that of the first version; the credit dates from the institute's listing.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-12-01"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2025-12-15",
+          "type": "report",
+          "title": "Practical challenges of control monitoring in frontier AI deployments",
+          "source_ids": [
+            "gb-listed-2512-22154",
+            "gb-listed-2512-22154-paper"
+          ],
+          "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Google DeepMind",
+            "University of Oxford"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper analysing ways to monitor AI agents, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-12-15"
+          },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2026-01-15",
+          "type": "report",
+          "title": "Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment",
+          "source_ids": [
+            "gb-listed-2601-10160",
+            "gb-listed-2601-10160-paper",
+            "catalogue-gb-36"
+          ],
+          "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Geodesic Research",
+            "University of Cambridge",
+            "University of Oxford"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations. The credit dates from the second version, which names the institute.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-02-19"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2026-02-26",
+          "type": "report",
+          "title": "A Decision-Theoretic Formalisation of Steganography With Applications to LLM Monitoring",
+          "source_ids": [
+            "gb-listed-2602-23163",
+            "gb-listed-2602-23163-paper"
+          ],
+          "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "University of Cambridge",
+            "MIT",
+            "AstraZeneca",
+            "University of Oxford"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations. The date is that of the first version; the credit dates from the institute's listing.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-04-29"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2026-02-10",
+          "type": "report",
+          "title": "Infusion: Shaping model behaviour by editing training data via influence functions",
+          "source_ids": [
+            "gb-listed-2602-09987",
+            "gb-listed-2602-09987-paper",
+            "catalogue-gb-26"
+          ],
+          "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "University of Oxford",
+            "University College London",
+            "MIT"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations. The version quoted is the third, of March 2026. The date is that of the first version; the credit dates from the institute's listing.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-04-10"
+          },
+          "topics": [
+            "privacy_security"
+          ],
+          "functions": [
+            "research"
+          ]
         }
       ],
       "head": {
@@ -111106,7 +111353,28 @@
         "sha256": "0fdc1f4b16e0f57201712b0b9038adf4eef11d7a660daa3f40dc425939edde5c",
         "text_sha256": "4663962fc40eba5a4ca60eea877f62f25ce63deee1607e48510e6becd9877fdd",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions",
+      "excerpts": [
+        {
+          "text": "Submitted on 10 Feb 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ]
     },
     {
       "id": "catalogue-gb-27",
@@ -111313,7 +111581,28 @@
         "sha256": "6765e3f6c3e98595451f87dcbcb3cf341cb73d96b7f663505553c3862c940b7e",
         "text_sha256": "831b8e1f116744456da3110fb91e023d40feff390d160a96c19651795df490e4",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment",
+      "excerpts": [
+        {
+          "text": "Submitted on 15 Jan 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ]
     },
     {
       "id": "catalogue-gb-37",
@@ -285072,6 +285361,1870 @@
         "retrieved": "2026-12-31T09:08:22Z",
         "sha256": "61161507cd9048ec2c54c40e13f1d7095af0c8462c6fe0d492de8f7ea4bd8ec5",
         "text_sha256": "8073cc50fadc9d87f1af4f49491917eb20227bf8b1a2452741f491a4f1f5a7be",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2510-22620",
+      "url": "https://www.aisi.gov.uk/research/breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents",
+      "title": "Breaking agent backbones: Evaluating the security of backbone LLMs in AI agents",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-10-26",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Breaking agent backbones: Evaluating the security of backbone LLMs in AI agents",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Oct 26, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "a security benchmark based on 194331 unique crowdsourced adversarial attacks. We then evaluate 31 popular LLMs with it",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:23Z",
+        "sha256": "711d9f6ccc4aba818031bbac3dedd213586c3717ebbac96fa2bf6a95b32061e9",
+        "text_sha256": "3a9133166cf5e97929bc16dd69ca6a61cece3bf8aae68646f3c95704e41848f9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2510-22620-paper",
+      "url": "https://arxiv.org/pdf/2510.22620v1",
+      "title": "Breaking agent backbones: Evaluating the security of backbone LLMs in AI agents",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-10-26",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "3 UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Lakera AI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "ETH Zürich",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "OATML, University of Oxford",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "26 Oct 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "breaking-agent-backbones-evaluating-the-security-of-backbone-llms-in-ai-agents",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:24Z",
+        "sha256": "4d1d6a23df84feb8337dd52c7ba2723b58c6357b3e1a318e7312d55f04410ed7",
+        "text_sha256": "1f0e9197ac6c23e263c60fa841c567b55b4ad02ee64227e158f16b7c1e655168",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2510-04340",
+      "url": "https://www.aisi.gov.uk/research/inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test-time",
+      "title": "Inoculation Prompting: Eliciting traits from LLMs during training can suppress them at test-time",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-10-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Inoculation Prompting: Eliciting traits from LLMs during training can suppress them at test-time",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Oct 5, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "we propose inoculation prompting: modifying finetuning data by prepending a short system-prompt instruction that deliberately elicits the undesirable trait",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:26Z",
+        "sha256": "4e4b3999544b02f445becfeb1b4294ecd38d6c2e9d11111667044bbc754269c3",
+        "text_sha256": "c138d3251a11bcc6f865f13060c17efe8e63b54994f2e620f02710fcafdafae1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2510-04340-paper",
+      "url": "https://arxiv.org/pdf/2510.04340v1",
+      "title": "Inoculation Prompting: Eliciting traits from LLMs during training can suppress them at test-time",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-10-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "§ UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "University College London",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Center on Long-Term Risk",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "McGill University",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "5 Oct 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:26Z",
+        "sha256": "ad08b2ac3a6bb76c04e33beae521b46abc09eb45e4c59f9e17d7e844938de2c7",
+        "text_sha256": "ef4c31dfa62456cf705e9b9f4052c917bf0c7ad4ff2a718931dc7bbd2588c932",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2608-07514",
+      "url": "https://www.aisi.gov.uk/research/open-technical-problems-in-open-weight-ai-model-risk-management",
+      "title": "Open technical problems in open-weight AI model risk management",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-10-26",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Open technical problems in open-weight AI model risk management",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Oct 26, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "we present 16 open technical challenges for open-weight model safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "open-technical-problems-in-open-weight-ai-model-risk-management",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:29Z",
+        "sha256": "6ae61e1e2ca6449df08adf7ecd9d6f02c38061642b9ad5e26168e4c6d7f5f611",
+        "text_sha256": "1c9efec0c15aaa025cd23a891e35d6caf54bf69797802c6702da78abb9c724e8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2608-07514-paper",
+      "url": "https://arxiv.org/pdf/2608.07514v1",
+      "title": "Open technical problems in open-weight AI model risk management",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-07-01",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Andrew Strait UK AI Security Institute Robert Kirk UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Published in Transactions on Machine Learning Research (03/2026)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "MIT CSAIL",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "ERA Fellowship",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Elizabeth Seger Demos Kevin Klyman Stanford University",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "AI Sequrity Company",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Mila, Université de Montréal LawZero Steven Basart Center for AI Safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Dalhousie University Vector Institute Kellin Pelrine FAR.AI Avijit Ghosh Hugging Face",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Princeton University Zico Kolter Carnegie Mellon University",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "OATML, University of Oxford",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "1 Jul 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-technical-problems-in-open-weight-ai-model-risk-management"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "open-technical-problems-in-open-weight-ai-model-risk-management",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:29Z",
+        "sha256": "d5ae19f33c9c634ad62be7ef7bb4cd06c21e79415c984adecdf62639c85bbf21",
+        "text_sha256": "993b1c07c1ea6dc736a7165b664aea4bc0bde53f656dd5887dfa4d9d0d29bb96",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2511-23092",
+      "url": "https://www.aisi.gov.uk/research/does-self-evaluation-enable-wireheading-in-language-models",
+      "title": "Does self-evaluation enable wireheading in language models?",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-12-01",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Does self-evaluation enable wireheading in language models?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "does-self-evaluation-enable-wireheading-in-language-models"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "does-self-evaluation-enable-wireheading-in-language-models"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Dec 1, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "does-self-evaluation-enable-wireheading-in-language-models"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "does-self-evaluation-enable-wireheading-in-language-models"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We then test these predictions empirically across two models (Llama-3.1-8B and Mistral-7B) and three tasks.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "does-self-evaluation-enable-wireheading-in-language-models"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "does-self-evaluation-enable-wireheading-in-language-models"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "does-self-evaluation-enable-wireheading-in-language-models",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:31Z",
+        "sha256": "2ba3d7ff96392bbc6d394da753a81b52499c582cd123e6794639314391841ade",
+        "text_sha256": "2ee43eabe054fca28ae419392d905ee24c9cc3a90a67806a1042974cac6d1288",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2511-23092-paper",
+      "url": "https://arxiv.org/pdf/2511.23092v1",
+      "title": "Does self-evaluation enable wireheading in language models?",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-11-28",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Corresponding author, UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "does-self-evaluation-enable-wireheading-in-language-models"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "does-self-evaluation-enable-wireheading-in-language-models"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Ateneo de Manila University",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "does-self-evaluation-enable-wireheading-in-language-models"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "28 Nov 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "does-self-evaluation-enable-wireheading-in-language-models"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "does-self-evaluation-enable-wireheading-in-language-models",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:31Z",
+        "sha256": "1469900c7e85857e761127895c7a61eb105437cb0e5d1a000b292ed6051f0091",
+        "text_sha256": "dad4ad08e459f4ad742bc722cb6b410a1d86645927b04b886b044896a9de2823",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2512-22154",
+      "url": "https://www.aisi.gov.uk/research/practical-challenges-of-control-monitoring-in-frontier-ai-deployments",
+      "title": "Practical challenges of control monitoring in frontier AI deployments",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-12-15",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Practical challenges of control monitoring in frontier AI deployments",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Dec 15, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "we analyse design choices to address these challenges, focusing on three forms of monitoring with different latency-safety trade-offs",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:33Z",
+        "sha256": "f2976197e75938ccb6df77a2e5f095a98c5964e04eb633fddb6739494a945cac",
+        "text_sha256": "dcddd0c69daa1490c8757f556339b14354a6054d519be3daa53d477616006b09",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2512-22154-paper",
+      "url": "https://arxiv.org/pdf/2512.22154v1",
+      "title": "Practical challenges of control monitoring in frontier AI deployments",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-12-15",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Google DeepMind",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "University of Oxford",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "15 Dec 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "practical-challenges-of-control-monitoring-in-frontier-ai-deployments",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:33Z",
+        "sha256": "2797a9e6c6c7400a1e01b06606f8f39a038db98c814f576743628f246b034f7b",
+        "text_sha256": "fec20ba2179ef4ddc4aad2ed1958f3d51537ae5c4871a59d2f5d6dfcd269eb6c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2601-10160",
+      "url": "https://www.aisi.gov.uk/research/alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment",
+      "title": "Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-01-15",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Jan 15, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "This paper provides the first controlled study of this hypothesis by pretraining 6.9B-parameter LLMs with varying amounts of (mis)alignment discourse.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:35Z",
+        "sha256": "a5b7f7d189f93dd59184d8b898194bd41f909f75a4976db4885a04aea566a77f",
+        "text_sha256": "5cb357532992745e7367adca13dfe1ed8f829a23f4c689b74bcb041c6d02bb8f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2601-10160-paper",
+      "url": "https://arxiv.org/pdf/2601.10160v2",
+      "title": "Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-02-19",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "5 UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "1 Geodesic Research 2 University of Cambridge 3 University",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "of Oxford 4 Independent",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "19 Feb 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "alignment-pretraining-ai-discourse-causes-self-fulfilling-mis-alignment",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:35Z",
+        "sha256": "a74e35883f07689d090dc031820685eb8bee454a0f8ec6686acdfab630996b64",
+        "text_sha256": "fc0ee5565e2ec2517a6a4a097769bfa3db44abaf84efd0fdda9fa332542c692a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2602-23163",
+      "url": "https://www.aisi.gov.uk/research/a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring",
+      "title": "A Decision-Theoretic Formalisation of Steganography With Applications to LLM Monitoring",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-04-29",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "A Decision-Theoretic Formalisation of Steganography With Applications to LLM Monitoring",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Apr 29, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We empirically validate our formalism, and show that it can be used to detect, quantify, and mitigate steganographic reasoning in LLMs.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:44Z",
+        "sha256": "9993064da9af1d56e6c33991256e51ff618f76967c63a256abce7f75770bb980",
+        "text_sha256": "207c9b1fb0abc8311e119c70a32f950ca0c0638a53a44a777112ba9d3cd75024",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2602-23163-paper",
+      "url": "https://arxiv.org/pdf/2602.23163v1",
+      "title": "A Decision-Theoretic Formalisation of Steganography With Applications to LLM Monitoring",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-02-26",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "3 UK AI Safety Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "1 University of Cambridge 2 Massachusetts",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Institute of Technology 3 UK AI Safety Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "4 AstraZeneca",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "5 University of Oxford",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "26 Feb 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "a-decision-theoretic-formalisation-of-steganography-with-applications-to-llm-monitoring",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:44Z",
+        "sha256": "5bdd39d2ff6978c8df5adda1f6dc7de0a6ac5c63ec9551155edca18080b4643f",
+        "text_sha256": "d1fa5c001ce7d9211cc425cc97212048f7e278a3095263e09b94a5cffeee8f65",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2602-09987",
+      "url": "https://www.aisi.gov.uk/research/infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions",
+      "title": "Infusion: Shaping model behaviour by editing training data via influence functions",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-04-10",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Infusion: Shaping model behaviour by editing training data via influence functions",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Apr 10, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We evaluate Infusion on data poisoning tasks across vision and language domains.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:48Z",
+        "sha256": "c4a6002a1cfb7e110fc8073b71a6fe03dfbf4010c70cef4ca3da81942f4fc47f",
+        "text_sha256": "0c11a9617435e7a1adc2c35f2b5829c7ac4d88cca3c459c0dca0396b83ea9cca",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2602-09987-paper",
+      "url": "https://arxiv.org/pdf/2602.09987v3",
+      "title": "Infusion: Shaping model behaviour by editing training data via influence functions",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-03-09",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "FLAIR, University of Oxford UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "AI Centre, UCL FLAIR, University of Oxford MIT CSAIL",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "9 Mar 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "infusion-shaping-model-behaviour-by-editing-training-data-via-influence-functions",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:48Z",
+        "sha256": "9aa72524f7e01374c9af7f424b53a39d39ed78565456ddb61fefe32878b80ff7",
+        "text_sha256": "73242ca32f27c885299a67a81bbeda7ae228862889849b08f440acc086c0c92b",
         "text_scheme": 1
       }
     }
