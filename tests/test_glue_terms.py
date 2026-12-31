@@ -17,6 +17,10 @@ def runs(text):
 def test_glued_runs_follow_the_form_of_the_words():
     assert runs("Role under the AI Act") == ["AI Act"]
     assert runs("Work with the EU AI Office") == ["EU AI Office"]
+    assert runs("MY-AISafe was set up; MY-AI Standards") == ["MY-AISafe", "MY-AI Standards"]  # joined by a hyphen: one word
+    assert runs("EU-US Trade and Technology Council") == ["EU-US Trade"]
+    assert runs("the EU-US AI Office") == ["EU-US AI Office"]
+    assert runs("eine KI-Marktüberwachung und KI-Sicherheitsthemen") == []
     assert runs("Established 31 Aug 2026, announced in Nov 2026") == ["31 Aug 2026", "Nov 2026"]
     assert runs("A budget of €12 million and 120 staff") == ["€12 million", "120 staff"]
     assert runs("GBP 66 m a year") == ["GBP 66 m"]

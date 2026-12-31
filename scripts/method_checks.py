@@ -53,6 +53,7 @@ def required_excerpt_pointers(d: dict, *, authored: dict | None = None) -> set[s
             # The page and the generated finding say "designated by <basis>" of every designated authority, so the basis is a claim of its own.
             if body.get("kind") == "ai_act_authority" and body.get("designation_state") == "designated":
                 required.add(f"{prefix}/related_bodies/{k}/designation_basis")
+                required.update(f"{prefix}/related_bodies/{k}/designation_basis_by_role/{role}" for role in body.get("designation_basis_by_role", {}))
         # An authored finding that the page gives as what we did find is quoted; a generated one states only fields that carry their own quotes.
         if "summary" in authored_jurisdictions[record["id"]] and found_text(record)[0] == "summary":
             required.add(f"{prefix}/summary")
@@ -722,7 +723,7 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
                 errors.append(f"{j['id']} {body['name']}: related body needs kind")
             if body.get("kind") != "ai_act_authority":
                 if any(key in body for key in (
-                    "designation_state", "authority_roles", "designation_basis", "designation_note"
+                    "designation_state", "authority_roles", "designation_basis", "designation_basis_by_role", "designation_note"
                 )):
                     errors.append(f"{j['id']} {body['name']}: authority metadata requires ai_act_authority kind")
                 continue
@@ -741,6 +742,11 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
                 errors.append(
                     f"{j['id']} {body['name']}: designation needs an enacted basis"
                 )
+            for role, basis in body.get("designation_basis_by_role", {}).items():
+                if body.get("designation_state") != "designated" or role not in body.get("authority_roles", []):
+                    errors.append(f"{j['id']} {body['name']}: designation_basis_by_role names {role}, a role the body is not designated for")
+                if basis == body.get("designation_basis"):
+                    errors.append(f"{j['id']} {body['name']}: designation_basis_by_role repeats designation_basis for {role}")
             if (
                 j.get("eu_member") or j["id"] in {"IS", "LI", "NO"}
             ) and "eu-ai-act-authorities-2026" not in body.get("source_ids", []):
