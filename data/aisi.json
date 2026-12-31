@@ -2000,7 +2000,7 @@
       {
         "currency": "AUD",
         "units_per_eur": 1.75176,
-        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest complete year; the dataset date falls in 2026. EUR is the base.",
+        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest year whose averages are recorded, so budgets are compared for 2026. EUR is the base.",
         "period": {
           "start": "2025-01-01",
           "end": "2025-12-31"
@@ -2012,7 +2012,7 @@
       {
         "currency": "CAD",
         "units_per_eur": 1.5787262745098,
-        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest complete year; the dataset date falls in 2026. EUR is the base.",
+        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest year whose averages are recorded, so budgets are compared for 2026. EUR is the base.",
         "period": {
           "start": "2025-01-01",
           "end": "2025-12-31"
@@ -2024,7 +2024,7 @@
       {
         "currency": "GBP",
         "units_per_eur": 0.8567923137255,
-        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest complete year; the dataset date falls in 2026. EUR is the base.",
+        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest year whose averages are recorded, so budgets are compared for 2026. EUR is the base.",
         "period": {
           "start": "2025-01-01",
           "end": "2025-12-31"
@@ -2036,7 +2036,7 @@
       {
         "currency": "INR",
         "units_per_eur": 98.5239117647059,
-        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest complete year; the dataset date falls in 2026. EUR is the base.",
+        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest year whose averages are recorded, so budgets are compared for 2026. EUR is the base.",
         "period": {
           "start": "2025-01-01",
           "end": "2025-12-31"
@@ -2048,7 +2048,7 @@
       {
         "currency": "JPY",
         "units_per_eur": 169.0434509803921,
-        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest complete year; the dataset date falls in 2026. EUR is the base.",
+        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest year whose averages are recorded, so budgets are compared for 2026. EUR is the base.",
         "period": {
           "start": "2025-01-01",
           "end": "2025-12-31"
@@ -2060,7 +2060,7 @@
       {
         "currency": "KRW",
         "units_per_eur": 1605.4522745098043,
-        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest complete year; the dataset date falls in 2026. EUR is the base.",
+        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest year whose averages are recorded, so budgets are compared for 2026. EUR is the base.",
         "period": {
           "start": "2025-01-01",
           "end": "2025-12-31"
@@ -2072,7 +2072,7 @@
       {
         "currency": "MYR",
         "units_per_eur": 4.833862745098,
-        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest complete year; the dataset date falls in 2026. EUR is the base.",
+        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest year whose averages are recorded, so budgets are compared for 2026. EUR is the base.",
         "period": {
           "start": "2025-01-01",
           "end": "2025-12-31"
@@ -2084,7 +2084,7 @@
       {
         "currency": "NOK",
         "units_per_eur": 11.7172878431373,
-        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest complete year; the dataset date falls in 2026. EUR is the base.",
+        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest year whose averages are recorded, so budgets are compared for 2026. EUR is the base.",
         "period": {
           "start": "2025-01-01",
           "end": "2025-12-31"
@@ -2096,7 +2096,7 @@
       {
         "currency": "SGD",
         "units_per_eur": 1.4755690196078,
-        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest complete year; the dataset date falls in 2026. EUR is the base.",
+        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest year whose averages are recorded, so budgets are compared for 2026. EUR is the base.",
         "period": {
           "start": "2025-01-01",
           "end": "2025-12-31"
@@ -2108,7 +2108,7 @@
       {
         "currency": "USD",
         "units_per_eur": 1.1299831372549,
-        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest complete year; the dataset date falls in 2026. EUR is the base.",
+        "basis": "ECB euro foreign exchange reference rates, annual average for calendar year 2025 (ECB Data Portal series EXR.A.<currency>.EUR.SP00.A): units of the currency per euro. 2025 is the latest year whose averages are recorded, so budgets are compared for 2026. EUR is the base.",
         "period": {
           "start": "2025-01-01",
           "end": "2025-12-31"

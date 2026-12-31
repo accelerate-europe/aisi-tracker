@@ -77,3 +77,22 @@ def test_real_comparison_is_the_same_on_both_sides_of_the_year():
         assert before.get("funding") == after.get("funding"), before["id"]
         for key in ("comparison_funding", "budget", "budget_not_compared", "funding_records"):
             assert before["display"].get(key) == after["display"].get(key), (before["id"], key)
+
+
+def test_allocation_and_its_citations_follow_the_same_day():
+    """While the comparison is held, a fiscal year that turns in the new year moves neither the amount nor the sources cited for it."""
+    data = json.loads((ROOT / "data/aisi.json").read_text(encoding="utf-8"))
+    year = int(data["dataset"]["exchange_rates"][0]["period"]["end"][:4]) + 1
+    # Today both fiscal years rest on the same sources, so only the year in use keeps its quotations here.
+    ahead = {row["id"] for i in data["institutes"] for f in i.get("funding", []) for row in f.get("annual_profile", []) if row["start"] > f"{year}-12-31"}
+    for excerpt in (e for source in data["sources"] for e in source.get("excerpts", [])):
+        excerpt["supports"] = [path for path in excerpt.get("supports", []) if not any(isinstance(step, dict) and step.get("id") in ahead for step in path)]
+    last, later = (published.publish(copy.deepcopy(data), as_of=day, rereads={}) for day in (f"{year}-12-31", f"{year + 1}-07-15"))
+    pairs = [(before, after) for one, other in zip(last["institutes"], later["institutes"], strict=True)
+             for before, after in zip(one.get("funding", []), other.get("funding", []), strict=True) if before.get("annual_basis_code") == "allocation_current_year"]
+    assert pairs
+    for before, after in pairs:
+        for field in ("annual_amount", "annual_period"):
+            assert before[field] == after[field], before["id"]
+            assert before["citations"][field] == after["citations"][field], before["id"]
+        assert before["citations"]["annual_amount"], before["id"]

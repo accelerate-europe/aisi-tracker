@@ -801,7 +801,7 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
             code = funding.get("annual_basis_code")
             profile = funding.get("annual_profile", [])
             if profile:
-                current = [p for p in profile if p["start"] <= as_of <= p["end"]]
+                current = [p for p in profile if p["start"] <= comparison_date(d) <= p["end"]]
                 if len(current) > 1:
                     errors.append(
                         f"{i['id']}: overlapping current fiscal profile allocations"

@@ -15,7 +15,7 @@ Boundaries: Natural Earth 1:50m admin-0 countries, downloaded once to work/cache
 against the pinned NE_SHA256; a changed upstream file fails until the pin is reviewed and updated.
 The SVG is deterministic: no date metadata and a fixed ID salt.
 Categories are deliberately coarse for a slide: established; planned or proposed; none (exploring counts as none).
-Countries outside the 32 tracked European states are drawn faint as context.
+Countries outside the 32 states of europe_scope are drawn faint as context.
 """
 
 import hashlib

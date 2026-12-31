@@ -1652,7 +1652,7 @@ def derive_display(published_data):
                         cited(f"{path}/funding/{index}/annual_profile/{pn}/amount")
                         for pn, allocation in enumerate(row.get("annual_profile", []))
                         if allocation["start"]
-                        <= data["dataset"]["as_of"]
+                        <= comparison_date(data)
                         <= allocation["end"]
                     ),
                 )
@@ -1674,7 +1674,7 @@ def derive_display(published_data):
                         cited(f"{path}/funding/{fn}/annual_profile/{pn}/{key}")
                         for pn, allocation in enumerate(funding["annual_profile"])
                         if allocation["start"]
-                        <= data["dataset"]["as_of"]
+                        <= comparison_date(data)
                         <= allocation["end"]
                         for key in ("start", "end")
                     )
