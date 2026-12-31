@@ -7,7 +7,7 @@ import re
 if __package__:
     from .method_copy import check_method_copy
     from .references import materialise_references
-    from .published import IMPLIES, announcement, credit_date, first_designation, prepared_facts, status_basis
+    from .published import IMPLIES, announcement, comparison_date, credit_date, first_designation, prepared_facts, status_basis
     from .reader_text import check_reader_text, lint_errors, lint_report, lint_warnings  # type: ignore[import-not-found]
     from .row_checks import check_lines, check_rows, check_websites, required_row_pointers, search_log_rows
     from .flag_checks import check_flags, required_flag_pointers
@@ -16,7 +16,7 @@ if __package__:
 else:
     from method_copy import check_method_copy
     from references import materialise_references
-    from published import IMPLIES, announcement, credit_date, first_designation, prepared_facts, status_basis
+    from published import IMPLIES, announcement, comparison_date, credit_date, first_designation, prepared_facts, status_basis
     from reader_text import check_reader_text, lint_errors, lint_report, lint_warnings  # type: ignore[import-not-found, no-redef]
     from row_checks import check_lines, check_rows, check_websites, required_row_pointers, search_log_rows  # type: ignore[import-not-found, no-redef]
     from flag_checks import check_flags, required_flag_pointers  # type: ignore[import-not-found, no-redef]
@@ -829,9 +829,9 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
                     )
             elif code == "allocation_current_year":
                 period = funding.get("annual_period", {})
-                if not period.get("start", "9999") <= as_of <= period.get("end", ""):
+                if not period.get("start", "9999") <= comparison_date(d) <= period.get("end", ""):
                     errors.append(
-                        f"{i['id']}: annual allocation must cover dataset.as_of"
+                        f"{i['id']}: annual allocation must cover the reference date {comparison_date(d)} (rule annual-funding)"
                     )
         for person in i.get("people", []):
             if not person.get("title_status"):

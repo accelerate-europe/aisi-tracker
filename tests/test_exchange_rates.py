@@ -16,6 +16,7 @@ from conftest import ROOT
 from scripts import build
 from scripts.published import materialise_facts
 from scripts.method_checks import check_method_rules
+from scripts.versioning import dated_data, effective_date
 
 
 def test_missing_conversion_rate_names_currency_and_preserves_zero():
@@ -86,8 +87,14 @@ def test_invalid_amounts_rejected(value):
         build.significant(Decimal(value), 3)
 
 
-def test_current_rate_contract():
+def real_data():
+    """The authored dataset at its effective date, as the build checks it: a development version may hold newer rates than its last release date allows."""
     data = json.loads((ROOT / "data/aisi.json").read_text())
+    return dated_data(data, effective_date(data, json.loads((ROOT / "data/rereads.json").read_text())))
+
+
+def test_current_rate_contract():
+    data = real_data()
     assert build.check_exchange_rates(data) == []
 
 
@@ -166,7 +173,7 @@ def test_valid_but_mixed_periods_fail(dataset):
     }
     assert build.check_exchange_rates(dataset) == [
         "exchange_rates: all entries must use one period, basis and source set",
-        "exchange_rates: period must be calendar 2025, the latest complete year before as_of",
+        "exchange_rates: period must be calendar 2025, the latest complete year before as_of, or 2024 until the ECB has published the averages for 2025",
     ]
 
 
@@ -226,7 +233,7 @@ def test_method_reworded_without_the_year_still_fails(dataset):
 
 
 def test_real_method_states_the_rate_year():
-    data = json.loads((ROOT / "data/aisi.json").read_text())
+    data = real_data()
     year = data["dataset"]["exchange_rates"][0]["period"]["start"][:4]
     assert any(f"annual-average rates for {year}" in t["text"] for t in data["dataset"]["method"])
     assert build.check_exchange_rates(data) == []

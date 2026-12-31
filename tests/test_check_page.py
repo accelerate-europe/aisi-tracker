@@ -602,7 +602,7 @@ def test_funding_charts_rank_their_own_figure_with_state_and_institute_ties(monk
 @pytest.fixture
 def funding_rows_case():
     data = {
-        "dataset": {"as_of": "2026-11-19"},
+        "dataset": {"as_of": "2026-11-19", "exchange_rates": [{"currency": "USD", "period": {"start": "2025-01-01", "end": "2025-12-31"}}]},
         "jurisdictions": [{"id": "XX", "name": "Example", "status": "established"}, {"id": "YY", "name": "Another", "status": "established"}, {"id": "ZZ", "name": "Pending", "status": "proposed"}],
         "institutes": [
             {"id": "xx", "jurisdiction_id": "XX", "staff": [{"total": 140, "total_qualifier": "at_least", "as_of": "2026-10"}], "display": {"staff_records": {}}},
@@ -634,6 +634,14 @@ def funding_rows_case():
 def test_funding_rows_cover_established_institutes_and_keep_dated_staff(funding_rows_case):
     soup, data = funding_rows_case
     assert check_page.check_funding_outside(str(soup), data) == []
+
+
+def test_funding_heading_year_follows_the_exchange_rates(funding_rows_case):
+    soup, data = funding_rows_case
+    data["dataset"]["as_of"] = "2027-01-04"
+    assert check_page.check_funding_outside(str(soup), data) == []
+    data["dataset"]["exchange_rates"][0]["period"] = {"start": "2026-01-01", "end": "2026-12-31"}
+    assert "funding chart heading must name the reference year 2027" in check_page.check_funding_outside(str(soup), data)
 
 
 @pytest.mark.parametrize("commitment", ["adopted", "announced"])
