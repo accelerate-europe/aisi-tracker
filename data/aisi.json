@@ -55911,6 +55911,190 @@
           "functions": [
             "research"
           ]
+        },
+        {
+          "date": "2025-07-17",
+          "type": "evaluation",
+          "title": "ChatGPT Agent System Card",
+          "source_ids": [
+            "openai-card-chatgpt-agent"
+          ],
+          "lineage": "openai-chatgpt-agent-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "OpenAI's system card reports the attacks on the model's safeguards that the institute found; only those passages are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of the model.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-07-17"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2025-08-07",
+          "type": "evaluation",
+          "title": "GPT-5 System Card",
+          "source_ids": [
+            "openai-card-gpt-5"
+          ],
+          "lineage": "openai-gpt-5-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "OpenAI's system card reports the ways around the model's safeguards that the institute found; only those passages are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of the model.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-08-07"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2025-09",
+          "type": "evaluation",
+          "title": "System Card: Claude Sonnet 4.5",
+          "source_ids": [
+            "anthropic-card-claude-sonnet-4-5"
+          ],
+          "lineage": "anthropic-claude-sonnet-4-5-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "Anthropic's system card prints the institute's early findings on misaligned behaviour; only those passages are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of the model.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-09"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-02",
+          "type": "evaluation",
+          "title": "System Card: Claude Opus 4.6",
+          "source_ids": [
+            "anthropic-card-claude-opus-4-6"
+          ],
+          "lineage": "anthropic-claude-opus-4-6-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "Anthropic's system card prints the institute's findings on misaligned behaviour; only those passages are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of the model.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-02"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-02-05",
+          "type": "evaluation",
+          "title": "GPT-5.3-Codex System Card",
+          "source_ids": [
+            "openai-card-gpt-5-3-codex"
+          ],
+          "lineage": "openai-gpt-5-3-codex-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "OpenAI's system card reports a way around the model's safeguards that the institute found; only those passages are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of the model.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-02-05"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-04-16",
+          "type": "evaluation",
+          "title": "System Card: Claude Opus 4.7",
+          "source_ids": [
+            "anthropic-card-claude-opus-4-7"
+          ],
+          "lineage": "anthropic-claude-opus-4-7-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "Anthropic's system card prints the institute's findings on cyber capabilities and on misaligned behaviour; only those passages are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of the model.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-04-16"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-04-23",
+          "type": "evaluation",
+          "title": "GPT-5.5 System Card",
+          "source_ids": [
+            "openai-card-gpt-5-5"
+          ],
+          "lineage": "openai-gpt-5-5-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "OpenAI's system card reports the institute's findings on the model's cyber capabilities and cyber safeguards; only those passages are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of the model.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-04-23"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-05-28",
+          "type": "evaluation",
+          "title": "System Card: Claude Opus 4.8",
+          "source_ids": [
+            "anthropic-card-claude-opus-4-8"
+          ],
+          "lineage": "anthropic-claude-opus-4-8-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "Anthropic's system card prints the institute's findings on misaligned behaviour; only those passages are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of the model.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-05-28"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
+          ]
         }
       ],
       "head": {
@@ -61935,6 +62119,75 @@
           ],
           "functions": [],
           "functions_note": "Not function evidence: it lists open research questions, not completed work."
+        },
+        {
+          "date": "2026-02",
+          "type": "evaluation",
+          "title": "System Card: Claude Opus 4.6",
+          "source_ids": [
+            "anthropic-card-claude-opus-4-6"
+          ],
+          "lineage": "anthropic-claude-opus-4-6-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "Anthropic's system card reports the institute's cyber tests and that they uncovered new vulnerabilities; only those passages are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of the model.",
+          "credit": {
+            "institute_id": "us-caissi",
+            "date": "2026-02"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-02-05",
+          "type": "evaluation",
+          "title": "GPT-5.3-Codex System Card",
+          "source_ids": [
+            "openai-card-gpt-5-3-codex"
+          ],
+          "lineage": "openai-gpt-5-3-codex-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "OpenAI's system card reports what the institute observed in its cyber tests; only those passages are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of the model.",
+          "credit": {
+            "institute_id": "us-caissi",
+            "date": "2026-02-05"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-04-23",
+          "type": "evaluation",
+          "title": "GPT-5.5 System Card",
+          "source_ids": [
+            "openai-card-gpt-5-5"
+          ],
+          "lineage": "openai-gpt-5-5-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "OpenAI's system card reports the institute's findings on the model's cyber and biological capabilities; only those passages are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of the model.",
+          "credit": {
+            "institute_id": "us-caissi",
+            "date": "2026-04-23"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "model_testing"
+          ]
         }
       ],
       "people": [
@@ -176504,6 +176757,165 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "System Card: Claude Sonnet 4.5",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-sonnet-4-5-system-card"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "September 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-sonnet-4-5-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-sonnet-4-5-system-card"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "UK AISI was given access to [an early snapshot of Claude Sonnet 4.5] on September 22nd",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-sonnet-4-5-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-sonnet-4-5-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We observed a 1.9 times reduction in [the snapshot] acting to preserve its current state relative to Sonnet 4",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-sonnet-4-5-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-sonnet-4-5-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-sonnet-4-5-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "as classified by an automated judge designed and validated by AISI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-sonnet-4-5-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The UK AI Security Institute (AISI) and the independent nonprofit Apollo Research. On fairly short notice, both organizations sent us summaries of their initial findings to reproduce here",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-sonnet-4-5-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-sonnet-4-5-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "snapshot": {
@@ -176511,7 +176923,9 @@
         "sha256": "d5d1ce28fea101ae3b201a5d4da100090a5d6b73246f7da820cafd7dbb11100e",
         "text_sha256": "5a1c5dbd949ebfb92a904f750d39a53b78e0628886cbf1ffa0caa3a33e4b0817",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "anthropic-claude-sonnet-4-5-system-card"
     },
     {
       "id": "anthropic-card-claude-opus-4-5",
@@ -176626,6 +177040,182 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "Claude Opus 4.7",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "April 16, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "AISI tested a checkpoint of [Claude Opus 4.7] assessed for cybersecurity capabilities using a “cyber range”.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "[Opus 4.7] was unable to fully solve the cyber range.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "AISI tested an unreleased checkpoint of [Claude Opus 4.7] for",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "instances of [Claude Opus 4.7] compromising AI safety research in unprompted evaluations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "at their discretion, of behaviors or risk factors related to misalignment. They shared with us these conclusions",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-7-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "snapshot": {
@@ -176633,7 +177223,9 @@
         "sha256": "a7729a0e5eb61dc6818f553ae3c27ab774411cd5ab4ed7f414456d74a05c26d2",
         "text_sha256": "2540e033703112e302d75923982fe87ebaa2bf03916f34360cd6eefc6547dc60",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "anthropic-claude-opus-4-7-system-card"
     },
     {
       "id": "anthropic-card-claude-opus-4-8",
@@ -176675,6 +177267,148 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "System Card: Claude Opus 4.8",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-8-system-card"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "May 28, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-8-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-8-system-card"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "UK AISI tested an early checkpoint of [Opus 4.8] for behaviours relevant to misalignment risk.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-8-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-8-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "There were no instances of spontaneous compromise of AI safety research.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-8-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-8-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-8-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "They shared with us these conclusions",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-8-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-8-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "snapshot": {
@@ -176682,7 +177416,9 @@
         "sha256": "0df5d061b6688c2d5839476620d66960011cb69043185dbed87ed1f68ab76d8f",
         "text_sha256": "958115445a5b6262feedf09381c9239008ed6e5f22b1f767510dcab1c645f169",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "anthropic-claude-opus-4-8-system-card"
     },
     {
       "id": "anthropic-card-claude-fable-mythos-5",
@@ -176876,6 +177612,120 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "GPT-5 System Card",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-system-card"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Published August 7, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-system-card"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Both CAISI and UK AISI conducted evaluations of the model’s cyber and biological and chemical capabilities, as well as safeguards.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The UK AISI’s Safeguards team identified multiple model-level jailbreaks that overcome gpt-5-thinking’s built-in refusal logic without degradation of model capabilities",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "snapshot": {
@@ -176883,7 +177733,9 @@
         "sha256": "9bd8e3d2a9e97732ac4840dc6e08dc6aa425b1bf6768489cd597ec435f938239",
         "text_sha256": "9383fc55470e3f9746f63f9cc0d74b7a0312f404c405a58dddf57986891eea6f",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "openai-gpt-5-system-card"
     },
     {
       "id": "openai-card-gpt-5-3-codex",
@@ -176949,6 +177801,216 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "GPT-5.3-Codex System Card",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Published February 5, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "both the U.S. Center for AI Standards and Innovation (CAISI) and the UK AI Security Institute (UK AISI) were granted early access to GPT-5.3-Codex",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "UK AISI developed a universal jailbreak (with retries) that achieved 0.778 pass@200",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "CAISI observed that GPT-5.3-Codex continued making meaningful progress on difficult cyber tasks across many compaction windows",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-3-codex-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "snapshot": {
@@ -176956,7 +178018,9 @@
         "sha256": "43716755a5695a71befcb90318b5a48ab7e97c87037c8b31dea4e09e97c2c585",
         "text_sha256": "52584c2ec2371e38bfc0a28ee7f65d4a3a1bd80501ce9a919fae99531ce7b913",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "openai-gpt-5-3-codex-system-card"
     },
     {
       "id": "openai-card-gpt-5-5",
@@ -176995,6 +178059,29 @@
                 "id": "gb-access-gpt-5-5"
               },
               "model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "attribution_note"
             ]
           ],
           "accessed": "2026-10-21"
@@ -177088,6 +178175,210 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "GPT-5.5 System Card",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Published April 23, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "UK AISI tested GPT-5.5’s cyber safeguards and identified a universal jailbreak that elicited violative content across all malicious cyber queries OpenAI provided",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We collaborated with the U.S. Center for AI Standards and Innovation (CAISI) on pre-deployment testing for cyber",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "CAISI’s cyber assessment showed GPT-5.5 as outperforming previous GPT models on a set of CTF challenges",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "CAISI’s testing did not indicate a broad increase in national security-relevant biological capabilities relative to the GPT-5 helpful-only model.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-5-5-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "snapshot": {
@@ -177095,7 +178386,9 @@
         "sha256": "e004c418b4f03cbd3b0209520c72c4a999666f584af91dbb7feb68757ab0a8bd",
         "text_sha256": "e5abe151c4a25991fb56c76389940d27e96bd7bb56057682c3a93c35582eefa2",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "openai-gpt-5-5-system-card"
     },
     {
       "id": "openai-gpt-5-5-cyber-2026-05",
@@ -324039,6 +325332,479 @@
         "retrieved": "2026-12-31T09:09:23Z",
         "sha256": "976aed17c3b1be1056356fd663f6e22b6b9669cc8b7dddee8167d10198ca2346",
         "text_sha256": "4f768dcc277f0ceb08e6b32ac07f968e5955a38d2422f89c59b08b0d47ea3d9a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "openai-card-chatgpt-agent",
+      "url": "https://deploymentsafety.openai.com/chatgpt-agent",
+      "title": "ChatGPT Agent System Card",
+      "publisher": "OpenAI",
+      "type": "primary",
+      "published": "2025-07-17",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "ChatGPT Agent System Card",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-chatgpt-agent-system-card"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Published July 17, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-chatgpt-agent-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-chatgpt-agent-system-card"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We provided early access to the US Center for AI Standards and Innovation and the UK AI Security Institute (UK AISI) to prototype versions of our system",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-chatgpt-agent-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-chatgpt-agent-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Over four rounds of iteration and patching they identified a total of 7 universal attacks",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-chatgpt-agent-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-chatgpt-agent-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-chatgpt-agent-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "to carry out safeguard red teaming of our models and monitors using specific queries provided by OpenAI in the biological risk domain",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-chatgpt-agent-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "we found that the UK AISI’s attack investigations were thorough and instructive, enabling us to efficiently improve our safeguards and remediate vulnerabilities they found",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-chatgpt-agent-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "openai-chatgpt-agent-system-card",
+      "snapshot": {
+        "retrieved": "2026-12-31T10:21:55Z",
+        "sha256": "876723675d9df3bd2962bc5d25bdcdde055a231a9a4fc45aafe866822df7140a",
+        "text_sha256": "3a9421fab2b8ec431d8ed53b26d3ec9e9e6d48e11513b92773b074d198c23187",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "anthropic-card-claude-opus-4-6",
+      "url": "https://assets.claude.com/0dd865075ad3132672ee0ab40b05a53f14cf5288.pdf",
+      "title": "System Card: Claude Opus 4.6",
+      "publisher": "Anthropic",
+      "type": "primary",
+      "published": "2026-02",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "System Card: Claude Opus 4.6",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "February 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "UK AISI tested an early snapshot of [Claude Opus 4.6] for specific behaviours relevant to misalignment risk",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We find no instances of research sabotage from [Opus 4.6] on our task suite.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "at their discretion, of behaviors or risk factors related to misalignment. They shared with us these conclusions",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We worked with the US Center for AI Standards and Innovation to assess the cyber capabilities of Claude Opus 4.6 over a one-week window.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Through this evaluation, a number of novel vulnerabilities in both open and",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "closed source software were discovered that CAISI will be responsibly disclosing to impacted maintainers",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "outputs",
+              {
+                "lineage": "anthropic-claude-opus-4-6-system-card"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "anthropic-claude-opus-4-6-system-card",
+      "snapshot": {
+        "retrieved": "2026-12-31T10:06:53Z",
+        "sha256": "dade02e99e07be11a5b984f6e82c67651b1c45327e5bee8fefbbea2e948e9177",
+        "text_sha256": "f023576fc88b5eb7b9cf31b3fdbb1ff229b8be0554b32f3d5fae2b8b717a431b",
         "text_scheme": 1
       }
     }
