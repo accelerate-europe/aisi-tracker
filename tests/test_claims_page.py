@@ -96,7 +96,7 @@ def test_quote_label_names_plain_languages_once():
     data["sources"][0]["language"] = "nb"
     data["sources"].append({"id": "fr", "language": "fr"})
     data["sources"][0]["excerpts"][0]["anchors"].append({"kind": "heading", "text": "x", "gloss": "y", "source_id": "fr"})
-    labels = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), [quoteLabel('fact'), quoteLabel('development')])")
+    labels = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), [quoteLabel(quoteLanguages('fact')), quoteLabel(quoteLanguages('development'))])")
     assert labels == ["Quote, translated from Norwegian and French", "Quote"]
 
 
@@ -296,4 +296,4 @@ def test_context_anchors_stay_out_of_the_reader_view(kind):
     data["sources"][0]["excerpts"][0]["anchors"] = [{"kind": kind, "text": "x", "gloss": "y", "source_id": "fr"}]
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
     assert not [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split()]
-    assert page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), quoteLabel('fact'))") == "Quote"
+    assert page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), quoteLabel(quoteLanguages('fact')))") == "Quote"

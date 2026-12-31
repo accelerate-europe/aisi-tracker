@@ -369,7 +369,7 @@ TRANSLATED = "a state whose bodies have a translated quotation"
 CHOSEN = {FOLDED: "#bodies details.more > ul", TRANSLATED: "#bodies .claim .quote-original"}
 BODY_FAULTS = [
     ("KZ", "closest body gone", drops("#why .body-group.closest"), "bodies stand in"),
-    ("KZ", "closest body elsewhere", closest_moved, "does not stand in No institute"),
+    ("KZ", "closest body elsewhere", closest_moved, "does not stand in What we found"),
     ("LU", "groups in another order", groups_swapped, "bodies stand in"),
     ("IT", "sections in another order", sections_swapped, "the sections stand in"),
     ("KZ", "another reason", rewords(".closest-reason"), "reason does not say"),
@@ -395,7 +395,7 @@ BODY_FAULTS = [
     ("CY", "a claim without sources", drops("#bodies .claim-text .cites"), "citations"),
     ("CY", "a claim without its quote", drops("#bodies .claim details.quote"), "missing or mismatched quote disclosure"),
     ("KZ", "no warning on an expired claim", drops("#why .claim > .reread"), "expired role lacks its re-read warning"),
-    ("AT", "another check note", rewords("#how > p:last-of-type"), "not the record's notes"),
+    ("AT", "another check note", rewords("#how > p:not(.gl, .how-dates)"), "not the record's notes"),
     ("KR", "another check date", rewords("#how > p"), "How we checked: the check line must open"),
     ("ZM", "a check note without sources", drops("#how .cites"), "not the sources of its notes"),
     ("GR", "the development's quotation gone", drops("#why details.quote"), "not of its developments"),

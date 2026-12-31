@@ -112,7 +112,7 @@ STATE_STYLE = """
 @media (width <= 640px) {
   .work-row { grid-template-columns: minmax(0, 1fr); }
   .who-table, .who-table :is(tbody, tr, th, td) { display: block; width: auto; } .who-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .who-table :is(tbody th, tbody td) { border: 0; padding: 0; } .who-table tbody tr:not(.who-lane) { border-top: var(--rule) solid var(--line); padding: var(--sp-3) 0; } .who-table .who-lane { padding: var(--step-c) 0 0; } .who-table tbody:first-of-type > .who-lane { padding-top: 0; } .who-table .who-lane.who-lane th, .who-table .who-lane + tr > :is(th, td) { padding: 0; } .who-table .who-lane + tr:not(.who-lane) { border-top: 0; padding-top: var(--step-a); } .who-table .who-lane td { display: none; }
+  .who-table :is(tbody th, tbody td) { border: 0; padding: 0; } .who-table tbody tr:not(.who-lane) { border-top: var(--rule) solid var(--line); padding: var(--sp-3) 0; } .who-table .who-lane { padding: var(--step-c) 0 0; } .who-table tbody:first-of-type > .who-lane { padding-top: 0; } .who-table .who-lane.who-lane th, .who-table .who-lane + tr > :is(th, td:not(.who-institute)) { padding: 0; } .who-table .who-lane + tr:not(.who-lane) { border-top: 0; padding-top: var(--step-a); } .who-table .who-lane td { display: none; }
   .who-table tbody th[scope="row"] { font-weight: var(--weight-emphasis); }
   .who-table td[data-label] { margin-top: var(--sp-2); padding-inline: 0; } .who-table td.who-institute { padding: var(--sp-2); } .setup-table td, .who-table .who-peer { width: auto; }
   .who-table td[data-label]::before { content: attr(data-label); display: block; font: var(--type-meta); color: var(--muted); }
