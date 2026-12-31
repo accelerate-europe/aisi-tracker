@@ -1865,13 +1865,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var lines = [].slice.call(cell.querySelectorAll(".who-name")), used = 0, shown = 0;
       if (!lines.length) { out.appendChild(cell.querySelector(".who-status").cloneNode(true)); return; }
       lines.some(function (line, n) {
-        var law = line.closest(".who-pending"), name = law && eu ? line.dataset.first : printedText(line, ".who-word, .who-tag"), item = el("span", "print-body"), mark = line.querySelector(".fn-mark");
+        var law = line.closest(".who-pending"), name = law && eu ? line.dataset.first : printedText(line, ".who-word, .who-tag, .who-reach"), item = el("span", "print-body"), mark = line.querySelector(".fn-mark");
         var short = /\(([^()]{2,16})\)$/.exec(name); // a name too long for the line: in full once, then by its abbreviation
         var full = name; if (short && name.length > room && met[full]) name = short[1];
-        if (n && (n > 2 || used + name.length > room)) return true;
+        if (n && (n > 2 || used + name.length + (line.dataset.reach || "").length > room)) return true;
         met[full] = true;
         if (mark) item.appendChild(mark.cloneNode(true)); if (law) item.appendChild(el("span", "who-word", printedText(law.querySelector(".who-status")) + ": "));
-        item.appendChild(document.createTextNode(name)); out.appendChild(item); out.appendChild(document.createTextNode(" ")); used += name.length + 4; shown += 1; return false;
+        item.appendChild(document.createTextNode(name)); out.appendChild(item); if (line.dataset.reach) out.appendChild(el("span", "who-word", " " + line.dataset.reach)); out.appendChild(document.createTextNode(" ")); used += name.length + 4; shown += 1; return false;
       });
       var more = lines.reduce(function (sum, line, n) { return n < shown ? sum + (eu ? Number(line.dataset.bodies || 1) - 1 : 0) : sum + Number(line.dataset.bodies || 1); }, 0); // a draft law names several bodies in one line; beside the EU's bodies only its first has room
       if (more) { cut = true; out.appendChild(el("span", "who-word", "and " + more + " more")); }
@@ -1898,7 +1898,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // A statement's key: whose it is where the page says so (a body, a partner, a date, a row's label), else its first words.
   function printedKey(cites) {
     var at = function (sel) { return cites.closest(sel); }, box = at(".who-body");
-    if (box && box.querySelector(".who-name")) return [].map.call(box.querySelectorAll(".who-name"), function (n) { return printedText(n, ".who-word, .who-tag"); }).join(", ");
+    if (box && box.querySelector(".who-name")) return [].map.call(box.querySelectorAll(".who-name"), function (n) { return printedText(n, ".who-word, .who-tag, .who-reach"); }).join(", ");
     if ((box = at(".who-eu, .who-institute"))) return box.dataset.label;
     if ((box = at(".who-checked"))) return printedText(box.querySelector("summary"));
     if ((box = at(".authority-head"))) return printedText(box);
@@ -2868,7 +2868,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     return index;
   }
-  var CLAIM_INDEX = {}, SOURCE_INDEX = {}, LEAD_INS = {}, ENTRY_DAYS = {};
+  var CLAIM_INDEX = {}, REACH = {}, SOURCE_INDEX = {}, LEAD_INS = {}, ENTRY_DAYS = {};
   // A function entry's quote names its source beneath it (owner, 17 Dec 2026, answers 70 to 73): the title in English and the
   // publisher; the date only for a quote from another source than the entry's own, whose date the entry's line already gives.
   function quoteSourceLine(s, dated) {
@@ -4043,7 +4043,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var m = d.dataset;
     useRates(m.exchange_rates); STATUS_DEFS = m.status_definitions || {}; PAGES_LISTED = !!d.state_pages_listed; usePublisherTerms(m.glossary, d.sources.map(function (s) { return s.publisher; }), d.jurisdictions.reduce(function (names, j) { names[j.id] = j.name; return names; }, {}));
     var S = {}, SOURCE_BY_URL = {}; d.sources.forEach(function (s) { S[s.id] = s; SOURCE_BY_URL[s.url] = s; });
-    SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d); LEAD_INS = d.dataset.display.lead_ins; ENTRY_DAYS = d.dataset.display.entry_dates;
+    SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d); REACH = d.dataset.vocabularies.body_reach || {}; LEAD_INS = d.dataset.display.lead_ins; ENTRY_DAYS = d.dataset.display.entry_dates;
     var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
     var J = {}; d.jurisdictions.forEach(function (j) { J[j.id] = j; });
     nameInstitutes(d.dataset.display.institute_names); nameAisiPlaces(d.jurisdictions); nameWholes(d, d.dataset.glossary);
@@ -4160,6 +4160,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     line.appendChild(name); if (tag) line.appendChild(el("span", "who-tag", tag));
     line.appendChild(el("span", "who-word", EU_ROLE[status])); return line;
   }
+  // A body that has the function only for a limited circle (reach) says so wherever its note is not shown; the first printed sheet reads it from the line.
+  function whoReach(line, b, noteShown) {
+    if (!b.reach) return line;
+    line.dataset.reach = REACH[b.reach].label; if (!noteShown) { line.appendChild(document.createTextNode(" ")); line.appendChild(el("span", "who-reach", REACH[b.reach].label)); }
+    return line;
+  }
   function whoSaid(text, cites) { var said = el("div", "who-said running-text fn-entry"); said.appendChild(el("span", "claim-text", prose(text))).appendChild(cites); return said; }
   // The bodies of a cell. Neighbours with one sentence and one status are a list of names with the sentence once.
   function whoBodies(j, inst, bodies, cite) {
@@ -4168,7 +4174,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     bodies.forEach(function (b) {
       var status = b.basis, claim = b.claim_id && CLAIM_INDEX[b.claim_id].claim, told = b.note || claim && claim.text || "", ids = b.note ? fieldCitations(b, ["note"]) : claim ? claimCitations(claim) : [], key = [status, !b.note && b.claim_id || "", told, ids.join(" ")].join("|"); // the body's own sentence, else its claim's
       if (!last || !told || last.key !== key) { last = { key: key, node: el("div", "who-body"), said: null }; box.appendChild(last.node); }
-      var line = whoLine(b.id, status, bodyLink(fullName(b), b.website), b.member_id && members[b.member_id] && (inst.short_name || inst.name_en || inst.name) + " member");
+      var line = whoReach(whoLine(b.id, status, bodyLink(fullName(b), b.website), b.member_id && members[b.member_id] && (inst.short_name || inst.name_en || inst.name) + " member"), b, true);
       if (!told) line.appendChild(cite(fieldCitations(b, ["name"])));
       last.node.insertBefore(line, last.said);
       if (told && !last.said) {
@@ -4203,7 +4209,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // bodies from the EU's list, by name and role. What they do and the sources stand once, in the same row on the EU's page, which the link opens.
   function whoEu(eu, office, row, cell, cite) {
     var box = el("div"), id = fnCoded(row.value) && shownClaim(row), note = (office.function_notes || []).filter(function (n) { return n.code === row.code; })[0], bodies = cell && cell.bodies || [], sector = cell && cell.sector_bodies || [];
-    function list(all) { var names = el("div", "who-bodies"); all.forEach(function (b) { names.appendChild(whoLine(b.id, b.basis, bodyLink(fullName(b), b.website))); }); return names; }
+    function list(all) { var names = el("div", "who-bodies"); all.forEach(function (b) { names.appendChild(whoReach(whoLine(b.id, b.basis, bodyLink(fullName(b), b.website)), b)); }); return names; }
     if (id) {
       var own = box.appendChild(el("div", "who-body")), page = el("a", null, fullName({ name: office.name, name_en: office.name_en, short: office.short_name })), claim = CLAIM_INDEX[id].claim;
       page.href = eu.page_path; own.appendChild(whoLine(office.id, row.value, page)); own.appendChild(whoSaid(claim.text, cite(claimCitations(claim))));
@@ -4242,7 +4248,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var roles = office && fnRows(office, cols.codes), euCells = office && coverageCells(eu) || {}, own = inst && fnRows(inst, cols.codes), peers = whoPeers(R, cols.codes, examples), name = inst && (inst.short_name || inst.name_en || inst.name);
     var kind = j.id === "EU" ? "EU" : "national"; // the EU's own bodies are not national ones
     var heads = (inst ? [{ key: "institute", label: name }] : []).concat([{ key: "other", label: inst ? "Other " + kind + " bodies" : "In " + inState(j.name) }], office ? [{ key: "eu", label: WHO.eu, link: eu.page_path }] : [], [{ key: "peer", label: WHO.peer }]);
-    function elsewhere(code) { return !fnCoded(own[code].value) && (cells[code].bodies.length || roles && (fnCoded(roles[code].value) || euCells[code] && euCells[code].bodies.length)); } // the institute has nothing, another column does
+    function elsewhere(code) { return !fnCoded(own[code].value) && (cells[code].bodies.length || roles && (fnCoded(roles[code].value) || euCells[code] && euCells[code].bodies.some(function (b) { return !b.reach; }))); } // the institute has nothing, another column does; a body for the EU's institutions alone does not stand in for it
     var out = [], named = (inst ? [name, "other " + kind + " bodies"] : ["national bodies"]).concat(office ? ["EU bodies"] : []), sub = andJoin(named);
     out.push(el("p", "who-sub", sub.charAt(0).toUpperCase() + sub.slice(1)));
     var opening = (j.eu_member ? eu : j).national_framework || []; opening = opening.filter(function (line) { return line.opening; });

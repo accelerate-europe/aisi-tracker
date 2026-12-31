@@ -102,6 +102,8 @@ CHECKS = {
     "two sentences in a body's note": (lambda d: cells(d)[1]["bodies"][1].update(note="It advises. It also plans."), "'Synthetic Council' note is one sentence"),
     "a note opening on a verb": (lambda d: cells(d)[1].update(note="Is to advise the government."), "note opens with ['Is'], not with its subject"),
     "a body's note opening on a verb": (lambda d: cells(d)[1]["bodies"][1].update(note="Advises the government."), "'Synthetic Council' note opens with ['Advises']"),
+    "an unknown reach": (lambda d: cells(d)[1]["bodies"][1].update(reach="moon"), "'Synthetic Council' has the reach 'moon', which needs a code"),
+    "a reach that no note says": (lambda d: (d["dataset"]["vocabularies"].update(body_reach={"moon": {"label": "for the moon only", "definition": "Synthetic."}}), cells(d)[1]["bodies"][0].update(reach="moon")), "and a note that says it"),
     "bodies without sources": (lambda d: cells(d)[1].update(source_ids=[]), "a cell that names a body or has a note cites its sources"),
 }
 

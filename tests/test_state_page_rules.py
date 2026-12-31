@@ -1,5 +1,7 @@
 """State page rules: the table of who does what and the institute's functions follow the record, evidence stays findable, no text repeats."""
 
+import json
+
 import pytest
 from bs4 import BeautifulSoup
 
@@ -162,6 +164,17 @@ def test_a_body_left_out_under_a_pending_law_stands_among_the_authorities():
     lacking = {**WHO_RECORD, "related_bodies": WHO_RECORD["related_bodies"][:4]}  # without Audit, the fifth body named
     faults = who_table_faults(BeautifulSoup(WHO_PAGE, "html.parser"), lacking, WHO_INSTITUTE, WHO_OFFICE, WHO_VOCAB, WHO_EU)
     assert faults == ["enforcement: under the pending law ['Audit'] are left out, but AI Act authorities does not list them"]
+
+
+def test_a_body_for_the_eu_institutions_alone_says_so_at_eu_level():
+    from scripts.check_page import who_table_faults
+    eu = json.loads(json.dumps(WHO_EU))
+    eu["function_coverage"]["cells"][0]["bodies"][0]["reach"] = "eu_institutions"
+    bare = '<a href="https://rc.example/">Research Council (RC)</a> <span class="who-word">Active</span>'
+    reaches = {"eu_institutions": {"label": "for EU institutions only"}}
+    said, silent = (who_table_faults(BeautifulSoup(page, "html.parser"), WHO_RECORD, WHO_INSTITUTE, WHO_OFFICE, WHO_VOCAB, eu, reaches)
+                    for page in (WHO_PAGE.replace(bare, bare + ' <span class="who-reach">for EU institutions only</span>'), WHO_PAGE))
+    assert said == [] and len(silent) == 1 and "in full with Active for EU institutions only" in silent[0], (said, silent)
 
 
 def test_a_note_stands_in_its_own_row():

@@ -85,7 +85,7 @@ STATE_STYLE = """
 .who-table p { margin: 0; }
 .who-name .fn-mark, .who-status .fn-mark { margin-inline-end: var(--sp-1); }
 .who-name, .who-status .who-word { font-weight: var(--weight-emphasis); }
-.who-name .who-word { font: var(--type-meta); color: var(--muted); margin-inline-start: var(--sp-2); white-space: nowrap; }
+.who-name .who-word { font: var(--type-meta); color: var(--muted); margin-inline-start: var(--sp-2); white-space: nowrap; } .who-reach { font: var(--type-meta); color: var(--muted); }
 .who-tag { font: var(--type-meta); border: var(--rule) solid var(--line); padding: 0 var(--sp-1); margin-inline-start: var(--sp-2); display: inline-block; max-width: calc(100% - var(--sp-2)); } .who-tag .nobr-run { white-space: normal; } /* one box that wraps inside where its column is narrower */
 .who-none, .who-none .who-word { color: var(--muted); font-weight: 400; }
 .who-said { font: var(--type-meta); color: var(--muted); } .who-said a { color: var(--ink); }

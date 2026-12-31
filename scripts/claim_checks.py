@@ -117,6 +117,8 @@ def check_coverage(record: dict, vocabularies: dict, institutes: dict[str, dict]
         if any(body_names(one) & body_names(other) or "body_id" in one and one["body_id"] == other.get("body_id") for one, other in itertools.combinations(named, 2)):
             errors.append(f"{at}: a body is named twice")
         for body in named:
+            if "reach" in body and (body["reach"] not in vocabularies.get("body_reach", {}) or "note" not in body):
+                errors.append(f"{at}: {body['name']!r} has the reach {body['reach']!r}, which needs a code of dataset.vocabularies.body_reach and a note that says it")
             if own & body_names(body, ("name", "name_en", "short")):
                 errors.append(f"{at}: {body['name']!r} is the state's own institute, whose functions are its own claims")
             if "claim_id" in body:

@@ -423,6 +423,21 @@
               },
               "description": "Topic codes for institutes[].outputs[].topics, in display order, each with its short label, definition and source heading. Provisional (dataset.provisional)."
             },
+            "body_reach": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {"pattern": "^[a-z_]+$"},
+              "additionalProperties": {
+                "type": "object",
+                "required": ["label", "definition"],
+                "additionalProperties": false,
+                "properties": {
+                  "label": {"type": "string", "minLength": 1, "description": "The words the pages show beside the body's role wherever its note is not shown."},
+                  "definition": {"type": "string", "minLength": 1}
+                }
+              },
+              "description": "Codes for the reach of a body in a function list (jurisdictions[].function_coverage), each with its label and definition. Provisional (dataset.provisional)."
+            },
             "development": {
               "type": "object",
               "minProperties": 1,
@@ -1337,6 +1352,7 @@
                         "additionalProperties": false,
                         "required": ["id", "name", "basis"],
                         "properties": {
+                          "reach": {"type": "string", "pattern": "^[a-z_]+$", "description": "Set where the body has this function only for the circle that this code of dataset.vocabularies.body_reach names. The note says so in the source's terms; where a page does not show the note, it shows the code's label. Provisional (dataset.provisional)."},
                           "id": {"type": "string", "pattern": "^bodies-[0-9a-f]{32}$", "description": "Permanent ID: 'bodies-' plus a new UUID hex value; never reused."},
                           "basis": {"enum": ["mandate", "activity", "both"], "description": "Why the body is named, as dataset.method (function-coverage) sets out: mandate when a bound text gives it the task or describes the task as its remit or standing work, activity when only a report of a named piece of its work shows it, both when bound texts of each kind exist. The values are those of institutes[].functions[].value, with this field's own rule."},
                           "name": {"type": "string", "pattern": "\\S", "description": "The body's name; an excerpt that gives it this task binds here, or, for a body with claim_id, to the claim's text. Equal to the related body's name where body_id is set."},
@@ -1356,6 +1372,7 @@
                         "additionalProperties": false,
                         "required": ["id", "name", "basis", "note"],
                         "properties": {
+                          "reach": {"type": "string", "pattern": "^[a-z_]+$", "description": "Set where the body has this function only for the circle that this code of dataset.vocabularies.body_reach names. The note says so in the source's terms; where a page does not show the note, it shows the code's label. Provisional (dataset.provisional)."},
                           "id": {"type": "string", "pattern": "^bodies-[0-9a-f]{32}$", "description": "Permanent ID: 'bodies-' plus a new UUID hex value; never reused."},
                           "basis": {"enum": ["mandate", "activity", "both"], "description": "Why the body is named, as dataset.method (function-coverage) sets out: mandate when a bound text gives it the task or describes the task as its remit or standing work, activity when only a report of a named piece of its work shows it, both when bound texts of each kind exist. The values are those of institutes[].functions[].value, with this field's own rule."},
                           "name": {"type": "string", "pattern": "\\S", "description": "The body's name, bound by an excerpt, which may be the note's; equal to the related body's name where body_id is set."},

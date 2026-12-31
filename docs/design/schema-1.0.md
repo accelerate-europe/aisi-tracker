@@ -117,6 +117,7 @@ For the state page's table of who does what (1.7.0, provisional), one line each:
 
 - `cells[].sector_bodies[]`: regulators whose part concerns their own field alone, each with a sentence; they count in no status and no number.
 - `cells[].pending_law` (`{note, named_bodies[]}`): what only a law not yet passed would give; it counts as holding nothing.
+- `cells[].bodies[].reach`, `cells[].sector_bodies[].reach` (1.8.0): a code of `dataset.vocabularies.body_reach` where the body has the function only for a limited circle, such as the EU's own institutions; its label stands beside the role where the note is not shown.
 - `cells[].bodies[].member_id`: the same body in the institute's `national_partners`, where it is a member of the institute's network.
 - `national_framework[].opening`: the line opens the table as text; on the EU's record, on every member state's page.
 - `related_bodies[].setup_kind`, `institutes[].host_kind`: the body, or the institute's host, is a research institute or an AI supervisor.

@@ -631,6 +631,12 @@
           "source_heading": "Privacy & security (MIT AI Risk Repository, domain 2)"
         }
       },
+      "body_reach": {
+        "eu_institutions": {
+          "label": "for EU institutions only",
+          "definition": "The body has the function only for the EU's own institutions, bodies and agencies, not for the member states."
+        }
+      },
       "development": {
         "public_body": {
           "label": "Named public body or programme",
@@ -660,6 +666,7 @@
       "vocabularies.function",
       "vocabularies.topic",
       "vocabularies.development",
+      "vocabularies.body_reach",
       "institutes[].funding[].announced_in",
       "institutes[].agreements[].date_basis",
       "institutes[].outputs[].date_basis",
