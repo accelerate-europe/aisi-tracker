@@ -58,6 +58,7 @@ STATE_STYLE = """
 .state-section { --text-edge: var(--text-width); }
 /* One content column (owner, 16 Dec 2026, item 31): everything but the site bar and the section row ends at the one edge, left-aligned,
    the head, the section dividers, tables and the footer included; resolved once, in body type, for the whole page. */
+.state-page { --step-a: var(--sp-2); --step-b: var(--sp-4); --step-c: var(--sp-7); --step-d: var(--sp-10); } /* one scale of distances, as on paper: a heading to its text, one item to the next, over a heading inside a section, between sections (owner, 30 Dec 2026) */
 .state-page { --text-edge: var(--text-width); } /* resolved in the page's body type, inherited as a length by the head, main and footer alike */
 .state-page :is(.panel, main, footer) > .measure > :not(.state-nav) { max-width: var(--text-edge); }
 .state-section :is(p, li, h3, blockquote, .original, .small, .running-text, .development-label, .quote-text, .body-name, .fn-row, .partner-lines, .publication-rule), .state-section .row > .v { max-width: none; }
@@ -67,7 +68,7 @@ STATE_STYLE = """
   .state-page .card .row:has(> .v > ul) { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-1); } /* a list takes the full width under its label */
 }
 /* What others do, or what a state without an institute does (owner, 22 and 29 Dec 2026): a table on wide screens, with the institute's column on a light ground; on phones each function is a block with its columns' names. */
-.state-page .who-sub { font: var(--type-body); color: var(--muted); margin: calc(-1 * var(--sp-2)) 0 var(--sp-4); }
+.state-page .who-sub { font: var(--type-body); color: var(--muted); margin: calc(-1 * var(--sp-1)) 0 var(--step-b); }
 .state-page .who-legend { color: var(--muted); } .state-page .who-legend > span { margin-inline-end: var(--sp-2); }
 .state-page main > .measure > .state-section:is(#coverage, #setups), .state-page .state-section > .state-part:has(> .who-box, > .who-table), .state-page .state-part > .who-box { max-width: none; } /* a table of several bodies takes the page's width; the text around it keeps the one edge */
 :is(.who-table, .work-name) abbr.g { white-space: normal; }
@@ -89,7 +90,7 @@ STATE_STYLE = """
 .who-table tbody :is(tr, a, button, summary, [tabindex]) { scroll-margin-top: calc(var(--reading-top) + var(--reading-head-height, var(--control)) + var(--sp-2)); }
 .who-table thead th:first-child { width: 18%; } .who-table thead .who-institute { width: 15%; } .setup-table thead :first-child:is(td) { width: 14%; border: 0; border-bottom: var(--rule-strong) solid var(--ink); } .who-table .who-peer { width: 19%; }
 .who-table tbody :is(th, td) { border-bottom: 0; }
-.who-table .who-lane th { font: var(--type-label); font-size: var(--size-body); border-top: 0; padding-top: var(--sp-5); overflow-wrap: normal; } .who-table .who-lane td { border-top: 0; }
+.who-table .who-lane th { font: var(--type-label); font-size: var(--size-body); border-top: 0; padding: var(--step-c) 0 0; overflow-wrap: normal; } .who-table tbody:first-of-type > .who-lane th { padding-top: var(--step-b); } .who-table .who-lane td { border-top: 0; } .who-table .who-lane + tr > :is(th, td), .state-work > h3 + .work-row { border-top: 0; padding-top: var(--step-a); } /* the first row under a group's name belongs to it */
 .who-table .who-institute { background: var(--surface); padding-inline: var(--sp-3); }
 .who-table td + .who-other, .who-table th + .who-other:not(:nth-child(2)) { padding-inline-start: var(--sp-4); }
 .who-table p { margin: 0; }
@@ -104,13 +105,13 @@ STATE_STYLE = """
 .who-table details { font: var(--type-meta); }
 @media (640px < width <= 1000px) { .who-table thead .who-institute { width: 19%; } .who-table .who-peer .nobr-run { white-space: normal; } } /* a name of one long word keeps to its column; so does a date in the narrow peer column */
 @media screen { :root[data-js] .who-box:not(.who-peers) .who-peer { display: none; } } :root:not([data-js]) .who-tool { display: none; } .state-section .who-box > .who-tool { max-width: var(--text-edge); } /* on paper the comparison stands open */
-.state-page .state-work > h3 { font: var(--type-label); margin: var(--sp-5) 0 var(--sp-2); } .state-page .state-work > h3:first-child { margin-top: 0; }
+.state-page .state-work > h3 { font: var(--type-label); margin: var(--step-c) 0 0; } .state-page .state-work > h3:first-child { margin-top: 0; }
 .work-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); padding: var(--sp-3) 0; border-top: var(--rule) solid var(--line); scroll-margin-top: calc(var(--reading-top) + var(--sp-2)); }
 .work-row p, .work-note p { margin: 0; } .work-row .work-body > * + * { margin-top: var(--sp-3); } .work-row .work-body > .fn-access { margin-top: var(--sp-4); } /* clear of the Quote above: its (i) keeps its hit area */ .work-body > details.work-more.quiet { margin-top: var(--fold-in); } .work-note { padding: var(--sp-3) 0; border-top: var(--rule) solid var(--line); } .work-head .ev-status { font: var(--type-meta); }
 @media (width <= 640px) {
   .work-row { grid-template-columns: minmax(0, 1fr); }
   .who-table, .who-table :is(tbody, tr, th, td) { display: block; width: auto; } .who-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .who-table :is(tbody th, tbody td) { border: 0; padding: 0; } .who-table tbody tr:not(.who-lane) { border-top: var(--rule) solid var(--line); padding: var(--sp-3) 0; } .who-table .who-lane { padding: var(--sp-5) 0 var(--sp-2); } .who-table .who-lane td { display: none; }
+  .who-table :is(tbody th, tbody td) { border: 0; padding: 0; } .who-table tbody tr:not(.who-lane) { border-top: var(--rule) solid var(--line); padding: var(--sp-3) 0; } .who-table .who-lane { padding: var(--step-c) 0 0; } .who-table tbody:first-of-type > .who-lane { padding-top: 0; } .who-table .who-lane.who-lane th, .who-table .who-lane + tr > :is(th, td) { padding: 0; } .who-table .who-lane + tr:not(.who-lane) { border-top: 0; padding-top: var(--step-a); } .who-table .who-lane td { display: none; }
   .who-table tbody th[scope="row"] { font-weight: var(--weight-emphasis); }
   .who-table td[data-label] { margin-top: var(--sp-2); padding-inline: 0; } .who-table td.who-institute { padding: var(--sp-2); } .setup-table td, .who-table .who-peer { width: auto; }
   .who-table td[data-label]::before { content: attr(data-label); display: block; font: var(--type-meta); color: var(--muted); }
@@ -135,7 +136,7 @@ STATE_STYLE = """
 .state-page .closest-reason, .state-page .authority-note { margin: var(--sp-2) 0 0; }
 .state-page .state-part { max-width: var(--content-width); }
 .state-page .state-part > * + * { margin-top: var(--sp-5); }
-.state-page .state-part > h3 { font: var(--type-label); margin: var(--sp-6) 0 var(--sp-3); }
+.state-page .state-part > h3 { font: var(--type-label); margin: var(--step-c) 0 var(--step-a); }
 .state-page .state-part > h3:first-child { margin-top: 0; }
 .state-page .state-part > h3 + * { margin-top: 0; }
 .state-page .setup-steps { list-style: none; margin: 0; padding: 0; }
@@ -170,7 +171,7 @@ STATE_STYLE = """
 :root[data-js] .state-page .partner-line.open { margin-top: var(--sp-3); }
 :root:not([data-js]) .state-page .partner-chips { display: none; }
 .state-page .fund-detail-body { padding-top: 0; }
-.state-page .fund-detail-body h3 { font: var(--type-label); margin: 0 0 var(--sp-3); }
+.state-page .fund-detail-body h3 { font: var(--type-label); margin: 0 0 var(--step-a); }
 .state-page .fund-detail-body > div > :not(h3) + * { margin-top: var(--sp-3); }
 .state-page .state-key { margin-top: var(--sp-5); max-width: var(--content-width); }
 .state-page .state-key > .row:last-child { margin-bottom: 0; }
@@ -186,16 +187,16 @@ STATE_STYLE = """
 :root[data-js] .state-page .state-nav .group-links a { position: relative; flex: none; }
 @media (width <= 640px) { :root[data-js] .state-page .state-nav .state-navname { display: none; } } /* the h1 names the state; on a phone the line is for the sections */
 .state-page .state-nav .state-navname { color: var(--ink); font-weight: var(--weight-emphasis); text-decoration-line: none; white-space: nowrap; margin-right: var(--sp-2); }
-.state-page .state-section { display: block; border-top: var(--rule) solid var(--line); padding-top: var(--sp-5); margin: var(--sp-6) 0 0; scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
-.state-page .state-nav + .state-section { border-top: 0; margin-top: 0; padding-top: var(--sp-2); }
-.state-page .state-section > h2 { font: var(--type-label); font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem); margin: 0 0 var(--sp-4); }
+.state-page .state-section { display: block; border-top: 0; padding-top: 0; margin: var(--step-d) 0 0; /* sections are parted by space; a line belongs to a table */ scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
+.state-page .state-nav + .state-section { margin-top: 0; padding-top: var(--sp-2); }
+.state-page .state-section > h2 { font: var(--type-label); font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem); margin: 0 0 var(--step-a); }
 .state-page :is(.state-rest, .state-bodies, .state-why, .state-sources, .cite) { max-width: var(--text-edge); } /* boxes and lists end at the one edge too (item 15c) */
-.state-page .state-sources > ol { margin-top: 0; }
+.state-page .state-sources > ol { margin-top: 0; } .state-page .state-sources > h3 { margin: 0 0 var(--step-a); }
 .state-page .state-sources > details { margin-top: var(--sp-3); } .state-page .source-quotes > .quote-body, .state-page .source-quotes .quote-text { font: var(--type-meta); }
 .state-page :is(.state-checkline, .state-pdf) { color: var(--muted); margin: var(--sp-2) 0 0; } .state-page .state-pdf { margin-top: var(--sp-4); }
 .state-page .state-head > .status-note { margin-top: var(--sp-1); max-width: var(--content-width); }
 .state-page :is(.state-checkline, .state-pdf) a { color: inherit; white-space: nowrap; }
-.state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-6) 0 0; font: var(--type-meta); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
+.state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--step-c) 0 0; font: var(--type-meta); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
 .state-page .state-sources > .how .running-text { font: inherit; } .state-page .state-sources > .how > h3 { color: var(--ink); }
 .state-page #cite-section > h2 { font: var(--type-label); margin-bottom: var(--sp-2); } .state-page #cite-section > .cite { font: var(--type-meta); } /* with the credits and licences, at the foot */
 .state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
