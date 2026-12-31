@@ -1858,29 +1858,33 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function printedAddress() { return pageAddress().replace(/^https?:\/\//, ""); }
   // The table of who does what in one line a function: as many names as the column holds, at least one, then the number of the others.
   // room: the letters on a line of a column, by its key; a column without room gives its word alone.
-  function glance(table, room) {
-    var grid = el("table"), head = el("thead"), heads = table.querySelectorAll("thead th"), eu = !!table.querySelector("thead .who-eu"), cut = false, met = {};
+  // paper: whom a body acts for is an asterisk there, which the legend under the table explains, as a line is short.
+  function glance(table, room, paper) {
+    var grid = el("table"), head = el("thead"), heads = table.querySelectorAll("thead th"), eu = !!table.querySelector("thead .who-eu"), cut = false, met = {}, reached = null;
     grid.appendChild(head).appendChild(el("tr")); heads.forEach(function (h) { var cell = el("th", h.className, printedText(h)); cell.scope = "col"; head.firstChild.appendChild(cell); });
+    function shorter(name, room) { var short = /\(([^()]{2,16})\)$/.exec(name); return short && name.length > room && met[name] ? short[1] : name; } // a name too long for the line: in full once, then by its abbreviation
     function names(cell, out, room) {
       var lines = [].slice.call(cell.querySelectorAll(".who-name")), used = 0, shown = 0;
       if (!lines.length) { out.appendChild(cell.querySelector(".who-status").cloneNode(true)); return; }
       var laws = lines.filter(function (line) { return line.closest(".who-pending"); }), bodies = lines.filter(function (line) { return laws.indexOf(line) < 0; });
-      bodies.sort(function (a, b) { return !!b.querySelector(".fn-activity") - !!a.querySelector(".fn-activity"); }); // a body at work first, so that the one name shown does not stand for less than the rest
+      function said(line) { return printedText(line, ".who-word, .who-tag, .who-reach"); }
+      function over(line) { return paper ? Math.max(0, shorter(said(line), room).length - room) : 0; }
+      bodies.sort(function (a, b) { return !!b.querySelector(".fn-activity") - !!a.querySelector(".fn-activity") || over(a) - over(b); }); // a body at work first, so that the one name shown does not stand for less than the rest; on paper then one whose name fits the line, or is least over it
       bodies.some(function (line, n) {
-        var name = printedText(line, ".who-word, .who-tag, .who-reach"), item = el("span", "print-body"), mark = line.querySelector(".fn-mark");
-        var short = /\(([^()]{2,16})\)$/.exec(name); // a name too long for the line: in full once, then by its abbreviation
-        var full = name; if (short && name.length > room && met[full]) name = short[1];
-        if (n && (n > 2 || used + name.length + (line.dataset.reach || "").length > room)) return true;
+        var name = said(line), item = el("span", "print-body"), mark = line.querySelector(".fn-mark");
+        var full = name; name = shorter(name, room);
+        if (n && (n > 2 || used + name.length + (paper ? n < bodies.length - 1 ? " and 9 more" : "" : line.dataset.reach || "").length > room)) return true;
         met[full] = true;
         if (mark) item.appendChild(mark.cloneNode(true));
-        item.appendChild(document.createTextNode(name)); out.appendChild(item); if (line.dataset.reach) out.appendChild(el("span", "who-word", " " + line.dataset.reach)); out.appendChild(document.createTextNode(" ")); used += name.length + 4; shown += 1; return false;
+        item.appendChild(document.createTextNode(name)); out.appendChild(item); if (line.dataset.reach) { reached = line.dataset.reach; if (paper) item.appendChild(document.createTextNode("*")); else out.appendChild(el("span", "who-word", " " + reached)); } out.appendChild(document.createTextNode(" ")); used += name.length + 4; shown += 1; return false;
       });
-      function more(parent, n, reach) { cut = true; parent.appendChild(el("span", "who-word glance-more", "and " + n + " more")); if (reach) parent.lastChild.textContent += ", " + reach; }
+      function more(parent, n, reach) { cut = true; parent.appendChild(el("span", "who-word glance-more", "and " + n + " more")); if (reach) { reached = reach; parent.lastChild.textContent += paper ? "*" : ", " + reach; } }
       var rest = bodies.slice(shown), reach = rest.length && rest.every(function (line) { return line.dataset.reach === rest[0].dataset.reach; }) && rest[0].dataset.reach;
       if (rest.length) { more(out, rest.length, reach); out.appendChild(document.createTextNode(" ")); }
       laws.forEach(function (line) { // whom a law not yet passed names does not have the role: apart from the others, and in no number of theirs
-        var item = out.appendChild(el("span", "print-body")), others = Number(line.dataset.bodies || 1) - 1, short = eu || bodies.length;
-        item.appendChild(el("span", "who-word", printedText(line.closest(".who-pending").querySelector(".who-status")) + ": ")); item.appendChild(document.createTextNode(short ? line.dataset.first : printedText(line, ".who-word, .who-tag, .who-reach")));
+        var item = out.appendChild(el("span", "print-body glance-law")), others = Number(line.dataset.bodies || 1) - 1, short = eu || bodies.length;
+        item.appendChild(el("span", "who-word", printedText(line.closest(".who-pending").querySelector(".who-status")) + ": ")); item.appendChild(document.createTextNode(short ? shorter(line.dataset.first, room) : said(line)));
+        if (short) met[line.dataset.first] = true;
         if (short && others) { item.appendChild(document.createTextNode(" ")); more(item, others); }
       });
     }
@@ -1894,14 +1898,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         line.appendChild(out);
       });
     });
-    return { grid: grid, cut: cut };
+    return { grid: grid, cut: cut, reached: reached };
   }
   function printedOverview(table) {
     var box = el("section", "state-section print-overview"), heads = table.querySelectorAll("thead th"), eu = table.querySelector("thead .who-eu a");
-    var made = glance(table, eu ? { other: heads.length > 4 ? 26 : 42, eu: 22 } : { other: heads.length > 4 ? 40 : 54 }), cut = made.cut;
+    var made = glance(table, eu ? { other: heads.length > 4 ? 26 : 42, eu: 22 } : { other: heads.length > 4 ? 40 : 54 }, true), cut = made.cut;
     box.appendChild(el("h2", null, "At a glance")); box.appendChild(made.grid);
     var notes = box.appendChild(el("div", "print-notes small")), legend = document.querySelector("#coverage .who-legend"), count = document.querySelector("#coverage .who-count");
-    if (legend) notes.appendChild(legend.cloneNode(true)); if (count) notes.appendChild(el("p", null, eu ? printedText(count).split(". ")[0] + "." : printedText(count)));
+    if (legend) { legend = notes.appendChild(legend.cloneNode(true)); legend.querySelectorAll(".who-later").forEach(function (said) { said.remove(); }); /* the last line says so */ if (made.reached) legend.appendChild(el("span", null, " * " + made.reached + ".")); } if (count) notes.appendChild(el("p", null, eu ? printedText(count).split(". ")[0] + "." : printedText(count)));
     var later = !!document.querySelector("#coverage .who-legend .who-later");
     var last = [];
     if (cut || later) last.push("All bodies" + (later ? ", and the dates from which some duties apply," : "") + " are under \u201c" + printedText(document.querySelector("#coverage > h2, #coverage h2")) + "\u201d.");
@@ -4683,7 +4687,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     last.appendChild(document.createTextNode((lists.search_languages ? ", searching in " + lists.search_languages : "") + ".")); // the languages searched, as a generated note gives them (Method, None identified entries)
     if (!opening || opening.textContent.indexOf(checked) !== 0) how.insertBefore(last, opening);
     // Its last line says how the page's date stands to the full check's.
-    how.appendChild(el("p", "running-text how-dates", "The data on this page is as of " + fmtDate(m.as_of) + (broad ? "" : " and may include additions made since the full check") + "."));
+    how.appendChild(el("p", "running-text how-dates", "The data on this page is as of " + fmtDate(m.as_of) + (broad ? "" : " and may include changes made since the full check") + "."));
     how.prepend(el("h3", null, STATE_WORDS.searched)); how.id = "how";
     var absent = [];
     STATE_KEY.forEach(function (label) {
