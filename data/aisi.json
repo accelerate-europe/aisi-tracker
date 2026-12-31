@@ -39907,7 +39907,9 @@
         "in-certin-ai-agents-advisory-2026",
         "in-niti-ai-jobs-roadmap-2025",
         "in-ls-q1645-2026",
-        "in-pib-aigeg-2026"
+        "in-pib-aigeg-2026",
+        "in-meity-ai-consultation-paper-2026",
+        "in-pib-2026-07-27"
       ],
       "region": {
         "id": "142",
@@ -39927,6 +39929,11 @@
         ]
       },
       "status_confidence": "high",
+      "status_note": "In December 2026 a consultation paper of the IT ministry spoke of \"the proposed India AI Safety Institute\"; in July 2026 the government had said it was established.",
+      "status_note_source_ids": [
+        "in-meity-ai-consultation-paper-2026",
+        "in-pib-2026-07-27"
+      ],
       "timeline": [
         {
           "id": "in-2025-designated",
@@ -182662,6 +182669,13 @@
               },
               "staffing_model",
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "status_note"
             ]
           ],
           "accessed": "2026-10-21"
@@ -334571,6 +334585,19 @@
                 "id": "national_framework-5d0b7a92c4e84f1fa3b6c81e27d9f045"
               },
               "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "including the possible role of the proposed India AI Safety Institute (AISI), accredited evaluators and sectoral regulators",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "status_note"
             ]
           ],
           "accessed": "2026-12-31"
