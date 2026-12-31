@@ -99,13 +99,13 @@ WHO_PAGE = f"""<main><h3 id="ai-act-authorities">AI Act authorities</h3><div id=
 <tr data-code="research"><th>Research</th><td data-col="institute" data-label="FRA"></td><td data-col="other" data-label="Other national bodies">
 <p class="who-name" data-body="b1"><span class="fn-mark fn-activity"></span><a href="https://cn.example/">National Centre (CN)</a> <span class="who-tag">FRA member</span> <span>Active</span></p>
 <div class="who-said">It leads the programme.{who_cite("s1")}</div>
-<p class="who-cell">It has two sites.{who_cite("s2")}</p><div class="who-sector"><p class="who-label">Sector regulators</p>
+<p class="who-cell">It has two sites.{who_cite("s2")}</p><div class="who-sector"><p class="who-label">Bodies for one sector</p>
 <p class="who-name" data-body="b2"><span class="fn-mark fn-mandate"></span>Bank <span>Assigned</span></p><div class="who-said">It guides banks.{who_cite("s6")}</div></div><details class="who-checked"><summary>What we checked</summary><p>Two sites.</p></details></td>
 <td data-col="eu" data-label="At EU level"><p class="who-name" data-body="u1"><span class="fn-mark fn-activity"></span><a href="https://rc.example/">Research Council (RC)</a> <span class="who-word">Active</span></p></td><td data-col="peer" data-label="AISIs with this role"></td></tr>
 <tr data-code="enforcement"><th>Enforcement</th><td data-col="institute" data-label="FRA"><span class="fn-mark fn-mandate"></span><span class="who-word">Assigned</span><a href="#fn-enforcement">See the evidence</a></td>
 <td data-col="other" data-label="Other national bodies"><div class="who-pending"><span>Pending law</span><p class="who-name">Regulator, Watch (W), Court <a href="#ai-act-authorities">and 2 more</a></p> A bill would name it.{who_cite("s3")}</div></td>
 <td data-col="eu" data-label="At EU level"><p class="who-name" data-body="office"><span class="fn-mark fn-activity"></span><a href="eu.html">EU AI Office</a> <span class="who-word">Active</span></p><div class="who-said">It opened a case.{who_cite("s5")}</div>
-<div class="who-sector"><p class="who-label">Sector regulators</p><p class="who-name" data-body="u2"><span class="fn-mark fn-mandate"></span>Bank Board <span class="who-word">Assigned</span></p></div></td>
+<div class="who-sector"><p class="who-label">Bodies for one sector</p><p class="who-name" data-body="u2"><span class="fn-mark fn-mandate"></span>Bank Board <span class="who-word">Assigned</span></p></div></td>
 <td data-col="peer" data-label="AISIs with this role"></td></tr></tbody></table></div></section></main>"""
 
 
@@ -126,7 +126,7 @@ WHO_PAGE = f"""<main><h3 id="ai-act-authorities">AI Act authorities</h3><div id=
     ('<h3 id="ai-act-authorities">', "<h3>", "the pending law is not told"),
     (who_cite("s3"), "", "the pending law is not told"),
     (who_cite("s3"), who_cite("s1"), "the pending law is not told"),  # another source
-    ("Sector regulators", "Others", "the sector regulators' label"),
+    ("Bodies for one sector", "Others", "the sector regulators' label"),
     ('<span class="who-tag">FRA member</span>', "", "membership tag"),
     ('<td data-col="other"', '<td data-col="other"></td><td data-col="other"', "the row has the columns"),
     ('<div class="who-pending">', '<span class="who-word who-none">Not found</span><div class="who-pending">', "'Not found' stands 1 times"),
@@ -139,7 +139,7 @@ WHO_PAGE = f"""<main><h3 id="ai-act-authorities">AI Act authorities</h3><div id=
     ('<p class="who-name" data-body="u1">', '<span class="who-status who-none">Not found</span><p class="who-name" data-body="u1">', "at EU level 'Not found'"),
     ("eu.html#coverage", "../eu.html#coverage", "does not lead once to the EU's page"),
     ('Research Council (RC)</a> <span class="who-word">Active</span></p>', 'Research Council (RC)</a> <span class="who-word">Active</span></p><div class="who-said">It funds a project.</div>', "at EU level 1 sentences stand"),
-    ('<div class="who-sector"><p class="who-label">Sector regulators</p><p class="who-name" data-body="u2">', '<div><p class="who-name" data-body="u2">', "at EU level the sector regulators' label"),
+    ('<div class="who-sector"><p class="who-label">Bodies for one sector</p><p class="who-name" data-body="u2">', '<div><p class="who-name" data-body="u2">', "at EU level the sector regulators' label"),
     ("It opened a case.", "It fined one firm.", "the EU AI Office has the sentence"),
     ("<p>Two sites.</p>", "<p>One site.</p>", "what was read does not follow"),
     ("<th>At EU level</th>", "<th>Brussels</th>", "the column heads read"),

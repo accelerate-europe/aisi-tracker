@@ -15909,7 +15909,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
         if (labels := {c: td.get("data-label") for c, td in parts.items()}) != {c: heads[c] for c in columns}:
             faults.append(f"{code}: on a phone the columns read {labels}")
         other, sector = parts["other"], parts["other"].select_one(".who-sector")
-        if (sector and words(sector.select_one(".who-label") or sector)) != ("Sector regulators" if cell.get("sector_bodies") else None):
+        if (sector and words(sector.select_one(".who-label") or sector)) != ("Bodies for one sector" if cell.get("sector_bodies") else None):
             faults.append(f"{code}: the sector regulators' label does not follow the record")
         for group, bodies in (("bodies", cell["bodies"]), ("sector_bodies", cell.get("sector_bodies", []))):
             names = [n for n in other.select(".who-name[data-body]") if (sector is not None and sector in n.parents) == (group == "sector_bodies")]
@@ -15971,7 +15971,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
             for node, body in zip(names[held:], others, strict=True):
                 line(f"{code}, at EU level", node, body, reaches[body["reach"]]["label"] if "reach" in body else "")
             sector = here.select_one(".who-sector")
-            if (words(sector.select_one(".who-label") or sector) if sector else None) != ("Sector regulators" if listed.get("sector_bodies") else None) or [
+            if (words(sector.select_one(".who-label") or sector) if sector else None) != ("Bodies for one sector" if listed.get("sector_bodies") else None) or [
                     n["data-body"] for n in (sector.select(".who-name") if sector else [])] != [b["id"] for b in listed.get("sector_bodies", [])]:
                 faults.append(f"{code}: at EU level the sector regulators' label does not follow the record")
             if [words(w) for w in here.select(".who-status")] != (["Not yet coded"] if roles[code] == "not_coded" else ["Not found"] * (not names)):

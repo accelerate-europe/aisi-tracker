@@ -4166,7 +4166,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // bodies were searched (function_coverage). Columns: the state's institute where it has one, its other bodies, and for an EU member the
   // bodies at EU level; a peer column opens with the button. Each cell gives who, the status word and one sentence with its source, once;
   // of the EU's bodies only the AI Office has its sentence here, as the EU's page tells the others' for all 27 states (whoEu).
-  var WHO = { peer: "AISIs with this role", show: "Show peer comparison", hide: "Hide peer comparison", evidence: "See the evidence", elsewhere: "Another body has this role", sector: "Sector regulators", pending: "Pending law",
+  var WHO = { peer: "AISIs with this role", show: "Show peer comparison", hide: "Hide peer comparison", evidence: "See the evidence", elsewhere: "Another body has this role", sector: "Bodies for one sector", pending: "Pending law",
     more: "More evidence", checked: "What we checked", detail: "In detail", scope: "These are different public responsibilities, not a checklist. Most institutes are not regulators.", eu: "At EU level", euMore: ["What each body at EU level does is on ", "the EU's page", "."] };
   // The one sentence a function shows: the marked example, else the newest reported work, else the text that assigns it.
   function shownClaim(row) { return row.claim_ids.filter(function (id) { return CLAIM_INDEX[id].claim.lead; })[0] || row.newest || row.lead; }
