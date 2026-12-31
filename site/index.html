@@ -4685,7 +4685,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var opening = how.querySelector("p.running-text");
     var last = checkLine(el("p", "running-text"), j);
     last.appendChild(document.createTextNode((lists.search_languages ? ", searching in " + lists.search_languages : "") + ".")); // the languages searched, as a generated note gives them (Method, None identified entries)
-    if (!opening || opening.textContent.indexOf(checked) !== 0) how.insertBefore(last, opening);
+    if (!opening || opening.textContent.indexOf(checked) !== 0) how.insertBefore(last, opening); else last = opening;
+    if (lists.later_searches) last.after(el("p", "running-text", lists.later_searches));
     // Its last line says how the page's date stands to the full check's.
     how.appendChild(el("p", "running-text how-dates", "The data on this page is as of " + fmtDate(m.as_of) + (broad ? "" : " and may include changes made since the full check") + "."));
     how.prepend(el("h3", null, STATE_WORDS.searched)); how.id = "how";

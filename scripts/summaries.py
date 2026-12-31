@@ -231,11 +231,28 @@ def check_topics(record: dict, fields: list[str]) -> list[str]:
     return list(dict.fromkeys(topic for key in fields for topic in ["AI Act authorities"] * (acts and key == "related_bodies") + [CHECK_TOPICS[key]]))
 
 
-def notes_text(record: dict) -> str:
-    """How we checked: the full check, then every search since under one date, the latest, a sentence for each part.
+def later_searches(record: dict) -> str | None:
+    """Every search since the full check under one date, the latest, a sentence for each part; None where there is none.
     Each part keeps its own places, languages and topics, so no place reads as searched for more than it was; searches in the
-    same languages for the same topics share a part. Parts run newest search first, ties in authored order. The next check is never said to the reader;
+    same languages for the same topics share a part. Parts run newest search first, ties in authored order;
     each search keeps its own entry in check.passes."""
+    check = record.get("check", {})
+    later = sorted((entry for entry in check.get("passes", []) if entry["date"] > check["last_checked"]), key=lambda entry: entry["date"], reverse=True)
+    if not later:
+        return None
+    parts: dict[tuple, list[str]] = {}
+    for entry in later:
+        parts.setdefault((tuple(entry["languages"]), tuple(entry["fields"])), []).extend(entry["places"])
+    dates = list(dict.fromkeys(entry["date"] for entry in later))
+    had = "" if len(dates) == 1 else "had "
+    when = f"{'By' if had else 'On'} {card_date(dates[0])} we {had}"
+    said = [f"{words(search_places(places))} in {language_words(list(languages))}, for information on "
+            f"{words(check_topics(record, fields))}" for (languages, fields), places in parts.items()]
+    return " ".join(f"{f'We {had}also ' if n else when}searched {part}." for n, part in enumerate(said))
+
+
+def notes_text(record: dict) -> str:
+    """How we checked: the full check, then the searches since. The next check is never said to the reader."""
     check_language_names(record)
     check = record.get("check", {})
     paragraphs = []
@@ -248,16 +265,8 @@ def notes_text(record: dict) -> str:
         paragraphs.append(line + ".")
     elif check.get("method") == "broad_search":
         paragraphs.append(f"Multi-state search: by {card_date(last)}.")
-    if later := sorted((entry for entry in check.get("passes", []) if entry["date"] > last), key=lambda entry: entry["date"], reverse=True):
-        parts: dict[tuple, list[str]] = {}
-        for entry in later:
-            parts.setdefault((tuple(entry["languages"]), tuple(entry["fields"])), []).extend(entry["places"])
-        dates = list(dict.fromkeys(entry["date"] for entry in later))
-        had = "" if len(dates) == 1 else "had "
-        when = f"{'By' if had else 'On'} {card_date(dates[0])} we {had}"
-        said = [f"{words(search_places(places))} in {language_words(list(languages))}, for information on "
-                f"{words(check_topics(record, fields))}" for (languages, fields), places in parts.items()]
-        paragraphs.append(" ".join(f"{f'We {had}also ' if n else when}searched {part}." for n, part in enumerate(said)))
+    if later := later_searches(record):
+        paragraphs.append(later)
     return "\n\n".join(paragraphs)
 
 

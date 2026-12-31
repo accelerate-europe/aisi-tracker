@@ -16614,7 +16614,8 @@ STATE_CASES = (*STATE_RECORD_CASES, *STATE_INSTITUTE_CASES, *STATE_BODY_CASES, *
 
 
 def check_note_faults(soup, record: dict, tested: Counter) -> list[str]:
-    """How we checked: the record's own notes, paragraph by paragraph; a record without notes gives its last check in one line."""
+    """How we checked: the last check in one line, a paragraph that opens with the latest later search's date where the record holds
+    one, and the record's own notes, paragraph by paragraph; a generated note says the first two itself."""
     blocks, check = soup.select("#how"), record.get("check") or {}
     if len(blocks) != 1:
         return [f"{len(blocks)} notes on how we checked, expected 1"]
@@ -16623,6 +16624,12 @@ def check_note_faults(soup, record: dict, tested: Counter) -> list[str]:
     tested["check note" if notes else "check line alone"] += 1
     errors, own_line = [], bool(notes) and notes[0].startswith(expected_check(check))
     line = re.escape(expected_check(check)) + r"(?:, searching in .+)?\."
+    if (later := max((p["date"] for p in check.get("passes", [])), default="")) > check["last_checked"]:
+        searched = re.compile(rf"(?:On|By) {re.escape(expected_date(later))} we (?:had )?searched ")
+        if not searched.match(" ".join(shown[1:2])):
+            errors.append(f"How we checked does not name the latest search, {later}")
+        if not any(map(searched.match, notes)):  # the note does not say it itself
+            del shown[1:2]
     if not shown or not re.fullmatch(line, shown[0]) or (shown if own_line else shown[1:]) != notes:
         errors.append(f"How we checked reads {[text[:60] for text in shown]}, not the record's notes or its check line")
     if fault := check_label_fault(paragraphs[0] if paragraphs else None, check):

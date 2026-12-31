@@ -18,10 +18,10 @@ else:
 
 if __package__:  # one home for the rule heading: method.html headings and the page's "Full rules on" links
     from .method_copy import rule_label
-    from .summaries import BASIS_WORDS, ROLE_WORDS, card_date, language_words
+    from .summaries import BASIS_WORDS, ROLE_WORDS, card_date, language_words, later_searches
 else:
     from method_copy import rule_label
-    from summaries import BASIS_WORDS, ROLE_WORDS, card_date, language_words
+    from summaries import BASIS_WORDS, ROLE_WORDS, card_date, language_words, later_searches
 
 if __package__:
     from .agent_files import credits, state_page, state_pages_listed
@@ -1411,7 +1411,8 @@ def state_page_lists(published):
     the institute's agreements by partner; the state's set-up steps and the next dated step; its national framework
     lines outside the EU; the institute's dated links with the EU AI Office, newest first; an example of another institute for each
     function (role_examples); and the
-    languages searched for a state without an institute (Method, None identified entries). An agreement stands under Partners and networks only, so the
+    languages searched for a state without an institute (Method, None identified entries); and the searches since the full
+    check, where the record's note is written by hand or missing (a generated note says them itself). An agreement stands under Partners and networks only, so the
     Developments groups leave it out (owner, 15 Dec 2026).
     The build hands them to the state-page render (scripts/prerender.py); they are no part of the downloads."""
     dataset = published.get("dataset", {})
@@ -1426,6 +1427,8 @@ def state_page_lists(published):
     for jurisdiction in published.get("jurisdictions", []):
         if not jurisdiction.get("institute_id") and (searches := jurisdiction.get("check", {}).get("searches")):
             of(jurisdiction["id"])["search_languages"] = language_words([s["language"] for s in searches])
+        if (later := later_searches(jurisdiction)) and later not in jurisdiction.get("notes", ""):
+            of(jurisdiction["id"])["later_searches"] = later
         if steps := setup_steps(jurisdiction, union, [i for i in published.get("institutes", []) if i["jurisdiction_id"] == jurisdiction["id"]]):
             of(jurisdiction["id"])["steps"] = steps
         if "next_step" in jurisdiction:
