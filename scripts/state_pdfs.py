@@ -8,7 +8,8 @@
 """Print every state page of a built site to an A4 PDF beside it (state/it.html to state/it.pdf).
 
 uv run --locked scripts/state_pdfs.py --dist DIR. build.py runs this on its staged output. The PDF is the page as the
-browser prints it, from the page's own print styles: nothing here changes a style or a word. The pages open under the
+browser prints it, from the page's own print styles: nothing here changes a word, or a style but one, the space between
+entries, where that spares a nearly empty sheet (SPACINGS). The pages open under the
 site's public address (--address), so a link in the file leads to the site; no request leaves the host.
 The same pages give the same files, byte for byte, on one host with one set of system fonts.
 """
@@ -25,6 +26,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 import pikepdf
+import pypdfium2
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
@@ -39,6 +41,12 @@ PAPER_JS = """() => window.addEventListener('beforeprint', () => {
   window.paper = [[all('.cites, .cite-group, .cn').some(n => n.getClientRects().length), 'citation numbers stand in the text'],
     [!all('.print-sources > h3').length || cited && !all('.print-source').length, 'the sources are not listed by section']].filter(([wrong]) => wrong).map(([, fault]) => fault);
 })"""
+# The sources start on a new sheet, so a few lines before them can stand alone on theirs. Such a page is printed again with
+# its spaces at these shares of their size (--dense in scripts/state_pages.py), and the first file without such a sheet is taken.
+SPACINGS = (0.85, 0.7, 0.6)
+NEARLY_EMPTY = 0.35  # the last line stands this far down the sheet or higher
+FOOT = 0.93  # below this the sheet has only its foot
+SOURCES_HEADING = "Sources"
 SEARCH_HEADING = "How we searched"  # the source list's last part, on every state's paper; the web page has no such heading
 
 
@@ -137,6 +145,34 @@ def lists_sources(pdf: pikepdf.Pdf) -> bool:
     return False
 
 
+def ends_nearly_empty(data: bytes) -> bool:
+    """Whether the sheet before the source list holds only a few lines."""
+    pdf = pypdfium2.PdfDocument(data)
+    try:
+        first = next((entry.get_dest().get_index() for entry in pdf.get_toc() if entry.get_title().strip() == SOURCES_HEADING), 0)
+        if not first:
+            return False
+        sheet = pdf[first - 1]
+        text, height = sheet.get_textpage(), sheet.get_height()
+        lines = [1 - text.get_rect(i)[1] / height for i in range(text.count_rects())]
+        return max((line for line in lines if line < FOOT), default=0) < NEARLY_EMPTY
+    finally:
+        pdf.close()
+
+
+def printed(page) -> bytes:
+    """The page as the browser prints it, closer where that spares a nearly empty sheet."""
+    def at(spacing: float | None) -> bytes:
+        page.evaluate("share => document.querySelector('.state-page').style.setProperty('--dense', share)", spacing and str(spacing))
+        return page.pdf(format="A4", tagged=True, outline=True)
+
+    first = at(None)
+    if not ends_nearly_empty(first):
+        return first
+    closer = next((spacing for spacing in SPACINGS if not ends_nearly_empty(at(spacing))), None)
+    return at(closer)
+
+
 def print_pages(dist: Path, chrome: str, record_ids: list[str], as_of: str, address: str) -> dict[str, int]:
     """Write each record's PDF; their sizes by path. A page whose script failed, or whose paper form is not complete, stops the
     build: the file would be the web page's text with numbers that lead nowhere."""
@@ -156,7 +192,7 @@ def print_pages(dist: Path, chrome: str, record_ids: list[str], as_of: str, addr
                 page.goto(address + state_page(record_id))
                 page.evaluate("document.fonts.ready")
                 page.evaluate(PAPER_JS)
-                data, path = finished(page.pdf(format="A4", tagged=True, outline=True), as_of), state_pdf(record_id)
+                data, path = finished(printed(page), as_of), state_pdf(record_id)
                 faults += [f"{path}: {fault}" for fault in page.evaluate("window.paper || ['the page was not prepared for print']")]
                 with pikepdf.open(io.BytesIO(data)) as pdf:
                     if not lists_sources(pdf):
