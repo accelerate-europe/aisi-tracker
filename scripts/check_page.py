@@ -15856,7 +15856,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
             faults.append(f"{at} cites {sources(node)}, the record {sorted(cited)} for {want[:40]!r}")
 
     def line(at, node, body, reach=""):
-        """A body's line: its name in full, the mark and the word for its role, its reach where its note is not shown, its own site."""
+        """A body's line: its name in full, the mark and the word for its role, its reach where its sentence does not say it, its own site."""
         said, name, role = words(node), " ".join((body.get("name_en") or body["name"]).split()), f"{BASIS_WORDS[body['basis']]} {reach}".strip()
         if not said.startswith(name) or not said.endswith(role) or body.get("short", "") not in said:
             faults.append(f"{at}: {said!r} does not give {name!r} in full with {role}")
@@ -15918,12 +15918,12 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
                 continue
             for node, body in zip(names, bodies, strict=True):
                 name = " ".join((body.get("name_en") or body["name"]).split())
-                line(code, node, body)
+                claim = next((c for c in record.get("claims", []) if c["id"] == body.get("claim_id")), None)
+                want = body.get("note") or claim and claim["text"]  # the body's own sentence, else its claim's
+                line(code, node, body, reaches[body["reach"]]["label"] if "reach" in body and not re.search(r"\bEU(?:'s own)? institutions\b", want or "") else "")
                 if (tag := node.select_one(".who-tag")) is not None and words(tag) != f"{heads['institute']} member" or (tag is not None) != (body.get("member_id") in members and "member_id" in body):
                     faults.append(f"{code}: {name}'s membership tag does not follow the record")
                 told = node.find_next_sibling(class_="who-said")
-                claim = next((c for c in record.get("claims", []) if c["id"] == body.get("claim_id")), None)
-                want = body.get("note") or claim and claim["text"]  # the body's own sentence, else its claim's
                 if want:
                     sentence(f"{code}: {name}", told, want, citation_fields(body, ["note"]) if body.get("note") else claim_citations(claim))
                 elif sources(node) != sorted(citation_fields(body, ["name"])) or not sources(node):

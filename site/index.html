@@ -4194,10 +4194,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     line.appendChild(name); if (tag) line.appendChild(el("span", "who-tag", tag));
     line.appendChild(el("span", "who-word", EU_ROLE[status])); return line;
   }
-  // A body that has the function only for a limited circle (reach) says so wherever its note is not shown; the first printed sheet reads it from the line.
-  function whoReach(line, b, noteShown) {
+  // A body that has the function only for a limited circle (reach) says so, unless its sentence does (told); the overview reads it from the line.
+  function whoReach(line, b, told) {
     if (!b.reach) return line;
-    line.dataset.reach = REACH[b.reach].label; if (!noteShown) { line.appendChild(document.createTextNode(" ")); line.appendChild(el("span", "who-reach", REACH[b.reach].label)); }
+    line.dataset.reach = REACH[b.reach].label; if (!/\bEU(?:'s own)? institutions\b/.test(told || "")) { line.appendChild(document.createTextNode(" ")); line.appendChild(el("span", "who-reach", REACH[b.reach].label)); }
     return line;
   }
   function whoSaid(text, cites) { var said = el("div", "who-said running-text fn-entry"); said.appendChild(el("span", "claim-text", prose(text))).appendChild(cites); return said; }
@@ -4208,7 +4208,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     bodies.forEach(function (b) {
       var status = b.basis, claim = b.claim_id && CLAIM_INDEX[b.claim_id].claim, told = b.note || claim && claim.text || "", ids = b.note ? fieldCitations(b, ["note"]) : claim ? claimCitations(claim) : [], key = [status, !b.note && b.claim_id || "", told, ids.join(" ")].join("|"); // the body's own sentence, else its claim's
       if (!last || !told || last.key !== key) { last = { key: key, node: el("div", "who-body"), said: null }; box.appendChild(last.node); }
-      var line = whoReach(whoLine(b.id, status, bodyLink(fullName(b), b.website), b.member_id && members[b.member_id] && (inst.short_name || inst.name_en || inst.name) + " member"), b, true);
+      var line = whoReach(whoLine(b.id, status, bodyLink(fullName(b), b.website), b.member_id && members[b.member_id] && (inst.short_name || inst.name_en || inst.name) + " member"), b, told);
       if (!told) line.appendChild(cite(fieldCitations(b, ["name"])));
       last.node.insertBefore(line, last.said);
       if (told && !last.said) {
