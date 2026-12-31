@@ -7883,7 +7883,7 @@
           "date": "2024-11-26",
           "event": "exploration_started",
           "instrument": "advisory_report",
-          "description": "The government-appointed AI Commission publishes an advisory recommendation to establish a Swedish AI safety institute able to host a testing laboratory. It says an annual grant of SEK 30 million is needed to run the institute and that a SEK 50 million research fund should be linked to it.",
+          "description": "The government-appointed AI Commission published an advisory recommendation to establish a Swedish AI safety institute able to host a testing laboratory. It said that an annual grant of SEK 30 million was needed to run the institute and that a SEK 50 million research fund should be linked to it.",
           "short": "Government-appointed AI Commission recommends a Swedish AI safety institute.",
           "source_ids": [
             "se-r8-report",
@@ -12734,7 +12734,7 @@
           "date": "2026-11-30",
           "event": "exploration_started",
           "instrument": "advisory_report",
-          "description": "The foreign ministry publishes the report of an expert group that the Foreign Minister had asked for advice on AI. The report calls for examining the role and resources of the National Cyber Security Centre and the opportunity to strengthen its role as an AI safety institute. It does not ask for a new institute to be set up, and it leaves a thorough discussion of the safety of frontier AI models outside its scope.",
+          "description": "The foreign ministry published the report of an expert group that the Foreign Minister had asked for advice on AI. The report called for examining the role and resources of the National Cyber Security Centre and the opportunity to strengthen its role as an AI safety institute. It did not ask for a new institute to be set up, and it left a thorough discussion of the safety of frontier AI models outside its scope.",
           "short": "Expert group recommends examining National Cyber Security Centre's AI safety institute role.",
           "source_ids": [
             "fi-um-ai-geopolitics-2026",
@@ -22384,6 +22384,7 @@
                 "name": "European Data Protection Supervisor (EDPS)",
                 "website": "https://www.edps.europa.eu/",
                 "basis": "mandate",
+                "reach": "eu_institutions",
                 "note": "It supervises AI covered by the EU AI Act in the EU's own institutions, bodies and agencies, and can, under certain conditions, fine them for breaches."
               }
             ],
@@ -22583,6 +22584,7 @@
                 "name": "European Data Protection Supervisor (EDPS)",
                 "website": "https://www.edps.europa.eu/",
                 "basis": "mandate",
+                "reach": "eu_institutions",
                 "note": "It is to receive reports of serious incidents with high-risk AI that EU institutions use, from December 2027 or, for AI in products, August 2028."
               }
             ],
@@ -22599,6 +22601,7 @@
                 "name": "European Data Protection Supervisor (EDPS)",
                 "website": "https://www.edps.europa.eu/",
                 "basis": "mandate",
+                "reach": "eu_institutions",
                 "note": "Where an outside check is needed, it is to assess high-risk biometric AI that EU institutions plan to use, from December 2027."
               }
             ],
@@ -22616,6 +22619,7 @@
                 "name": "European Data Protection Supervisor (EDPS)",
                 "website": "https://www.edps.europa.eu/",
                 "basis": "activity",
+                "reach": "eu_institutions",
                 "note": "It ran a first pilot sandbox from March to November 2026 with a recruitment system of the European Commission; whether it will offer one in future is open."
               }
             ],
@@ -28561,7 +28565,7 @@
           "date": "2026-07-28",
           "event": "designated",
           "instrument": "administrative",
-          "description": "The Ministry of Digital states that Malaysia has established the Malaysia AI Safety Institute, covering safety evaluations, testing and red teaming.",
+          "description": "The Ministry of Digital stated that Malaysia had established the Malaysia AI Safety Institute, covering safety evaluations, testing and red teaming.",
           "source_ids": [
             "my-digital-2026-07",
             "my-bernama-2026-07"

@@ -86,6 +86,10 @@ def body_names(body: dict, keys: tuple[str, ...] = ("name", "name_en")) -> set[s
     return {body[key].replace("\u2019", "'").casefold() for key in keys if body.get(key)}
 
 
+# "EU institutions" or "the EU's own institutions": whom a body serves, not the member states.
+EU_INSTITUTIONS = re.compile(r"\bEU(?:['\u2019]s own)? institutions\b")
+
+
 def check_coverage(record: dict, vocabularies: dict, institutes: dict[str, dict]) -> list[str]:
     """One cell per code, no body twice in a cell across its bodies, sector_bodies and pending_law, never the state's own institute, the related body's own names where a
     cell points to one, and a linked claim that matches the body."""
@@ -117,6 +121,8 @@ def check_coverage(record: dict, vocabularies: dict, institutes: dict[str, dict]
         if any(body_names(one) & body_names(other) or "body_id" in one and one["body_id"] == other.get("body_id") for one, other in itertools.combinations(named, 2)):
             errors.append(f"{at}: a body is named twice")
         for body in named:
+            if record["id"] == "EU" and EU_INSTITUTIONS.search(body.get("note", "")) and body.get("reach") != "eu_institutions":
+                errors.append(f"{at}: the note on {body['name']!r} limits it to EU institutions, so the entry needs the reach eu_institutions: the member states' pages show the name without the note")
             if "reach" in body and (body["reach"] not in vocabularies.get("body_reach", {}) or "note" not in body):
                 errors.append(f"{at}: {body['name']!r} has the reach {body['reach']!r}, which needs a code of dataset.vocabularies.body_reach and a note that says it")
             if own & body_names(body, ("name", "name_en", "short")):
