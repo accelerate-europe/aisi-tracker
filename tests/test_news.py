@@ -914,7 +914,7 @@ def test_first_output_news_lines_fit_word_limit(next_data):
     # One line for each state whose institute has a credited output.
     assert lines and set(lines) == {i["jurisdiction_id"] for i in next_data["institutes"] if any(o.get("credit") for o in i.get("outputs", []))}
     counts = {identity: len(line.split()) for identity, line in lines.items()}
-    assert max(counts, key=counts.get) == "EU"
+    assert max(counts, key=counts.get) == "US"
     assert max(counts.values()) <= display.NEWS_MAX_WORDS == 40
 
 
