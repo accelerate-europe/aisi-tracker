@@ -16990,14 +16990,14 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for region in ("header", "footer"):
             if [wordmark_shape(link) for link in soup.select(f"body > {region} .wordmark")] != wordmarks[region]:
                 problem(f"expected one AE wordmark in {region}, the same as the tracker page's")
-        # How we searched ends Sources, with the check dates, which stand there alone; a state without an institute record leads to it from its head.
+        # How we searched ends Sources, with the check dates, which stand there alone; the head leads to it, after the date of the data.
         notes = soup.select("main #sources #how")
         if len(soup.find_all(id="how")) != 1 or len(notes) != 1 or notes[0].find_next_sibling() is not None:
             problem("expected one How we searched note ending the Sources section")
         if "Last full check" in " ".join(node.get_text(" ", strip=True) for node in soup.select("main #cite-section")):
             problem("Cite must not repeat the check dates")
-        if len(soup.select("header .state-head > .state-checkline")) != (0 if record.get("institute_id") else 1):
-            problem("a state without an institute record needs one line in its head that leads to How we searched, and a state with one has none")
+        if len(soup.select('header .state-head > .state-checkline > a[href="#how"]')) != 1:
+            problem("the head needs one line that leads to How we searched")
         # The owner's wording rule of 14 Dec 2026: the note's first line gives the record's check date
         # after one label, and no drawn page says when the next check is.
         check = record["check"]

@@ -194,9 +194,9 @@ STATE_STYLE = """
 .state-page :is(.state-rest, .state-bodies, .state-why, .state-sources, .cite) { max-width: var(--text-edge); } /* boxes and lists end at the one edge too (item 15c) */
 .state-page .state-sources > ol { margin-top: 0; } .state-page .state-sources > h3 { margin: 0 0 var(--step-a); }
 .state-page .state-sources > details { margin-top: var(--sp-3); } .state-page .source-quotes > .quote-body, .state-page .source-quotes .quote-text { font: var(--type-meta); }
-.state-page :is(.state-checkline, .state-pdf) { color: var(--muted); margin: var(--sp-2) 0 0; } .state-page .state-pdf { margin-top: var(--sp-4); }
+.state-page .state-checkline { color: var(--muted); margin: var(--sp-2) 0 0; } .state-page .state-key + .state-checkline { margin-top: var(--sp-4); }
 .state-page .state-head > .status-note { margin-top: var(--sp-1); max-width: var(--content-width); }
-.state-page :is(.state-checkline, .state-pdf) a { color: inherit; white-space: nowrap; }
+.state-page .state-checkline a { color: inherit; white-space: nowrap; }
 .state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--step-c) 0 0; font: var(--type-meta); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
 .state-page .state-sources > .how .running-text { font: inherit; } .state-page .state-sources > .how > h3 { color: var(--ink); }
 .state-page #cite-section > h2 { font: var(--type-label); margin-bottom: var(--sp-2); } .state-page #cite-section > .cite { font: var(--type-meta); } /* with the credits and licences, at the foot */
@@ -208,7 +208,7 @@ STATE_STYLE = """
   :root[data-js] .state-page .partner-lines > .partner-line:not(.open) { display: flex; }
   .state-page details::details-content { content-visibility: visible; display: contents; }
   /* Words that only lead to a place on the screen. */
-  .state-page :is(.archive-copy, .sep-gap:has(+ .archive-copy), .publication-count, .state-checkline, .state-pdf, .who-institute .who-said:has(> a[href^="#"]), a[href$="#definition"], .who-legend > a, a[href*="publications.html"]:not(.print-part, .development-text *), .quote, .source-statement, .reread-tail, .sep-gap:has(+ .reread-tail)), #coverage :is(.who-legend, .who-peer, .who-more, .who-box .who-institute:not(:has(.fn-own-note))), .state-page footer .wordmark, .state-page #foot :is(.sep-gap, .meta-item:has(> a)) { display: none; }
+  .state-page :is(.archive-copy, .sep-gap:has(+ .archive-copy), .publication-count, .state-checkline, .who-institute .who-said:has(> a[href^="#"]), a[href$="#definition"], .who-legend > a, a[href*="publications.html"]:not(.print-part, .development-text *), .quote, .source-statement, .reread-tail, .sep-gap:has(+ .reread-tail)), #coverage :is(.who-legend, .who-peer, .who-more, .who-box .who-institute:not(:has(.fn-own-note))), .state-page footer .wordmark, .state-page #foot :is(.sep-gap, .meta-item:has(> a)) { display: none; }
   /* One grid for the sheet: names and dates in the rail, then the text; inside the text, a cell's name or an entry's date, then its words. */
   /* One vertical scale (owner, 30 Dec 2026): a heading to its own content, between entries, before a group, before a section. A list in small type takes the same steps, closer. */
   .state-page, .state-page :is(.print-overview, .print-sources, .print-notes) { --gap-a: calc(1.5mm * var(--dense)); --gap-b: calc(3mm * var(--dense)); --gap-c: calc(6.5mm * var(--dense)); --gap-d: calc(10mm * var(--dense)); }
@@ -449,10 +449,10 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     # A link from one part of the record to another (the check line to "How we checked") stays on the page.
     page_ids = frozenset(tag["id"] for part in [rendered["head"], *(section["html"] for section in rendered["sections"])]
                          for tag in BeautifulSoup(part, "html.parser").find_all(id=True))
-    # The PDF stands in the head too (30 Dec 2026): it ends the check line, or takes a line of its own under an institute's facts.
-    head, checked = re.subn(r'(<p class="small state-checkline">.*?)(?=</p>)', lambda line: f"{line[1]} \u00b7 {pdf}", fix_depth(rendered["head"], page_ids), count=1, flags=re.S)
-    if not checked:
-        head = head.removesuffix("</div>") + f'<p class="small state-pdf">{pdf}</p></div>'
+    # The PDF stands in the head too (30 Dec 2026): it ends the line with the date of the data.
+    head, dated = re.subn(r'(<p class="small state-checkline">.*?)(?=</p>)', lambda line: f"{line[1]} \u00b7 {pdf}", fix_depth(rendered["head"], page_ids), count=1, flags=re.S)
+    if not dated:
+        raise ValueError(f"{record_id}: the page's head has no line with the date of the data")
     sections = [dict(section, html=fix_depth(section["html"], page_ids)) for section in rendered["sections"]] + [{"id": "cite-section", "nav": "Cite", "title": "Cite", "html": cite}]
     share = share_tags(title, path, image_alt_text(published, page_heading(site_source) or METHOD_TITLE))
     return page_frame(

@@ -90,7 +90,7 @@ const $=()=>({closest:()=>({querySelector:()=>entries})}), recordSetup=()=>({J:{
 const enhance=()=>{}, savedLinks=()=>{}, stateParts=()=>({}); // this record has no institute and no developments: no parts
 // statePage() moves the finished record's parts with real selectors, which this small DOM does not have: the gate reads its
 // result on every built page (check_state_pages). Here the record passes through whole, so the frame around it is tested.
-const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p class="state-status">'+LABEL[j.status]+'</p></div>',
+const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p class="state-status">'+LABEL[j.status]+'</p><p class="small state-checkline">Data as of</p></div>',
   sections:[{id:'record',nav:'Record',title:'Record & <more>',html:card.outerHTML.replace(' id="'+card.id+'"','')}],
   status:LABEL[j.status], sentence:'No AI security institute identified', stop:statusSwatch(j.status).outerHTML, correctionHref:correctionLink(j,m).href});
 const citedOrder=()=>[]; // this record cites nothing
@@ -208,8 +208,8 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     assert [a.get_text() for a in links] == ["Download as PDF", "Download this record (JSON)", "Suggest a correction", "Main page", "Compare the institutes", *listed, "Full method"]
     if listed:
         assert links[5]["href"] == "../index.html#world"
-    # The PDF stands in the head too, on the check line or under an institute's facts.
-    assert [a["href"] for a in soup.select("header .state-head > :is(.state-checkline, .state-pdf) > a[download]")] == ["gb.pdf"]
+    # The PDF stands in the head too, on the line with the date of the data.
+    assert [a["href"] for a in soup.select("header .state-head > .state-checkline > a[download]")] == ["gb.pdf"]
     assert links[0]["href"] == posixpath.basename(agent_files.state_pdf("GB")) and links[2]["href"] == rendered["correctionHref"]
     # The foot line of every printed sheet and the line at the head of the first, as the CSS strings that the print section reads.
     assert soup.html["style"].startswith(f"--print-name: 'AI safety and security institutions: {record['name']} \u00b7 ")

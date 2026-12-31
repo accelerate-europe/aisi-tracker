@@ -63,7 +63,7 @@ def built_state(tmp_path):
       <link rel="stylesheet" href="{relative("assets/style.css")}?v=123#style">
       </head><body><header><div class="topbar">{SAVED_WORDMARK}</div><a class="navtitle" href="{back}">Back to the tracker</a><nav class="secnav"><a href="{back}#functions">Compare the institutes</a></nav>
       <h1 id="state-name">United Kingdom<span class="vh">: Established</span><i class="sw st-established"><svg><circle class="status-fill"></circle></svg></i></h1>
-      <div class="state-head" id="c-gb"><p class="state-status">AI security institute <a class="status-word" href="{relative("index.html")}#status-def-established">established</a> 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div></div></header>
+      <div class="state-head" id="c-gb"><p class="state-status">AI security institute <a class="status-word" href="{relative("index.html")}#status-def-established">established</a> 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div><p class="small state-checkline"><a href="#how">How we searched</a></p></div></header>
       <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
       <section class="state-section" id="sources"><h2>Sources</h2><div class="state-sources"><div class="how" id="how"><p>How we checked</p><p class="running-text">Last full check: by 16 Oct 2026.</p></div></div></section>
       <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456"><span class="ext-tail">DOI</span></a></p>
