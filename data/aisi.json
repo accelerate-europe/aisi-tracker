@@ -66714,6 +66714,53 @@
           "functions": [
             "international_cooperation"
           ]
+        },
+        {
+          "date": "2025-07-01",
+          "type": "digest",
+          "title": "K-AISI, 2025년 6월 AI 안전 동향 목록",
+          "source_ids": [
+            "kr-aisi-trends-list-2025-06"
+          ],
+          "lineage": "monthly-ai-safety-trends-list",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published the list on its own news board; the lists count once, as a series dated by the first one found.",
+          "qualifies_as": "none",
+          "qualification_note": "A monthly list of AI safety developments; it reports no evaluation or test result of its own.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2025-07-01"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "risk_monitoring"
+          ]
+        },
+        {
+          "date": "2026-06-30",
+          "type": "report",
+          "title": "The Securitization of Artificial Intelligence in National Security: Global Trends and Policy Implications",
+          "source_ids": [
+            "kr-aisi-securitization-post",
+            "kr-nia-securitization-article"
+          ],
+          "lineage": "securitization-of-ai-in-national-security",
+          "attribution": "own_publication",
+          "attribution_note": "The institute announces the article on its own news board as written by its researchers, and the journal names the institute for both authors; the National Information Society Agency (NIA) published it in its journal.",
+          "qualifies_as": "none",
+          "qualification_note": "Policy analysis of how states treat AI as a matter of national security and what follows for South Korea; it reports no evaluation or test result.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2026-06-30"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "policy_advice"
+          ]
         }
       ],
       "head": {
@@ -67120,6 +67167,26 @@
           "text": "It has carried out research analysing AI risks in democracy and healthcare.",
           "source_ids": [
             "kr-seminar-8-2026"
+          ]
+        },
+        {
+          "id": "claims-7d1c0e5a4b8f4e0c9a6d2f3b5c7e9a11",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "activity",
+          "text": "It published a monthly list of AI safety trends, selected each week by its experts.",
+          "source_ids": [
+            "kr-aisi-trends-list-2025-06"
+          ]
+        },
+        {
+          "id": "claims-3e9b6f2d1c7a4d58b0e4a5f6c8d7b922",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "activity",
+          "text": "Its researchers analysed AI as a matter of national security and set out what follows for South Korea's policy.",
+          "source_ids": [
+            "kr-aisi-securitization-post"
           ]
         }
       ],
@@ -327863,6 +327930,425 @@
         "retrieved": "2026-12-31T11:05:43Z",
         "sha256": "c6bb11f24d5952b231ccbfd6fef9c435192029358769ad08690385f770064d40",
         "text_sha256": "5ae79a2fb908bcc487413fa962011fcd50b8380381376fb49abcf5264d3f4e2e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-aisi-trends-list-2025-06",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/68",
+      "title": "K-AISI, 2025년 6월 AI 안전 동향 목록",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2025-07-01",
+      "title_en": "K-AISI, list of AI safety trends for June 2025",
+      "accessed": "2026-12-31",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "K-AISI, 2025년 6월 AI 안전 동향 목록",
+          "gloss": "K-AISI, list of AI safety trends for June 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-safety-trends-list"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "등록일 2025-07-01 09:00:00",
+          "gloss": "Posted 2025-07-01 09:00:00",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-safety-trends-list"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-safety-trends-list"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "K-AISI가 6월 한 달간 선정한 AI 안전 동향을 한눈에 볼 수 있는 목록을 공개합니다. 이번 자료는 박사급 전문가들이 매주 선정한 8-10개 핵심 이슈들을 정책, 산업, 기술, 기타 분야별로 정리한 것으로",
+          "gloss": "K-AISI releases a list that shows at a glance the AI safety trends it selected during June. This material sorts the 8 to 10 key issues that doctoral-level experts select each week into policy, industry, technology and other areas",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-safety-trends-list"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-safety-trends-list"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-safety-trends-list"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-safety-trends-list"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-7d1c0e5a4b8f4e0c9a6d2f3b5c7e9a11"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "6월 중 글로벌 AI 안전 분야에서 다뤄진 주요 주제들을 일목요연하게 확인할 수 있습니다. 주간 동향을 월 단위로 집약한 이 목록은",
+          "gloss": "the main topics covered in the global AI safety field during June can be seen at a glance. This list, which brings the weekly trends together by month,",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-safety-trends-list"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-safety-trends-list"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "monthly-ai-safety-trends-list",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:05:42Z",
+        "sha256": "75498d8306e2a93bc173c304763a15bdddbaac0717a32eb44d9be041eccddf2f",
+        "text_sha256": "373a8207d9bb09f8bd6050742e3ece8ca022eb672aaa703ea1de62d82b307bb8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-aisi-securitization-post",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/111",
+      "title": "인공지능의 국가안보화, 글로벌 동향과 정책적 함의 [NIA 정보화정책 제33권 제2호]",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2026-06-30",
+      "title_en": "The Securitization of AI in National Security: Global Trends and Policy Implications [NIA Informatization Policy, vol. 33 no. 2]",
+      "accessed": "2026-12-31",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "등록일 2026-06-30 17:02:00",
+          "gloss": "Posted 2026-06-30 17:02:00",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "인공지능안전연구소 연구진이 작성한 논문 「인공지능의 국가안보화: 글로벌 동향과 정책적 함의」가 한국지능정보사회진흥원(NIA)이 발간하는 『정보화정책』 제33권 제2호에 게재되었습니다.",
+          "gloss": "The paper “The Securitization of AI in National Security: Global Trends and Policy Implications”, written by researchers of the AI Safety Institute, has been published in vol. 33 no. 2 of Informatization Policy, issued by the National Information Society Agency (NIA).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "논문은 인공지능의 안보화(securitization) 과정을 중심으로 주요 글로벌 동향과 각국의 정책적 대응을 분석했습니다.",
+          "gloss": "The paper analysed the main global trends and the policy responses of states, centred on the process of the securitisation of AI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "또한 연구는 인공지능 국가안보의 개념을 기존의 인공지능 안전 및 보안 개념과 구분해 제시하고, 국가전략, 군사적 활용, CBRN, 정보 조작, 사이버 위협 등 여러 차원에서 인공지능 시대의 새로운 안보 지형을 조망했습니다. 나아가 인공지능 기반 위협에 대한 글로벌 대응과 국제 규범 형성의 중요성을 논의하고, 한국이 단순한 규범 수용자를 넘어 능동적인 규범 설계자로서 국제사회에서 전략적 입지를 확보해야 한다는 정책적 방향성을 제시했습니다.",
+          "gloss": "The study also set the concept of AI national security apart from the existing concepts of AI safety and security, and surveyed the new security landscape of the AI era from several angles, including national strategy, military use, CBRN, information manipulation and cyber threats. It went on to discuss the importance of a global response to AI-based threats and of forming international norms, and set out the policy direction that Korea should go beyond merely accepting norms and secure a strategic position in the international community as an active designer of them.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-3e9b6f2d1c7a4d58b0e4a5f6c8d7b922"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "securitization-of-ai-in-national-security",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:05:43Z",
+        "sha256": "5b5cd2bdb367fd2c5aced9b2977314f8cff174269853b46d822afffd2fa1c991",
+        "text_sha256": "ecad0a30572fcfefba047c7cfb1c85205b2ce9b3c2c650faf5ee77dc0f57d885",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-nia-securitization-article",
+      "url": "https://koreascience.or.kr/article/JAKO202620454156752.page",
+      "title": "인공지능의 국가안보화: 글로벌 동향과 정책적 함의",
+      "publisher": "National Information Society Agency (NIA)",
+      "type": "primary",
+      "published": "2026-06-30",
+      "title_en": "The Securitization of Artificial Intelligence in National Security: Global Trends and Policy Implications",
+      "accessed": "2026-12-31",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "The Securitization of Artificial Intelligence in National Security: Global Trends and Policy Implications",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "장영균 (한국전자통신연구원 인공지능안전연구소)",
+          "gloss": "Jang Yeongkyun (AI Safety Institute, Electronics and Telecommunications Research Institute)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "최민석 (한국전자통신연구원 인공지능안전연구소)",
+          "gloss": "Choi Minn Seok (AI Safety Institute, Electronics and Telecommunications Research Institute)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Published : 2026.06.30",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "securitization-of-ai-in-national-security"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "securitization-of-ai-in-national-security",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:06:39Z",
+        "sha256": "9f8488f9484ae64b53b717449175117f5a3c3a5255b0b5bb9f08f0a569d86a10",
+        "text_sha256": "ddebfea3f00f7e3d9608a3a3be3d7bae50a4ab59b08d6dca9bcabfba73fdfb22",
         "text_scheme": 1
       }
     }
