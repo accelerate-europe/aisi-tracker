@@ -317701,7 +317701,7 @@
       "origin": "TW",
       "excerpts": [
         {
-          "text": "42001 資訊技術－人工智慧－管理系統 Information technology − Artificial intelligence − Management system 制定 Established 2026.6.9 ISO/IEC 42001:2023",
+          "text": "資訊技術－人工智慧－管理系統 Information technology − Artificial intelligence − Management system 制定 Established",
           "supports": [
             [
               "jurisdictions",
@@ -317716,11 +317716,11 @@
               "note"
             ]
           ],
-          "gloss": "National standard 42001, Information technology, Artificial intelligence, Management system: established 9 June 2026; reference standard ISO/IEC 42001:2023",
+          "gloss": "Information technology, Artificial intelligence, Management system: established",
           "accessed": "2026-12-31"
         },
         {
-          "text": "22989 資訊技術－人工智慧－人工智慧概念及 術語 Information technology − Artificial intelligence − Artificial intelligence concepts and terminology 制定 Established 2026.6.9 ISO/IEC 22989:2022",
+          "text": "資訊技術－人工智慧－人工智慧概念及 術語 Information technology − Artificial intelligence − Artificial intelligence concepts and terminology 制定 Established 2026.6.9 ISO/IEC 22989:2022 35.020 01.040.35 表",
           "supports": [
             [
               "jurisdictions",
@@ -317735,11 +317735,11 @@
               "note"
             ]
           ],
-          "gloss": "National standard 22989, Information technology, Artificial intelligence, Concepts and terminology: established 9 June 2026; reference standard ISO/IEC 22989:2022",
+          "gloss": "Information technology, Artificial intelligence, Concepts and terminology: established 9 June 2026; reference standard ISO/IEC 22989:2022; classification 35.020, 01.040.35",
           "accessed": "2026-12-31"
         },
         {
-          "text": "資訊技術－人工智慧－提供人工智慧管理系 統之稽核及驗證機構的要求事項 Information technology — Artificial intelligence — Requirements for bodies providing audit and certification of artificial intelligence management systems 徵求意見 Soliciting review ISO/IEC 42006:2025",
+          "text": "資訊技術－人工智慧－提供人工智慧管理系 統之稽核及驗證機構的要求事項 Information technology — Artificial intelligence — Requirements for bodies providing audit and certification of artificial intelligence management systems 徵求意見 Soliciting review ISO/IEC 42006:2025 03.120.20 35.020 草",
           "supports": [
             [
               "jurisdictions",
@@ -317754,7 +317754,7 @@
               "note"
             ]
           ],
-          "gloss": "Draft: Information technology, Artificial intelligence, Requirements for bodies providing audit and certification of artificial intelligence management systems; stage: soliciting review; reference standard ISO/IEC 42006:2025",
+          "gloss": "Information technology, Artificial intelligence, Requirements for bodies providing audit and certification of artificial intelligence management systems; stage: soliciting review; reference standard ISO/IEC 42006:2025; classification 03.120.20, 35.020",
           "accessed": "2026-12-31"
         }
       ],
