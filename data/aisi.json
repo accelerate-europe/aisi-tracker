@@ -50470,6 +50470,257 @@
             "model_testing",
             "evaluation_methods"
           ]
+        },
+        {
+          "date": "2024-11-25",
+          "type": "report",
+          "title": "Lessons from studying two-hop latent reasoning",
+          "source_ids": [
+            "gb-listed-2411-16353",
+            "gb-listed-2411-16353-paper"
+          ],
+          "lineage": "lessons-from-studying-two-hop-latent-reasoning",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Apollo Research",
+            "UC Berkeley",
+            "Truthful AI"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations. The date is that of the first version; the credit dates from the institute's listing.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-09-06"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2025-02-03",
+          "type": "report",
+          "title": "Model tampering attacks enable more rigorous evaluations of LLM capabilities",
+          "source_ids": [
+            "gb-listed-2502-05209",
+            "gb-listed-2502-05209-paper"
+          ],
+          "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "University of Maryland",
+            "ML Alignment & Theory Scholars",
+            "MIT",
+            "University of Toronto",
+            "Northeastern University",
+            "Haize Labs",
+            "Dalhousie University",
+            "University of Waterloo",
+            "Apollo Research",
+            "University of Oxford"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations. The date is that of the first version; the credit dates from the institute's listing.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-03-02"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2025-02-04",
+          "type": "report",
+          "title": "Why human-AI relationships need socioaffective alignment",
+          "source_ids": [
+            "gb-listed-2502-02528",
+            "gb-listed-2502-02528-paper"
+          ],
+          "lineage": "why-human-ai-relationships-need-socioaffective-alignment",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "University of Oxford",
+            "Google DeepMind",
+            "Contextual AI",
+            "Meedan"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations.",
+          "qualifies_as": "none",
+          "qualification_note": "Position paper, which sets out an argument, recommendations or open questions.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-02-04"
+          },
+          "topics": [
+            "influence"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2025-05-06",
+          "type": "report",
+          "title": "An alignment safety case sketch based on debate",
+          "source_ids": [
+            "gb-listed-2505-03989",
+            "gb-listed-2505-03989-paper"
+          ],
+          "lineage": "an-alignment-safety-case-sketch-based-on-debate",
+          "attribution": "own_publication",
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper developing a safety argument for AI trained by debate, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-05-06"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2025-05-01",
+          "type": "report",
+          "title": "A mathematical philosophy of explanations in mechanistic interpretability",
+          "source_ids": [
+            "gb-listed-2505-00808",
+            "gb-listed-2505-00808-paper"
+          ],
+          "lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability",
+          "attribution": "own_publication",
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper proposing a definition for research into how AI models work, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-05-01"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2025-06-30",
+          "type": "report",
+          "title": "STACK: Adversarial attacks on LLM safeguard pipelines",
+          "source_ids": [
+            "gb-listed-2506-24068",
+            "gb-listed-2506-24068-paper"
+          ],
+          "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "FAR.AI",
+            "University of Oxford"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations. The date is that of the first version; the credit dates from the institute's listing.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-07-18"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2025-06-16",
+          "type": "report",
+          "title": "Avoiding obfuscation with prover-estimator debate",
+          "source_ids": [
+            "gb-listed-2506-13609",
+            "gb-listed-2506-13609-paper"
+          ],
+          "lineage": "avoiding-obfuscation-with-prover-estimator-debate",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Google DeepMind"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside Google DeepMind. The institute's page gives 15 June 2025, a day before arXiv's first version, whose date is used here.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-06-16"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2025-05-31",
+          "type": "report",
+          "title": "Existing Large Language Model unlearning evaluations are inconclusive",
+          "source_ids": [
+            "gb-listed-2506-00688",
+            "gb-listed-2506-00688-paper"
+          ],
+          "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Carnegie Mellon University",
+            "University of Oxford"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-05-31"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2025-07-04",
+          "type": "report",
+          "title": "Lessons from a chimp: AI \"scheming\" and the quest for ape language",
+          "source_ids": [
+            "gb-listed-2507-03409",
+            "gb-listed-2507-03409-paper"
+          ],
+          "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language",
+          "attribution": "own_publication",
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute.",
+          "qualifies_as": "none",
+          "qualification_note": "Position paper, which sets out an argument, recommendations or open questions.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-07-04"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "research"
+          ]
         }
       ],
       "head": {
@@ -282858,6 +283109,1969 @@
         "retrieved": "2026-12-30T13:08:50Z",
         "sha256": "4836083433cbf5d0c1e95d2f2aaf96b20cf924267b0c32b537abe5dc85874323",
         "text_sha256": "4aab4140648f4946f1b6ce9d727d8d32d1a43335379d3aa7801902fa718c063a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2411-16353",
+      "url": "https://www.aisi.gov.uk/research/lessons-from-studying-two-hop-latent-reasoning",
+      "title": "Lessons from studying two-hop latent reasoning",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-09-06",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Lessons from studying two-hop latent reasoning",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-studying-two-hop-latent-reasoning"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-studying-two-hop-latent-reasoning"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Sep 6, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-studying-two-hop-latent-reasoning"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-studying-two-hop-latent-reasoning"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We fine-tune LLMs (including Llama 3 8B and GPT-4o) on synthetic facts and test two-hop reasoning over these facts.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-studying-two-hop-latent-reasoning"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-studying-two-hop-latent-reasoning"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "potentially enabling oversight of capable LLM agents",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-studying-two-hop-latent-reasoning"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "lessons-from-studying-two-hop-latent-reasoning",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:02Z",
+        "sha256": "2422bbb84721a2fd3dd3e29f0a2b36772bf77fc8524186cb0a2ec25bda367cae",
+        "text_sha256": "6493292cf302658ae3d2fddba7a3f5d8f14a256494a70e849386b90aed249ba6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2411-16353-paper",
+      "url": "https://arxiv.org/pdf/2411.16353v1",
+      "title": "Lessons from studying two-hop latent reasoning",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2024-11-25",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "UK AI Safety Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-studying-two-hop-latent-reasoning"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-studying-two-hop-latent-reasoning"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Apollo Research UK AI Safety Institute UC Berkeley & TruthfulAI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-studying-two-hop-latent-reasoning"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "25 Nov 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-studying-two-hop-latent-reasoning"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "lessons-from-studying-two-hop-latent-reasoning",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:02Z",
+        "sha256": "f5f805bf765d60521f5dfcab44d529a306e0938921b6c9199ec0e7804d460880",
+        "text_sha256": "cd5fff6daa27adbda33d191f59f588ce54597b3406daba6f7cd5075d3134a82e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2502-05209",
+      "url": "https://www.aisi.gov.uk/research/model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities-2",
+      "title": "Model tampering attacks enable more rigorous evaluations of LLM capabilities",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-03-02",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Model tampering attacks enable more rigorous evaluations of LLM capabilities",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Mar 2, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We pit state-of-the-art techniques for removing harmful LLM capabilities against a suite of 5 input-space and 6 model tampering attacks.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:06Z",
+        "sha256": "0d68f10aa5b499fc641e9878496437f491495ac94df4923ad170687c6785e217",
+        "text_sha256": "5493979e5720407bc514649855367afb90d3782a703f142743f7103c56c03985",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2502-05209-paper",
+      "url": "https://arxiv.org/pdf/2502.05209v1",
+      "title": "Model tampering attacks enable more rigorous evaluations of LLM capabilities",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-02-03",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "4 UK AI Safety Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "1 University of Maryland 2 ML Alignment",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "& Theory Scholars 3 MIT 4 UK AI Safety Institute 5 University of",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Toronto",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Northeastern University",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Haize Labs",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Dalhousie Univer-",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "9 University of Waterloo 10 Apollo Research 11 University of",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Oxford. Correspondence to: Stephen",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "3 Feb 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "model-tampering-attacks-enable-more-rigorous-evaluations-of-llm-capabilities",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:06Z",
+        "sha256": "b14ea0861af425e97392d8f6a7eba671dd21e0bac2c4cdbe75b2f8294ad3cd06",
+        "text_sha256": "a908cd3ebf130b705e9458d825710453469be8385c53228a77a4fbbc2d8b7fce",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2502-02528",
+      "url": "https://www.aisi.gov.uk/research/why-human-ai-relationships-need-socioaffective-alignment-2",
+      "title": "Why human-AI relationships need socioaffective alignment",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-02-04",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Why human-AI relationships need socioaffective alignment",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Feb 4, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We explore how increasingly capable AI agents may generate the perception of deeper relationships with users, especially as AI becomes more personalised and agentic.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "necessitates a new focus on socioaffective alignment",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "why-human-ai-relationships-need-socioaffective-alignment",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:09Z",
+        "sha256": "997c29a76aca69fcf0ad62c40f236b66d03c81232df60b913b05f854193c5730",
+        "text_sha256": "ecb37d2780f1f005f2e295c2bcac1544a77e8db6f9b82201cb7f8e8ad0421d9f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2502-02528-paper",
+      "url": "https://arxiv.org/pdf/2502.02528v1",
+      "title": "Why human-AI relationships need socioaffective alignment",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-02-04",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "2 UK AI Safety Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Oxford Internet Institute, University of Oxford",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Google DeepMind",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "5 Contextual AI 6 Meedan",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "4 Feb 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "why-human-ai-relationships-need-socioaffective-alignment"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "why-human-ai-relationships-need-socioaffective-alignment",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:09Z",
+        "sha256": "6cd7c2236f29cba57877f543d76d51dacc8125b54f7946add8beb16177d9bb27",
+        "text_sha256": "64ff0a1082f87502589d7fa18ff4eda4887e2e59956b0a9ad04d36fe9d694828",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2505-03989",
+      "url": "https://www.aisi.gov.uk/research/an-alignment-safety-case-sketch-based-on-debate",
+      "title": "An alignment safety case sketch based on debate",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-05-06",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "An alignment safety case sketch based on debate",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "an-alignment-safety-case-sketch-based-on-debate"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "an-alignment-safety-case-sketch-based-on-debate"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "May 6, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "an-alignment-safety-case-sketch-based-on-debate"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "an-alignment-safety-case-sketch-based-on-debate"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "an-alignment-safety-case-sketch-based-on-debate"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "This paper outlines the value of debate for AI safety, as well as the assumptions and further research required to make debate work.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "an-alignment-safety-case-sketch-based-on-debate"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "an-alignment-safety-case-sketch-based-on-debate"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "an-alignment-safety-case-sketch-based-on-debate",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:11Z",
+        "sha256": "59ea8d91f1cd59062e49bed97d278cd01bfa1f8d39f523c50b1becd20176ec37",
+        "text_sha256": "2d5a438d77a5b5eb49a2623841d895464a21e1eb721cc3572a2049d741f5910d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2505-03989-paper",
+      "url": "https://arxiv.org/pdf/2505.03989v1",
+      "title": "An alignment safety case sketch based on debate",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-05-06",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "geoffrey.irving@dsit.gov.uk UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "an-alignment-safety-case-sketch-based-on-debate"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "an-alignment-safety-case-sketch-based-on-debate"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "6 May 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "an-alignment-safety-case-sketch-based-on-debate"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "an-alignment-safety-case-sketch-based-on-debate",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:11Z",
+        "sha256": "c854e9cac39cee5c7c09fd5384083d84b9904e252711046266c2c2691344168b",
+        "text_sha256": "6ab32ed0c431e0cf88fc2fa4509c85a5688415230cbb02b657f94d4c1186c185",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2505-00808",
+      "url": "https://www.aisi.gov.uk/research/a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability",
+      "title": "A mathematical philosophy of explanations in mechanistic interpretability",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-05-01",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "A mathematical philosophy of explanations in mechanistic interpretability",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "May 1, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We propose a definition of Mechanistic Interpretability (MI)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:13Z",
+        "sha256": "9240ba8e9071b84aa3db87af973f5ef3b413a1a0b61fe12082922218f5f4d2cf",
+        "text_sha256": "36dcbe6ca25e3f94493c4757b202c5a5841eaa3cb7836c8d36deaf54391e74ad",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2505-00808-paper",
+      "url": "https://arxiv.org/pdf/2505.00808v1",
+      "title": "A mathematical philosophy of explanations in mechanistic interpretability",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-05-01",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Louis Jaburi † UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "1 May 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "a-mathematical-philosophy-of-explanations-in-mechanistic-interpretability",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:13Z",
+        "sha256": "d267a08ec85f110ac91a285651a49fdd31ca149e0819f8cff8e9e30e6e159050",
+        "text_sha256": "f54036c01d8f9bdf5a34e42507532849c520a2cdff3c88c1622c2a66a7930b36",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2506-24068",
+      "url": "https://www.aisi.gov.uk/research/stack-adversarial-attacks-on-llm-safeguard-pipelines",
+      "title": "STACK: Adversarial attacks on LLM safeguard pipelines",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-07-18",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "STACK: Adversarial attacks on LLM safeguard pipelines",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Jul 18, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We address this gap by developing and red-teaming an open-source defense pipeline.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:15Z",
+        "sha256": "929146e59cafae2e0f0ef218dc84c4933f0b8359eb3b2ded42b5dfb279f2f3f6",
+        "text_sha256": "ccff2b4f2fecb37c759e4eb9efe270a5d0e82fbffd17fe276f68b3291b98581f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2506-24068-paper",
+      "url": "https://arxiv.org/pdf/2506.24068v1",
+      "title": "STACK: Adversarial attacks on LLM safeguard pipelines",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-06-30",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "2 UK AISI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "FAR.AI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "OATML, University of Oxford",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "30 Jun 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "stack-adversarial-attacks-on-llm-safeguard-pipelines",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:15Z",
+        "sha256": "956d4b7e7eaf39a714769008fdd8dba9414450da20cb7d7d26aa3d6a7fa16737",
+        "text_sha256": "45a54ffb3659ac1bf5cddfa39480ae94b91fc4729523f07fefeef6702836bb2c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2506-13609",
+      "url": "https://www.aisi.gov.uk/research/avoiding-obfuscation-with-prover-estimator-debate",
+      "title": "Avoiding obfuscation with prover-estimator debate",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-06-15",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Avoiding obfuscation with prover-estimator debate",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "avoiding-obfuscation-with-prover-estimator-debate"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "avoiding-obfuscation-with-prover-estimator-debate"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Jun 15, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "avoiding-obfuscation-with-prover-estimator-debate"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We mitigate this problem with a new recursive debate protocol that, under certain stability assumptions, ensures that an honest debater can win with a strategy requiring computational efficiency comparable to their opponent.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "avoiding-obfuscation-with-prover-estimator-debate"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "avoiding-obfuscation-with-prover-estimator-debate"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "avoiding-obfuscation-with-prover-estimator-debate",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:17Z",
+        "sha256": "d92ed52f92fe9dcecc2e6eee784305bb7ddf5ae892a5087c7290dba7988ba2b5",
+        "text_sha256": "bf04a0dec16a570d31ec434f409779de05c5d1d0595bd35e656f6fdd5466eda5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2506-13609-paper",
+      "url": "https://arxiv.org/pdf/2506.13609v1",
+      "title": "Avoiding obfuscation with prover-estimator debate",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-06-16",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "UK AI Security Insitute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "avoiding-obfuscation-with-prover-estimator-debate"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "avoiding-obfuscation-with-prover-estimator-debate"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Google DeepMind UK AI Security Insitute Google DeepMind",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "avoiding-obfuscation-with-prover-estimator-debate"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "16 Jun 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "avoiding-obfuscation-with-prover-estimator-debate"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "avoiding-obfuscation-with-prover-estimator-debate"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "avoiding-obfuscation-with-prover-estimator-debate"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "avoiding-obfuscation-with-prover-estimator-debate",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:18Z",
+        "sha256": "c04a17bd61b6c09ef6ba806881e6aa2c6ff6655eadcbc43f97fcb1a73c5dda78",
+        "text_sha256": "b99bf8016d4526224e68d6c1d1bb4390020d5e9183ad4214d71373cb99cfdcae",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2506-00688",
+      "url": "https://www.aisi.gov.uk/research/existing-large-language-model-unlearning-evaluations-are-inconclusive",
+      "title": "Existing Large Language Model unlearning evaluations are inconclusive",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-05-31",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Existing Large Language Model unlearning evaluations are inconclusive",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "May 31, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "we critically examine standard unlearning evaluation practices and uncover key limitations that shake our trust in those findings",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:20Z",
+        "sha256": "ca76f7c99672c8c5a950a2cae719132a3e5f7abe7fc0d2f597c31ebc1b3d7e6d",
+        "text_sha256": "3b5e74452d707424dbebd047746f99e3c0fdfb9dd1809af728c9ed85efbd79a3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2506-00688-paper",
+      "url": "https://arxiv.org/pdf/2506.00688v1",
+      "title": "Existing Large Language Model unlearning evaluations are inconclusive",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-05-31",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "UK AI Security Institute UK AI Security Institute UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Carnegie Mellon University Carnegie Mellon University Carnegie Mellon University",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "OATML, University of Oxford OATML, University of Oxford",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "31 May 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "existing-large-language-model-unlearning-evaluations-are-inconclusive",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:20Z",
+        "sha256": "2d7ba2388ab6c02d70d1dccebf960c05f6db30952144e4c422bc9bb767b898e6",
+        "text_sha256": "eff369ed57198b228eabfeada24ab1d0c349e7f95d8c0b592493c79cda6668fc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2507-03409",
+      "url": "https://www.aisi.gov.uk/research/lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language",
+      "title": "Lessons from a chimp: AI \"scheming\" and the quest for ape language",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-07-04",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Lessons from a chimp: AI \"scheming\" and the quest for ape language",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Jul 4, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We examine recent research that asks whether current AI systems may be developing a capacity for \"scheming\"",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We recommend that research into AI scheming actively seeks to avoid these pitfalls.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:22Z",
+        "sha256": "7aa30979c2f173d17d013b4324625cb43d7ca9c523b0dd97f084b44575ad889d",
+        "text_sha256": "529dae31be6abf98373f4bc944f026528ed798fc49b4e727b6eb80589cd925f9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2507-03409-paper",
+      "url": "https://arxiv.org/pdf/2507.03409v1",
+      "title": "Lessons from a chimp: AI \"scheming\" and the quest for ape language",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-07-04",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "UK AI Security Institute, 100 Parliament Street, London, UK",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "4 Jul 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "lessons-from-a-chimp-ai-scheming-and-the-quest-for-ape-language",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:22Z",
+        "sha256": "61161507cd9048ec2c54c40e13f1d7095af0c8462c6fe0d492de8f7ea4bd8ec5",
+        "text_sha256": "8073cc50fadc9d87f1af4f49491917eb20227bf8b1a2452741f491a4f1f5a7be",
         "text_scheme": 1
       }
     }
