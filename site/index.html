@@ -3443,7 +3443,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // How an AI Act authority is designated for a role: by the act on record (the role's own where another kind of act gives it), proposed with its latest formal step, or not yet known.
   function authorityStatus(b, role, bases) {
     var step = b.designation_step, own = b.designation_basis_by_role || {};
-    return b.designation_state === "designated" ? ("designated by " + (bases[own[role]] || bases[b.designation_basis] || "an act")).replace(/ /g, "\u00a0")
+    return b.designation_state === "designated" ? "designated\u00a0by\u00a0" + (bases[own[role]] || bases[b.designation_basis] || "an act")
       : b.designation_state === "proposed" ? "proposed" + (step ? ", " + step.text + " on " + nonbreakingDates(fmtDate(step.date)) : "") : "we found no designation";
   }
   var ROLE_PLURAL = { single_point_of_contact: "single points of contact", market_surveillance: "market-surveillance authorities", notifying: "notifying authorities" };
