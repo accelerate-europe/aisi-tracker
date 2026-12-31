@@ -2581,6 +2581,15 @@
             "gb-commons-library-ai-2026"
           ],
           "opening": true
+        },
+        {
+          "id": "national_framework-c1a96e4f7b3245d88f02d5be9374a61c",
+          "date": "2026-11-18",
+          "text": "A committee of MPs recommends a statutory AI regulator separate from the AI Security Institute.",
+          "source_ids": [
+            "gb-bist-committee-ai-safety-report-2026",
+            "gb-bist-committee-publications-2026"
+          ]
         }
       ],
       "related_bodies": [
@@ -6247,6 +6256,14 @@
             "no-digdir-allocation-letter-2026"
           ],
           "opening": true
+        },
+        {
+          "id": "national_framework-8e3f1c6ab27d4950b1d4e79a60c253f8",
+          "date": "2026-09-28",
+          "text": "The government will work to join the International Network for Advanced AI Measurement, Evaluation and Science; the minister left open whether as a member, an associate or an observer.",
+          "source_ids": [
+            "no-storting-question-127326-2026"
+          ]
         }
       ]
     },
@@ -40403,6 +40420,14 @@
             "in-ls-q1645-2026"
           ],
           "opening": true
+        },
+        {
+          "id": "national_framework-5d0b7a92c4e84f1fa3b6c81e27d9f045",
+          "date": "2026-12-24",
+          "text": "The IT ministry is consulting on rules for AI and asks whether the AI Safety Institute should get statutory functions, such as binding evaluation requirements.",
+          "source_ids": [
+            "in-meity-ai-consultation-paper-2026"
+          ]
         }
       ]
     },
@@ -58077,10 +58102,11 @@
             "acronym": "Inria",
             "what": "public digital science research institute",
             "relation": "member",
-            "how": "Is among the foremost national evaluation and security bodies the institute brings together without a new legal structure.",
+            "how": "Is among the foremost national evaluation and security bodies the institute brings together, and since November 2026 steers its part through its own Mission INESIA.",
             "source_ids": [
               "fr-dge",
-              "j7-fr-inria-about"
+              "j7-fr-inria-about",
+              "fr-inria-mission-inesia-2026"
             ]
           },
           {
@@ -67077,6 +67103,21 @@
           "participation": "institute_party",
           "domestic_interagency": false,
           "id": "agreements-f555b595091254f98a5ed278baec4ae5"
+        },
+        {
+          "state": "signed",
+          "date": "2026-04-27",
+          "scope": "Science ministry memorandum of understanding on AI for science, talent and the responsible use of AI. In coordination with the institute, the two sides are to discuss safety frameworks and testing methods.",
+          "source_ids": [
+            "kr-msit-google-deepmind-2026",
+            "kr-aisi-notice-google-deepmind-2026"
+          ],
+          "counterparty": "Google DeepMind",
+          "counterparty_type": "developer",
+          "participation": "named_implementer",
+          "domestic_interagency": false,
+          "id": "agreements-2f7c84d1e05b4a96b3c8170fd6e95a42",
+          "news": "The science ministry and the AI developer Google DeepMind sign a memorandum of understanding and plan further talks, involving the institute, on safety frameworks and testing methods."
         }
       ],
       "wikidata": "Q139585197",
@@ -67592,7 +67633,7 @@
         ]
       },
       "model_access": {
-        "notes": "No access event, legal power or agreement providing for access to, or evaluation of, the models of a developer that has a model in Epoch AI's frontier set was found. Access to a model outside Epoch AI's frontier set: Kakao, which has never had a model in that set, jointly evaluated Kanana-1.5-9.8B with the institute in 2025 (access type not stated), and under the MOU of 28 September 2026 '카카오는 AI 안전성 평가 대상이 되는 자사 AI 모델과 AI 에이전트를 제공하고' (Kakao provides its own AI models and AI agents to be evaluated for AI safety), starting with pre- and post-deployment evaluation of language models. The OpenAI agreement (17 June 2026) shares evaluation methods and benchmarks and provides for neither access to nor evaluation of OpenAI's models; the Anthropic MOU (announced 29 June 2026, signing date not stated) is the science ministry's agreement, under which the institute is to cooperate, not an agreement between the institute and Anthropic. The bilateral agent evaluation with Singapore used models through public APIs. No legal power: the fact-finding powers of Article 40 of the AI Basic Act sit with the Minister of Science and ICT, and Article 10(3) of the Enforcement Decree lets the institute request materials only from state bodies.",
+        "notes": "No access event, legal power or agreement providing for access to, or evaluation of, the models of a developer that has a model in Epoch AI's frontier set was found. Access to a model outside Epoch AI's frontier set: Kakao, which has never had a model in that set, jointly evaluated Kanana-1.5-9.8B with the institute in 2025 (access type not stated), and under the MOU of 28 September 2026 '카카오는 AI 안전성 평가 대상이 되는 자사 AI 모델과 AI 에이전트를 제공하고' (Kakao provides its own AI models and AI agents to be evaluated for AI safety), starting with pre- and post-deployment evaluation of language models. The OpenAI agreement (17 June 2026) shares evaluation methods and benchmarks and provides for neither access to nor evaluation of OpenAI's models; the Anthropic MOU (announced 29 June 2026, signing date not stated) is the science ministry's agreement, under which the institute is to cooperate, not an agreement between the institute and Anthropic. The science ministry's MOU with Google DeepMind of 27 April 2026 plans talks on safety frameworks and testing methods in coordination with the institute; the ministry's announcement states no access to models. The bilateral agent evaluation with Singapore used models through public APIs. No legal power: the fact-finding powers of Article 40 of the AI Basic Act sit with the Minister of Science and ICT, and Article 10(3) of the Enforcement Decree lets the institute request materials only from state bodies.",
         "source_ids": [
           "kr-kakao-mou-2026",
           "epoch-frontier-models",
@@ -67600,7 +67641,9 @@
           "kr-msit-anthropic-2026",
           "sg-kr-agent-2026",
           "kr-ai-basic-act",
-          "kr-ai-basic-act-decree"
+          "kr-ai-basic-act-decree",
+          "kr-msit-google-deepmind-2026",
+          "kr-aisi-notice-google-deepmind-2026"
         ],
         "searches": [
           {
@@ -334465,6 +334508,480 @@
         "retrieved": "2026-12-31T12:44:46Z",
         "sha256": "b4626bd7ce44cd30c545b64d6eb70e804cef83b8e4d714d1377d972a37476c78",
         "text_sha256": "976dbadbd1c82a022c90bbda10c2448cae1ba44209f6f0462b4047a8659829fc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-meity-ai-consultation-paper-2026",
+      "url": "https://www.medianama.com/wp-content/uploads/2026/12/39be1989d4b9e7bbf5232c02ea4886ee.pdf",
+      "title": "Consultation Paper: Regulatory Framework for Artificial Intelligence in India",
+      "publisher": "Ministry of Electronics and Information Technology, India",
+      "type": "primary",
+      "published": "2026-12-24",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "IN",
+      "access_note": "The ministry's paper as hosted by the news site MediaNama; the ministry's own copy could not be opened. The paper asks for comments by 15 January 2027, the government's consultation portal by 31 January 2027.",
+      "excerpts": [
+        {
+          "text": "Regulatory Framework for Artificial Intelligence in India Towards a Safe, Trusted, Innovative, Inclusive and Future-Ready AI Ecosystem Draft for Stakeholder Consultation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-5d0b7a92c4e84f1fa3b6c81e27d9f045"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "24th December 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-5d0b7a92c4e84f1fa3b6c81e27d9f045"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "What should be AISI’s mandate and governance? Should it remain primarily technical and advisory, or have specified statutory functions such as binding evaluation requirements or conformity assessment?",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-5d0b7a92c4e84f1fa3b6c81e27d9f045"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T14:05:10Z",
+        "sha256": "397027f0a6aecdec77c2cab7e2c0b004f8bdd1e11295182ef873c55e29f8e29a",
+        "text_sha256": "ce9d3ba6d9e5331c31c8e661610511a4297a9220f107762ba677845b95c09eae",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-storting-question-127326-2026",
+      "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qnid=127326",
+      "title": "Skriftlig spørsmål fra Guri Melby (V) til digitaliserings- og forvaltningsministeren, Dokument nr. 15:3852 (2025-2026)",
+      "publisher": "Stortinget",
+      "type": "primary",
+      "published": "2026-09-28",
+      "title_en": "Written question from Guri Melby (Liberal Party) to the Minister of Digitalisation and Public Governance, Document no. 15:3852 (2025-2026)",
+      "accessed": "2026-12-31",
+      "language": "no",
+      "origin": "NO",
+      "excerpts": [
+        {
+          "text": "Besvart: 28.09.2026",
+          "gloss": "Answered: 28 September 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-8e3f1c6ab27d4950b1d4e79a60c253f8"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "International Network for Advanced AI Measurement, Evaluation and Science (NAAIMES)",
+          "gloss": "International Network for Advanced AI Measurement, Evaluation and Science (NAAIMES)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-8e3f1c6ab27d4950b1d4e79a60c253f8"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Medlemskap i NAAIMES er, så vidt jeg er kjent med, mulig på flere nivåer – både som hovedmedlem, assosiert medlem og observatør. Vi vil jobbe for å knytte oss til dette nettverket. Jeg vil vurdere nærmere hvilket av disse nivåene som er relevant for oss",
+          "gloss": "Membership of NAAIMES is, as far as I am aware, possible at several levels: as a main member, an associate member and an observer. We will work to connect ourselves to this network. I will consider further which of these levels is relevant for us.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-8e3f1c6ab27d4950b1d4e79a60c253f8"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T14:05:10Z",
+        "sha256": "0f80c5f7d4f64d9028a9ba43e5961ce12062db78ab94d797155a6aa739ec591f",
+        "text_sha256": "c34a889f9400fa32ba8a1324c4bd2a9884a7b0908f77a0340079de07c1a6220d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-bist-committee-ai-safety-report-2026",
+      "url": "https://publications.parliament.uk/pa/cm5902/cmselect/cmbeis/689/report.html",
+      "title": "Guardrails for growth: AI safety and security",
+      "publisher": "Business, Innovation, Science and Trade Committee, House of Commons",
+      "type": "primary",
+      "published": "2026-11-18",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "access_note": "The page refuses automated requests from the maintainers' host; quotations are from the r.jina.ai text rendering read on 31 December 2026.",
+      "excerpts": [
+        {
+          "text": "The Government should establish a statutory AI regulator, separate from AISI but drawing on its expertise, with secure multi-year funding.",
+          "url": "https://r.jina.ai/https://publications.parliament.uk/pa/cm5902/cmselect/cmbeis/689/report.html",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c1a96e4f7b3245d88f02d5be9374a61c"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T14:05:20Z",
+        "sha256": "0acbb7849a6972a4de8b6bcc81f32091b9e7111da55ba838eaa0cf41c53e4c79",
+        "text_sha256": "ae52d576c073182494ac671fd4a943b0baef3ad4d099d3d64cabed8762ec2aac",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-bist-committee-publications-2026",
+      "url": "https://committees.parliament.uk/work/10013/AI-adoption-safety-and-governance/publications/",
+      "title": "AI adoption, safety and governance: publications of the inquiry",
+      "publisher": "Business, Innovation, Science and Trade Committee, House of Commons",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "access_note": "The page refuses automated requests from the maintainers' host; quotations are from the r.jina.ai text rendering read on 31 December 2026.",
+      "excerpts": [
+        {
+          "text": "11th Report - Guardrails for growth: AI safety and security",
+          "url": "https://r.jina.ai/https://committees.parliament.uk/work/10013/AI-adoption-safety-and-governance/publications/",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c1a96e4f7b3245d88f02d5be9374a61c"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Published 18 November 2026",
+          "url": "https://r.jina.ai/https://committees.parliament.uk/work/10013/AI-adoption-safety-and-governance/publications/",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-c1a96e4f7b3245d88f02d5be9374a61c"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T14:05:21Z",
+        "sha256": "e519359e6c4ae082c0e8606116dc7be0e439d3244a6f2cbf348e113c781f27fc",
+        "text_sha256": "1f2ff94b3e76f815d51308a288867306581b3198ae732b8ace7d61e275a92c65",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-msit-google-deepmind-2026",
+      "url": "https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&mId=4&mPid=2&nttSeqNo=1253&sCode=eng",
+      "title": "MSIT Partners with Google DeepMind to Advance Collaboration on the K-Moonshot Project",
+      "publisher": "Ministry of Science and ICT, Korea",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "On April 27, MSIT signed a memorandum of understanding (MOU) with Demis Hassabis, the co-founder and CEO of Google DeepMind",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-2f7c84d1e05b4a96b3c8170fd6e95a42"
+              },
+              "counterparty"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-2f7c84d1e05b4a96b3c8170fd6e95a42"
+              },
+              "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-2f7c84d1e05b4a96b3c8170fd6e95a42"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "MSIT signed an MOU with Google DeepMind to collaborate on AI-based S&T innovation, talent cultivation, and the responsible use of AI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-2f7c84d1e05b4a96b3c8170fd6e95a42"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "in coordination with the AI Safety Institute, which is responsible for AI safety evaluation and research to prepare for AI-related risks, they will continue discussions on safety framework development and testing methodologies",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-2f7c84d1e05b4a96b3c8170fd6e95a42"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-2f7c84d1e05b4a96b3c8170fd6e95a42"
+              },
+              "participation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-2f7c84d1e05b4a96b3c8170fd6e95a42"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T14:05:10Z",
+        "sha256": "34ee7d04ca071515bf7eb1dfb19f5378f66f1c4d9381f640b3eb41b56dbb9e05",
+        "text_sha256": "394b96b5ed5326f860958b1b4292dfdd633bc342e981bc6d58ca5fba8046176f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-aisi-notice-google-deepmind-2026",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/97",
+      "title": "과학기술정보통신부–Google DeepMind MoU 체결, AI안전연구소 협력 포함",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2026-04-27",
+      "title_en": "Ministry of Science and ICT and Google DeepMind sign an MoU that includes cooperation with the AI Safety Institute",
+      "accessed": "2026-12-31",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "2026년 4월 27일, 과학기술정보통신부와 Google DeepMind가 서울 포시즌즈 호텔에서 AI 분야 협력을 위한 양해각서(MoU)를 체결하였다.",
+          "gloss": "On 27 April 2026 the Ministry of Science and ICT and Google DeepMind signed a memorandum of understanding (MoU) on cooperation in AI at the Four Seasons Hotel in Seoul.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-2f7c84d1e05b4a96b3c8170fd6e95a42"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-2f7c84d1e05b4a96b3c8170fd6e95a42"
+              },
+              "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-2f7c84d1e05b4a96b3c8170fd6e95a42"
+              },
+              "counterparty"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T14:12:39Z",
+        "sha256": "be32c4795a49c0b225acd7d06e7b1726ac842c3690edda63927695729ddaa138",
+        "text_sha256": "98d8201c2bdb2e60601caa9a8a93cf04e8212a9730619c032274bb6e94368b54",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-inria-mission-inesia-2026",
+      "url": "https://recrutement.inria.fr/public/classic/fr/offres/2026-10861",
+      "title": "2026-10861 - Directrice ou Directeur technique de la Mission INESIA",
+      "publisher": "Inria",
+      "type": "primary",
+      "title_en": "Technical Director of Mission INESIA (job notice)",
+      "accessed": "2026-12-31",
+      "language": "fr",
+      "origin": "FR",
+      "access_note": "A job notice of Inria without a visible publication date; applications until 21 January 2027.",
+      "excerpts": [
+        {
+          "text": "En novembre 2026, Inria s’est doté d’une structure spécifique, Mission INESIA (INESIA@Inria), afin de piloter et mettre en œuvre l’ensemble des activités qui lui sont confiées par le Secrétariat général à la défense et à la sécurité nationale (SGDSN)",
+          "gloss": "In November 2026 Inria set up a dedicated structure, Mission INESIA (INESIA@Inria), to steer and carry out all the activities entrusted to it by the General Secretariat for Defence and National Security (SGDSN)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-inria"
+              },
+              "how"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T14:05:10Z",
+        "sha256": "80abedcf5355c982e2cf8df602b27fc2b857f7b5ea5c92697345ca936bbce367",
+        "text_sha256": "aa9cdaa257794e896dbac2996e6e51cefebe0d4e12cf26d9b53fdfd7f01a6808",
         "text_scheme": 1
       }
     }
