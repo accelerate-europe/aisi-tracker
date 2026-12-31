@@ -1893,8 +1893,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var made = glance(table, eu ? { other: heads.length > 4 ? 26 : 42, eu: 22 } : { other: heads.length > 4 ? 40 : 54 }), cut = made.cut;
     box.appendChild(el("h2", null, "At a glance")); box.appendChild(made.grid);
     var notes = box.appendChild(el("div", "print-notes small")), legend = document.querySelector("#coverage .who-legend"), count = document.querySelector("#coverage .who-count");
-    if (legend) notes.appendChild(legend.cloneNode(true)); if (count) notes.appendChild(el("p", null, printedText(heads[heads.length - 1]) + " (AISI: AI security institute): " + (eu ? printedText(count).split(". ")[0] + "." : printedText(count)).replace(/^The/, "the")));
-    var year = Number((/data as of \d+ \w+ (\d{4})/.exec(document.documentElement.style.getPropertyValue("--print-version")) || [])[1]), later = eu && (table.textContent.match(/[A-Z][a-z]+\s(20\d\d)/g) || []).some(function (date) { return Number(date.slice(-4)) > year; }); // the AI Act's duties begin at different dates
+    if (legend) notes.appendChild(legend.cloneNode(true)); if (count) notes.appendChild(el("p", null, eu ? printedText(count).split(". ")[0] + "." : printedText(count)));
+    var later = !!document.querySelector("#coverage .who-legend .who-later");
     var last = [];
     if (cut || later) last.push("All bodies" + (later ? ", and the dates from which some duties apply," : "") + " are under \u201c" + printedText(document.querySelector("#coverage > h2, #coverage h2")) + "\u201d.");
     if (eu) last.push("More on the EU's bodies: " + euAddress(eu) + "."); // on the screen the introduction leads there
@@ -4294,9 +4294,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       });
       table.appendChild(body);
     });
-    box.appendChild(table); box.appendChild(el("p", "small running-text who-peer who-count", "The " + peers.total + " national institutes on record as established, where the role is " + ACTIVITY_WORDS.active + " or " + ACTIVITY_WORDS.assigned + ". The EU AI Office is not counted, because it is not a national institute."));
+    box.appendChild(table); box.appendChild(el("p", "small running-text who-peer who-count", WHO.peer + " (AISI: AI security institute): the " + peers.total + " national institutes on record as established, where the role is " + ACTIVITY_WORDS.active + " or " + ACTIVITY_WORDS.assigned + ". The EU AI Office is not counted, because it is not a national institute."));
+    if (startsLater(table, Number(m.as_of.slice(0, 4)))) legend.children[1].appendChild(el("span", "who-later", " Some of these jobs start at a later date."));
     out.splice.apply(out, [-1, 0].concat(whoGlance(table))); return out.concat(detail, [box, el("p", "small running-text who-note", WHO.scope)]);
   }
+  // Whether a body's sentence gives a duty a start after the data's year ("from December 2027"): the legend then says that some start later.
+  function startsLater(table, year) { return Array.from(table.querySelectorAll(".who-body")).some(function (said) { return said.querySelector(".fn-mandate") && (printedText(said, ".who-name").match(/\b(?:from|starts?\sin)\s(?:\d+\s)?[A-Z][a-z]+\s20\d\d/gi) || []).some(function (date) { return Number(date.slice(-4)) > year; }); }); }
   // At a glance on the screen (as on paper): the names on wide screens; on a phone the number of bodies by role, so that the whole picture
   // stands on one screen. A function's name leads to its entry in the table below.
   function whoGlance(table) {
@@ -4341,7 +4344,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       return { kind: kind, label: typeof SETUPS[kind] === "string" ? SETUPS[kind] : SETUPS[kind][j.eu_member ? "eu" : "other"], own: own[kind],
         who: all.filter(function (i) { return i.jurisdiction_id !== j.id && setupKind(i, R) === kind; }).sort(function (a, b) { var x = R.J[a.jurisdiction_id], y = R.J[b.jurisdiction_id]; return !!y.eu_member - !!x.eu_member || (x.name < y.name ? -1 : 1); }) };
     }).filter(function (k) { return k.own.length && k.who.length; }); if (!kinds.length) return [];
-    var lead = "Of the " + all.length + " institutes we list, " + linked + " are or would be part of an existing body or a network of several." + (unsaid && linked + unsaid === all.length ? " For the other " + (unsaid === 1 ? "one" : unsaid) + " we found no published legal form." : "");
+    var by = function (status) { return all.filter(function (i) { var x = R.J[i.jurisdiction_id]; return x.kind !== "supranational" && x.status === status; }).length; }, union = R.J.EU && R.I[R.J.EU.institute_id];
+    var made = ORDER.filter(by).map(function (status) { return by(status) + " " + LABEL[status].toLowerCase(); }), listed = andJoin([made[0] + " in single countries"].concat(made.slice(1), union ? ["the " + (union.short_name || union.name_en || union.name)] : []));
+    var lead = "Of the " + all.length + " institutes we list (" + listed + "), " + linked + " are or would be part of an existing body or a network of several." + (unsaid && linked + unsaid === all.length ? " For the other " + (unsaid === 1 ? "one" : unsaid) + " we found no published legal form." : "");
     var table = el("table", "who-table setup-table"), head = el("tr"), thead = el("thead"), body = el("tbody"); table.setAttribute("role", "table"); [thead, body].forEach(function (x) { x.setAttribute("role", "rowgroup"); });
     function cellOf(tag, role, node, label) { var c = el(tag); c.setAttribute("role", role); if (label) c.dataset.label = label; if (typeof node === "string") c.textContent = node; else c.append.apply(c, node); return c; }
     head.setAttribute("role", "row"); var corner = cellOf("td", "cell", ""); head.appendChild(corner); kinds.forEach(function (k) { var h = cellOf("th", "columnheader", k.label); h.scope = "col"; head.appendChild(h); }); thead.appendChild(head); table.appendChild(thead);
@@ -4355,7 +4360,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // sources here. A network's cell names the bodies it would link.
     // A proposal is a pending law only where the record has one that names the body.
     function lawFor(b) { return b.designation_step || j.function_coverage.cells.some(function (cell) { return cell.pending_law && cell.pending_law.named_bodies.some(function (x) { return x.body_id === b.id; }); }); }
-    row("In " + inState(j.name), function (k) {
+    row("Existing bodies of this kind in " + inState(j.name), function (k) {
       return k.own.map(function (b) {
         var line = el("p"), told = j.function_coverage.cells.some(function (cell) { return cell.bodies.some(function (e) { return e.body_id === b.id; }); });
         line.appendChild(bodyLink(b.name_en || b.name, b.website)); if (b.designation_state === "proposed") line.appendChild(document.createTextNode(" (" + (lawFor(b) ? WHO.pending.toLowerCase() : "proposed") + ")")); if (!told) line.appendChild(cite(b.display.source_links)); return line;
@@ -4625,7 +4630,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         // The newest OUTPUTS_OPEN, then a link to the one list of every institute's publications (publications.html), filtered to this one
         // by its address. Publications is a list of titles: quiet links, as Sources (item 28).
         var all = rows.length > OUTPUTS_OPEN && el("p", null), link = el("a", null, STATE_WORDS.allOutputs.replace("{n}", rows.length)); link.href = "publications.html#institute=" + inst.id; if (all) all.appendChild(link);
-        return part("publications", [rule, shared, list(rows.slice(0, OUTPUTS_OPEN), true), all || null]);
+        return part("publications", [all && el("p", "who-sub publication-count", "The latest " + OUTPUTS_OPEN + " of " + rows.length), rule, shared, list(rows.slice(0, OUTPUTS_OPEN), true), all || null]);
       }
     };
   }
@@ -4650,6 +4655,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // The status names its object, in one sentence whose defined term is the status word; the EU's body is no national institute, so it goes by its name.
     var word = status.querySelector(".status-word"), sentence = STATUS_SENTENCE[j.status];
     word.textContent = sentence[1]; word.before(j.kind === "supranational" && inst ? (inst.name_en || inst.name) + " " : sentence[0]); word.after(sentence[2]);
+    var doubt = status.querySelector(".qualifiers .conf"); if (doubt && j.status_confidence === "medium") doubt.after(document.createTextNode(", as the evidence is indirect"));
     head.appendChild(status);
     var opening = partOf("opening"); if (opening) head.appendChild(opening.firstChild);
     if (statusNoted) head.appendChild(statusNoted);

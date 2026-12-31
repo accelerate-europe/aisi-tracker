@@ -192,7 +192,7 @@ def test_the_peer_column_counts_established_national_institutes():
     states = [("FR", "established"), ("GB", "established"), ("DE", "planned"), ("AT", "none_identified")]
     data = {"jurisdictions": [{"id": c, "status": s, "institute_id": c.lower() if c != "AT" else None} for c, s in states],
             "institutes": [{"id": c.lower(), "jurisdiction_id": c, "functions": [{"code": "research", "value": "activity"}]} for c, _ in states[:3]]}
-    page = '<main><section id="coverage"><div class="who-box"><table><tr data-code="research"><td class="who-peer">{} {}</td></tr></table><p class="who-count">The {} national institutes on record</p></div></section></main>'
+    page = '<main><section id="coverage"><div class="who-box"><table><tr data-code="research"><td class="who-peer">{} {}</td></tr></table><p class="who-count">AISIs with this role: the {} national institutes on record</p></div></section></main>'
 
     def faults(said, example, state="AT", count=2):
         link = f'<a href="{state_page(example).rsplit("/", 1)[-1]}">Example</a>' if example else ""

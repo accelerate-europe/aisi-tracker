@@ -15999,7 +15999,7 @@ def peer_count_faults(soup, data: dict, record: dict) -> list[str]:
     peers = {i["id"]: i for i in data["institutes"] if states[i["jurisdiction_id"]]["status"] == "established" and states[i["jurisdiction_id"]].get("kind") != "supranational"}
     held = lambda code, values: {iid for iid, i in peers.items() for row in i.get("functions", []) if row["code"] == code and shown_value(row) in values}  # noqa: E731
     faults, own = [], {row["code"] for i in data["institutes"] if i["id"] == record.get("institute_id") for row in i.get("functions", []) if row["value"] in EV_WORDS}
-    if soup.select_one("main #coverage .who-box") and not re.match(rf"The {len(peers)} national institutes ", plain_text(count) if (count := soup.select_one("main #coverage .who-count")) else ""):
+    if soup.select_one("main #coverage .who-box") and not re.search(rf"\bthe {len(peers)} national institutes ", plain_text(count) if (count := soup.select_one("main #coverage .who-count")) else ""):
         faults.append(f"the note under the table does not count {len(peers)} institutes")
     for row in soup.select("main #coverage .who-box tr[data-code]"):
         code, cell = row["data-code"], row.select_one(":scope > td.who-peer")
@@ -16297,6 +16297,7 @@ def state_key_faults(soup, record: dict, institute: dict | None, leadership: dic
     wanted_status = expected_status_qualifiers(record)
     if record.get("display", {}).get("advisory") and soup.select_one(".state-head > .state-opening"):
         wanted_status = wanted_status[1:]  # the opening says whose advice it is
+    wanted_status = [w + ", as the evidence is indirect" if w == "medium confidence" else w for w in wanted_status]  # the head says what is in doubt
     tested["status qualifier"] += len(wanted_status)
     since, _, counted = expected_intervals(record, institute, data["dataset"]["as_of"])
     said = [plain_text(item) for item in status.select(".qualifiers .meta-item")] if status else []
