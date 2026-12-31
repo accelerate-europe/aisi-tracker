@@ -138,7 +138,6 @@
       "institute_id": "ca-caisi",
       "lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency",
       "source_ids": [
-        "ca-nrc-2506-17209",
         "ca-nrc-2506-17209-text"
       ]
     },
