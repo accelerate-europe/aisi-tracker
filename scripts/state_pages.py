@@ -195,8 +195,9 @@ STATE_STYLE = """
 .state-page :is(.state-checkline, .state-pdf) { color: var(--muted); margin: var(--sp-2) 0 0; } .state-page .state-pdf { margin-top: var(--sp-4); }
 .state-page .state-head > .status-note { margin-top: var(--sp-1); max-width: var(--content-width); }
 .state-page :is(.state-checkline, .state-pdf) a { color: inherit; white-space: nowrap; }
-.state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
-.state-page .state-sources > .how .running-text { font: inherit; }
+.state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-6) 0 0; font: var(--type-meta); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
+.state-page .state-sources > .how .running-text { font: inherit; } .state-page .state-sources > .how > h3 { color: var(--ink); }
+.state-page #cite-section > h2 { font: var(--type-label); margin-bottom: var(--sp-2); } .state-page #cite-section > .cite { font: var(--type-meta); } /* with the credits and licences, at the foot */
 .state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
 .state-page .secnav .navtitle { display: inline-flex; border-right: 0; }
 :root[data-js] .state-page .secnav .btn.theme-toggle { display: inline-flex; }

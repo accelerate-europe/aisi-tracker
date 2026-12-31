@@ -16614,7 +16614,7 @@ def check_note_faults(soup, record: dict, tested: Counter) -> list[str]:
     blocks, check = soup.select("#how"), record.get("check") or {}
     if len(blocks) != 1:
         return [f"{len(blocks)} notes on how we checked, expected 1"]
-    paragraphs = blocks[0].select(":scope > p:not(.gl)")
+    paragraphs = blocks[0].select(":scope > p:not(.gl, .how-dates)")
     shown, notes = [plain_text(p) for p in paragraphs], [" ".join(page_currency(p).split()) for p in re.split(r"\n\s*\n", record.get("notes") or "") if p.strip()]
     tested["check note" if notes else "check line alone"] += 1
     errors, own_line = [], bool(notes) and notes[0].startswith(expected_check(check))
@@ -16982,23 +16982,22 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for region in ("header", "footer"):
             if [wordmark_shape(link) for link in soup.select(f"body > {region} .wordmark")] != wordmarks[region]:
                 problem(f"expected one AE wordmark in {region}, the same as the tracker page's")
-        # The owner's layout rule of 12 Dec 2026: the check line and its note open Sources (without a heading since 13 Dec 2026), Cite does not repeat the check dates, and a
-        # state without an institute record says in one line in its head when it was last checked.
+        # How we searched ends Sources, with the check dates, which stand there alone; a state without an institute record leads to it from its head.
         notes = soup.select("main #sources #how")
-        if len(soup.find_all(id="how")) != 1 or len(notes) != 1 or notes[0].find_previous_sibling() is not None:
-            problem("expected one How we checked note opening the Sources section")
+        if len(soup.find_all(id="how")) != 1 or len(notes) != 1 or notes[0].find_next_sibling() is not None:
+            problem("expected one How we searched note ending the Sources section")
         if "Last full check" in " ".join(node.get_text(" ", strip=True) for node in soup.select("main #cite-section")):
             problem("Cite must not repeat the check dates")
         if len(soup.select("header .state-head > .state-checkline")) != (0 if record.get("institute_id") else 1):
-            problem("a state without an institute record needs one check line in its head, and a state with one has none")
-        # The owner's wording rule of 14 Dec 2026: the head line and the note's first line give the record's check date
+            problem("a state without an institute record needs one line in its head that leads to How we searched, and a state with one has none")
+        # The owner's wording rule of 14 Dec 2026: the note's first line gives the record's check date
         # after one label, and no drawn page says when the next check is.
         check = record["check"]
-        lines = [node for selector in ("header .state-head > .state-checkline", "main #how > p.running-text") for node in soup.select(selector)[:1]]
+        lines = [node for node in soup.select("main #how > p.running-text")[:1]]
         for fault in filter(None, (check_label_fault(node, check) for node in lines)):
             problem(fault)
-        if len(lines) < (1 if record.get("institute_id") else 2):
-            problem("the check date must stand first in How we checked and, without an institute record, in the head")
+        if not lines or "Last full check" in soup.select_one("header").get_text(" "):
+            problem("the check date must stand first in How we searched, and only there")
         if "Next check" in " ".join(soup.get_text(" ").split()):
             problem("a state page never says when the next check is")
         code = record["id"].lower()
