@@ -58536,7 +58536,7 @@
         "de-br-687-2026",
         "de-bsi-digest-2026-11"
       ],
-      "notes": "The institute intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen', whose imprint calls each issue a product of BSI as part of setting up AISI Deutschland; issues 08 to 11/2026 are listed as institute outputs. The August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. It says the digital and interior ministries initiated the founding of the first phase and the transfer of tasks to BSI and the Bundesnetzagentur, and that no decision on the final legal form has been taken. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national institute for expertise and evaluation (build-up phase II).",
+      "notes": "The institute intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen', whose imprint calls each issue a product of BSI as part of setting up AISI Deutschland; the issues count as one output, a series dated by issue 08/2026. The August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. It says the digital and interior ministries initiated the founding of the first phase and the transfer of tasks to BSI and the Bundesnetzagentur, and that no decision on the final legal form has been taken. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national institute for expertise and evaluation (build-up phase II).",
       "name_local": "AI Safety and Security Institute Deutschland",
       "short_name": "AISI Deutschland",
       "mandate_short": "Analysing leading AI models, especially their cyber capabilities and risks.",
@@ -58653,16 +58653,19 @@
           ]
         },
         {
-          "title": "Aktuelle KI-Sicherheitsthemen 08/2026",
+          "title": "Aktuelle KI-Sicherheitsthemen",
           "date": "2026-09-01",
           "type": "digest",
           "source_ids": [
             "de-bsi-ki-themen-2026-08",
+            "de-bsi-ki-themen-2026-09",
+            "de-bsi-ki-themen-2026-10",
+            "de-bsi-digest-2026-11",
             "de-bsi-aisi"
           ],
           "lineage": "bsi-ki-sicherheitsthemen-2026-08",
           "attribution": "named_contributor",
-          "attribution_note": "The digest's imprint calls it a product of BSI, a member of the institute, made as part of setting up AISI Deutschland; BSI's institute page lists the issue with its date.",
+          "attribution_note": "The digest's imprint calls it a product of BSI, a member of the institute, made as part of setting up AISI Deutschland; BSI's institute page lists the issues with their dates. The issues count once, as a series dated by the first.",
           "qualifies_as": "none",
           "qualification_note": "A monthly digest of AI security news, with a section of news from the institute; it reports no evaluation or test result of its own.",
           "credit": {
@@ -58670,86 +58673,9 @@
             "date": "2026-09-01"
           },
           "topics": [
-            "cyber",
-            "privacy_security"
+            "none"
           ],
           "functions": [
-            "risk_monitoring"
-          ]
-        },
-        {
-          "title": "Aktuelle KI-Sicherheitsthemen 09/2026",
-          "date": "2026-10-13",
-          "type": "digest",
-          "source_ids": [
-            "de-bsi-ki-themen-2026-09",
-            "de-bsi-aisi"
-          ],
-          "lineage": "bsi-ki-sicherheitsthemen-2026-09",
-          "attribution": "named_contributor",
-          "attribution_note": "The digest's imprint calls it a product of BSI, a member of the institute, made as part of setting up AISI Deutschland; BSI's institute page lists the issue with its date.",
-          "qualifies_as": "none",
-          "qualification_note": "A monthly digest of AI security news; it reports no evaluation or test result of its own.",
-          "credit": {
-            "institute_id": "de-aisi",
-            "date": "2026-10-13"
-          },
-          "topics": [
-            "loss_of_control",
-            "privacy_security"
-          ],
-          "functions": [
-            "risk_monitoring"
-          ]
-        },
-        {
-          "title": "Aktuelle KI-Sicherheitsthemen 10/2026",
-          "date": "2026-11-01",
-          "type": "digest",
-          "source_ids": [
-            "de-bsi-ki-themen-2026-10",
-            "de-bsi-aisi"
-          ],
-          "lineage": "bsi-ki-sicherheitsthemen-2026-10",
-          "attribution": "named_contributor",
-          "attribution_note": "The digest's imprint calls it a product of BSI, a member of the institute, made as part of setting up AISI Deutschland; BSI's institute page lists the issue with its date.",
-          "qualifies_as": "none",
-          "qualification_note": "A monthly digest of AI security news, with a section of news from the institute; it reports no evaluation or test result of its own.",
-          "credit": {
-            "institute_id": "de-aisi",
-            "date": "2026-11-01"
-          },
-          "topics": [
-            "loss_of_control",
-            "privacy_security"
-          ],
-          "functions": [
-            "risk_monitoring"
-          ]
-        },
-        {
-          "title": "Aktuelle KI-Sicherheitsthemen 11/2026",
-          "date": "2026-12-04",
-          "type": "digest",
-          "source_ids": [
-            "de-bsi-digest-2026-11",
-            "de-bsi-aisi"
-          ],
-          "lineage": "bsi-ki-sicherheitsthemen-2026-11",
-          "attribution": "named_contributor",
-          "attribution_note": "The digest's imprint calls it a product of BSI, a member of the institute, made as part of setting up AISI Deutschland; BSI's institute page lists the issue with its date.",
-          "qualifies_as": "none",
-          "qualification_note": "A monthly digest of AI security news, with a section of news from the institute; it reports no evaluation or test result of its own.",
-          "credit": {
-            "institute_id": "de-aisi",
-            "date": "2026-12-04"
-          },
-          "topics": [
-            "cyber",
-            "privacy_security"
-          ],
-          "functions": [
-            "evaluation_methods",
             "risk_monitoring"
           ]
         }
@@ -58937,19 +58863,9 @@
           "kind": "function",
           "code": "risk_monitoring",
           "basis": "activity",
-          "text": "BSI published issue 08/2026 of its digest of current AI security topics, made as part of setting up the institute.",
+          "text": "BSI publishes a monthly digest of current AI security topics, made as part of setting up the institute.",
           "source_ids": [
             "de-bsi-ki-themen-2026-08"
-          ]
-        },
-        {
-          "id": "claims-69691a9f7732451b881f0d27fae20c35",
-          "kind": "function",
-          "code": "risk_monitoring",
-          "basis": "activity",
-          "text": "BSI published issue 11/2026 of its digest of current AI security topics, made as part of setting up the institute.",
-          "source_ids": [
-            "de-bsi-digest-2026-11"
           ]
         },
         {
@@ -91586,21 +91502,9 @@
               },
               "outputs",
               {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
-              },
-              "credit",
-              "date"
+              "attribution_note"
             ]
           ],
           "accessed": "2026-12-13"
@@ -91616,21 +91520,9 @@
               },
               "outputs",
               {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
-              },
-              "credit",
-              "date"
+              "attribution_note"
             ]
           ],
           "accessed": "2026-12-13"
@@ -91646,21 +91538,9 @@
               },
               "outputs",
               {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
-              },
-              "credit",
-              "date"
+              "attribution_note"
             ]
           ],
           "accessed": "2026-12-13"
@@ -192291,42 +192171,12 @@
               },
               "outputs",
               {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
-              },
-              "credit",
-              "institute_id"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
               "attribution_note"
             ]
           ],
           "accessed": "2026-11-07"
-        },
-        {
-          "text": "Aktuelle KI-Sicherheitsthemen 09/2026",
-          "gloss": "Current AI security topics 09/2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
-              },
-              "title"
-            ]
-          ],
-          "accessed": "2026-12-13"
         },
         {
           "text": "KI-Sicherheitsmeldungen",
@@ -192339,7 +192189,7 @@
               },
               "outputs",
               {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
               "qualification_note"
             ]
@@ -192355,7 +192205,7 @@
         "text_scheme": 1
       },
       "output_role": "document",
-      "output_lineage": "bsi-ki-sicherheitsthemen-2026-09"
+      "output_lineage": "bsi-ki-sicherheitsthemen-2026-08"
     },
     {
       "id": "de-bsi-ki-themen-2026-10",
@@ -192386,42 +192236,12 @@
               },
               "outputs",
               {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
-              },
-              "credit",
-              "institute_id"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
               "attribution_note"
             ]
           ],
           "accessed": "2026-11-07"
-        },
-        {
-          "text": "Aktuelle KI-Sicherheitsthemen 10/2026",
-          "gloss": "Current AI security topics 10/2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
-              },
-              "title"
-            ]
-          ],
-          "accessed": "2026-12-13"
         },
         {
           "text": "KI-Sicherheitsmeldungen",
@@ -192434,7 +192254,7 @@
               },
               "outputs",
               {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
               "qualification_note"
             ]
@@ -192452,7 +192272,7 @@
               },
               "outputs",
               {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
               "qualification_note"
             ]
@@ -192468,7 +192288,7 @@
         "text_scheme": 1
       },
       "output_role": "document",
-      "output_lineage": "bsi-ki-sicherheitsthemen-2026-10"
+      "output_lineage": "bsi-ki-sicherheitsthemen-2026-08"
     },
     {
       "id": "de-ki-taskforce-2030",
@@ -215328,67 +215148,12 @@
               },
               "outputs",
               {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
-              },
-              "credit",
-              "institute_id"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
               "attribution_note"
             ]
           ],
           "accessed": "2026-12-13"
-        },
-        {
-          "text": "Aktuelle KI-Sicherheitsthemen 11/2026",
-          "gloss": "Current AI security topics 11/2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
-              },
-              "title"
-            ]
-          ],
-          "accessed": "2026-12-13"
-        },
-        {
-          "text": "Aktuelle KI-Sicherheitsthemen 11/2026",
-          "gloss": "Current AI security topics 11/2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-69691a9f7732451b881f0d27fae20c35"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-12-13",
-          "anchors": [
-            {
-              "text": "Ein Produkt des BSI im Rahmen des Aufbaus des AISI Deutschland.",
-              "kind": "definition",
-              "gloss": "A product of the BSI as part of setting up AISI Deutschland."
-            }
-          ]
         },
         {
           "text": "KI-Sicherheitsmeldungen",
@@ -215401,7 +215166,7 @@
               },
               "outputs",
               {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
               "qualification_note"
             ]
@@ -215419,7 +215184,7 @@
               },
               "outputs",
               {
-                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
               "qualification_note"
             ]
@@ -215502,7 +215267,7 @@
         "text_scheme": 1
       },
       "output_role": "document",
-      "output_lineage": "bsi-ki-sicherheitsthemen-2026-11"
+      "output_lineage": "bsi-ki-sicherheitsthemen-2026-08"
     },
     {
       "id": "jp-bridge-plan-aisi-fy2024-supplementary",
