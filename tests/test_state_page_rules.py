@@ -81,7 +81,10 @@ WHO_RECORD = {"id": "FR", "name": "France", "eu_member": True, "claims": [{"id":
     {"code": "enforcement", "bodies": [], "pending_law": {"note": "A bill would name it.", "citations": {"note": ["s3"]}, "named_bodies": [{"name": "Regulator"}, {"name": "Watch", "short": "W"}, {"name": "Court", "body_id": "r3"}, {"name": "Ministry", "body_id": "r2"}, {"name": "Audit"}]}}]},
     "status": "established", "related_bodies": [{"id": f"r{n}", "name": name, "kind": "ai_act_authority"} for n, name in enumerate(("Regulator", "Watch (W)", "Bank", "High Court", "Audit"))]}
 WHO_INSTITUTE = {"short_name": "FRA", "national_partners": {"entries": [{"id": "m1", "relation": "member"}]}, "functions": [{"code": "research", "value": "not_found"}, {"code": "enforcement", "value": "mandate"}]}
-WHO_OFFICE = {"functions": [{"code": "research", "value": "not_found"}, {"code": "enforcement", "value": "activity", "claim_ids": ["e1", "e2"], "newest": "e1"}],
+WHO_EU = {"id": "EU", "function_coverage": {"cells": [
+    {"code": "research", "bodies": [{"id": "u1", "name": "Research Council", "short": "RC", "basis": "activity", "note": "It funds a project.", "website": "https://rc.example/"}]},
+    {"code": "enforcement", "bodies": [], "sector_bodies": [{"id": "u2", "name": "Bank Board", "basis": "mandate", "note": "It guides banks."}]}]}}
+WHO_OFFICE = {"id": "office", "name": "European AI Office", "name_en": "EU AI Office", "functions": [{"code": "research", "value": "not_found"}, {"code": "enforcement", "value": "activity", "claim_ids": ["e1", "e2"], "newest": "e1"}],
               "claims": [{"id": "e1", "text": "It fined one firm.", "citations": {"text": ["s4"]}}, {"id": "e2", "text": "It opened a case.", "lead": True, "citations": {"text": ["s5"]}}]}
 
 
@@ -90,16 +93,18 @@ def who_cite(source):
 
 
 WHO_PAGE = f"""<main><h3 id="ai-act-authorities">AI Act authorities</h3><div id="fn-enforcement"></div><section id="coverage"><p class="who-legend">Active Assigned Not found Pending law</p><div class="who-box"><button class="who-toggle">Show</button>
-<table class="who-table"><thead><tr><th>Function</th><th>FRA</th><th>Other national bodies</th><th>EU AI Office</th><th>AISIs with this role</th></tr></thead><tbody>
+<table class="who-table"><thead><tr><th>Function</th><th>FRA</th><th>Other national bodies</th><th>At EU level</th><th>AISIs with this role</th></tr></thead><tbody>
 <tr data-code="research"><th>Research</th><td data-col="institute" data-label="FRA"></td><td data-col="other" data-label="Other national bodies">
 <p class="who-name" data-body="b1"><span class="fn-mark fn-activity"></span><a href="https://cn.example/">National Centre (CN)</a> <span class="who-tag">FRA member</span> <span>Active</span></p>
 <div class="who-said">It leads the programme.{who_cite("s1")}</div>
 <p class="who-cell">It has two sites.{who_cite("s2")}</p><div class="who-sector"><p class="who-label">Sector regulators</p>
 <p class="who-name" data-body="b2"><span class="fn-mark fn-mandate"></span>Bank <span>Assigned</span></p><div class="who-said">It guides banks.{who_cite("s6")}</div></div><details class="who-checked"><summary>What we checked</summary><p>Two sites.</p></details></td>
-<td data-col="office" data-label="EU AI Office"><span class="who-word">Not found</span></td><td data-col="peer" data-label="AISIs with this role"></td></tr>
+<td data-col="eu" data-label="At EU level"><p class="who-name" data-body="u1"><span class="fn-mark fn-activity"></span><a href="https://rc.example/">Research Council (RC)</a> <span class="who-word">Active</span></p>
+<p class="who-said who-more"><a href="eu.html#fn-research">More on the EU's page</a></p></td><td data-col="peer" data-label="AISIs with this role"></td></tr>
 <tr data-code="enforcement"><th>Enforcement</th><td data-col="institute" data-label="FRA"><span class="fn-mark fn-mandate"></span><span class="who-word">Assigned</span><a href="#fn-enforcement">See the evidence</a></td>
 <td data-col="other" data-label="Other national bodies"><div class="who-pending"><span>Pending law</span><p class="who-name">Regulator, Watch (W), Court <a href="#ai-act-authorities">and 2 more</a></p> A bill would name it.{who_cite("s3")}</div></td>
-<td data-col="office" data-label="EU AI Office"><span class="fn-mark fn-activity"></span><span class="who-word">Active</span><p class="who-said">It opened a case.{who_cite("s5")}</p></td>
+<td data-col="eu" data-label="At EU level"><p class="who-name" data-body="office"><span class="fn-mark fn-activity"></span><a href="eu.html">EU AI Office</a> <span class="who-word">Active</span></p><div class="who-said">It opened a case.{who_cite("s5")}</div>
+<div class="who-sector"><p class="who-label">Sector regulators</p><p class="who-name" data-body="u2"><span class="fn-mark fn-mandate"></span>Bank Board <span class="who-word">Assigned</span></p></div><p class="who-said who-more"><a href="eu.html#who-enforcement">More on the EU's page</a></p></td>
 <td data-col="peer" data-label="AISIs with this role"></td></tr></tbody></table></div></section></main>"""
 
 
@@ -126,10 +131,18 @@ WHO_PAGE = f"""<main><h3 id="ai-act-authorities">AI Act authorities</h3><div id=
     ('<div class="who-pending">', '<span class="who-word who-none">Not found</span><div class="who-pending">', "'Not found' stands 1 times"),
     ('href="#fn-enforcement"', 'href="#fn-research"', "does not lead to its evidence"),
     ('fn-mandate"></span><span class="who-word">', 'fn-activity"></span><span class="who-word">', "the institute has the mark"),
-    ('<span class="who-word">Active</span>', '<span class="who-word">Assigned</span>', "the EU AI Office's cell reads"),
+    ('EU AI Office</a> <span class="who-word">Active</span>', 'EU AI Office</a> <span class="who-word">Assigned</span>', "the EU AI Office's line reads"),
+    ('<a href="eu.html">EU AI Office</a>', '<a href="eu.html">Wrong body</a>', "the EU AI Office's line reads"),
+    ("Research Council (RC)", "RC", "at EU level: 'RC Active' does not give 'Research Council' in full"),
+    ('data-body="u1"', 'data-body="b1"', "at EU level the table has 1 bodies"),
+    ('<p class="who-name" data-body="u1">', '<span class="who-status who-none">Not found</span><p class="who-name" data-body="u1">', "at EU level 'Not found'"),
+    ("eu.html#fn-research", "../eu.html#fn-research", "does not lead to the EU's page"),
+    ("eu.html#who-enforcement", "eu.html#fn-enforcement", "does not lead to the EU's page"),  # the Office's evidence, not the row of all the EU's bodies
+    ('</p>\n<p class="who-said who-more">', '</p><div class="who-said">It funds a project.</div><p class="who-said who-more">', "at EU level 1 sentences stand"),
+    ('<div class="who-sector"><p class="who-label">Sector regulators</p><p class="who-name" data-body="u2">', '<div><p class="who-name" data-body="u2">', "at EU level the sector regulators' label"),
     ("It opened a case.", "It fined one firm.", "the EU AI Office has the sentence"),
     ("<p>Two sites.</p>", "<p>One site.</p>", "what was read does not follow"),
-    ("<th>EU AI Office</th>", "<th>Brussels</th>", "the column heads read"),
+    ("<th>At EU level</th>", "<th>Brussels</th>", "the column heads read"),
     ("<th>Research</th>", "<th>Enforcement</th>", "the row is labelled"),
     ('data-label="FRA"', 'data-label="Other national bodies"', "on a phone the columns read"),
     ("who-toggle", "other", "no one button"),
@@ -140,14 +153,14 @@ WHO_PAGE = f"""<main><h3 id="ai-act-authorities">AI Act authorities</h3><div id=
 def test_the_table_of_who_does_what_follows_the_record(old, new, fault):
     from scripts.check_page import who_table_faults
     assert old in WHO_PAGE
-    faults = who_table_faults(BeautifulSoup(WHO_PAGE.replace(old, new, 1) if old else WHO_PAGE, "html.parser"), WHO_RECORD, WHO_INSTITUTE, WHO_OFFICE, WHO_VOCAB)
+    faults = who_table_faults(BeautifulSoup(WHO_PAGE.replace(old, new, 1) if old else WHO_PAGE, "html.parser"), WHO_RECORD, WHO_INSTITUTE, WHO_OFFICE, WHO_VOCAB, WHO_EU)
     assert faults == [] if fault is None else fault in " ".join(faults), faults
 
 
 def test_a_body_left_out_under_a_pending_law_stands_among_the_authorities():
     from scripts.check_page import who_table_faults
     lacking = {**WHO_RECORD, "related_bodies": WHO_RECORD["related_bodies"][:4]}  # without Audit, the fifth body named
-    faults = who_table_faults(BeautifulSoup(WHO_PAGE, "html.parser"), lacking, WHO_INSTITUTE, WHO_OFFICE, WHO_VOCAB)
+    faults = who_table_faults(BeautifulSoup(WHO_PAGE, "html.parser"), lacking, WHO_INSTITUTE, WHO_OFFICE, WHO_VOCAB, WHO_EU)
     assert faults == ["enforcement: under the pending law ['Audit'] are left out, but AI Act authorities does not list them"]
 
 
@@ -155,9 +168,9 @@ def test_a_note_stands_in_its_own_row():
     from scripts.check_page import who_table_faults
     office = {**WHO_OFFICE, "function_notes": [{"code": "research", "text": "It may fund some."}]}
     note = '<p class="fn-office-note">It may fund some.<span class="cites">3</span></p></td>'
-    right = WHO_PAGE.replace('<span class="who-word">Not found</span></td>', '<span class="who-word">Not found</span>' + note)
-    wrong = WHO_PAGE.replace(who_cite("s5") + "</p></td>", who_cite("s5") + "</p>" + note)
-    faults = [who_table_faults(BeautifulSoup(page, "html.parser"), WHO_RECORD, WHO_INSTITUTE, office, WHO_VOCAB) for page in (right, wrong)]
+    research, enforcement = (f'<a href="eu.html#{row}">More on the EU\'s page</a></p></td>' for row in ("fn-research", "who-enforcement"))
+    right, wrong = (WHO_PAGE.replace(end, end.removesuffix("</td>") + note) for end in (research, enforcement))
+    faults = [who_table_faults(BeautifulSoup(page, "html.parser"), WHO_RECORD, WHO_INSTITUTE, office, WHO_VOCAB, WHO_EU) for page in (right, wrong)]
     assert faults[0] == [] and len(faults[1]) == 2 and all("the office's notes read" in f for f in faults[1]), faults
 
 

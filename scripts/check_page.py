@@ -15819,12 +15819,14 @@ def pending_names(record: dict, bodies: list[dict]) -> tuple[str, list[str]]:
     return ", ".join(map(full, shown)) + (f" and {len(bodies) - len(shown)} more" if len(shown) < len(bodies) else ""), lost
 
 
-def who_table_faults(soup, record: dict, institute: dict | None, office: dict | None, vocab: dict) -> list[str]:
+def who_table_faults(soup, record: dict, institute: dict | None, office: dict | None, vocab: dict, eu: dict | None = None) -> list[str]:
     """What others do, or what a state without an institute does (state pages; owner, 22 and 29 Dec 2026): on every page whose state's bodies were searched, and on no other, one table with a row for each
     searched function in the vocabulary's order. Read from the record alone: every body stands in its row once, in full, with its status
     mark and word, its site, its sentence, sources and quotation; a sector regulator stands apart under its label, a law not yet passed reads
-    "Pending law", and where nobody is named the cell says so and what was read. The institute's word leads to its evidence on the page, the
-    EU AI Office's word and sentence are its own row's. Every head, label and note is compared too, so that no part of a row can be lost."""
+    "Pending law", and where nobody is named the cell says so and what was read. The institute's word leads to its evidence on the page. On an
+    EU member's page the column "At EU level" (owner, 30 Dec 2026; eu: the EU's record) names the EU AI Office first, with its own row's word and
+    sentence, then every body of the EU's list with its mark, word and site, and a link to the same row on the EU's page, where their sentences
+    and sources stand. Every head, label and note is compared too, so that no part of a row can be lost."""
     def words(node):
         plain = copy.copy(node)
         for part in plain.select(".cites, .cite-group, .vh, details, .ext-arrow"):
@@ -15845,6 +15847,16 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
         elif sources(node) != sorted(cited) or not cited:
             faults.append(f"{at} cites {sources(node)}, the record {sorted(cited)} for {want[:40]!r}")
 
+    def line(at, node, body):
+        """A body's line: its name in full, the mark and the word for its role, its own site."""
+        said, name = words(node), " ".join((body.get("name_en") or body["name"]).split())
+        if not said.startswith(name) or not said.endswith(BASIS_WORDS[body["basis"]]) or body.get("short", "") not in said:
+            faults.append(f"{at}: {said!r} does not give {name!r} in full with {BASIS_WORDS[body['basis']]}")
+        if EV_WORDS.get(mark(node)) != BASIS_WORDS[body["basis"]]:
+            faults.append(f"{at}: {name} has the mark {mark(node)!r} beside {BASIS_WORDS[body['basis']]}")
+        if [a["href"] for a in node.select("a[href]:not(.cn)")] != [body[k] for k in ("website",) if body.get(k)]:
+            faults.append(f"{at}: {name} does not lead to its own site {body.get('website')}")
+
     table = soup.select("main #coverage .who-box > table.who-table")
     cells = {cell["code"]: cell for cell in record.get("function_coverage", {}).get("cells", [])}
     if len(table) != int(bool(cells)):
@@ -15855,10 +15867,11 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
     members = {e["id"] for e in ((institute or {}).get("national_partners") or {}).get("entries", []) if e["relation"] == "member"}
     own = {row["code"]: shown_value(row) for row in (institute or {}).get("functions", [])}
     roles = {row["code"]: shown_value(row) for row in (office or {}).get("functions", [])} if record.get("eu_member") else {}
-    columns = [c for c, drawn in (("institute", institute), ("other", True), ("office", roles), ("peer", True)) if drawn]
+    level = {cell["code"]: cell for cell in ((eu or {}).get("function_coverage") or {}).get("cells", [])} if roles else {}
+    columns = [c for c, drawn in (("institute", institute), ("other", True), ("eu", roles), ("peer", True)) if drawn]
     rows = table.select("tr[data-code]")
     country = record["name"]
-    heads = {"institute": (institute or {}).get("short_name") or (institute or {}).get("name_en") or (institute or {}).get("name"), "office": "EU AI Office", "peer": "AISIs with this role",
+    heads = {"institute": (institute or {}).get("short_name") or (institute or {}).get("name_en") or (institute or {}).get("name"), "eu": "At EU level", "peer": "AISIs with this role",
              "other": f"Other {'EU' if record['id'] == 'EU' else 'national'} bodies" if institute else f"In {'the ' + country.removeprefix('The ') if re.search(IN_THE, country) else country}"}
     if (drawn := [words(th) for th in table.select(":scope > thead th")]) != ["Function", *(heads[c] for c in columns)]:
         faults.append(f"the column heads read {drawn}")
@@ -15893,15 +15906,10 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
                 faults.append(f"{code}: {group} has {len(names)} names in the table, the record {len(bodies)}")
                 continue
             for node, body in zip(names, bodies, strict=True):
-                said, name = words(node), " ".join((body.get("name_en") or body["name"]).split())
-                if not said.startswith(name) or not said.endswith(BASIS_WORDS[body["basis"]]) or body.get("short", "") not in said:
-                    faults.append(f"{code}: {said!r} does not give {name!r} in full with {BASIS_WORDS[body['basis']]}")
+                name = " ".join((body.get("name_en") or body["name"]).split())
+                line(code, node, body)
                 if (tag := node.select_one(".who-tag")) is not None and words(tag) != f"{heads['institute']} member" or (tag is not None) != (body.get("member_id") in members and "member_id" in body):
                     faults.append(f"{code}: {name}'s membership tag does not follow the record")
-                if EV_WORDS.get(mark(node)) != BASIS_WORDS[body["basis"]]:
-                    faults.append(f"{code}: {name} has the mark {mark(node)!r} beside {BASIS_WORDS[body['basis']]}")
-                if [a["href"] for a in node.select("a[href]:not(.cn)")] != [body[k] for k in ("website",) if body.get(k)]:
-                    faults.append(f"{code}: {name} does not lead to its own site {body.get('website')}")
                 told = node.find_next_sibling(class_="who-said")
                 claim = next((c for c in record.get("claims", []) if c["id"] == body.get("claim_id")), None)
                 want = body.get("note") or claim and claim["text"]  # the body's own sentence, else its claim's
@@ -15909,10 +15917,10 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
                     sentence(f"{code}: {name}", told, want, citation_fields(body, ["note"]) if body.get("note") else claim_citations(claim))
                 elif sources(node) != sorted(citation_fields(body, ["name"])) or not sources(node):
                     faults.append(f"{code}: {name} cites {sources(node)}, the record {sorted(citation_fields(body, ['name']))}")
-        for col, holder, kept in (("institute", institute, own.get(code) not in EV_WORDS), ("office", office, bool(roles))):
+        for col, holder, kept in (("institute", institute, own.get(code) not in EV_WORDS), ("eu", office, bool(roles))):
             told = [words(p) for p in parts[col].select(".fn-own-note, .fn-office-note")] if col in parts else []
             if told != (want := [" ".join(page_currency(n["text"]).split()) for n in (holder or {}).get("function_notes", []) if col in parts and kept and n["code"] == code]):
-                faults.append(f"{code}: the {col}'s notes read {told}, the record {want}")
+                faults.append(f"{code}: the {'office' if col == 'eu' else col}'s notes read {told}, the record {want}")
         pending, named = other.select(".who-pending"), cell.get("pending_law")
         names, lost = pending_names(record, named["named_bodies"]) if named else ("", [])
         if lost:
@@ -15934,7 +15942,7 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
         if institute:
             held, mine = own.get(code) in EV_WORDS, parts["institute"]
             link = mine.select_one("a[href^='#fn-']")
-            covered = bool(cell["bodies"]) or roles.get(code) in EV_WORDS
+            covered = bool(cell["bodies"] or level.get(code, {}).get("bodies")) or roles.get(code) in EV_WORDS
             word = " ".join(mine.select_one(".who-word").get_text().split()) if mine.select_one(".who-word") else None
             if word != (EV_WORDS[own[code]] if held else None if covered else "Not found"):
                 faults.append(f"{code}: the institute's cell reads {word!r}")
@@ -15943,17 +15951,36 @@ def who_table_faults(soup, record: dict, institute: dict | None, office: dict | 
             if held != (link is not None and link["href"] == f"#fn-{code}" and soup.find(id=f"fn-{code}") is not None):
                 faults.append(f"{code}: the institute's cell does not lead to its evidence")
         if roles:
-            word = parts["office"].select_one(".who-word")
-            if word is None or " ".join(word.get_text().split()) != EV_WORDS.get(roles[code], "Not found" if roles[code] == "not_found" else "Not yet coded"):
-                faults.append(f"{code}: the EU AI Office's cell reads {word and word.get_text()!r}, its own page {roles[code]!r}")
-            elif roles[code] in EV_WORDS:
-                line = next(r for r in office["functions"] if r["code"] == code)
-                told = {c["id"]: c for c in office.get("claims", [])}
-                shows = next((told[cid] for cid in line.get("claim_ids", []) if told[cid].get("lead")), None) or told.get(line.get("newest") or line.get("lead"))
-                if EV_WORDS.get(mark(parts["office"])) != EV_WORDS[roles[code]]:
-                    faults.append(f"{code}: the EU AI Office has the mark {mark(parts['office'])!r}")
-                if shows:
-                    sentence(f"{code}: the EU AI Office", parts["office"].select_one(".who-said:not(.fn-office-note)"), shows["text"], claim_citations(shows))
+            here, listed = parts["eu"], level.get(code, {})
+            others, held = listed.get("bodies", []) + listed.get("sector_bodies", []), roles[code] in EV_WORDS
+            names = here.select(".who-name[data-body]")
+            if [n["data-body"] for n in names] != [office["id"]] * held + [b["id"] for b in others]:
+                faults.append(f"{code}: at EU level the table has {len(names)} bodies, the records {held + len(others)}")
+                continue
+            for node, body in zip(names[held:], others, strict=True):
+                line(f"{code}, at EU level", node, body)
+            sector = here.select_one(".who-sector")
+            if (words(sector.select_one(".who-label") or sector) if sector else None) != ("Sector regulators" if listed.get("sector_bodies") else None) or [
+                    n["data-body"] for n in (sector.select(".who-name") if sector else [])] != [b["id"] for b in listed.get("sector_bodies", [])]:
+                faults.append(f"{code}: at EU level the sector regulators' label does not follow the record")
+            if [words(w) for w in here.select(".who-status")] != (["Not yet coded"] if roles[code] == "not_coded" else ["Not found"] * (not names)):
+                faults.append(f"{code}: at EU level 'Not found' does not follow the {len(names)} bodies named")
+            row_there = f"{PUBLIC_URL}{state_page('EU')}#{'who' if held else 'fn'}-{code}"
+            if [urljoin(PUBLIC_URL + state_page(record["id"]), a["href"]) for a in here.select(".who-more a[href]")] != [row_there] * bool(others):
+                faults.append(f"{code}: at EU level the cell does not lead to the EU's page, {row_there}")
+            told = here.select(".who-said:not(.fn-office-note, .who-more)")
+            if len(told) != held:
+                faults.append(f"{code}: at EU level {len(told)} sentences stand, expected the EU AI Office's {int(held)}")
+            elif held:
+                own_line = next(r for r in office["functions"] if r["code"] == code)
+                claims = {c["id"]: c for c in office.get("claims", [])}
+                shows = next((claims[cid] for cid in own_line.get("claim_ids", []) if claims[cid].get("lead")), None) or claims[own_line.get("newest") or own_line.get("lead")]
+                called, short = " ".join((office.get("name_en") or office["name"]).split()), office.get("short_name")
+                called += f" ({short})" if short and short != called and f"({short})" not in called else ""
+                said = [words(n) for n in names[0].select("a, .who-word")]
+                if said != [called, EV_WORDS[roles[code]]] or words(names[0]).replace(" ", "") != "".join(said).replace(" ", "") or EV_WORDS.get(mark(names[0])) != EV_WORDS[roles[code]]:
+                    faults.append(f"{code}: the EU AI Office's line reads {words(names[0])!r} with the mark {mark(names[0])!r}, its own page {roles[code]!r}")
+                sentence(f"{code}: the EU AI Office", told[0], shows["text"], claim_citations(shows))
     return faults[:6]
 
 
@@ -16744,7 +16771,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for fault in parliament_step_faults(soup, data):
             problem(fault)
         for fault in (functions_vocabulary_faults(soup, record, data) + source_label_faults(soup)
-                      + evidence_fold_faults(soup) + who_table_faults(soup, record, institute, office, vocabulary) + peer_count_faults(soup, data, record) + designation_note_faults(soup, record) + function_note_faults(soup, record, institute, office, vocabulary) + body_link_faults(soup, institute)
+                      + evidence_fold_faults(soup) + who_table_faults(soup, record, institute, office, vocabulary, next((j for j in data["jurisdictions"] if j["id"] == "EU"), None)) + peer_count_faults(soup, data, record) + designation_note_faults(soup, record) + function_note_faults(soup, record, institute, office, vocabulary) + body_link_faults(soup, institute)
                       + finding_section_repeats(soup)
                       + evidence_status_faults(soup, institute, function_quotes(data) if institute else {})):
             problem(fault)
