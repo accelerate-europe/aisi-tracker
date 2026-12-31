@@ -1313,6 +1313,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   .fn-mark.fn-not_found { color: var(--fn-none); background: currentColor; box-shadow: none; clip-path: circle(30%); }
   /* Controls, and the marks and icons that only say what a click does. */
   .secnav, .group-nav, .theme-toggle, .skip, .map-search, .region-chips, .tbar, .view-switch, .list-more, .linkbtn, .scroll-hint, .section-dl, .feed-link, .foot-feed, .download-menu, .palette, #tip, .region-head .chev { display: none !important; }
+  a, abbr.g { position: static; } :is(a, .cite-group, abbr.g)::before { content: none; } /* no hit area: a positioned word is drawn after all others, so a file's text would hold it out of its sentence */
   summary::after, :is(.fn-phone-row, .fund-row)::before, .ext-tail::after, .ico::before, .table-scroll::after { content: none !important; }
   abbr.g, a.g { text-decoration: none; }
   .region, .region-head, .pick, .row-head, .row-head > *, .fn-detail, .fund-detail { box-shadow: none !important; } /* the bar of an opened row */

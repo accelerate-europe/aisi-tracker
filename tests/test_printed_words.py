@@ -11,6 +11,7 @@ from scripts.printed_words import lost_words
     ("official office", "o\ufb03cial of\ufb01ce"),  # letters drawn as one sign
     ("Source: \u0627\u0644\u0625\u0630\u0627\u0639\u0629, 2026", "Source: \u0629\u0639\u0627\u0630\u0625\u0644\u0627, 2026"),  # read from right to left, in the order drawn
     ("ab c abc", "a b c a bc"),  # two ways to put the first pieces together
+    ("after deployment, planned", "after deployment. Planned"),  # a capital set by the style
     ("one two", "one two three"),  # the file may say more: page numbers, the foot
 ])
 def test_the_same_words_drawn_differently_are_not_lost(shown, printed):
@@ -18,7 +19,7 @@ def test_the_same_words_drawn_differently_are_not_lost(shown, printed):
 
 
 @pytest.mark.parametrize(("shown", "printed", "lost"), [
-    ("Agency for Health, 2025. Agency for Trade, 2026", "Agency for Health, 2025.", {"Agency": 1, "for": 1, "Trade": 1, "2026": 1}),  # the lines after the first
+    ("Agency for Health, 2025. Agency for Trade, 2026", "Agency for Health, 2025.", {"agency": 1, "for": 1, "trade": 1, "2026": 1}),  # the lines after the first
     ("(designated by cabinet decision) A draft law", "(designated by cabinet A draft law", {"decision": 1}),  # drawn under other text
     ("Helsinki in northern Europe", "Helsinki northern Europe", {"in": 1}),  # its letters also meet between two other words
     ("the theory", "the\nory", {"the": 1}),  # one piece is not two words

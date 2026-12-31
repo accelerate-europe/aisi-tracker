@@ -9,25 +9,31 @@ import unicodedata
 from collections import Counter
 from collections.abc import Iterator
 
-# The text the page shows, in its own order; run as the browser starts to print, in the print styles. Text nodes that
-# meet inside a word stay one word.
+# The text the page shows, in its own order; run as the browser starts to print, in the print styles. Text that stands in one
+# block stays together whatever elements it is in, so a word is split only where a space, a gap or another block parts it.
 SHOWN_JS = """(() => {
   const text = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const blockOf = box => { while (box.parentElement && ['inline', 'contents'].includes(getComputedStyle(box).display)) box = box.parentElement; return box; };
+  let last = null;
   for (let node; node = walk.nextNode();) {
-    const box = node.parentElement, before = node.previousSibling, range = document.createRange();
-    if (!node.data.trim() || box.closest('.vh, svg, script, style, noscript') || getComputedStyle(box).visibility !== 'visible') continue;
+    const box = node.parentElement, range = document.createRange();
+    if (!node.data.trim()) { text.push(' '); continue; }
+    if (box.closest('.vh, svg, script, style, noscript') || getComputedStyle(box).visibility !== 'visible') continue;
     range.selectNodeContents(node);
-    if (![...range.getClientRects()].some(rect => rect.width > 1 && rect.height > 1)) continue;
-    text.push((before && (before.nodeType === Node.TEXT_NODE || before.nodeName === 'WBR') ? '' : ' ') + node.data);
+    const lines = [...range.getClientRects()].filter(rect => rect.width > 1 && rect.height > 1);
+    if (!lines.length) continue;
+    const block = blockOf(box), gap = last && last.end.bottom > lines[0].top && lines[0].left - last.end.right > 1;
+    text.push((last && last.block === block && !gap ? '' : ' ') + node.data); last = { block, end: lines.at(-1) };
   }
   return text.join('');
 })()"""
 
 
 def words(text: str) -> list[str]:
-    """The text's words as letters and digits alone: one form per letter, without marks that only steer line breaks. A word
+    """The text's words as letters and digits alone: one form per letter, without marks that only steer line breaks, and
+    without capitals, which a style may set. A word
     written from right to left has one direction here, as a PDF reader gives it in the order it is drawn."""
-    plain = "".join(c for c in unicodedata.normalize("NFKC", text) if unicodedata.category(c) != "Cf")
+    plain = "".join(c for c in unicodedata.normalize("NFKC", text).casefold() if unicodedata.category(c) != "Cf")
     return [min(w, w[::-1]) if unicodedata.bidirectional(w[0]) in ("R", "AL") else w for w in re.findall(r"[^\W_]+", plain)]
 
 
