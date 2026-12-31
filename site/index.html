@@ -1891,7 +1891,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var year = Number((/data as of \d+ \w+ (\d{4})/.exec(document.documentElement.style.getPropertyValue("--print-version")) || [])[1]), later = eu && (table.textContent.match(/[A-Z][a-z]+\s(20\d\d)/g) || []).some(function (date) { return Number(date.slice(-4)) > year; }); // the AI Act's duties begin at different dates
     var last = [];
     if (cut || later) last.push("All bodies" + (later ? ", and the dates from which some duties apply," : "") + " are under \u201c" + printedText(document.querySelector("#coverage > h2, #coverage h2")) + "\u201d.");
-    if (eu) last.push("More on the EU's bodies: " + printedAddress().replace(/[^/]*$/, eu.getAttribute("href").replace(/^.*\//, "")) + "."); // on the screen a link in each row leads there
+    if (eu) last.push("More on the EU's bodies: " + euAddress(eu) + "."); // on the screen a link in each row leads there
     if (last.length) notes.appendChild(el("p", null, last.join(" ")));
     return box;
   }
@@ -1927,13 +1927,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var words = title.split(" ");
     return words.length > 8 ? words.slice(0, 6).join(" ").replace(/[,;:.]$/, "") + "\u2026" : title;
   }
+  function euAddress(link) { return printedAddress().replace(/[^/]*$/, link.getAttribute("href").replace(/^.*\//, "")); }
   function printedSources(list) {
-    var out = el("div", "print-sources"), entries = {}, shorts = {}, title = null, group = null, lines = {}, told = {};
+    var out = el("div", "print-sources"), eu = document.querySelector("#who-table thead .who-eu a"), entries = {}, shorts = {}, title = null, group = null, lines = {}, told = {};
     // A source is shortened only to words that no other source of the page shortens to.
     list.forEach(function (li) { var id = li.dataset.sourceId, short = printedAgain(printedText(li.querySelector(".source-title"))); entries[id] = li; (shorts[short] = shorts[short] || []).push(id); });
     document.querySelectorAll("#state-name, .state-head:not(:has(.state-key)) > .status-note .cites, .state-opening .cites, .state-key .cites, main .state-section h2, main .state-section :is(h3, .gl, .work-name, th[scope='row'], .cites)").forEach(function (n) {
       if (n.matches("h1, h2")) {
         title = el("h3", null, n.closest("#sources") ? "How we searched" : n.closest("#why") ? printedText(document.querySelector(".state-status")) : printedText(n)); group = null; lines = {}; told = {};
+        if (n.closest("#coverage") && eu) { out.appendChild(title); out.appendChild(el("p", null, "Sources for the other bodies at EU level: " + euAddress(eu))); } // on this page they stand by name and role only
         if (n.closest("#sources")) { out.appendChild(title); document.querySelectorAll("#how > p:not(.gl)").forEach(function (said) { out.appendChild(el("p", null, printedText(said))); }); } // the search stands with its sources, as the list's last part
         return;
       }
