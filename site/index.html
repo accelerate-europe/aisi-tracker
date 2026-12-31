@@ -1950,14 +1950,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var out = el("div", "print-sources"), eu = document.querySelector("#who-table thead .who-eu a"), entries = {}, shorts = {}, title = null, group = null, lines = {}, told = {};
     // A source is shortened only to words that no other source of the page shortens to.
     list.forEach(function (li) { var id = li.dataset.sourceId, short = printedAgain(printedText(li.querySelector(".source-title"))); entries[id] = li; (shorts[short] = shorts[short] || []).push(id); });
-    document.querySelectorAll("#state-name, .state-head:not(:has(.state-key)) > .status-note .cites, .state-opening .cites, .state-key .cites, main .state-section h2, main .state-section :is(h3, .gl, .work-name, th[scope='row'], .cites)").forEach(function (n) {
+    document.querySelectorAll("#state-name, .state-head:not(:has(.state-key)) > .status-note .cites, .state-opening .cites, .state-key .cites, main .state-section h2, main .state-section :is(h3:not(.who-detail), .gl, .work-name, th[scope='row'], .cites)").forEach(function (n) {
       if (n.matches("h1, h2")) {
         title = el("h3", null, n.closest("#sources") ? "How we searched" : n.closest("#why") ? printedText(document.querySelector(".state-status")) : printedText(n)); group = null; lines = {}; told = {};
         if (n.closest("#coverage") && eu) { out.appendChild(title); out.appendChild(el("p", null, "Sources for the other bodies at EU level: " + euAddress(eu))); } // on this page they stand by name and role only
-        if (n.closest("#sources")) { out.appendChild(title); document.querySelectorAll("#how > p:not(.gl)").forEach(function (said) { out.appendChild(el("p", null, printedText(said))); }); } // the search stands with its sources, as the list's last part
+        if (n.closest("#sources")) { out.appendChild(title); document.querySelectorAll("#how > p:not(.gl, .how-dates)").forEach(function (said) { out.appendChild(el("p", null, printedText(said))); }); } // the search stands with its sources, as the list's last part; the date of the data is at the head of each sheet
         return;
       }
-      if (!n.matches(".cites")) { if (n.closest("#how")) return; group = { box: n.closest(".work-row, tr") || n.parentNode, text: printedText(n), drawn: false }; return; }
+      if (!n.matches(".cites")) { if (n.closest("#sources")) return; group = { box: n.closest(".work-row, tr") || n.parentNode, text: printedText(n), drawn: false }; return; }
       if (title && !title.parentNode) out.appendChild(title);
       if (group && !group.box.contains(n)) { group = null; lines = {}; }
       if (group && !group.drawn) { out.appendChild(el("h4", null, group.text)); group.drawn = true; lines = {}; }
@@ -1966,7 +1966,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       n.querySelectorAll("a.cn").forEach(function (a) {
         var id = a.dataset.sourceId, entry = entries[id] && entries[id].cloneNode(true); if (!entry || line.ids[id]) return; line.ids[id] = true;
         // A source mark ("in Dutch", "on nist.gov") stays: it tells two sources of one title apart.
-        entry.querySelectorAll(".sep-gap:not(:has(+ .source-mark)), .original, .reread, .source-quotes, .trailing-qualifier:not(.source-mark)").forEach(function (x) { if (x.matches(".original") && x.previousSibling) x.previousSibling.remove(); x.remove(); });
+        entry.querySelectorAll(".sep-gap:not(:has(+ .source-mark)), .original, .reread, .source-quotes, .trailing-qualifier:not(.source-mark)").forEach(function (x) { if (x.matches(".original, .source-quotes") && x.previousSibling) x.previousSibling.remove(); x.remove(); });
         var item = el("span", "print-source"), named = entry.querySelector(".source-title"), again = told[id] && printedAgain(printedText(named)), short = again && shorts[again].length === 1 && again;
         if (short) named.textContent = short;
         else named.textContent = printedText(named).replace(/^Regulation \(EU\) 2024\/1689/, "$& (AI Act)");
@@ -4282,7 +4282,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var kind = j.id === "EU" ? "EU" : "national"; // the EU's own bodies are not national ones
     var heads = (inst ? [{ key: "institute", label: name }] : []).concat([{ key: "other", label: inst ? "Other " + kind + " bodies" : "In " + inState(j.name) }], office ? [{ key: "eu", label: WHO.eu, link: eu.page_path }] : [], [{ key: "peer", label: WHO.peer }]);
     function elsewhere(code) { return !fnCoded(own[code].value) && (cells[code].bodies.length || roles && (fnCoded(roles[code].value) || euCells[code] && euCells[code].bodies.some(function (b) { return !b.reach; }))); } // the institute has nothing, another column does; a body for the EU's institutions alone does not stand in for it
-    var out = [], detail = [el("h3", null, WHO.detail)], named = (inst ? [name, "other " + kind + " bodies"] : ["national bodies"]).concat(office ? ["bodies at EU level"] : []), sub = andJoin(named);
+    var out = [], detail = [el("h3", "who-detail", WHO.detail)], named = (inst ? [name, "other " + kind + " bodies"] : ["national bodies"]).concat(office ? ["bodies at EU level"] : []), sub = andJoin(named);
     out.push(el("p", "who-sub", sub.charAt(0).toUpperCase() + sub.slice(1)));
     var opening = (j.eu_member ? eu : j).national_framework || []; opening = opening.filter(function (line) { return line.opening; });
     opening.forEach(function (line) { var open = el("p", "running-text who-opening", prose(line.text)); open.appendChild(cite(fieldCitations(line, ["date", "text"]))); detail.push(open); });
