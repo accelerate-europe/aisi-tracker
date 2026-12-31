@@ -71,6 +71,16 @@ STATE_STYLE = """
 .state-page .who-legend { color: var(--muted); } .state-page .who-legend > span { margin-inline-end: var(--sp-2); }
 .state-page main > .measure > .state-section:is(#coverage, #setups), .state-page .state-section > .state-part:has(> .who-box, > .who-table), .state-page .state-part > .who-box { max-width: none; } /* a table of several bodies takes the page's width; the text around it keeps the one edge */
 :is(.who-table, .work-name) abbr.g { white-space: normal; }
+/* At a glance, over the table: a line for each function, which leads to its entry below; on a phone the bodies are counted by role, so that the whole picture stands on one screen. */
+.who-glance { width: 100%; border-collapse: collapse; font: var(--type-meta); } .state-page .state-part:has(> .who-glance) > .who-glance { max-width: none; }
+.who-glance :is(th, td), .who-glance tr:last-child td { text-align: start; vertical-align: baseline; font: inherit; padding: var(--sp-1) var(--sp-4) var(--sp-1) 0; border-bottom: var(--rule) solid var(--line); }
+.who-glance thead th { color: var(--muted); border-color: var(--ink); vertical-align: bottom; } .who-glance .who-lane th { font: var(--type-label); font-size: inherit; padding-top: var(--sp-4); }
+.who-glance th > a::after { content: "\\00a0\\2193" / ""; color: var(--muted); } .who-glance :is(.who-word, .who-none) { color: var(--muted); } .who-glance .print-body { margin-inline-end: var(--sp-2); } .who-glance .fn-mark { margin-inline-end: var(--sp-1); } .who-glance .glance-count { white-space: nowrap; margin-inline-end: var(--sp-1); }
+@media (width > 640px) { .who-glance .glance-few, .glance-note { display: none; } .who-glance thead th:first-child { width: 18%; } .who-glance thead .who-institute { width: 12%; } }
+@media (width <= 640px) {
+  .who-glance .glance-names { display: none; } .who-glance :is(th, td) { padding: var(--sp-2) var(--sp-2) var(--sp-2) 0; } .who-glance thead :is(th, .nobr-run) { white-space: normal; } .state-page .who-glance + .glance-note { color: var(--muted); margin-top: var(--sp-2); }
+  .who-glance .who-institute .fn-mark + .who-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* the mark alone: the legend under the overview names it */
+}
 .who-table { width: 100%; border-collapse: collapse; table-layout: fixed; font: var(--type-body); }
 .who-table :is(th, td) { text-align: start; vertical-align: top; font-weight: 400; padding: var(--sp-3) var(--sp-4) var(--sp-3) 0; border-top: var(--rule) solid var(--line); overflow-wrap: break-word; }
 .who-table thead th { font: var(--type-meta); font-weight: var(--weight-emphasis); border-top: 0; border-bottom: var(--rule-strong) solid var(--ink); vertical-align: bottom; }
@@ -274,7 +284,7 @@ STATE_STYLE = """
   .state-page .state-kind { font: 400 11pt/1.3 var(--head); color: inherit; margin-bottom: var(--gap-a); }
   .state-page .state-status .qualifiers > :not(:has(.conf)), .state-page .state-head:has(.state-key) > .status-note, .state-page #why > h2 { display: none; } .state-page .state-status :is(.value-line, .qualifiers) { display: inline; } .state-page .state-status .qualifiers { color: var(--muted); margin-inline-start: 3mm; } .state-page .state-section#why { margin-top: var(--gap-b); } /* the title block is three lines: the document, the state, its status; the timeline carries what qualifies the status (owner, 30 Dec 2026) */
   .state-page .who-pending a[href="#ai-act-authorities"]::after { content: ", named under AI Act authorities"; }
-  .state-page .who-sub { margin: 0 0 var(--gap-b); } .state-page #coverage :is(.who-sub, .who-opening) { break-after: avoid; } .state-page #coverage .who-opening { break-inside: avoid; } .state-page #coverage .who-opening + .who-opening { break-after: auto; } /* one opening paragraph goes with the first function, not alone at the foot of a page; two may stand there */
+  .state-page .who-sub { margin: 0 0 var(--gap-b); } .state-page #coverage :is(.who-glance, .glance-note, .who-glance ~ h3:has(~ .who-box)) { display: none; } .state-page #coverage :is(.who-sub, .who-opening) { break-after: avoid; } .state-page #coverage .who-opening { break-inside: avoid; } .state-page #coverage .who-opening + .who-opening { break-after: auto; } /* one opening paragraph goes with the first function, not alone at the foot of a page; two may stand there */
   :root[data-print="statements"] :is(#cite-section, footer) { display: none; } .state-page .print-end { margin-top: var(--gap-d); break-before: avoid; break-inside: avoid; } .state-page .print-end p { font: 400 6.5pt/1.35 var(--body); color: var(--muted); margin: 0 0 var(--gap-b); padding: 0; border: 0; } /* they end the list instead */
   .state-page .state-part > .fund-detail-body + .fund-detail-body { margin-top: var(--gap-c); } .state-page .fund-earlier > summary { font-weight: 600; color: var(--ink); }
   .state-page:has(#who-table) #sources { break-before: page; margin-top: 0; }
