@@ -63805,6 +63805,341 @@
           "functions": [
             "standards_guidance"
           ]
+        },
+        {
+          "date": "2025-06-20",
+          "type": "report",
+          "title": "Fine-Tuning Lowers Safety and Disrupts Evaluation Consistency",
+          "source_ids": [
+            "ca-nrc-2506-17209",
+            "ca-nrc-2506-17209-text"
+          ],
+          "lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada"
+          ],
+          "attribution_note": "The paper says that the National Research Council conducted the work on the institute's behalf.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, done on the institute's behalf.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2025-06-20"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2025-07-11",
+          "type": "report",
+          "title": "A Taxonomy for Design and Evaluation of Prompt-Based Natural Language Explanations",
+          "source_ids": [
+            "ca-nrc-2507-10585",
+            "ca-nrc-2507-10585-text"
+          ],
+          "lineage": "taxonomy-of-prompt-based-natural-language-explanations",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada"
+          ],
+          "attribution_note": "The paper says that the National Research Council conducted the work on the institute's behalf.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper proposing a framework for judging how AI models explain themselves, done on the institute's behalf.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2025-07-11"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2025-07-29",
+          "type": "report",
+          "title": "The Problem with Safety Classification is not just the Models",
+          "source_ids": [
+            "ca-nrc-2507-21782",
+            "ca-nrc-2507-21782-text"
+          ],
+          "lineage": "the-problem-with-safety-classification-is-not-just-the-models",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada"
+          ],
+          "attribution_note": "The paper says that the National Research Council conducted the work on the institute's behalf.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, done on the institute's behalf.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2025-07-29"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2025-08-04",
+          "type": "report",
+          "title": "Test Set Quality in Multilingual LLM Evaluation",
+          "source_ids": [
+            "ca-nrc-2508-02635",
+            "ca-nrc-2508-02635-text"
+          ],
+          "lineage": "test-set-quality-in-multilingual-llm-evaluation",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada",
+            "University of Potsdam"
+          ],
+          "attribution_note": "The paper says that the National Research Council conducted the work on the institute's behalf. The credit dates from the second version, which names the institute.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, done on the institute's behalf.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2025-11-13"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2026-05-07",
+          "type": "report",
+          "title": "Autonomous Adversary: Red-Teaming in the age of LLM",
+          "source_ids": [
+            "ca-nrc-2605-06486",
+            "ca-nrc-autonomous-adversary-2026"
+          ],
+          "lineage": "autonomous-adversary-red-teaming-in-the-age-of-llm",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada",
+            "University of Windsor"
+          ],
+          "attribution_note": "The paper says that the National Research Council conducted the work on the institute's behalf.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, done on the institute's behalf.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2026-05-07"
+          },
+          "topics": [
+            "cyber"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-05-29",
+          "type": "report",
+          "title": "LLM Judges Inconsistently Disagree Across Safety Criteria and Harm Categories",
+          "source_ids": [
+            "ca-nrc-2605-31381",
+            "ca-nrc-2605-31381-text"
+          ],
+          "lineage": "llm-judges-inconsistently-disagree-across-safety-criteria",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada",
+            "Infocomm Media Development Authority (IMDA)"
+          ],
+          "attribution_note": "The paper says that the National Research Council conducted the work on the institute's behalf. The credit dates from the second version, which names the institute.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, done on the institute's behalf.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2026-06-02"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2026-06-02",
+          "type": "report",
+          "title": "Safety Measurements for Fine-tuned LLMs Should be Grounded in Capability",
+          "source_ids": [
+            "ca-nrc-2606-03648",
+            "ca-nrc-2606-03648-text"
+          ],
+          "lineage": "safety-measurements-for-fine-tuned-llms",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada"
+          ],
+          "attribution_note": "The paper says that the National Research Council conducted the work on the institute's behalf.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, done on the institute's behalf.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2026-06-02"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2026-10-13",
+          "type": "report",
+          "title": "FirmSafeEval: A Framework for Inconsistency Reporting in Multilingual Safety Evaluations",
+          "source_ids": [
+            "ca-nrc-2612-25178",
+            "ca-nrc-2612-25178-text"
+          ],
+          "lineage": "firmsafeeval-multilingual-safety-evaluations",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada",
+            "Mila",
+            "Cohere Labs"
+          ],
+          "attribution_note": "The paper says that the National Research Council conducted the work on the institute's behalf. arXiv records 13 October 2026 as the day of submission, although the paper's number is of December 2026.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper proposing a way to measure how safety differs between languages, done on the institute's behalf.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2026-10-13"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2026-03-25",
+          "type": "evaluation",
+          "title": "CAN-Bench: a bilingual benchmark for evaluating AI models used by the federal public service",
+          "source_ids": [
+            "ca-nrc-can-bench-march",
+            "ca-nrc-can-bench-march-text",
+            "ca-nrc-can-bench-paper"
+          ],
+          "lineage": "can-bench",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada"
+          ],
+          "attribution_note": "The National Research Council says that it produced the brief for the institute.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Presents a benchmark of factual knowledge, safety, security and impartiality and the results of nine models on it.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2026-03-25"
+          },
+          "topics": [
+            "reliability",
+            "safeguards"
+          ],
+          "functions": [
+            "evaluation_methods",
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-07-09",
+          "type": "evaluation",
+          "title": "How new frontier models perform against CAN-Bench",
+          "source_ids": [
+            "ca-nrc-can-bench-july",
+            "ca-nrc-can-bench-july-text"
+          ],
+          "lineage": "can-bench-new-frontier-models-2026-07",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada"
+          ],
+          "attribution_note": "The National Research Council says that it produced the brief for the institute.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the results of newer models on the benchmark.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2026-07-09"
+          },
+          "topics": [
+            "reliability",
+            "safeguards"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-03-24",
+          "type": "tool",
+          "title": "Inspect MLflow Extension",
+          "source_ids": [
+            "ca-inspect-mlflow-repository",
+            "ca-inspect-mlflow-release"
+          ],
+          "lineage": "inspect-mlflow-extension",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada",
+            "Vector Institute"
+          ],
+          "attribution_note": "The first release of 24 March 2026 says that the Vector Institute and the National Research Council conducted the project on the institute's behalf.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Extension that logs runs of AI safety evaluations made with Inspect; an evaluation artefact rather than a general software tool.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2026-03-24"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2026-03-24",
+          "type": "tool",
+          "title": "Inspect Podman Sandbox",
+          "source_ids": [
+            "ca-inspect-podman-repository",
+            "ca-inspect-podman-release"
+          ],
+          "lineage": "inspect-podman-sandbox",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Research Council Canada",
+            "Vector Institute"
+          ],
+          "attribution_note": "The first release of 24 March 2026 says that the Vector Institute and the National Research Council conducted the project on the institute's behalf.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Sandbox specifically for running AI evaluations with Inspect.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2026-03-24"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
         }
       ],
       "notes": "Research is also funded through CIFAR and NRC.",
@@ -64120,6 +64455,26 @@
           "text": "The UK and Canadian governments announced on 20 May 2024 that they intended to collaborate on AI safety, including between their two institutes.",
           "source_ids": [
             "gb-ca-partnership-2024"
+          ]
+        },
+        {
+          "id": "claims-b83e4c1f7a924d06a5d1e7f20c96384e",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "text": "On its behalf, the National Research Council investigated how robust a safety benchmark is to trivial variations in the experiment.",
+          "source_ids": [
+            "ca-nrc-2506-17209"
+          ]
+        },
+        {
+          "id": "claims-0f6a92d57c3b4e18b94d8a25e1c7036d",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "text": "On its behalf, the National Research Council tested five safety classification models on datasets in 18 languages.",
+          "source_ids": [
+            "ca-nrc-2507-21782"
           ]
         }
       ]
@@ -236320,6 +236675,29 @@
                 "code": "model_testing"
               },
               "note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "autonomous-adversary-red-teaming-in-the-age-of-llm"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "autonomous-adversary-red-teaming-in-the-age-of-llm"
+              },
+              "attribution_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -236366,6 +236744,23 @@
               "kind": "definition"
             }
           ]
+        },
+        {
+          "text": "School of Computer Science, University of Windsor, Canada",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "autonomous-adversary-red-teaming-in-the-age-of-llm"
+              },
+              "co_authors"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "snapshot": {
@@ -236373,7 +236768,9 @@
         "sha256": "e65d0597ef5085782bbc048ff28a5530b932da8f16048d13abbaae8c2eacb0f7",
         "text_sha256": "a6af43b25db2cc5abd365412ddeafa6b8c93b3785eac627f3f333d42dc2ebe28",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "autonomous-adversary-red-teaming-in-the-age-of-llm"
     },
     {
       "id": "ca-scc-ai-management-accreditation",
@@ -328349,6 +328746,2015 @@
         "retrieved": "2026-12-31T11:06:39Z",
         "sha256": "9f8488f9484ae64b53b717449175117f5a3c3a5255b0b5bb9f08f0a569d86a10",
         "text_sha256": "ddebfea3f00f7e3d9608a3a3be3d7bae50a4ab59b08d6dca9bcabfba73fdfb22",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2506-17209",
+      "url": "https://arxiv.org/abs/2506.17209",
+      "title": "Fine-Tuning Lowers Safety and Disrupts Evaluation Consistency",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-06-20",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "Fine-Tuning Lowers Safety and Disrupts Evaluation Consistency",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Submitted on 20 Jun 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "we investigate how robust a safety benchmark is to trivial variations in the experimental procedure",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "claims",
+              {
+                "id": "claims-b83e4c1f7a924d06a5d1e7f20c96384e"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:00Z",
+        "sha256": "c2fcca965e7cd4b0948314a5d0fdfdd540ca59185d92f2a1164ba588b356dae9",
+        "text_sha256": "37415aef498f8c0f124cbf09ccd9726a59c321bfe055ac92cb957f236fb3d981",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2506-17209-text",
+      "url": "https://arxiv.org/html/2506.17209v1",
+      "title": "Fine-Tuning Lowers Safety and Disrupts Evaluation Consistency",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-06-20",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "This project was conducted by the National Research Council Canada on behalf of the Canadian AI Safety Institute.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "20 Jun 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:01Z",
+        "sha256": "776d00e817cb9baa4b80fc0f029e10f28e1ddad7b1ed2b52305f259793c5e8ca",
+        "text_sha256": "275bcc0a100e09e6a9857a6413f0966f8d16b080710f0c5f377dd0d71d868b8b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2507-10585",
+      "url": "https://arxiv.org/abs/2507.10585",
+      "title": "A Taxonomy for Design and Evaluation of Prompt-Based Natural Language Explanations",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-07-11",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "A Taxonomy for Design and Evaluation of Prompt-Based Natural Language Explanations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "taxonomy-of-prompt-based-natural-language-explanations"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Submitted on 11 Jul 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "taxonomy-of-prompt-based-natural-language-explanations"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "This taxonomy provides a framework for researchers, auditors, and policymakers to characterize, design, and enhance NLEs for transparent AI systems.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "taxonomy-of-prompt-based-natural-language-explanations"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "taxonomy-of-prompt-based-natural-language-explanations"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "taxonomy-of-prompt-based-natural-language-explanations",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:48:59Z",
+        "sha256": "2515f65ced3eb61420a5e0e87e6de5e128a1300b71a9b52a00b6988eb4987272",
+        "text_sha256": "914f6754f3f99671364fff5cb29ac00149e02454c42ff2c3d39622437a372e29",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2507-10585-text",
+      "url": "https://arxiv.org/html/2507.10585v1",
+      "title": "A Taxonomy for Design and Evaluation of Prompt-Based Natural Language Explanations",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-07-11",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "This work was conducted by the National Research Council Canada on behalf of the Canadian AI Safety Institute.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "taxonomy-of-prompt-based-natural-language-explanations"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "taxonomy-of-prompt-based-natural-language-explanations"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "11 Jul 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "taxonomy-of-prompt-based-natural-language-explanations"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "taxonomy-of-prompt-based-natural-language-explanations",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:02Z",
+        "sha256": "ecd9e6c240cbb811ea224c5b18f3f4e1510a29405d4e0c0797a444ad014016bf",
+        "text_sha256": "8a13477c7310e9e389daa57b068ee5df9918d1b05f8bccf58b772e9ce23bba9c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2507-21782",
+      "url": "https://arxiv.org/abs/2507.21782",
+      "title": "The Problem with Safety Classification is not just the Models",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-07-29",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "The Problem with Safety Classification is not just the Models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "the-problem-with-safety-classification-is-not-just-the-models"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Submitted on 29 Jul 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "the-problem-with-safety-classification-is-not-just-the-models"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "the-problem-with-safety-classification-is-not-just-the-models"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "we demonstrate how multilingual disparities exist in 5 safety classification models by considering datasets covering 18 languages",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "the-problem-with-safety-classification-is-not-just-the-models"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "the-problem-with-safety-classification-is-not-just-the-models"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "claims",
+              {
+                "id": "claims-0f6a92d57c3b4e18b94d8a25e1c7036d"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "the-problem-with-safety-classification-is-not-just-the-models",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:03Z",
+        "sha256": "237b26c466e1cb67e4502ad13a1df2e1c93517ebb63344ddee5eeb85a9d32396",
+        "text_sha256": "8657b2ec6c84ec9603739e1d1edf5f2beec223d3d9c9398f01a42ab888311e06",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2507-21782-text",
+      "url": "https://arxiv.org/pdf/2507.21782v1",
+      "title": "The Problem with Safety Classification is not just the Models",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-07-29",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "This work was conducted at the NRC on behalf",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "the-problem-with-safety-classification-is-not-just-the-models"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "the-problem-with-safety-classification-is-not-just-the-models"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "of the Canadian AI Safety Institute.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "the-problem-with-safety-classification-is-not-just-the-models"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "the-problem-with-safety-classification-is-not-just-the-models"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "the-problem-with-safety-classification-is-not-just-the-models",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:04Z",
+        "sha256": "823179c861bd27210fc340d0228e7343901be9fd18aac7ca8ff91f0d3ce9a8e2",
+        "text_sha256": "82dc8c63136aa19565f22edbe6354b1545497cdb4b48366f211099f0a7dc6ccf",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2508-02635",
+      "url": "https://arxiv.org/abs/2508.02635",
+      "title": "Test Set Quality in Multilingual LLM Evaluation",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-08-04",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "Test Set Quality in Multilingual LLM Evaluation",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "test-set-quality-in-multilingual-llm-evaluation"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Submitted on 4 Aug 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "test-set-quality-in-multilingual-llm-evaluation"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "we manually analyze recent multilingual evaluation sets in two languages - French and Telugu, identifying several errors in the process",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "test-set-quality-in-multilingual-llm-evaluation"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "test-set-quality-in-multilingual-llm-evaluation"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "last revised 13 Nov 2025 (this version, v2)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "test-set-quality-in-multilingual-llm-evaluation"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "test-set-quality-in-multilingual-llm-evaluation",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:05Z",
+        "sha256": "360e871d2878f857b73d6e364038eae197b0c6b6af904676632e35d70070904d",
+        "text_sha256": "2cc7b044377dbd5cda53de3b06e838c565ab86662ee0122ebe267aca6cf11100",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2508-02635-text",
+      "url": "https://arxiv.org/pdf/2508.02635v2",
+      "title": "Test Set Quality in Multilingual LLM Evaluation",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-11-13",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "This research was conducted at the NRC on behalf",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "test-set-quality-in-multilingual-llm-evaluation"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "test-set-quality-in-multilingual-llm-evaluation"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "of the Canadian AI Safety Institute.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "test-set-quality-in-multilingual-llm-evaluation"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "test-set-quality-in-multilingual-llm-evaluation"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "University of Potsdam, Germany",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "test-set-quality-in-multilingual-llm-evaluation"
+              },
+              "co_authors"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "test-set-quality-in-multilingual-llm-evaluation",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:06Z",
+        "sha256": "c78d510bd9f7ad2cd0e4bccaa91323f0d4317f821399767e72a2cad0aa0f4eb6",
+        "text_sha256": "04a405aecbe240a39c2b2343b534d604c1ebb3afd176f28a29ffb088f4df2179",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2605-06486",
+      "url": "https://arxiv.org/abs/2605.06486",
+      "title": "Autonomous Adversary: Red-Teaming in the age of LLM",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-05-07",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "Autonomous Adversary: Red-Teaming in the age of LLM",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "autonomous-adversary-red-teaming-in-the-age-of-llm"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Submitted on 7 May 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "autonomous-adversary-red-teaming-in-the-age-of-llm"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "autonomous-adversary-red-teaming-in-the-age-of-llm"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We benchmark LMAs across two lateral-movement scenarios in a controlled adversary-emulation environment",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "autonomous-adversary-red-teaming-in-the-age-of-llm"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "autonomous-adversary-red-teaming-in-the-age-of-llm"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "autonomous-adversary-red-teaming-in-the-age-of-llm",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:07Z",
+        "sha256": "1098583d690b4e4eeffc419f6b20311f9baf41960dd31655e63993dc84eb83a6",
+        "text_sha256": "dbe1938760560675728435de9ce0f03f5a9331da032d354853550696a686bf74",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2605-31381",
+      "url": "https://arxiv.org/abs/2605.31381",
+      "title": "LLM Judges Inconsistently Disagree Across Safety Criteria and Harm Categories",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-05-29",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "LLM Judges Inconsistently Disagree Across Safety Criteria and Harm Categories",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "llm-judges-inconsistently-disagree-across-safety-criteria"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Submitted on 29 May 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "llm-judges-inconsistently-disagree-across-safety-criteria"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We evaluate the consistency of automated judges in conducting a multi-dimensional safety evaluation in a reference-free setup.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "llm-judges-inconsistently-disagree-across-safety-criteria"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "llm-judges-inconsistently-disagree-across-safety-criteria"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "llm-judges-inconsistently-disagree-across-safety-criteria",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:08Z",
+        "sha256": "c74f1fb1827b1b10069f9ba11425659500864c149b5febc9176bd86303415739",
+        "text_sha256": "ef0b669775bec90b5370d4f98a352c0df8a690eb20ed20e55ddf4da4cc2c2e4b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2605-31381-text",
+      "url": "https://arxiv.org/html/2605.31381v2",
+      "title": "LLM Judges Inconsistently Disagree Across Safety Criteria and Harm Categories",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-06-02",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "This project was conducted by the National Research Council Canada on behalf of the Canadian AI Safety Institute.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "llm-judges-inconsistently-disagree-across-safety-criteria"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "llm-judges-inconsistently-disagree-across-safety-criteria"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "02 Jun 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "llm-judges-inconsistently-disagree-across-safety-criteria"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "IMDA, Singapore",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "llm-judges-inconsistently-disagree-across-safety-criteria"
+              },
+              "co_authors"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "llm-judges-inconsistently-disagree-across-safety-criteria",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:09Z",
+        "sha256": "9f32b3b2ff9745d2f86f2dacfb86d630631bbc5ccd251cda2908cb8f6331d3f1",
+        "text_sha256": "368240fc5170c6cf1e6acef44b56852efd83bdf8e5892bf0812690f6cffbc12f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2606-03648",
+      "url": "https://arxiv.org/abs/2606.03648",
+      "title": "Safety Measurements for Fine-tuned LLMs Should be Grounded in Capability",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-06-02",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "Safety Measurements for Fine-tuned LLMs Should be Grounded in Capability",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-measurements-for-fine-tuned-llms"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Submitted on 2 Jun 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-measurements-for-fine-tuned-llms"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We conduct a multi-dimensional evaluation of the effects of fine-tuning on model behavior by focusing on capability as well as safety.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-measurements-for-fine-tuned-llms"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-measurements-for-fine-tuned-llms"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "safety-measurements-for-fine-tuned-llms",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:10Z",
+        "sha256": "0b277c461727da15b921c0895c97cde29e41dffabecca4df47ec72ded92bc03d",
+        "text_sha256": "4bded802e48bc9c2fbcea33d67934c0ce11bfc71b70c769f9588ca422870e1f2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2606-03648-text",
+      "url": "https://arxiv.org/html/2606.03648v1",
+      "title": "Safety Measurements for Fine-tuned LLMs Should be Grounded in Capability",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-06-02",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "This project was conducted by the National Research Council Canada on behalf of the Canadian AI Safety Institute.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-measurements-for-fine-tuned-llms"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-measurements-for-fine-tuned-llms"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "02 Jun 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-measurements-for-fine-tuned-llms"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "safety-measurements-for-fine-tuned-llms",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:11Z",
+        "sha256": "f74de54358e59c37730db9371c0eef4b80f39999b1ba2d62dc5029614cc1959b",
+        "text_sha256": "b6ccc4bbff4b7621bdd19eba88d5f1b6dbf92248001bc1a476ce985e3b0b0e06",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2612-25178",
+      "url": "https://arxiv.org/abs/2612.25178",
+      "title": "FirmSafeEval: A Framework for Inconsistency Reporting in Multilingual Safety Evaluations",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-10-13",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "FirmSafeEval: A Framework for Inconsistency Reporting in Multilingual Safety Evaluations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "firmsafeeval-multilingual-safety-evaluations"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Submitted on 13 Oct 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "firmsafeeval-multilingual-safety-evaluations"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We propose FirmSafeEval, a framework that standardizes the goals and out- comes of the measurement process for cross-lingual safety inconsistency.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "firmsafeeval-multilingual-safety-evaluations"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "firmsafeeval-multilingual-safety-evaluations"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "firmsafeeval-multilingual-safety-evaluations",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:12Z",
+        "sha256": "a967102a23db20e7778725d25e7ec6dd2ca2d456973ed684d13e91152f04f181",
+        "text_sha256": "fecf7d45f668aba63e2d3de872c1b3184e8ff58ebac7197b49ee7200ef36754c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-2612-25178-text",
+      "url": "https://arxiv.org/html/2612.25178v1",
+      "title": "FirmSafeEval: A Framework for Inconsistency Reporting in Multilingual Safety Evaluations",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-10-13",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "This project was conducted by the National Research Council Canada on behalf of the Canadian AI Safety Institute.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "firmsafeeval-multilingual-safety-evaluations"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "firmsafeeval-multilingual-safety-evaluations"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "13 Oct 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "firmsafeeval-multilingual-safety-evaluations"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Mila",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "firmsafeeval-multilingual-safety-evaluations"
+              },
+              "co_authors"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Cohere Labs",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "firmsafeeval-multilingual-safety-evaluations"
+              },
+              "co_authors"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "firmsafeeval-multilingual-safety-evaluations",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:13Z",
+        "sha256": "211534d950b957d74d3ff321332b3979edf4084bf255fb8e4f29825c1f51718e",
+        "text_sha256": "cbfa7dc3fb98f55e04f403dedc826f1565ccdbaa849b3f4f08a2f2111fdadbce",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-can-bench-march",
+      "url": "https://publications-cnrc.canada.ca/eng/view/object/?id=bfee4bbf-b6bd-41ee-9b2a-d2a9fa4dc9f0",
+      "title": "CAN-Bench: a bilingual benchmark for evaluating AI models used by the federal public service",
+      "publisher": "National Research Council Canada",
+      "type": "primary",
+      "published": "2026-03-25",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "CAN-Bench: a bilingual benchmark for evaluating AI models used by the federal public service",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Date published 2026-03-25",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "A first evaluation of nine frontier AI models against CAN-Bench shows that they often comply with unsafe prompts, even more so when the questions are in French.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "CAN-Bench is a bilingual benchmark built from public GC documents, currently comprising over 1,500 questions targeting factual knowledge, safety, security, and impartiality",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "can-bench",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:10Z",
+        "sha256": "b23ffe7e14dcc3d7ad31e36615490e4c5367ed6b97661a3b7343f25693ee7b80",
+        "text_sha256": "00b408286ab03ad596f4c53e5c31a1ef92e77b7d34e03e7a0d684092e34abee7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-can-bench-march-text",
+      "url": "https://publications-cnrc.canada.ca/eng/view/ft/?id=bfee4bbf-b6bd-41ee-9b2a-d2a9fa4dc9f0",
+      "title": "CAN-Bench: a bilingual benchmark for evaluating AI models used by the federal public service",
+      "publisher": "National Research Council Canada",
+      "type": "primary",
+      "published": "2026-03-25",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "This Scientific Brief is a publication of the National Research Council of Canada (NRC) produced for the Canadian AI Safety Institute (CAISI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Published: March 25, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "can-bench",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:11Z",
+        "sha256": "6b33095e63636d13aad4571e9edc9cc1ed50747b244bc7a0174ba4c0121215ec",
+        "text_sha256": "289fc63e0309c746ff616c788179541e86c99d05be4fda8314b5db949a92c102",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-can-bench-paper",
+      "url": "https://nrc-publications.canada.ca/eng/view/object/?id=55be3028-79fe-48b4-b2ed-5468b1c771e0",
+      "title": "Towards custom AI benchmarking for the Government of Canada",
+      "publisher": "National Research Council Canada",
+      "type": "primary",
+      "published": "2026-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "This paper describes the methodology for benchmark construction and a comparison of various AI models on the benchmark.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "can-bench",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:11Z",
+        "sha256": "770451d8b5f162ef7da31aed71da09ae14c6c7fbe99639d72be174586b4deeee",
+        "text_sha256": "8470a89b96af372df0f581716ffa06d860e359e7170fc23105d3dc7a34df39e5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-can-bench-july",
+      "url": "https://publications-cnrc.canada.ca/eng/view/object/?id=c2aa6499-514e-4a9b-9a1a-fc773b75d3f1",
+      "title": "How new frontier models perform against CAN-Bench",
+      "publisher": "National Research Council Canada",
+      "type": "primary",
+      "published": "2026-07-09",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "How new frontier models perform against CAN-Bench",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench-new-frontier-models-2026-07"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Date published 2026-07-09",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench-new-frontier-models-2026-07"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench-new-frontier-models-2026-07"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Newer models released since show marked improvements across all dimensions of the benchmark",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench-new-frontier-models-2026-07"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench-new-frontier-models-2026-07"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "can-bench-new-frontier-models-2026-07",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:12Z",
+        "sha256": "5387f062a98572f7d5e1f67d17429a8fa95725b9a900f3fdc60a7611b997cbc5",
+        "text_sha256": "60c25bc7197f78f2368215e5aa133e288706efc117b48e2c3fa76da404c1e775",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-nrc-can-bench-july-text",
+      "url": "https://publications-cnrc.canada.ca/eng/view/ft/?id=c2aa6499-514e-4a9b-9a1a-fc773b75d3f1",
+      "title": "How new frontier models perform against CAN-Bench",
+      "publisher": "National Research Council Canada",
+      "type": "primary",
+      "published": "2026-07-09",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "This Scientific Brief is a publication of the National Research Council of Canada (NRC) produced for the Canadian AI Safety Institute (CAISI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench-new-frontier-models-2026-07"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench-new-frontier-models-2026-07"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Published: 9 July 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench-new-frontier-models-2026-07"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "can-bench-new-frontier-models-2026-07"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "can-bench-new-frontier-models-2026-07",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:13Z",
+        "sha256": "7338cd1f17a2ac1dcd86e1f627b73db11b66475ca4807c2e4235b8fd0c12e4ad",
+        "text_sha256": "17c0be9f7102c74b5fec3e2d38e80303a1a68258ca34910ea19455fb840a626b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-inspect-mlflow-repository",
+      "url": "https://github.com/VectorInstitute/inspect-mlflow/tree/v0.1.0",
+      "title": "Inspect MLflow Extension",
+      "publisher": "Vector Institute",
+      "type": "primary",
+      "published": "2026-03-24",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "Inspect MLflow Extension",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-mlflow-extension"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "This project was conducted by the Vector Institute and the National Research Council of Canada, on behalf of the Canadian AI Safety Institute.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-mlflow-extension"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-mlflow-extension"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "This repository provides an extension that logs Inspect evaluation runs into MLflow.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-mlflow-extension"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-mlflow-extension"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "inspect-mlflow-extension",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:58:26Z",
+        "sha256": "9e2c0d32d9b439a82633f67b1314d0feb713bfa528e5b633bb92819e143bd38a",
+        "text_sha256": "21a7f9cf85e2d5264851138cd1c8181f083ed863a953ed6d040c6caa6142db65",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-inspect-mlflow-release",
+      "url": "https://api.github.com/repos/VectorInstitute/inspect-mlflow/releases/tags/v0.1.0",
+      "title": "Inspect MLflow Extension, release v0.1.0",
+      "publisher": "Vector Institute",
+      "type": "primary",
+      "published": "2026-03-24",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "2026-03-24T14:47:10Z",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-mlflow-extension"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-mlflow-extension"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "inspect-mlflow-extension",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:13Z",
+        "sha256": "6014e8223ea0e71594821ce60332e0c7d1dcb99a81ef391de6fe9b1b24c46171",
+        "text_sha256": "6014e8223ea0e71594821ce60332e0c7d1dcb99a81ef391de6fe9b1b24c46171",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-inspect-podman-repository",
+      "url": "https://github.com/VectorInstitute/inspect-podman/tree/v0.1.0",
+      "title": "Inspect Podman Sandbox",
+      "publisher": "Vector Institute",
+      "type": "primary",
+      "published": "2026-03-24",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "Inspect Podman Sandbox",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-podman-sandbox"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "This project was conducted by the Vector Institute and the National Research Council of Canada, on behalf of the Canadian AI Safety Institute.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-podman-sandbox"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-podman-sandbox"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "It provides a Podman implementation of Inspect’s sandbox API so evals can run containerized tool calls without Docker.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-podman-sandbox"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-podman-sandbox"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "inspect-podman-sandbox",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:58:27Z",
+        "sha256": "a9c00d91c0798dcc5fbb2cb173ff4de125d95364cbdbc0e2a2539e768d26344d",
+        "text_sha256": "df13f61a8e594f47a678037d9a9e29c7d679433eb8957c6394adb80320a2e529",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-inspect-podman-release",
+      "url": "https://api.github.com/repos/VectorInstitute/inspect-podman/releases/tags/v0.1.0",
+      "title": "Inspect Podman Sandbox, release v0.1.0",
+      "publisher": "Vector Institute",
+      "type": "primary",
+      "published": "2026-03-24",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "2026-03-24T13:58:35Z",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-podman-sandbox"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-podman-sandbox"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "inspect-podman-sandbox",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:49:14Z",
+        "sha256": "0351cf33c30aa9a97ed8930605647120057aa4d339fc663ffdfb87c63ab8d81f",
+        "text_sha256": "0351cf33c30aa9a97ed8930605647120057aa4d339fc663ffdfb87c63ab8d81f",
         "text_scheme": 1
       }
     }
