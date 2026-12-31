@@ -143,12 +143,12 @@ def test_state_page_check_date_wording(built_state, before, after):
 def test_a_none_identified_page_answers_why(built_state, answer, passes):
     dist, data, path = built_state
     data["jurisdictions"][0].update(status="none_identified")
-    section = f'<section class="state-section" id="why"><h2>Testland does not currently have an AI security institute</h2>{answer}</section>' if answer else ""
+    section = f'<section class="state-section" id="why"><h2>What we found</h2>{answer}</section>' if answer else ""
     path.write_text(path.read_text(encoding="utf-8").replace('<section class="state-section" id="sources">', section + '<section class="state-section" id="sources">'), encoding="utf-8")
-    assert any("No institute must" in e or "No institute section" in e for e in check_page.check_state_pages(dist, data)) is not passes
+    assert any("What we found" in e for e in check_page.check_state_pages(dist, data)) is not passes
     if answer and "why-none" in answer:
         data["jurisdictions"][0]["check"]["why_none"] = "A written reason."
-        assert not any("No institute must" in e or "No institute section" in e for e in check_page.check_state_pages(dist, data))
+        assert not any("What we found" in e for e in check_page.check_state_pages(dist, data))
         uncited = "the written reason does not cite exactly the sources it rests on"
         assert not any(uncited in e for e in check_page.check_state_pages(dist, data))
         data["sources"].append({"id": "act", "excerpts": [{"text": "The act.", "supports": ["/jurisdictions/0/check/why_none"]}]})

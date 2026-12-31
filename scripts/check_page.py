@@ -15581,7 +15581,6 @@ STATE_AMOUNT = re.compile(r"(?:US\$|S\$|A\$|C\$|CA\$|€|£|¥|₩|(?:EUR|USD|GB
 DATE_FORMS = {10: re.compile(r"[1-9]\d? [A-Z][a-z]{2} \d{4}"), 7: re.compile(r"[A-Z][a-z]{2} \d{4}"), 4: re.compile(r"\d{4}")}
 
 
-NO_INSTITUTE = re.compile(r"[A-Z].* does not currently have an AI security institute")  # the heading of a page without an institute
 ACCESS_NONE_LINE = "We found no privileged model access."  # site/index.html STATE_WORDS.access_none (owner, 21 Dec 2026)
 ACCESS_SAYS = {"privileged": "has had privileged access to models from ", "law": "can require access by law (", "agreed": re.compile(r"agreed access with |Access was pledged by "),
                "evaluation": re.compile(r"[A-Z]\S* announced joint evaluations alongside the agreement \(|Evaluations of their models were announced with ")}  # ACCESS_LINE there
@@ -16458,7 +16457,7 @@ NONE_SECTIONS = ("why", "coverage", "setups", "bodies", "news", "sources", "cite
 
 
 def state_body_faults(soup, record: dict, data: dict, tested: Counter) -> list[str]:
-    """Bodies on a None identified page: the closest body in No institute, or with the related bodies where a written reason
+    """Bodies on a None identified page: the closest body in What we found, or with the related bodies where a written reason
     stands there; the AI Act authorities by role, then the other bodies; each with its name, link, roles and sources, and more
     than four of a kind folded after three."""
     if record["status"] != "none_identified":
@@ -16480,7 +16479,7 @@ def state_body_faults(soup, record: dict, data: dict, tested: Counter) -> list[s
             errors.append(f"bodies stand in {keys} in #{section}, not in the order {order}")
     shown.sort(key=lambda pair: order.index(pair[0]))
     if closest and (shown[0][1].find_parent("section").get("id") != ("bodies" if reason else "why")):
-        errors.append("the closest body does not stand in No institute, or with the related bodies beside a written reason")
+        errors.append("the closest body does not stand in What we found, or with the related bodies beside a written reason")
     expected_claims = [c for c in claims if c is lead or c["kind"] == "function" and not told_in_table(record, c) and c.get("body_id") in {b.get("body_id", b.get("id")) for _, group in wanted for b in group}]
     developments = [c for c in claims if c["kind"] == "development" and not c.get("expired")]
     if reason:  # it has said what the development does: only the quotation stands under it
@@ -16880,15 +16879,15 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
                 mark.decompose()
             reason = record["check"].get("why_none")
             if why is None:
-                problem("a None identified page needs its No institute section")
+                problem("a None identified page needs its section What we found")
             elif reason and (given is None or " ".join(given.get_text().split()) != " ".join(page_currency(reason).split()) or why.select_one(".why-fallback, .state-done, .closest")):
-                problem("No institute must give the record's written reason (check.why_none), alone")
+                problem("What we found must give the record's written reason (check.why_none), alone")
             elif reason and {a["data-source-id"] for a in why.select("p.why-none a.cn")} != reasons[record["id"]]:
                 problem("the written reason does not cite exactly the sources it rests on")
             elif not reason and (given is not None or bool(why.select_one(".closest")) == bool(why.select_one("p.why-fallback"))):
-                problem("No institute must answer with the closest body or the generated sentence, not both and not neither")
+                problem("What we found must answer with the closest body or the generated sentence, not both and not neither")
             elif not reason and bool(record.get("closest_body")) != bool(why.select_one(".closest")):
-                problem("No institute must show the record's closest body, and only where it has one")
+                problem("What we found must show the record's closest body, and only where it has one")
 
         def target(href):
             parts = urlsplit(href or "")
@@ -16965,11 +16964,11 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
                 section.decompose()
             if both := sorted(set(amounts(head)) & set(amounts(funding_section))):
                 problem(f"the head repeats {', '.join(both)} from Resources")
-        # A link in the section row reads as the heading it jumps to (owner, 15 Dec 2026), or as its short form (NO_INSTITUTE; owner, 21 Dec 2026).
+        # A link in the section row reads as the heading it jumps to (owner, 15 Dec 2026).
         for link in soup.select("nav.state-nav .group-links a[href^='#']"):
             heading = soup.select_one(f"#{link['href'][1:]} > h2")
             said, named = " ".join(link.get_text().split()), " ".join(heading.get_text().split()) if heading else None
-            if said != ("No institute" if NO_INSTITUTE.fullmatch(named or "") else named):
+            if said != named:
                 problem(f"section link {said!r} must read as its section's heading {named!r}")
         # Heading order: the h1 comes first and no level is skipped going down (screen readers navigate by it).
         levels = [int(h.name[1]) for h in soup.find_all(re.compile(r"^h[1-6]$"))]
