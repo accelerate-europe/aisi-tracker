@@ -9623,12 +9623,18 @@ SINCE_STATUSES = {"exploring", "planned"}  # a status still under way reads "sin
 
 
 STATUS_HEAD = "the status line under the h1"
+STATUS_SENTENCES = {  # a state page's head names the status's object (owner, 30 Dec 2026): the words before the defined term, the term, the words after it
+    "established": ("AI security institute ", "established", ""), "planned": ("AI security institute ", "planned", ""), "proposed": ("AI security institute ", "proposed", ""),
+    "exploring": ("", "Exploring", " an AI security institute"), "none_identified": ("", "No AI security institute identified", "")}
 
 
-def status_line_fault(line, record: dict, definitions: dict, where: str, *, dated: bool = True) -> str | None:
+def status_line_fault(line, record: dict, definitions: dict, where: str, *, dated: bool = True, body: str | None = None) -> str | None:
     """A status shown as a value: its word is a defined term whose tip is that status's definition, and its date
-    follows as "since <date>" for Exploring and Planned and alone for Proposed and Established."""
-    status, label = record["status"], STATUS_LABELS[record["status"]]
+    follows as "since <date>" for Exploring and Planned and alone for Proposed and Established. In a state page's head it is a
+    sentence with its object; body: the EU's, which is no national institute and goes by its name."""
+    status = record["status"]
+    before, label, after = STATUS_SENTENCES[status] if where == STATUS_HEAD else ("", STATUS_LABELS[status], "")
+    before = f"{body} " if body else before
     if status == "established":  # its everyday meaning: no tooltip; a state page's head links it to its definition (owner, 18 Dec 2026)
         word = line.select_one(".status-word") if line is not None else None
         linked = word is not None and word.name == "a" and word.get("href", "").endswith("#status-def-established")
@@ -9642,9 +9648,9 @@ def status_line_fault(line, record: dict, definitions: dict, where: str, *, date
     if status != "established" and (word is None or " ".join(word.get_text().split()) != label or described != definitions.get(status)):
         return f"{where} must give the status word {label!r} as a defined term with its status definition"
     since = record.get("status_since") if dated and status != "none_identified" else None
-    opening = label + (f" {'since ' if status in SINCE_STATUSES else ''}{expected_date(since)}" if since else "")
+    opening = before + label + after + (f" {'since ' if status in SINCE_STATUSES else ''}{expected_date(since)}" if since else "")
     said = " ".join(line.get_text(" ").split())
-    if not said.startswith(opening) or (not since and re.match(re.escape(label) + r" (since )?(\d|[A-Z][a-z]{2} \d)", said)):
+    if not said.startswith(opening) or (not since and re.match(re.escape(before + label + after) + r" (since )?(\d|[A-Z][a-z]{2} \d)", said)):
         return f"{where} must open with {opening!r}"
     return None
 
@@ -16256,6 +16262,29 @@ def state_partner_faults(soup, institute: dict, rows: dict, planned: bool, data:
     return errors
 
 
+def opening_faults(soup, record: dict, listed: dict) -> list[str]:
+    """A Timeline of one event is no list (owner, 30 Dec 2026): the event's full account opens the page, with its sources, and there is
+    no Timeline; every other page has no such opening. listed: the state's lists (display.py)."""
+    alone = record["status"] != "none_identified" and len(listed.get("steps", [])) == 1 and not listed["steps"][0].get("also") and not listed.get("developments") and not (record.get("next_step") and record["status"] != "established")
+    told = soup.select(".state-head > .state-opening")
+    if len(told) != int(alone):
+        return [f"{len(told)} opening paragraphs, expected {int(alone)}"]
+    if not alone:
+        return []
+    event = next(e for e in record["timeline"] if e["id"] == listed["steps"][0]["id"])
+    faults = ["a Timeline of one event stands beside its opening paragraph"] if soup.select("main .setup-steps") else []
+    if plain_text(told[0]) != " ".join(page_currency(event["description"]).split()):
+        faults.append(f"the opening reads {plain_text(told[0])[:80]!r}, the event {event['description'][:80]!r}")
+    if {a["data-source-id"] for a in told[0].select("a.cn")} != set(listed["steps"][0]["cited"]):
+        faults.append("the opening does not cite its event's sources")
+    # It stands in for the status's clause on the advice it rests on, so it must say that, and whose advice it is where the record does.
+    said, giver = plain_text(told[0]), event.get("by", "")
+    named = {w.lower() for w in re.findall(r"\w+", giver.replace("'s", ""))} - {"the", "of", "for", "and", "on"} <= {w.lower() for w in re.findall(r"\w+", said)}
+    if record.get("display", {}).get("advisory") and not (named and re.search(r"\b(advi[cs]\w*|recommend\w*)", said, re.IGNORECASE)):
+        faults.append(f"the opening does not say that the status rests on advice{' by ' + giver if giver else ''}")
+    return faults
+
+
 def state_key_faults(soup, record: dict, institute: dict | None, leadership: dict, data: dict, tested: Counter) -> list[str]:
     """A state page's head against the data: which facts stand there and in which order, each with its text and sources; what is
     not published shares the last row, what does not apply is left out (owner, 13 and 18 Dec 2026)."""
@@ -16264,6 +16293,8 @@ def state_key_faults(soup, record: dict, institute: dict | None, leadership: dic
     errors = qualifier_line_faults(soup.select_one(".state-head"), tested) + grade_term_faults(soup)
     errors += [f"marker {mark.get_text()!r} has no definition" for mark in soup.select("abbr.conf") if not tip_of(mark)]
     wanted_status = expected_status_qualifiers(record)
+    if record.get("display", {}).get("advisory") and soup.select_one(".state-head > .state-opening"):
+        wanted_status = wanted_status[1:]  # the opening says whose advice it is
     tested["status qualifier"] += len(wanted_status)
     since, _, counted = expected_intervals(record, institute, data["dataset"]["as_of"])
     said = [plain_text(item) for item in status.select(".qualifiers .meta-item")] if status else []
@@ -16797,6 +16828,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             problem("a news line in the Timeline has a status mark")
         shown = [step_mark(li) for li in acts]
         steps = listed.get(record["id"], {}).get("steps", [])
+        for fault in opening_faults(soup, record, listed.get(record["id"], {})):
+            problem(fault)
         if shown and (None in shown or shown[: len(steps)] != ["st-" + s["status"] for s in steps] or any(m != "dot" for m in shown[len(steps):])):  # the dated next step, not yet taken, keeps a dot  # a page without the step list gives its acts in News
             problem(f"timeline marks {shown} differ from the status in effect after each step")
         # A date that is not the day of the act says so (date_basis): "By 30 Sep 2026" on a step, "Signed by 5 May 2026" on an agreement.
@@ -16868,10 +16901,11 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         title = titles[0].get_text(strip=True) if len(titles) == 1 else ""
         if not title or record["name"] not in title:
             problem("expected one non-empty title naming the state")
+        named = label if record.get("institute_id") else "".join(STATUS_SENTENCES[record["status"]])  # without an institute, the status with its object
         for selector in ('meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]'):
             nodes = soup.select(selector)
-            if len(nodes) != 1 or any(word not in nodes[0].get("content", "") for word in (record["name"], label)):
-                problem(f"{selector} must appear once and name the state and status {label!r}")
+            if len(nodes) != 1 or any(word not in nodes[0].get("content", "") for word in (record["name"], named)):
+                problem(f"{selector} must appear once and name the state and status {named!r}")
         page_errors += check_share_tags(soup, name, title, address)
         if [n.get("href") for n in soup.select('link[rel="canonical"]')] != [address]:
             problem(f"expected one canonical link to {address}")
@@ -16894,9 +16928,10 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             if len(marks) != 1 or [node.get_text(strip=True) for node in said] != [": " + label] or headings[0].get_text(strip=True) != record["name"] + ": " + label:
                 problem(f"expected the h1 to end with the status mark and say {label!r}")
             lines = soup.select("header .state-head > .state-status")
-            if len(lines) != 1 or not lines[0].get_text(strip=True).startswith(label):
-                problem(f"expected one status line under the h1 that opens with {label!r}")
-            elif fault := status_line_fault(lines[0], record, data["dataset"]["status_definitions"], STATUS_HEAD):
+            if len(lines) != 1:
+                problem("expected one status line under the h1")
+            elif fault := status_line_fault(lines[0], record, data["dataset"]["status_definitions"], STATUS_HEAD,
+                                            body=institute and (institute.get("name_en") or institute["name"]) if record.get("kind") == "supranational" else None):
                 problem(fault)
         # One form per pattern (owner, 15 Dec 2026, "consistency generally"): a fold's label comes from STATE_FOLD_LABELS, and a
         # date shows exactly the precision its datetime gives, which is its source's.

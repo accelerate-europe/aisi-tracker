@@ -92,7 +92,7 @@ const enhance=()=>{}, savedLinks=()=>{}, stateParts=()=>({}); // this record has
 // result on every built page (check_state_pages). Here the record passes through whole, so the frame around it is tested.
 const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p class="state-status">'+LABEL[j.status]+'</p></div>',
   sections:[{id:'record',nav:'Record',title:'Record & <more>',html:card.outerHTML.replace(' id="'+card.id+'"','')}],
-  status:LABEL[j.status], stop:statusSwatch(j.status).outerHTML, correctionHref:correctionLink(j,m).href});
+  status:LABEL[j.status], sentence:'No AI security institute identified', stop:statusSwatch(j.status).outerHTML, correctionHref:correctionLink(j,m).href});
 const citedOrder=()=>[]; // this record cites nothing
 const shownFinding=j=>({text:j.summary, ids:[]}), findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
 const recordSources=r=>r?r.source_ids || []:[], citations=()=>()=>el('span'), fieldCitations=()=>[], citeTarget=n=>n;
@@ -184,7 +184,7 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     page = state_pages.render_state_page(published_state, "GB", rendered, SITE_SOURCE, "style.css?v=123", **page_parts)
     soup = BeautifulSoup(page, "html.parser")
     title = 'Synthetic & <State> | AI Security Institutes tracker'
-    description = f'Synthetic & <State>: {status}'
+    description = f'Synthetic & <State>: {status if with_institute else rendered["sentence"]}'
     if with_institute:
         description += ', Synthetic & <Institute>'
     description += '. Record from the AI Security Institutes tracker, version 2.1.0-dev, data as of 25 November 2026.'
@@ -213,7 +213,8 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     assert links[0]["href"] == posixpath.basename(agent_files.state_pdf("GB")) and links[2]["href"] == rendered["correctionHref"]
     # The foot line of every printed sheet and the line at the head of the first, as the CSS strings that the print section reads.
     assert soup.html["style"].startswith(f"--print-name: 'AI safety and security institutions: {record['name']} \u00b7 ")
-    assert "; --print-version: 'AI Security Institutes tracker, version 2.1.0-dev" in soup.html["style"] and "; --print-document: 'AI safety and security institutions'" in soup.html["style"]
+    assert "; --print-version: 'AI Security Institutes tracker, version 2.1.0-dev" in soup.html["style"]
+    assert soup.select_one(".state-kind").get_text() == "AI safety and security institutions" and soup.select_one(".state-kind + h1#state-name")  # the same words above the name
     heading, *sections = soup.select("h1, h2, h3, h4, h5, h6")
     assert heading.get_text() == f'{record["name"]}: {status}' and next(heading.stripped_strings) == record["name"]
     assert heading.select_one(f":scope > .sw.st-{record['status']} svg circle")

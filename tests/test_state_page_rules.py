@@ -3,7 +3,7 @@
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import agreement_date_faults, designation_note_faults, evidence_fold_faults, framework_order_faults, function_note_faults, shared_credit_faults, state_authority_faults
+from scripts.check_page import agreement_date_faults, designation_note_faults, evidence_fold_faults, framework_order_faults, function_note_faults, opening_faults, shared_credit_faults, state_authority_faults
 
 def finding_page(finding, entry, section="steps"):
     shape = {"steps": '<ol class="setup-steps"><li><div class="step-body"><p class="running-text">{}</p></div></li></ol>',
@@ -496,3 +496,30 @@ def test_the_interval_oracle_reads_the_instrument_and_refuses_an_unknown_one():
     assert expected_intervals(state(), institute, "2026-01-01")[0].startswith("Announced 1 Jan 2024")  # no instrument: the event's word
     with pytest.raises(ValueError, match="no Status qualifier word"):
         expected_intervals(state(instrument="law"), institute, "2026-01-01")
+
+
+OPENING = {"status": "exploring", "timeline": [{"id": "advice", "description": "The ministry publishes a report. It asks for no new institute."}]}
+OPENING_LISTS = {"steps": [{"id": "advice", "cited": ["s1", "s2"]}], "developments": []}
+OPENING_PAGE = f'<div class="state-head"><p class="state-opening">{OPENING["timeline"][0]["description"]}<span class="cites"><a class="cn" data-source-id="s1">1</a><a class="cn" data-source-id="s2">2</a></span></p></div><main></main>'
+
+
+def test_a_single_event_opens_the_page_in_full_and_a_list_has_no_opening():
+    def faults(page, record=OPENING, lists=OPENING_LISTS):
+        return " ".join(opening_faults(BeautifulSoup(page, "html.parser"), record, lists))
+
+    assert not faults(OPENING_PAGE)
+    assert "expected 1" in faults("<main></main>") and "the opening reads" in faults(OPENING_PAGE.replace(" It asks for no new institute.", ""))
+    assert "sources" in faults(OPENING_PAGE.replace('data-source-id="s2"', 'data-source-id="s3"'))
+    for giver, told, wrong in (("government's AI Commission", "The government-appointed AI Commission recommends an institute.", "A commission recommends an institute."),
+                               ("the government", "A government report recommends an institute.", "A report recommends an institute."),
+                               ("Ministry of Finance", "The Ministry of Finance gives advice on an institute.", "The Ministry of Finance writes about an institute."),
+                               ("Ministry of Finance", "Advised by the Ministry of Finance, the government began exploring an institute.", "Advised by experts, the government began exploring an institute."),
+                               (None, "An advisory report names an institute.", "A report names an institute.")):
+        for text, right in ((told, True), (wrong, False)):  # the opening stands in for the clause on whose advice it is
+            event = {"id": "advice", "description": text, **({"by": giver} if giver else {})}
+            found = faults(OPENING_PAGE.replace(OPENING["timeline"][0]["description"], text), {**OPENING, "display": {"advisory": True}, "timeline": [event]})
+            assert (not found) if right else "rests on advice" in found, text
+    assert "beside its opening" in faults(OPENING_PAGE.replace("<main>", '<main><ol class="setup-steps"></ol>'))
+    for record, lists in ((OPENING, {**OPENING_LISTS, "developments": [{}]}), ({**OPENING, "next_step": {"text": "A decision is due."}}, OPENING_LISTS),
+                          (OPENING, {"steps": OPENING_LISTS["steps"] * 2}), (OPENING, {"steps": [{**OPENING_LISTS["steps"][0], "also": ["second"]}]}), ({**OPENING, "status": "none_identified"}, OPENING_LISTS)):
+        assert "expected 0" in faults(OPENING_PAGE, record, lists) and not faults("<main></main>", record, lists)

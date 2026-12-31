@@ -28,7 +28,7 @@ ALL_STATES = "All states"  # the foot link to the tracker page's table of every 
 STATES_TABLE = "index.html#world"
 MAIN_PAGE = "Main page"  # the foot link back; it and the bar's title lead to the top of the tracker's page (owner, 22 Dec 2026)
 COMPARE = "Compare the institutes"  # in the bar and at the foot: the first comparison on the tracker's page
-PRINT_DOCUMENT = "AI safety and security institutions"  # what a state's printed page is called (owner, 30 Dec 2026)
+DOCUMENT = "AI safety and security institutions"  # what a state's page is called, above its name and at the foot of its print (owner, 30 Dec 2026)
 
 
 def version_line(dataset: dict) -> str:
@@ -105,6 +105,7 @@ STATE_STYLE = """
   .who-table td[data-label] { margin-top: var(--sp-2); padding-inline: 0; } .who-table td.who-institute { padding: var(--sp-2); } .setup-table td, .who-table .who-peer { width: auto; }
   .who-table td[data-label]::before { content: attr(data-label); display: block; font: var(--type-meta); color: var(--muted); }
 }
+.state-page .state-kind { font: var(--type-label); font-weight: var(--weight-body, 400); color: var(--muted); margin: 0 0 calc(var(--sp-1) - var(--sp-6)); } /* close to the name, inside the title block's own gap */
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
 .state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: .09em; translate: none; } /* the status mark ends the name as a full stop ends a sentence: a period's gap, low on the line, not centred like a mark beside text (owner, 30 Dec 2026) */
 .state-page .state-name > .sw :is(.status-fill, .status-ring, .status-none, .status-level) { stroke-width: .05em; } /* the stroke scales with the heading; radius 42 of 50 keeps the outer edge inside the box at every width */
@@ -114,6 +115,7 @@ STATE_STYLE = """
 .state-page .funding-caption { font: var(--type-meta); color: var(--muted); margin-top: var(--sp-1); }
 .state-page .state-status { font: var(--type-label); margin: 0; }
 .state-page .state-status .qualifiers { display: block; font: var(--type-meta); font-weight: var(--weight-body, 400); }
+.state-page .state-opening { max-width: var(--content-width); margin: var(--sp-3) 0 0; } .state-page .state-opening + .state-checkline { margin-top: var(--sp-3); }
 .state-page .state-answer { max-width: var(--content-width); margin: var(--sp-4) 0 0; border-bottom: 0; }
 .state-page :is(.state-why, .state-bodies) { border-bottom: 0; } /* the next section's rule closes it */
 .state-page .state-why > .body-group { margin-top: var(--sp-5); }
@@ -269,8 +271,8 @@ STATE_STYLE = """
   .state-page .print-overview thead .who-institute { width: 21mm; } .state-page .print-overview thead .who-eu { width: 44mm; } .state-page .print-overview thead .who-institute ~ .who-eu { width: 41mm; } .state-page .print-overview:has(.who-eu) { --dense: .4; } /* with the EU's bodies too, page 1 still holds it */ .state-page .print-overview thead .who-peer { width: 16mm; } .state-page .print-overview :is(.who-institute, td) { background: none; } .state-page .print-overview tr { break-inside: avoid; }
   .state-page .print-body { margin-inline-end: 1.8mm; } .state-page .print-body + .who-word { white-space: nowrap; } .state-page .print-overview .fn-mark { margin-inline-end: 1mm; } .state-page .print-overview .who-word { font-weight: 400; color: var(--muted); } .state-page .print-overview .who-peer { color: var(--muted); }
   .state-page .print-overview th[scope="row"] { font: inherit; white-space: nowrap; } .state-page .print-overview :is(tbody, .print-notes) { break-inside: avoid; } /* where the key facts are long, whole groups go to the next page */ .state-page .state-part > p { max-width: none; } .state-page .print-notes p { margin: var(--gap-b) 0 0; font-size: 7.5pt; line-height: 1.35; max-width: none; }
-  .state-page .masthead > .panel > .measure::before { content: var(--print-document); font: 400 11pt/1.3 var(--head); margin-bottom: var(--gap-a); }
-  .state-page .state-status > *, .state-page .state-head:has(.state-key) > .status-note, .state-page #why > h2 { display: none; } .state-page .state-status::before { content: attr(data-print); } .state-page .state-status[data-print-confidence]::after { content: attr(data-print-confidence); font: var(--type-meta); color: var(--muted); margin-inline-start: 3mm; } .state-page .state-section#why { margin-top: var(--gap-b); } /* the title block is three lines: the document, the state, its status; the timeline carries what qualifies the status (owner, 30 Dec 2026) */
+  .state-page .state-kind { font: 400 11pt/1.3 var(--head); color: inherit; margin-bottom: var(--gap-a); }
+  .state-page .state-status .qualifiers > :not(:has(.conf)), .state-page .state-head:has(.state-key) > .status-note, .state-page #why > h2 { display: none; } .state-page .state-status :is(.value-line, .qualifiers) { display: inline; } .state-page .state-status .qualifiers { color: var(--muted); margin-inline-start: 3mm; } .state-page .state-section#why { margin-top: var(--gap-b); } /* the title block is three lines: the document, the state, its status; the timeline carries what qualifies the status (owner, 30 Dec 2026) */
   .state-page .who-pending a[href="#ai-act-authorities"]::after { content: ", named under AI Act authorities"; }
   .state-page .who-sub { margin: 0 0 var(--gap-b); } .state-page #coverage :is(.who-sub, .who-opening) { break-after: avoid; } .state-page #coverage .who-opening { break-inside: avoid; } .state-page #coverage .who-opening + .who-opening { break-after: auto; } /* one opening paragraph goes with the first function, not alone at the foot of a page; two may stand there */
   :root[data-print="statements"] :is(#cite-section, footer) { display: none; } .state-page .print-end { margin-top: var(--gap-d); break-before: avoid; break-inside: avoid; } .state-page .print-end p { font: 400 6.5pt/1.35 var(--body); color: var(--muted); margin: 0 0 var(--gap-b); padding: 0; border: 0; } /* they end the list instead */
@@ -282,7 +284,7 @@ STATE_STYLE = """
   .state-page .print-sources p { margin-bottom: var(--gap-b); color: var(--muted); break-inside: avoid; } .state-page .print-sources p > b { font-weight: 600; color: var(--ink); } .state-page .print-source:not(:last-child)::after { content: ";"; }
   /* Three levels: the answer, the findings, and what supports them. A link is plain text on the sheet and still leads on in the PDF; */
   .state-page .state-name { font-size: 30pt; } .state-page .state-status { font-size: 13pt; } .state-page .state-checkline { margin-top: 1mm; }
-  .state-page .print-gone { display: none; } .state-page .state-head > :is(.print-opening, .status-note) { margin-top: var(--gap-b); max-width: none; color: var(--ink); } .state-page .print-opening + .state-key { margin-top: var(--gap-c); } .state-page :is(.state-why > :is(.why-none, .why-fallback), .print-opening, .state-head > .status-note) { font-size: 11pt; line-height: 1.4; }
+  .state-page .state-head > :is(.state-opening, .status-note) { margin-top: var(--gap-b); max-width: none; color: var(--ink); } .state-page .state-opening + .state-key { margin-top: var(--gap-c); } .state-page :is(.state-why > :is(.why-none, .why-fallback), .state-opening, .state-head > .status-note) { font-size: 11pt; line-height: 1.4; }
   .state-page a { text-decoration: none; }
   .state-page .who-table a.ext, .state-page .partner-name { font-weight: var(--weight-emphasis); }
 }
@@ -407,7 +409,7 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     site_name = METHOD_TITLE.split(" | ", 1)[1]
     title = f"{record['name']} | {site_name}"
     as_of = long_date(dataset["as_of"])
-    description = f"{record['name']}: {rendered['status']}"
+    description = f"{record['name']}: {rendered['status'] if institute else rendered['sentence']}"  # without an institute the status says what is not there, or only explored
     if institute:
         description += f", {institute_names(published)[institute['id']]['display']}"  # the name the page heads with, without the record's status suffix
     description += f". Record from the {site_name}, version {dataset['version']}, data as of {as_of}."
@@ -443,7 +445,7 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     return page_frame(
         site_source, title=title, description=description, share=share, path=path, style_url=style_url,
         links=f'<link rel="alternate" type="application/json" href="{html.escape(api, quote=True)}" title="This record (JSON)">',
-        print_name=f"{PRINT_DOCUMENT}: {record['name']} \u00b7 {dataset['publisher']} \u00b7 {as_of}", print_version=f"{site_name}, v{version_line(dataset).removesuffix('.')[1:]}",
+        print_name=f"{DOCUMENT}: {record['name']} \u00b7 {dataset['publisher']} \u00b7 {as_of}", print_version=f"{site_name}, v{version_line(dataset).removesuffix('.')[1:]}",
         heading=f'{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}', head=head,
         main=section_row(record["name"], sections) + "".join(section_html(section) for section in sections),
         topbar=topbar, footer=footer, script_url=script_url, palette_url=palette_url)
@@ -454,7 +456,7 @@ def page_frame(site_source: str, *, title: str, description: str, share: str, pa
     """The frame every page in the state folder has: the main page's head, bar and footer around a name and its parts.
     description, links, heading, head and main arrive as HTML. print_name: the line at the foot of every printed sheet;
     print_version: the line beside the wordmark on the first (the print section in site/index.html)."""
-    printed = "; ".join(f"--print-{key}: '" + re.sub(r"(['\\])", r"\\\1", text) + "'" for key, text in (("name", print_name), ("version", print_version), ("document", PRINT_DOCUMENT)))
+    printed = "; ".join(f"--print-{key}: '" + re.sub(r"(['\\])", r"\\\1", text) + "'" for key, text in (("name", print_name), ("version", print_version)))
     theme = re.search(r'<script id="theme-boot">.*?</script>', site_source, re.S)
     fonts = re.findall(r'<link rel="preload"[^>]+as="font"[^>]*>', site_source)
     return (
@@ -477,7 +479,7 @@ def page_frame(site_source: str, *, title: str, description: str, share: str, pa
         f'<a href="{DEPTH}index.html#functions">{COMPARE}</a>'
         '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
         f'<div class="panel gutter"><div class="measure">'
-        f'<h1 id="state-name" class="state-name" tabindex="-1">{heading}</h1>'
+        f'<p class="state-kind">{DOCUMENT}</p><h1 id="state-name" class="state-name" tabindex="-1">{heading}</h1>'
         + head
         + '</div></div></header>'
         '<main class="gutter" id="content"><div class="measure">'
