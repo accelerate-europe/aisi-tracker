@@ -60703,6 +60703,249 @@
             "model_testing",
             "evaluation_methods"
           ]
+        },
+        {
+          "date": "2024-11-14",
+          "type": "guidance",
+          "title": "General-Purpose AI Models in the AI Act – Questions & Answers",
+          "source_ids": [
+            "eu-gpai-qa",
+            "eu-gpai-qa-library-entry",
+            "eu-gpai-code-second-draft-page"
+          ],
+          "lineage": "gpai-questions-answers",
+          "attribution": "institutional_author",
+          "attribution_note": "The Commission's library lists the Q&A on 14 November 2024 as one with which the AI Office helps to interpret the AI Act; the Commission's page on the second draft of the general-purpose AI code calls it written by the AI Office. The page has been updated since.",
+          "qualifies_as": "none",
+          "qualification_note": "Explains the AI Act's rules on general-purpose AI models; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2024-11-14"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "standards_guidance"
+          ]
+        },
+        {
+          "date": "2025-02-04",
+          "type": "guidance",
+          "title": "Living repository to foster learning and exchange on AI literacy",
+          "source_ids": [
+            "eu-ai-literacy-repository"
+          ],
+          "lineage": "ai-literacy-living-repository",
+          "attribution": "institutional_author",
+          "attribution_note": "The Commission's page says the AI Office gathered the practices to create the repository.",
+          "qualifies_as": "none",
+          "qualification_note": "Collects organisations' practices on AI literacy as examples for others; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2025-02-04"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "regulatory_support"
+          ]
+        },
+        {
+          "date": "2025-04-22",
+          "type": "report",
+          "title": "Targeted consultation in preparation of the Commission guidelines to clarify the scope of the obligations of providers of general-purpose AI models in the AI Act",
+          "source_ids": [
+            "eu-gpai-guidelines-consultation",
+            "eu-gpai-guidelines-consultation-page"
+          ],
+          "lineage": "gpai-guidelines-consultation",
+          "attribution": "institutional_author",
+          "attribution_note": "The document calls itself a working document by the AI Office for consultation.",
+          "qualifies_as": "none",
+          "qualification_note": "Consultation document with the office's preliminary approach to the guidelines; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2025-04-22"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "regulatory_support"
+          ]
+        },
+        {
+          "date": "2025-05-12",
+          "type": "report",
+          "title": "Analysis of EU AI Office stakeholder consultations: defining AI systems and prohibited applications",
+          "source_ids": [
+            "eu-ceps-consultations-analysis",
+            "eu-ceps-consultations-analysis-page"
+          ],
+          "lineage": "ceps-stakeholder-consultations-analysis",
+          "attribution": "own_publication",
+          "attribution_note": "The Commission published the report, which its page says CEPS prepared for the AI Office; its imprint names the Artificial Intelligence Office. The report says its views are those of the authors.",
+          "qualifies_as": "none",
+          "qualification_note": "Analyses the answers to two public consultations on the AI Act; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2025-05-12"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "regulatory_support"
+          ]
+        },
+        {
+          "date": "2026-05-05",
+          "type": "report",
+          "title": "Technical Solutions for Marking and Detecting AI-generated Audio Content in the Context of Article 50(2) AI Act",
+          "source_ids": [
+            "eu-study-marking-audio",
+            "eu-study-marking-audio-record"
+          ],
+          "lineage": "marking-ai-audio-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The Commission published the study, written by Xavier Serra and five co-authors; its imprint names the Artificial Intelligence Office. The study says its views are those of the author.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical report assessing methods for marking and detecting AI-generated audio against set criteria, from the literature; it finds that no single technology meets all of them.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2026-05-05"
+          },
+          "topics": [
+            "crime_fakes",
+            "safeguards"
+          ],
+          "functions": [
+            "regulatory_support"
+          ]
+        },
+        {
+          "date": "2026-05-05",
+          "type": "report",
+          "title": "Technical Solutions for Marking and Detecting AI-Generated Image and Video Content in the Context of Article 50(2) AI Act",
+          "source_ids": [
+            "eu-study-marking-image-video",
+            "eu-study-marking-image-video-record"
+          ],
+          "lineage": "marking-ai-image-video-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The Commission published the study, written by Mario Fritz; its imprint names the Artificial Intelligence Office. The study says its views are those of the author.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical report assessing methods for marking and detecting AI-generated images and video against the AI Act's requirements, from the literature; it finds that none provides a complete solution across all contexts.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2026-05-05"
+          },
+          "topics": [
+            "crime_fakes",
+            "safeguards"
+          ],
+          "functions": [
+            "regulatory_support"
+          ]
+        },
+        {
+          "date": "2026-05-05",
+          "type": "report",
+          "title": "Technical Solutions for Marking and Detecting AI-Generated Text Content in the Context of Article 50(2) AI Act",
+          "source_ids": [
+            "eu-study-marking-text",
+            "eu-study-marking-text-record"
+          ],
+          "lineage": "marking-ai-text-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The Commission published the study, written by Giovanni Puccetti; its imprint names the Artificial Intelligence Office. The study says its views are those of the author.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical report assessing methods for marking and detecting AI-generated text against set criteria, from the literature; it finds that no single methodology meets all of them.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2026-05-05"
+          },
+          "topics": [
+            "crime_fakes",
+            "safeguards"
+          ],
+          "functions": [
+            "regulatory_support"
+          ]
+        },
+        {
+          "date": "2026-05-05",
+          "type": "report",
+          "title": "Study concerning the prohibitions of Article 5.1(c) (social scoring), Article 5.1(d) (predictive policing), Article 5.1(f) (emotion recognition), and of Article 5.1(g) (biometric categorisation)",
+          "source_ids": [
+            "eu-study-article-5-scoring-policing",
+            "eu-study-article-5-scoring-policing-record"
+          ],
+          "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The Commission published the study, written by E. J. Kindt; its imprint names the Artificial Intelligence Office. The study says its views are those of the authors. Its title is given here without its last part, on procedural requirements.",
+          "qualifies_as": "none",
+          "qualification_note": "Legal analysis of four prohibitions in Article 5 of the AI Act and of the safeguards for real-time remote biometric identification; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2026-05-05"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "regulatory_support"
+          ]
+        },
+        {
+          "date": "2026-05-05",
+          "type": "report",
+          "title": "Guidance Study on Article 5(1)(h) prohibition and its three exceptions (Article 5(1)(h)(i)-(iii)), the procedural requirements laid down in Article 5(2), and the prohibition of Article 5(1)(e) of the AI Act",
+          "source_ids": [
+            "eu-study-article-5-biometric-identification",
+            "eu-study-article-5-biometric-identification-record"
+          ],
+          "lineage": "article-5-study-biometric-identification-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The Commission published the study, written by Catherine Jasserand; its imprint names the Artificial Intelligence Office. The study says its views are those of the authors.",
+          "qualifies_as": "none",
+          "qualification_note": "Legal analysis of two prohibitions in Article 5 of the AI Act, among them real-time remote biometric identification; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2026-05-05"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "regulatory_support"
+          ]
+        },
+        {
+          "date": "2026-05-05",
+          "type": "report",
+          "title": "Report for the European Commission on Article 5(1)(a) & (b) of the AI Act",
+          "source_ids": [
+            "eu-study-article-5-manipulation",
+            "eu-study-article-5-manipulation-record"
+          ],
+          "lineage": "article-5-study-manipulation-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The Commission published the study, written by M. R. Leiser; its imprint names the Artificial Intelligence Office. The study says its views are those of the authors.",
+          "qualifies_as": "none",
+          "qualification_note": "Legal analysis of the AI Act's prohibitions of harmful manipulation and of exploiting vulnerabilities; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2026-05-05"
+          },
+          "topics": [
+            "influence"
+          ],
+          "functions": [
+            "regulatory_support"
+          ]
         }
       ],
       "agreements": [
@@ -61210,6 +61453,26 @@
           "source_ids": [
             "eu-manipulation-report-2026",
             "eu-manipulation-report-page-2026"
+          ]
+        },
+        {
+          "id": "claims-5b1f7c3e9a2d4f60b8c4e6a1d3f59b27",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "text": "It issued questions and answers to help interpret the AI Act's rules on general-purpose AI models.",
+          "source_ids": [
+            "eu-gpai-qa-library-entry"
+          ]
+        },
+        {
+          "id": "claims-c82e4d6a1f9b4b35a7d0e3f5b9c61d48",
+          "kind": "function",
+          "code": "regulatory_support",
+          "basis": "activity",
+          "text": "It published a collection of organisations' AI literacy practices to support the implementation of Article 4 of the AI Act.",
+          "source_ids": [
+            "eu-ai-literacy-repository"
           ]
         }
       ],
@@ -332299,6 +332562,1909 @@
         "retrieved": "2026-12-31T12:25:05Z",
         "sha256": "ded7be081ab5174a6c0927683cb077c51185ab0bd49f4c4eced0149114d8a23e",
         "text_sha256": "ed7d8a2a4c5a4bbb57371fff00307d44b8e43a2ad8ef5b176815cb5e1247e5a2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-gpai-qa",
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/general-purpose-ai-models-ai-act-questions-answers",
+      "title": "General-Purpose AI Models in the AI Act – Questions & Answers",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2025-09-09",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "General-Purpose AI Models in the AI Act – Questions & Answers",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "With this Q&A, the AI Office seeks to facilitate the interpretation of certain provisions of the AI Act.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "9 September 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "providers of general-purpose AI models must draw up technical documentation for their models to make available to downstream providers",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "If someone fine-tunes or otherwise modifies a model, do they have to comply with the obligations for providers of general-purpose AI models?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "gpai-questions-answers",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:25Z",
+        "sha256": "7825299facc449f18cde2c573aa58a7ab9171247df3e4f851983d364f3bc7c22",
+        "text_sha256": "e093d609f3c60d4fbeee809dcbf7afabd90ad3e31c5966dd17811d275cd4c3a2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-gpai-qa-library-entry",
+      "url": "https://digital-strategy.ec.europa.eu/en/library?page=38",
+      "title": "Library entry: General-Purpose AI models in the AI Act – Questions & Answers",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2024-11-14",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "14 November 2024 General-Purpose AI models in the AI Act – Questions & Answers",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "General-Purpose AI models in the AI Act – Questions & Answers The AI office is facilitating the interpretation of certain provisions of the AI Act with a dedicated Q&A.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-5b1f7c3e9a2d4f60b8c4e6a1d3f59b27"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "context",
+      "access_note": "A page of the Commission's library listing, sorted by date; the entry moves to a later page as the library grows. Read on 31 December 2026.",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:26Z",
+        "sha256": "fb04ab6294e5bc4942e16761d1f7778dfaba23c72b481ba45ae522cc58e956a6",
+        "text_sha256": "15635cdcbd90760078f6163095befcd7888324f9e4a8dae32055363d27a20a75",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-gpai-code-second-draft-page",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/second-draft-general-purpose-ai-code-practice-published-written-independent-experts",
+      "title": "Second Draft of the General-Purpose AI Code of Practice published, written by independent experts",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2024-12-19",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "This Q&A, written by the AI Office, provides insights into the regulatory approach to general-purpose AI in the AI Act.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-questions-answers"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "context",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:27Z",
+        "sha256": "13e27dd8c39372a464f94cd81855aec8d09ee0f223fade6ac93de8a4a864e466",
+        "text_sha256": "ac347d6c5e46bd0529d50a1e02b8ac6ac7212e3b6951e17429989e61959e82e3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-ai-literacy-repository",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/living-repository-foster-learning-and-exchange-ai-literacy",
+      "title": "Living repository to foster learning and exchange on AI literacy",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2025-02-04",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Living repository to foster learning and exchange on AI literacy",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ai-literacy-living-repository"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "04 February 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ai-literacy-living-repository"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ai-literacy-living-repository"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The EU AI Office has gathered some of the ongoing practices among the pledgers of the AI Pact, and later further organisations, with the purpose of creating a living repository to provide examples on ongoing AI literacy practices.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ai-literacy-living-repository"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ai-literacy-living-repository"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ai-literacy-living-repository"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The living repository is part of a broader effort of the EU AI Office to support the implementation of Article 4 of the AI Act",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ai-literacy-living-repository"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-c82e4d6a1f9b4b35a7d0e3f5b9c61d48"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "ai-literacy-living-repository",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:28Z",
+        "sha256": "ea02a13e090fcbb2319b2081cfb55a714843f219cada423e47ab72b13fe0310a",
+        "text_sha256": "0df3c618450609b5e8d883909454509428c98dc243da9220537919ca467689d0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-gpai-guidelines-consultation",
+      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/114768",
+      "title": "Targeted consultation in preparation of the Commission guidelines to clarify the scope of the obligations of providers of general-purpose AI models in the AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2025-04-22",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Targeted consultation in preparation of the COMMISSION GUIDELINES TO CLARIFY THE SCOPE OF THE OBLIGATIONS OF PROVIDERS OF GENERAL-PURPOSE AI MODELS IN THE AI ACT",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-guidelines-consultation"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "This is a working document by the AI Office for consultation and does not prejudge the final decision that the Commission may take on the guidelines.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-guidelines-consultation"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-guidelines-consultation"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-guidelines-consultation"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The AI Office is launching a multi-stakeholder consultation to assist in the preparation of guidelines on general-purpose AI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-guidelines-consultation"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "gpai-guidelines-consultation",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:25Z",
+        "sha256": "efaf71f9038748d009c2362869c59136272f7330e5a5450089c41bffe5f886cf",
+        "text_sha256": "996f7a29d1876f0062ac8783ec43f725bf5a8e8512499b5da730951676eb5bad",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-gpai-guidelines-consultation-page",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-input-clarify-rules-general-purpose-ai-models",
+      "title": "Commission seeks input to clarify rules for general-purpose AI models",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2025-04-22",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "22 April 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-guidelines-consultation"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "gpai-guidelines-consultation"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "gpai-guidelines-consultation",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:29Z",
+        "sha256": "1e14f32a3684a7bea9718b22f3b28845f3c0866c6de050e57885ccc53fcbe70e",
+        "text_sha256": "7bf780568b5a47f66979e951eb7027c469e47cf85d20e96d7ab533b97edeed10",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-ceps-consultations-analysis",
+      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/115454",
+      "title": "Analysis of EU AI Office stakeholder consultations: defining AI systems and prohibited applications",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2025-05-12",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Analysis of EU AI Office stakeholder consultations: defining AI systems and prohibited applications",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ceps-stakeholder-consultations-analysis"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Directorate-General for Communications Networks, Content and Technology (CNECT) Artificial Intelligence Office",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ceps-stakeholder-consultations-analysis"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ceps-stakeholder-consultations-analysis"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The information and views set out in this document are those of the authors",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ceps-stakeholder-consultations-analysis"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "ceps-stakeholder-consultations-analysis",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:27Z",
+        "sha256": "5a41a72b39946b6984e3b7c5c872f646014c494fd5cc2bee4a41df818d02a845",
+        "text_sha256": "d56e462345570c33c2e2befcff2ed7ae5026e0a18e06fd8ed0c5ff355d05bef9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-ceps-consultations-analysis-page",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/european-commission-releases-analysis-stakeholder-feedback-ai-definitions-and-prohibited-practices",
+      "title": "European Commission releases analysis of stakeholder feedback on AI definitions and prohibited practices public consultations",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2025-05-12",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "12 May 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ceps-stakeholder-consultations-analysis"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ceps-stakeholder-consultations-analysis"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The Commission published a report, prepared by the Centre for European Policy Studies (CEPS) for the EU AI Office, analysing stakeholder feedback from two recent public consultations.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ceps-stakeholder-consultations-analysis"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ceps-stakeholder-consultations-analysis"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ceps-stakeholder-consultations-analysis"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The Commission drew on both these public consultations and other sources of feedback to draft its non-binding guidelines on prohibited practices and definition of AI systems",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "ceps-stakeholder-consultations-analysis"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "ceps-stakeholder-consultations-analysis",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:30Z",
+        "sha256": "0ea4b090a2c143a2bffafb424104c1e29af66853294cae7d798ffb81a7076dc0",
+        "text_sha256": "ae8e3f9e0730aefcf22cba1d96fcbeaf567a48010feb97584821401b4923f18b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-marking-audio",
+      "url": "https://op.europa.eu/o/opportal-service/download-handler?identifier=4f7b8585-4829-11f1-8095-01aa75ed71a1&format=pdf&language=en&productionSystem=cellar&part=",
+      "title": "Technical Solutions for Marking and Detecting AI-generated Audio Content in the Context of Article 50(2) AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Technical Solutions for Marking and Detecting AI-generated Audio Content in the Context of Article 50(2) AI Act",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-audio-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Written by Xavier Serra [1], R. Oguz Araz [1], Roser Batlle Roca [1], Lauri Juvela [2], David López [1], Martín Rocamora [1]",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-audio-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Directorate A — Artificial Intelligence Office Unit A.2 — Regulation and Compliance",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-audio-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-audio-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "It aims to support the development of Codes of Practice addressing transparency obligations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-audio-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The information and views expressed in this publication are those of the author",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-audio-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "assesses state of the art approaches against these criteria",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-audio-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The evaluation shows that no single technology currently fulfils all requirements of Article 50, namely effectiveness, interoperability, robustness, and reliability.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-audio-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "marking-ai-audio-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:28Z",
+        "sha256": "6fe1761bd0b511f25fc8eed37b6db8986b5c48808893de6f150ad7aaadcfaf30",
+        "text_sha256": "19ba22b5f6e9c36f959875d11b3583b9e21a59a7fb074964b28de929e49572e4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-marking-audio-record",
+      "url": "https://op.europa.eu/en/publication-detail/-/publication/4f7b8585-4829-11f1-8095-01aa75ed71a1/language-en",
+      "title": "Technical Solutions for Marking and Detecting AI-generated Audio Content in the Context of Article 50(2) AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Released on EU publications website: 2026-05-05",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-audio-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-audio-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "marking-ai-audio-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:29Z",
+        "sha256": "8b5d0478c5cfdf0cf31455a9cbf7d103dff940a9e4336123728090042007dd5f",
+        "text_sha256": "7044d3a8b655d546e6d6946d33869cc7fa528718b2a4d7b149824cdf42682f82",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-marking-image-video",
+      "url": "https://op.europa.eu/o/opportal-service/download-handler?identifier=8a256a7e-482a-11f1-8095-01aa75ed71a1&format=pdf&language=en&productionSystem=cellar&part=",
+      "title": "Technical Solutions for Marking and Detecting AI-Generated Image and Video Content in the Context of Article 50(2) AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Technical Solutions for Marking and Detecting AI-Generated Image and Video Content in the Context of Article 50(2) AI Act",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-image-video-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Prof. Dr. Mario Fritz",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-image-video-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Directorate A — Artificial Intelligence Office Unit A.2 — Regulation and Compliance",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-image-video-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-image-video-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "to support the European Commission in facilitating the next steps of implementing Article 50.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-image-video-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The information and views expressed in this publication are those of the author",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-image-video-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The analysis assesses these solutions against the core requirements set out in the AI Act.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-image-video-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "none provide a complete solution across all contexts",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-image-video-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "marking-ai-image-video-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:30Z",
+        "sha256": "9777ecd69077b5df96fb7426506156157555adf39b9e79b6a40c73b36d7c1c58",
+        "text_sha256": "a8e185f5e4692d13b686354d20c0dc1d521fb00a53227ffa10cbba0104965efb",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-marking-image-video-record",
+      "url": "https://op.europa.eu/en/publication-detail/-/publication/8a256a7e-482a-11f1-8095-01aa75ed71a1/language-en",
+      "title": "Technical Solutions for Marking and Detecting AI-Generated Image and Video Content in the Context of Article 50(2) AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Released on EU publications website: 2026-05-05",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-image-video-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-image-video-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "marking-ai-image-video-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:31Z",
+        "sha256": "489012135dd85c2cf8beed09295f409c370a71d34f7164e633e3ec11a7bb82c0",
+        "text_sha256": "e8fddf2a95d2312f14b72949f0414a8ae97bb55bce6e464f130501058f9cebb3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-marking-text",
+      "url": "https://op.europa.eu/o/opportal-service/download-handler?identifier=6c981119-4829-11f1-8095-01aa75ed71a1&format=pdf&language=en&productionSystem=cellar&part=",
+      "title": "Technical Solutions for Marking and Detecting AI-Generated Text Content in the Context of Article 50(2) AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Technical Solutions for Marking and Detecting AI-Generated Text Content in the Context of Article 50(2) AI Act",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-text-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Giovanni Puccetti",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-text-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Directorate A — Artificial Intelligence Office Unit A.2 — Regulation and Compliance",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-text-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-text-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We then map the desirable properties of the different techniques to the requirements set out in Articles 50(2) and 50(5) of the European AI Act",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-text-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The information and views expressed in this publication are those of the author",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-text-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "methodologies are close to meeting each of these requirements individually, but no single methodology meets all of them",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-text-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "marking-ai-text-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:32Z",
+        "sha256": "3b2d6146e506200031e691a8124f4600c86fbe3804d76b63c70baca5a6cfa6fb",
+        "text_sha256": "5e4cc60480870ba963e5ce57f6063365b4a921832243d5a518413b2e6336972a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-marking-text-record",
+      "url": "https://op.europa.eu/en/publication-detail/-/publication/6c981119-4829-11f1-8095-01aa75ed71a1/language-en",
+      "title": "Technical Solutions for Marking and Detecting AI-Generated Text Content in the Context of Article 50(2) AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Released on EU publications website: 2026-05-05",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-text-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "marking-ai-text-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "marking-ai-text-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:33Z",
+        "sha256": "9bdf890ca2135fa53c6fe8751a64101e4415e62c739d0ab13dcbddb0f1e07e71",
+        "text_sha256": "2d15eb2be5379fc0162dd8f9b4b966c3afcd91d7eca42d49e085a75c9eb8ce78",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-article-5-scoring-policing",
+      "url": "https://op.europa.eu/o/opportal-service/download-handler?identifier=3a999ace-4829-11f1-8095-01aa75ed71a1&format=pdf&language=en&productionSystem=cellar&part=",
+      "title": "Study concerning the prohibitions of Article 5.1(c) (social scoring), Article 5.1(d) (predictive policing), Article 5.1(f) (emotion recognition), and of Article 5.1(g) (biometric categorisation), and the procedural requirements for the exceptions to the real-time remote biometric identification prohibition in the Articles 5.3, 5.4, 5.5, 5.6, 5.7 and 5.8 of the AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Study concerning the prohibitions of Article 5.1(c) (social scoring), Article 5.1(d) (predictive policing), Article 5.1(f) (emotion recognition), and of Article 5.1(g) (biometric categorisation)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Written by E. J. Kindt",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Directorate-General for Communications Networks, Content and Technology (CNECT) Artificial Intelligence Office",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The Report has as objective providing a succinct legal analysis and additional legal interpretation of the Prohibitions and the Safeguards.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The information and views set out in this document are those of the authors",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "and the procedural requirements for the exceptions to the real-time remote biometric identification prohibition",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "article-5-study-scoring-policing-emotion-biometrics-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:35Z",
+        "sha256": "f07c5135dbc722fc02034fd901ca1cbc96f155d484662fcd0f2fc973aec5b284",
+        "text_sha256": "a75ed00e444b719a91564a0d9662b46a4bd2a1c861442500e8620cae48e29cb7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-article-5-scoring-policing-record",
+      "url": "https://op.europa.eu/en/publication-detail/-/publication/3a999ace-4829-11f1-8095-01aa75ed71a1/language-en",
+      "title": "Study concerning the prohibitions of Article 5.1(c) (social scoring), Article 5.1(d) (predictive policing), Article 5.1(f) (emotion recognition), and of Article 5.1(g) (biometric categorisation), and the procedural requirements for the exceptions to the real-time remote biometric identification prohibition in the Articles 5.3, 5.4, 5.5, 5.6, 5.7 and 5.8 of the AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Released on EU publications website: 2026-05-05",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-scoring-policing-emotion-biometrics-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "article-5-study-scoring-policing-emotion-biometrics-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:36Z",
+        "sha256": "798cdbf4671948de35e4bdeadb908a329652a771482e35ca3c4c0598133e4ce7",
+        "text_sha256": "c91634242679f7147d77b826933a333ec1abc5d585c621e7820d98d38bb8a2e1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-article-5-biometric-identification",
+      "url": "https://op.europa.eu/o/opportal-service/download-handler?identifier=24b979fc-4829-11f1-8095-01aa75ed71a1&format=pdf&language=en&productionSystem=cellar&part=",
+      "title": "Guidance Study on Article 5(1)(h) prohibition and its three exceptions (Article 5(1)(h)(i)-(iii)), the procedural requirements laid down in Article 5(2), and the prohibition of Article 5(1)(e) of the AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Guidance Study on Article 5(1)(h) prohibition and its three exceptions (Article 5(1)(h)(i)-(iii)), the procedural requirements laid down in Article 5(2), and the prohibition of Article 5(1)(e) of the AI Act",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-biometric-identification-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Written by Catherine Jasserand",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-biometric-identification-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Directorate-General for Communications Networks, Content and Technology (CNECT) Artificial Intelligence Office",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-biometric-identification-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-biometric-identification-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The study aims to provide input on these two prohibitions to support the European Commission in drafting the Guidelines on the prohibited AI practices.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-biometric-identification-2026"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-biometric-identification-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The information and views set out in this document are those of the authors",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-biometric-identification-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "article-5-study-biometric-identification-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:38Z",
+        "sha256": "6166fe59d01b33f6e9ff09fb35dbb016609d2afabad80a2b1d7d4af854b3be22",
+        "text_sha256": "2a76361ddd85630b10bcfffb49e11d00350ff637b244b65170f453d1c114cfd6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-article-5-biometric-identification-record",
+      "url": "https://op.europa.eu/en/publication-detail/-/publication/24b979fc-4829-11f1-8095-01aa75ed71a1/language-en",
+      "title": "Guidance Study on Article 5(1)(h) prohibition and its three exceptions (Article 5(1)(h)(i)-(iii)), the procedural requirements laid down in Article 5(2), and the prohibition of Article 5(1)(e) of the AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Released on EU publications website: 2026-05-05",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-biometric-identification-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-biometric-identification-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "article-5-study-biometric-identification-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:39Z",
+        "sha256": "78a0cb52427909754a9b1196d9a4f0e570aa6f2d4e096862f42f4921470a4ac2",
+        "text_sha256": "ba26aaf710dd568e0d0076b37e1e2273899c5a8a452f7995d8db55074e6b0121",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-article-5-manipulation",
+      "url": "https://op.europa.eu/o/opportal-service/download-handler?identifier=1064b41a-4829-11f1-8095-01aa75ed71a1&format=pdf&language=en&productionSystem=cellar&part=",
+      "title": "Report for the European Commission on Article 5(1)(a) & (b) of the AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Report for the European Commission on Article 5(1)(a) & (b) of the AI Act",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-manipulation-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Written by Dr M.R. Leiser",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-manipulation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Directorate-General for Communications Networks, Content and Technology (CNECT) Artificial Intelligence Office",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-manipulation-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-manipulation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "the report aims to support the European Commission in establishing a robust approach to Article 5(1)(a) and (b) of the AI Act",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-manipulation-2026"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-manipulation-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The information and views set out in this document are those of the authors",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-manipulation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "article-5-study-manipulation-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:41Z",
+        "sha256": "8a99d6a133089916c4ea45882ed64c2bcc98b8cfe47dc61d22e33390cc800f91",
+        "text_sha256": "4c5bdf0433496df47ba2d6ae0a18345c11e5e59e52f3d9f31e9095cfd946bdf4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-study-article-5-manipulation-record",
+      "url": "https://op.europa.eu/en/publication-detail/-/publication/1064b41a-4829-11f1-8095-01aa75ed71a1/language-en",
+      "title": "Report for the European Commission on Article 5(1)(a) & (b) of the AI Act",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-05-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "Released on EU publications website: 2026-05-05",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-manipulation-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "article-5-study-manipulation-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "article-5-study-manipulation-2026",
+      "snapshot": {
+        "retrieved": "2026-12-31T12:44:46Z",
+        "sha256": "b4626bd7ce44cd30c545b64d6eb70e804cef83b8e4d714d1377d972a37476c78",
+        "text_sha256": "976dbadbd1c82a022c90bbda10c2448cae1ba44209f6f0462b4047a8659829fc",
         "text_scheme": 1
       }
     }
