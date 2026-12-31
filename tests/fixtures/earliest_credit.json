@@ -93,7 +93,6 @@
       "lineage": "ctf-evaluation-2026",
       "source_ids": [
         "fr-sgdsn-ctf-evaluation-report-2026",
-        "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
       ]
     },
@@ -102,7 +101,6 @@
       "lineage": "narratives-audit-2026",
       "source_ids": [
         "fr-sgdsn-narratives-audit-report-2026",
-        "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
       ]
     },
@@ -111,7 +109,6 @@
       "lineage": "refusal-line-2026",
       "source_ids": [
         "fr-sgdsn-refusal-report-2026",
-        "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
       ]
     },
@@ -119,13 +116,19 @@
       "institute_id": "fr-inesia",
       "lineage": "trackllm-2026",
       "source_ids": [
-        "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
       ]
     },
     {
       "institute_id": "fr-inesia",
       "lineage": "paname-2026",
+      "source_ids": [
+        "fr-sgdsn-inesia-day-2026-12"
+      ]
+    },
+    {
+      "institute_id": "fr-inesia",
+      "lineage": "evaluating-ai-for-national-security-2026",
       "source_ids": [
         "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
