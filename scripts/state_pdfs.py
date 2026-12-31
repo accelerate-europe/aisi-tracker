@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["beautifulsoup4>=4.12", "fonttools[woff]>=4.55", "pikepdf>=9", "playwright==1.63.0"]
+# dependencies = ["beautifulsoup4>=4.12", "fonttools[woff]>=4.55", "pikepdf>=9", "playwright==1.63.0", "pypdfium2>=5"]
 # [tool.uv]
 # # Packages that uv.lock also holds, at its versions (docs/dependencies.md).
 # constraint-dependencies = ["fonttools==4.66.1", "packaging==26.3", "pillow==12.3.0", "pycparser==3.11", "soupsieve==2.10; python_full_version < '3.11.5'", "soupsieve==4.0.1; python_full_version >= '3.11.5'"]
