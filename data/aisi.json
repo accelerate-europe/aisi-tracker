@@ -8258,7 +8258,7 @@
           "negative-second-ch-2026"
         ],
         "governance_note": "The Federal Office of Justice describes the Swiss AI regulatory approach and preparation of a consultation draft. Absence of AI-specific legislation is context, not an explicit denial of an institute.",
-        "why_none": "We found no Swiss law or government decision that gives a body the task of testing advanced AI models. What we did find: a Federal Council mandate (February 2025) for the Federal Department of Justice and Police to draft new AI rules for consultation, which will allow Switzerland to ratify the Council of Europe AI Convention; and a job advert by the National Cyber Security Centre (December 2026) for a head of AI cybersecurity, who from April 2027 is to build up an AI cybersecurity laboratory and assess AI models and systems for cyber capabilities, security risks and safeguards.",
+        "why_none": "We found no Swiss law or government decision that gives a body the task of testing advanced AI models. What we did find: a Federal Council mandate (February 2025) for the Federal Department of Justice and Police to draft new AI rules for consultation, which will allow Switzerland to ratify the Council of Europe AI Convention; the Cyber-Defence Campus, whose 2025 annual report describes tests of safety measures in a language model; and a job advert by the National Cyber Security Centre (December 2026) for a head of AI cybersecurity, who from April 2027 is to build up an AI cybersecurity laboratory and assess AI models and systems for cyber capabilities, security risks and safeguards.",
         "log": [],
         "passes": [
           {
@@ -9091,7 +9091,7 @@
           "it-law132-article20"
         ],
         "governance_note": "Article 20 allocates AI Act notifying and market-surveillance roles to AgID and ACN; these regulatory functions do not establish a qualifying institute.",
-        "why_none": "We found no Italian law or government decision that gives a body the task of testing advanced AI models. What we did find: the Agency for Digital Italy and the National Cybersecurity Agency (designated national AI authorities by a 2025 law), four further market surveillance authorities under the EU AI Act (the Bank of Italy, CONSOB, IVASS and the data protection authority), and a coordinating committee at the Prime Minister's Office (set up by the same law).",
+        "why_none": "We found no Italian law or government decision that gives a body the task of testing advanced AI models. What we did find: the state-founded research institute AI4I, whose September 2026 report tested three Anthropic language models with automated attempts to bypass their safeguards; the Agency for Digital Italy and the National Cybersecurity Agency (designated national AI authorities by a 2025 law); four further market surveillance authorities under the EU AI Act (the Bank of Italy, CONSOB, IVASS and the data protection authority); and a coordinating committee at the Prime Minister's Office (set up by the same law).",
         "log": [],
         "passes": [
           {
@@ -11177,7 +11177,7 @@
           {
             "code": "certification",
             "bodies": [],
-            "note": "The National Standards Authority of Ireland (NSAI) certifies organisations' AI management systems (ISO/IEC 42001).",
+            "note": "The National Standards Authority of Ireland (NSAI) is not listed because it certifies how organisations manage AI (ISO/IEC 42001), not AI systems.",
             "searched": "The designation regulations S.I. 366/2025 and S.I. 405/2026; the standards authority's AI roadmap and its certification pages; searches for national AI certification.",
             "source_ids": [
               "ie-nsai-iso-42001"
@@ -14235,7 +14235,7 @@
             ]
           }
         ],
-        "why_none": "We found no Estonian law or government decision that gives a body the task of testing advanced AI models. What we did find: the Secure AI Knowledge Centre initiative (T3) of the Estonian Academy of Security Sciences, on the security risks of AI, which is to become a knowledge centre once funding and partners are secured."
+        "why_none": "We found no Estonian law or government decision that gives a body the task of testing advanced AI models. What we did find: the Institute of the Estonian Language, which tests how far language models repeat Russian propaganda; and the Secure AI Knowledge Centre initiative (T3) of the Estonian Academy of Security Sciences, on the security risks of AI, which is to become a knowledge centre once funding and partners are secured."
       },
       "source_ids": [
         "ee-ttja-ai-supervision",
@@ -14671,6 +14671,23 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-c71bf6e1658557c2a9f81e710f1185ac"
+        },
+        {
+          "id": "related_bodies-c0cab4f05dcf4369a05f632dba62abc6",
+          "name": "Instituto Português da Qualidade",
+          "name_en": "Portuguese Institute for Quality",
+          "website": "https://www.ipq.pt/",
+          "counts_as_aisi": false,
+          "kind": "ai_act_authority",
+          "authority_roles": [
+            "notifying"
+          ],
+          "designation_basis": "none_yet",
+          "designation_note": "by its own account; no act that names it was found",
+          "source_ids": [
+            "pt-ipq-ai-standards-consultation-2026",
+            "eu-ai-act-authorities-2026"
+          ]
         }
       ],
       "function_coverage": {
@@ -14712,9 +14729,10 @@
                 "id": "bodies-442478e0e8024ef6b71f91e4ae77ecf1",
                 "name": "Instituto Português da Qualidade",
                 "name_en": "Portuguese Institute for Quality",
-                "website": "https://www.ipq.pt/",
                 "basis": "mandate",
-                "note": "Its technical committee on AI has the task of drafting or following AI standards and giving opinions on them."
+                "note": "Its technical committee on AI has the task of drafting or following AI standards and giving opinions on them.",
+                "body_id": "related_bodies-c0cab4f05dcf4369a05f632dba62abc6",
+                "short": "IPQ"
               },
               {
                 "id": "bodies-b51efc82dbf74446996e1593554dc189",
@@ -14749,9 +14767,9 @@
                 "name": "Instituto Português da Qualidade",
                 "name_en": "Portuguese Institute for Quality",
                 "short": "IPQ",
-                "website": "https://www.ipq.pt/",
                 "basis": "mandate",
-                "note": "It says it acts as the notifying authority, telling the European Commission which bodies may check AI systems under the EU AI Act."
+                "note": "It says it acts as the notifying authority, telling the European Commission which bodies may check AI systems under the EU AI Act.",
+                "body_id": "related_bodies-c0cab4f05dcf4369a05f632dba62abc6"
               },
               {
                 "id": "bodies-36be77da7d0a47c3aa30f0d65d8b826e",
@@ -15366,7 +15384,7 @@
           "lu-unilu-sandbox-configurator"
         ],
         "governance_note": "The government describes the proposed AI Act implementation arrangements under bill 8476; the draft remains distinct from enacted authority designation.",
-        "why_none": "We found no law or government decision in Luxembourg that gives a body the task of testing advanced AI models. What we did find: an AI sandbox at the Luxembourg Institute of Science and Technology (LIST), where organisations test AI models for robustness, fairness, bias and compliance; a regulatory sandbox run by the National Commission for Data Protection, which is due to take on new tasks under the EU AI Act; and draft law 8476 (which proposes the national regulators for the AI Act).",
+        "why_none": "We found no law or government decision in Luxembourg that gives a body the task of testing advanced AI models. What we did find: the Luxembourg Institute of Science and Technology (LIST), the closest body, whose LLM Observatory tests the most used language models for social bias and which runs an AI sandbox where organisations test AI models for robustness, fairness, bias and compliance; a regulatory sandbox run by the National Commission for Data Protection, which is due to take on new tasks under the EU AI Act; and draft law 8476 (which proposes the national regulators for the AI Act).",
         "log": [],
         "passes": [
           {
@@ -15825,7 +15843,8 @@
           "source_ids": [
             "gr-law5321-2026-authorities",
             "gr-ey-law-5321",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "r5-eu-ai-act-article74"
           ],
           "designation_state": "designated",
           "authority_roles": [
@@ -15835,7 +15854,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-851be243ec5957c69be5f448ac4026cb",
-          "designation_note": "also the notified body that assesses high-risk AI for law-enforcement, migration and asylum authorities"
+          "designation_note": "also the notified body that assesses high-risk biometric AI for law-enforcement, migration and asylum authorities"
         },
         {
           "name": "EETT AI Coordination and Expertise Centre",
@@ -15848,7 +15867,7 @@
         },
         {
           "name": "Εθνική Επιτροπή Τηλεπικοινωνιών και Ταχυδρομείων (EETT)",
-          "name_en": "Hellenic Telecommunications and Post Commission",
+          "name_en": "Hellenic Telecommunications and Post Commission (EETT)",
           "website": "https://www.eett.gr/",
           "counts_as_aisi": false,
           "source_ids": [
@@ -16220,7 +16239,7 @@
                 "id": "bodies-e3eb513b629e4e089523bebed84456ab",
                 "body_id": "related_bodies-80d6cf3c0de758a8929addc5fe775650",
                 "name": "Εθνική Επιτροπή Τηλεπικοινωνιών και Ταχυδρομείων (EETT)",
-                "name_en": "Hellenic Telecommunications and Post Commission",
+                "name_en": "Hellenic Telecommunications and Post Commission (EETT)",
                 "basis": "mandate",
                 "note": "It is the notifying authority, which assesses, designates and monitors the bodies that check whether AI systems meet the EU AI Act."
               },
@@ -16339,7 +16358,7 @@
                 "id": "bodies-36cf15be3f5047ed8755baf6d6997be4",
                 "body_id": "related_bodies-80d6cf3c0de758a8929addc5fe775650",
                 "name": "Εθνική Επιτροπή Τηλεπικοινωνιών και Ταχυδρομείων (EETT)",
-                "name_en": "Hellenic Telecommunications and Post Commission",
+                "name_en": "Hellenic Telecommunications and Post Commission (EETT)",
                 "basis": "mandate",
                 "claim_id": "claims-937754dac58c41fd8be1c81a4d10b256",
                 "note": "It is to run the AI regulatory sandbox with the data protection authority."
@@ -16508,7 +16527,7 @@
           {
             "code": "model_testing",
             "bodies": [],
-            "note": "The national AI plan adopted in December 2026 says capacity to assess the abilities and safety of advanced AI will be built by linking existing institutions; it names none.",
+            "note": "The national AI plan adopted in December 2026 says capacity to assess the capabilities, security and resilience of advanced AI systems will be built by linking existing institutions; it names none.",
             "searched": "The AI plan and action plan of December 2026; the data protection agency's AI guidelines; searches for national AI model testing.",
             "source_ids": [
               "hr-ai-plan-decision-2026",
@@ -17371,7 +17390,7 @@
                 "name": "Ministry responsible for artificial intelligence",
                 "basis": "mandate",
                 "claim_id": "claims-dc034473328a4d099dd667fe6e0fab00",
-                "note": "This is now the Ministry of the Economy, Labour and Sport, which takes over by March 2027; it approves and monitors the bodies that check high-risk AI for biometrics."
+                "note": "This role is moving to the Ministry of the Economy, Labour and Sport, which takes over by March 2027; the ministry approves and monitors the bodies that check high-risk AI for biometrics."
               },
               {
                 "id": "bodies-a1f6098bd68f40d8aace8d00b631f7c8",
@@ -18216,6 +18235,24 @@
           ],
           "kind": "other",
           "id": "related_bodies-6df3d97198f454c39d08cf5d0d3b48b4"
+        },
+        {
+          "id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75",
+          "name": "Magyar Nemzeti Bank",
+          "name_en": "Central Bank of Hungary",
+          "website": "https://www.mnb.hu/",
+          "counts_as_aisi": false,
+          "kind": "ai_act_authority",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_state": "designated",
+          "designation_basis": "law",
+          "designation_note": "high-risk AI used by the financial firms it oversees",
+          "source_ids": [
+            "hu-mnb-act-2013-139",
+            "eu-ai-act-authorities-2026"
+          ]
         }
       ],
       "next_check": {
@@ -18326,7 +18363,8 @@
         "hu-mszt-mb-917",
         "hu-mnb-recommendation-13-2025",
         "hu-mnb-act-2013-139",
-        "r5-eu-ai-act-article74"
+        "r5-eu-ai-act-article74",
+        "eu-ai-act-authorities-2026"
       ],
       "region": {
         "id": "150",
@@ -18440,9 +18478,10 @@
                 "id": "bodies-cb0a614613344d2baece22f9e8c86dd0",
                 "name": "Magyar Nemzeti Bank",
                 "name_en": "Central Bank of Hungary",
-                "website": "https://www.mnb.hu/",
                 "basis": "activity",
-                "note": "Its recommendation of December 2025 expects banks that use AI to add a strategy for responsible AI use to their digital strategy."
+                "note": "Its recommendation of December 2025 expects banks that use AI to add a strategy for responsible AI use to their digital strategy.",
+                "body_id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75",
+                "short": "MNB"
               }
             ],
             "source_ids": [
@@ -18471,9 +18510,9 @@
                 "name": "Magyar Nemzeti Bank",
                 "name_en": "Central Bank of Hungary",
                 "short": "MNB",
-                "website": "https://www.mnb.hu/",
                 "basis": "mandate",
-                "note": "It supervises high-risk AI used by the financial firms it oversees, under EU rules that apply from December 2027."
+                "note": "It supervises high-risk AI used by the financial firms it oversees, under EU rules that apply from December 2027.",
+                "body_id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75"
               }
             ],
             "source_ids": [
@@ -18575,9 +18614,9 @@
                 "name": "Magyar Nemzeti Bank",
                 "name_en": "Central Bank of Hungary",
                 "short": "MNB",
-                "website": "https://www.mnb.hu/",
                 "basis": "mandate",
-                "note": "It is to receive reports of serious incidents with high-risk AI used by the financial firms it oversees, from December 2027."
+                "note": "It is to receive reports of serious incidents with high-risk AI used by the financial firms it oversees, from December 2027.",
+                "body_id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75"
               }
             ],
             "source_ids": [
@@ -18860,7 +18899,7 @@
           "ro-b597-text-2026"
         ],
         "governance_note": "ANCOM's July update describes proposed market-surveillance responsibility and the need for implementing legislation; final enactment was not verified.",
-        "why_none": "We found no Romanian law or government decision that gives a body the task of testing advanced AI models. What we did find: ANCOM (proposed by the government as national market surveillance authority and single point of contact for the EU AI Act), a national law to apply the AI Act (being drafted by the authorities the government named), and a deputy's bill, B597/2026 (not adopted), to set up an AI safety authority within ANCOM that would evaluate frontier systems.",
+        "why_none": "We found no Romanian law or government decision that gives a body the task of testing advanced AI models. What we did find: ANCOM (proposed by the government as national market surveillance authority and single point of contact for the EU AI Act), a national law to apply the AI Act (being drafted by the authorities the government named), and a deputy's bill, B597/2026 (not adopted; before committees of the Chamber of Deputies since 28 December 2026 as Pl-x 830), to set up an AI safety authority within ANCOM that would evaluate frontier systems.",
         "log": [],
         "passes": [
           {
@@ -18896,7 +18935,8 @@
         "ro-racai-national-projects",
         "ro-memorandum-ai-act-authorities-2026",
         "ro-order-20484-2023-ai-committee",
-        "r5-eu-ai-act-article74"
+        "r5-eu-ai-act-article74",
+        "ro-cdep-plx-list-2026"
       ],
       "region": {
         "id": "150",
@@ -18932,8 +18972,20 @@
           {
             "code": "model_testing",
             "bodies": [],
-            "searched": "Bill B597/2026; the government memorandum of 12 March 2026; the national AI strategy 2024 to 2027; searches for national AI model testing.",
-            "source_ids": []
+            "searched": "The government memorandum of 12 March 2026; the national AI strategy 2024 to 2027; searches for national AI model testing.",
+            "source_ids": [
+              "ro-b597-text-2026",
+              "ro-senat-b597-2026"
+            ],
+            "pending_law": {
+              "note": "A deputy's bill, before parliament since 2026, would have it, or a body it names, evaluate the capabilities and safety of frontier AI systems and bar the riskiest from use until the critical capability found was removed.",
+              "named_bodies": [
+                {
+                  "name": "Autoritatea pentru Siguranța Inteligenței Artificiale",
+                  "name_en": "Authority for Artificial Intelligence Safety"
+                }
+              ]
+            }
           },
           {
             "code": "evaluation_methods",
@@ -19248,7 +19300,7 @@
           "bg-parliament-ai-bill"
         ],
         "governance_note": "A bill of September 2026, tabled by members of parliament, would allocate the AI Act roles; the parliamentary innovation committee rejected it on 4 November 2026. The Ministry of Innovation and Digital Transformation said then that it was preparing its own act.",
-        "why_none": "We found no Bulgarian law or government decision that gives a body the task of testing advanced AI models. What we did find: a planned strategy to apply the EU's Apply AI Strategy and a planned law to implement the EU AI Act (a report that the Council of Ministers approved in July 2026 expected both in autumn 2026). A separate bill on AI, tabled by members of parliament in September 2026, did not pass the parliamentary innovation committee on 4 November 2026; the Ministry of Innovation and Digital Transformation said then that it was preparing its own act.",
+        "why_none": "We found no Bulgarian law or government decision that gives a body the task of testing advanced AI models. What we did find: the institute INSAIT of Sofia University, which with the company LatticeFlow AI tested two distilled DeepSeek models against the EU AI Act in 2025; a planned strategy to apply the EU's Apply AI Strategy; and a planned law to implement the EU AI Act (a report that the Council of Ministers approved in July 2026 expected the strategy and the law in autumn 2026). A separate bill on AI, tabled by members of parliament in September 2026, did not pass the parliamentary innovation committee on 4 November 2026; the Ministry of Innovation and Digital Transformation said then that it was preparing its own act.",
         "log": [],
         "passes": [
           {
@@ -19398,8 +19450,16 @@
           },
           {
             "code": "regulatory_support",
-            "bodies": [],
-            "note": "The Ministry of Electronic Governance reported its designation as lead agency for applying the AI Act; a 2026 decree makes the Ministry of Innovation and Digital Transformation its legal successor.",
+            "bodies": [
+              {
+                "id": "bodies-85afed1fb6d6412fbc05141e167b758f",
+                "name": "Министерство на иновациите и дигиталната трансформация",
+                "name_en": "Ministry of Innovation and Digital Transformation",
+                "website": "https://midt.gov.bg/",
+                "basis": "mandate",
+                "note": "It took over the rights and duties of the Ministry of Electronic Governance, which said it had been named lead agency for applying the EU AI Act."
+              }
+            ],
             "searched": "The rules of the Ministry of Innovation and Digital Transformation in force since September 2026; a draft government decision on the accreditation agency; the AI bill of September 2026; searches for a notifying authority.",
             "source_ids": [
               "bg-meu-ai-act-answer-2025",
@@ -19741,7 +19801,7 @@
           "lt-ai-authorities-ministry"
         ],
         "governance_note": "The ministry describes the AI Act functions of the Innovation Agency and the Communications Regulatory Authority under earlier amendments. A law in force since 1 December 2026 divides market surveillance of high-risk AI by sector.",
-        "why_none": "We found no Lithuanian law or government decision that gives a body the task of testing advanced AI models. What we did find: a law implementing the EU AI Act (adopted by Parliament in November 2026, in force since 1 December 2026), which divides market surveillance by sector with the Communications Regulatory Authority as coordinator, and a planned AI Competence and Technology Centre.",
+        "why_none": "We found no Lithuanian law or government decision that gives a body the task of testing advanced AI models. What we did find: a law implementing the EU AI Act (adopted by Parliament in November 2026, in force since 1 December 2026), which divides market surveillance by sector with the Communications Regulatory Authority as coordinator, and a planned AI Competence and Technology Centre, whose funding contract was signed in December 2026 and whose computing infrastructure is to start operating in 2028.",
         "log": [],
         "passes": [
           {
@@ -19776,7 +19836,8 @@
         "lt-vssa-ai-methodological-help",
         "r5-eu-ai-act-article74",
         "lt-lygybe-ai-recommendations-2026",
-        "lt-eimin-ai-sandbox"
+        "lt-eimin-ai-sandbox",
+        "lt-ia-litai-contract-2026"
       ],
       "region": {
         "id": "150",
@@ -20620,7 +20681,7 @@
           "lv-r6-centre-defence"
         ],
         "governance_note": "The current consolidated law and Latvian and English ministry accounts establish national governance, applied risk management and sandbox testing. They do not establish the qualifying remit to evaluate advanced models; confidence is medium following both language searches. The Cabinet's decision of February 2025 also names the military intelligence service (MIDD) as a market surveillance authority; the responsible ministry says it no longer has this role.",
-        "why_none": "We found no Latvian law or government decision that gives a body the task of testing advanced AI models. What we did find: the Artificial Intelligence Centre Law (passed by Parliament, March 2025), which creates a centre joining government, science and industry and tasks it, among other things, with identifying security risks of AI solutions, and rules for its regulatory sandbox for AI solutions (approved by the Cabinet, January 2026).",
+        "why_none": "We found no Latvian law or government decision that gives a body the task of testing advanced AI models. What we did find: the Artificial Intelligence Centre Law (passed by Parliament, March 2025), which creates a centre joining government, science and industry and tasks it, among other things, with identifying security risks of AI solutions, rules for its regulatory sandbox for AI solutions (approved by the Cabinet, January 2026), and a planned national AI strategy (government declaration, November 2026).",
         "log": [],
         "passes": [
           {
@@ -20667,7 +20728,8 @@
         "lv-ptac-statute-ai-2025",
         "lv-ikvd-statute-ai-2026",
         "lv-law-campaign-ai-amendment-2024",
-        "lv-mic-sandbox-first-decisions"
+        "lv-mic-sandbox-first-decisions",
+        "lv-government-declaration-2026"
       ],
       "region": {
         "id": "150",
@@ -20890,8 +20952,8 @@
                 "note": "It can ban further distribution of election campaign material made with AI that breaks the election campaign law's rules on using AI."
               }
             ],
-            "note": "The military intelligence service, on the government's 2025 list of market surveillance authorities, no longer has this task, the ministry says.",
-            "searched": "The ministry's table of market surveillance authorities, including those for civil aviation, shipping, rail and vehicles; searches for other national AI enforcement.",
+            "note": "The authorities for aviation, shipping, rail and vehicles that the government also named are not listed because most of the EU AI Act does not apply to high-risk AI in those products; the military intelligence service no longer has this task, the Ministry of Smart Administration and Regional Development says.",
+            "searched": "The Ministry of Smart Administration and Regional Development's table of market surveillance authorities, including those for civil aviation, shipping, rail and vehicles; searches for other national AI enforcement.",
             "source_ids": [
               "lv-cabinet-ai-authorities-2025",
               "r5-eu-ai-act-article74",
@@ -21719,7 +21781,7 @@
           "mt-ai-regulations-ln226-2025"
         ],
         "governance_note": "MDIA describes its lead AI Act market-surveillance and single-contact responsibilities, consistent with an authority rather than a qualifying evaluation institute.",
-        "why_none": "We found no Maltese law or government decision that gives a body the task of testing advanced AI models. What we did find: the Malta Digital Innovation Authority (designated in 2025 as lead market surveillance authority and single point of contact for the EU AI Act), which is also responsible for setting up and running a national AI regulatory sandbox.",
+        "why_none": "We found no Maltese law or government decision that gives a body the task of testing advanced AI models. What we did find: the Malta Digital Innovation Authority (designated in 2025 as lead market surveillance authority and single point of contact for the EU AI Act), which is also responsible for setting up and running a national AI regulatory sandbox under a rule in force since 2 August 2026.",
         "log": [],
         "passes": [
           {
@@ -21748,7 +21810,8 @@
         "mt-mga-ai-gaming-charter-2026",
         "mt-idpc-ai-regulations-ln227-2025",
         "mt-sl-586-14",
-        "r5-eu-ai-act-article74"
+        "r5-eu-ai-act-article74",
+        "mt-sl-591-05"
       ],
       "region": {
         "id": "150",
@@ -22177,11 +22240,12 @@
                 "note": "The Commission's research centre carries out research to evaluate a variety of AI models and helps to classify those with systemic risks."
               }
             ],
-            "note": "An EU funding decision of December 2026 sets aside EUR 7.5 million for an EU capacity for outside testing of the most advanced AI models, with a focus on cyber capabilities.",
+            "note": "The cybersecurity agency ENISA is not listed because no text was found that says what its tests of the model Mythos 5, reported by the Commission in September 2026, covered or showed; an EU funding decision of December 2026 sets aside EUR 7.5 million for an EU capacity for outside testing of the most advanced AI models, with a focus on cyber capabilities.",
             "searched": "ENISA's advisory of November 2026 on AI models for code review; the AI Act; searches for tests of AI models by EU bodies.",
             "source_ids": [
               "eu-jrc-highlights-2024-digital",
-              "eu-digital-europe-programme-2026-12"
+              "eu-digital-europe-programme-2026-12",
+              "eu-midday-briefing-2026-09-11"
             ]
           },
           {
@@ -22255,14 +22319,14 @@
                 "name": "European Committee for Standardization (CEN)",
                 "website": "https://www.cencenelec.eu/",
                 "basis": "mandate",
-                "note": "The European Commission has asked it to draft harmonised standards that support the EU AI Act."
+                "note": "The European Commission has asked CEN and CENELEC to draft harmonised standards that support the EU AI Act."
               },
               {
                 "id": "bodies-2f3a0a678f174329bf535c8564975849",
                 "name": "European Committee for Electrotechnical Standardization (CENELEC)",
                 "website": "https://www.cencenelec.eu/",
                 "basis": "mandate",
-                "note": "The European Commission has asked it to draft harmonised standards that support the EU AI Act."
+                "note": "The European Commission has asked CEN and CENELEC to draft harmonised standards that support the EU AI Act."
               },
               {
                 "id": "bodies-a45611fc1a564370b5ffb0c21046d62c",
@@ -27699,7 +27763,8 @@
         "tw-nhrc-ai-opinion-2025",
         "tw-aiec-evaluation-procedure-2025",
         "tw-ey-ai-strategy-committee-2026",
-        "tw-moda-report-legislature-2026-10"
+        "tw-moda-report-legislature-2026-10",
+        "tw-bsmi-work-programme-2026-2"
       ],
       "notes": "The Artificial Intelligence Basic Act has been in force since 14 January 2026. The Act requires the Ministry of Digital Affairs and other relevant agencies to provide or recommend evaluation and verification tools or methods, to help the authorities for each sector with applications found to be high-risk, which must carry clear notices or warnings. The Act gives no body the task of testing AI models. NICS has classified ten AI safety institutes abroad by type, as a basis for its work on cyber security policy and international cooperation, the ministry told the legislature in October 2026.",
       "region": {
@@ -27821,17 +27886,6 @@
           ],
           "kind": "other",
           "id": "related_bodies-01f53baed2f84267829b629ccb24292f"
-        },
-        {
-          "name": "Bureau of Standards, Metrology and Inspection",
-          "website": "https://www.bsmi.gov.tw/",
-          "role": "It sets national standards on AI.",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "tw-bsmi-ai-standards-2026"
-          ],
-          "kind": "other",
-          "id": "related_bodies-2b4ac75ac32f4bac925eb2097a18f32f"
         },
         {
           "name": "Ministry of Labor",
@@ -28125,14 +28179,6 @@
                 "basis": "activity",
                 "short": "MOL",
                 "note": "Its December 2026 guidelines for employers using AI say that people should make the final decision on hiring, appraisal, promotion and dismissal."
-              },
-              {
-                "id": "bodies-03c538886b5f41f396537cb718ed1806",
-                "body_id": "related_bodies-2b4ac75ac32f4bac925eb2097a18f32f",
-                "name": "Bureau of Standards, Metrology and Inspection",
-                "basis": "activity",
-                "short": "BSMI",
-                "note": "In June 2026, acting for the Ministry of Economic Affairs, it approved national standards on AI concepts and terms and on AI management systems."
               }
             ],
             "source_ids": [
@@ -28140,8 +28186,10 @@
               "tw-acs-ai-agents-2026",
               "tw-mol-ai-guidelines-2026",
               "tw-bsmi-ai-standards-2026",
-              "tw-aiec-evaluation-procedure-2025"
-            ]
+              "tw-aiec-evaluation-procedure-2025",
+              "tw-bsmi-work-programme-2026-2"
+            ],
+            "note": "In June 2026 the standards bureau BSMI adopted international standards on AI terms and on AI management systems as national ones, and it is preparing a third; it is not listed, as no work on AI standards beyond adopting international ones was found."
           },
           {
             "code": "regulatory_enforcement",
@@ -33659,6 +33707,17 @@
             "ru-interfax-ai-rules-2026",
             "ru-echo-model-check-2026"
           ]
+        },
+        {
+          "id": "related_bodies-997027dfb69c4fdfbd81eb19e6275200",
+          "name": "Комиссия при Президенте Российской Федерации по вопросам развития технологий искусственного интеллекта",
+          "name_en": "Presidential Commission on the Development of Artificial Intelligence Technologies",
+          "kind": "other",
+          "counts_as_aisi": false,
+          "role": "A presidential decree of 26 February 2026 set it up to coordinate state policy on AI. Its tasks include analysing the main risks and threats of using AI and coordinating measures against them. We found no text that gives it the task of testing advanced AI models.",
+          "source_ids": [
+            "ru-decree-116-2026"
+          ]
         }
       ],
       "next_check": {
@@ -33754,7 +33813,7 @@
           "ru-law-243fz"
         ],
         "governance_note": "Presidential Decree No. 490, in the version of February 2024, approves the national AI strategy to 2030; the decree text names no body to evaluate advanced models.",
-        "why_none": "We found no Russian law or government decision that gives a body the task of testing advanced AI models. What we did find: a National Strategy for the Development of Artificial Intelligence to 2030 (approved by presidential decree in 2019, amended in 2024), and Federal Law No. 243-FZ of 26 July 2026 on supporting AI technologies, with draft rules (November 2026) under which large models seeking sovereign or national status would be checked against Russian law and traditional values. The rules are not adopted; as drafted, their main provisions would take effect on 1 March 2027."
+        "why_none": "We found no Russian law or government decision that gives a body the task of testing advanced AI models. What we did find: a National Strategy for the Development of Artificial Intelligence to 2030 (approved by presidential decree in 2019, amended in 2024), and Federal Law No. 243-FZ of 26 July 2026 on supporting AI technologies, under which a large model counts as sovereign or national only if it has passed a check against Russian law and traditional values. Draft rules for that check (November 2026) are not adopted; as drafted, their main provisions would take effect on 1 March 2027."
       },
       "source_ids": [
         "ru-law-243fz",
@@ -33763,7 +33822,9 @@
         "ru-decree-1461-2026",
         "ru-decree-1461-2026-text",
         "ru-interfax-ai-rules-2026",
-        "ru-echo-model-check-2026"
+        "ru-echo-model-check-2026",
+        "ru-law-243fz-text",
+        "ru-decree-116-2026"
       ],
       "region": {
         "id": "150",
@@ -34514,10 +34575,11 @@
       "related_bodies": [
         {
           "name": "Planned Digital Regulator (draft AI law)",
-          "role": "It would draft by-laws and guidance and carry out market surveillance of general-purpose models; the draft law is not yet adopted.",
+          "role": "It would draft by-laws and guidance and carry out market surveillance of general-purpose models; the draft law is not yet adopted. A draft government plan sets June 2028 as the deadline for submitting to the Cabinet a bill on a single digital regulator with market surveillance of AI.",
           "counts_as_aisi": false,
           "source_ids": [
-            "ua-rada-ai-law"
+            "ua-rada-ai-law",
+            "ua-ai-strategy-plan-draft-2026"
           ],
           "kind": "other",
           "id": "related_bodies-8e04925ba93c52b8b290ff58f07c4c00"
@@ -34586,11 +34648,13 @@
           "ua-rada-ai-law"
         ],
         "governance_note": "The parliamentary account describes proposed digital-regulator powers and AI market supervision. A separate historical advocacy statement is not an official current absence finding.",
-        "why_none": "We found no Ukrainian law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft law (in preparation in 2026 by a working group on AI regulation), which takes the EU AI Act into account. It would give a digital regulator market surveillance of general-purpose AI models, and the Cabinet of Ministers would approve a procedure for checking such models and monitoring them once on the market."
+        "why_none": "We found no Ukrainian law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft law (in preparation in 2026 by a working group on AI regulation), which takes the EU AI Act into account. It would give a digital regulator market surveillance of general-purpose AI models, and the Cabinet of Ministers would approve a procedure for checking such models and monitoring them once on the market. A separate draft law on AI in healthcare is open for comments until 23 January 2027."
       },
       "source_ids": [
         "ua-rada-ai-law",
-        "ua-dc-aisi"
+        "ua-dc-aisi",
+        "ua-moz-ai-health-draft-2026",
+        "ua-ai-strategy-plan-draft-2026"
       ],
       "region": {
         "id": "150",
@@ -35412,7 +35476,7 @@
           "br-r6-executive-bill"
         ],
         "governance_note": "Portuguese and English PBIA texts confirm a centre for research on AI risks, with easier auditing among its expected impacts, while the scope covering advanced models remains unresolved. Government bill 6237/2025 would assign regulatory and advisory roles, including compliance audits. Neither text establishes a qualifying national model-evaluation designation. The independent AISO report is not treated as a government-appointed inquiry.",
-        "why_none": "We found no Brazilian law or government decision that gives a body the task of testing advanced AI models. What we did find: a Brazilian AI Plan, which foresees R$ 23 billion of investment to 2028 and a national centre for research on AI risks, safety and transparency, and a national AI regulation system (proposed by the executive, 2025).",
+        "why_none": "We found no Brazilian law or government decision that gives a body the task of testing advanced AI models. What we did find: the National Data Protection Agency, which tested the AI assistant Grok in January 2026; a Brazilian AI Plan, which foresees R$ 23 billion of investment to 2028 and a national centre for research on AI risks, safety and transparency; and a national AI regulation system (proposed by the executive, 2025).",
         "passes": [
           {
             "date": "2026-12-22",
@@ -51135,7 +51199,8 @@
         "za-pq-nw3200-csir-2025",
         "za-nrf-thematic-research-2025",
         "za-president-ai-plan-2026",
-        "za-cabinet-2026-11-27"
+        "za-cabinet-2026-11-27",
+        "za-sabs-committees"
       ],
       "notes": "Officials had until 30 November 2026 to submit the revised policy to the minister, TechCentral reported in October 2026. The communications department said in October 2026 that it was preparing plans for carrying out the policy at the same time, so that work can begin once it is approved. Cabinet's statement of 27 November 2026 says that, within 90 days of the return of South Africa's delegation from the United States, the national AI action plan must say which institutions are responsible. It names no safety institute.",
       "region": {
@@ -51314,9 +51379,9 @@
                 "id": "bodies-26dc9ecac10a4ff8b88392350c986633",
                 "body_id": "related_bodies-5300f4efeace4c89bf865a4b89c052a3",
                 "name": "South African Bureau of Standards",
-                "basis": "activity",
+                "basis": "both",
                 "short": "SABS",
-                "note": "It issued a national standard in 2026 that guides organisations developing, deploying or using AI on managing the risks."
+                "note": "It has a technical committee on AI, and in 2026 issued a national standard that guides organisations developing, deploying or using AI on managing the risks."
               }
             ],
             "sector_bodies": [
@@ -51329,7 +51394,8 @@
             ],
             "source_ids": [
               "za-sabs-standards-notice-4068-2026",
-              "za-sahpra-ai-devices-2025"
+              "za-sahpra-ai-devices-2025",
+              "za-sabs-committees"
             ]
           },
           {
@@ -56094,6 +56160,16 @@
             "gb-hansard-lords-ai-2026-11-30"
           ],
           "lead": true
+        },
+        {
+          "id": "claims-997b84f051d344b2aafff10bbf6053af",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "text": "It was set up to pursue foundational AI safety research.",
+          "source_ids": [
+            "gb-cp960-2023"
+          ]
         }
       ],
       "board": {
@@ -57072,6 +57148,36 @@
           "source_ids": [
             "fr-anssi-inesia-day-2026"
           ]
+        },
+        {
+          "id": "claims-c0d1957bbcdc4d719f096cb6319e977e",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "mandate",
+          "text": "Its work is to cover evaluating how well and how reliably AI models perform.",
+          "source_ids": [
+            "fr-dge"
+          ]
+        },
+        {
+          "id": "claims-2a43828996c14e6cbc6be30400c683c5",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "text": "Its work is to cover analysing systemic risks in the field of national security.",
+          "source_ids": [
+            "fr-dge"
+          ]
+        },
+        {
+          "id": "claims-6d31a72137c84533b4d7efcb4002f671",
+          "kind": "function",
+          "code": "regulatory_support",
+          "basis": "mandate",
+          "text": "Its work is to cover support for putting AI regulation into practice.",
+          "source_ids": [
+            "fr-dge"
+          ]
         }
       ],
       "people": [
@@ -57836,6 +57942,16 @@
           "text": "The UK and German governments want it to work closely with the UK AI Security Institute, their joint statement signed on 1 July 2026 says.",
           "source_ids": [
             "depth-de-uk-statement"
+          ]
+        },
+        {
+          "id": "claims-648a61006ad04853888b015a69131097",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "mandate",
+          "text": "It uses existing methods for testing and evaluating AI models and develops them further.",
+          "source_ids": [
+            "de-bt-8727-2026"
           ]
         }
       ],
@@ -59970,6 +60086,16 @@
             "eu-manipulation-report-2026",
             "eu-manipulation-report-page-2026"
           ]
+        },
+        {
+          "id": "claims-2d9d4f9d1b1c44c3a542272692268840",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "mandate",
+          "text": "It is to work with the European Centre for Algorithmic Transparency on evaluating and testing general-purpose AI models and systems.",
+          "source_ids": [
+            "eu-decision-oj"
+          ]
         }
       ],
       "funding": [
@@ -61925,6 +62051,36 @@
           "source_ids": [
             "us-nist-testimony-caissi-2026"
           ]
+        },
+        {
+          "id": "claims-03a6cf908f8343338b959f22cedbe4e3",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "text": "Its mandate includes fundamental research, its first director, Elizabeth Kelly, said in February 2024.",
+          "source_ids": [
+            "us-aisi-2024"
+          ]
+        },
+        {
+          "id": "claims-f65dba825d0043f8a50102d406f4eca9",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "mandate",
+          "text": "It was set up to lead the US government's work on AI safety, particularly evaluating the most advanced AI models.",
+          "source_ids": [
+            "us-commerce-2023"
+          ]
+        },
+        {
+          "id": "claims-7d5594c453664208b9713fddc17a6924",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "mandate",
+          "text": "It was set up with the task of developing standards for authenticating AI-generated content.",
+          "source_ids": [
+            "us-commerce-2023"
+          ]
         }
       ]
     },
@@ -62875,6 +63031,26 @@
           "text": "The UK and Canadian governments announced on 20 May 2024 that they intended to collaborate on AI safety, including between their two institutes.",
           "source_ids": [
             "gb-ca-partnership-2024"
+          ]
+        },
+        {
+          "id": "claims-b46f132177e0437a8d5265c8529c1cfe",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "text": "It is to advance the understanding of risks associated with advanced AI systems.",
+          "source_ids": [
+            "ca-launch"
+          ]
+        },
+        {
+          "id": "claims-b1de4003322b40499eb3eb937d059d40",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "text": "The National Research Council says it works through the institute with an international network to develop globally recognised methods for testing AI systems.",
+          "source_ids": [
+            "ca-nrc-ai-safety"
           ]
         }
       ]
@@ -65777,6 +65953,16 @@
           "source_ids": [
             "kr-seminar-8-2026"
           ]
+        },
+        {
+          "id": "claims-09e1088aadd24f66a4848caa0476aee0",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "mandate",
+          "text": "It is to study AI norms and governance in other countries and international organisations, to improve AI safety policy.",
+          "source_ids": [
+            "kr-policy-briefing-2024-10-18"
+          ]
         }
       ],
       "host_kind": "research_institute"
@@ -67328,6 +67514,26 @@
           "source_ids": [
             "au-best-practice-guidance-2026"
           ]
+        },
+        {
+          "id": "claims-9fad0f6a1a8449d5b2599436fb86f711",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "mandate",
+          "text": "It was set up to evaluate emerging AI capabilities.",
+          "source_ids": [
+            "au-minister"
+          ]
+        },
+        {
+          "id": "claims-e6b8ee633840493aa760d3b79cf12b67",
+          "kind": "function",
+          "code": "regulatory_support",
+          "basis": "mandate",
+          "text": "It is to work across government to support best practice regulation.",
+          "source_ids": [
+            "au-minister"
+          ]
         }
       ],
       "function_notes": [
@@ -67774,6 +67980,17 @@
           "source_ids": [
             "my-hansard-dr-2026-11-24"
           ]
+        },
+        {
+          "id": "claims-00426f92d80b42c1a6d89c48a1f0e3e3",
+          "kind": "function",
+          "code": "incident_response",
+          "basis": "mandate",
+          "text": "The Ministry of Digital's national AI action plan gives the AI Trust Function the task of keeping a public registry of AI incidents, and AI Malaysia's overview says MY-AISafe delivers that function.",
+          "source_ids": [
+            "my-plan-2026",
+            "my-aisafe-overview"
+          ]
         }
       ],
       "function_notes": [
@@ -68183,6 +68400,26 @@
           "text": "It was announced in January 2025 to advance science-based and indigenous research on AI safety and governance.",
           "source_ids": [
             "in-pib-2026-07-27"
+          ]
+        },
+        {
+          "id": "claims-c4e65b38e8594849bf9b81dee4c62a38",
+          "kind": "function",
+          "code": "research",
+          "basis": "mandate",
+          "text": "It was set up to advance research on the governance and the safety of AI.",
+          "source_ids": [
+            "in-indiaai-partners-2025"
+          ]
+        },
+        {
+          "id": "claims-f4dc2f88ec094e2b9b6734ca0b8a7a8b",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "mandate",
+          "text": "Its work involves developing guidelines and standards that make AI in India safe, secure and trustworthy.",
+          "source_ids": [
+            "in-indiaai-partners-2025"
           ]
         }
       ]
@@ -70046,10 +70283,50 @@
                 "id": "fr-inesia"
               },
               "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-c0d1957bbcdc4d719f096cb6319e977e"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-2a43828996c14e6cbc6be30400c683c5"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-6d31a72137c84533b4d7efcb4002f671"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-24",
-          "gloss": "Their work will cover the analysis of systemic risks in the field of national security, support for implementing AI regulation, and the evaluation of the performance and reliability of AI models."
+          "gloss": "Their work will cover the analysis of systemic risks in the field of national security, support for implementing AI regulation, and the evaluation of the performance and reliability of AI models.",
+          "anchors": [
+            {
+              "text": "Institut national pour l'évaluation et la sécurité de l'intelligence artificielle (INESIA)",
+              "kind": "definition",
+              "gloss": "National Institute for AI Evaluation and Security (INESIA)"
+            }
+          ]
         },
         {
           "text": "à fédérer un écosystème dynamique de chercheurs et d'ingénieurs issus de l'ANSSI, d'Inria, du LNE et du PEReN.",
@@ -75930,6 +76207,23 @@
           ],
           "accessed": "2026-10-17",
           "url": "https://web.archive.org/web/20261016194417/https://www.canada.ca/en/innovation-science-economic-development/news/2024/11/canada-launches-canadian-artificial-intelligence-safety-institute.html"
+        },
+        {
+          "text": "CAISI will leverage Canada’s world-leading AI research ecosystem and talent base to advance the understanding of risks associated with advanced AI systems and to drive the development of measures to address those risks.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "claims",
+              {
+                "id": "claims-b46f132177e0437a8d5265c8529c1cfe"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "origin": "CA",
@@ -75993,6 +76287,17 @@
                 "id": "au-2025-11-25-commitment"
               },
               "event"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-9fad0f6a1a8449d5b2599436fb86f711"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -76008,6 +76313,17 @@
               "claims",
               {
                 "id": "claims-25ccbc8aedfd4251954647872cfe747a"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-e6b8ee633840493aa760d3b79cf12b67"
               },
               "text"
             ]
@@ -80364,9 +80680,31 @@
               },
               "testing_capacity",
               "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "my-aisafe"
+              },
+              "claims",
+              {
+                "id": "claims-00426f92d80b42c1a6d89c48a1f0e3e3"
+              },
+              "text"
             ]
           ],
-          "accessed": "2026-10-21"
+          "accessed": "2026-10-21",
+          "anchors": [
+            {
+              "text": "AI TRUST FUNCTION",
+              "kind": "heading"
+            },
+            {
+              "text": "MY-AISAFE DELIVERS E12 AI TRUST FUNCTION, ONE OF THE PLAN’S 28 INITIATIVES",
+              "kind": "membership",
+              "source_id": "my-aisafe-overview"
+            }
+          ]
         },
         {
           "text": "Recruit and train a specialised multidisciplinary team, including AI risk analysts, adversarial machine learning engineers and incident response leads.",
@@ -85446,9 +85784,43 @@
                 "id": "in-2025-designated"
               },
               "by"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-c4e65b38e8594849bf9b81dee4c62a38"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "This involves the development of technical tools, guidelines, frameworks, commitments, and standards that are contextualised to India’s unique challenges and opportunities",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-f4dc2f88ec094e2b9b6734ca0b8a7a8b"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31",
+          "anchors": [
+            {
+              "text": "The IndiaAI Safety Institute is responsible for ensuring that AI in India is developed, deployed, and adopted in a safe, secure, inclusive, and trustworthy manner",
+              "kind": "definition"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -104890,6 +105262,23 @@
               "state"
             ]
           ]
+        },
+        {
+          "text": "The Safety Institute’s ambitious mandate to develop guidelines, evaluate models, and pursue fundamental research will be vital to addressing the risks and seizing the opportunities of AI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "claims",
+              {
+                "id": "claims-03a6cf908f8343338b959f22cedbe4e3"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "origin": "US",
@@ -104983,6 +105372,46 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "to lead the U.S. government’s efforts on AI safety and trust, particularly for evaluating the most advanced AI models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "claims",
+              {
+                "id": "claims-f65dba825d0043f8a50102d406f4eca9"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "develop standards for authenticating AI-generated content",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "claims",
+              {
+                "id": "claims-7d5594c453664208b9713fddc17a6924"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31",
+          "anchors": [
+            {
+              "text": "USAISI will facilitate the development of standards for safety, security, and testing of AI models",
+              "kind": "definition"
+            }
+          ]
         }
       ],
       "origin": "US",
@@ -108701,6 +109130,17 @@
                 "id": "np-eu-ecat"
               },
               "what"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-2d9d4f9d1b1c44c3a542272692268840"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-19"
@@ -132338,6 +132778,25 @@
           ],
           "accessed": "2026-12-30",
           "gloss": "To take note that the Latvian National Accreditation Bureau will perform the functions of the national accreditation body within the meaning of the AI Act."
+        },
+        {
+          "text": "valsts aģentūra \"Civilās aviācijas aģentūra\", valsts sabiedrība ar ierobežotu atbildību \"Latvijas Jūras administrācija\", Valsts dzelzceļa tehniskā inspekcija, Valsts tehniskās uzraudzības aģentūra, valsts akciju sabiedrība \"Ceļu satiksmes drošības direkcija\"",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "gloss": "the state agency \"Civil Aviation Agency\", the limited liability state company \"Maritime Administration of Latvia\", the State Railway Technical Inspectorate, the State Technical Supervision Agency, the state joint-stock company \"Road Traffic Safety Directorate\"",
+          "accessed": "2026-12-31"
         }
       ],
       "origin": "LV",
@@ -159678,6 +160137,17 @@
                 "id": "bodies-8d77f40934fd4bbda925924e8cd99237"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-851be243ec5957c69be5f448ac4026cb"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-22"
@@ -161418,6 +161888,17 @@
                 "id": "bodies-319eb18c69524420adce5f708849f244"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-851be243ec5957c69be5f448ac4026cb"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-30",
@@ -162019,6 +162500,24 @@
               "kind": "provision"
             }
           ]
+        },
+        {
+          "text": "For AI systems classified as high-risk AI systems in accordance with Article 6(1) related to products covered by the Union harmonisation legislation listed in Section B of Annex I, only Article 6(1), Article 60a and Articles 102 to 112 shall apply.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "legal_text": true,
@@ -178514,6 +179013,17 @@
                 "id": "claims-a952757998a94133acbf71e1142b757a"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-09e1088aadd24f66a4848caa0476aee0"
+              },
+              "text"
             ]
           ],
           "gloss": "It will study AI norms and governance in major countries and international organisations, and collect and analyse information on major AI risks at home and abroad to improve AI safety policy.",
@@ -186737,6 +187247,17 @@
               },
               "testing_capacity",
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-648a61006ad04853888b015a69131097"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-11-02"
@@ -188546,6 +189067,17 @@
               },
               "testing_capacity",
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "claims",
+              {
+                "id": "claims-b1de4003322b40499eb3eb937d059d40"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-11-07"
@@ -193619,6 +194151,18 @@
                 "id": "related_bodies-37c9ea7f5e1b74ab17d6fcc2295fb100"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-11-10"
@@ -193653,6 +194197,18 @@
                 "id": "related_bodies-37c9ea7f5e1b74ab17d6fcc2295fb100"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-11-10"
@@ -193670,6 +194226,18 @@
                 "id": "related_bodies-37c9ea7f5e1b74ab17d6fcc2295fb100"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-11-10"
@@ -195224,6 +195792,19 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "pending_law",
+              "note"
             ]
           ],
           "accessed": "2026-12-30",
@@ -195372,6 +195953,19 @@
               },
               "pending_law",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "pending_law",
+              "note"
             ]
           ]
         },
@@ -195387,6 +195981,19 @@
               },
               "check",
               "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "pending_law",
+              "note"
             ]
           ]
         },
@@ -195719,6 +196326,26 @@
           ],
           "accessed": "2026-12-30",
           "gloss": "receives notifications, carries out the independent evaluations and issues, conditions, suspends and revokes authorisations"
+        },
+        {
+          "text": "Sistemele de categoria a III-a nu pot fi puse ^m exploatare Si nu pot fi dezvoltate in continuare pina la eliminarea capabilitatii critice, constatata prim evaluare independenta",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "pending_law",
+              "note"
+            ]
+          ],
+          "gloss": "Category III systems may not be put into operation and may not be developed further until the removal of the critical capability, established by independent evaluation",
+          "accessed": "2026-12-31"
         }
       ]
     },
@@ -199128,6 +199755,29 @@
             ]
           ],
           "accessed": "2026-12-21"
+        },
+        {
+          "text": "The Institute will therefore pursue foundational AI safety research to advance global understanding of the risks that advanced AI systems pose and develop the technical tools necessary for effective AI governance",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-997b84f051d344b2aafff10bbf6053af"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-31",
+          "anchors": [
+            {
+              "text": "Introducing the AI Safety Institute",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -222207,6 +222857,14 @@
                 "id": "bodies-f2ad652abc9557caa6398e610719f03b"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-22"
@@ -222424,6 +223082,14 @@
                 "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-21"
@@ -242715,6 +243381,14 @@
                 "id": "bodies-eb8e9a992a384aab94b0eed930d4e6af"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CH"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-22"
@@ -245486,26 +246160,6 @@
               {
                 "code": "standards_guidance"
               },
-              "bodies",
-              {
-                "id": "bodies-03c538886b5f41f396537cb718ed1806"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TW"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-03c538886b5f41f396537cb718ed1806"
-              },
               "note"
             ]
           ],
@@ -245524,37 +246178,6 @@
               "cells",
               {
                 "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-03c538886b5f41f396537cb718ed1806"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TW"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-2b4ac75ac32f4bac925eb2097a18f32f"
-              },
-              "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TW"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-03c538886b5f41f396537cb718ed1806"
               },
               "note"
             ]
@@ -245582,10 +246205,6 @@
               "cells",
               {
                 "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-03c538886b5f41f396537cb718ed1806"
               },
               "note"
             ]
@@ -262123,6 +262742,14 @@
                 "id": "bodies-7db7631ef83d4d8e9330c906080d9995"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-22",
@@ -262154,6 +262781,14 @@
                 "id": "bodies-7db7631ef83d4d8e9330c906080d9995"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-22"
@@ -262177,6 +262812,14 @@
                 "id": "bodies-7db7631ef83d4d8e9330c906080d9995"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BR"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-22"
@@ -279854,6 +280497,14 @@
               },
               "closest_body",
               "stage"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-23"
@@ -299497,6 +300148,25 @@
               "gloss": "Allocation of market surveillance authorities' responsibilities under the AI Act. No. | Area | Market surveillance authorities of the sector or field concerned (under the Cabinet regulations transposing the relevant EU directives or regulations) | Designated market surveillance authority. Correspondence with section A of Annex I of the AI Act, 'List of Union harmonisation legislation based on the New Legislative Framework'"
             }
           ]
+        },
+        {
+          "text": "Atbilstība MI akta I pielikuma B iedaļai “Citu ES saskaņošanas tiesību aktu saraksts”",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "gloss": "Correspondence to Section B of Annex I to the AI Act, “List of other Union harmonisation legislation”",
+          "accessed": "2026-12-31"
         }
       ],
       "snapshot": {
@@ -299631,6 +300301,14 @@
                 "id": "bodies-8234f45c2bd2435aa3ad47fbba388e4a"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-30"
@@ -299669,6 +300347,14 @@
                 "id": "bodies-8234f45c2bd2435aa3ad47fbba388e4a"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-30"
@@ -299931,6 +300617,10 @@
               {
                 "code": "regulatory_support"
               },
+              "bodies",
+              {
+                "id": "bodies-85afed1fb6d6412fbc05141e167b758f"
+              },
               "note"
             ]
           ],
@@ -299972,11 +300662,54 @@
               {
                 "code": "regulatory_support"
               },
+              "bodies",
+              {
+                "id": "bodies-85afed1fb6d6412fbc05141e167b758f"
+              },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-85afed1fb6d6412fbc05141e167b758f"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-16",
           "gloss": "The Ministry of Innovation and Digital Transformation is the legal successor of the Ministry of Innovation and Growth and of the Ministry of Electronic Governance, except as set out in §§ 12 to 20."
+        },
+        {
+          "text": "Имуществото, активите, пасивите, архивът, както и другите права и задължения на Министерството на иновациите и растежа и на Министерството на електронното управление се поемат от Министерството на иновациите и дигиталната трансформация.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-85afed1fb6d6412fbc05141e167b758f"
+              },
+              "note"
+            ]
+          ],
+          "gloss": "The property, assets, liabilities, archive and the other rights and obligations of the Ministry of Innovation and Growth and of the Ministry of Electronic Governance are taken over by the Ministry of Innovation and Digital Transformation.",
+          "accessed": "2026-12-31"
         }
       ]
     },
@@ -300143,6 +300876,14 @@
                 "id": "bodies-5652762781d84b7daed248d81ea3d486"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-30",
@@ -300239,6 +300980,14 @@
                 "id": "bodies-5652762781d84b7daed248d81ea3d486"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-30"
@@ -304395,6 +305144,50 @@
                 "id": "bodies-8d28539a2e2641b7a00cc09082b987a3"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -304466,6 +305259,50 @@
                 "id": "bodies-8d28539a2e2641b7a00cc09082b987a3"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c1702d68184644498ec1ab44ba0d5e75"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-12-17",
@@ -309858,7 +310695,7 @@
       "id": "lv-law-financial-dora-ai-2025",
       "url": "https://likumi.lv/ta/id/363378",
       "title": "Finanšu tirgus digitālās darbības noturības un mākslīgā intelekta izmantošanas likums",
-      "title_en": "Law on Digital Operational Resilience and Use of Artificial Intelligence in the Financial Market",
+      "title_en": "Law on the digital operational resilience of the financial market and the use of artificial intelligence",
       "publisher": "Saeima",
       "type": "primary",
       "language": "lv",
@@ -310855,6 +311692,28 @@
                 "id": "bodies-ef1d3ed1666a4826876c62d65a141f84"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c0cab4f05dcf4369a05f632dba62abc6"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c0cab4f05dcf4369a05f632dba62abc6"
+              },
+              "authority_roles"
             ]
           ],
           "accessed": "2026-12-16",
@@ -316894,6 +317753,571 @@
         "retrieved": "2026-12-30T17:51:15Z",
         "sha256": "fd57c9da1dce4e69de952e53d712538660831ad6c5381046afd5548daa6bb8be",
         "text_sha256": "82f45fb7ae735cce026851ed9bb591344a3941dbdcc61ea1bb2b9752e9fd2435",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ro-cdep-plx-list-2026",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.lista?anp=2026",
+      "title": "Proiecte de lege înregistrate la Camera Deputaților în anul 2026",
+      "title_en": "Bills registered in the Chamber of Deputies in 2026",
+      "publisher": "Camera Deputaților",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "ro",
+      "origin": "RO",
+      "excerpts": [
+        {
+          "text": "Pl-x 830/28.12.2026 Propunere legislativă privind dezvoltarea sigură a sistemelor de inteligenţă artificială de vârf şi prevenirea riscurilor catastrofale pentru cetăţeanul român la comisii 28.12.2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "Pl-x 830/28.12.2026: legislative proposal on the safe development of frontier artificial intelligence systems and the prevention of catastrophic risks for Romanian citizens; with committees, 28.12.2026",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T08:54:05Z",
+        "sha256": "7966709762315ef076f5a2483fdfc5c7ba1d261474a3e92e00f6b820cc9d5e74",
+        "text_sha256": "d35ec0b27097471bd202c63c2a78d53cc62854c245dd55529007a17bc6e8123f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lt-ia-litai-contract-2026",
+      "url": "https://www.inovacijuagentura.lt/naujiena/vilniaus-universitetas-pradeda-igyvendinti-projekta-litai-pasirasyta-dirbtinio-intelekto-gamyklos-finansavimo-sutartis/",
+      "title": "Vilniaus universitetas pradeda įgyvendinti projektą „LitAI“: pasirašyta dirbtinio intelekto gamyklos finansavimo sutartis",
+      "title_en": "Vilnius University starts the LitAI project: funding contract for the AI factory signed",
+      "publisher": "Inovacijų agentūra",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "lt",
+      "origin": "LT",
+      "published": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "pasirašė dirbtinio intelekto (DI) gamyklos „LitAI“ finansavimo sutartį",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "signed the funding contract for the artificial intelligence (AI) factory LitAI",
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "„LitAI“ taps nacionaliniu dirbtinio intelekto kompetencijų ir technologijų centru",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "LitAI will become the national centre for artificial intelligence competences and technologies",
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Naujoji infrastruktūra bus diegiama „Telecentro“ duomenų centre Vilniuje ir pradės veikti 2028 m.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "The new infrastructure will be installed in the Telecentras data centre in Vilnius and will start operating in 2028.",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T08:54:12Z",
+        "sha256": "ab902859d942d0e9f0213615acd6d63bf8b36e5481a7933b4cc92e3c3639673c",
+        "text_sha256": "ed845f080c860f66aa2d5a276c55ac0383666428f4928a512230eae085daa2be",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lv-government-declaration-2026",
+      "url": "https://www.mk.gov.lv/lv/ministru-kabineta-valdibas-deklaracija",
+      "title": "Valdības deklarācija",
+      "title_en": "Government declaration",
+      "publisher": "Ministru kabinets",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "lv",
+      "origin": "LV",
+      "published": "2026-11-17",
+      "excerpts": [
+        {
+          "text": "Valdība pieņems Nacionālo mākslīgā intelekta stratēģiju.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "The government will adopt the national artificial intelligence strategy.",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T08:54:11Z",
+        "sha256": "7ed33edc45b5f32281043dab2ee93b98ca5a0c74ad94c887512d425cab8e299f",
+        "text_sha256": "9e7dce9b77ea837aa7beabcc81fd191557ff4c1e8e65519a34b7bc47cb3cf0fc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "mt-sl-591-05",
+      "url": "https://legislation.mt/eli/sl/591.5/eng/pdf",
+      "title": "Artificial Intelligence Regulations, S.L. 591.05",
+      "publisher": "legislation.mt",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "MT",
+      "legal_text": true,
+      "excerpts": [
+        {
+          "text": "by virtue of which regulations 4, 5, 6, 8, 9 came into force on 2nd August 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MT"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The Malta Digital Innovation Authority shall be the national authority responsible for the establishment and functioning of a national AI regulatory sandbox",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MT"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T08:54:08Z",
+        "sha256": "08a7faae372772e008cd6b0c3e3b745f38b3bfa89c67432261d535fd398eeb7e",
+        "text_sha256": "354aea948f32025d3d90f77df76d68b82295c5eea2e8076e26d0cdb4a354dee8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ru-law-243fz-text",
+      "url": "http://www.kremlin.ru/acts/bank/53467",
+      "title": "Федеральный закон от 26.07.2026 г. № 243-ФЗ «О поддержке развития технологий искусственного интеллекта в Российской Федерации»",
+      "title_en": "Federal Law No. 243-FZ of 26 July 2026 on supporting the development of artificial intelligence technologies in the Russian Federation",
+      "publisher": "Президент России",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "ru",
+      "origin": "RU",
+      "published": "2026-07-26",
+      "legal_text": true,
+      "excerpts": [
+        {
+          "text": "большая фундаментальная модель искусственного интеллекта прошла подтверждение соответствия законодательству Российской Федерации и традиционным российским духовно-нравственным ценностям в порядке, установленном Правительством Российской Федерации.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RU"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "the large foundation model of artificial intelligence has passed confirmation of compliance with the law of the Russian Federation and with traditional Russian spiritual and moral values under the procedure set by the Government of the Russian Federation.",
+          "accessed": "2026-12-31",
+          "anchors": [
+            {
+              "text": "под суверенной большой фундаментальной моделью искусственного интеллекта понимается",
+              "kind": "definition",
+              "gloss": "a sovereign large foundation model of artificial intelligence means"
+            }
+          ]
+        },
+        {
+          "text": "под национальной большой фундаментальной моделью искусственного интеллекта понимается большая фундаментальная модель искусственного интеллекта, соответствующая следующим требованиям",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RU"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "a national large foundation model of artificial intelligence means a large foundation model of artificial intelligence that meets the following requirements",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T08:54:14Z",
+        "sha256": "759fd19e471f7b370ec04f01f0639222b57e1739660cade55101d60a2ae0a3e6",
+        "text_sha256": "54c474153dbd2e0d8cfbb860ab9d947c6764239fb3f178f650a2adee12a4db21",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ru-decree-116-2026",
+      "url": "http://www.kremlin.ru/acts/bank/52999",
+      "title": "Указ Президента Российской Федерации от 26.02.2026 г. № 116 «О Комиссии при Президенте Российской Федерации по вопросам развития технологий искусственного интеллекта»",
+      "title_en": "Presidential Decree No. 116 of 26 February 2026 on the Presidential Commission on the Development of Artificial Intelligence Technologies",
+      "publisher": "Президент России",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "ru",
+      "origin": "RU",
+      "published": "2026-02-26",
+      "legal_text": true,
+      "excerpts": [
+        {
+          "text": "Образовать Комиссию при Президенте Российской Федерации по вопросам развития технологий искусственного интеллекта.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-997027dfb69c4fdfbd81eb19e6275200"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "To set up the Presidential Commission on the Development of Artificial Intelligence Technologies.",
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "образована в целях координации деятельности федеральных органов государственной власти, Банка России, органов государственной власти субъектов Российской Федерации",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-997027dfb69c4fdfbd81eb19e6275200"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "set up to coordinate the work of the federal state bodies, the Bank of Russia and the state bodies of the constituent entities of the Russian Federation",
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "анализ основных рисков и угроз, возникающих в связи с использованием технологий искусственного интеллекта, а также координация мер по нейтрализации этих рисков и угроз",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-997027dfb69c4fdfbd81eb19e6275200"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "analysis of the main risks and threats arising from the use of artificial intelligence technologies, and coordination of measures to neutralise these risks and threats",
+          "accessed": "2026-12-31",
+          "anchors": [
+            {
+              "text": "Основными задачами Комиссии являются",
+              "kind": "heading",
+              "gloss": "The Commission's main tasks are"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T08:54:17Z",
+        "sha256": "420f944044fa46a8fd2b3d5ab739ddece99ca95ad54e3c23c0f4067219e8dd8f",
+        "text_sha256": "54c474153dbd2e0d8cfbb860ab9d947c6764239fb3f178f650a2adee12a4db21",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ua-moz-ai-health-draft-2026",
+      "url": "https://moz.gov.ua/uk/moz-zaproshuye-do-obgovorennya-proyektu-zakonu-pro-shtuchnij-intelekt-u-sferi-ohoroni-zdorov-ya",
+      "title": "МОЗ запрошує до обговорення проєкту закону про штучний інтелект у сфері охорони здоров’я",
+      "title_en": "The Health Ministry invites comments on the draft law on artificial intelligence in healthcare",
+      "publisher": "Міністерство охорони здоров’я України",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "uk",
+      "origin": "UA",
+      "published": "2026-12-29",
+      "excerpts": [
+        {
+          "text": "Міністерство охорони здоров’я України розробило проєкт Закону України «Про застосування штучного інтелекту у сфері охорони здоров’я» і до 23 січня 2027 року включно приймає пропозиції та зауваження до нього.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "UA"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "gloss": "The Ministry of Health of Ukraine has drafted a Law of Ukraine on the use of artificial intelligence in healthcare and accepts proposals and comments on it until 23 January 2027 inclusive.",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T08:54:18Z",
+        "sha256": "c3deeb2c954b945f0bd2fe84cfb7b31b149c2b69e770c2c952182cda008fd7dc",
+        "text_sha256": "3f982341b853e432d6c702d3f8c58df621a20a9b106f215683006f30be3ccb24",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ua-ai-strategy-plan-draft-2026",
+      "url": "https://storage.thedigital.gov.ua/files/1/a1/9860a60f07f0f6b143772948ee051a19.pdf",
+      "title": "Операційний план заходів з реалізації у 2026-2028 роках Стратегії розвитку штучного інтелекту в Україні на період до 2030 року (проєкт)",
+      "title_en": "Operational plan of measures for 2026 to 2028 to carry out the strategy for developing artificial intelligence in Ukraine to 2030 (draft)",
+      "publisher": "Міністерство цифрової трансформації України",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "uk",
+      "origin": "UA",
+      "excerpts": [
+        {
+          "text": "Розроблення та подання Кабінетові Міністрів України проекту Закону України щодо Єдиного цифрового регулятора з покладенням на нього функцій органу ринкового нагляду у сфері штучного інтелекту червень 2028 р.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "UA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8e04925ba93c52b8b290ff58f07c4c00"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "Drafting and submission to the Cabinet of Ministers of Ukraine of a draft Law of Ukraine on the Single Digital Regulator, giving it the functions of a market surveillance body for artificial intelligence: June 2028",
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "ЗАТВЕРДЖЕНО розпорядженням Кабінету Міністрів України від__________ 2026 р. №_____",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "UA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8e04925ba93c52b8b290ff58f07c4c00"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "APPROVED by order of the Cabinet of Ministers of Ukraine of __________ 2026 No. _____ (date and number left blank)",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T08:54:21Z",
+        "sha256": "247e98efbebaf30473cc104fd06b3982aed2335640169a6a7ade9abb46ba3d95",
+        "text_sha256": "e1eb8f1c129606ce53cb642527e81882db7dfd9c2d599addfa6addd5eae97f39",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "tw-bsmi-work-programme-2026-2",
+      "url": "https://www.bsmi.gov.tw/wSite/public/Data/f1788159366529.pdf",
+      "title": "115 年第 2 期編修國家標準工作計畫",
+      "title_en": "Work programme for national standards in 2026, second stage",
+      "publisher": "Bureau of Standards, Metrology and Inspection",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "zh",
+      "origin": "TW",
+      "excerpts": [
+        {
+          "text": "資訊技術－人工智慧－管理系統 Information technology − Artificial intelligence − Management system 制定 Established",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "gloss": "Information technology, Artificial intelligence, Management system: established",
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "資訊技術－人工智慧－人工智慧概念及 術語 Information technology − Artificial intelligence − Artificial intelligence concepts and terminology 制定 Established 2026.6.9 ISO/IEC 22989:2022 35.020 01.040.35 表",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "gloss": "Information technology, Artificial intelligence, Concepts and terminology: established 9 June 2026; reference standard ISO/IEC 22989:2022; classification 35.020, 01.040.35",
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "資訊技術－人工智慧－提供人工智慧管理系 統之稽核及驗證機構的要求事項 Information technology — Artificial intelligence — Requirements for bodies providing audit and certification of artificial intelligence management systems 徵求意見 Soliciting review ISO/IEC 42006:2025 03.120.20 35.020 草",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "gloss": "Information technology, Artificial intelligence, Requirements for bodies providing audit and certification of artificial intelligence management systems; stage: soliciting review; reference standard ISO/IEC 42006:2025; classification 03.120.20, 35.020",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T08:59:37Z",
+        "sha256": "392bba4c25a9c47f0300dc367bfda73b5a519d95b6725a9511172f7e9e94a399",
+        "text_sha256": "c5160d4718a2808ee9e01b4caa476ee7e5be9e188ad701d5be9bc081bd0865df",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "za-sabs-committees",
+      "url": "https://www.sabs.co.za/standards-technical-committee",
+      "title": "Standards Technical Committee",
+      "publisher": "South African Bureau of Standards",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "ZA",
+      "excerpts": [
+        {
+          "text": "SABS/TC 0001/SC 42 Artificial Intelligence SABS Active",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-26dc9ecac10a4ff8b88392350c986633"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-26dc9ecac10a4ff8b88392350c986633"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "SABS Technical Committees and their members play a vital role in the development of standards.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-26dc9ecac10a4ff8b88392350c986633"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T08:58:39Z",
+        "sha256": "659896ce040023d002587a79b3e2253f3a54b469894840219a3bda81c83b8253",
+        "text_sha256": "3211432f816006d85d5e0753fadb04e7c83185716a6d1bdd72c58aa0bf01e0c3",
         "text_scheme": 1
       }
     }
