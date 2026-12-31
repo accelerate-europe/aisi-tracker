@@ -50968,6 +50968,257 @@
           "functions": [
             "research"
           ]
+        },
+        {
+          "date": "2026-05-07",
+          "type": "report",
+          "title": "Automated alignment is harder than you think",
+          "source_ids": [
+            "gb-listed-2605-06390",
+            "gb-listed-2605-06390-paper"
+          ],
+          "lineage": "automated-alignment-is-harder-than-you-think",
+          "attribution": "own_publication",
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute. The date is that of the first version; the credit dates from the institute's listing.",
+          "qualifies_as": "none",
+          "qualification_note": "Position paper, which sets out an argument, recommendations or open questions.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-05-14"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2026-06-10",
+          "type": "report",
+          "title": "\"Did you lie?\": Evaluating Lie Detectors across Model Scale and Belief-Verified Model Organisms",
+          "source_ids": [
+            "gb-listed-2606-12618",
+            "gb-listed-2606-12618-paper"
+          ],
+          "lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism",
+          "attribution": "own_publication",
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute. The date is that of the first version; the credit dates from the institute's listing.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-06-17"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2026-06-10",
+          "type": "report",
+          "title": "Prefill Awareness in Large Language Models",
+          "source_ids": [
+            "gb-listed-2606-12747",
+            "gb-listed-2606-12747-paper"
+          ],
+          "lineage": "prefill-awareness-in-large-language-models",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Constellation",
+            "University of Wisconsin-Madison",
+            "Georgia Institute of Technology"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-06-10"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-06-02",
+          "type": "report",
+          "title": "Consistency Training Can Entrench Misalignment",
+          "source_ids": [
+            "gb-listed-2606-03810",
+            "gb-listed-2606-03810-paper"
+          ],
+          "lineage": "consistency-training-can-entrench-misalignment",
+          "attribution": "own_publication",
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-06-02"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2026-07-08",
+          "type": "report",
+          "title": "Multi-Agent AI Control: Distributed Attacks Hamper Per-Instance Monitors",
+          "source_ids": [
+            "gb-listed-2607-07368",
+            "gb-listed-2607-07368-paper"
+          ],
+          "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "MATS Research"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside MATS Research.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-07-08"
+          },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2026-08-05",
+          "type": "report",
+          "title": "Item Response Theory for AI Safety",
+          "source_ids": [
+            "gb-listed-2608-05086",
+            "gb-listed-2608-05086-paper"
+          ],
+          "lineage": "item-response-theory-for-ai-safety",
+          "attribution": "own_publication",
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute. Other authors are given as independent.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-08-05"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "date": "2025-02-20",
+          "type": "report",
+          "title": "Fundamental limitations in defending LLM finetuning APIs",
+          "source_ids": [
+            "gb-listed-2502-14828",
+            "gb-listed-2502-14828-paper"
+          ],
+          "lineage": "fundamental-limitations-in-defending-llm-finetuning-apis",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "University of Oxford"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside University of Oxford.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical paper with methods and results, listed by the institute among its own publications.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-02-20"
+          },
+          "topics": [
+            "safeguards"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2025-07-15",
+          "type": "report",
+          "title": "Chain of thought monitorability: A new and fragile opportunity for AI safety",
+          "source_ids": [
+            "gb-listed-2507-11473",
+            "gb-listed-2507-11473-paper"
+          ],
+          "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Apollo Research",
+            "METR",
+            "University of Montreal",
+            "Mila",
+            "Anthropic",
+            "OpenAI",
+            "Google DeepMind",
+            "Truthful AI",
+            "UC Berkeley",
+            "Redwood Research",
+            "Center for AI Safety",
+            "AI Futures Project",
+            "Amazon",
+            "Scale AI",
+            "Meta",
+            "Magic"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations. The paper says that it gives the views of its authors, not necessarily those of their organisations.",
+          "qualifies_as": "none",
+          "qualification_note": "Position paper, which sets out an argument, recommendations or open questions.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-07-15"
+          },
+          "topics": [
+            "loss_of_control",
+            "safeguards"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2026-05-30",
+          "type": "report",
+          "title": "AI alignment is a human problem",
+          "source_ids": [
+            "gb-listed-alignment-human-problem",
+            "gb-listed-alignment-human-problem-paper"
+          ],
+          "lineage": "ai-alignment-is-a-human-problem",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "Harvard University",
+            "University of Oxford"
+          ],
+          "attribution_note": "The institute lists the paper among its own publications, and the title page names the institute beside the other organisations.",
+          "qualifies_as": "none",
+          "qualification_note": "Position paper, which sets out an argument, recommendations or open questions.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-05-30"
+          },
+          "topics": [
+            "loss_of_control"
+          ],
+          "functions": [
+            "research"
+          ]
         }
       ],
       "head": {
@@ -287225,6 +287476,1861 @@
         "retrieved": "2026-12-31T09:08:48Z",
         "sha256": "9aa72524f7e01374c9af7f424b53a39d39ed78565456ddb61fefe32878b80ff7",
         "text_sha256": "73242ca32f27c885299a67a81bbeda7ae228862889849b08f440acc086c0c92b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2605-06390",
+      "url": "https://www.aisi.gov.uk/research/automated-alignment-is-harder-than-you-think",
+      "title": "Automated alignment is harder than you think",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-05-14",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Automated alignment is harder than you think",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "automated-alignment-is-harder-than-you-think"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "automated-alignment-is-harder-than-you-think"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "May 14, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "automated-alignment-is-harder-than-you-think"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "automated-alignment-is-harder-than-you-think"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Generalisation and scalable oversight are the leading candidates for achieving this but both face novel challenges in the context of automated alignment.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "automated-alignment-is-harder-than-you-think"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "automated-alignment-is-harder-than-you-think"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We argue that, even when research agents are not scheming to deliberately sabotage alignment work",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "automated-alignment-is-harder-than-you-think"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "automated-alignment-is-harder-than-you-think",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:50Z",
+        "sha256": "04b8f5ab89231085179bd5e77534346dd5ec0cf847d11de936725fa67f335551",
+        "text_sha256": "035637cb335c166af1071c0211ea33694b84c44f5c881237927a5d19356be966",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2605-06390-paper",
+      "url": "https://arxiv.org/pdf/2605.06390v1",
+      "title": "Automated alignment is harder than you think",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-05-07",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Geoffrey Irving AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "automated-alignment-is-harder-than-you-think"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "automated-alignment-is-harder-than-you-think"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "7 May 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "automated-alignment-is-harder-than-you-think"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "automated-alignment-is-harder-than-you-think",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:50Z",
+        "sha256": "65700ac6cebf696920bb75fe1910ba967ac072fff806ef084d5e861a49fe0411",
+        "text_sha256": "cb0fcfeff35071bccddfe70de92d6f7607ab4229d55d4baf684291ef4fa195bc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2606-12618",
+      "url": "https://www.aisi.gov.uk/research/did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organisms",
+      "title": "\"Did you lie?\": Evaluating Lie Detectors across Model Scale and Belief-Verified Model Organisms",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-06-17",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "\"Did you lie?\": Evaluating Lie Detectors across Model Scale and Belief-Verified Model Organisms",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Jun 17, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We release our datasets, model organisms, and trained detectors.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:52Z",
+        "sha256": "6e6fb40afd313ebd69585d10c4e13eaca56225f2269a343e802c431bae076987",
+        "text_sha256": "6e26406738fa98ad3fbcf8f1bec3557a44a44c1f19136d004d01b38ceae7bfae",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2606-12618-paper",
+      "url": "https://arxiv.org/pdf/2606.12618v1",
+      "title": "\"Did you lie?\": Evaluating Lie Detectors across Model Scale and Belief-Verified Model Organisms",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-06-10",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "AI Security Institute AI Security Institute AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "10 Jun 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "did-you-lie-evaluating-lie-detectors-across-model-scale-and-belief-verified-model-organism",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:52Z",
+        "sha256": "111b33d98b09e7ba070d281d5eeebe541d57a3b9023f0ec16d8688adc009187f",
+        "text_sha256": "da42e140b9643c5bb8588233fc08b9c8c7f93a4f2219e5d56be3bf9525704480",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2606-12747",
+      "url": "https://www.aisi.gov.uk/research/prefill-awareness-in-large-language-models",
+      "title": "Prefill Awareness in Large Language Models",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-06-10",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Prefill Awareness in Large Language Models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "prefill-awareness-in-large-language-models"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "prefill-awareness-in-large-language-models"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Jun 10, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "prefill-awareness-in-large-language-models"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "prefill-awareness-in-large-language-models"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "prefill-awareness-in-large-language-models"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We investigate whether frontier language models can distinguish between tampered and untampered assistant-side context, a capability we call prefill awareness.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "prefill-awareness-in-large-language-models"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "prefill-awareness-in-large-language-models"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "prefill-awareness-in-large-language-models",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:54Z",
+        "sha256": "5aa29376142441df20418cf180ae26631717b983620fbf2785b279899786734f",
+        "text_sha256": "1966c6163a23c5745c5ea0b7752545476f8a3b1af89f049babfb689cf55d82df",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2606-12747-paper",
+      "url": "https://arxiv.org/pdf/2606.12747v1",
+      "title": "Prefill Awareness in Large Language Models",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-06-10",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "David Demitri Africa∗ UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "prefill-awareness-in-large-language-models"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "prefill-awareness-in-large-language-models"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Constellation Constellation University of Wisconsin-Madison Georgia Institute of Technology",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "prefill-awareness-in-large-language-models"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "10 Jun 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "prefill-awareness-in-large-language-models"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "prefill-awareness-in-large-language-models",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:08:54Z",
+        "sha256": "950d22f8d3dae69d782e08f25d496ac4f2d69de4d0b3ac47f7c7028c8dce5c5f",
+        "text_sha256": "4517d3b1bfe844269e695ebe55f61aa7006e51ef611f53bbd5745ae61cb0d9ef",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2606-03810",
+      "url": "https://www.aisi.gov.uk/research/consistency-training-can-entrench-misalignment",
+      "title": "Consistency Training Can Entrench Misalignment",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-06-02",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Consistency Training Can Entrench Misalignment",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "consistency-training-can-entrench-misalignment"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "consistency-training-can-entrench-misalignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Jun 2, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "consistency-training-can-entrench-misalignment"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "consistency-training-can-entrench-misalignment"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "consistency-training-can-entrench-misalignment"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We test seven consistency training methods on 108 model organisms",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "consistency-training-can-entrench-misalignment"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "consistency-training-can-entrench-misalignment"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "consistency-training-can-entrench-misalignment",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:00Z",
+        "sha256": "50888915df8987d486783176132965febf91f305250775f8ca6f616ac316ab42",
+        "text_sha256": "9e39b377c77519e819b8843c061a6df0b7c79dfd985c91324c7e02a70dc98af1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2606-03810-paper",
+      "url": "https://arxiv.org/pdf/2606.03810v1",
+      "title": "Consistency Training Can Entrench Misalignment",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-06-02",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "1 UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "consistency-training-can-entrench-misalignment"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "consistency-training-can-entrench-misalignment"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "2 Jun 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "consistency-training-can-entrench-misalignment"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "consistency-training-can-entrench-misalignment",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:00Z",
+        "sha256": "c3637fd327819be8db004570e83e64cf67ef46c03d9e4e6e93ef691b09faa515",
+        "text_sha256": "4de1e1c940a603fdfd29003dc27cadbbb4df0af7bfdf3ca646b2bc8fbcf1cb2f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2607-07368",
+      "url": "https://www.aisi.gov.uk/research/multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors",
+      "title": "Multi-Agent AI Control: Distributed Attacks Hamper Per-Instance Monitors",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-07-08",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Multi-Agent AI Control: Distributed Attacks Hamper Per-Instance Monitors",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Jul 8, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We develop FakeLab: a synthetic AI-lab codebase",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We evaluate single agent monitoring against distributed attacks",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:04Z",
+        "sha256": "34ca3b649a75aea25c70cc439d2bf7aed9087a0f9adade0746c26b4a59a05527",
+        "text_sha256": "210bf990f3d63ebd8e812d6d93f6f420cc5c76b9fc7a0053f8d1401452045d95",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2607-07368-paper",
+      "url": "https://arxiv.org/pdf/2607.07368v1",
+      "title": "Multi-Agent AI Control: Distributed Attacks Hamper Per-Instance Monitors",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-07-08",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "UK AI Security Institute MATS Research",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "8 Jul 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:04Z",
+        "sha256": "d72cae4337e824e4af9eb84759775f6c5dc704f157a0d302df1b44538eb159cd",
+        "text_sha256": "81f5dafc30caa0df56b3621d1eb583665bbc8c6710760882bdbe90947d0ff41f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2608-05086",
+      "url": "https://www.aisi.gov.uk/research/item-response-theory-for-ai-safety",
+      "title": "Item Response Theory for AI Safety",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-08-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Item Response Theory for AI Safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "item-response-theory-for-ai-safety"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "item-response-theory-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Aug 5, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "item-response-theory-for-ai-safety"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "item-response-theory-for-ai-safety"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "item-response-theory-for-ai-safety"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We fit IRT models to eight safety benchmarks across 192 language models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "item-response-theory-for-ai-safety"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "item-response-theory-for-ai-safety"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "item-response-theory-for-ai-safety",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:17Z",
+        "sha256": "eb2fe5f99c47097f8de7152492a7eb3cf4ff2d56a768606d6d3c6afe4b0368c3",
+        "text_sha256": "66208b521840ed3bdc11a0b58d9d07a91392033943c773a63c9622b157564206",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2608-05086-paper",
+      "url": "https://arxiv.org/pdf/2608.05086v1",
+      "title": "Item Response Theory for AI Safety",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-08-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "item-response-theory-for-ai-safety"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "item-response-theory-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Independent",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "item-response-theory-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "5 Aug 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "item-response-theory-for-ai-safety"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "item-response-theory-for-ai-safety",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:17Z",
+        "sha256": "163d67ff918b5b91607cb98b6f41f69e39d4d5342e60610c1e8727b6fea1ad3a",
+        "text_sha256": "612de09d3445606ca1e2e2fc2029c6e3ebcfad4c5356ab957a03c84c56d5836a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2502-14828",
+      "url": "https://www.aisi.gov.uk/research/fundamental-limitations-in-defending-llm-finetuning-apis-2",
+      "title": "Fundamental limitations in defending LLM finetuning APIs",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-02-20",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Fundamental limitations in defending LLM finetuning APIs",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fundamental-limitations-in-defending-llm-finetuning-apis"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fundamental-limitations-in-defending-llm-finetuning-apis"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Feb 20, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fundamental-limitations-in-defending-llm-finetuning-apis"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fundamental-limitations-in-defending-llm-finetuning-apis"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fundamental-limitations-in-defending-llm-finetuning-apis"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "are fundamentally limited in their ability to prevent fine-tuning attacks",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fundamental-limitations-in-defending-llm-finetuning-apis"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fundamental-limitations-in-defending-llm-finetuning-apis"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "fundamental-limitations-in-defending-llm-finetuning-apis",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:19Z",
+        "sha256": "2847a7c17bcc5075d21601bfddcefbb3d8fc8315d13e6d74cc2a91af1ccc8531",
+        "text_sha256": "9b50f3d7f4daa9912fa6eec3d084e91f0724ee5eaf607766d7e7f50b4f5f624c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2502-14828-paper",
+      "url": "https://arxiv.org/pdf/2502.14828v1",
+      "title": "Fundamental limitations in defending LLM finetuning APIs",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-02-20",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "UK AI Security Institute 2 University of Oxford",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fundamental-limitations-in-defending-llm-finetuning-apis"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fundamental-limitations-in-defending-llm-finetuning-apis"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "20 Feb 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "fundamental-limitations-in-defending-llm-finetuning-apis"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "fundamental-limitations-in-defending-llm-finetuning-apis",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:19Z",
+        "sha256": "e1530b3004320330ab66fceef5f9e3a202297ff0a50e41ac1a4994294f02ab4b",
+        "text_sha256": "3b74607bc0d13031e4649c08f034d4a3d34c041b3e526b8be2e7b0a08d694ec6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2507-11473",
+      "url": "https://www.aisi.gov.uk/research/chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety",
+      "title": "Chain of thought monitorability: A new and fragile opportunity for AI safety",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-07-15",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Chain of thought monitorability: A new and fragile opportunity for AI safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Jul 15, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "it shows promise and we recommend further research into CoT monitorability and investment in CoT monitoring alongside existing safety methods",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:22Z",
+        "sha256": "c2ed531affb3e6714fabb84995b9c97b8c80044aee3f95ef234e88503321b91b",
+        "text_sha256": "05b3852b7a2ef15464f128ce91c87510202461f6a7635bf8bc60aa7838f49ae9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-2507-11473-paper",
+      "url": "https://arxiv.org/pdf/2507.11473v1",
+      "title": "Chain of thought monitorability: A new and fragile opportunity for AI safety",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2025-07-15",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Tomek Korbak∗ UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Apollo Research Elizabeth Barnes METR Yoshua Bengio University of Montreal & Mila Joe Benton Anthropic",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "The paper represents the views of the individual authors and not necessarily of their affiliated institutions.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Owain Evans Truthful AI & UC Berkeley David Farhi OpenAI Ryan Greenblatt Redwood Research Dan Hendrycks Center for AI Safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Erik Jenner Google DeepMind Daniel Kokotajlo AI Futures Project",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "David Luan Amazon",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Julian Michael Scale AI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Joshua Saxe Meta",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Eric Steinberger Magic",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "15 Jul 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "chain-of-thought-monitorability-a-new-and-fragile-opportunity-for-ai-safety",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:22Z",
+        "sha256": "f1460536dd2fc2a4455ca94f04eabcd199da3d4d71cedf4d1355234809e1c2d9",
+        "text_sha256": "d455c8b35ace61263adbfad7e8d8be6e100e95d2bd0277149e647412e54f9773",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-alignment-human-problem",
+      "url": "https://www.aisi.gov.uk/research/ai-alignment-is-a-human-problem",
+      "title": "AI alignment is a human problem",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-05-30",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "AI alignment is a human problem",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-alignment-is-a-human-problem"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-alignment-is-a-human-problem"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "May 30, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-alignment-is-a-human-problem"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-alignment-is-a-human-problem"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We argue that AI alignment is, largely, a human problem",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-alignment-is-a-human-problem"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-alignment-is-a-human-problem"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "ai-alignment-is-a-human-problem",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:23Z",
+        "sha256": "989dab0e9d1fc6c3cf200b5b90f8557e5f15a1c04ae646d7583e193f02d2e85e",
+        "text_sha256": "573dba9c2bf2321131160fbb4e3d712055a62e1d0cd3806c35aa80b9d9b73714",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-alignment-human-problem-paper",
+      "url": "https://osf.io/download/zqngj_v1/",
+      "title": "AI alignment is a human problem",
+      "publisher": "PsyArXiv",
+      "type": "primary",
+      "published": "2026-05-30",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "UK AI Security Institute, London, United Kingdom",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-alignment-is-a-human-problem"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-alignment-is-a-human-problem"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Department of Psychology, Harvard University",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-alignment-is-a-human-problem"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Department of Experimental Psychology, University of Oxford",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-alignment-is-a-human-problem"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "ai-alignment-is-a-human-problem",
+      "snapshot": {
+        "retrieved": "2026-12-31T09:09:23Z",
+        "sha256": "976aed17c3b1be1056356fd663f6e22b6b9669cc8b7dddee8167d10198ca2346",
+        "text_sha256": "4f768dcc277f0ceb08e6b32ac07f968e5955a38d2422f89c59b08b0d47ea3d9a",
         "text_scheme": 1
       }
     }
