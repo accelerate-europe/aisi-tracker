@@ -56256,6 +56256,59 @@
           "functions": [
             "model_testing"
           ]
+        },
+        {
+          "date": "2025-07-24",
+          "type": "report",
+          "title": "Navigating the uncharted: Building societal resilience to frontier AI",
+          "source_ids": [
+            "gb-blog-navigating-the-uncharted"
+          ],
+          "lineage": "navigating-the-uncharted",
+          "attribution": "own_publication",
+          "attribution_note": "The institute published the post on its own blog; it sets out the approach of its Societal Resilience team.",
+          "qualifies_as": "none",
+          "qualification_note": "Research priorities and planned work, rather than reported evaluations or a technical research result.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-07-24"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2025-03-24",
+          "type": "report",
+          "title": "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
+          "source_ids": [
+            "gb-listed-nist-ai-100-2",
+            "catalogue-gb-69"
+          ],
+          "lineage": "nist-ai-100-2e2025",
+          "attribution": "named_contributor",
+          "co_authors": [
+            "National Institute of Standards and Technology (NIST)",
+            "Northeastern University",
+            "Cisco",
+            "US AI Safety Institute"
+          ],
+          "attribution_note": "NIST published the report as NIST AI 100-2 E2025; it names one author from the institute, and the institute lists the report among its own research on 24 March 2025.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Technical report that sets out a taxonomy of attacks on AI systems and of defences against them.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2025-03-24"
+          },
+          "topics": [
+            "privacy_security"
+          ],
+          "functions": [
+            "research"
+          ]
         }
       ],
       "head": {
@@ -65371,6 +65424,53 @@
           ],
           "functions": [
             "model_testing"
+          ]
+        },
+        {
+          "date": "2025-03-14",
+          "type": "digest",
+          "title": "AI政策動向マンスリー情報",
+          "source_ids": [
+            "jp-aisi-policy-digest-2025-03",
+            "r3-jp-activity-index"
+          ],
+          "lineage": "monthly-ai-policy-digest",
+          "attribution": "own_publication",
+          "attribution_note": "The institute publishes the digest on its own site, with its own activities as the first section; the issues count once, as a series dated by the first.",
+          "qualifies_as": "none",
+          "qualification_note": "A monthly digest of AI policy news; it reports no evaluation or test result of its own.",
+          "credit": {
+            "institute_id": "jp-aisi",
+            "date": "2025-03-14"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [],
+          "functions_note": "Not function evidence: it reports news of AI policy, not what AI can do or what risks emerge, and gives no advice of its own."
+        },
+        {
+          "date": "2026-06-05",
+          "type": "digest",
+          "title": "AI情報通",
+          "source_ids": [
+            "jp-aisi-news-digest-2026-06-05",
+            "r3-jp-activity-index"
+          ],
+          "lineage": "ai-news-digest",
+          "attribution": "own_publication",
+          "attribution_note": "The institute publishes the digest on its own site, in issues since 5 June 2026; the issues count once, as a series dated by the first.",
+          "qualifies_as": "none",
+          "qualification_note": "A digest of AI safety news; it reports no evaluation or test result of its own.",
+          "credit": {
+            "institute_id": "jp-aisi",
+            "date": "2026-06-05"
+          },
+          "topics": [
+            "none"
+          ],
+          "functions": [
+            "risk_monitoring"
           ]
         }
       ],
@@ -118808,7 +118908,142 @@
         "text_sha256": "f78408f3bb661dbbe6f7c4c7b4aa655934bd0dc7fa369d0ecb37b85ce7385eb5",
         "text_scheme": 1
       },
-      "archive_url": "https://archive.ph/20260918031638/https://csrc.nist.gov/pubs/ai/100/2/e2025/final"
+      "archive_url": "https://archive.ph/20260918031638/https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+      "output_role": "document",
+      "output_lineage": "nist-ai-100-2e2025",
+      "excerpts": [
+        {
+          "text": "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "NIST AI 100-2 E2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "(NIST)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "co_authors"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "(U.K. AI Security Institute)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "(Northeastern University)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "co_authors"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "(Cisco)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "co_authors"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "(U.S. AI Safety Institute)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "co_authors"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ]
     },
     {
       "id": "catalogue-gb-70",
@@ -151394,6 +151629,107 @@
           ],
           "accessed": "2026-10-24",
           "gloss": "Release of the AI Incident Response Approach Book, 9 January 2026"
+        },
+        {
+          "text": "AI政策動向マンスリー情報 -2025年3月14日",
+          "gloss": "Monthly information on AI policy trends, 14 March 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-policy-digest"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-policy-digest"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "AI情報通：6月5日15時の情報 -2026年6月5日",
+          "gloss": "AI information digest: as of 15:00 on 5 June, 5 June 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-news-digest"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-news-digest"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-news-digest"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "AI情報通：6月11日15時の情報 -2026年6月11日",
+          "gloss": "AI information digest: as of 15:00 on 11 June, 11 June 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-news-digest"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-news-digest"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "origin": "JP",
@@ -327105,6 +327441,428 @@
         "retrieved": "2026-12-31T10:07:03Z",
         "sha256": "c5194f9ee7c166c822c40a66d37bcc17823c3008cb10d93ecb673088dd728803",
         "text_sha256": "1282ffd71d8329812cceebe8a1d4c15aa059ac7426327857cd739f1413f69d17",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-blog-navigating-the-uncharted",
+      "url": "https://www.aisi.gov.uk/blog/navigating-the-uncharted-building-societal-resilience-to-frontier-ai",
+      "title": "Navigating the uncharted: Building societal resilience to frontier AI",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-07-24",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Navigating the uncharted: Building societal resilience to frontier AI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "navigating-the-uncharted"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Jul 24, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "navigating-the-uncharted"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "navigating-the-uncharted"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "AISI's Societal Resilience Team has been set up in response to this challenge.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "navigating-the-uncharted"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "navigating-the-uncharted"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "four priority research areas",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "navigating-the-uncharted"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "navigating-the-uncharted"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Through our team’s research and grant-making, we’re taking four concrete steps to address societal risks caused by frontier AI deployment",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "navigating-the-uncharted"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "navigating-the-uncharted"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "navigating-the-uncharted",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:05:42Z",
+        "sha256": "fbb54f6f5f42499f6481ed012a276580e31674405a42291ad6f2025fb8c1623f",
+        "text_sha256": "621be1066c1d2f5da122bb196f251c1028fb24d9dfe5e80d96e2be985b4f2e17",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-listed-nist-ai-100-2",
+      "url": "https://www.aisi.gov.uk/research/adversarial-machine-learning-a-taxonomy-and-terminology-of-attacks-and-mitigations",
+      "title": "Adversarial machine learning: A taxonomy and terminology of attacks and mitigations",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-03-24",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Adversarial machine learning: A taxonomy and terminology of attacks and mitigations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Mar 24, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "This report also identifies current challenges in the lifecycle of AI systems and describes corresponding methods for mitigating and managing the consequences of those attacks.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "nist-ai-100-2e2025"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "nist-ai-100-2e2025",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:05:43Z",
+        "sha256": "7b6a422e8303f874c2ab99415aed9671be78a189aa7c320677c47ae7c8a0f688",
+        "text_sha256": "fbd5dbe3414c618d41b3a1b46c9c9876d408ff604752db200f3bf8b4226fad0b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-aisi-policy-digest-2025-03",
+      "url": "https://aisi.go.jp/activity/activity_information/250314/",
+      "title": "AI政策動向マンスリー情報",
+      "publisher": "Japan AI Safety Institute",
+      "type": "primary",
+      "published": "2025-03-14",
+      "title_en": "Monthly information on AI policy trends",
+      "accessed": "2026-12-31",
+      "language": "ja",
+      "origin": "JP",
+      "excerpts": [
+        {
+          "text": "AI政策動向マンスリー情報",
+          "gloss": "Monthly information on AI policy trends",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-policy-digest"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "AIセーフティに関する内容を中心に、国内外の主なAI政策動向をお届けします。",
+          "gloss": "We bring you the main AI policy trends in Japan and abroad, with a focus on AI safety.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-policy-digest"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "日本AISIの活動（1月25日～3月4日）",
+          "gloss": "Activities of Japan AISI (25 January to 4 March)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-policy-digest"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monthly-ai-policy-digest"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "monthly-ai-policy-digest",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:05:42Z",
+        "sha256": "e583890915c218979054e946133d0b5050cb0d2624c9447cec60053afb84cfeb",
+        "text_sha256": "6d84c06cdddb295476723928af83c99ed8a920d696bd0fbb19ab0c93e6998315",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-aisi-news-digest-2026-06-05",
+      "url": "https://aisi.go.jp/activity/activity_information/260605/",
+      "title": "AI情報通：6月5日15時の情報",
+      "publisher": "Japan AI Safety Institute",
+      "type": "primary",
+      "published": "2026-06-05",
+      "title_en": "AI information digest: as of 15:00 on 5 June",
+      "accessed": "2026-12-31",
+      "language": "ja",
+      "origin": "JP",
+      "excerpts": [
+        {
+          "text": "AI情報通：6月5日15時の情報",
+          "gloss": "AI information digest: as of 15:00 on 5 June",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-news-digest"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "AIが攻撃者の脅威水準を押し上げていることを示した。",
+          "gloss": "It showed that AI is raising the level of threat from attackers.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-news-digest"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "本ページは、AIセーフティに関する情報提供を目的として作成しています。",
+          "gloss": "This page is produced to provide information on AI safety.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-news-digest"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-news-digest"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "output_role": "document",
+      "output_lineage": "ai-news-digest",
+      "snapshot": {
+        "retrieved": "2026-12-31T11:05:43Z",
+        "sha256": "c6bb11f24d5952b231ccbfd6fef9c435192029358769ad08690385f770064d40",
+        "text_sha256": "5ae79a2fb908bcc487413fa962011fcd50b8380381376fb49abcf5264d3f4e2e",
         "text_scheme": 1
       }
     }
