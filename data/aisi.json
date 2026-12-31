@@ -56485,6 +56485,26 @@
             ]
           },
           {
+            "id": "gb-access-o3-o4-mini",
+            "model": "o3 and o4-mini",
+            "developer": "OpenAI",
+            "date": "2025-04-16",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "GPT-4o (Aug 2024)",
+            "epoch_model_date": "2024-08-06",
+            "epoch_notable_model": "o1",
+            "epoch_notable_date": "2024-12-05",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "openai-card-o3",
+              "openai-o3-o4-mini-announcement",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ],
+            "named_as": "U.K. AI Security Institute"
+          },
+          {
             "id": "gb-access-claude-opus-4",
             "model": "Claude Opus 4",
             "developer": "Anthropic",
@@ -56498,6 +56518,25 @@
             "epoch_source_id": "epoch-notable-models",
             "source_ids": [
               "anthropic-card-claude-4",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ]
+          },
+          {
+            "id": "gb-access-chatgpt-agent",
+            "model": "ChatGPT agent",
+            "developer": "OpenAI",
+            "date": "2025-07-17",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "GPT-4o (Mar 2025)",
+            "epoch_model_date": "2025-03-27",
+            "epoch_notable_model": "GPT-4o (Mar 2025)",
+            "epoch_notable_date": "2025-03-27",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "openai-card-chatgpt-agent",
+              "openai-chatgpt-agent-announcement",
               "epoch-notable-models",
               "epoch-frontier-models"
             ]
@@ -56570,6 +56609,25 @@
             "epoch_source_id": "epoch-notable-models",
             "source_ids": [
               "openai-card-gpt-5-3-codex",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ]
+          },
+          {
+            "id": "gb-access-claude-opus-4-6",
+            "model": "Claude Opus 4.6",
+            "developer": "Anthropic",
+            "date": "2026-02-05",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "Claude 3.5 Sonnet",
+            "epoch_model_date": "2024-06-20",
+            "epoch_notable_model": "Claude Opus 4.5",
+            "epoch_notable_date": "2025-11-24",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "anthropic-card-claude-opus-4-6",
+              "anthropic-claude-opus-4-6-announcement",
               "epoch-notable-models",
               "epoch-frontier-models"
             ]
@@ -56666,6 +56724,25 @@
             ]
           },
           {
+            "id": "gb-access-gpt-5-6-sol",
+            "model": "GPT-5.6 Sol",
+            "developer": "OpenAI",
+            "date": "2026-07-09",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "GPT-4o (Mar 2025)",
+            "epoch_model_date": "2025-03-27",
+            "epoch_notable_model": "GPT-5.5",
+            "epoch_notable_date": "2026-04-23",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "openai-card-gpt-5-6",
+              "openai-gpt-5-6-announcement",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ]
+          },
+          {
             "id": "gb-access-claude-opus-5",
             "model": "Claude Opus 5",
             "developer": "Anthropic",
@@ -56757,6 +56834,44 @@
               "epoch-notable-models",
               "epoch-frontier-models"
             ]
+          },
+          {
+            "id": "gb-access-claude-opus-5-6",
+            "model": "Claude Opus 5.6",
+            "developer": "Anthropic",
+            "date": "2026-12-21",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "Claude 3.5 Sonnet",
+            "epoch_model_date": "2024-06-20",
+            "epoch_notable_model": "Claude Sonnet 5.5",
+            "epoch_notable_date": "2026-09-28",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "anthropic-card-claude-opus-sonnet-5-6",
+              "anthropic-claude-opus-5-6-announcement",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ]
+          },
+          {
+            "id": "gb-access-gpt-ada",
+            "model": "GPT-Ada",
+            "developer": "OpenAI",
+            "date": "2026-12-21",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "GPT-6 Astra",
+            "epoch_model_date": "2026-09-03",
+            "epoch_notable_model": "GPT-6 Astra",
+            "epoch_notable_date": "2026-09-03",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "openai-card-gpt-ada",
+              "epoch-all-models",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ]
           }
         ],
         "developer_agreements": [
@@ -56797,7 +56912,7 @@
             "named_as": "Taskforce"
           }
         ],
-        "notes": "Event dates are the model's public release date in Epoch AI's data unless the source dates the access itself; for every event except Gemini 4 Argon the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. Not counted: Kimi K3 (Moonshot, July 2026), as the access route is not stated; the Llama 3.1-405B network pilot (October to November 2024), as its weights are public. The developer agreements are the commitments of Anthropic, Google DeepMind and OpenAI to give the institute's predecessor 'deep model access', announced in 2023. The institute says it has independently evaluated more than 55 models before release, working with industry; the post names no models, so they are not counted as access events. Claude Mythos Preview is dated 7 April 2026, the date Epoch AI gives; Anthropic did not plan to make it generally available. Gemini 4 Argon is dated 13 October 2026, Epoch AI's release date; Google announced it on 30 September 2026, when it was rolling out to a set of trusted cyber defenders through Google's Fairwind Program, with an initial cohort of cyber defenders and trusted testers, and release to developers, enterprises and consumers, starting with paid API customers and Google AI Ultra subscribers, was to follow. The sources do not date the institute's access. A written answer of 2 November 2026 says all the institute's current collaboration agreements are with developers based in the UK and the US; one of 6 November says its evaluations are governed by agreements with the developers and their results are not typically published. A House of Commons committee report of 18 November 2026 says the institute has no guaranteed statutory right of access to models and that access before release is voluntary; it recommends a statutory AI regulator separate from the institute. The institute's Director wrote to a House of Commons committee on 15 September 2026 that Anthropic had made clear, when it released Mythos 5.1, that no organisation outside the US had access to the model. Anthropic's letter of 22 October 2026 to a House of Commons committee says that, while the US government considered a new framework for pre-deployment testing and access, it could not give the institute access to Mythos 5.1 without safeguards before deployment and offered access with safeguards; it says it has since been able to give the institute access without safeguards to its latest models before deployment. Anthropic's witness told the committee on 13 October 2026 that the institute decided not to use the restricted access and has access to the model now. GPT-6.2 Astra is dated 10 November 2026, the first day of the institute's evaluation of a pre-deployment version from 10 to 13 November that its Zero Energy report describes; OpenAI released the model on 17 November 2026. Claude Mythos 5.2 is dated 9 November 2026, the date of Anthropic's announcement, as Epoch AI's data did not yet list it.",
+        "notes": "Event dates are the model's public release date in Epoch AI's data, or in the developer's own publication where the recorded data does not give it, unless the source dates the access itself; for every event except Gemini 4 Argon the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. Not counted: GPT-5.2 (OpenAI, December 2025), as OpenAI's card for GPT-5.3-Codex speaks of 'early access for recent codex models and gpt-5.2-thinking' without saying outright who had it; Kimi K3 (Moonshot, July 2026), as the access route is not stated; the Llama 3.1-405B network pilot (October to November 2024), as its weights are public. The developer agreements are the commitments of Anthropic, Google DeepMind and OpenAI to give the institute's predecessor 'deep model access', announced in 2023. The institute says it has independently evaluated more than 55 models before release, working with industry; the post names no models, so they are not counted as access events. Claude Mythos Preview is dated 7 April 2026, the date Epoch AI gives; Anthropic did not plan to make it generally available. Gemini 4 Argon is dated 13 October 2026, Epoch AI's release date; Google announced it on 30 September 2026, when it was rolling out to a set of trusted cyber defenders through Google's Fairwind Program, with an initial cohort of cyber defenders and trusted testers, and release to developers, enterprises and consumers, starting with paid API customers and Google AI Ultra subscribers, was to follow. The sources do not date the institute's access. A written answer of 2 November 2026 says all the institute's current collaboration agreements are with developers based in the UK and the US; one of 6 November says its evaluations are governed by agreements with the developers and their results are not typically published. A House of Commons committee report of 18 November 2026 says the institute has no guaranteed statutory right of access to models and that access before release is voluntary; it recommends a statutory AI regulator separate from the institute. The institute's Director wrote to a House of Commons committee on 15 September 2026 that Anthropic had made clear, when it released Mythos 5.1, that no organisation outside the US had access to the model. Anthropic's letter of 22 October 2026 to a House of Commons committee says that, while the US government considered a new framework for pre-deployment testing and access, it could not give the institute access to Mythos 5.1 without safeguards before deployment and offered access with safeguards; it says it has since been able to give the institute access without safeguards to its latest models before deployment. Anthropic's witness told the committee on 13 October 2026 that the institute decided not to use the restricted access and has access to the model now. GPT-Ada is dated 21 December 2026, the date Epoch AI gives; OpenAI offers it in a limited, invitation-only preview to selected enterprises. GPT-6.2 Astra is dated 10 November 2026, the first day of the institute's evaluation of a pre-deployment version from 10 to 13 November that its Zero Energy report describes; OpenAI released the model on 17 November 2026. Claude Mythos 5.2 is dated 9 November 2026, the date of Anthropic's announcement, as Epoch AI's data did not yet list it.",
         "source_ids": [
           "depth-us-kimi",
           "sg-pilot-2024",
@@ -56818,7 +56933,9 @@
           "gb-zero-energy-report-2026",
           "openai-card-gpt-6-2-astra",
           "anthropic-card-claude-fable-mythos-5-2",
-          "anthropic-fable-mythos-5-2-announcement"
+          "anthropic-fable-mythos-5-2-announcement",
+          "openai-card-gpt-ada",
+          "openai-card-gpt-5-3-codex"
         ],
         "searches": [
           {
@@ -56896,6 +57013,19 @@
             "language": "en",
             "sources_read": [
               "web search result list incl. mlex.com/mlex/articles/2537666 (headline only), ppc.land, politicshome.com, steptoe.com"
+            ]
+          },
+          {
+            "date": "2026-12-31",
+            "language": "en",
+            "query": "Every system card, model card and safety report listed by OpenAI, Anthropic, Google DeepMind and SpaceXSI (xAI), and Meta's report on Muse Spark, searched for the institutes' names",
+            "sources_read": [
+              "https://deploymentsafety.openai.com/sitemap.xml",
+              "https://www.anthropic.com/system-cards",
+              "https://deepmind.google/models/model-cards/",
+              "https://deepmind.google/frontier-safety/",
+              "https://spacexsi.com/safety",
+              "https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report"
             ]
           }
         ]
@@ -62643,6 +62773,26 @@
             ]
           },
           {
+            "id": "us-access-o3-o4-mini",
+            "model": "o3 and o4-mini",
+            "developer": "OpenAI",
+            "date": "2025-04-16",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "GPT-4o (Aug 2024)",
+            "epoch_model_date": "2024-08-06",
+            "epoch_notable_model": "o1",
+            "epoch_notable_date": "2024-12-05",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "openai-card-o3",
+              "openai-o3-o4-mini-announcement",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ],
+            "named_as": "U.S. AI Safety Institute"
+          },
+          {
             "id": "us-access-claude-opus-4",
             "model": "Claude Opus 4",
             "developer": "Anthropic",
@@ -62656,6 +62806,25 @@
             "epoch_source_id": "epoch-notable-models",
             "source_ids": [
               "anthropic-card-claude-4",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ]
+          },
+          {
+            "id": "us-access-chatgpt-agent",
+            "model": "ChatGPT agent",
+            "developer": "OpenAI",
+            "date": "2025-07-17",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "GPT-4o (Mar 2025)",
+            "epoch_model_date": "2025-03-27",
+            "epoch_notable_model": "GPT-4o (Mar 2025)",
+            "epoch_notable_date": "2025-03-27",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "openai-card-chatgpt-agent",
+              "openai-chatgpt-agent-announcement",
               "epoch-notable-models",
               "epoch-frontier-models"
             ]
@@ -62710,6 +62879,25 @@
             "epoch_source_id": "epoch-notable-models",
             "source_ids": [
               "openai-card-gpt-5-3-codex",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ]
+          },
+          {
+            "id": "us-access-claude-opus-4-6",
+            "model": "Claude Opus 4.6",
+            "developer": "Anthropic",
+            "date": "2026-02-05",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "Claude 3.5 Sonnet",
+            "epoch_model_date": "2024-06-20",
+            "epoch_notable_model": "Claude Opus 4.5",
+            "epoch_notable_date": "2025-11-24",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "anthropic-card-claude-opus-4-6",
+              "anthropic-claude-opus-4-6-announcement",
               "epoch-notable-models",
               "epoch-frontier-models"
             ]
@@ -62792,7 +62980,7 @@
             ]
           }
         ],
-        "notes": "Event dates are the model's public release date in Epoch AI's data unless the source dates the access itself; the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. NIST's release of 5 May 2026 says 'developers frequently provide CAISI with models that have reduced or removed safeguards' and that the institute 'has completed more than 40 such evaluations, including on state-of-the-art models that remain unreleased'; it names no model or developer for this access, so it is not a dated event. On 17 December 2026 the NIST Director told a Senate subcommittee that the institute 'conducts pre-and post-deployment evaluations through voluntary partnerships with leading U.S. developers, including Anthropic, Google, Meta, Microsoft, OpenAI and SpaceXSI'; this names no model or date, so it is not a dated event either. Not counted: GLM-5.3 (Z.ai, September 2026) and Kimi K3 (Moonshot, July 2026), assessed after public release with no access route stated; the June 2024 Claude 3.5 Sonnet testing, which the UK institute ran and 'shared their results with the US AI Safety Institute'; the Llama 3.1-405B network pilot, whose weights are public; and Claude Opus 5.5 (September 2026), whose system card says Anthropic 'collaborated with the U.S. Center for AI Standards and Innovation (CAISI)' on measurement without stating pre-release access. Microsoft has had no model in Epoch AI's frontier set released since 1 January 2023; its latest there is Megatron-Turing NLG 530B (2021, with Nvidia). No legal power: Executive Order 14409 of 2 June 2026 provides for a voluntary framework for access to frontier models before release and does not authorise mandatory licensing; it does not name the institute.",
+        "notes": "Event dates are the model's public release date in Epoch AI's data, or in the developer's own publication where the recorded data does not give it, unless the source dates the access itself; the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. NIST's release of 5 May 2026 says 'developers frequently provide CAISI with models that have reduced or removed safeguards' and that the institute 'has completed more than 40 such evaluations, including on state-of-the-art models that remain unreleased'; it names no model or developer for this access, so it is not a dated event. On 17 December 2026 the NIST Director told a Senate subcommittee that the institute 'conducts pre-and post-deployment evaluations through voluntary partnerships with leading U.S. developers, including Anthropic, Google, Meta, Microsoft, OpenAI and SpaceXSI'; this names no model or date, so it is not a dated event either. Not counted: GPT-5.2 (OpenAI, December 2025), as OpenAI's card for GPT-5.3-Codex speaks of 'early access for recent codex models and gpt-5.2-thinking' without saying outright who had it; GLM-5.3 (Z.ai, September 2026) and Kimi K3 (Moonshot, July 2026), assessed after public release with no access route stated; the June 2024 Claude 3.5 Sonnet testing, which the UK institute ran and 'shared their results with the US AI Safety Institute'; the Llama 3.1-405B network pilot, whose weights are public; and Claude Opus 5.5 (September 2026), whose system card says Anthropic 'collaborated with the U.S. Center for AI Standards and Innovation (CAISI)' on measurement without stating pre-release access. The safety report on Gemini 4 Argon (October 2026) and the system card of Claude Fable 5.2 and Claude Mythos 5.2 (November 2026) use the same wording, 'collaborated' on 'measurement', and are not counted either. Microsoft has had no model in Epoch AI's frontier set released since 1 January 2023; its latest there is Megatron-Turing NLG 530B (2021, with Nvidia). No legal power: Executive Order 14409 of 2 June 2026 provides for a voluntary framework for access to frontier models before release and does not authorise mandatory licensing; it does not name the institute.",
         "source_ids": [
           "us-nist-agreements-2026",
           "us-glm53",
@@ -62803,7 +62991,10 @@
           "epoch-frontier-models",
           "epoch-notable-models",
           "us-eo-14409",
-          "us-nist-testimony-caissi-2026"
+          "us-nist-testimony-caissi-2026",
+          "google-gemini-4-argon-safety-2026",
+          "anthropic-card-claude-fable-mythos-5-2",
+          "openai-card-gpt-5-3-codex"
         ],
         "searches": [
           {
@@ -62883,6 +63074,19 @@
             "language": "en",
             "sources_read": [
               "https://www.dwt.com/blogs/privacy--security-law-blog/2026/06/trump-ai-innovation-and-security-executive-order"
+            ]
+          },
+          {
+            "date": "2026-12-31",
+            "language": "en",
+            "query": "Every system card, model card and safety report listed by OpenAI, Anthropic, Google DeepMind and SpaceXSI (xAI), and Meta's report on Muse Spark, searched for the institutes' names",
+            "sources_read": [
+              "https://deploymentsafety.openai.com/sitemap.xml",
+              "https://www.anthropic.com/system-cards",
+              "https://deepmind.google/models/model-cards/",
+              "https://deepmind.google/frontier-safety/",
+              "https://spacexsi.com/safety",
+              "https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report"
             ]
           }
         ]
@@ -174643,6 +174847,78 @@
                 "id": "gb-access-claude-mythos-preview"
               },
               "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-claude-opus-4-6"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-claude-opus-4-6"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-5-6"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-5-6"
+              },
+              "epoch_model_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -174695,6 +174971,54 @@
               "access_events",
               {
                 "id": "us-access-o1"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
               },
               "epoch_model_date"
             ]
@@ -174871,6 +175195,78 @@
                 "id": "eu-access-gpt-5-5-cyber"
               },
               "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-chatgpt-agent"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-chatgpt-agent"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-chatgpt-agent"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-chatgpt-agent"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-5-6-sol"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-5-6-sol"
+              },
+              "epoch_model_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -174947,6 +175343,30 @@
               "access_events",
               {
                 "id": "gb-access-gpt-6-2-astra"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-ada"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-ada"
               },
               "epoch_model_date"
             ]
@@ -175549,6 +175969,78 @@
                 "id": "gb-access-claude-mythos-preview"
               },
               "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-claude-opus-4-6"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-claude-opus-4-6"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-5-6"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-5-6"
+              },
+              "epoch_model_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -175651,6 +176143,54 @@
                 "id": "us-access-o1"
               },
               "epoch_notable_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
+              },
+              "epoch_model_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -175729,6 +176269,54 @@
                 "id": "us-access-o1"
               },
               "model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "epoch_notable_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
+              },
+              "epoch_notable_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -176155,6 +176743,126 @@
                 "id": "eu-access-gpt-5-5-cyber"
               },
               "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-chatgpt-agent"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-chatgpt-agent"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-chatgpt-agent"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-chatgpt-agent"
+              },
+              "epoch_notable_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-chatgpt-agent"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-chatgpt-agent"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-chatgpt-agent"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-chatgpt-agent"
+              },
+              "epoch_notable_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-5-6-sol"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-5-6-sol"
+              },
+              "epoch_model_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -176465,6 +177173,54 @@
               "access_events",
               {
                 "id": "gb-access-claude-mythos-preview"
+              },
+              "epoch_notable_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "epoch_notable_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-claude-opus-4-6"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-claude-opus-4-6"
               },
               "epoch_notable_date"
             ]
@@ -176845,6 +177601,30 @@
                 "id": "us-access-gpt-5-5"
               },
               "model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-5-6-sol"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-5-6-sol"
+              },
+              "epoch_notable_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -177183,6 +177963,54 @@
                 "id": "gb-access-gpt-6-2-astra"
               },
               "epoch_notable_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-ada"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-ada"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-ada"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-ada"
+              },
+              "epoch_notable_date"
             ]
           ],
           "accessed": "2026-12-02"
@@ -177211,6 +178039,30 @@
               "access_events",
               {
                 "id": "gb-access-claude-mythos-5-2"
+              },
+              "epoch_notable_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-5-6"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-5-6"
               },
               "epoch_notable_date"
             ]
@@ -179187,6 +180039,28 @@
                 "lineage": "openai-gpt-5-3-codex-system-card"
               },
               "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Building upon early access for recent codex models and gpt-5.2-thinking",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "notes"
             ]
           ],
           "accessed": "2026-12-31"
@@ -193451,6 +194325,20 @@
             ]
           ],
           "accessed": "2026-11-07"
+        },
+        {
+          "text": "We also collaborated with NIST's Center for Advancing Innovation and Standards for Super Intelligence (NIST CAISSI) on measurement of cyber and",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "accessed": "2026-11-07",
@@ -210988,6 +211876,20 @@
                 "lineage": "anthropic-claude-fable-5-2-mythos-5-2-system-card"
               },
               "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We collaborated with NIST’s Center for Advancing Innovation and Standards for Super Intelligence (CAISSI) on the measurement of cyber and biological capabilities and safeguards",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "notes"
             ]
           ],
           "accessed": "2026-12-31"
@@ -326839,6 +327741,54 @@
                 "lineage": "openai-chatgpt-agent-system-card"
               },
               "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-chatgpt-agent"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-chatgpt-agent"
+              },
+              "model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-chatgpt-agent"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-chatgpt-agent"
+              },
+              "model"
             ]
           ],
           "accessed": "2026-12-31"
@@ -326912,6 +327862,36 @@
                 "lineage": "openai-chatgpt-agent-system-card"
               },
               "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "ChatGPT agent is a new agentic model in the same family as OpenAI o3",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-chatgpt-agent"
+              },
+              "developer"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-chatgpt-agent"
+              },
+              "developer"
             ]
           ],
           "accessed": "2026-12-31"
@@ -327219,6 +328199,120 @@
             ]
           ],
           "accessed": "2026-12-31"
+        },
+        {
+          "text": "pre-deployment testing of Claude Opus 4.6 was conducted by the US Center for AI Standards and Innovation (CAISI) and the UK AI Security Institute (UK AISI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-claude-opus-4-6"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-claude-opus-4-6"
+              },
+              "model"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "we shared a pre-release snapshot of Claude Opus 4.6 with the UK AI Security Institute for open-ended testing",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "model"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Claude Opus 4.6 is a new large language model developed by Anthropic.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "developer"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-claude-opus-4-6"
+              },
+              "developer"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "output_role": "document",
@@ -327312,6 +328406,30 @@
                 "lineage": "openai-gpt-5-6-system-card"
               },
               "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-5-6-sol"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-5-6-sol"
+              },
+              "model"
             ]
           ],
           "accessed": "2026-12-31"
@@ -327419,6 +328537,24 @@
                 "lineage": "openai-gpt-5-6-system-card"
               },
               "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Like OpenAI’s other models, GPT-5.6 was trained on diverse",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-5-6-sol"
+              },
+              "developer"
             ]
           ],
           "accessed": "2026-12-31"
@@ -327557,6 +328693,54 @@
             ]
           ],
           "accessed": "2026-12-31"
+        },
+        {
+          "text": "The UK AISI Model Transparency Team was granted classifiers-off access with unsummarised chain-of-thought to [Claude Opus 5.6] for pre-deployment testing.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-5-6"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-5-6"
+              },
+              "model"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Claude Opus 5.6 and Claude Sonnet 5.6 are new large language models from Anthropic, released for general access",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-5-6"
+              },
+              "developer"
+            ]
+          ],
+          "accessed": "2026-12-31"
         }
       ],
       "output_role": "document",
@@ -327650,6 +328834,30 @@
                 "lineage": "openai-gpt-ada-system-card-addendum"
               },
               "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-ada"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-ada"
+              },
+              "model"
             ]
           ],
           "accessed": "2026-12-31"
@@ -327689,6 +328897,38 @@
                 "lineage": "openai-gpt-ada-system-card-addendum"
               },
               "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Like OpenAI’s other models, GPT-Ada was trained on diverse datasets",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-ada"
+              },
+              "developer"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We’re offering GPT-Ada through OpenAI and our cloud partners in a limited, invitation-only preview for a select group of trusted enterprises.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "notes"
             ]
           ],
           "accessed": "2026-12-31"
@@ -330550,6 +331790,515 @@
         "retrieved": "2026-12-31T11:49:14Z",
         "sha256": "0351cf33c30aa9a97ed8930605647120057aa4d339fc663ffdfb87c63ab8d81f",
         "text_sha256": "0351cf33c30aa9a97ed8930605647120057aa4d339fc663ffdfb87c63ab8d81f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "openai-card-o3",
+      "url": "https://deploymentsafety.openai.com/o3",
+      "title": "OpenAI o3 and o4-mini System Card",
+      "publisher": "OpenAI",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "OpenAI granted early access to these versions of o3 and o4-mini to the U.S. AI Safety Institute to conduct evaluations of the models’ cyber and biological capabilities, and to the U.K. AI Security Institute to conduct evaluations of cyber, chemical and biological, and autonomy capabilities",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "named_as"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
+              },
+              "model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
+              },
+              "named_as"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "OpenAI o3 and o4-mini System Card",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "developer"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
+              },
+              "developer"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T12:25:02Z",
+        "sha256": "a17539e13b59ea76900b51bd589512b2c871a1c30b0f0510e2f40e57914d101d",
+        "text_sha256": "f84b429053e6761b0cad5280e1b377e533d97a1a221f048673dbec27be7778de",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "openai-o3-o4-mini-announcement",
+      "url": "https://openai.com/index/introducing-o3-and-o4-mini/",
+      "title": "Introducing OpenAI o3 and o4-mini",
+      "publisher": "OpenAI",
+      "type": "primary",
+      "published": "2025-04-16",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "April 16, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Today, we’re releasing OpenAI o3 and o4-mini",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-o3-o4-mini"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-o3-o4-mini"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T12:25:02Z",
+        "sha256": "1741e397e5dbb807a4ad91f0f05a6743abf5d83711bfc4d357348a67071929b0",
+        "text_sha256": "1b77f1dd89d0fd17d5ce48154ddd28d3479560f3e09ced7ad3dca1a034bef1ae",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "openai-chatgpt-agent-announcement",
+      "url": "https://openai.com/index/introducing-chatgpt-agent/",
+      "title": "Introducing ChatGPT agent",
+      "publisher": "OpenAI",
+      "type": "primary",
+      "published": "2025-07-17",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "July 17, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-chatgpt-agent"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-chatgpt-agent"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "ChatGPT agent starts rolling out today to Pro, Plus, and Team",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-chatgpt-agent"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-chatgpt-agent"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T12:33:26Z",
+        "sha256": "a1d361c4697fea72bf883707c7fc6ee52972f1ca16a9fc8cae9d3afa99d1f665",
+        "text_sha256": "a79c641a6d040d09dc3d869ecac2adf14dba0cca209cacc52c6ff21ebae835a8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "openai-gpt-5-6-announcement",
+      "url": "https://openai.com/index/gpt-5-6/",
+      "title": "GPT-5.6: Frontier intelligence that scales with your ambition",
+      "publisher": "OpenAI",
+      "type": "primary",
+      "published": "2026-07-09",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "July 9, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-5-6-sol"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "is available starting today across ChatGPT, Codex, and the OpenAI API",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-5-6-sol"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T12:33:27Z",
+        "sha256": "2b90a576e8dc024e66e6d6cd61a84ca1d7504d69808ac747229703cf3d06ccb7",
+        "text_sha256": "3c5cbe1d22babc8ea1328912bccb6a4deaaa46056cc6a3937fb66dd848f53dc4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "epoch-all-models",
+      "url": "https://epoch.ai/data/all_ai_models.csv",
+      "title": "All AI models",
+      "publisher": "Epoch AI",
+      "type": "primary",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "GPT-Ada,Language,\"Language modeling/generation,Question answering\",OpenAI,,2026-12-21",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-ada"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T12:33:26Z",
+        "sha256": "cbbb63a8e99fab3bbde4db7af138525f235ffae34f189535f2216058587bb189",
+        "text_sha256": "47712313a2516188beffbe87c63fe67a92c0b5d9bad02ed4728f7311951c9313",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "anthropic-claude-opus-4-6-announcement",
+      "url": "https://www.anthropic.com/news/claude-opus-4-6",
+      "title": "Claude Opus 4.6",
+      "publisher": "Anthropic",
+      "type": "primary",
+      "published": "2026-02-05",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "Feb 5, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-claude-opus-4-6"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "Claude Opus 4.6 is available today on claude.ai",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-4-6"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "us-access-claude-opus-4-6"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T12:25:02Z",
+        "sha256": "0c8d199873a28dfcbc4facff90851253406568d253f74655d014438467e6a794",
+        "text_sha256": "8fe2ad558788997af00ca376b5c3e54af05a6683a03ed31fdd5e8ba644003c72",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "anthropic-claude-opus-5-6-announcement",
+      "url": "https://www.anthropic.com/news/claude-opus-5-6",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "publisher": "Anthropic",
+      "type": "primary",
+      "published": "2026-12-21",
+      "accessed": "2026-12-31",
+      "language": "en",
+      "origin": "US",
+      "excerpts": [
+        {
+          "text": "Dec 21, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-5-6"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        },
+        {
+          "text": "We’re launching Opus 5.6 and Sonnet 5.6",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-opus-5-6"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T12:25:05Z",
+        "sha256": "ded7be081ab5174a6c0927683cb077c51185ab0bd49f4c4eced0149114d8a23e",
+        "text_sha256": "ed7d8a2a4c5a4bbb57371fff00307d44b8e43a2ad8ef5b176815cb5e1247e5a2",
         "text_scheme": 1
       }
     }
