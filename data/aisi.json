@@ -67633,7 +67633,7 @@
         ]
       },
       "model_access": {
-        "notes": "No access event, legal power or agreement providing for access to, or evaluation of, the models of a developer that has a model in Epoch AI's frontier set was found. Access to a model outside Epoch AI's frontier set: Kakao, which has never had a model in that set, jointly evaluated Kanana-1.5-9.8B with the institute in 2025 (access type not stated), and under the MOU of 28 September 2026 '카카오는 AI 안전성 평가 대상이 되는 자사 AI 모델과 AI 에이전트를 제공하고' (Kakao provides its own AI models and AI agents to be evaluated for AI safety), starting with pre- and post-deployment evaluation of language models. The OpenAI agreement (17 June 2026) shares evaluation methods and benchmarks and provides for neither access to nor evaluation of OpenAI's models; the Anthropic MOU (announced 29 June 2026, signing date not stated) is the science ministry's agreement, under which the institute is to cooperate, not an agreement between the institute and Anthropic. The science ministry's MOU with Google DeepMind of 27 April 2026 plans talks on safety frameworks and testing methods in coordination with the institute; the ministry's announcement states no access to models. The bilateral agent evaluation with Singapore used models through public APIs. No legal power: the fact-finding powers of Article 40 of the AI Basic Act sit with the Minister of Science and ICT, and Article 10(3) of the Enforcement Decree lets the institute request materials only from state bodies.",
+        "notes": "No access event, legal power or agreement providing for access to, or evaluation of, the models of a developer that has a model in Epoch AI's frontier set was found. Access to a model outside Epoch AI's frontier set: Kakao, which has never had a model in that set, jointly evaluated Kanana-1.5-9.8B with the institute in 2025 (access type not stated), and under the MOU of 28 September 2026 '카카오는 AI 안전성 평가 대상이 되는 자사 AI 모델과 AI 에이전트를 제공하고' (Kakao provides its own AI models and AI agents to be evaluated for AI safety), starting with pre- and post-deployment evaluation of language models. The OpenAI agreement (17 June 2026) shares evaluation methods and benchmarks and provides for neither access to nor evaluation of OpenAI's models; the Anthropic MOU (announced on 18 June 2026, signing date not stated) is the science ministry's agreement, under which the institute is to cooperate, not an agreement between the institute and Anthropic. The science ministry's MOU with Google DeepMind of 27 April 2026 plans talks on safety frameworks and testing methods in coordination with the institute; the ministry's announcement states no access to models. The bilateral agent evaluation with Singapore used models through public APIs. No legal power: the fact-finding powers of Article 40 of the AI Basic Act sit with the Minister of Science and ICT, and Article 10(3) of the Enforcement Decree lets the institute request materials only from state bodies.",
         "source_ids": [
           "kr-kakao-mou-2026",
           "epoch-frontier-models",
@@ -67643,7 +67643,8 @@
           "kr-ai-basic-act",
           "kr-ai-basic-act-decree",
           "kr-msit-google-deepmind-2026",
-          "kr-aisi-notice-google-deepmind-2026"
+          "kr-aisi-notice-google-deepmind-2026",
+          "kr-kbs-anthropic-mou-2026"
         ],
         "searches": [
           {
@@ -334982,6 +334983,41 @@
         "retrieved": "2026-12-31T14:05:10Z",
         "sha256": "80abedcf5355c982e2cf8df602b27fc2b857f7b5ea5c92697345ca936bbce367",
         "text_sha256": "aa9cdaa257794e896dbac2996e6e51cefebe0d4e12cf26d9b53fdfd7f01a6808",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-kbs-anthropic-mou-2026",
+      "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8589551",
+      "title": "과기정통부-앤트로픽, 글로벌 AI 안전·보안 동맹 전면 추진",
+      "title_en": "Science ministry and Anthropic push ahead with a global AI safety and security alliance",
+      "publisher": "KBS",
+      "type": "secondary",
+      "published": "2026-06-18",
+      "accessed": "2026-12-31",
+      "language": "ko",
+      "origin": "KR",
+      "excerpts": [
+        {
+          "text": "과기정통부는 오늘(18일) 이도규 정보통신정책실장과 앤트로픽 크리스 차우리(Chris Ciauri) 글로벌 총괄이 참여한 가운데 AI 안전성 확보와 사이버보안 분야 협력을 위한 업무협약(MOU)을 체결했다고 밝혔습니다.",
+          "gloss": "The science ministry said today (the 18th) that it had signed a memorandum of understanding (MOU) on ensuring AI safety and on cooperation in cyber security, with Lee Do-kyu, head of its Office of ICT Policy, and Chris Ciauri, Anthropic's global head, taking part.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-31"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-31T14:31:57Z",
+        "sha256": "cca1d158458ddaf498d0692a43104971eacd4c3ee01a86bca218f27be0aa4671",
+        "text_sha256": "b97609fed0299c0b5c3317b263a6907b6c63d58e9485475806be47cfe71d2be3",
         "text_scheme": 1
       }
     }
