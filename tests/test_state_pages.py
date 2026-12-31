@@ -101,7 +101,7 @@ const sourceList=()=>el('ol',null,'Source');
 const separated=parts=>{const n=el('span');n.append(...parts);return n;};
 const qualified=value=>value, statusQualifiers=()=>[], SHOWN_LABEL={}, prose=s=>s;
 ''' + helpers + r'''
-renderStates({}); console.log(JSON.stringify(window.renderState(j.id)));
+renderStates({jurisdictions:[j]}); console.log(JSON.stringify(window.renderState(j.id)));
 '''
     record = dict(record, page_path=agent_files.state_page(record["id"]))
     result = subprocess.run(["node", "-e", script], input=json.dumps({"record": record, "sources": sources}), text=True, capture_output=True)

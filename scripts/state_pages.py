@@ -191,7 +191,7 @@ STATE_STYLE = """
 .state-page .state-section > h2 { font: var(--type-label); font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem); margin: 0 0 var(--sp-4); }
 .state-page :is(.state-rest, .state-bodies, .state-why, .state-sources, .cite) { max-width: var(--text-edge); } /* boxes and lists end at the one edge too (item 15c) */
 .state-page .state-sources > ol { margin-top: 0; }
-.state-page .state-sources > details { margin-top: var(--sp-3); }
+.state-page .state-sources > details { margin-top: var(--sp-3); } .state-page .source-quotes > .quote-body, .state-page .source-quotes .quote-text { font: var(--type-meta); }
 .state-page :is(.state-checkline, .state-pdf) { color: var(--muted); margin: var(--sp-2) 0 0; } .state-page .state-pdf { margin-top: var(--sp-4); }
 .state-page .state-head > .status-note { margin-top: var(--sp-1); max-width: var(--content-width); }
 .state-page :is(.state-checkline, .state-pdf) a { color: inherit; white-space: nowrap; }

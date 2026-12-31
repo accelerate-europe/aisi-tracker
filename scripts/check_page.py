@@ -1938,7 +1938,7 @@ def source_entry_faults(li, data: dict, sources: dict, publishers: list, states:
         errors.append(f"source list {sid}: title language {link.get('lang')!r}, expected {language!r}")
     # Publishers as short forms (owner, 4 Dec 2026): a glossary term stands in for the full name, which Terms gives.
     short = publisher_term(src.get("publisher"), data.get("dataset", {}).get("glossary") or {}, publishers, src.get("origin"), states)
-    byline = " ".join("".join(t for t in li.find_all(string=True) if not t.find_parent(class_=("vh", "cites", "original", "source-title"))).split())
+    byline = " ".join("".join(t for t in li.find_all(string=True) if not t.find_parent(class_=("vh", "cites", "original", "source-title", "source-quotes"))).split())
     if short and not publisher_in_title(src, short) and (
             f", {short}" not in byline or (src["publisher"] != short and src["publisher"] in byline)):
         errors.append(f"source list {sid}: publisher {src['publisher']!r} must show its short form {short!r}")
@@ -9823,7 +9823,7 @@ def archive_copy_faults(parent, link, src: dict, want: bool) -> list[str]:
     tail = [n for n in after if "reread-tail" in (n.get("class") or [])]
     preceding = [n for n in copied.find_previous_siblings() if 'sep-gap' not in (n.get('class') or [])]
     if (tail and (not preceding or preceding[0] is not tail[0])) or any(
-            n.find_parent() is parent for n in copied.find_next_siblings() if not {'reread', 'sep-gap'}.intersection(n.get("class") or [])):
+            n.find_parent() is parent for n in copied.find_next_siblings() if not {'reread', 'sep-gap', 'source-quotes'}.intersection(n.get("class") or [])):
         errors.append("archived copy does not end its source line")
     return errors
 
@@ -9917,7 +9917,10 @@ def expected_reread_line(source: dict) -> str | None:
 
 
 def reread_line_faults(li, source: dict) -> list[str]:
-    """The re-read line of one source list item, against the state of the source's quotations."""
+    """The re-read line of one source list item, against the state of the source's quotations; on a state's page only the fold with them follows it."""
+    if li.select_one(".source-quotes"):
+        li = copy.copy(li)
+        li.select_one(".source-quotes").extract()
     lines, expected = li.select(".reread"), expected_reread_line(source)
     text = [" ".join(line.get_text().split()) for line in lines]
     if li.select(".reread-tail") or text != ([expected] if expected else []):
@@ -16646,12 +16649,16 @@ def state_quote_faults(soup, institute: dict | None, data: dict, tested: Counter
     if any((fold.find_parent(attrs={"data-claim-id": True}) or {}).get("data-claim-id") != fold.get("data-quote-claim") for fold in soup.select("main details.quote")):
         errors.append("a Quote stands in another claim's entry")
     for fold in soup.select("main details.quote"):
-        claim, bound = fold.get("data-quote-claim"), claim_bindings(data, fold.get("data-quote-claim"))
-        tested["quote"] += 1
-        label = (fold.find("summary", recursive=False) or {}).get("aria-label")
-        if label != (want := expected_quote_label(data, claim)):
-            errors.append(f"{claim}: Quote label {label!r}, expected {want!r}")
         blocks = {(b.get("data-source-id"), b.get("data-excerpt-index")): b for b in fold.select(".quote-excerpt")}
+        if "source-quotes" in fold["class"]:  # under a source in the list: its own excerpts
+            claim = fold.find_parent("li")["data-source-id"]
+            bound = [(source, index, excerpt) for source in data["sources"] if source["id"] == claim for index, excerpt in enumerate(source["excerpts"]) if (claim, str(index)) in blocks]
+        else:
+            claim, bound = fold.get("data-quote-claim"), claim_bindings(data, fold.get("data-quote-claim"))
+            tested["quote"] += 1
+            label = (fold.find("summary", recursive=False) or {}).get("aria-label")
+            if label != (want := expected_quote_label(data, claim)):
+                errors.append(f"{claim}: Quote label {label!r}, expected {want!r}")
         if not bound or sorted(blocks) != sorted((source["id"], str(index)) for source, index, _ in bound) or len(blocks) != len(fold.select(".quote-excerpt")):
             errors.append(f"{claim}: its Quote holds {sorted(blocks)}, not the excerpts the claim rests on")
             continue
