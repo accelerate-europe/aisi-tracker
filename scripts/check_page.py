@@ -6597,7 +6597,7 @@ COLUMN_EDGE_JS = """() => {
   const box = measure.getBoundingClientRect(), ms = getComputedStyle(measure);
   const left = box.left + parseFloat(ms.paddingLeft);
   const inner = box.right - parseFloat(ms.paddingRight), right = state ? Math.min(inner, left + parseFloat(ms.getPropertyValue('--text-edge'))) : inner;
-  const edgeOf = (el, text) => state && (el.closest('.who-table') || !text && el.matches('.state-section:has(.who-table)')) ? inner : right;  // a table of several bodies takes the page's width, the text around it the text edge
+  const edgeOf = (el, text) => state && (el.closest('.who-table, .who-glance') || !text && el.matches('.state-section:has(.who-table)')) ? inner : right;  // a table of several bodies takes the page's width, the text around it the text edge
   const free = '.topbar, .secnav, .state-nav, .skip, dialog, .vh, [hidden], .tip, .popover';  // the site bar, the section rows, controls shown on focus and floating layers
   const out = [];
   // Each block of the page's measures spans the column exactly: a section narrowed or centred inside it is a fault, however ragged its text.
