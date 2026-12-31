@@ -43,12 +43,11 @@ PAPER_JS = f"""() => window.addEventListener('beforeprint', () => {{
     [!all('.print-sources > h3').length || cited && !all('.print-source').length, 'the sources are not listed by section']].filter(([wrong]) => wrong).map(([, fault]) => fault);
   window.shown = {SHOWN_JS};
 }})"""
-# The sources start on a new sheet, so a few lines before them can stand alone on theirs. Such a page is printed again with
+# The sources start on a new sheet, so a few lines before them, or their heading, can stand alone on a sheet. Such a page is printed again with
 # its spaces at these shares of their size (--dense in scripts/state_pages.py), and the first file without such a sheet is taken.
-SPACINGS = (0.85, 0.7, 0.6)
+SPACINGS = (0.9, 0.75, 0.6)
 NEARLY_EMPTY = 0.35  # the last line stands this far down the sheet or higher
 FOOT = 0.93  # below this the sheet has only its foot
-SOURCES_HEADING = "Sources"
 SEARCH_HEADING = "How we searched"  # the source list's last part, on every state's paper; the web page has no such heading
 
 
@@ -156,17 +155,17 @@ def file_text(data: bytes) -> str:
         pdf.close()
 
 
-def ends_nearly_empty(data: bytes) -> bool:
-    """Whether the sheet before the source list holds only a few lines."""
+def has_nearly_empty_sheet(data: bytes) -> bool:
+    """Whether a sheet other than the last holds only a few lines: the one before the source list, which starts on a new sheet, or
+    one where the browser leaves a heading alone because the two columns under it just do not fit."""
     pdf = pypdfium2.PdfDocument(data)
     try:
-        first = next((entry.get_dest().get_index() for entry in pdf.get_toc() if entry.get_title().strip() == SOURCES_HEADING), 0)
-        if not first:
-            return False
-        sheet = pdf[first - 1]
-        text, height = sheet.get_textpage(), sheet.get_height()
-        lines = [1 - text.get_rect(i)[1] / height for i in range(text.count_rects())]
-        return max((line for line in lines if line < FOOT), default=0) < NEARLY_EMPTY
+        for sheet in list(pdf)[:-1]:
+            text, height = sheet.get_textpage(), sheet.get_height()
+            lines = [1 - text.get_rect(i)[1] / height for i in range(text.count_rects())]
+            if max((line for line in lines if line < FOOT), default=0) < NEARLY_EMPTY:
+                return True
+        return False
     finally:
         pdf.close()
 
@@ -178,9 +177,9 @@ def printed(page) -> bytes:
         return page.pdf(format="A4", tagged=True, outline=True)
 
     first = at(None)
-    if not ends_nearly_empty(first):
+    if not has_nearly_empty_sheet(first):
         return first
-    closer = next((spacing for spacing in SPACINGS if not ends_nearly_empty(at(spacing))), None)
+    closer = next((spacing for spacing in SPACINGS if not has_nearly_empty_sheet(at(spacing))), None)
     return at(closer)
 
 
