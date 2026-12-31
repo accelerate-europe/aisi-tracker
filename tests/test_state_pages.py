@@ -96,7 +96,7 @@ const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p 
 const citedOrder=()=>[]; // this record cites nothing
 const shownFinding=j=>({text:j.summary, ids:[]}), findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
 const recordSources=r=>r?r.source_ids || []:[], citations=()=>()=>el('span'), fieldCitations=()=>[], citeTarget=n=>n;
-const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, statusNote=()=>null;
+const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, writtenNote=()=>null, statusNote=()=>null;
 const sourceList=()=>el('ol',null,'Source');
 const separated=parts=>{const n=el('span');n.append(...parts);return n;};
 const qualified=value=>value, statusQualifiers=()=>[], SHOWN_LABEL={}, prose=s=>s;

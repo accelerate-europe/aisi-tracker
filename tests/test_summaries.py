@@ -304,7 +304,7 @@ def how_checked_tree(record):
 
     source = (ROOT / "site/index.html").read_text()
     helpers = source[source.index("  var HOW_WORDS ="):source.index("  // Status definitions, short:")] + source[source.index("  var FOLD_MIN ="):source.index("  function shownAndHidden(")]
-    helpers += source[source.index("  var SEARCHED ="):source.index("  // The key facts in the order a list of them names them")]
+    helpers += source[source.index("  function noteParagraphs("):source.index("  // The key facts in the order a list of them names them")]
     helpers += currency_helpers(source)
     stub = """
 function el(tag,className,text) {
@@ -313,10 +313,10 @@ function el(tag,className,text) {
 }
 const document={createTextNode:text=>({text})}, term=(label,tip)=>({tag:'abbr',text:label,tip});
 const dated=(t,relation)=>el('time',null,(relation?relation+' ':'')+t), separated=parts=>({tag:'fragment',children:parts});
-const fieldCitations=(j,fields)=>j.citations[fields[0]], cite=ids=>({tag:'sup',className:'cites',ids});
+const citeTarget=box=>box, fieldCitations=(j,fields)=>j.citations[fields[0]], cite=ids=>({tag:'sup',className:'cites',ids});
 """
     script = stub + helpers + "\nconst j=" + json.dumps(record) + ";\n"
-    script += "console.log(JSON.stringify({how:howWeChecked(j,cite)}));"
+    script += "console.log(JSON.stringify({how:howWeChecked(j),note:writtenNote(j,cite)}));"
     return json.loads(subprocess.run(["node"], input=script, text=True, capture_output=True, check=True).stdout)
 
 
@@ -353,14 +353,12 @@ def test_generated_notes_render_without_an_unnecessary_fold(notes):
         assert [n["tag"] for n in tree["how"]["children"]] == ["p", "p"]
 
 
-def test_legacy_notes_keep_their_search_rewrite_and_citations():
+def test_a_written_note_is_a_finding_with_its_sources():
     record = checked_record()
-    del record["claims"]
-    record.update(notes="Searched in Polish and English for a body its government has tasked with testing general-purpose or frontier AI models or named its AI safety or security institute.\n\nA document was read.",
-                  citations={"notes": ["source"]})
+    record.update(notes="A bill was tabled.\n\nIt has not passed.", citations={"notes": ["source"]})
     tree = how_checked_tree(record)
-    assert [n["text"] for n in tree["how"]["children"]] == ["How we checked", "Searched in Polish and English.", "A document was read."]
-    assert tree["how"]["children"][-1]["children"] == [{"tag": "sup", "className": "cites", "ids": ["source"]}]
+    assert tree["how"] is None and [node_text(n) for n in tree["note"]["children"]] == ["A bill was tabled.", "It has not passed."]
+    assert tree["note"]["children"][-1]["children"][-1] == {"tag": "sup", "className": "cites", "ids": ["source"]}
 
 
 def note_faults(record, paragraphs):

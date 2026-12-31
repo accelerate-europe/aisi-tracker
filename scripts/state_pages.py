@@ -129,6 +129,7 @@ STATE_STYLE = """
 .state-page .state-status .qualifiers { display: block; font: var(--type-meta); font-weight: var(--weight-body, 400); }
 .state-page .state-opening { max-width: var(--content-width); margin: var(--sp-3) 0 0; } .state-page .state-opening + .state-checkline { margin-top: var(--sp-3); }
 .state-page .state-answer { max-width: var(--content-width); margin: var(--sp-4) 0 0; border-bottom: 0; }
+.state-page .found-note { max-width: var(--content-width); margin: var(--sp-4) 0 0; }
 .state-page :is(.state-why, .state-bodies) { border-bottom: 0; } /* the next section's rule closes it */
 .state-page .state-why > .body-group { margin-top: var(--sp-5); }
 .state-page .authority-roles { gap: var(--sp-4); } .state-page .authority-note + .authority-roles { margin-top: var(--sp-4); } .state-page .authority-head { margin: 0 0 var(--sp-1); } .state-page .authority-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); } .state-page p.designation-note { margin: 0; color: var(--muted); }
@@ -297,7 +298,7 @@ STATE_STYLE = """
   .state-page .print-sources p { margin-bottom: var(--gap-b); color: var(--muted); break-inside: avoid; } .state-page .print-sources p > b { font-weight: 600; color: var(--ink); } .state-page .print-source:not(:last-child)::after { content: ";"; }
   /* Three levels: the answer, the findings, and what supports them. A link is plain text on the sheet and still leads on in the PDF; */
   .state-page .state-name { font-size: 30pt; } .state-page .state-status { font-size: 13pt; } .state-page .state-checkline { margin-top: 1mm; }
-  .state-page .state-head > :is(.state-opening, .status-note) { margin-top: var(--gap-b); max-width: none; color: var(--ink); } .state-page .state-opening + .state-key { margin-top: var(--gap-c); } .state-page :is(.state-why > :is(.why-none, .why-fallback), .state-opening, .state-head > .status-note) { font-size: 11pt; line-height: 1.4; }
+  .state-page .found-note { margin-top: var(--gap-b); max-width: none; } .state-page .state-head > :is(.state-opening, .status-note) { margin-top: var(--gap-b); max-width: none; color: var(--ink); } .state-page .state-opening + .state-key { margin-top: var(--gap-c); } .state-page :is(.state-why > :is(.why-none, .why-fallback), .state-opening, .state-head > .status-note) { font-size: 11pt; line-height: 1.4; }
   .state-page a { text-decoration: none; }
   .state-page .who-table a.ext, .state-page .partner-name { font-weight: var(--weight-emphasis); }
 }

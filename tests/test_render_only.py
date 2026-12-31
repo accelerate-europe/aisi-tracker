@@ -746,7 +746,8 @@ function statusConfidence(j){return j.status_confidence&&j.status_confidence!=='
 function separated(parts){return document.createTextNode(parts.join(' '));}
 function statusAct(j){return j.display.advisory?'On an advisory recommendation':null;}
 function noted(){} // the status note under the Status row has its own checks
-function howWeChecked(){return null;} // it cites nothing where the record has claims (tests/test_summaries.py)
+function howWeChecked(){return null;} // it cites nothing (tests/test_summaries.py)
+function writtenNote(){return null;}
 function operatingMark(){return missing();} // Evaluation work has its own independent oracle.
 function operatingText(){return '';}
 function intervalQualifier(text){return document.createTextNode(text);}

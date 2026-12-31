@@ -16614,8 +16614,9 @@ STATE_CASES = (*STATE_RECORD_CASES, *STATE_INSTITUTE_CASES, *STATE_BODY_CASES, *
 
 
 def check_note_faults(soup, record: dict, tested: Counter) -> list[str]:
-    """How we checked: the last check in one line, a paragraph that opens with the latest later search's date where the record holds
-    one, and the record's own notes, paragraph by paragraph; a generated note says the first two itself."""
+    """How we searched: the last check in one line and, where the record holds later searches, a paragraph that opens with the latest
+    one's date; a generated note says both itself. A written note is a finding: it stands with its sources in What we found, or in the
+    head of a page without that section."""
     blocks, check = soup.select("#how"), record.get("check") or {}
     if len(blocks) != 1:
         return [f"{len(blocks)} notes on how we checked, expected 1"]
@@ -16623,23 +16624,27 @@ def check_note_faults(soup, record: dict, tested: Counter) -> list[str]:
     shown, notes = [plain_text(p) for p in paragraphs], [" ".join(page_currency(p).split()) for p in re.split(r"\n\s*\n", record.get("notes") or "") if p.strip()]
     tested["check note" if notes else "check line alone"] += 1
     errors, own_line = [], bool(notes) and notes[0].startswith(expected_check(check))
+    home = "#why > .state-why > .found-note" if record["status"] == "none_identified" else ".state-head > .found-note"
+    written = [plain_text(p) for p in soup.select(f"{home} > p")]
+    if written != ([] if own_line else notes) or len(soup.select(".found-note")) != bool(written):
+        errors.append(f"the written note reads {[text[:60] for text in written]}, not the record's notes in their place")
+    if {a["data-source-id"] for a in soup.select(".found-note a.cn")} != (set() if own_line else set(citation_fields(record, ["notes"]))):
+        errors.append("the written note does not cite the sources of the record's notes")
     line = re.escape(expected_check(check)) + r"(?:, searching in .+)?\."
     if (later := max((p["date"] for p in check.get("passes", [])), default="")) > check["last_checked"]:
         searched = re.compile(rf"(?:On|By) {re.escape(expected_date(later))} we (?:had )?searched ")
         if not searched.match(" ".join(shown[1:2])):
             errors.append(f"How we checked does not name the latest search, {later}")
-        if not any(map(searched.match, notes)):  # the note does not say it itself
+        if not own_line:
             del shown[1:2]
-    if not shown or not re.fullmatch(line, shown[0]) or (shown if own_line else shown[1:]) != notes:
+    if not shown or not re.fullmatch(line, shown[0]) or (shown != notes if own_line else shown[1:]):
         errors.append(f"How we checked reads {[text[:60] for text in shown]}, not the record's notes or its check line")
     if fault := check_label_fault(paragraphs[0] if paragraphs else None, check):
         errors.append(f"How we checked: {fault}")
     if any(text.startswith("Next check") for text in shown):
         errors.append("How we checked: the next check is never said to the reader")
-    # Notes written for the reader carry their sources; generated ones have none to carry.
-    due = set() if own_line else set(citation_fields(record, ["notes"]))
-    if {a["data-source-id"] for a in blocks[0].select("a.cn")} != due or blocks[0].select("details"):
-        errors.append("How we checked has a fold, or not the sources of its notes")
+    if blocks[0].select("a.cn, details"):
+        errors.append("How we checked has a fold or a source")
     if re.search(r"\b(?:were|was) read\b|\d{4}-\d{2}-\d{2}-[a-z]", blocks[0].get_text(" "), re.I):
         errors.append("How we checked names a document read or a research pass id")
     return errors

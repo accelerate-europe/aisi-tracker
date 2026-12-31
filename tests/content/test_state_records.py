@@ -397,7 +397,7 @@ BODY_FAULTS = [
     ("KZ", "no warning on an expired claim", drops("#why .claim > .reread"), "expired role lacks its re-read warning"),
     ("AT", "another check note", rewords("#how > p:not(.gl, .how-dates)"), "not the record's notes"),
     ("KR", "another check date", rewords("#how > p"), "How we checked: the check line must open"),
-    ("ZM", "a check note without sources", drops("#how .cites"), "not the sources of its notes"),
+    ("ZM", "a written note without sources", drops("#why .found-note .cites"), "does not cite the sources of the record's notes"),
     ("GR", "the development's quotation gone", drops("#why details.quote"), "not of its developments"),
     ("CY", "another quotation", rewords("#bodies .quote-text"), "a quoted text differs"),
     (TRANSLATED, "another original", rewords("#bodies .claim .quote-original"), "original differs"),
