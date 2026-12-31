@@ -668,6 +668,7 @@
             "latest_change",
             "generic_sources",
             "counts",
+            "comparison_year",
             "rule_labels",
             "authority_roles",
             "designation_bases",
@@ -839,6 +840,10 @@
                   "type": "null"
                 }
               ]
+            },
+            "comparison_year": {
+              "type": "integer",
+              "description": "The reference year of the budget comparison: the year after that of dataset.exchange_rates, so it moves on once the ECB's average rates for the year before are recorded there, not with the data date. Rule annual-funding in dataset.method."
             },
             "counts": {
               "type": "object",
@@ -3890,7 +3895,7 @@
         },
         "decision_date": {
           "$ref": "#/$defs/date_or_partial",
-          "description": "Date the funding decision or announcement was made, never inferred from its fiscal period. Partial dates do not imply a day; comparison excludes only decisions dated wholly after the dataset date."
+          "description": "Date the funding decision or announcement was made, never inferred from its fiscal period. Partial dates do not imply a day; comparison excludes only decisions dated wholly after the reference date (rule annual-funding in dataset.method)."
         },
         "announced_in": {
           "type": "string",
