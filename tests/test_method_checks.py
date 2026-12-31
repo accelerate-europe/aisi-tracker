@@ -318,7 +318,7 @@ def test_current_allocation_overrides_mean(dataset):
         "annual" in e for e in check_method_rules(d) if "required claim" not in e
     )
     f["annual_period"]["end"] = "2026-06-30"
-    assert any("cover dataset.as_of" in e for e in check_method_rules(d))
+    assert any("cover the reference date" in e for e in check_method_rules(d))
 
 
 def test_mean_must_match_total_and_period(dataset):
@@ -727,7 +727,7 @@ def test_current_allocation_needs_period_and_non_eu_authority(dataset):
         annual_basis="Current",
         annual_basis_code="allocation_current_year",
     )
-    assert any("cover dataset.as_of" in e for e in check_method_rules(d))
+    assert any("cover the reference date" in e for e in check_method_rules(d))
     body = d["jurisdictions"][0]["related_bodies"][0]
     body.update(kind="ai_act_authority", designation_basis="law", designation_state="designated")
     assert not any("Commission list" in e for e in check_method_rules(d))

@@ -32,7 +32,7 @@ if __package__:
     from .display import PAGE_DATA_DROPPED as PAGE_DATA_DROPPED, check_news_lines, check_news_required, check_output_titles, news_kind, news_selection, page_data as page_data, status_word_errors
     from . import published as fact_pipeline
     from .references import authored_schema, excerpt_identity, materialise_references, pointer_ancestors, span_language
-    from .published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
+    from .published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, comparison_date, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from .shared_claims import check_shared_claims, shared_claim_coverage  # type: ignore[import-not-found]
     from .method_copy import METHOD_TITLE, full_method_page, page_heading
     from .state_pages import SCRIPT as STATE_SCRIPT, state_script
@@ -52,7 +52,7 @@ else:  # Direct script execution.
     from display import PAGE_DATA_DROPPED as PAGE_DATA_DROPPED, check_news_lines, check_news_required, check_output_titles, news_kind, news_selection, page_data as page_data, status_word_errors
     import published as fact_pipeline
     from references import authored_schema, excerpt_identity, materialise_references, pointer_ancestors, span_language
-    from published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
+    from published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, comparison_date, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from shared_claims import check_shared_claims, shared_claim_coverage
     from method_copy import METHOD_TITLE, full_method_page, page_heading
     from state_pages import SCRIPT as STATE_SCRIPT, state_script
@@ -308,11 +308,12 @@ def check_exchange_rates(d: dict) -> list[str]:
             errors.append(f"{where}: rates need primary sources")
         if any(not Decimal(str(r[k])).is_finite() or r[k] <= 0 for k in ("units_per_eur",)):
             errors.append(f"{where}: rates must be finite and positive")
-    as_of = d["dataset"]["as_of"]
-    # The ECB publishes a year's annual average only in January, so even a 31 December as_of uses the year before.
-    year = int(as_of[:4]) - 1
+    # The ECB publishes a year's annual average only in the next January. Until the new averages are recorded the
+    # comparison stays with the year before (published.comparison_date); comparison_year_warnings is the reminder.
+    latest = int(d["dataset"]["as_of"][:4]) - 1
+    year = next((y for y in (latest, latest - 1) if any(r["period"]["end"] == f"{y}-12-31" for r in entries)), latest)
     if any(r["period"] != {"start": f"{year}-01-01", "end": f"{year}-12-31"} for r in entries):
-        errors.append(f"exchange_rates: period must be calendar {year}, the latest complete year before as_of")
+        errors.append(f"exchange_rates: period must be calendar {latest}, the latest complete year before as_of, or {latest - 1} until the ECB has published the averages for {latest}")
     for rule in d["dataset"].get("method", []):
         text = rule["text"]
         if "annual-average" in text and f"annual-average rates for {year}" not in text:
@@ -320,6 +321,15 @@ def check_exchange_rates(d: dict) -> list[str]:
     if "EUR" in rates:
         errors.append("exchange_rates: EUR is the base and has no row")
     return errors
+
+
+def comparison_year_warnings(d: dict) -> list[str]:
+    """The reminder to look for the ECB's new averages while the budget comparison is held in the year before the data date's."""
+    as_of, day = d["dataset"]["as_of"], comparison_date(d)
+    if day is None or day[:4] >= as_of[:4]:
+        return []
+    return [f"exchange_rates: the data date is {as_of}, but the budget comparison is still for {day[:4]}, with the ECB's average rates for {int(day[:4]) - 1}; "
+            f"look for the averages for {int(as_of[:4]) - 1} and move the comparison on once they are out (rule annual-funding)"]
 
 
 def check_budget_ratio_inputs(d: dict) -> list[str]:
@@ -331,7 +341,7 @@ def check_budget_ratio_inputs(d: dict) -> list[str]:
         jurisdiction = jurisdictions.get(institute["jurisdiction_id"])
         if not jurisdiction or jurisdiction.get("kind") != "state":
             continue
-        n = comparable_funding(institute.get("funding", []), d["dataset"]["as_of"])
+        n = comparable_funding(institute.get("funding", []), comparison_date(d))
         if n is None:
             continue
         try:
@@ -1015,7 +1025,7 @@ FIELD_DOCS = {
     "gdp_year": "Calendar year of the GDP figure; in funding.csv, of the GDP that share_of_gdp_est divides by, empty when that ratio is empty.",
     "gdp_source_ids": "Source ids for the GDP figure; in funding.csv, for the GDP that share_of_gdp_est divides by, empty when that ratio is empty; see sources.csv.",
     "eur_per_person_est": "Compared funding record only: the unrounded annual EUR amount divided by the jurisdiction's population, 6 significant figures (rounded up for an upper-bound amount_qualifier, down for a lower bound, otherwise half up). amount_qualifier applies unchanged: an upper bound stays an upper bound. Empty on other rows or without a population. Rule budget-ratios in dataset.method.",
-    "share_of_gdp_est": "Compared funding record only: annual_amount as a fraction (not a percentage) of the jurisdiction's GDP, in the budget currency when it is the GDP currency, otherwise both converted to EUR at the ECB 2025 rates; 6 significant figures, rounded as eur_per_person_est; amount_qualifier applies unchanged. Empty on other rows or without GDP. Rule budget-ratios in dataset.method.",
+    "share_of_gdp_est": "Compared funding record only: annual_amount as a fraction (not a percentage) of the jurisdiction's GDP, in the budget currency when it is the GDP currency, otherwise both converted to EUR at the rates in dataset.exchange_rates; 6 significant figures, rounded as eur_per_person_est; amount_qualifier applies unchanged. Empty on other rows or without GDP. Rule budget-ratios in dataset.method.",
     "status_confidence": "Confidence in the status: high, medium or low (rule in dataset.method).",
     "legal_basis": "Act giving the institute its qualifying mandate: law, decree, cabinet_decision, ministerial_act, administrative or none_found.",
     "legal_basis_state": "in_force, or foreseen for planned and proposed institutes.",
@@ -1149,6 +1159,17 @@ def prerender(site: Path, state_pages: str = "all") -> None:
         print(result.stdout, end="")
     if result.returncode:
         fail([f"pre-rendering failed (scripts/prerender.py exit {result.returncode}): {result.stderr.strip()[-2000:]}"])
+
+
+def state_pdfs(site: Path) -> None:
+    """Print each state page to the PDF that its "Download as PDF" link names."""
+    env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}  # the script has its own locked environment
+    script = Path(__file__).resolve().parent / "state_pdfs.py"
+    result = subprocess.run(["uv", "run", "--locked", "-q", str(script), "--dist", str(site)], env=env, capture_output=True, text=True)
+    if result.stdout:
+        print(result.stdout, end="")
+    if result.returncode:
+        fail([f"printing the state pages failed (scripts/state_pdfs.py exit {result.returncode}): {result.stderr.strip()[-2000:]}"])
 
 
 def content_mark(text: str, version: str) -> str:
@@ -1296,6 +1317,7 @@ def main() -> None:
     warnings += [f"re-read: {line}" for line in rereads.alerts(published, raw_rereads, published["dataset"]["as_of"])]
     warnings += [f"closest body: {line}" for line in fact_pipeline.closest_body_warnings(d, published)]
     warnings += fact_pipeline.next_check_warnings(d, published)
+    warnings += comparison_year_warnings(d)
     warnings += search_log_notes(d)
     warnings += function_gap_lines(function_gaps(published))
     for warning in warnings:
@@ -1406,6 +1428,8 @@ def main() -> None:
         (build / STATE_SCRIPT).parent.mkdir(exist_ok=True)
         (build / STATE_SCRIPT).write_text(state_script(page_source), encoding="utf-8")
         prerender(build, args.state_pages)
+        if args.state_pages == "all":
+            state_pdfs(build)
         # Listed last, so the sitemap covers every file written above; the page is its directory URL.
         built = ["" if p.name == "index.html" and p.parent == build else p.relative_to(build).as_posix() for p in build.rglob("*") if p.is_file()]
         (build / "sitemap.xml").write_text(sitemap_xml(d, built), encoding="utf-8")

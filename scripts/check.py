@@ -645,7 +645,7 @@ def step_gate(ctx: Context) -> Result:
 
 # The pre-render and the locks that pin its browser count too: a new browser can draw the page differently.
 RENDERING_PATHS = ("site/", "scripts/build.py", "scripts/published.py", "scripts/display.py", "scripts/references.py", "scripts/row_checks.py",
-                   "scripts/prerender.py", "scripts/prerender.py.lock", "scripts/check_page.py.lock")
+                   "scripts/prerender.py", "scripts/prerender.py.lock", "scripts/state_pdfs.py", "scripts/state_pdfs.py.lock", "scripts/check_page.py.lock")
 
 
 def extremes(data, pointer: str = "", out: dict | None = None) -> dict:

@@ -71,6 +71,11 @@ def state_page(record_id: str) -> str:
     return STATE_PAGE.format(code=record_id.lower())
 
 
+def state_pdf(record_id: str) -> str:
+    """The state's page as a PDF file, beside it (scripts/state_pdfs.py)."""
+    return state_page(record_id).removesuffix(".html") + ".pdf"
+
+
 def state_index() -> str:
     """The former index of the state pages, in their folder: it forwards to the tracker page's table (state_pages.state_index_forward)."""
     return posixpath.join(posixpath.dirname(STATE_PAGE), "index.html")

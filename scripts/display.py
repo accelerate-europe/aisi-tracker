@@ -26,13 +26,13 @@ else:
 if __package__:
     from .agent_files import credits, state_page, state_pages_listed
     from .claim_checks import agreement_days, state_reported
-    from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
+    from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, comparison_date, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from .row_checks import row_display
     from . import summaries
 else:
     from agent_files import credits, state_page, state_pages_listed
     from claim_checks import agreement_days, state_reported
-    from published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
+    from published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, comparison_date, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from row_checks import row_display
     import summaries  # type: ignore[no-redef]
 
@@ -102,13 +102,13 @@ NON_DISPLAY_FIELDS = {
 }
 
 
-def funding_selection(records, as_of):
-    """One Budget choice: annual comparison, else latest committed own funding,
-    else latest own proposal, and a one-off amount only when nothing else
-    qualifies (it is never a year's budget: budget_not_compared). Equal dates
-    keep permanent record ID order, the tie-break that dataset.method's Budget
-    display rule leaves to the code."""
-    comparison = comparable_funding(records, as_of)
+def funding_selection(records, as_of, compared_on=None):
+    """One Budget choice: annual comparison (made for compared_on, published.comparison_date;
+    as_of when not given), else latest committed own funding, else latest own proposal,
+    and a one-off amount only when nothing else qualifies (it is never a year's budget:
+    budget_not_compared). Equal dates keep permanent record ID order, the tie-break that
+    dataset.method's Budget display rule leaves to the code."""
+    comparison = comparable_funding(records, compared_on or as_of)
     candidates = [
         n
         for n, row in enumerate(records)
@@ -1298,6 +1298,8 @@ def setup_steps(jurisdiction, union, institutes=()):
         del step["sources"]
         actor_once(step, union)
         step["status"] = max(after[i] for i in (step["id"], *step["also"]))[1]  # after the step's latest event in the authored order
+    if len(steps) == 1:  # one event is no list: on paper its full account opens the page instead (the Print principle)
+        steps[0]["account"] = next(e["description"] for e in events if e["id"] == steps[0]["id"])
     return steps
 
 
@@ -1650,7 +1652,7 @@ def derive_display(published_data):
                         cited(f"{path}/funding/{index}/annual_profile/{pn}/amount")
                         for pn, allocation in enumerate(row.get("annual_profile", []))
                         if allocation["start"]
-                        <= data["dataset"]["as_of"]
+                        <= comparison_date(data)
                         <= allocation["end"]
                     ),
                 )
@@ -1672,7 +1674,7 @@ def derive_display(published_data):
                         cited(f"{path}/funding/{fn}/annual_profile/{pn}/{key}")
                         for pn, allocation in enumerate(funding["annual_profile"])
                         if allocation["start"]
-                        <= data["dataset"]["as_of"]
+                        <= comparison_date(data)
                         <= allocation["end"]
                         for key in ("start", "end")
                     )
@@ -1691,7 +1693,7 @@ def derive_display(published_data):
             if "eur_per_person_est" in funding:
                 fc.update(ratio_citations(funding, fc, jurisdiction, jn, cited, union, rates, f"{path}/funding/{fn}"))
         comparison, budget = funding_selection(
-            institute.get("funding", []), data["dataset"]["as_of"]
+            institute.get("funding", []), data["dataset"]["as_of"], comparison_date(data)
         )
         staff, total, technical = staff_selection(institute.get("staff", []))
         funding_ids = sorted((row["id"] for row in funding_rows))
@@ -1912,6 +1914,7 @@ def derive_display(published_data):
         "changelog": changes,
         "latest_change": next(iter(changes), None),
         "counts": summary_figures(data),
+        "comparison_year": int(comparison_date(data)[:4]) if comparison_date(data) else None,
         "rule_labels": {rule["id"]: rule_label(rule) for rule in metadata.get("method", [])},
         "authority_roles": dict(ROLE_WORDS),  # one set of AI Act role words: summary pattern 4 and the page's AI Act lines
         "designation_bases": dict(BASIS_WORDS),  # and one set of words for how an authority was designated

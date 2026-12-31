@@ -198,11 +198,17 @@ def test_effective_date_year_boundary(dataset, monkeypatch):
     funding.append({**copy.deepcopy(funding[0]), "id": "next-budget", "annual_period": {"start": "2027-01-01", "end": "2027-12-31"}})
     facts = published.publish(dataset, strict=False, rereads={})
     assert facts["dataset"]["as_of"] == "2027-01-05"
-    assert published.comparable_funding(facts["institutes"][0]["funding"], facts["dataset"]["as_of"]) == 1
-    assert any("period must be calendar 2026" in error for error in build.check_consistency(dataset, strict=False))
+    # Rates of 2025 keep the comparison in 2026 (rule annual-funding), with a reminder instead of an error.
+    assert published.comparison_date(facts) == "2026-12-31"
+    assert published.comparable_funding(facts["institutes"][0]["funding"], published.comparison_date(facts)) == 0
+    assert not any("exchange_rates:" in error for error in build.check_consistency(dataset, strict=False))
+    assert len(build.comparison_year_warnings(facts)) == 1
     for rate in dataset["dataset"]["exchange_rates"]:
         rate["period"] = {"start": "2026-01-01", "end": "2026-12-31"}
     assert not any("exchange_rates:" in error for error in build.check_consistency(dataset, strict=False))
+    facts = published.publish(dataset, strict=False, rereads={})
+    assert published.comparable_funding(facts["institutes"][0]["funding"], published.comparison_date(facts)) == 1
+    assert build.comparison_year_warnings(facts) == []
     stable = copy.deepcopy(dataset)
     stable["dataset"]["version"] = "1.1.0"
     stable_facts = published.publish(stable, strict=False, rereads={})

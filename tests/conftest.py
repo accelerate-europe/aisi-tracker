@@ -75,6 +75,7 @@ def no_prerender():
     (a function-scoped stub is not yet applied there, and each xdist worker then starts Chrome)."""
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(build, "prerender", lambda site, state_pages="all": None)
+        patch.setattr(build, "state_pdfs", lambda site: None)
         yield
 
 

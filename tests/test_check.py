@@ -1241,7 +1241,7 @@ def test_scripts_without_browser_steps_are_not_used_by_the_build_or_the_gate():
 
     scripts = Path(check.__file__).parent
     modules = {p.stem: p for p in scripts.glob("*.py")}
-    used, todo = set(), ["build", "check_page", "prerender", "check"]
+    used, todo = set(), ["build", "check_page", "prerender", "state_pdfs", "check"]
     while todo:  # every module the build, the gate, the pre-render and this coordinator import, transitively
         name = todo.pop()
         if name in used or name not in modules:

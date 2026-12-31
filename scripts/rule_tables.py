@@ -27,9 +27,9 @@ SECTIONS = (
 
 
 if __package__:
-    from .published import publish
+    from .published import comparison_date, publish
 else:
-    from published import publish
+    from published import comparison_date, publish
 
 
 def cell(value: object) -> str:
@@ -375,7 +375,7 @@ class Report:
 
     def budgets(self) -> str:
         rows = []
-        as_of = self.data["dataset"]["as_of"]
+        day = comparison_date(self.data)
         for institute in self.data["institutes"]:
             current, other = [], []
             for funding in institute.get("funding", []):
@@ -386,7 +386,7 @@ class Report:
                 profile = [
                     p
                     for p in funding.get("annual_profile", [])
-                    if p["start"] <= as_of <= p["end"]
+                    if p["start"] <= day <= p["end"]
                 ]
                 window = funding.get("annual_period", {})
                 if profile:
@@ -401,7 +401,7 @@ class Report:
                         )
                 elif (
                     window
-                    and window["start"] <= as_of <= window["end"]
+                    and window["start"] <= day <= window["end"]
                     and funding.get("annual_basis_code") == "allocation_current_year"
                 ):
                     current.append(label + f"; {window['start']}/{window['end']}")

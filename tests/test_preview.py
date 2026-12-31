@@ -259,6 +259,20 @@ def test_success_failure_and_stale_attempts(tmp_path, marked, capsys):
     assert preview.read_json(tree / "manifest.json")["folders"]["next"]["run_attempt"] == 2
 
 
+def test_a_state_page_goes_out_only_with_its_own_pdf(dist, tmp_path, marked):
+    (dist / "state").mkdir(exist_ok=True)
+    (dist / "state/it.pdf").write_bytes(b"printed from the live page")
+    transform(dist, tmp_path / "out")
+    assert not (tmp_path / "out/state/it.pdf").exists()
+    site = marked()
+    (site / "state").mkdir()
+    (site / "state/it.html").write_text('<a href="it.pdf" download>Download as PDF</a>')
+    with pytest.raises(ValueError, match="1 state pages link to a PDF that is not there"):
+        publish(tmp_path / "tree", site)
+    (site / "state/it.pdf").write_bytes(b"printed from the marked page")
+    assert publish(tmp_path / "tree", site)
+
+
 def test_frozen_first_publish_identity_across_branches(tmp_path, marked):
     tree = tmp_path / "tree"
     publish(tree, marked())

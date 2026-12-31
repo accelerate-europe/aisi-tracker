@@ -900,7 +900,7 @@ def pooled(selected: list, work, workers: int, control: RunControl):
     finally:
         for job in jobs:
             job.cancel()
-        # In-flight requests use --timeout; the unit leaves an hour between the 4 h deadline and 5 h ceiling.
+        # In-flight requests use --timeout; the unit's time limit lies far enough beyond the run's own deadline for them to finish.
         pool.shutdown(wait=True, cancel_futures=True)
 
 
