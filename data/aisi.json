@@ -52177,7 +52177,7 @@
           },
           {
             "date": "2026-10-17",
-            "text": "The external paper Emerging Practices in Frontier AI Safety Frameworks was read as background and is not counted as an institute publication."
+            "text": "The paper Emerging Practices in Frontier AI Safety Frameworks, which the institute lists but which names no institution for its authors, was read as background and is not counted as an institute publication."
           },
           {
             "date": "2026-10-19",
@@ -54000,7 +54000,7 @@
           ],
           "lineage": "optstop-optimal-stopping-for-llm-evaluations",
           "attribution": "own_publication",
-          "attribution_note": "The institute publishes the tool and the post on it on its own website; the paper that introduced the tool on 14 August 2026 names it as the author's institution. Tool, paper and post count as one work.",
+          "attribution_note": "The institute presents the tool in a post on its own website, and the code is in the UK government's repository on GitHub; the paper that introduced the tool on 14 August 2026 names it as the author's institution. Tool, paper and post count as one work.",
           "qualifies_as": "published_work",
           "qualification_note": "Institute-published statistical tool for allocating model evaluation runs.",
           "credit": {
@@ -59303,7 +59303,7 @@
           },
           {
             "date": "2027-01-01",
-            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: AESIA's news page, a list without dates, and its home page, read in a search tool's copy. No publication of the institute, and no official sign that its technical core, planned for the end of 2026, has been set up. Partial check, not a full record re-check."
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: AESIA's news page, a list without dates, and its home page, read in a search tool's copy that may be older than the page read on 23 December. No publication of the institute, and no official sign that its technical core, planned for the end of 2026, has been set up. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -335363,6 +335363,13 @@
                 "id": "IN"
               },
               "status_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "notes"
             ]
           ],
           "accessed": "2027-01-01"
