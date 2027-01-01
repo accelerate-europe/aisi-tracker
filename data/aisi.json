@@ -52143,7 +52143,7 @@
           },
           {
             "date": "2027-01-01",
-            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the blog (newest 10 December), the research page (newest 18 December) and GOV.UK's results for the institute, each compared with the copy of 30 December. No new item. The paper on optimal stopping on the research page belongs to the recorded tool optstop. Partial check, not a full record re-check."
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the blog (newest 10 December), the research page (newest 18 December) and GOV.UK's results for the institute, each compared with the copy of 30 December. No new item on these lists. The paper on optimal stopping belongs to the recorded tool optstop, which now carries the paper's earlier date. Left open: arXiv 2603.15714, on a prompt injection competition, names the institute's contribution, but the institute does not list it. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -53990,21 +53990,22 @@
           ]
         },
         {
-          "date": "2026-08-27",
+          "date": "2026-08-14",
           "type": "tool",
           "title": "optstop: optimal stopping for LLM evaluations",
           "source_ids": [
             "catalogue-uk-optstop",
-            "fix-output-uk-extra-7"
+            "fix-output-uk-extra-7",
+            "catalogue-gb-9"
           ],
           "lineage": "optstop-optimal-stopping-for-llm-evaluations",
           "attribution": "own_publication",
-          "attribution_note": "AISI publishes the substantive original release on its own website. The full release statement identifies its own work; publisher and URL metadata establish who is speaking. The linked artefact and original release are counted as one lineage.",
+          "attribution_note": "The institute publishes the tool and the post on it on its own website; the paper that introduced the tool on 14 August 2026 names it as the author's institution. Tool, paper and post count as one work.",
           "qualifies_as": "published_work",
           "qualification_note": "Institute-published statistical tool for allocating model evaluation runs.",
           "credit": {
             "institute_id": "gb-aisi",
-            "date": "2026-08-27"
+            "date": "2026-08-14"
           },
           "topics": [
             "none"
@@ -61940,7 +61941,7 @@
           },
           {
             "date": "2027-01-01",
-            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the centre's home page (newest 24 November), its news, research blog (newest 23 March) and guidelines pages, compared with the copies of 30 December, and NIST's testimony of 17 December. No new publication. Two bills that would change the centre's tasks or funding have only been introduced. Partial check, not a full record re-check."
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the centre's home page (newest 24 November), its news, research blog (newest 23 March) and guidelines pages, compared with the copies of 30 December, and NIST's testimony of 17 December. No new publication on these pages. Left open: whether the recorded work on agent red-teaming takes the earlier date of its paper, arXiv 2603.15714. Two bills that would change the centre's tasks or funding have only been introduced. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -63931,7 +63932,7 @@
           },
           {
             "date": "2027-01-01",
-            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the government's page on the institute (newest 20 November) and the research programme's page at CIFAR, compared with the copies of 30 December, and the programme's newsroom (newest 7 December). No new publication. Sources differ on whether CAD 2 million announced on 3 December goes to the institute or to the research programme. Partial check, not a full record re-check."
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the government's page on the institute (newest 20 November) and the research programme's page at CIFAR, compared with the copies of 30 December, and the programme's newsroom (newest 7 December). No new publication; the research programme's yearly report is CIFAR's own. Sources differ on whether CAD 2 million announced on 3 December goes to the institute or to the research programme. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -68194,7 +68195,7 @@
           },
           {
             "date": "2027-01-01",
-            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the resources page (newest 23 July) and the sitemap, compared with the copies of 30 December. No new item. The 2026 Singapore Consensus does not count: the passages read, its list of contributors included, do not name the institute. Partial check, not a full record re-check."
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the resources page (newest 23 July) and the sitemap, compared with the copies of 30 December. No new item. Left open: whether the international network's best practice of 23 July, which the institute lists and hosts, counts as its publication; the document does not name the institute. The 2026 Singapore Consensus does not count: the passages read, its list of contributors included, do not name the institute. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -70263,9 +70264,10 @@
         "in-aisi-director-advert-2026",
         "in-ls-q1645-2026",
         "in-ls-q681-2026",
-        "in-meity-ai-consultation-paper-2026"
+        "in-meity-ai-consultation-paper-2026",
+        "in-ls-q1401-2026"
       ],
-      "notes": "Announced by the IT minister in January 2025; the November 2025 India AI Governance Guidelines call it recently established and propose testing and evaluation of AI systems for risks. The 9 May date concerns a call for partner institutions, not a verified designation date. The exact founding date remains unknown. Not a member of the international network. Projects funded under the IndiaAI Mission's safe and trusted AI pillar are mission grants, not output credited to the institute. A Hindustan Times explainer of 8 August 2026 says the institute is yet to be formally set up. Asked in parliament on 23 December 2026 whether the institute had been operationalised, the IT ministry described its tasks but did not say. The ministry's consultation paper of 24 December 2026, a draft, says the institute may initially function primarily as a technical and advisory body, and that any binding functions should be conferred only through a clear statutory mandate.",
+      "notes": "Announced by the IT minister in January 2025; the November 2025 India AI Governance Guidelines call it recently established and propose testing and evaluation of AI systems for risks. The 9 May date concerns a call for partner institutions, not a verified designation date. The exact founding date remains unknown. Not a member of the international network. Projects funded under the IndiaAI Mission's safe and trusted AI pillar are mission grants, not output credited to the institute. A Hindustan Times explainer of 8 August 2026 says the institute is yet to be formally set up. Asked in parliament on 23 December 2026 whether the institute had been operationalised, the IT ministry described its tasks, among them overseeing projects, but did not say. On 30 December it told parliament that the institute had been initiated pursuant to the guidelines of November 2025. The ministry's consultation paper of 24 December 2026, a draft, says that the framework may provide for establishing or designating a specialised technical institution, such as the institute, that it may initially function primarily as a technical and advisory body, and that any binding functions should be conferred only through a clear statutory mandate.",
       "mandate_short": "Conducting research, developing draft standards and performing safety testing.",
       "legal_basis": {
         "type": "administrative",
@@ -70579,7 +70581,7 @@
           },
           {
             "date": "2027-01-01",
-            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the ICT ministry's website, read in a search tool's copy (newest item from November, nothing on the institute), and press reports. No publication of the institute and no sign that the draft AI policy was adopted. Partial check, not a full record re-check."
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the ICT ministry's website, read in a search tool's copy older than the page read on 23 December (newest item from November, nothing on the institute), and press reports. No publication of the institute and no sign that the draft AI policy was adopted. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -118225,18 +118227,98 @@
     },
     {
       "id": "catalogue-gb-9",
-      "url": "https://arxiv.org/abs/2608.14425",
+      "url": "https://arxiv.org/pdf/2608.14425v1",
       "title": "Knowing When to Stop: Bayesian Optimal Stopping for LLM Evaluations",
       "publisher": "AI Security Institute / credited authors",
       "type": "primary",
-      "accessed": "2026-10-17",
+      "accessed": "2027-01-01",
       "language": "en",
       "published": "2026-08-14",
       "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "optstop-optimal-stopping-for-llm-evaluations",
+      "access_note": "The quotations are from version 1 of the paper, read as PDF.",
+      "excerpts": [
+        {
+          "text": "UK AI Security Institute, London, UK",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "optstop-optimal-stopping-for-llm-evaluations"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "optstop-optimal-stopping-for-llm-evaluations"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "We introduce optstop, a precision-based adaptive stopping framework that treats evaluation as a sequential measurement problem",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "optstop-optimal-stopping-for-llm-evaluations"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "14 Aug 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "optstop-optimal-stopping-for-llm-evaluations"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "optstop-optimal-stopping-for-llm-evaluations"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        }
+      ],
       "snapshot": {
-        "retrieved": "2026-10-17T14:24:01Z",
-        "sha256": "bc469f5927c11a088853cc354aae88a17eaf54f49d5d4ea8f4119e1fa11c1ae2",
-        "text_sha256": "bbdbae75e344d7fd6caeab46a2ebbf58d44594cf14f0c15bbc3f598a229e9995",
+        "retrieved": "2027-01-01T08:56:22Z",
+        "sha256": "ef769d0ee6d9361acd09cea568b16faf89d1f038460ef4cfc8e57b028d9db378",
+        "text_sha256": "a755d579504fa58b985bbc7ffca5cc646169daf0568927cc655a580ff147b7a1",
         "text_scheme": 1
       }
     },
@@ -147499,35 +147581,6 @@
                 "id": "claims-7593f17f91324cadaa46a45f0f25889c"
               },
               "text"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Aug 27, 2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "optstop-optimal-stopping-for-llm-evaluations"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "optstop-optimal-stopping-for-llm-evaluations"
-              },
-              "credit",
-              "date"
             ]
           ],
           "accessed": "2026-10-17"
@@ -334739,6 +334792,19 @@
             ]
           ],
           "accessed": "2027-01-01"
+        },
+        {
+          "text": "The framework may provide for establishment or designation of a specialised technical institution, such as the IndiaAI Safety Institute (AISI), to support the Government and sectoral regulators.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2027-01-01"
         }
       ],
       "snapshot": {
@@ -335277,6 +335343,13 @@
                 "id": "IN"
               },
               "status_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "notes"
             ]
           ],
           "accessed": "2027-01-01"
@@ -335303,6 +335376,19 @@
                 "id": "IN"
               },
               "status_note"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "The AI Governance and Economic Group, the Technology and Policy Expert Committee and the AI Safety Institute have been initiated pursuant to them.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "notes"
             ]
           ],
           "accessed": "2027-01-01"
