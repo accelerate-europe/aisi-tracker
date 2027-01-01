@@ -26086,7 +26086,9 @@
         "au-apra-ai-letter",
         "au-jasanz-accreditation",
         "au-pm-ai-protections-2026",
-        "au-oaic-adm-transparency-2026"
+        "au-oaic-adm-transparency-2026",
+        "au-jsc-ai-report-2026",
+        "au-abc-ai-committee-report-2026"
       ],
       "region": {
         "id": "009",
@@ -26507,6 +26509,15 @@
             "au-pm-ai-protections-2026"
           ],
           "opening": true
+        },
+        {
+          "id": "national_framework-7d41f0c86a2e4b7f9b35e2a90c18d6f3",
+          "date": "2026-11-24",
+          "text": "A joint committee of parliament recommends that the government urgently consider and deliver additional funding for the AI Safety Institute.",
+          "source_ids": [
+            "au-jsc-ai-report-2026",
+            "au-abc-ai-committee-report-2026"
+          ]
         }
       ]
     },
@@ -52129,6 +52140,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the institute's blog (newest 10 December) and research page (newest 18 December), GOV.UK search results naming the institute (newest 15 December), an exact-phrase search of written questions answered and written statements made from 14 December (newest hit on the institute 18 December). A paper of 18 December on language models that infer hidden personal information from people is recorded as an output. A written answer of 18 December repeats that the institute published three best practices, which the record already holds. No government response to report HC 689 was found by search (due by 18 January 2027); the committee's page could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the blog (newest 10 December), the research page (newest 18 December) and GOV.UK's results for the institute, each compared with the copy of 30 December. No new item. The paper on optimal stopping on the research page belongs to the recorded tool optstop. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -57613,6 +57628,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the SGDSN's publications (newest 21 December, on election interference and not on the institute; newest on the institute 11 December), its page on the institute, the DGE's press releases (newest 14 December, not on the institute), numerique.gouv.fr (newest 17 December, not on the institute), PEReN's news (newest 8 December), Inria's news (newest 21 December, not on the institute) and the LNE's news (newest 18 December, not on the institute). Nothing new on the institute was found. No signed text of the cooperation with Mistral AI, no act appointing the director and no public release of the EVA tool were found. ANSSI's news page could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the SGDSN's page on the institute and the first two pages of its publications (newest 21 December, not the institute's), compared with the copies of 30 December. No new work; the page of the report on CBRN-E misuse has moved and the source now cites its new address. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -58641,6 +58660,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: BSI's page on the institute (newest item 4 December), BSI's short news (newest 18 December, on cryptography and not on the institute), the digital ministry's press releases (newest 16 December, not on the institute), the Federal Network Agency's press releases (newest 23 December, not on the institute) and the Bundesrat's page of selected results of 18 December. That page names neither the institute nor the AI Act implementing law, which has been in force since 29 July 2026; the Bundesrat's budget result is already in the record. A government answer of 8 December, published in Bundestag paper 21/9739 of 11 December, says the institute will work closely with other AI safety institutes and the EU AI Office; it is recorded with its links to the Office. Nothing dated from 17 December names the institute. The interior ministry's press page could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the BSI's page on the institute and its AI page, compared with the copies of 30 December, and the digest for November. No new item; no December issue of the digest was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -59276,6 +59299,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the BOE's daily summaries of 17 to 19 and 21 to 23 December, the Council of Ministers' reference of 21 December, AESIA's news (newest 22 December) and the digital ministry's releases (newest 22 December). Nothing names the institute, and no constitutive act or appointment was found. AESIA, the host agency, announced on 22 December an agreement with the University of Santiago de Compostela, still to be signed, that includes evaluating large language models; it is not recorded because it does not name the institute. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: AESIA's news page, a list without dates, and its home page, read in a search tool's copy. No publication of the institute, and no official sign that its technical core, planned for the end of 2026, has been set up. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -59833,6 +59860,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: KI Norge's articles (newest 24 September) and web searches for the allocation letter to Digdir for 2027 and for December news on KI Norge. Nothing new was found, and no allocation letter for 2027 to Digdir. Digdir's news page and the digitalisation ministry's pages could not be read, so the absence of news there is not established. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: KI Norge's home page, articles and guidance pages, compared with the copies of 30 December. No new item. The minister's answer to parliament of 18 December repeats the budget increase already on record. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -60473,6 +60504,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the AI Office page (last updated 25 November, still more than 125 staff) and Commission digital-strategy news (newest 23 December) and library (newest 21 December). A news item of 23 December presents a position paper on robotics written by members of the GRAIL project; it is not the Office's output, and the workshop of 2 September that the Office co-organised with GRAIL adds no function that the record does not already hold. The AI Act Scientific Panel's opinion of 17 December on automated AI research is the panel's own work, not the Office's. A report the Office published on 15 July 2026, on the first meeting of its Expert Forum on Frontier AI, was missing from the record and is now recorded as an output; the older pages of the library could not all be read. No primary text gives a newer staff number. No AI Act act appears among the Official Journal acts of 17 to 23 December listed in the Publications Office's open database, and the press corner's list of 17 to 23 December shows nothing on the Office. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the AI Office's page, compared with the copy of 30 December, and the Commission's digital library (newest 21 December) and news (newest 23 December). Nothing new that counts: the position paper on robotics of 23 December and the opinion on AI research automation of 17 December were written by other bodies. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -61902,6 +61937,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the institute's page and news (newest 24 November), its research blog (newest 23 March), NIST news (newest 22 December) and the NIST Director's testimony to a Senate appropriations subcommittee on 17 December. The staff and budget figures in the testimony were already recorded. Its statement that the institute evaluated 44 models in 2026 is recorded as an example of model testing, and its list of six developers in voluntary evaluation partnerships in the notes on model access; it names no model or date. Press coverage of the hearing still calls the NIST Director the institute's acting head and reports interviews for a new director; no official text naming a new head was found. The institute's guidelines page (updated 30 September) still lists its benchmark evaluation practices as a draft, and no finalised version of its drafts was found. The Senate committee's page and Commerce press releases could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the centre's home page (newest 24 November), its news, research blog (newest 23 March) and guidelines pages, compared with the copies of 30 December, and NIST's testimony of 17 December. No new publication. Two bills that would change the centre's tasks or funding have only been introduced. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -63889,6 +63928,10 @@
           {
             "date": "2026-12-26",
             "scope": "Re-read the reports behind two entries on testing. In the network's joint multilingual exercise, Singapore's institute ran the tests, Japan and Australia ran their own, and Canada's institute contributed annotation and analysis for Cantonese, Farsi and Telugu, so this report no longer counts as model testing by the institute. The entry on model testing now rests on the National Research Council's paper of May 2026, whose project was conducted on the institute's behalf. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the government's page on the institute (newest 20 November) and the research programme's page at CIFAR, compared with the copies of 30 December, and the programme's newsroom (newest 7 December). No new publication. Sources differ on whether CAD 2 million announced on 3 December goes to the institute or to the research programme. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -65154,6 +65197,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the institute's activities listing (newest 22 December, a news digest; the digest of 18 December was also read), its outputs (newest 18 November), the Cabinet Office AI page (newest 18 December) and IPA's press list (newest 22 December). No new output or agreement was found. The draft report proposing that the institute carry out technical investigations for the state, with a basis in law, is open for comment from 18 December 2026 to 17 January 2027; this was already recorded, and it remains a proposal without a bill. No cabinet decision on the fiscal 2027 budget draft was found. METI's press list could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the output list (newest 18 November) and the activity list (newest 25 December), compared with the copies of 30 December. No new work: the two healthcare items of 3 December report on a workshop and a panel, and the news digest of 25 December belongs to the recorded series. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -68144,6 +68191,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the institute's resources page (newest 23 July 2026), the digital ministry's newsroom (newest 21 December) and IMDA's press releases, read only in an archived copy of 15 December (newest 11 December). The ministry's item of 21 December, an interview with the minister, was opened and does not name the institute. Searches found no IMDA item from 17 December naming the institute. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the resources page (newest 23 July) and the sitemap, compared with the copies of 30 December. No new item. The 2026 Singapore Consensus does not count: the passages read, its list of contributors included, do not name the institute. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -68838,6 +68889,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the department's, the ministers' and parliament's websites refused access, so they were read only in search extracts (newest in the ministers' media centre: two interview transcripts of 17 December; newest item on the institute: 8 October). The extracts show no new publication of the institute, no published answers to the Senate estimates questions due on 17 December, including on whether it tested a model before release, and no government response to the Joint Select Committee's final report. Newer items may exist. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the department's page on the institute, compared with the copy of 30 December, and the final report of the Joint Select Committee on Artificial Intelligence. No new publication. The committee's recommendation of more funding for the institute is now in the national framework. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -69714,6 +69769,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the Ministry of Digital's announcements (newest 12 December), AI Malaysia's MY-AISafe page (no dated news), its news list (newest 11 September) and its events list (newest February 2025). Press reports that AI Malaysia, through MY-AISafe, organised an AI safety and security tabletop exercise on 17 December in Putrajaya with 15 government agencies, in seven simulation rounds, and that a report on its findings is planned for early 2027. No text of the ministry or AI Malaysia on it was found; whether to record it as capacity building is left for review. The detailed action plan of the ministry's Strategic Plan 2026-2030 was not found, and the 2027 budget bill still awaited royal assent on 22 December. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the institute's page (newest 28 July) and AI Malaysia's news page, compared with the copies of 30 December. No publication of the institute. Press reports say that a report on its tabletop exercise of 17 December is to follow in early 2027. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -70153,6 +70212,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the websites of PIB, MeitY and IndiaAI refused access, so they were read only in search extracts (newest: MeitY's year-end review of 22 December). In the extracts the review covers safe and trusted AI but gives no news of the institute; its full text was not read. No other official item on the institute, no parliamentary answer naming it and no official publication of MeitY's consultation paper on a regulatory framework for AI was found. Newer items may exist. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: IndiaAI's home page, read in a search tool's copy and without dated items (the site refused a direct request), the IT ministry's consultation paper of 24 December and its answers in parliament of 23 and 30 December. No publication of the institute. The paper and the answers are now in the record. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -70513,6 +70576,10 @@
           {
             "date": "2026-12-23",
             "scope": "Post-release news re-check from 17 December 2026: the ICT ministry's news updates (newest 19 December) and the Cabinet Office's despatches (newest 9 October 2026). The ministry's item of 19 December on the World Artificial Intelligence Cooperation Organization was opened; it does not name the institute or the draft AI policy. The presidency's Cabinet briefs could not be read. No Cabinet decision on the policy was found, and a search for Kenya Gazette notices on the institute found none; the Gazette's issues could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-01",
+            "scope": "Second look at the institute's lists for items dated up to 31 December 2026, after a first reading on 30 and 31 December: the ICT ministry's website, read in a search tool's copy (newest item from November, nothing on the institute), and press reports. No publication of the institute and no sign that the draft AI policy was adopted. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -93285,13 +93352,13 @@
     },
     {
       "id": "fr-sgdsn-cbrne-evaluation-2026",
-      "url": "https://www.sgdsn.gouv.fr/publications/evaluer-detournement-de-lia-des-fins-nrbc-e-premiers-resultats-en-biologie-et-en-0",
-      "title": "Évaluer détournement de l'IA à des fins NRBC-E, premiers résultats en biologie et en chimie",
+      "url": "https://www.sgdsn.gouv.fr/publications/evaluer-le-detournement-de-lia-des-fins-nrbc-e-premiers-resultats-en-biologie-et-en",
+      "title": "Évaluer le détournement de l'IA à des fins NRBC-E, premiers résultats en biologie et en chimie",
       "title_en": "Evaluating the risk of AI misuse for CBRN-E purposes, first results in biology and chemistry",
       "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
       "type": "primary",
       "published": "2026-12-11",
-      "accessed": "2026-12-17",
+      "accessed": "2027-01-01",
       "language": "fr",
       "origin": "FR",
       "output_role": "document",
@@ -93332,7 +93399,7 @@
               "notes"
             ]
           ],
-          "accessed": "2026-12-17"
+          "accessed": "2027-01-01"
         },
         {
           "text": "Cette évaluation combine deux plateformes : EVA, qui exécute des tests de référence sur des connaissances publiques auprès de 34 modèles",
@@ -93361,7 +93428,7 @@
               "functions"
             ]
           ],
-          "accessed": "2026-12-17"
+          "accessed": "2027-01-01"
         },
         {
           "text": "RTEP, qui soumet un ensemble confidentiel d’environ 120 questions conçues par des experts à 17 modèles à poids ouverts, dans six langues et sous trois conditions d'attaque.",
@@ -93390,7 +93457,7 @@
               "functions"
             ]
           ],
-          "accessed": "2026-12-17"
+          "accessed": "2027-01-01"
         },
         {
           "text": "Des comparaisons faites avant et après la suppression de leurs garde-fous permettent d'isoler l'effet de cette suppression.",
@@ -93408,13 +93475,13 @@
               "qualification_note"
             ]
           ],
-          "accessed": "2026-12-17"
+          "accessed": "2027-01-01"
         }
       ],
       "snapshot": {
-        "retrieved": "2026-12-17T06:23:29Z",
-        "sha256": "f92335bc0c3037b9254cf8361c75f8f0e18bbec8e49b65f9e8d49d3b23206388",
-        "text_sha256": "0c443dafc294efdff00f8d9630635c57438106ef180ad513f4d54e0cf8f7bd02",
+        "retrieved": "2027-01-01T08:29:39Z",
+        "sha256": "cbe5bcdb3008a55b32d5f6a7bf80a5e8d94150777aeb51c1cf2008efaf541c73",
+        "text_sha256": "7f3dd971b873a796c1a6fb4cfce8d1cf3dc8ea0c509d33dca1461dded6f3161f",
         "text_scheme": 1
       }
     },
@@ -335245,6 +335312,97 @@
         "retrieved": "2027-01-01T08:24:35Z",
         "sha256": "053ca52b9b6b8fade87007d4060e785e17e32cef74aee89ad08a71bcc7e8eacf",
         "text_sha256": "ea91838f14ff6e51987f053a0f1d87902e9d451c12c2a024eccae1d2d7acaf53",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-jsc-ai-report-2026",
+      "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report/Artificial_intelligence__the_Australian_way",
+      "title": "Artificial intelligence – the Australian way",
+      "publisher": "Joint Select Committee on Artificial Intelligence, Parliament of Australia",
+      "type": "primary",
+      "published": "2026-11-24",
+      "accessed": "2027-01-01",
+      "language": "en",
+      "origin": "AU",
+      "access_note": "The page refuses automated requests from the maintainers' host; quotations are from the r.jina.ai text rendering read on 1 January 2027. The report's contents page is headed \"REPORT - November 2026\"; the day is from ABC News.",
+      "excerpts": [
+        {
+          "text": "The JSCAI recommends that the Australian Government urgently consider and deliver on the need to provide additional funding to the AI Safety Institute (AISI) in recognition of the fast-paced growth of, and risks associated with, developing frontier capabilities.",
+          "url": "https://r.jina.ai/https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report/Artificial_intelligence__the_Australian_way",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-7d41f0c86a2e4b7f9b35e2a90c18d6f3"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-01T08:29:46Z",
+        "sha256": "679e2aeb5ed841493313cc5f76f871340d5acf6e3cb7cb97c13a3db8ea32df39",
+        "text_sha256": "4091839dfc29372dbfcde7cb91caaec0a9eade0604ae78ff56da9afecf1f5e6f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "au-abc-ai-committee-report-2026",
+      "url": "https://www.abc.net.au/news/2026-11-24/labor-and-coalition-find-common-ground-on-ai/107422394",
+      "title": "AI inquiry backs creator payments, tougher safeguards and data centre licensing",
+      "publisher": "ABC News (Australia)",
+      "type": "secondary",
+      "published": "2026-11-24",
+      "accessed": "2027-01-01",
+      "language": "en",
+      "origin": "AU",
+      "excerpts": [
+        {
+          "text": "Posted Tue 24 Nov 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-7d41f0c86a2e4b7f9b35e2a90c18d6f3"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "The Joint Select Committee on Artificial Intelligence released its report today, making 46 recommendations to the federal government",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-7d41f0c86a2e4b7f9b35e2a90c18d6f3"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-01T08:32:56Z",
+        "sha256": "f9c65d2b63cd65a33270a49c1725ebdeeead00ff094e8d66e104c42ab9869b02",
+        "text_sha256": "67b43fa389ca744e18f74427c9c4253edbf3f5616b6996d17eb6d8f956e8a9da",
         "text_scheme": 1
       }
     }
