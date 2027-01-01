@@ -39909,7 +39909,8 @@
         "in-ls-q1645-2026",
         "in-pib-aigeg-2026",
         "in-meity-ai-consultation-paper-2026",
-        "in-pib-2026-07-27"
+        "in-pib-2026-07-27",
+        "in-ls-q1401-2026"
       ],
       "region": {
         "id": "142",
@@ -39929,10 +39930,11 @@
         ]
       },
       "status_confidence": "high",
-      "status_note": "In December 2026 a consultation paper of the IT ministry spoke of \"the proposed India AI Safety Institute\"; in July 2026 the government had said it was established.",
+      "status_note": "An IT ministry consultation paper of December 2026 calls the institute \"proposed\"; the government said in July that it was established, and on 30 December that it oversees projects.",
       "status_note_source_ids": [
         "in-meity-ai-consultation-paper-2026",
-        "in-pib-2026-07-27"
+        "in-pib-2026-07-27",
+        "in-ls-q1401-2026"
       ],
       "timeline": [
         {
@@ -40431,7 +40433,7 @@
         {
           "id": "national_framework-5d0b7a92c4e84f1fa3b6c81e27d9f045",
           "date": "2026-12-24",
-          "text": "The IT ministry is consulting on rules for AI and asks whether the AI Safety Institute should get statutory functions, such as binding evaluation requirements.",
+          "text": "The IT ministry is consulting on a regulatory framework for AI until 31 January 2027. Its paper, a draft, asks whether the AI Safety Institute should get statutory functions, such as binding evaluation requirements.",
           "source_ids": [
             "in-meity-ai-consultation-paper-2026"
           ]
@@ -70196,9 +70198,11 @@
         "in-pib-2026-07-27",
         "in-dic-director-jd",
         "in-aisi-director-advert-2026",
-        "in-ls-q1645-2026"
+        "in-ls-q1645-2026",
+        "in-ls-q681-2026",
+        "in-meity-ai-consultation-paper-2026"
       ],
-      "notes": "Announced by the IT minister in January 2025; the November 2025 India AI Governance Guidelines call it recently established and propose testing and evaluation of AI systems for risks. The 9 May date concerns a call for partner institutions, not a verified designation date. The exact founding date remains unknown. Not a member of the international network. Projects funded under the IndiaAI Mission's safe and trusted AI pillar are mission grants, not output credited to the institute. A Hindustan Times explainer of 8 August 2026 says the institute is yet to be formally set up.",
+      "notes": "Announced by the IT minister in January 2025; the November 2025 India AI Governance Guidelines call it recently established and propose testing and evaluation of AI systems for risks. The 9 May date concerns a call for partner institutions, not a verified designation date. The exact founding date remains unknown. Not a member of the international network. Projects funded under the IndiaAI Mission's safe and trusted AI pillar are mission grants, not output credited to the institute. A Hindustan Times explainer of 8 August 2026 says the institute is yet to be formally set up. Asked in parliament on 23 December 2026 whether the institute had been operationalised, the IT ministry described its tasks but did not say. The ministry's consultation paper of 24 December 2026, a draft, says the institute may initially function primarily as a technical and advisory body, and that any binding functions should be conferred only through a clear statutory mandate.",
       "mandate_short": "Conducting research, developing draft standards and performing safety testing.",
       "legal_basis": {
         "type": "administrative",
@@ -334528,15 +334532,15 @@
     },
     {
       "id": "in-meity-ai-consultation-paper-2026",
-      "url": "https://www.medianama.com/wp-content/uploads/2026/12/39be1989d4b9e7bbf5232c02ea4886ee.pdf",
+      "url": "https://static.mygov.in/innovateindia/2026/12/24/mygov-10000000002087968705.pdf",
       "title": "Consultation Paper: Regulatory Framework for Artificial Intelligence in India",
       "publisher": "Ministry of Electronics and Information Technology, India",
       "type": "primary",
       "published": "2026-12-24",
-      "accessed": "2026-12-31",
+      "accessed": "2027-01-01",
       "language": "en",
       "origin": "IN",
-      "access_note": "The ministry's paper as hosted by the news site MediaNama; the ministry's own copy could not be opened. The paper asks for comments by 15 January 2027, the government's consultation portal by 31 January 2027.",
+      "access_note": "The copy on the government's consultation portal, which asks for comments by 31 January 2027. A copy hosted by the news site MediaNama gives 15 January 2027.",
       "excerpts": [
         {
           "text": "Regulatory Framework for Artificial Intelligence in India Towards a Safe, Trusted, Innovative, Inclusive and Future-Ready AI Ecosystem Draft for Stakeholder Consultation",
@@ -334553,7 +334557,7 @@
               "text"
             ]
           ],
-          "accessed": "2026-12-31"
+          "accessed": "2027-01-01"
         },
         {
           "text": "24th December 2026",
@@ -334570,7 +334574,7 @@
               "date"
             ]
           ],
-          "accessed": "2026-12-31"
+          "accessed": "2027-01-01"
         },
         {
           "text": "What should be AISI’s mandate and governance? Should it remain primarily technical and advisory, or have specified statutory functions such as binding evaluation requirements or conformity assessment?",
@@ -334587,7 +334591,7 @@
               "text"
             ]
           ],
-          "accessed": "2026-12-31"
+          "accessed": "2027-01-01"
         },
         {
           "text": "including the possible role of the proposed India AI Safety Institute (AISI), accredited evaluators and sectoral regulators",
@@ -334600,13 +334604,80 @@
               "status_note"
             ]
           ],
-          "accessed": "2026-12-31"
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "This document is a consultation draft and does not represent a final decision of the Government of India.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-5d0b7a92c4e84f1fa3b6c81e27d9f045"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "be submitted by 31.01.2027",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-5d0b7a92c4e84f1fa3b6c81e27d9f045"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "AISI may initially function primarily as a technical and advisory body, with its findings informing decisions by competent authorities",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "Any binding evaluation, certification, approval, investigation or enforcement functions should be conferred only through a clear statutory mandate",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2027-01-01"
         }
       ],
       "snapshot": {
-        "retrieved": "2026-12-31T14:05:10Z",
-        "sha256": "397027f0a6aecdec77c2cab7e2c0b004f8bdd1e11295182ef873c55e29f8e29a",
-        "text_sha256": "ce9d3ba6d9e5331c31c8e661610511a4297a9220f107762ba677845b95c09eae",
+        "retrieved": "2027-01-01T08:17:46Z",
+        "sha256": "b2ee8b1cb01bb524ca02b3c21f9d765eebd7376344b5bd5212d93c8c2e7719ca",
+        "text_sha256": "ca7f805f0dbd18687d01701b2582618dac11cd1881b22f4d5ba2ddd0d6f325b3",
         "text_scheme": 1
       }
     },
@@ -335045,6 +335116,135 @@
         "retrieved": "2026-12-31T14:31:57Z",
         "sha256": "cca1d158458ddaf498d0692a43104971eacd4c3ee01a86bca218f27be0aa4671",
         "text_sha256": "b97609fed0299c0b5c3317b263a6907b6c63d58e9485475806be47cfe71d2be3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-ls-q681-2026",
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU681_yZZvkV.pdf",
+      "title": "IndiaAI Safety Institute (Lok Sabha unstarred question 681)",
+      "publisher": "Ministry of Electronics and Information Technology, India (Lok Sabha)",
+      "type": "primary",
+      "published": "2026-12-23",
+      "accessed": "2027-01-01",
+      "language": "en",
+      "origin": "IN",
+      "excerpts": [
+        {
+          "text": "TO BE ANSWERED ON: 23.12.2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "whether the proposed IndiaAI Safety Institute has been operationalised and if so, the details thereof",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "The Institute is responsible for promoting the safe, secure, inclusive and trustworthy development, deployment and adoption of AI in India.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "It also oversees the implementation of projects selected under the two rounds of Expressions of Interest (EoIs) under the Safe & Trusted AI pillar.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-01T08:24:34Z",
+        "sha256": "8540a562f382f7cdea978b9ad2241959641b7dd9a616548464fc7e0ddecf1a31",
+        "text_sha256": "e7062fd92c8ff05ec47d609c2b67898ce0f10c8a5c16d968c8d6de3e9a48a5d9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-ls-q1401-2026",
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU1401_BcCMSg.pdf",
+      "title": "Penetration of Artificial Intelligence (Lok Sabha unstarred question 1401)",
+      "publisher": "Ministry of Electronics and Information Technology, India (Lok Sabha)",
+      "type": "primary",
+      "published": "2026-12-30",
+      "accessed": "2027-01-01",
+      "language": "en",
+      "origin": "IN",
+      "excerpts": [
+        {
+          "text": "TO BE ANSWERED ON: 30.12.2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "status_note"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "The IndiaAI Safety Institute was announced in January 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "status_note"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        },
+        {
+          "text": "The Institute is responsible for promoting the safe, secure, inclusive and trustworthy development, deployment and adoption of AI in India, and oversees the implementation of projects selected under the two rounds of Expressions of Interest",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "status_note"
+            ]
+          ],
+          "accessed": "2027-01-01"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-01T08:24:35Z",
+        "sha256": "053ca52b9b6b8fade87007d4060e785e17e32cef74aee89ad08a71bcc7e8eacf",
+        "text_sha256": "ea91838f14ff6e51987f053a0f1d87902e9d451c12c2a024eccae1d2d7acaf53",
         "text_scheme": 1
       }
     }
