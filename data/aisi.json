@@ -7624,14 +7624,17 @@
           "id": "related_bodies-c88e0fe3212b50bd8df977e34b5123ed"
         },
         {
-          "name": "Post- och telestyrelsen (PTS)",
-          "name_en": "Swedish Post and Telecom Authority (PTS)",
-          "website": "https://pts.se/",
+          "name": "Digitaliseringsmyndigheten",
+          "name_en": "Swedish Digitalisation Authority",
+          "website": "https://digitaliseringsmyndigheten.se/",
           "counts_as_aisi": false,
           "source_ids": [
             "se-government-ai-authorities-decision-2026",
             "se-pts-temporary-ai-mandate-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "se-dmy-start-2027",
+            "se-dmy-ai-act-page",
+            "se-dmy-english-page"
           ],
           "authority_roles": [
             "market_surveillance",
@@ -7640,7 +7643,8 @@
           "designation_state": "designated",
           "designation_basis": "government_decision",
           "kind": "ai_act_authority",
-          "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+          "id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
+          "designation_note": "formed on 1 January 2027 from the Swedish Post and Telecom Authority (PTS), which the government had designated, and the Agency for Digital Government (Digg)"
         },
         {
           "name": "Integritetsskyddsmyndigheten",
@@ -7727,7 +7731,7 @@
       ],
       "next_check": {
         "date": "2027-01-11",
-        "reason": "Rescheduled from 20 November 2026. Check the AI Act authorities before their assignment, extended by the decision of 10 December 2026, ends on 1 September 2027, and after PTS and Digg merge on 1 January 2027, the NCSC report, and any government response to the AI Commission's institute recommendation."
+        "reason": "Rescheduled from 20 November 2026. Check the AI Act authorities before their assignment, extended by the decision of 10 December 2026, ends on 1 September 2027, the NCSC report, and any government response to the AI Commission's institute recommendation."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -7772,6 +7776,10 @@
           {
             "date": "2026-12-22",
             "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-02",
+            "scope": "On 1 January 2027 PTS and Digg became one agency, Digitaliseringsmyndigheten. Read its start notice, its pages on the AI Act, the AI sandbox and the AI strategy, and its ordinance (2026:1769), which replaces those of the two former agencies. The ordinance has it guide other public bodies on using AI; that concerns the government's own use and is not listed. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -7858,7 +7866,8 @@
         "se-ai-act-assignment-extended-2026",
         "se-ncsc-ai-attack-advice-2026",
         "se-foi-ai-model-evaluation-2026",
-        "se-ncsc-ai-attacks-forecast-2026"
+        "se-ncsc-ai-attacks-forecast-2026",
+        "se-dmy-start-2027"
       ],
       "region": {
         "id": "150",
@@ -7912,7 +7921,7 @@
           "code": "regulatory_enforcement",
           "basis": "mandate",
           "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-          "text": "PTS says the government assignment includes being the market-surveillance authority responsible for certain prohibited AI uses and certain high-risk AI systems.",
+          "text": "The government's assignment includes being the market-surveillance authority responsible for certain prohibited AI uses and certain high-risk AI systems.",
           "source_ids": [
             "se-pts-temporary-ai-mandate-2026"
           ]
@@ -8015,11 +8024,12 @@
                 "note": "Its June 2026 recommendations tell decision-makers and organisations to build security into every part of an AI system and limit what AI agents can reach."
               }
             ],
-            "note": "A one-off government assignment tasked Digg, together with IMY, with drawing up guidelines for the use of generative AI in public administration.",
+            "note": "A one-off government assignment tasked Digg, now part of the Swedish Digitalisation Authority, together with IMY, with drawing up guidelines for the use of generative AI in public administration.",
             "source_ids": [
               "se-gov-genai-guidelines-assignment-2024",
               "se-imy-gdpr-ai-2026",
-              "se-ncsc-ai-attack-advice-2026"
+              "se-ncsc-ai-attack-advice-2026",
+              "se-dmy-start-2027"
             ]
           },
           {
@@ -8028,11 +8038,10 @@
               {
                 "id": "bodies-1010196ad55646de9be69b254ff37057",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-                "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Swedish Post and Telecom Authority (PTS)",
-                "short": "PTS",
+                "name": "Digitaliseringsmyndigheten",
+                "name_en": "Swedish Digitalisation Authority",
                 "basis": "mandate",
-                "note": "Each is responsible for checking compliance with the AI Act's bans in its assigned areas, under a government assignment that runs until 1 September 2027."
+                "note": "It is responsible for checking compliance with the AI Act's bans in its assigned areas, under a government assignment that runs until 1 September 2027."
               },
               {
                 "id": "bodies-827f934abaf548caa797ab4f93b1bfb8",
@@ -8056,7 +8065,9 @@
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "se-ai-act-assignment-extended-2026",
-              "r5-eu-ai-act-article74"
+              "r5-eu-ai-act-article74",
+              "se-dmy-ai-act-page",
+              "se-dmy-start-2027"
             ]
           },
           {
@@ -8083,16 +8094,17 @@
               {
                 "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-                "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Swedish Post and Telecom Authority (PTS)",
-                "short": "PTS",
+                "name": "Digitaliseringsmyndigheten",
+                "name_en": "Swedish Digitalisation Authority",
                 "basis": "mandate",
                 "note": "It serves as Sweden's single point of contact for the AI Act, under a government assignment that runs until 1 September 2027."
               }
             ],
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
-              "se-ai-act-assignment-extended-2026"
+              "se-ai-act-assignment-extended-2026",
+              "se-dmy-ai-act-page",
+              "se-dmy-start-2027"
             ]
           },
           {
@@ -8126,38 +8138,29 @@
             "code": "policy_advice",
             "bodies": [
               {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8",
-                "name": "Myndigheten för digital förvaltning (Digg)",
-                "name_en": "Agency for Digital Government (Digg)",
-                "short": "Digg",
-                "website": "https://www.digg.se/",
-                "basis": "mandate",
-                "note": "Both must propose measures where needed to meet the national AI strategy's goals and report to the Finance Ministry yearly from 2027 to 2030; the two agencies are to merge on 1 January 2027."
-              },
-              {
                 "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-                "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Swedish Post and Telecom Authority (PTS)",
-                "short": "PTS",
+                "name": "Digitaliseringsmyndigheten",
+                "name_en": "Swedish Digitalisation Authority",
                 "basis": "mandate",
-                "note": "Both must propose measures where needed to meet the national AI strategy's goals and report to the Finance Ministry yearly from 2027 to 2030; the two agencies are to merge on 1 January 2027."
+                "note": "It must propose measures where needed to meet the national AI strategy's goals and report to the government yearly from 2027 to 2030, a task given to the two agencies that merged into it on 1 January 2027."
               }
             ],
             "source_ids": [
               "se-gov-ai-strategy-assignment-2026",
-              "se-pts-digg-merger-2026"
+              "se-dmy-start-2027"
             ]
           },
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "PTS, IMY, the Financial Supervisory Authority and the Medical Products Agency are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73), but the government decision that makes them market surveillance authorities runs only until 1 September 2027, before the rules for those systems apply, from 2 December 2027 for those in Annex III.",
+            "note": "The Swedish Digitalisation Authority, IMY, the Financial Supervisory Authority and the Medical Products Agency are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73), but the government decision that makes them market surveillance authorities runs only until 1 September 2027, before the rules for those systems apply, from 2 December 2027 for those in Annex III.",
             "searched": "The government's decisions of 4 June and 10 December 2026 on the AI Act's authorities; its assignment to the National Defence Radio Establishment on AI-driven cyber threats; the agencies' AI pages; searches for national AI incident reporting.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "r5-eu-ai-act-article74",
-              "se-ai-act-assignment-extended-2026"
+              "se-ai-act-assignment-extended-2026",
+              "se-dmy-start-2027"
             ]
           },
           {
@@ -8172,17 +8175,19 @@
               {
                 "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-                "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Swedish Post and Telecom Authority (PTS)",
-                "short": "PTS",
+                "name": "Digitaliseringsmyndigheten",
+                "name_en": "Swedish Digitalisation Authority",
                 "basis": "mandate",
-                "note": "It is to set up a national regulatory sandbox for AI under the AI Act, an assignment that runs until 1 September 2027."
+                "note": "It is to set up a national regulatory sandbox for AI under the AI Act in 2027, under a government assignment that runs until 1 September 2027."
               }
             ],
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "se-ai-act-assignment-extended-2026",
-              "se-pts-temporary-ai-mandate-2026"
+              "se-pts-temporary-ai-mandate-2026",
+              "se-dmy-ai-act-page",
+              "se-dmy-sandbox-page",
+              "se-dmy-start-2027"
             ]
           }
         ]
@@ -12777,7 +12782,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
-          "designation_note": "Law 1514/2026 designates it as the single point of contact. A ministerial order, Order 1577/2026, designates it as a market surveillance authority for five of the AI Act's bans and for its transparency rules from 1 January 2027."
+          "designation_note": "Law 1514/2026 designates it as the single point of contact. A ministerial order, Order 1577/2026, in force since 1 January 2027, designates it as a market surveillance authority for five of the AI Act's bans and for its transparency rules."
         },
         {
           "name": "Datatilsynet",
@@ -12795,7 +12800,7 @@
           "kind": "ai_act_authority",
           "id": "related_bodies-4783fb6b79775f88ba826c816866d991",
           "designation_state": "designated",
-          "designation_note": "two of the AI Act's bans; from 1 January 2027"
+          "designation_note": "two of the AI Act's bans; since 1 January 2027"
         },
         {
           "name": "Domstolsstyrelsen",
@@ -12862,6 +12867,10 @@
           {
             "date": "2026-12-30",
             "scope": "Read sections 1 to 20 of Law 1514/2026 on the AI Act, published on 30 December 2026 and in force from 31 December, which repeals Law 467/2025, and Order 1577/2026 under it, published the same day and in force from 1 January 2027, which names two market surveillance authorities. Looked in Lovtidende (numbers 1506 to 1632 of 2026) for other orders naming the AI Act's authorities: none found. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-02",
+            "scope": "Order 1577/2026 read again at the law portal on 2 January 2027: marked as in force, text unchanged, in force since 1 January 2027. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -12892,8 +12901,8 @@
           "dk-ai-act-2026",
           "dk-ai-order-2026"
         ],
-        "governance_note": "Law 1514/2026 makes the Danish Agency for Digital Government the central contact point for the AI Act and the Court Administration a market surveillance authority. Order 1577/2026 makes the Agency and the Danish Data Protection Agency market surveillance authorities for some of the AI Act's bans, and the Agency also for its transparency rules, from 1 January 2027. Neither the law nor the order gives a body a qualifying model-evaluation mandate.",
-        "why_none": "We found no Danish law or government decision that gives a body the task of testing advanced AI models. What we did find: the Danish Agency for Digital Government's role as central contact point for the EU AI Act, its supervision of several of the Act's bans from 1 January 2027, and a regulatory sandbox it runs with the Data Protection Agency.",
+        "governance_note": "Law 1514/2026 makes the Danish Agency for Digital Government the central contact point for the AI Act and the Court Administration a market surveillance authority. Order 1577/2026, in force since 1 January 2027, makes the Agency and the Danish Data Protection Agency market surveillance authorities for some of the AI Act's bans, and the Agency also for its transparency rules. Neither the law nor the order gives a body a qualifying model-evaluation mandate.",
+        "why_none": "We found no Danish law or government decision that gives a body the task of testing advanced AI models. What we did find: the Danish Agency for Digital Government's role as central contact point for the EU AI Act, its supervision of several of the Act's bans since 1 January 2027, and a regulatory sandbox it runs with the Data Protection Agency.",
         "log": [],
         "passes": [
           {
@@ -13044,7 +13053,7 @@
                 "name": "Digitaliseringsstyrelsen",
                 "name_en": "Danish Agency for Digital Government",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it supervises several of the AI Act's bans, including social scoring, and the AI Act's transparency rules, under a ministerial order of December 2026."
+                "note": "Since 1 January 2027 it has been the authority that supervises several of the AI Act's bans, including social scoring, and the AI Act's transparency rules, under a ministerial order of December 2026."
               },
               {
                 "id": "bodies-ba87a09a470c48f38ce2d24e45129633",
@@ -13052,7 +13061,7 @@
                 "name": "Datatilsynet",
                 "name_en": "Danish Data Protection Agency",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it supervises two of the AI Act's bans, under a ministerial order of December 2026."
+                "note": "Since 1 January 2027 it has been the authority that supervises two of the AI Act's bans, under a ministerial order of December 2026."
               },
               {
                 "id": "bodies-6b55a639dbf14b47b610a7998fc19990",
@@ -13319,7 +13328,8 @@
         "be-cse-ai-labour-2026",
         "be-cce-ai-opinion-2026",
         "be-iefh-ai-recruitment-2026",
-        "be-hrw-ai-report-2026"
+        "be-hrw-ai-report-2026",
+        "be-matz-ai-sandbox-2026"
       ],
       "region": {
         "id": "150",
@@ -13556,10 +13566,11 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027; in December 2026 the Council of Ministers approved a preliminary draft law on regulatory sandboxes for AI, and the notice on the digital minister's website does not say who would run them.",
             "searched": "The federal and Flemish AI texts; the national AI strategy; searches for a national AI regulatory sandbox.",
             "source_ids": [
-              "r5-eu-ai-act-article74"
+              "r5-eu-ai-act-article74",
+              "be-matz-ai-sandbox-2026"
             ]
           }
         ]
@@ -17575,7 +17586,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-a6e07da58c8353baadda29f2efea1372",
-          "designation_note": "all AI that the act does not leave to a sectoral authority; from 1 January 2027"
+          "designation_note": "all AI that the act does not leave to a sectoral authority; since 1 January 2027"
         },
         {
           "name": "Úrad pre normalizáciu, metrológiu a skúšobníctvo Slovenskej republiky",
@@ -17593,7 +17604,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-df4ae7e268805b7390d577eef564c628",
-          "designation_note": "from 1 January 2027"
+          "designation_note": "since 1 January 2027"
         },
         {
           "id": "related_bodies-a2fe3a87f5f05a6599eff2794f21ad55",
@@ -17606,7 +17617,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "some high-risk AI listed in the AI Act that courts use in their judicial work; from 1 January 2027",
+          "designation_note": "some high-risk AI listed in the AI Act that courts use in their judicial work; since 1 January 2027",
           "source_ids": [
             "sk-ai-act-343-2026",
             "eu-ai-act-authorities-2026",
@@ -17624,7 +17635,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "some high-risk AI listed in the AI Act, except AI that courts use; from 1 January 2027",
+          "designation_note": "some high-risk AI listed in the AI Act, except AI that courts use; since 1 January 2027",
           "source_ids": [
             "sk-ai-act-343-2026",
             "eu-ai-act-authorities-2026",
@@ -17642,7 +17653,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "some high-risk AI listed in the AI Act, except AI left to the courts' supervisor or the Inspection Service Office; from 1 January 2027",
+          "designation_note": "some high-risk AI listed in the AI Act, except AI left to the courts' supervisor or the Inspection Service Office; since 1 January 2027",
           "source_ids": [
             "sk-ai-act-343-2026",
             "eu-ai-act-authorities-2026",
@@ -17660,7 +17671,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "high-risk AI that the other sectoral authorities do not cover; from 1 January 2027",
+          "designation_note": "high-risk AI that the other sectoral authorities do not cover; since 1 January 2027",
           "source_ids": [
             "sk-ai-act-343-2026",
             "eu-ai-act-authorities-2026",
@@ -17724,6 +17735,10 @@
           {
             "date": "2026-12-30",
             "scope": "Reread section 7 of Act No. 343/2026 and its footnote 50 in the saved copy: the justice ministry's role covers only the high-risk AI the footnote names. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-02",
+            "scope": "Act 343/2026 read again at the law portal on 2 January 2027: articles I to VII have been in force since 1 January 2027, and the portal lists no later version. Compared with the copy saved in December, only one footnote number differs. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -17912,7 +17927,7 @@
           {
             "code": "model_testing",
             "bodies": [],
-            "note": "From 2027 the investment ministry is to test or technically assess AI systems when the Public Defender of Rights asks; a planned laboratory would let public bodies test how secure and robust AI is.",
+            "note": "Since 1 January 2027 the investment ministry has had the task of testing or technically assessing AI systems when the Public Defender of Rights asks; a planned laboratory would let public bodies test how secure and robust AI is.",
             "searched": "Act 343/2026 on state administration in AI, including its rule on tests for the Public Defender of Rights; the plan for the AI CyberLab project; searches for national AI model testing.",
             "source_ids": [
               "sk-ai-act-343-2026",
@@ -17951,7 +17966,7 @@
                 "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky (MIRRI SR)",
                 "name_en": "Ministry of Investment, Regional Development and Informatics of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it is to publish guidance on its website and advise businesses on applying the new act on AI and the EU AI Act."
+                "note": "Since 1 January 2027 it has had the task of publishing guidance on its website and advising businesses on applying the new act on AI and the EU AI Act."
               }
             ],
             "note": "The standards office publishes a Slovak edition of the international standard on AI management systems but is not listed, because adopting such a standard alone is not a task to work on AI standards.",
@@ -17970,7 +17985,7 @@
                 "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky (MIRRI SR)",
                 "name_en": "Ministry of Investment, Regional Development and Informatics of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it is to enforce the EU AI Act wherever the law names no other authority, and can fine companies that break its rules."
+                "note": "Since 1 January 2027 it has had the task of enforcing the EU AI Act wherever the law names no other authority, and can fine companies that break its rules."
               },
               {
                 "id": "bodies-b3f4dfe2e6fd4cb5b3b9d7344926749b",
@@ -18010,7 +18025,7 @@
                 "name": "Úrad pre normalizáciu, metrológiu a skúšobníctvo Slovenskej republiky",
                 "name_en": "Office for Standardisation, Metrology and Testing of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it is to fine those who give wrong or misleading information to the bodies that check whether AI meets the EU AI Act."
+                "note": "Since 1 January 2027 it has had the task of fining those who give wrong or misleading information to the bodies that check whether AI meets the EU AI Act."
               }
             ],
             "source_ids": [
@@ -18027,7 +18042,7 @@
                 "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky (MIRRI SR)",
                 "name_en": "Ministry of Investment, Regional Development and Informatics of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it is to coordinate the authorities responsible for AI and be the single point of contact for the EU AI Act."
+                "note": "Since 1 January 2027 it has had the task of coordinating the authorities responsible for AI and has been the single point of contact for the EU AI Act."
               },
               {
                 "id": "bodies-e0b077340543480dab7f15c399b26c84",
@@ -18035,7 +18050,7 @@
                 "name": "Úrad pre normalizáciu, metrológiu a skúšobníctvo Slovenskej republiky",
                 "name_en": "Office for Standardisation, Metrology and Testing of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it is to assess, designate and monitor the bodies that check whether AI systems meet the EU AI Act."
+                "note": "Since 1 January 2027 it has had the task of assessing, designating and monitoring the bodies that check whether AI systems meet the EU AI Act."
               },
               {
                 "id": "bodies-0b8069f37784480b9a743e7704c5274d",
@@ -18179,7 +18194,7 @@
                 "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky (MIRRI SR)",
                 "name_en": "Ministry of Investment, Regional Development and Informatics of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it has the task of setting up and running an AI regulatory sandbox, which EU law requires by 2 August 2027."
+                "note": "Since 1 January 2027 it has had the task of setting up and running an AI regulatory sandbox, which EU law requires by 2 August 2027."
               }
             ],
             "source_ids": [
@@ -27099,7 +27114,6 @@
         "cn-cac-generative-ai-measures-2023",
         "cn-npc-draft-ai-law-2026"
       ],
-      "notes": "CnAISDA, a network of research institutions, does research on evaluating the safety of frontier AI, and a text published by the Zhejiang Provincial Economic Information Centre reports government support for its formation. We found no government text that names it as China's AI safety institute.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -27777,7 +27791,7 @@
         "tw-moda-report-legislature-2026-10",
         "tw-bsmi-work-programme-2026-2"
       ],
-      "notes": "The Artificial Intelligence Basic Act has been in force since 14 January 2026. The Act requires the Ministry of Digital Affairs and other relevant agencies to provide or recommend evaluation and verification tools or methods, to help the authorities for each sector with applications found to be high-risk, which must carry clear notices or warnings. The Act gives no body the task of testing AI models. NICS has classified ten AI safety institutes abroad by type, as a basis for its work on cyber security policy and international cooperation, the ministry told the legislature in October 2026.",
+      "notes": "The Artificial Intelligence Basic Act, in force since 14 January 2026, gives no body the task of testing AI models. NICS has classified ten AI safety institutes abroad by type, as a basis for its work on cyber security policy and international cooperation, the Ministry of Digital Affairs told the legislature in October 2026.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -28540,7 +28554,7 @@
         "my-mcmc-risk-code-faq-2026",
         "my-mcmc-risk-code-2026"
       ],
-      "notes": "Aireen Omar, the chair of AI Malaysia Berhad, said on 12 September 2026 that the institute and an AI Governance Bill are the agency's priorities. The Minister of Digital announced in January 2026 that the secretariat of the ASEAN AI Safety Network will be based in Kuala Lumpur.",
+      "notes": "Aireen Omar, the chair of AI Malaysia Berhad, said on 12 September 2026 that the institute and an AI Governance Bill are among that body's priorities. The Minister of Digital announced in January 2026 that the secretariat of the ASEAN AI Safety Network will be based in Kuala Lumpur.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -29847,7 +29861,7 @@
         "kh-ocm-ai-strategy-2026-12",
         "kh-cambodianess-ai-strategy-2026-12"
       ],
-      "notes": "The draft strategy of June 2025 planned datasets for evaluating the safety of AI models in the Cambodian context, to be made by the Cambodia Academy of Digital Technology and partners. We have not seen whether the strategy approved in December 2026 keeps them. The Ministry of Post and Telecommunications sought consultants in 2026 for its National AI and Data Science Research Centre project.",
+      "notes": "An earlier draft of the strategy, dated June 2025, planned datasets for evaluating the safety of AI models in the Cambodian context, to be made by the Cambodia Academy of Digital Technology and partners. The Ministry of Post and Telecommunications sought consultants in 2026 for its National AI and Data Science Research Centre project.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -31670,7 +31684,7 @@
         "vu-dt-act-2025",
         "vu-pmo-newsletter-2024-11"
       ],
-      "notes": "Vanuatu called in August 2026 for Pacific cultural and traditional knowledge to be protected from use in AI systems without free, prior and informed consent. It asked that this be an enforceable requirement in the planned regional framework, not a voluntary principle.",
+      "notes": "Vanuatu called in August 2026 for Pacific cultural and traditional knowledge to be protected from use in AI systems without free, prior and informed consent. It asked that this be an enforceable requirement in a planned regional framework, not a voluntary principle.",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -35332,7 +35346,7 @@
           "id": "related_bodies-d013d7e9caf45ea2a58041dbdff7f325"
         }
       ],
-      "notes": "The Senate passed Bill 178/2024-2025 on 22 October 2025 and sent it to the Chamber of Deputies, where two more AI bills are pending. The bill would class a general-purpose AI model as having systemic risk by conditions that include high-impact capabilities, measured with technical tools and benchmarks.",
+      "notes": "The Senate's bill is Bill 178/2024-2025, passed on 22 October 2025. Two more AI bills are pending in the Chamber of Deputies. The Senate's bill would class a general-purpose AI model as having systemic risk by conditions that include high-impact capabilities, measured with technical tools and benchmarks.",
       "next_check": {
         "date": "2027-01-16",
         "reason": "Check whether the Chamber of Deputies passed the bill and, if so, read the final text for any testing or evaluation function."
@@ -35545,7 +35559,7 @@
         {
           "name": "Centro Nacional de Transparência Algorítmica e IA Confiável (planned)",
           "name_en": "National Centre for Algorithmic Transparency and Trustworthy AI (planned)",
-          "role": "It is a planned national research centre, provided for in action 51 of the Brazilian AI Plan (PBIA) with R$ 40 million for 2024-2028. Its remit would cover research and studies on AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit and evaluate.",
+          "role": "It is a planned national research centre, provided for in action 51 of the Brazilian AI Plan (PBIA) with R$ 40 million for 2024-2028. Its remit would cover research and studies on AI risks, safety, transparency and reliability, which the plan expects to make AI systems easier to audit and evaluate. The Presidency announced on 20 August 2026 that the applied AI research centre of the Federal University of Minas Gerais is to set it up. Mobile Time reported the same day that it is also to carry out audits and develop methods for evaluating the quality and transparency of AI models. We found no act creating it.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
@@ -35690,7 +35704,7 @@
           "id": "related_bodies-72a2065b31634da7a2fa9e6100065381"
         }
       ],
-      "notes": "The Presidency announced on 20 August 2026 that the applied AI research centre of the Federal University of Minas Gerais is to set up the National Centre for Algorithmic Transparency and Trustworthy AI. It is to develop research, methods and tools for transparency, explainability, auditability, safety, risk assessment and bias mitigation. Mobile Time reported the same day that it is also to carry out audits and develop methods for evaluating the quality and transparency of AI models. We found no act creating it. The government's Bill 6237/2025 would let ANPD and the authorities for each sector audit high-risk AI applications and designate general-purpose AI models on the market as materially relevant. A deputy's separate Bill 5960/2025 would create Insoed, a network of public and private laboratories to test, certify and set technical standards for AI.",
+      "notes": "The government's Bill 6237/2025 would let the National Data Protection Agency and the authorities for each sector audit high-risk AI applications and designate general-purpose AI models on the market as materially relevant. A deputy's separate Bill 5960/2025 would create Insoed, a network of public and private laboratories to test, certify and set technical standards for AI.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Look for the act creating the PBIA centre that the Presidency announced on 20 August 2026 and clarify duties concerning advanced models; check PL 2338/2023 and government bill 6237/2025 for later institutional acts."
@@ -36398,7 +36412,7 @@
           "id": "related_bodies-f2dd877d76525b22915a925c850f084b"
         }
       ],
-      "notes": "The Ministry of Science said in August 2026 that the government would soon present a new AI bill to replace the one in the Senate. It said that a state AI laboratory was also being designed, to help ministries and municipalities develop technology. The replacement came on 4 December 2026 as an amendment that replaces the whole text of the bill already before the Senate.",
+      "notes": "The Ministry of Science said in August 2026 that a state AI laboratory was being designed, to help ministries and municipalities develop technology.",
       "next_check": {
         "date": "2027-01-31",
         "reason": "Check the Senate's decision on the government's replacement text of 4 December 2026 and whether the text adopted creates an evaluation body."
@@ -36631,7 +36645,7 @@
           ]
         }
       ],
-      "notes": "Bill 23.771 would make MICITT responsible for registering, supervising and auditing AI systems; a committee of the Legislative Assembly backed it in September 2024.",
+      "notes": "Bill 23.771 would make the science and technology ministry responsible for registering, supervising and auditing AI systems; a committee of the Legislative Assembly backed it in September 2024.",
       "region": {
         "id": "019",
         "name": "Americas",
@@ -36994,7 +37008,9 @@
         "do-enia-pdf",
         "do-senado-fusion-2026",
         "do-map-reglamento-ia-2026",
-        "do-map-ley-administracion-digital-2026"
+        "do-map-ley-administracion-digital-2026",
+        "do-carlosfelipe-decree-787-26",
+        "do-mercado-decreto-787-26"
       ],
       "related_bodies": [
         {
@@ -37017,6 +37033,18 @@
           "id": "related_bodies-47913df4f2f05f2792deee46d62b1b89",
           "source_ids": [
             "do-enia-pdf"
+          ]
+        },
+        {
+          "name": "Consejo Nacional de Ética de la Inteligencia Artificial",
+          "name_en": "National Council on the Ethics of Artificial Intelligence",
+          "role": "Article 8 of Decree 787-26 of 2 November 2026 creates it as an advisory and coordinating body, the Carlos Felipe Law Firm reports. The decree approves the code of ethics for AI in public services.",
+          "counts_as_aisi": false,
+          "kind": "other",
+          "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae",
+          "source_ids": [
+            "do-carlosfelipe-decree-787-26",
+            "do-mercado-decreto-787-26"
           ]
         }
       ],
@@ -37255,7 +37283,7 @@
         "gd-cabinet-list-2026",
         "gd-sknpulse-cabinet-2026-11"
       ],
-      "notes": "The Digital Transformation Agency Act of August 2026 provides for an agency to lead, coordinate and oversee digital transformation across the public sector, and it takes effect on a day that the minister appoints. The Act does not mention AI and gives the agency no task of testing AI models. A regional report of July 2026 lists no national AI strategy as of early 2026.",
+      "notes": "The Digital Transformation Agency Act of August 2026 provides for an agency to lead, coordinate and oversee digital transformation across the public sector, and it takes effect on a day that the minister responsible for information and communication technology appoints. The Act does not mention AI. A regional report of July 2026 lists no national AI strategy as of early 2026.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Gazette Nos. 58 and 60 of November 2026, the rest of Nos. 59 and 61 and S.R.&O. No. 28 of 2026, none read in full on 9 December; and any gazetted assignment of AI policy or digital transformation after the 2026 election."
@@ -37938,7 +37966,7 @@
           "id": "related_bodies-db33754f4f9752359987e5af5703a161"
         }
       ],
-      "notes": "The task force has 23 members and was convened on 19 February 2026. The government says it will build on the task force's earlier work, including a UNESCO AI readiness assessment completed in 2025.",
+      "notes": "The task force has 23 members. The government says it will build on the task force's earlier work, including a UNESCO AI readiness assessment completed in 2025.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Check whether the draft AI policy is published and whether it proposes a regulator or testing body."
@@ -38042,7 +38070,7 @@
         "kn-sknis-hanley-2026",
         "recheck-lac-ctu-caitf-2026"
       ],
-      "notes": "In September 2026 the acting prime minister said that the country is advancing a whole-of-government technology strategy and supports the Caribbean AI Task Force. A regional report of July 2026 lists no national AI strategy as of early 2026.",
+      "notes": "In September 2026 the acting prime minister also said that the country is advancing a whole-of-government technology strategy. A regional report of July 2026 lists no national AI strategy as of early 2026.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Look for a government source on AI or a national digital strategy."
@@ -39232,7 +39260,7 @@
           "id": "related_bodies-d470e1c4f038548081155e8ee2182a9c"
         }
       ],
-      "notes": "The agency keeps registers of AI systems and runs a supervised sandbox. Its Resolution 0001/2025 says that compliance checks confirm that controls exist 'rather than a detailed technical review' (Art. 17) and leaves impact assessments to the operators (Art. 15). It gives the agency no task of testing AI models. It may check compliance through documents, remote audits or visits, announced in advance unless public safety is at imminent risk (Art. 28), but may not demand source code, model weights or raw training data (Art. 19).",
+      "notes": "The agency's Resolution 0001/2025 says that compliance checks confirm that controls exist 'rather than a detailed technical review' (Art. 17) and leaves impact assessments to the operators (Art. 15). The agency may check compliance through documents, remote audits or visits, announced in advance unless public safety is at imminent risk (Art. 28), but may not demand source code, model weights or raw training data (Art. 19).",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Check whether ANIA starts evaluating or certifying models directly."
@@ -40526,6 +40554,10 @@
           {
             "date": "2026-12-23",
             "scope": "The lab's task of testing AI models was entered as a claim of its own, from the press release already on record. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2027-01-02",
+            "scope": "Entered Federal Decree-Law No. 10 of 2026, which sets up the Federal Authority for Artificial Intelligence and Data. Only the title and dates of the law could be read on the legislation portal, not its articles; its tasks are given as a law firm reports them, and it is not listed in the function table. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40649,7 +40681,8 @@
         "ae-csc-ai-security-policy",
         "ae-ai-council",
         "ae-cabinet-resolution-14-2019",
-        "ae-wam-federal-ai-use-2026"
+        "ae-wam-federal-ai-use-2026",
+        "ae-cliffordchance-ai-laws-2026"
       ],
       "related_bodies": [
         {
@@ -40674,24 +40707,26 @@
           ]
         },
         {
-          "name": "Artificial Intelligence and Data Authority",
-          "role": "Policy, legislation, standards and compliance are its announced responsibilities. The June 2026 announcement says it will bring together the functions previously held by the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office. We found no text that gives it the task of testing advanced AI models.",
+          "name": "Federal Authority for Artificial Intelligence and Data",
+          "role": "A federal decree-law in force since 1 January 2027 sets it up, the law firm Clifford Chance reports. It is to bring together the functions of the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office. The same firm reports that it is to propose national policies, legislation and standards on AI and facilitate regulatory sandboxes for testing AI. We could not open the text of the decree-law, and found nothing that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3",
           "source_ids": [
-            "ae-dmo-ai-data-authority-2026"
+            "ae-dmo-ai-data-authority-2026",
+            "ae-cliffordchance-ai-laws-2026"
           ]
         },
         {
           "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
           "website": "https://ai.gov.ae/",
-          "role": "It announced a benchmark of how well AI models reflect Emirati culture and values. The announcement of June 2026 says its functions pass to the new Artificial Intelligence and Data Authority.",
+          "role": "It announced a benchmark of how well AI models reflect Emirati culture and values. The announcement of June 2026 says its functions pass to the new authority, since named the Federal Authority for Artificial Intelligence and Data.",
           "counts_as_aisi": false,
           "source_ids": [
             "ae-ai-in-the-ring-2025",
             "ae-ai-charter-2024",
-            "ae-dmo-ai-data-authority-2026"
+            "ae-dmo-ai-data-authority-2026",
+            "ae-cliffordchance-ai-laws-2026"
           ],
           "kind": "other",
           "id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af"
@@ -40710,7 +40745,7 @@
       ],
       "next_check": {
         "date": "2027-01-15",
-        "reason": "Whether the National AI Test and Validation Lab takes on evaluation of advanced models; whether the text of a law setting up the Artificial Intelligence and Data Authority has been published, and what it says about the federal AI Office."
+        "reason": "Whether the National AI Test and Validation Lab takes on evaluation of advanced models; which tasks the decree-law setting up the Federal Authority for Artificial Intelligence and Data gives it, and whether it is at work."
       },
       "region": {
         "id": "142",
@@ -40832,10 +40867,11 @@
                 "note": "Its national policy sets minimum security requirements for adopting AI in the UAE, including human oversight of critical decisions."
               }
             ],
-            "note": "The AI office is not listed because its 2024 charter, which calls for the highest safety standards and human oversight, is not addressed to those who develop, provide or deploy AI.",
+            "note": "The AI office is not listed because its 2024 charter, which calls for the highest safety standards and human oversight, is not addressed to those who develop, provide or deploy AI; the new Federal Authority for Artificial Intelligence and Data, which the law firm Clifford Chance reports is to develop and propose national standards on AI, is not listed because we could not open the decree-law that sets it up.",
             "source_ids": [
               "ae-csc-ai-security-policy",
-              "ae-ai-charter-2024"
+              "ae-ai-charter-2024",
+              "ae-cliffordchance-ai-laws-2026"
             ]
           },
           {
@@ -40873,10 +40909,10 @@
                 "note": "It is tasked with proposing policies that create good conditions for AI, advance research and promote cooperation between the public and private sectors."
               }
             ],
-            "note": "The Artificial Intelligence and Data Authority is not listed because the announcement of June 2026 reports that its creation was approved but does not show it at work yet.",
+            "note": "The Federal Authority for Artificial Intelligence and Data, set up by a decree-law in force since 1 January 2027, is not listed because we could not open the text of that law; the law firm Clifford Chance reports that it is to develop and propose national policies on AI.",
             "source_ids": [
               "ae-ai-council",
-              "ae-dmo-ai-data-authority-2026"
+              "ae-cliffordchance-ai-laws-2026"
             ]
           },
           {
@@ -40912,8 +40948,10 @@
               }
             ],
             "source_ids": [
-              "ae-cabinet-resolution-14-2019"
-            ]
+              "ae-cabinet-resolution-14-2019",
+              "ae-cliffordchance-ai-laws-2026"
+            ],
+            "note": "The Federal Authority for Artificial Intelligence and Data, set up by a decree-law in force since 1 January 2027, is not listed because we could not open the text of that law; the law firm Clifford Chance reports that it is to facilitate regulatory sandboxes for testing AI systems."
           }
         ]
       },
@@ -40939,10 +40977,11 @@
         },
         {
           "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2",
-          "date": "2026-06-14",
-          "text": "An Artificial Intelligence and Data Authority, announced in June 2026, is to take over the functions of the federal AI Office and report directly to the Cabinet.",
+          "date": "2027-01-01",
+          "text": "A federal decree-law in force since 1 January 2027 sets up the Federal Authority for Artificial Intelligence and Data, the law firm Clifford Chance reports. The authority is to take over the functions of the federal AI Office and report directly to the Cabinet.",
           "source_ids": [
-            "ae-dmo-ai-data-authority-2026"
+            "ae-dmo-ai-data-authority-2026",
+            "ae-cliffordchance-ai-laws-2026"
           ],
           "opening": true
         }
@@ -41060,7 +41099,7 @@
           ]
         }
       ],
-      "notes": "SDAIA's draft Responsible AI Policy was open for comments until 3 May 2026 and was still a draft in November 2026, according to the law firm AS&H Clifford Chance. The draft would require organisations to run safety tests before they release a high-risk AI system, and to have the results approved by SDAIA. High-risk systems would undergo yearly audits by a third party that SDAIA accredits, and SDAIA would run a supervised environment for testing new systems.",
+      "notes": "The authority's draft Responsible AI Policy was open for comments until 3 May 2026 and was still a draft in November 2026, according to the law firm AS&H Clifford Chance. Under the draft, organisations would have to run the safety tests before they release a high-risk AI system and have the results approved by the authority. High-risk systems would undergo yearly audits by a third party that the authority accredits, and the authority would run a supervised environment for testing new systems.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -42353,7 +42392,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "The draft policy would also set up an AI Testing and Evaluation Unit at the Bangladesh Computer Council to audit all public-sector uses of AI for accuracy, security weaknesses, bias and respect for national values and human rights."
+      "notes": "The draft policy would set up an AI Testing and Evaluation Unit at the Bangladesh Computer Council to audit all public-sector uses of AI for accuracy, security weaknesses, bias and respect for national values and human rights."
     },
     {
       "id": "LK",
@@ -43500,7 +43539,7 @@
           ]
         }
       ],
-      "notes": "The assessment by UNDP and the Central Agency for Information Technology (CAIT) in September 2026 covers the AI ecosystem, the use of AI in government, and AI regulation and ethics.",
+      "notes": "An assessment by UNDP and the Central Agency for Information Technology (CAIT) in September 2026 covers the AI ecosystem, the use of AI in government, and AI regulation and ethics.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Publication of the UNDP assessment and any national AI strategy or governance body."
@@ -43839,7 +43878,7 @@
           "id": "related_bodies-84b46b1ed6045ccda92920ad5e244cca"
         }
       ],
-      "notes": "The Government of National Unity presented the national AI strategy and the ethics charter in Tripoli on 1 June 2026, the digital rights organisation SMEX reported. The strategy's own risk register names political instability and institutional fragmentation as central threats to carrying it out, according to SMEX. The OECD lists the strategy with the period 2025 to 2030.",
+      "notes": "The digital rights organisation SMEX reported that the Government of National Unity presented the strategy and the charter in Tripoli on 1 June 2026. The strategy's own risk register names political instability and institutional fragmentation as central threats to carrying it out, according to SMEX. The OECD lists the strategy with a different period, 2025 to 2030.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Whether the proposed AI ethics oversight body is created and given a testing mandate."
@@ -43969,7 +44008,6 @@
           "id": "related_bodies-90908af4f8a05a00bfa0483fb6d78633"
         }
       ],
-      "notes": "Regulations.AI, a website whose summary for the Maldives is written with an AI model, describes a draft masterplan for 2025 to 2035 that would create an independent AI governance body. The draft still needs cabinet review and formal approval, according to the same site.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Cabinet approval of the masterplan and whether it creates an AI governance or testing body; whether the announced AI bill reaches parliament."
@@ -44878,7 +44916,8 @@
         "bf-aipolicy-2026",
         "bf-dmf-roadmap-2026",
         "r4-bf-ministry-ai-plan-2025",
-        "bf-voix-numerique-2026"
+        "bf-voix-numerique-2026",
+        "bf-sig-roadmap-council-2026"
       ],
       "related_bodies": [
         {
@@ -44905,7 +44944,7 @@
           ]
         }
       ],
-      "notes": "The Ministry of Digital Transition held a workshop on 17 June 2026 to validate a national AI roadmap to 2030.",
+      "notes": "On 31 December 2026 the Council of Ministers heard a communication on the draft of the national AI roadmap for 2026 to 2030.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the national AI roadmap to 2030 is adopted and whether it creates an evaluation body."
@@ -45357,7 +45396,6 @@
           "id": "related_bodies-81633c4e38365b7eae9fbdad98df2369"
         }
       ],
-      "notes": "Botswana's statement to the 2026 conference of the International Telecommunication Union says that the AI policy is still being developed.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the national AI policy is adopted and whether it creates an AI body."
@@ -47532,7 +47570,7 @@
         "ke-nacosti-ai-advisory-2025",
         "ke-cabinet-news-2026-06-30"
       ],
-      "notes": "The AI strategy's implementation roadmap says that the planned national institute is to lead research, oversight and capacity building in AI safety and governance. That wording does not mention testing AI models; the draft AI policy of July 2026, which has not been adopted, does. Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science.",
+      "notes": "The AI strategy's implementation roadmap does not mention testing AI models among the planned institute's tasks; the draft AI policy of July 2026, which has not been adopted, does.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -48197,7 +48235,7 @@
           "id": "related_bodies-f3a0c3409bb552a28e5cfc1af26c2ee7"
         }
       ],
-      "notes": "Lesotho's cabinet approved a national AI policy in 2025, and the minister signed it in June 2026. A workshop held with UN support in August 2026 drew up a draft national roadmap for computing capacity; in September 2026 the Prime Minister said Phase One of the roadmap for 2026 to 2029 had begun.",
+      "notes": "A workshop held with UN support in August 2026 drew up a draft national roadmap for computing capacity; in September 2026 the Prime Minister said Phase One of the roadmap for 2026 to 2029 had begun.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the national AI strategy is adopted and whether it proposes an evaluation body."
@@ -48435,7 +48473,7 @@
           "id": "related_bodies-699d8f5b6ff55399aabbc95b220f8a51"
         }
       ],
-      "notes": "The President of the Transition inaugurated CIAR-Mali's new site on 21 September 2026; the centre was already training students.",
+      "notes": "The President of the Transition inaugurated the new site of the Centre for Artificial Intelligence and Robotics on 21 September 2026; the centre was already training students.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -48977,7 +49015,7 @@
         }
       ],
       "status_confidence": "medium",
-      "notes": "The National AI Regulatory Sandbox proposed in Draft 6 would test and audit AI systems for robustness, safety, bias, performance and privacy, and against the requirements for high-risk systems.",
+      "notes": "The proposed sandbox's tests and audits would cover robustness, safety, bias, performance and privacy, and the requirements for high-risk systems.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -49912,7 +49950,7 @@
           "id": "related_bodies-6815b96d335c5fcbb706d77f27abd969"
         }
       ],
-      "notes": "The Council of Ministers has approved the bill, together with bills on cybersecurity and digital transformation, as the government's website reported on 1 November 2026.",
+      "notes": "Bills on cybersecurity and digital transformation were approved together with the Data and AI Regulation Bill, as the government's website reported on 1 November 2026.",
       "next_check": {
         "date": "2027-02-01",
         "reason": "Rescheduled from 30 November 2026. Obtain the authority's decree and the 2026 data and AI regulation bill, approved by the Council of Ministers, to check for a national remit to evaluate advanced models."
@@ -50615,7 +50653,7 @@
     {
       "id": "TD",
       "name": "Chad",
-      "summary": "No qualifying institute identified. The digital ministry and UNECA report prevalidation of a National AI Strategy 2027-2035 on 8 October 2026, before government adoption. The ministry lists a General Directorate for AI (organisation decree of September 2025 per the ministry; a reorganisation in October 2025 reported by Tchadinfos).",
+      "summary": "No qualifying institute identified. A first national AI strategy has been validated at a national workshop and is still to go to the Council of Ministers, the UN Economic Commission for Africa reported on 28 December 2026. The ministry lists a General Directorate for AI (organisation decree of September 2025 per the ministry; a reorganisation in October 2025 reported by Tchadinfos).",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -50685,14 +50723,15 @@
           "r4-td-uneca-ai-prevalidation-2026"
         ],
         "governance_note": "The digital ministry's report of 9 October 2026 and UNECA's press release of 8 October 2026 describe prevalidation of the national AI strategy before formal adoption. Neither specifies a national institute to evaluate advanced models.",
-        "why_none": "We found no Chadian law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft National AI Strategy for 2027 to 2035 (reviewed at a pre-validation workshop, October 2026), prepared by the UN Economic Commission for Africa with the Ministry of Telecommunications, the Digital Economy and Digitalisation."
+        "why_none": "We found no Chadian law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft National AI Strategy for 2027 to 2035 (validated at a national workshop, the UN Economic Commission for Africa reported in December 2026, but still to go to the Council of Ministers), developed under the Ministry of Telecommunications, the Digital Economy and Digitalisation with the Commission's technical support."
       },
       "source_ids": [
         "td-mten-2026-10-09",
         "td-mten-organigramme",
         "td-osiris-ia-2026",
         "td-tchadinfos-dgia-2025",
-        "r4-td-uneca-ai-prevalidation-2026"
+        "r4-td-uneca-ai-prevalidation-2026",
+        "td-uneca-strategy-validated-2026"
       ],
       "related_bodies": [
         {
@@ -51103,7 +51142,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "The Ministry of ICT and National Guidance and UNESCO held a workshop on 26 May 2026 to validate a report on Uganda's readiness for AI. The report says that regulations specific to AI and stronger data governance need more attention. On 4 June 2026 the ministry described the strategy as still being developed; by December 2026 its top management was reported to have approved it."
+      "notes": "The Ministry of ICT and National Guidance and UNESCO held a workshop on 26 May 2026 to validate a report on Uganda's readiness for AI. The report says that regulations specific to AI and stronger data governance need more attention."
     },
     {
       "id": "ZA",
@@ -51213,7 +51252,7 @@
         "za-cabinet-2026-11-27",
         "za-sabs-committees"
       ],
-      "notes": "Officials had until 30 November 2026 to submit the revised policy to the minister, TechCentral reported in October 2026. The communications department said in October 2026 that it was preparing plans for carrying out the policy at the same time, so that work can begin once it is approved. Cabinet's statement of 27 November 2026 says that, within 90 days of the return of South Africa's delegation from the United States, the national AI action plan must say which institutions are responsible. It names no safety institute.",
+      "notes": "Officials had until 30 November 2026 to submit the revised policy to the minister, TechCentral reported in October 2026. Cabinet's statement of 27 November 2026 says that the President directed that a multi-sectoral action plan on practical AI initiatives be finalised. Within 90 days of the return of his delegation from California, the plan must say which institutions are responsible. The statement names no safety institute.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -65976,7 +66015,17 @@
           ]
         }
       ],
-      "host_kind": "research_institute"
+      "host_kind": "research_institute",
+      "function_notes": [
+        {
+          "id": "function_notes-c530ae0509c44c45b12d02eb444398f0",
+          "code": "standards_guidance",
+          "text": "Article 12 of the AI Basic Act gives it research on the standardisation of AI safety. We count only the development of standards or guidance.",
+          "source_ids": [
+            "kr-aibasic-art12"
+          ]
+        }
+      ]
     },
     {
       "id": "sg-aisi",
@@ -68432,6 +68481,16 @@
           "source_ids": [
             "in-indiaai-partners-2025"
           ]
+        },
+        {
+          "id": "claims-5cf46b93559b49ff81d5fb4a8972e90a",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "mandate",
+          "text": "The government's guidelines of November 2025 say it should advise policymakers on AI safety.",
+          "source_ids": [
+            "in-guidelines-2025"
+          ]
         }
       ]
     },
@@ -69685,32 +69744,6 @@
               "mandate"
             ]
           ]
-        },
-        {
-          "text": "Established in November 2024, the Network brings together Australia, Canada, the European Union, France, Japan, Kenya",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "KE"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "transition into the International Network for Advanced AI Measurement Evaluation and Science",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "KE"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
         }
       ],
       "origin": "GB",
@@ -79812,13 +79845,6 @@
               {
                 "id": "TW"
               },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TW"
-              },
               "function_coverage",
               "cells",
               {
@@ -83154,20 +83180,6 @@
       },
       "excerpts": [
         {
-          "text": "El ministerio anunció que el Ejecutivo presentará en las próximas semanas un nuevo proyecto de ley de inteligencia artificial, que reemplazaría la iniciativa actualmente en segundo trámite en el Senado.",
-          "gloss": "The ministry announced that the executive will present a new AI bill in the coming weeks, which would replace the initiative now in its second stage in the Senate.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CL"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
           "text": "13 AGOSTO 2026",
           "gloss": "13 August 2026",
           "supports": [
@@ -83232,13 +83244,6 @@
                 "id": "CL"
               },
               "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CL"
-              },
-              "notes"
             ],
             [
               "jurisdictions",
@@ -84023,21 +84028,11 @@
               {
                 "id": "BR"
               },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "O Governo Federal também pretende desenvolver uma infraestrutura própria de armazenamento de dados dentro do país. Além disso, se comprometeu a criar um Centro Nacional de Transparência Algorítmica e IA Confiável",
-          "gloss": "The Federal Government also intends to develop its own data storage infrastructure within the country. In addition, it undertook to create a National Centre for Algorithmic Transparency and Trustworthy AI",
-          "supports": [
-            [
-              "jurisdictions",
+              "related_bodies",
               {
-                "id": "BR"
+                "id": "related_bodies-9ffbae0187445e839c78b8fc10185ad6"
               },
-              "notes"
+              "role"
             ]
           ],
           "accessed": "2026-12-22"
@@ -84595,6 +84590,17 @@
                 "id": "IN"
               },
               "summary"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-5cf46b93559b49ff81d5fb4a8972e90a"
+              },
+              "text"
             ]
           ],
           "anchors": [
@@ -88335,6 +88341,32 @@
             ]
           ],
           "accessed": "2026-12-23"
+        },
+        {
+          "text": "President Cyril Ramaphosa led a multi-sectoral delegation",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "notes"
+            ]
+          ]
+        },
+        {
+          "text": "on a working visit to Silicon Valley in California, USA",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "notes"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -96545,13 +96577,6 @@
               {
                 "id": "JM"
               },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "JM"
-              },
               "check",
               "why_none"
             ]
@@ -96945,34 +96970,6 @@
           ],
           "gloss": "The National AI Agency was created as a decentralised institution.",
           "accessed": "2026-10-17"
-        },
-        {
-          "text": "División de Registro y Apoyo, gestionando registros y proporcionando orientación",
-          "gloss": "Registry and Support Division, managing registers and providing guidance",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SV"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "El Sandbox de Innovación es un entorno de prueba supervisado por la ANIA para fomentar el desarrollo de nuevas tecnologías de IA.",
-          "gloss": "The Innovation Sandbox is a test environment supervised by ANIA to foster the development of new AI technologies.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SV"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
         },
         {
           "text": "centrándose en confirmar la existencia de dichos controles en lugar de realizar una revisión técnica detallada",
@@ -98136,6 +98133,19 @@
             ]
           ],
           "accessed": "2026-12-22"
+        },
+        {
+          "text": "“Minister” means the Minister responsible for Information and Communication Technology",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GD"
+              },
+              "notes"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -99903,19 +99913,6 @@
       },
       "excerpts": [
         {
-          "text": "Under the proposed Masterplan, the government plans to establish a dedicated, independent AI governance body to act as the primary AI regulatory authority",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "MV"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
           "text": "executing the roadmap outlined in the draft National AI Masterplan 2025-2035 following cabinet review and formal approval",
           "supports": [
             [
@@ -99923,7 +99920,7 @@
               {
                 "id": "MV"
               },
-              "notes"
+              "summary"
             ]
           ],
           "accessed": "2026-12-22"
@@ -99936,7 +99933,7 @@
               {
                 "id": "MV"
               },
-              "notes"
+              "summary"
             ]
           ],
           "accessed": "2026-12-23"
@@ -102107,13 +102104,6 @@
               {
                 "id": "BW"
               },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "BW"
-              },
               "check",
               "why_none"
             ],
@@ -102191,13 +102181,6 @@
               {
                 "id": "BW"
               },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "BW"
-              },
               "check",
               "why_none"
             ],
@@ -102227,19 +102210,6 @@
             ]
           ],
           "accessed": "2026-12-15"
-        },
-        {
-          "text": "Since the 2022 Plenipotentiary Conference, Botswana has continued to advance its digital transformation agenda",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "BW"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -102844,13 +102814,6 @@
               {
                 "id": "BF"
               },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "BF"
-              },
               "check",
               "why_none"
             ]
@@ -103113,13 +103076,6 @@
                 "id": "LS"
               },
               "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LS"
-              },
-              "notes"
             ],
             [
               "jurisdictions",
@@ -107531,6 +107487,17 @@
                 "id": "kr-aisi"
               },
               "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-c530ae0509c44c45b12d02eb444398f0"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-24",
@@ -140383,32 +140350,6 @@
           "accessed": "2026-12-22"
         },
         {
-          "text": "including the ongoing development of the National AI and Emerging Technologies Strategy.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "UG"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "Jun 4, 2026",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "UG"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
           "text": "The assessment highlights Uganda’s growing AI ecosystem",
           "supports": [
             [
@@ -153710,23 +153651,8 @@
               {
                 "id": "TD"
               },
-              "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TD"
-              },
               "check",
               "governance_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TD"
-              },
-              "check",
-              "why_none"
             ]
           ]
         },
@@ -153734,13 +153660,6 @@
           "text": "the draft strategy outlines Chad’s artificial intelligence priorities for 2027–2035.",
           "accessed": "2026-11-10",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "TD"
-              },
-              "summary"
-            ],
             [
               "jurisdictions",
               {
@@ -153772,14 +153691,6 @@
                 "id": "related_bodies-755b11e987e954d3a1467852b427f01e"
               },
               "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TD"
-              },
-              "check",
-              "why_none"
             ]
           ],
           "accessed": "2026-12-21"
@@ -163030,7 +162941,11 @@
               {
                 "id": "CN"
               },
-              "notes"
+              "related_bodies",
+              {
+                "id": "related_bodies-1bd7b9d42ab55f11b3c6c1b1e532ba59"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-22"
@@ -163044,7 +162959,11 @@
               {
                 "id": "CN"
               },
-              "notes"
+              "related_bodies",
+              {
+                "id": "related_bodies-1bd7b9d42ab55f11b3c6c1b1e532ba59"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-22"
@@ -163058,7 +162977,11 @@
               {
                 "id": "CN"
               },
-              "notes"
+              "related_bodies",
+              {
+                "id": "related_bodies-1bd7b9d42ab55f11b3c6c1b1e532ba59"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-22"
@@ -163067,13 +162990,6 @@
           "text": "中国人工智能发展与安全研究网络（China AI Safety and Development Association，英文缩写CnAISDA）",
           "gloss": "China AI Development and Safety Research Network (China AI Safety and Development Association, English abbreviation CnAISDA)",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CN"
-              },
-              "notes"
-            ],
             [
               "jurisdictions",
               {
@@ -163164,13 +163080,6 @@
               },
               "closest_body",
               "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CN"
-              },
-              "notes"
             ],
             [
               "jurisdictions",
@@ -180359,17 +180268,6 @@
               },
               "check",
               "governance_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AE"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
-              },
-              "name"
             ]
           ],
           "accessed": "2026-10-24"
@@ -180444,18 +180342,6 @@
               {
                 "id": "AE"
               },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AE"
-              },
               "check",
               "governance_note"
             ]
@@ -180509,23 +180395,6 @@
                 "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
               },
               "text"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "Sunday, June 14, 2026 3:00 PM",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AE"
-              },
-              "national_framework",
-              {
-                "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
-              },
-              "date"
             ]
           ],
           "accessed": "2026-12-22"
@@ -193638,13 +193507,6 @@
               {
                 "id": "TD"
               },
-              "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TD"
-              },
               "check",
               "governance_note"
             ]
@@ -195840,7 +195702,7 @@
       "accessed": "2026-11-10",
       "language": "ro",
       "origin": "RO",
-      "access_note": "The PDF is a scan; its text layer is machine-recognised and drops some diacritics, so quotations follow that layer.",
+      "access_note": "The PDF is a scan; its text layer is machine-recognised and drops some diacritics, so quotations follow that layer. The Chamber of Deputies has a second official copy, Pl-x 830/2026 (https://www.cdep.ro/proiecte/2026/800/30/0/pl972.pdf); it is a scan too, without a text layer, and carries the same text on the quoted pages (compared on 2 January 2027).",
       "snapshot": {
         "retrieved": "2026-11-10T22:13:10Z",
         "sha256": "eab717242648b8430abbec92fced3c8e467ddaf311d0d794d7923d39e6b5b202",
@@ -197604,58 +197466,6 @@
             ]
           ],
           "accessed": "2026-11-11"
-        },
-        {
-          "text": "The Department is developing implementation roadmaps alongside the policy so that the country can begin implementation as soon as the policy is approved",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ZA"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "Ms Jeanette Morwane, Deputy Director-General of Media and Content at the Department of Communications and Digital Technologies (DCDT)",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ZA"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "can begin implementation as soon as the policy is approved,\" concluded Ms Morwane",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ZA"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "held on 29 October 2026",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ZA"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
         }
       ],
       "snapshot": {
@@ -214538,22 +214348,6 @@
               },
               "bodies",
               {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
                 "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
               },
               "name"
@@ -214573,22 +214367,6 @@
           "text": "Regeringen ger Myndigheten för digital förvaltning (Digg) och Post- och telestyrelsen (PTS) i uppdrag att stödja genomförandet av Sveriges AI- strategi",
           "gloss": "The government tasks the Agency for Digital Government (Digg) and the Swedish Post and Telecom Authority (PTS) with supporting the implementation of Sweden's AI strategy",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "note"
-            ],
             [
               "jurisdictions",
               {
@@ -214624,22 +214402,6 @@
               },
               "bodies",
               {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
                 "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
               },
               "note"
@@ -214663,22 +214425,6 @@
               },
               "bodies",
               {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
                 "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
               },
               "note"
@@ -214690,22 +214436,6 @@
           "text": "till Regeringskansliet (Finansdepartementet)",
           "gloss": "to the Government Offices (Ministry of Finance)",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "note"
-            ],
             [
               "jurisdictions",
               {
@@ -264158,21 +263888,11 @@
               {
                 "id": "BR"
               },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-23"
-        },
-        {
-          "text": "o Centro desenvolverá pesquisas, metodologias e ferramentas de transparência, explicabilidade, auditabilidade, segurança, avaliação de riscos e mitigação de vieses",
-          "gloss": "the Centre will develop research, methods and tools for transparency, explainability, auditability, safety, risk assessment and bias mitigation",
-          "supports": [
-            [
-              "jurisdictions",
+              "related_bodies",
               {
-                "id": "BR"
+                "id": "related_bodies-9ffbae0187445e839c78b8fc10185ad6"
               },
-              "notes"
+              "role"
             ]
           ],
           "accessed": "2026-12-23"
@@ -282762,13 +282482,6 @@
               {
                 "id": "LS"
               },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LS"
-              },
               "check",
               "why_none"
             ]
@@ -282790,13 +282503,6 @@
               {
                 "id": "LS"
               },
-              "notes"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LS"
-              },
               "check",
               "why_none"
             ]
@@ -282812,13 +282518,6 @@
                 "id": "LS"
               },
               "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LS"
-              },
-              "notes"
             ],
             [
               "jurisdictions",
@@ -284120,13 +283819,6 @@
                 "id": "UG"
               },
               "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "UG"
-              },
-              "notes"
             ]
           ],
           "accessed": "2026-12-23"
@@ -289549,7 +289241,8 @@
         "sha256": "72d886eb0fc1e2f8282f13f3de8b0a45a587ee629301c079369def3da1c38319",
         "text_sha256": "861501d085927f02fe1c665b11f5404a6f4320814dc41499d3fc0fd9e384a9ac",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2027-01-02"
     },
     {
       "id": "sm-programma-economico-2027",
@@ -291944,65 +291637,6 @@
       }
     },
     {
-      "id": "se-pts-digg-merger-2026",
-      "url": "https://via.tt.se/pressmeddelande/4554097/digitaliseringsmyndigheten-far-heraldiskt-vapen?publisherId=3236104",
-      "title": "Digitaliseringsmyndigheten får heraldiskt vapen",
-      "title_en": "The Digitalisation Agency gets a coat of arms",
-      "publisher": "Swedish Post and Telecom Authority (PTS)",
-      "type": "primary",
-      "published": "2026-09-17",
-      "accessed": "2026-12-23",
-      "language": "sv",
-      "origin": "SE",
-      "excerpts": [
-        {
-          "text": "Från den 1 januari 2027 är Post- och telestyrelsen (PTS) och Myndigheten för digital förvaltning (Digg) en gemensam myndighet: Digitaliseringsmyndigheten.",
-          "gloss": "From 1 January 2027 the Swedish Post and Telecom Authority (PTS) and the Agency for Digital Government (Digg) are one joint agency: Digitaliseringsmyndigheten.",
-          "accessed": "2026-12-23",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
-              },
-              "note"
-            ]
-          ]
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-23T16:50:14Z",
-        "sha256": "e21fdccfd0e16f5b0e4313cdfecd1d8e049a789b5e5969a5e5bc8b2668870ef1",
-        "text_sha256": "5f025708c0393730f5c1c30fa363f5ce862f771f005de0152092b66a89b86e1e",
-        "text_scheme": 1
-      }
-    },
-    {
       "id": "kr-boannews-support-desk-2026",
       "url": "https://www.boannews.com/news/articleView.html?idxno=141626",
       "title": "과기정통부, ‘AI기본법 지원데스크’서 중소·스타트업 밀착 자문",
@@ -292687,13 +292321,6 @@
               },
               "check",
               "governance_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "KH"
-              },
-              "notes"
             ]
           ],
           "accessed": "2026-12-26"
@@ -294719,7 +294346,7 @@
       "published": "2026-12-30",
       "accessed": "2026-12-30",
       "legal_text": true,
-      "instrument_status_checked": "2026-12-30",
+      "instrument_status_checked": "2027-01-02",
       "language": "da",
       "origin": "DK",
       "excerpts": [
@@ -318329,6 +317956,889 @@
         "retrieved": "2026-12-31T08:58:39Z",
         "sha256": "659896ce040023d002587a79b3e2253f3a54b469894840219a3bda81c83b8253",
         "text_sha256": "3211432f816006d85d5e0753fadb04e7c83185716a6d1bdd72c58aa0bf01e0c3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-dmy-start-2027",
+      "url": "https://digitaliseringsmyndigheten.se/nyhetsarkiv/nyheter/2027-01-01-nu-ar-digitaliseringsmyndigheten-har",
+      "title": "Nu är Digitaliseringsmyndigheten här",
+      "title_en": "The Swedish Digitalisation Authority is here",
+      "publisher": "Swedish Digitalisation Authority",
+      "type": "primary",
+      "published": "2027-01-01",
+      "accessed": "2027-01-02",
+      "language": "sv",
+      "origin": "SE",
+      "excerpts": [
+        {
+          "text": "Digitaliseringsmyndigheten utgörs av en sammanslagning av Post- och telestyrelsen (PTS) och Myndigheten för digital förvaltning (Digg).",
+          "gloss": "The Swedish Digitalisation Authority is a merger of the Swedish Post and Telecom Authority (PTS) and the Agency for Digital Government (Digg).",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-1010196ad55646de9be69b254ff37057"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "Från den 1 januari är Digitaliseringsmyndigheten den samlande myndigheten för digitaliseringen av Sverige.",
+          "gloss": "Since 1 January the Swedish Digitalisation Authority has been the agency that brings together the digitalisation of Sweden.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:33:17Z",
+        "sha256": "9b56d8593d2f43bcd83d43c49867662d97c4cd2886dbb46c0fd40914acf145d2",
+        "text_sha256": "5dfe5cbca1decebea18e65999961f66986a53f3f5cfc2b8b3d00e2bde65d0d13",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-dmy-ai-act-page",
+      "url": "https://digitaliseringsmyndigheten.se/omraden/ai-och-data/ai-forordningen",
+      "title": "AI-förordningen",
+      "title_en": "The AI Act",
+      "publisher": "Swedish Digitalisation Authority",
+      "type": "primary",
+      "accessed": "2027-01-02",
+      "language": "sv",
+      "origin": "SE",
+      "excerpts": [
+        {
+          "text": "I väntan på ny svensk lagstiftning har regeringen gett oss och flera andra myndigheter i uppdrag att vara nationella behöriga myndigheter enligt AI-förordningen",
+          "gloss": "Pending new Swedish legislation, the government has tasked us and several other agencies with being national competent authorities under the AI Act",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-1010196ad55646de9be69b254ff37057"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "vara marknadskontrollmyndighet för vissa förbjudna AI-användningar och vissa AI-system med hög risk samt för flera av transparenskraven",
+          "gloss": "to be the market surveillance authority for certain prohibited uses of AI and certain high-risk AI systems, and for several of the transparency requirements",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-1010196ad55646de9be69b254ff37057"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:33:18Z",
+        "sha256": "3d0ba258c7c241f65d2a6c2b66cbb5a82139c9198273d2e1d68dc797f4cb8f94",
+        "text_sha256": "2673d15748b752a987f8bdbfc9383e7c5114b9005cfd944ba2c2c659b6bceb92",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-dmy-sandbox-page",
+      "url": "https://digitaliseringsmyndigheten.se/omraden/ai-och-data/ai-forordningen/innovationsstod-genom-regulatorisk-sandlada-for-ai",
+      "title": "Innovationsstöd genom regulatorisk sandlåda för AI",
+      "title_en": "Support for innovation through a regulatory sandbox for AI",
+      "publisher": "Swedish Digitalisation Authority",
+      "type": "primary",
+      "accessed": "2027-01-02",
+      "language": "sv",
+      "origin": "SE",
+      "excerpts": [
+        {
+          "text": "Svensk nationell regulatorisk sandlåda för AI inrättas under 2027",
+          "gloss": "A Swedish national regulatory sandbox for AI is to be set up during 2027",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:33:19Z",
+        "sha256": "65abfb0a9e20e0b5adb03e5a2db325c95941ee2a7efb41087337c2c2579dd888",
+        "text_sha256": "747b550e415ced4ab5627485a634fc8c235e37cfde4382960d152e8b8eb10eb6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-dmy-english-page",
+      "url": "https://digitaliseringsmyndigheten.se/en/english",
+      "title": "English",
+      "publisher": "Swedish Digitalisation Authority",
+      "type": "primary",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "origin": "SE",
+      "excerpts": [
+        {
+          "text": "Tasks for the Swedish Digitalisation Authority",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "name_en"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:33:20Z",
+        "sha256": "5f2707d849d4862f608b8cb7f9043e4d3e34fc7c8f3393adb2e47aea90804d6e",
+        "text_sha256": "8646861352ee6dc7bf7f9f7db575a3c42c02e80a2a081c5d390a32766e5743f9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ae-cliffordchance-ai-laws-2026",
+      "url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/12/a-new-era-for-ai-data-and-digital-infrastructure-regulation-in-the-uae.pdf",
+      "title": "A New Era for AI, Data and Digital Infrastructure Regulation in the UAE",
+      "publisher": "Clifford Chance",
+      "type": "secondary",
+      "published": "2026-12-23",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "origin": "AE",
+      "access_note": "Law firm briefing on Federal Decree-Law No. 10 of 2026, cited because the federal legislation portal (https://uaelegislation.gov.ae/ar/legislations/7351) refuses automated readers. The portal's entry, read through a search tool on 1 January 2027, gives the law's title and its dates (issued 2 October 2026, gazetted 14 October 2026, in force 1 January 2027), not its articles.",
+      "excerpts": [
+        {
+          "text": "The AI and Data Authority Law establishes the Federal Authority for Artificial Intelligence and Data",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af"
+              },
+              "role"
+            ]
+          ]
+        },
+        {
+          "text": "The AI and Data Authority Law comes into force on 1 January 2027.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "AI regulation and policy: Developing and proposing national policies, legislation, strategies and standards relating to AI.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "AI development and testing: Facilitating regulatory sandboxes for testing AI systems",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:37:05Z",
+        "sha256": "62d4924d24bfd5066ed8fcde6ecbaf4d319f12f376d33d1eefda84c63811714b",
+        "text_sha256": "08c2f36e24be78bae1540ee7056421772af35c09e32494f23f30f0dbe4917551",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "be-matz-ai-sandbox-2026",
+      "url": "https://matz.belgium.be/fr/actualites/strategie-nationale-en-matiere-dia-vanessa-matz-et-david-clarinval-posent-les-bases",
+      "title": "Stratégie nationale en matière d'IA : Vanessa Matz et David Clarinval posent les bases légales des bacs à sable réglementaires pour accélérer l'innovation",
+      "publisher": "Minister for Digital Affairs, Belgium",
+      "type": "primary",
+      "published": "2026-12-18",
+      "accessed": "2027-01-02",
+      "language": "fr",
+      "origin": "BE",
+      "title_en": "National AI strategy: Vanessa Matz and David Clarinval lay the legal basis for regulatory sandboxes to speed up innovation",
+      "access_note": "The site refuses plain requests and opens in a browser. The notice is dated 18 December 2026 and says the Council approved the draft that day; a newspaper article of 23 December places the approval on a Tuesday, which 18 December was not, so the record gives the month only.",
+      "excerpts": [
+        {
+          "text": "Le Conseil des ministres a approuvé, sur proposition de la ministre chargée du Numérique, Vanessa Matz, et du ministre de l'Economie David Clarinval, un avant-projet de loi visant à créer des environnements de test encadrés, appelés « bacs à sable réglementaires »",
+          "gloss": "The Council of Ministers approved, on a proposal from the minister for digital affairs, Vanessa Matz, and the minister for the economy, David Clarinval, a preliminary draft law to create supervised test environments, called “regulatory sandboxes”",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:57:34Z",
+        "sha256": "24477dfabe0b1b2174bbd5d951ca45d8beba214c4647077feb6c7665e57e3cdd",
+        "text_sha256": "f08d3ab56f6ffa2756eb6086ea5018846640680ffa7ac6dee81d8c84410e8046",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "bf-sig-roadmap-council-2026",
+      "url": "https://gouvernement.gov.bf/actualites/intelligence-artificielle-un-projet-de-feuille-de-route-nationale-estime-a-30-milliards-de-f-cfa/",
+      "title": "Intelligence artificielle : un projet de feuille de route nationale estimé à 30 milliards de F CFA",
+      "publisher": "Service d'Information du Gouvernement (Burkina Faso)",
+      "type": "primary",
+      "published": "2026-12-31",
+      "accessed": "2027-01-02",
+      "language": "fr",
+      "origin": "BF",
+      "title_en": "Artificial intelligence: a draft national roadmap estimated at 30 billion CFA francs",
+      "excerpts": [
+        {
+          "text": "Le Conseil des ministres du 31 décembre 2026 a entendu une communication relative au projet de Feuille de route nationale de l’intelligence artificielle du Burkina Faso 2026-2030.",
+          "gloss": "The Council of Ministers of 31 December 2026 heard a communication on the draft national artificial intelligence roadmap of Burkina Faso 2026-2030.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BF"
+              },
+              "notes"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:37:05Z",
+        "sha256": "b57d14839769c25a37911a4c52e407758322e9a0f62162edd98c264d7eab3a75",
+        "text_sha256": "9398798dbcdfaabeb83c64b81f93980fd0b2868a7fa1033ed74fce58be0bf5e7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "do-carlosfelipe-decree-787-26",
+      "url": "https://fc-abogados.com/en/Decree-787-26-Artificial-intelligence-public-services/",
+      "title": "Decree 787-26: Rules for artificial intelligence in Dominican public services",
+      "publisher": "Carlos Felipe Law Firm",
+      "type": "secondary",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "origin": "DO",
+      "access_note": "Cited because the official copies of the decree (National Council of Export Free Zones, budget office) refuse automated readers. Article 8 was read through a search tool on 1 January 2027 in the budget office's copy, which gives the council's Spanish name and calls it an 'órgano consultivo y de coordinación'.",
+      "excerpts": [
+        {
+          "text": "Article 8 creates the National Council for Ethics in Artificial Intelligence as an advisory and coordinating body.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
+              },
+              "name_en"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
+              },
+              "role"
+            ]
+          ]
+        },
+        {
+          "text": "Decree No. 787-26, dated November 2, 2026 , approves in Article 1 the Code of Ethics for Artificial Intelligence in Public Services of the Dominican Republic",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
+              },
+              "role"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:37:33Z",
+        "sha256": "07a139c3331231909d2fc70ae9ef9d0929d1602177f4be9f1a61ee93f6ebfc70",
+        "text_sha256": "4b022d3629918c56f302a37a9b67fe4a62ed59c37784f0d85002fc826f1cdfef",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "td-uneca-strategy-validated-2026",
+      "url": "https://www.uneca.org/stories/chad-validates-its-first-national-artificial-intelligence-ai-strategy-eca-support",
+      "title": "Chad Validates its first National Artificial Intelligence (AI) Strategy with ECA support",
+      "publisher": "United Nations Economic Commission for Africa",
+      "type": "primary",
+      "published": "2026-12-28",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "origin": "United Nations",
+      "excerpts": [
+        {
+          "text": "The Republic of Chad validated its first National Artificial Intelligence Strategy (NAIS) during a national closing workshop held in N’Djamena.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "check",
+              "why_none"
+            ]
+          ]
+        },
+        {
+          "text": "The strategy will be submitted to the Council of Ministers for formal adoption",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "check",
+              "why_none"
+            ]
+          ]
+        },
+        {
+          "text": "Developed under the leadership of the Ministry of Telecommunications, the Digital Economy and Digitalisation, with technical support from the United Nations Economic Commission for Africa (ECA)",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "check",
+              "why_none"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:37:05Z",
+        "sha256": "8f36655c9666d2134404360d625ced960fa2d2334cc965e4167d8c3240dcc3c2",
+        "text_sha256": "973ed20154ece695b95834e39b19ebf8e177d30f5314c5c876a6a9fdb3412126",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "do-mercado-decreto-787-26",
+      "url": "https://revistamercado.do/money-invest/codigo-etica-inteligencia-artificial-decreto-787-26/",
+      "title": "Código de Ética de la IA en RD: qué prohíbe el decreto 787-26 y qué cambia en tus trámites",
+      "publisher": "Revista Mercado",
+      "type": "secondary",
+      "published": "2026-11-04",
+      "accessed": "2027-01-02",
+      "language": "es",
+      "origin": "DO",
+      "excerpts": [
+        {
+          "text": "El decreto crea también el Consejo Nacional de Ética de la Inteligencia Artificial, un órgano consultivo",
+          "gloss": "The decree also creates the National Council on the Ethics of Artificial Intelligence, an advisory body",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
+              },
+              "role"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T08:06:47Z",
+        "sha256": "86e32dca189a15199034d15d78b62519d02b443837e5a89115c68eb55ad3b0f7",
+        "text_sha256": "d6da4951377e16c790e9427095484f69fe44dc8f3ed1d6a00b22ed7b9437041a",
         "text_scheme": 1
       }
     }
