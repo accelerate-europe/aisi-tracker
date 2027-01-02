@@ -93,7 +93,6 @@
       "lineage": "ctf-evaluation-2026",
       "source_ids": [
         "fr-sgdsn-ctf-evaluation-report-2026",
-        "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
       ]
     },
@@ -102,7 +101,6 @@
       "lineage": "narratives-audit-2026",
       "source_ids": [
         "fr-sgdsn-narratives-audit-report-2026",
-        "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
       ]
     },
@@ -111,7 +109,6 @@
       "lineage": "refusal-line-2026",
       "source_ids": [
         "fr-sgdsn-refusal-report-2026",
-        "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
       ]
     },
@@ -119,7 +116,6 @@
       "institute_id": "fr-inesia",
       "lineage": "trackllm-2026",
       "source_ids": [
-        "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
       ]
     },
@@ -127,8 +123,22 @@
       "institute_id": "fr-inesia",
       "lineage": "paname-2026",
       "source_ids": [
+        "fr-sgdsn-inesia-day-2026-12"
+      ]
+    },
+    {
+      "institute_id": "fr-inesia",
+      "lineage": "evaluating-ai-for-national-security-2026",
+      "source_ids": [
         "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
+      ]
+    },
+    {
+      "institute_id": "ca-caisi",
+      "lineage": "fine-tuning-lowers-safety-and-disrupts-evaluation-consistency",
+      "source_ids": [
+        "ca-nrc-2506-17209-text"
       ]
     },
     {
@@ -164,6 +174,14 @@
     },
     {
       "institute_id": "eu-ai-office",
+      "lineage": "marking-ai-audio-2026",
+      "source_ids": [
+        "eu-study-marking-audio",
+        "eu-study-marking-audio-record"
+      ]
+    },
+    {
+      "institute_id": "eu-ai-office",
       "lineage": "harmful-manipulation-evaluation-2026",
       "source_ids": [
         "eu-manipulation-report-2026",
@@ -172,6 +190,14 @@
     }
   ],
   "first_output": [
+    {
+      "institute_id": "eu-ai-office",
+      "lineage": "gpai-questions-answers",
+      "source_ids": [
+        "eu-gpai-qa-library-entry",
+        "eu-gpai-code-second-draft-page"
+      ]
+    },
     {
       "institute_id": "gb-aisi",
       "lineage": "frontier-ai-taskforce-first-progress-report",
