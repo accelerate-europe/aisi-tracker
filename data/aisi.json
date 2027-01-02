@@ -28543,7 +28543,7 @@
         "my-mcmc-risk-code-faq-2026",
         "my-mcmc-risk-code-2026"
       ],
-      "notes": "Aireen Omar, the chair of AI Malaysia Berhad, said on 12 September 2026 that the institute and an AI Governance Bill are that body's priorities. The Minister of Digital announced in January 2026 that the secretariat of the ASEAN AI Safety Network will be based in Kuala Lumpur.",
+      "notes": "Aireen Omar, the chair of AI Malaysia Berhad, said on 12 September 2026 that the institute and an AI Governance Bill are among that body's priorities. The Minister of Digital announced in January 2026 that the secretariat of the ASEAN AI Safety Network will be based in Kuala Lumpur.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -29850,7 +29850,7 @@
         "kh-ocm-ai-strategy-2026-12",
         "kh-cambodianess-ai-strategy-2026-12"
       ],
-      "notes": "The draft strategy of June 2025 planned datasets for evaluating the safety of AI models in the Cambodian context, to be made by the Cambodia Academy of Digital Technology and partners. The Ministry of Post and Telecommunications sought consultants in 2026 for its National AI and Data Science Research Centre project.",
+      "notes": "An earlier draft of the strategy, dated June 2025, planned datasets for evaluating the safety of AI models in the Cambodian context, to be made by the Cambodia Academy of Digital Technology and partners. The Ministry of Post and Telecommunications sought consultants in 2026 for its National AI and Data Science Research Centre project.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -36998,7 +36998,8 @@
         "do-senado-fusion-2026",
         "do-map-reglamento-ia-2026",
         "do-map-ley-administracion-digital-2026",
-        "do-carlosfelipe-decree-787-26"
+        "do-carlosfelipe-decree-787-26",
+        "do-mercado-decreto-787-26"
       ],
       "related_bodies": [
         {
@@ -37031,7 +37032,8 @@
           "kind": "other",
           "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae",
           "source_ids": [
-            "do-carlosfelipe-decree-787-26"
+            "do-carlosfelipe-decree-787-26",
+            "do-mercado-decreto-787-26"
           ]
         }
       ],
@@ -37270,7 +37272,7 @@
         "gd-cabinet-list-2026",
         "gd-sknpulse-cabinet-2026-11"
       ],
-      "notes": "The Digital Transformation Agency Act of August 2026 provides for an agency to lead, coordinate and oversee digital transformation across the public sector, and it takes effect on a day that the minister responsible for information and communication technology appoints. The Act does not mention AI and gives the agency no task of testing AI models. A regional report of July 2026 lists no national AI strategy as of early 2026.",
+      "notes": "The Digital Transformation Agency Act of August 2026 provides for an agency to lead, coordinate and oversee digital transformation across the public sector, and it takes effect on a day that the minister responsible for information and communication technology appoints. The Act does not mention AI. A regional report of July 2026 lists no national AI strategy as of early 2026.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Gazette Nos. 58 and 60 of November 2026, the rest of Nos. 59 and 61 and S.R.&O. No. 28 of 2026, none read in full on 9 December; and any gazetted assignment of AI policy or digital transformation after the 2026 election."
@@ -39247,7 +39249,7 @@
           "id": "related_bodies-d470e1c4f038548081155e8ee2182a9c"
         }
       ],
-      "notes": "The agency's Resolution 0001/2025 says that compliance checks confirm that controls exist 'rather than a detailed technical review' (Art. 17) and leaves impact assessments to the operators (Art. 15). It gives the agency no task of testing AI models. The agency may check compliance through documents, remote audits or visits, announced in advance unless public safety is at imminent risk (Art. 28), but may not demand source code, model weights or raw training data (Art. 19).",
+      "notes": "The agency's Resolution 0001/2025 says that compliance checks confirm that controls exist 'rather than a detailed technical review' (Art. 17) and leaves impact assessments to the operators (Art. 15). The agency may check compliance through documents, remote audits or visits, announced in advance unless public safety is at imminent risk (Art. 28), but may not demand source code, model weights or raw training data (Art. 19).",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Check whether ANIA starts evaluating or certifying models directly."
@@ -195689,7 +195691,7 @@
       "accessed": "2026-11-10",
       "language": "ro",
       "origin": "RO",
-      "access_note": "The PDF is a scan; its text layer is machine-recognised and drops some diacritics, so quotations follow that layer.",
+      "access_note": "The PDF is a scan; its text layer is machine-recognised and drops some diacritics, so quotations follow that layer. The Chamber of Deputies has a second official copy, Pl-x 830/2026 (https://www.cdep.ro/proiecte/2026/800/30/0/pl972.pdf); it is a scan too, without a text layer, and carries the same text on the quoted pages (compared on 2 January 2027).",
       "snapshot": {
         "retrieved": "2026-11-10T22:13:10Z",
         "sha256": "eab717242648b8430abbec92fced3c8e467ddaf311d0d794d7923d39e6b5b202",
@@ -318666,17 +318668,6 @@
               {
                 "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
               },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "DO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
-              },
               "name_en"
             ],
             [
@@ -318789,6 +318780,54 @@
         "retrieved": "2027-01-02T07:37:05Z",
         "sha256": "8f36655c9666d2134404360d625ced960fa2d2334cc965e4167d8c3240dcc3c2",
         "text_sha256": "973ed20154ece695b95834e39b19ebf8e177d30f5314c5c876a6a9fdb3412126",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "do-mercado-decreto-787-26",
+      "url": "https://revistamercado.do/money-invest/codigo-etica-inteligencia-artificial-decreto-787-26/",
+      "title": "Código de Ética de la IA en RD: qué prohíbe el decreto 787-26 y qué cambia en tus trámites",
+      "publisher": "Revista Mercado",
+      "type": "secondary",
+      "published": "2026-11-04",
+      "accessed": "2027-01-02",
+      "language": "es",
+      "origin": "DO",
+      "excerpts": [
+        {
+          "text": "El decreto crea también el Consejo Nacional de Ética de la Inteligencia Artificial, un órgano consultivo",
+          "gloss": "The decree also creates the National Council on the Ethics of Artificial Intelligence, an advisory body",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
+              },
+              "role"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T08:06:47Z",
+        "sha256": "86e32dca189a15199034d15d78b62519d02b443837e5a89115c68eb55ad3b0f7",
+        "text_sha256": "d6da4951377e16c790e9427095484f69fe44dc8f3ed1d6a00b22ed7b9437041a",
         "text_scheme": 1
       }
     }
