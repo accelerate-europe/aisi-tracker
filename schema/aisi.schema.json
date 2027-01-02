@@ -2326,7 +2326,7 @@
                     "dataset",
                     "other"
                   ],
-                  "description": "digest: one issue of a periodic digest, such as a monthly digest; each issue is one item. Whether an item counts towards Evaluation work is set by qualifies_as, not by its type."
+                  "description": "digest: a periodic digest that mainly collects news, such as a monthly digest; all its issues are one item, dated by the first. A periodic report with its own analysis or results is a report, and each issue is one item. Whether an item counts towards Evaluation work is set by qualifies_as, not by its type."
                 },
                 "title": {
                   "type": "string",
@@ -5215,7 +5215,7 @@
             "works_with",
             "planned"
           ],
-          "description": "member: the institute is a federation of existing bodies and the founding text lists this body as a constituent. planned: the text is future tense or a mandate and no current joint work is quoted. works_with: otherwise. The shown words are in dataset.vocabularies.partner_relation."
+          "description": "member: the institute is a federation of existing bodies and its founding text or a later official text lists the partner as a constituent. planned: the text is future tense or a mandate and no current joint work is quoted. works_with: otherwise. The shown words are in dataset.vocabularies.partner_relation."
         },
         "cyber_agency": {
           "const": true,
