@@ -7617,14 +7617,17 @@
           "id": "related_bodies-c88e0fe3212b50bd8df977e34b5123ed"
         },
         {
-          "name": "Post- och telestyrelsen (PTS)",
-          "name_en": "Swedish Post and Telecom Authority (PTS)",
-          "website": "https://pts.se/",
+          "name": "Digitaliseringsmyndigheten",
+          "name_en": "Swedish Digitalisation Authority",
+          "website": "https://digitaliseringsmyndigheten.se/",
           "counts_as_aisi": false,
           "source_ids": [
             "se-government-ai-authorities-decision-2026",
             "se-pts-temporary-ai-mandate-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "se-dmy-start-2027",
+            "se-dmy-ai-act-page",
+            "se-dmy-english-page"
           ],
           "authority_roles": [
             "market_surveillance",
@@ -7633,7 +7636,8 @@
           "designation_state": "designated",
           "designation_basis": "government_decision",
           "kind": "ai_act_authority",
-          "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+          "id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
+          "designation_note": "formed on 1 January 2027 from the Swedish Post and Telecom Authority (PTS), which the government had designated, and the Agency for Digital Government (Digg)"
         },
         {
           "name": "Integritetsskyddsmyndigheten",
@@ -7720,7 +7724,7 @@
       ],
       "next_check": {
         "date": "2027-01-11",
-        "reason": "Rescheduled from 20 November 2026. Check the AI Act authorities before their assignment, extended by the decision of 10 December 2026, ends on 1 September 2027, and after PTS and Digg merge on 1 January 2027, the NCSC report, and any government response to the AI Commission's institute recommendation."
+        "reason": "Rescheduled from 20 November 2026. Check the AI Act authorities before their assignment, extended by the decision of 10 December 2026, ends on 1 September 2027, the NCSC report, and any government response to the AI Commission's institute recommendation."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -7765,6 +7769,10 @@
           {
             "date": "2026-12-22",
             "scope": "Searched for national bodies under all 12 functions, without a date limit. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-02",
+            "scope": "On 1 January 2027 PTS and Digg became one agency, Digitaliseringsmyndigheten. Read its start notice, its pages on the AI Act, the AI sandbox and the AI strategy, and its ordinance (2026:1769), which replaces those of the two former agencies. The ordinance has it guide other public bodies on using AI; that concerns the government's own use and is not listed. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -7851,7 +7859,8 @@
         "se-ai-act-assignment-extended-2026",
         "se-ncsc-ai-attack-advice-2026",
         "se-foi-ai-model-evaluation-2026",
-        "se-ncsc-ai-attacks-forecast-2026"
+        "se-ncsc-ai-attacks-forecast-2026",
+        "se-dmy-start-2027"
       ],
       "region": {
         "id": "150",
@@ -7905,7 +7914,7 @@
           "code": "regulatory_enforcement",
           "basis": "mandate",
           "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-          "text": "PTS says the government assignment includes being the market-surveillance authority responsible for certain prohibited AI uses and certain high-risk AI systems.",
+          "text": "The government's assignment includes being the market-surveillance authority responsible for certain prohibited AI uses and certain high-risk AI systems.",
           "source_ids": [
             "se-pts-temporary-ai-mandate-2026"
           ]
@@ -8008,11 +8017,12 @@
                 "note": "Its June 2026 recommendations tell decision-makers and organisations to build security into every part of an AI system and limit what AI agents can reach."
               }
             ],
-            "note": "A one-off government assignment tasked Digg, together with IMY, with drawing up guidelines for the use of generative AI in public administration.",
+            "note": "A one-off government assignment tasked Digg, now part of the Swedish Digitalisation Authority, together with IMY, with drawing up guidelines for the use of generative AI in public administration.",
             "source_ids": [
               "se-gov-genai-guidelines-assignment-2024",
               "se-imy-gdpr-ai-2026",
-              "se-ncsc-ai-attack-advice-2026"
+              "se-ncsc-ai-attack-advice-2026",
+              "se-dmy-start-2027"
             ]
           },
           {
@@ -8021,9 +8031,8 @@
               {
                 "id": "bodies-1010196ad55646de9be69b254ff37057",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-                "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Swedish Post and Telecom Authority (PTS)",
-                "short": "PTS",
+                "name": "Digitaliseringsmyndigheten",
+                "name_en": "Swedish Digitalisation Authority",
                 "basis": "mandate",
                 "note": "Each is responsible for checking compliance with the AI Act's bans in its assigned areas, under a government assignment that runs until 1 September 2027."
               },
@@ -8049,7 +8058,9 @@
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "se-ai-act-assignment-extended-2026",
-              "r5-eu-ai-act-article74"
+              "r5-eu-ai-act-article74",
+              "se-dmy-ai-act-page",
+              "se-dmy-start-2027"
             ]
           },
           {
@@ -8076,16 +8087,17 @@
               {
                 "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-                "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Swedish Post and Telecom Authority (PTS)",
-                "short": "PTS",
+                "name": "Digitaliseringsmyndigheten",
+                "name_en": "Swedish Digitalisation Authority",
                 "basis": "mandate",
                 "note": "It serves as Sweden's single point of contact for the AI Act, under a government assignment that runs until 1 September 2027."
               }
             ],
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
-              "se-ai-act-assignment-extended-2026"
+              "se-ai-act-assignment-extended-2026",
+              "se-dmy-ai-act-page",
+              "se-dmy-start-2027"
             ]
           },
           {
@@ -8119,38 +8131,29 @@
             "code": "policy_advice",
             "bodies": [
               {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8",
-                "name": "Myndigheten för digital förvaltning (Digg)",
-                "name_en": "Agency for Digital Government (Digg)",
-                "short": "Digg",
-                "website": "https://www.digg.se/",
-                "basis": "mandate",
-                "note": "Both must propose measures where needed to meet the national AI strategy's goals and report to the Finance Ministry yearly from 2027 to 2030; the two agencies are to merge on 1 January 2027."
-              },
-              {
                 "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-                "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Swedish Post and Telecom Authority (PTS)",
-                "short": "PTS",
+                "name": "Digitaliseringsmyndigheten",
+                "name_en": "Swedish Digitalisation Authority",
                 "basis": "mandate",
-                "note": "Both must propose measures where needed to meet the national AI strategy's goals and report to the Finance Ministry yearly from 2027 to 2030; the two agencies are to merge on 1 January 2027."
+                "note": "It must propose measures where needed to meet the national AI strategy's goals and report to the government yearly from 2027 to 2030, a task given to the two agencies that merged into it on 1 January 2027."
               }
             ],
             "source_ids": [
               "se-gov-ai-strategy-assignment-2026",
-              "se-pts-digg-merger-2026"
+              "se-dmy-start-2027"
             ]
           },
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "PTS, IMY, the Financial Supervisory Authority and the Medical Products Agency are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73), but the government decision that makes them market surveillance authorities runs only until 1 September 2027, before the rules for those systems apply, from 2 December 2027 for those in Annex III.",
+            "note": "The Swedish Digitalisation Authority, IMY, the Financial Supervisory Authority and the Medical Products Agency are to receive serious-incident reports about high-risk AI systems (AI Act, art. 73), but the government decision that makes them market surveillance authorities runs only until 1 September 2027, before the rules for those systems apply, from 2 December 2027 for those in Annex III.",
             "searched": "The government's decisions of 4 June and 10 December 2026 on the AI Act's authorities; its assignment to the National Defence Radio Establishment on AI-driven cyber threats; the agencies' AI pages; searches for national AI incident reporting.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "r5-eu-ai-act-article74",
-              "se-ai-act-assignment-extended-2026"
+              "se-ai-act-assignment-extended-2026",
+              "se-dmy-start-2027"
             ]
           },
           {
@@ -8165,17 +8168,19 @@
               {
                 "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-                "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Swedish Post and Telecom Authority (PTS)",
-                "short": "PTS",
+                "name": "Digitaliseringsmyndigheten",
+                "name_en": "Swedish Digitalisation Authority",
                 "basis": "mandate",
-                "note": "It is to set up a national regulatory sandbox for AI under the AI Act, an assignment that runs until 1 September 2027."
+                "note": "It is to set up a national regulatory sandbox for AI under the AI Act in 2027, under a government assignment that runs until 1 September 2027."
               }
             ],
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "se-ai-act-assignment-extended-2026",
-              "se-pts-temporary-ai-mandate-2026"
+              "se-pts-temporary-ai-mandate-2026",
+              "se-dmy-ai-act-page",
+              "se-dmy-sandbox-page",
+              "se-dmy-start-2027"
             ]
           }
         ]
@@ -12770,7 +12775,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
-          "designation_note": "Law 1514/2026 designates it as the single point of contact. A ministerial order, Order 1577/2026, designates it as a market surveillance authority for five of the AI Act's bans and for its transparency rules from 1 January 2027."
+          "designation_note": "Law 1514/2026 designates it as the single point of contact. A ministerial order, Order 1577/2026, in force since 1 January 2027, designates it as a market surveillance authority for five of the AI Act's bans and for its transparency rules."
         },
         {
           "name": "Datatilsynet",
@@ -12788,7 +12793,7 @@
           "kind": "ai_act_authority",
           "id": "related_bodies-4783fb6b79775f88ba826c816866d991",
           "designation_state": "designated",
-          "designation_note": "two of the AI Act's bans; from 1 January 2027"
+          "designation_note": "two of the AI Act's bans; since 1 January 2027"
         },
         {
           "name": "Domstolsstyrelsen",
@@ -12855,6 +12860,10 @@
           {
             "date": "2026-12-30",
             "scope": "Read sections 1 to 20 of Law 1514/2026 on the AI Act, published on 30 December 2026 and in force from 31 December, which repeals Law 467/2025, and Order 1577/2026 under it, published the same day and in force from 1 January 2027, which names two market surveillance authorities. Looked in Lovtidende (numbers 1506 to 1632 of 2026) for other orders naming the AI Act's authorities: none found. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-02",
+            "scope": "Order 1577/2026 read again at the law portal on 2 January 2027: marked as in force, text unchanged, in force since 1 January 2027. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -12885,8 +12894,8 @@
           "dk-ai-act-2026",
           "dk-ai-order-2026"
         ],
-        "governance_note": "Law 1514/2026 makes the Danish Agency for Digital Government the central contact point for the AI Act and the Court Administration a market surveillance authority. Order 1577/2026 makes the Agency and the Danish Data Protection Agency market surveillance authorities for some of the AI Act's bans, and the Agency also for its transparency rules, from 1 January 2027. Neither the law nor the order gives a body a qualifying model-evaluation mandate.",
-        "why_none": "We found no Danish law or government decision that gives a body the task of testing advanced AI models. What we did find: the Danish Agency for Digital Government's role as central contact point for the EU AI Act, its supervision of several of the Act's bans from 1 January 2027, and a regulatory sandbox it runs with the Data Protection Agency.",
+        "governance_note": "Law 1514/2026 makes the Danish Agency for Digital Government the central contact point for the AI Act and the Court Administration a market surveillance authority. Order 1577/2026, in force since 1 January 2027, makes the Agency and the Danish Data Protection Agency market surveillance authorities for some of the AI Act's bans, and the Agency also for its transparency rules. Neither the law nor the order gives a body a qualifying model-evaluation mandate.",
+        "why_none": "We found no Danish law or government decision that gives a body the task of testing advanced AI models. What we did find: the Danish Agency for Digital Government's role as central contact point for the EU AI Act, its supervision of several of the Act's bans since 1 January 2027, and a regulatory sandbox it runs with the Data Protection Agency.",
         "log": [],
         "passes": [
           {
@@ -13037,7 +13046,7 @@
                 "name": "Digitaliseringsstyrelsen",
                 "name_en": "Danish Agency for Digital Government",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it supervises several of the AI Act's bans, including social scoring, and the AI Act's transparency rules, under a ministerial order of December 2026."
+                "note": "Since 1 January 2027 it has been the authority that supervises several of the AI Act's bans, including social scoring, and the AI Act's transparency rules, under a ministerial order of December 2026."
               },
               {
                 "id": "bodies-ba87a09a470c48f38ce2d24e45129633",
@@ -13045,7 +13054,7 @@
                 "name": "Datatilsynet",
                 "name_en": "Danish Data Protection Agency",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it supervises two of the AI Act's bans, under a ministerial order of December 2026."
+                "note": "Since 1 January 2027 it has been the authority that supervises two of the AI Act's bans, under a ministerial order of December 2026."
               },
               {
                 "id": "bodies-6b55a639dbf14b47b610a7998fc19990",
@@ -17568,7 +17577,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-a6e07da58c8353baadda29f2efea1372",
-          "designation_note": "all AI that the act does not leave to a sectoral authority; from 1 January 2027"
+          "designation_note": "all AI that the act does not leave to a sectoral authority; since 1 January 2027"
         },
         {
           "name": "Úrad pre normalizáciu, metrológiu a skúšobníctvo Slovenskej republiky",
@@ -17586,7 +17595,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-df4ae7e268805b7390d577eef564c628",
-          "designation_note": "from 1 January 2027"
+          "designation_note": "since 1 January 2027"
         },
         {
           "id": "related_bodies-a2fe3a87f5f05a6599eff2794f21ad55",
@@ -17599,7 +17608,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "some high-risk AI listed in the AI Act that courts use in their judicial work; from 1 January 2027",
+          "designation_note": "some high-risk AI listed in the AI Act that courts use in their judicial work; since 1 January 2027",
           "source_ids": [
             "sk-ai-act-343-2026",
             "eu-ai-act-authorities-2026",
@@ -17617,7 +17626,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "some high-risk AI listed in the AI Act, except AI that courts use; from 1 January 2027",
+          "designation_note": "some high-risk AI listed in the AI Act, except AI that courts use; since 1 January 2027",
           "source_ids": [
             "sk-ai-act-343-2026",
             "eu-ai-act-authorities-2026",
@@ -17635,7 +17644,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "some high-risk AI listed in the AI Act, except AI left to the courts' supervisor or the Inspection Service Office; from 1 January 2027",
+          "designation_note": "some high-risk AI listed in the AI Act, except AI left to the courts' supervisor or the Inspection Service Office; since 1 January 2027",
           "source_ids": [
             "sk-ai-act-343-2026",
             "eu-ai-act-authorities-2026",
@@ -17653,7 +17662,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "high-risk AI that the other sectoral authorities do not cover; from 1 January 2027",
+          "designation_note": "high-risk AI that the other sectoral authorities do not cover; since 1 January 2027",
           "source_ids": [
             "sk-ai-act-343-2026",
             "eu-ai-act-authorities-2026",
@@ -17717,6 +17726,10 @@
           {
             "date": "2026-12-30",
             "scope": "Reread section 7 of Act No. 343/2026 and its footnote 50 in the saved copy: the justice ministry's role covers only the high-risk AI the footnote names. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2027-01-02",
+            "scope": "Act 343/2026 read again at the law portal on 2 January 2027: articles I to VII have been in force since 1 January 2027, and the portal lists no later version. Compared with the copy saved in December, only one footnote number differs. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -17905,7 +17918,7 @@
           {
             "code": "model_testing",
             "bodies": [],
-            "note": "From 2027 the investment ministry is to test or technically assess AI systems when the Public Defender of Rights asks; a planned laboratory would let public bodies test how secure and robust AI is.",
+            "note": "Since 1 January 2027 the investment ministry has had the task of testing or technically assessing AI systems when the Public Defender of Rights asks; a planned laboratory would let public bodies test how secure and robust AI is.",
             "searched": "Act 343/2026 on state administration in AI, including its rule on tests for the Public Defender of Rights; the plan for the AI CyberLab project; searches for national AI model testing.",
             "source_ids": [
               "sk-ai-act-343-2026",
@@ -17944,7 +17957,7 @@
                 "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky (MIRRI SR)",
                 "name_en": "Ministry of Investment, Regional Development and Informatics of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it is to publish guidance on its website and advise businesses on applying the new act on AI and the EU AI Act."
+                "note": "Since 1 January 2027 it has had the task of publishing guidance on its website and advising businesses on applying the new act on AI and the EU AI Act."
               }
             ],
             "note": "The standards office publishes a Slovak edition of the international standard on AI management systems but is not listed, because adopting such a standard alone is not a task to work on AI standards.",
@@ -17963,7 +17976,7 @@
                 "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky (MIRRI SR)",
                 "name_en": "Ministry of Investment, Regional Development and Informatics of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it is to enforce the EU AI Act wherever the law names no other authority, and can fine companies that break its rules."
+                "note": "Since 1 January 2027 it has had the task of enforcing the EU AI Act wherever the law names no other authority, and can fine companies that break its rules."
               },
               {
                 "id": "bodies-b3f4dfe2e6fd4cb5b3b9d7344926749b",
@@ -18003,7 +18016,7 @@
                 "name": "Úrad pre normalizáciu, metrológiu a skúšobníctvo Slovenskej republiky",
                 "name_en": "Office for Standardisation, Metrology and Testing of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it is to fine those who give wrong or misleading information to the bodies that check whether AI meets the EU AI Act."
+                "note": "Since 1 January 2027 it has had the task of fining those who give wrong or misleading information to the bodies that check whether AI meets the EU AI Act."
               }
             ],
             "source_ids": [
@@ -18020,7 +18033,7 @@
                 "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky (MIRRI SR)",
                 "name_en": "Ministry of Investment, Regional Development and Informatics of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it is to coordinate the authorities responsible for AI and be the single point of contact for the EU AI Act."
+                "note": "Since 1 January 2027 it has had the task of coordinating the authorities responsible for AI and has been the single point of contact for the EU AI Act."
               },
               {
                 "id": "bodies-e0b077340543480dab7f15c399b26c84",
@@ -18028,7 +18041,7 @@
                 "name": "Úrad pre normalizáciu, metrológiu a skúšobníctvo Slovenskej republiky",
                 "name_en": "Office for Standardisation, Metrology and Testing of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it is to assess, designate and monitor the bodies that check whether AI systems meet the EU AI Act."
+                "note": "Since 1 January 2027 it has had the task of assessing, designating and monitoring the bodies that check whether AI systems meet the EU AI Act."
               },
               {
                 "id": "bodies-0b8069f37784480b9a743e7704c5274d",
@@ -18172,7 +18185,7 @@
                 "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky (MIRRI SR)",
                 "name_en": "Ministry of Investment, Regional Development and Informatics of the Slovak Republic",
                 "basis": "mandate",
-                "note": "From 1 January 2027 it has the task of setting up and running an AI regulatory sandbox, which EU law requires by 2 August 2027."
+                "note": "Since 1 January 2027 it has had the task of setting up and running an AI regulatory sandbox, which EU law requires by 2 August 2027."
               }
             ],
             "source_ids": [
@@ -65965,7 +65978,17 @@
           ]
         }
       ],
-      "host_kind": "research_institute"
+      "host_kind": "research_institute",
+      "function_notes": [
+        {
+          "id": "function_notes-c530ae0509c44c45b12d02eb444398f0",
+          "code": "standards_guidance",
+          "text": "Article 12 of the AI Basic Act gives it research on the standardisation of AI safety. We count only the development of standards or guidance.",
+          "source_ids": [
+            "kr-aibasic-art12"
+          ]
+        }
+      ]
     },
     {
       "id": "sg-aisi",
@@ -68420,6 +68443,16 @@
           "text": "Its work involves developing guidelines and standards that make AI in India safe, secure and trustworthy.",
           "source_ids": [
             "in-indiaai-partners-2025"
+          ]
+        },
+        {
+          "id": "claims-5cf46b93559b49ff81d5fb4a8972e90a",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "mandate",
+          "text": "The government's guidelines of November 2025 say it should advise policymakers on AI safety.",
+          "source_ids": [
+            "in-guidelines-2025"
           ]
         }
       ]
@@ -84584,6 +84617,17 @@
                 "id": "IN"
               },
               "summary"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-5cf46b93559b49ff81d5fb4a8972e90a"
+              },
+              "text"
             ]
           ],
           "anchors": [
@@ -107520,6 +107564,17 @@
                 "id": "kr-aisi"
               },
               "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "function_notes",
+              {
+                "id": "function_notes-c530ae0509c44c45b12d02eb444398f0"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-24",
@@ -214527,22 +214582,6 @@
               },
               "bodies",
               {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
                 "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
               },
               "name"
@@ -214562,22 +214601,6 @@
           "text": "Regeringen ger Myndigheten för digital förvaltning (Digg) och Post- och telestyrelsen (PTS) i uppdrag att stödja genomförandet av Sveriges AI- strategi",
           "gloss": "The government tasks the Agency for Digital Government (Digg) and the Swedish Post and Telecom Authority (PTS) with supporting the implementation of Sweden's AI strategy",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "note"
-            ],
             [
               "jurisdictions",
               {
@@ -214613,22 +214636,6 @@
               },
               "bodies",
               {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
                 "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
               },
               "note"
@@ -214652,22 +214659,6 @@
               },
               "bodies",
               {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
                 "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
               },
               "note"
@@ -214679,22 +214670,6 @@
           "text": "till Regeringskansliet (Finansdepartementet)",
           "gloss": "to the Government Offices (Ministry of Finance)",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "note"
-            ],
             [
               "jurisdictions",
               {
@@ -289538,7 +289513,8 @@
         "sha256": "72d886eb0fc1e2f8282f13f3de8b0a45a587ee629301c079369def3da1c38319",
         "text_sha256": "861501d085927f02fe1c665b11f5404a6f4320814dc41499d3fc0fd9e384a9ac",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2027-01-02"
     },
     {
       "id": "sm-programma-economico-2027",
@@ -291929,65 +291905,6 @@
         "retrieved": "2026-12-23T16:50:14Z",
         "sha256": "d5d3f2f4d9d5bd5d66fc35ceae39df5c3f02b7ca77c2761ac53d5c87407d39d4",
         "text_sha256": "c3a240193a1d680272a3ec281d73c919a7653d18a1abdab3a134c500ae066775",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "se-pts-digg-merger-2026",
-      "url": "https://via.tt.se/pressmeddelande/4554097/digitaliseringsmyndigheten-far-heraldiskt-vapen?publisherId=3236104",
-      "title": "Digitaliseringsmyndigheten får heraldiskt vapen",
-      "title_en": "The Digitalisation Agency gets a coat of arms",
-      "publisher": "Swedish Post and Telecom Authority (PTS)",
-      "type": "primary",
-      "published": "2026-09-17",
-      "accessed": "2026-12-23",
-      "language": "sv",
-      "origin": "SE",
-      "excerpts": [
-        {
-          "text": "Från den 1 januari 2027 är Post- och telestyrelsen (PTS) och Myndigheten för digital förvaltning (Digg) en gemensam myndighet: Digitaliseringsmyndigheten.",
-          "gloss": "From 1 January 2027 the Swedish Post and Telecom Authority (PTS) and the Agency for Digital Government (Digg) are one joint agency: Digitaliseringsmyndigheten.",
-          "accessed": "2026-12-23",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
-              },
-              "note"
-            ]
-          ]
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-23T16:50:14Z",
-        "sha256": "e21fdccfd0e16f5b0e4313cdfecd1d8e049a789b5e5969a5e5bc8b2668870ef1",
-        "text_sha256": "5f025708c0393730f5c1c30fa363f5ce862f771f005de0152092b66a89b86e1e",
         "text_scheme": 1
       }
     },
@@ -294708,7 +294625,7 @@
       "published": "2026-12-30",
       "accessed": "2026-12-30",
       "legal_text": true,
-      "instrument_status_checked": "2026-12-30",
+      "instrument_status_checked": "2027-01-02",
       "language": "da",
       "origin": "DK",
       "excerpts": [
@@ -318318,6 +318235,389 @@
         "retrieved": "2026-12-31T08:58:39Z",
         "sha256": "659896ce040023d002587a79b3e2253f3a54b469894840219a3bda81c83b8253",
         "text_sha256": "3211432f816006d85d5e0753fadb04e7c83185716a6d1bdd72c58aa0bf01e0c3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-dmy-start-2027",
+      "url": "https://digitaliseringsmyndigheten.se/nyhetsarkiv/nyheter/2027-01-01-nu-ar-digitaliseringsmyndigheten-har",
+      "title": "Nu är Digitaliseringsmyndigheten här",
+      "title_en": "The Swedish Digitalisation Authority is here",
+      "publisher": "Swedish Digitalisation Authority",
+      "type": "primary",
+      "published": "2027-01-01",
+      "accessed": "2027-01-02",
+      "language": "sv",
+      "origin": "SE",
+      "excerpts": [
+        {
+          "text": "Digitaliseringsmyndigheten utgörs av en sammanslagning av Post- och telestyrelsen (PTS) och Myndigheten för digital förvaltning (Digg).",
+          "gloss": "The Swedish Digitalisation Authority is a merger of the Swedish Post and Telecom Authority (PTS) and the Agency for Digital Government (Digg).",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-1010196ad55646de9be69b254ff37057"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "Från den 1 januari är Digitaliseringsmyndigheten den samlande myndigheten för digitaliseringen av Sverige.",
+          "gloss": "Since 1 January the Swedish Digitalisation Authority has been the agency that brings together the digitalisation of Sweden.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:33:17Z",
+        "sha256": "9b56d8593d2f43bcd83d43c49867662d97c4cd2886dbb46c0fd40914acf145d2",
+        "text_sha256": "5dfe5cbca1decebea18e65999961f66986a53f3f5cfc2b8b3d00e2bde65d0d13",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-dmy-ai-act-page",
+      "url": "https://digitaliseringsmyndigheten.se/omraden/ai-och-data/ai-forordningen",
+      "title": "AI-förordningen",
+      "title_en": "The AI Act",
+      "publisher": "Swedish Digitalisation Authority",
+      "type": "primary",
+      "accessed": "2027-01-02",
+      "language": "sv",
+      "origin": "SE",
+      "excerpts": [
+        {
+          "text": "I väntan på ny svensk lagstiftning har regeringen gett oss och flera andra myndigheter i uppdrag att vara nationella behöriga myndigheter enligt AI-förordningen",
+          "gloss": "Pending new Swedish legislation, the government has tasked us and several other agencies with being national competent authorities under the AI Act",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-1010196ad55646de9be69b254ff37057"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d52eee0cc5a6517e9af01a33b1a6fc61"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "vara marknadskontrollmyndighet för vissa förbjudna AI-användningar och vissa AI-system med hög risk samt för flera av transparenskraven",
+          "gloss": "to be the market surveillance authority for certain prohibited uses of AI and certain high-risk AI systems, and for several of the transparency requirements",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-1010196ad55646de9be69b254ff37057"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:33:18Z",
+        "sha256": "3d0ba258c7c241f65d2a6c2b66cbb5a82139c9198273d2e1d68dc797f4cb8f94",
+        "text_sha256": "2673d15748b752a987f8bdbfc9383e7c5114b9005cfd944ba2c2c659b6bceb92",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-dmy-sandbox-page",
+      "url": "https://digitaliseringsmyndigheten.se/omraden/ai-och-data/ai-forordningen/innovationsstod-genom-regulatorisk-sandlada-for-ai",
+      "title": "Innovationsstöd genom regulatorisk sandlåda för AI",
+      "title_en": "Support for innovation through a regulatory sandbox for AI",
+      "publisher": "Swedish Digitalisation Authority",
+      "type": "primary",
+      "accessed": "2027-01-02",
+      "language": "sv",
+      "origin": "SE",
+      "excerpts": [
+        {
+          "text": "Svensk nationell regulatorisk sandlåda för AI inrättas under 2027",
+          "gloss": "A Swedish national regulatory sandbox for AI is to be set up during 2027",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:33:19Z",
+        "sha256": "65abfb0a9e20e0b5adb03e5a2db325c95941ee2a7efb41087337c2c2579dd888",
+        "text_sha256": "747b550e415ced4ab5627485a634fc8c235e37cfde4382960d152e8b8eb10eb6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-dmy-english-page",
+      "url": "https://digitaliseringsmyndigheten.se/en/english",
+      "title": "English",
+      "publisher": "Swedish Digitalisation Authority",
+      "type": "primary",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "origin": "SE",
+      "excerpts": [
+        {
+          "text": "Tasks for the Swedish Digitalisation Authority",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "name_en"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:33:20Z",
+        "sha256": "5f2707d849d4862f608b8cb7f9043e4d3e34fc7c8f3393adb2e47aea90804d6e",
+        "text_sha256": "8646861352ee6dc7bf7f9f7db575a3c42c02e80a2a081c5d390a32766e5743f9",
         "text_scheme": 1
       }
     }
