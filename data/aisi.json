@@ -13321,7 +13321,8 @@
         "be-cse-ai-labour-2026",
         "be-cce-ai-opinion-2026",
         "be-iefh-ai-recruitment-2026",
-        "be-hrw-ai-report-2026"
+        "be-hrw-ai-report-2026",
+        "be-matz-ai-sandbox-2026"
       ],
       "region": {
         "id": "150",
@@ -13558,10 +13559,11 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027; in December 2026 the Council of Ministers approved a preliminary draft law on regulatory sandboxes for AI, and the minister's notice does not say who would run them.",
             "searched": "The federal and Flemish AI texts; the national AI strategy; searches for a national AI regulatory sandbox.",
             "source_ids": [
-              "r5-eu-ai-act-article74"
+              "r5-eu-ai-act-article74",
+              "be-matz-ai-sandbox-2026"
             ]
           }
         ]
@@ -36996,7 +36998,8 @@
         "do-enia-pdf",
         "do-senado-fusion-2026",
         "do-map-reglamento-ia-2026",
-        "do-map-ley-administracion-digital-2026"
+        "do-map-ley-administracion-digital-2026",
+        "do-carlosfelipe-decree-787-26"
       ],
       "related_bodies": [
         {
@@ -37019,6 +37022,17 @@
           "id": "related_bodies-47913df4f2f05f2792deee46d62b1b89",
           "source_ids": [
             "do-enia-pdf"
+          ]
+        },
+        {
+          "name": "Consejo Nacional de Ética de la Inteligencia Artificial",
+          "name_en": "National Council on the Ethics of Artificial Intelligence",
+          "role": "Article 8 of Decree 787-26 of 2 November 2026 creates it as an advisory and coordinating body, the Carlos Felipe Law Firm reports. The decree approves the code of ethics for AI in public services.",
+          "counts_as_aisi": false,
+          "kind": "other",
+          "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae",
+          "source_ids": [
+            "do-carlosfelipe-decree-787-26"
           ]
         }
       ],
@@ -40528,6 +40542,10 @@
           {
             "date": "2026-12-23",
             "scope": "The lab's task of testing AI models was entered as a claim of its own, from the press release already on record. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2027-01-02",
+            "scope": "Entered Federal Decree-Law No. 10 of 2026, which sets up the Federal Authority for Artificial Intelligence and Data. Only the title and dates of the law could be read on the legislation portal, not its articles; its tasks are given as a law firm reports them, and it is not listed in the function table. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40651,7 +40669,8 @@
         "ae-csc-ai-security-policy",
         "ae-ai-council",
         "ae-cabinet-resolution-14-2019",
-        "ae-wam-federal-ai-use-2026"
+        "ae-wam-federal-ai-use-2026",
+        "ae-cliffordchance-ai-laws-2026"
       ],
       "related_bodies": [
         {
@@ -40676,19 +40695,20 @@
           ]
         },
         {
-          "name": "Artificial Intelligence and Data Authority",
-          "role": "Policy, legislation, standards and compliance are its announced responsibilities. The June 2026 announcement says it will bring together the functions previously held by the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office. We found no text that gives it the task of testing advanced AI models.",
+          "name": "Federal Authority for Artificial Intelligence and Data",
+          "role": "A federal decree-law in force since 1 January 2027 sets it up. It is to bring together the functions of the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office. The law firm Clifford Chance reports that it is to propose national policies, legislation and standards on AI and facilitate regulatory sandboxes for testing AI. We could not open the text of the decree-law, and found nothing that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3",
           "source_ids": [
-            "ae-dmo-ai-data-authority-2026"
+            "ae-dmo-ai-data-authority-2026",
+            "ae-cliffordchance-ai-laws-2026"
           ]
         },
         {
           "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
           "website": "https://ai.gov.ae/",
-          "role": "It announced a benchmark of how well AI models reflect Emirati culture and values. The announcement of June 2026 says its functions pass to the new Artificial Intelligence and Data Authority.",
+          "role": "It announced a benchmark of how well AI models reflect Emirati culture and values. The announcement of June 2026 says its functions pass to the new Federal Authority for Artificial Intelligence and Data.",
           "counts_as_aisi": false,
           "source_ids": [
             "ae-ai-in-the-ring-2025",
@@ -40712,7 +40732,7 @@
       ],
       "next_check": {
         "date": "2027-01-15",
-        "reason": "Whether the National AI Test and Validation Lab takes on evaluation of advanced models; whether the text of a law setting up the Artificial Intelligence and Data Authority has been published, and what it says about the federal AI Office."
+        "reason": "Whether the National AI Test and Validation Lab takes on evaluation of advanced models; which tasks the decree-law setting up the Federal Authority for Artificial Intelligence and Data gives it, and whether it is at work."
       },
       "region": {
         "id": "142",
@@ -40834,10 +40854,11 @@
                 "note": "Its national policy sets minimum security requirements for adopting AI in the UAE, including human oversight of critical decisions."
               }
             ],
-            "note": "The AI office is not listed because its 2024 charter, which calls for the highest safety standards and human oversight, is not addressed to those who develop, provide or deploy AI.",
+            "note": "The AI office is not listed because its 2024 charter, which calls for the highest safety standards and human oversight, is not addressed to those who develop, provide or deploy AI; the new Federal Authority for Artificial Intelligence and Data, which the law firm Clifford Chance reports is to develop and propose national standards on AI, is not listed because we could not open the decree-law that sets it up.",
             "source_ids": [
               "ae-csc-ai-security-policy",
-              "ae-ai-charter-2024"
+              "ae-ai-charter-2024",
+              "ae-cliffordchance-ai-laws-2026"
             ]
           },
           {
@@ -40875,10 +40896,10 @@
                 "note": "It is tasked with proposing policies that create good conditions for AI, advance research and promote cooperation between the public and private sectors."
               }
             ],
-            "note": "The Artificial Intelligence and Data Authority is not listed because the announcement of June 2026 reports that its creation was approved but does not show it at work yet.",
+            "note": "The Federal Authority for Artificial Intelligence and Data, set up by a decree-law in force since 1 January 2027, is not listed because we could not open the text of that law; the law firm Clifford Chance reports that it is to develop and propose national policies on AI.",
             "source_ids": [
               "ae-ai-council",
-              "ae-dmo-ai-data-authority-2026"
+              "ae-cliffordchance-ai-laws-2026"
             ]
           },
           {
@@ -40914,8 +40935,10 @@
               }
             ],
             "source_ids": [
-              "ae-cabinet-resolution-14-2019"
-            ]
+              "ae-cabinet-resolution-14-2019",
+              "ae-cliffordchance-ai-laws-2026"
+            ],
+            "note": "The Federal Authority for Artificial Intelligence and Data, set up by a decree-law in force since 1 January 2027, is not listed because we could not open the text of that law; the law firm Clifford Chance reports that it is to facilitate regulatory sandboxes for testing AI systems."
           }
         ]
       },
@@ -40941,10 +40964,11 @@
         },
         {
           "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2",
-          "date": "2026-06-14",
-          "text": "An Artificial Intelligence and Data Authority, announced in June 2026, is to take over the functions of the federal AI Office and report directly to the Cabinet.",
+          "date": "2027-01-01",
+          "text": "A federal decree-law in force since 1 January 2027 sets up the Federal Authority for Artificial Intelligence and Data, the law firm Clifford Chance reports. The authority is to take over the functions of the federal AI Office and report directly to the Cabinet.",
           "source_ids": [
-            "ae-dmo-ai-data-authority-2026"
+            "ae-dmo-ai-data-authority-2026",
+            "ae-cliffordchance-ai-laws-2026"
           ],
           "opening": true
         }
@@ -44880,7 +44904,8 @@
         "bf-aipolicy-2026",
         "bf-dmf-roadmap-2026",
         "r4-bf-ministry-ai-plan-2025",
-        "bf-voix-numerique-2026"
+        "bf-voix-numerique-2026",
+        "bf-sig-roadmap-council-2026"
       ],
       "related_bodies": [
         {
@@ -44907,7 +44932,7 @@
           ]
         }
       ],
-      "notes": "The Ministry of Digital Transition held a workshop on 17 June 2026 to validate a national AI roadmap to 2030.",
+      "notes": "The Ministry of Digital Transition held a workshop on 17 June 2026 to validate a national AI roadmap to 2030. On 31 December 2026 the Council of Ministers heard a communication on the draft of a national AI roadmap for 2026 to 2030.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the national AI roadmap to 2030 is adopted and whether it creates an evaluation body."
@@ -50617,7 +50642,7 @@
     {
       "id": "TD",
       "name": "Chad",
-      "summary": "No qualifying institute identified. The digital ministry and UNECA report prevalidation of a National AI Strategy 2027-2035 on 8 October 2026, before government adoption. The ministry lists a General Directorate for AI (organisation decree of September 2025 per the ministry; a reorganisation in October 2025 reported by Tchadinfos).",
+      "summary": "No qualifying institute identified. A first national AI strategy has been validated at a national workshop and is still to go to the Council of Ministers, the UN Economic Commission for Africa reported on 28 December 2026. The ministry lists a General Directorate for AI (organisation decree of September 2025 per the ministry; a reorganisation in October 2025 reported by Tchadinfos).",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -50687,14 +50712,15 @@
           "r4-td-uneca-ai-prevalidation-2026"
         ],
         "governance_note": "The digital ministry's report of 9 October 2026 and UNECA's press release of 8 October 2026 describe prevalidation of the national AI strategy before formal adoption. Neither specifies a national institute to evaluate advanced models.",
-        "why_none": "We found no Chadian law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft National AI Strategy for 2027 to 2035 (reviewed at a pre-validation workshop, October 2026), prepared by the UN Economic Commission for Africa with the Ministry of Telecommunications, the Digital Economy and Digitalisation."
+        "why_none": "We found no Chadian law or government decision that gives a body the task of testing advanced AI models. What we did find: a draft National AI Strategy for 2027 to 2035 (validated at a national workshop, the UN Economic Commission for Africa reported in December 2026, but still to go to the Council of Ministers), developed under the Ministry of Telecommunications, the Digital Economy and Digitalisation with the Commission's technical support."
       },
       "source_ids": [
         "td-mten-2026-10-09",
         "td-mten-organigramme",
         "td-osiris-ia-2026",
         "td-tchadinfos-dgia-2025",
-        "r4-td-uneca-ai-prevalidation-2026"
+        "r4-td-uneca-ai-prevalidation-2026",
+        "td-uneca-strategy-validated-2026"
       ],
       "related_bodies": [
         {
@@ -153754,23 +153780,8 @@
               {
                 "id": "TD"
               },
-              "summary"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TD"
-              },
               "check",
               "governance_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TD"
-              },
-              "check",
-              "why_none"
             ]
           ]
         },
@@ -153778,13 +153789,6 @@
           "text": "the draft strategy outlines Chad’s artificial intelligence priorities for 2027–2035.",
           "accessed": "2026-11-10",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "TD"
-              },
-              "summary"
-            ],
             [
               "jurisdictions",
               {
@@ -153816,14 +153820,6 @@
                 "id": "related_bodies-755b11e987e954d3a1467852b427f01e"
               },
               "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TD"
-              },
-              "check",
-              "why_none"
             ]
           ],
           "accessed": "2026-12-21"
@@ -180403,17 +180399,6 @@
               },
               "check",
               "governance_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AE"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
-              },
-              "name"
             ]
           ],
           "accessed": "2026-10-24"
@@ -180488,18 +180473,6 @@
               {
                 "id": "AE"
               },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AE"
-              },
               "check",
               "governance_note"
             ]
@@ -180553,23 +180526,6 @@
                 "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
               },
               "text"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
-          "text": "Sunday, June 14, 2026 3:00 PM",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AE"
-              },
-              "national_framework",
-              {
-                "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
-              },
-              "date"
             ]
           ],
           "accessed": "2026-12-22"
@@ -193677,13 +193633,6 @@
           "accessed": "2026-11-10",
           "gloss": "This meeting comes right after the workshop to validate the National Data Governance Strategy and the one to prevalidate the National Artificial Intelligence Strategy.",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "TD"
-              },
-              "summary"
-            ],
             [
               "jurisdictions",
               {
@@ -318618,6 +318567,458 @@
         "retrieved": "2027-01-02T07:33:20Z",
         "sha256": "5f2707d849d4862f608b8cb7f9043e4d3e34fc7c8f3393adb2e47aea90804d6e",
         "text_sha256": "8646861352ee6dc7bf7f9f7db575a3c42c02e80a2a081c5d390a32766e5743f9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ae-cliffordchance-ai-laws-2026",
+      "url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/12/a-new-era-for-ai-data-and-digital-infrastructure-regulation-in-the-uae.pdf",
+      "title": "A New Era for AI, Data and Digital Infrastructure Regulation in the UAE",
+      "publisher": "Clifford Chance",
+      "type": "secondary",
+      "published": "2026-12-23",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "origin": "AE",
+      "access_note": "Law firm briefing on Federal Decree-Law No. 10 of 2026, cited because the federal legislation portal (https://uaelegislation.gov.ae/ar/legislations/7351) refuses automated readers. The portal's entry, read through a search tool on 1 January 2027, gives the law's title and its dates (issued 2 October 2026, gazetted 14 October 2026, in force 1 January 2027), not its articles.",
+      "excerpts": [
+        {
+          "text": "The AI and Data Authority Law establishes the Federal Authority for Artificial Intelligence and Data",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "The AI and Data Authority Law comes into force on 1 January 2027.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d9d1aee5db045fb6a1b8beaf01add2d2"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "AI regulation and policy: Developing and proposing national policies, legislation, strategies and standards relating to AI.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "AI development and testing: Facilitating regulatory sandboxes for testing AI systems",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:37:05Z",
+        "sha256": "62d4924d24bfd5066ed8fcde6ecbaf4d319f12f376d33d1eefda84c63811714b",
+        "text_sha256": "08c2f36e24be78bae1540ee7056421772af35c09e32494f23f30f0dbe4917551",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "be-matz-ai-sandbox-2026",
+      "url": "https://matz.belgium.be/fr",
+      "title": "Stratégie nationale en matière d'IA : Vanessa Matz et David Clarinval posent les bases légales des bacs à sable réglementaires pour accélérer l'innovation",
+      "publisher": "Minister for Digital Affairs, Belgium",
+      "type": "primary",
+      "published": "2026-12-18",
+      "accessed": "2027-01-02",
+      "language": "fr",
+      "origin": "BE",
+      "title_en": "National AI strategy: Vanessa Matz and David Clarinval lay the legal basis for regulatory sandboxes to speed up innovation",
+      "access_note": "Notice dated 18 December 2026, read on the minister's home page on 2 January 2027; the page refuses plain requests and opens in a browser. A newspaper article of 23 December places the Council's approval on a Tuesday, which 18 December was not, so the record gives the month only.",
+      "excerpts": [
+        {
+          "text": "Le Conseil des ministres a approuvé, sur proposition de la ministre chargée du Numérique, Vanessa Matz, et du ministre de l'Economie David Clarinval, un avant-projet de loi visant à créer des environnements de test encadrés, appelés « bacs à sable réglementaires »",
+          "gloss": "The Council of Ministers approved, on a proposal from the minister for digital affairs, Vanessa Matz, and the minister for the economy, David Clarinval, a preliminary draft law to create supervised test environments, called “regulatory sandboxes”",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:37:16Z",
+        "sha256": "618d3c82764ebc934be32db3ad30c5ddf7a260b9d5c1f131df5b1c5c2d764505",
+        "text_sha256": "062a160c16473cfb23491e2b969274501cc1c116b8fe3f1a0d0c91ab2ca54791",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "bf-sig-roadmap-council-2026",
+      "url": "https://gouvernement.gov.bf/actualites/intelligence-artificielle-un-projet-de-feuille-de-route-nationale-estime-a-30-milliards-de-f-cfa/",
+      "title": "Intelligence artificielle : un projet de feuille de route nationale estimé à 30 milliards de F CFA",
+      "publisher": "Service d'Information du Gouvernement (Burkina Faso)",
+      "type": "primary",
+      "published": "2026-12-31",
+      "accessed": "2027-01-02",
+      "language": "fr",
+      "origin": "BF",
+      "title_en": "Artificial intelligence: a draft national roadmap estimated at 30 billion CFA francs",
+      "excerpts": [
+        {
+          "text": "Le Conseil des ministres du 31 décembre 2026 a entendu une communication relative au projet de Feuille de route nationale de l’intelligence artificielle du Burkina Faso 2026-2030.",
+          "gloss": "The Council of Ministers of 31 December 2026 heard a communication on the draft national artificial intelligence roadmap of Burkina Faso 2026-2030.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BF"
+              },
+              "notes"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:37:05Z",
+        "sha256": "b57d14839769c25a37911a4c52e407758322e9a0f62162edd98c264d7eab3a75",
+        "text_sha256": "9398798dbcdfaabeb83c64b81f93980fd0b2868a7fa1033ed74fce58be0bf5e7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "do-carlosfelipe-decree-787-26",
+      "url": "https://fc-abogados.com/en/Decree-787-26-Artificial-intelligence-public-services/",
+      "title": "Decree 787-26: Rules for artificial intelligence in Dominican public services",
+      "publisher": "Carlos Felipe Law Firm",
+      "type": "secondary",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "origin": "DO",
+      "access_note": "Cited because the official copies of the decree (National Council of Export Free Zones, budget office) refuse automated readers. Article 8 was read through a search tool on 1 January 2027 in the budget office's copy, which gives the council's Spanish name and calls it an 'órgano consultivo y de coordinación'.",
+      "excerpts": [
+        {
+          "text": "Article 8 creates the National Council for Ethics in Artificial Intelligence as an advisory and coordinating body.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
+              },
+              "name_en"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
+              },
+              "role"
+            ]
+          ]
+        },
+        {
+          "text": "Decree No. 787-26, dated November 2, 2026 , approves in Article 1 the Code of Ethics for Artificial Intelligence in Public Services of the Dominican Republic",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-daf540ccf56a400e901fcbe770b6eaae"
+              },
+              "role"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:37:33Z",
+        "sha256": "07a139c3331231909d2fc70ae9ef9d0929d1602177f4be9f1a61ee93f6ebfc70",
+        "text_sha256": "4b022d3629918c56f302a37a9b67fe4a62ed59c37784f0d85002fc826f1cdfef",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "td-uneca-strategy-validated-2026",
+      "url": "https://www.uneca.org/stories/chad-validates-its-first-national-artificial-intelligence-ai-strategy-eca-support",
+      "title": "Chad Validates its first National Artificial Intelligence (AI) Strategy with ECA support",
+      "publisher": "United Nations Economic Commission for Africa",
+      "type": "primary",
+      "published": "2026-12-28",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "origin": "United Nations",
+      "excerpts": [
+        {
+          "text": "The Republic of Chad validated its first National Artificial Intelligence Strategy (NAIS) during a national closing workshop held in N’Djamena.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "check",
+              "why_none"
+            ]
+          ]
+        },
+        {
+          "text": "The strategy will be submitted to the Council of Ministers for formal adoption",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "check",
+              "why_none"
+            ]
+          ]
+        },
+        {
+          "text": "Developed under the leadership of the Ministry of Telecommunications, the Digital Economy and Digitalisation, with technical support from the United Nations Economic Commission for Africa (ECA)",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "check",
+              "why_none"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2027-01-02T07:37:05Z",
+        "sha256": "8f36655c9666d2134404360d625ced960fa2d2334cc965e4167d8c3240dcc3c2",
+        "text_sha256": "973ed20154ece695b95834e39b19ebf8e177d30f5314c5c876a6a9fdb3412126",
         "text_scheme": 1
       }
     }
