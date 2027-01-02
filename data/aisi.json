@@ -10725,7 +10725,8 @@
         "ie-wrc-ai-act-role",
         "ie-nesc-ai-report-2026",
         "ie-dete-ai-act-organisation",
-        "ie-research-ireland-us-partnership-2026"
+        "ie-research-ireland-us-partnership-2026",
+        "r5-eu-ai-act-article74"
       ],
       "region": {
         "id": "150",
@@ -10750,10 +10751,11 @@
           {
             "code": "model_testing",
             "bodies": [],
-            "note": "Where a market surveillance authority has proposed that testing is required, it organises the testing of a high-risk AI system that a fundamental rights body requested (AI Act, art. 77(3)).",
+            "note": "Where a market surveillance authority has proposed that testing is required, it organises the testing of a high-risk AI system that a fundamental rights body requested (AI Act, art. 77(3), the same in every EU member state).",
             "searched": "The Regulation of Artificial Intelligence Act 2026 and the designation regulations S.I. 366/2025 and S.I. 405/2026; the national AI strategies; searches for national AI model testing.",
             "source_ids": [
-              "ie-act31-2026-s59"
+              "ie-act31-2026-s59",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -17920,11 +17922,12 @@
           {
             "code": "model_testing",
             "bodies": [],
-            "note": "Since 1 January 2027 the investment ministry has had the task of testing or technically assessing AI systems when the Public Defender of Rights asks; a planned laboratory would let public bodies test how secure and robust AI is.",
+            "note": "Since 1 January 2027 the investment ministry has had the task of testing or technically assessing AI systems when the Public Defender of Rights asks, under an EU rule on high-risk AI that is the same in every member state; a planned laboratory would let public bodies test how secure and robust AI is.",
             "searched": "Act 343/2026 on state administration in AI, including its rule on tests for the Public Defender of Rights; the plan for the AI CyberLab project; searches for national AI model testing.",
             "source_ids": [
               "sk-ai-act-343-2026",
-              "sk-ai-cyberlab-zamer"
+              "sk-ai-cyberlab-zamer",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -40697,7 +40700,7 @@
         },
         {
           "name": "Federal Authority for Artificial Intelligence and Data",
-          "role": "A federal decree-law in force since 1 January 2027 sets it up, the law firm Clifford Chance reports. It is to bring together the functions of the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office. The same firm reports that it is to propose national policies, legislation and standards on AI and facilitate regulatory sandboxes for testing AI. We could not open the text of the decree-law, and found nothing that gives it the task of testing advanced AI models.",
+          "role": "A federal decree-law in force since 1 January 2027 sets it up, the law firm Clifford Chance reports. It is to bring together the functions of the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office. The same firm reports that it is to propose national policies, legislation and standards on AI and facilitate regulatory sandboxes for testing AI. We found nothing that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3",
@@ -40734,7 +40737,7 @@
       ],
       "next_check": {
         "date": "2027-01-15",
-        "reason": "Whether the National AI Test and Validation Lab takes on evaluation of advanced models; which tasks the decree-law setting up the Federal Authority for Artificial Intelligence and Data gives it, and whether it is at work."
+        "reason": "Whether the National AI Test and Validation Lab takes on evaluation of advanced models; whether the Federal Authority for Artificial Intelligence and Data is at work, and its tasks under the decree-law that sets it up."
       },
       "region": {
         "id": "142",
@@ -40856,7 +40859,7 @@
                 "note": "Its national policy sets minimum security requirements for adopting AI in the UAE, including human oversight of critical decisions."
               }
             ],
-            "note": "The AI office is not listed because its 2024 charter, which calls for the highest safety standards and human oversight, is not addressed to those who develop, provide or deploy AI; the new Federal Authority for Artificial Intelligence and Data, which the law firm Clifford Chance reports is to develop and propose national standards on AI, is not listed because we could not open the decree-law that sets it up.",
+            "note": "The AI office is not listed because its 2024 charter, which calls for the highest safety standards and human oversight, is not addressed to those who develop, provide or deploy AI; the new Federal Authority for Artificial Intelligence and Data, which the law firm Clifford Chance reports is to develop and propose national standards on AI, is not listed because we have no copy on record of the decree-law that sets it up.",
             "source_ids": [
               "ae-csc-ai-security-policy",
               "ae-ai-charter-2024",
@@ -40866,13 +40869,13 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "searched": "The laws on data protection, media and children's safety online, and the decree-law of December 2026 on the use of AI by federal bodies; searches for a body that enforces rules on AI.",
+            "searched": "The laws on data protection, media and children's safety online, and the decree-law of October 2026 on the use of AI by federal bodies; searches for a body that enforces rules on AI.",
             "source_ids": []
           },
           {
             "code": "regulatory_support",
             "bodies": [],
-            "searched": "The Cabinet's decisions of April 2025 and June 2026 and the report on the decree-law of December 2026; searches for a body that supports AI regulators.",
+            "searched": "The Cabinet's decisions of April 2025 and June 2026 and the report of December 2026 on the decree-law on federal bodies' use of AI; searches for a body that supports AI regulators.",
             "source_ids": []
           },
           {
@@ -40898,7 +40901,7 @@
                 "note": "It is tasked with proposing policies that create good conditions for AI, advance research and promote cooperation between the public and private sectors."
               }
             ],
-            "note": "The Federal Authority for Artificial Intelligence and Data, set up by a decree-law in force since 1 January 2027, is not listed because we could not open the text of that law; the law firm Clifford Chance reports that it is to develop and propose national policies on AI.",
+            "note": "The Federal Authority for Artificial Intelligence and Data, set up by a decree-law in force since 1 January 2027, is not listed because we have no copy of the law on record; the law firm Clifford Chance reports that it is to develop and propose national policies on AI.",
             "source_ids": [
               "ae-ai-council",
               "ae-cliffordchance-ai-laws-2026"
@@ -40940,7 +40943,7 @@
               "ae-cabinet-resolution-14-2019",
               "ae-cliffordchance-ai-laws-2026"
             ],
-            "note": "The Federal Authority for Artificial Intelligence and Data, set up by a decree-law in force since 1 January 2027, is not listed because we could not open the text of that law; the law firm Clifford Chance reports that it is to facilitate regulatory sandboxes for testing AI systems."
+            "note": "The Federal Authority for Artificial Intelligence and Data, set up by a decree-law in force since 1 January 2027, is not listed because we have no copy of the law on record; the law firm Clifford Chance reports that it is to facilitate regulatory sandboxes for testing AI systems."
           }
         ]
       },
@@ -40956,11 +40959,12 @@
         },
         {
           "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f",
-          "date": "2026-12-08",
-          "text": "The UAE has no single, comprehensive law on AI (November 2026). A decree-law announced in December 2026 regulates federal bodies' use of AI beyond generating content, analysis or suggestions, but not private companies' own use.",
+          "date": "2026-10-15",
+          "text": "The UAE has no single, comprehensive law on AI (November 2026). A decree-law in force since 15 October 2026 regulates federal bodies' use of AI beyond generating content, analysis or suggestions, but not private companies' own use.",
           "source_ids": [
             "ae-chambers-ai-authority-2026",
-            "ae-wam-federal-ai-use-2026"
+            "ae-wam-federal-ai-use-2026",
+            "ae-cliffordchance-ai-laws-2026"
           ],
           "opening": true
         },
@@ -162429,6 +162433,36 @@
             ]
           ],
           "accessed": "2026-12-31"
+        },
+        {
+          "text": "the public authority or body referred to in paragraph 1 may make a reasoned request to the market surveillance authority, to organise testing of the high-risk AI system through technical means.",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ]
+          ]
         }
       ],
       "legal_text": true,
@@ -265324,23 +265358,6 @@
           ]
         },
         {
-          "text": "DUBAI, 8th December, 2026 (WAM)",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AE"
-              },
-              "national_framework",
-              {
-                "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f"
-              },
-              "date"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
-        {
           "text": "DUBAI, 8th December, 2026 (WAM) -- The UAE Government has issued a Federal Decree-Law regarding the use of artificial intelligence (AI) systems by federal entities",
           "supports": [
             [
@@ -318341,7 +318358,7 @@
       "accessed": "2027-01-02",
       "language": "en",
       "origin": "AE",
-      "access_note": "Law firm briefing on Federal Decree-Law No. 10 of 2026, cited because the federal legislation portal (https://uaelegislation.gov.ae/ar/legislations/7351) refuses automated readers. The portal's entry, read through a search tool on 1 January 2027, gives the law's title and its dates (issued 2 October 2026, gazetted 14 October 2026, in force 1 January 2027), not its articles.",
+      "access_note": "Law firm briefing, cited because the federal legislation portal refuses automated readers and we have no saved copy of the laws. We read Federal Decree-Laws No. 7 and No. 10 of 2026 on the portal through a search tool on 2 January 2027 (https://uaelegislation.gov.ae/ar/legislations/4670 and https://uaelegislation.gov.ae/ar/legislations/7351).",
       "excerpts": [
         {
           "text": "The AI and Data Authority Law establishes the Federal Authority for Artificial Intelligence and Data",
@@ -318560,6 +318577,40 @@
               },
               "note"
             ]
+          ]
+        },
+        {
+          "text": "The Federal AI Use Law came into force on 15 October 2026",
+          "accessed": "2027-01-02",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-d3239dfb717b5a44a4903618bbcdd36f"
+              },
+              "date"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Federal Decree-Law No. 7 of 2026 on the Use of Artificial Intelligence Systems in Federal Entities (the \"Federal AI Use Law\")"
+            }
           ]
         }
       ],
