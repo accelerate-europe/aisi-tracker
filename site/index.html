@@ -4094,7 +4094,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var STATE_SECTIONS = { why: "What we found", does: "Functions", setup: "Timeline", steps: "Timeline", funding: "Resources", outputs: "Publications", framework: "EU framework", national: "National framework", partners: "Partners", news: "News", bodies: "Related bodies", coverage: "What others do", setups: "How other institutes are set up", sources: "Sources" };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute.
   var STATUS_SENTENCE = { established: ["AI security institute ", "established", ""], planned: ["AI security institute ", "planned", ""], proposed: ["AI security institute ", "proposed", ""], exploring: ["", "Exploring", " an AI security institute"], none_identified: ["", "No AI security institute identified", ""] };
-  var STATE_WORDS = { allOutputs: "All {n} publications", searched: "How we searched", functionsMethod: "The functions we track and how we searched", sourcesCited: "Sources cited", sourcesAll: "Sources", sourcesOnRecord: "Sources on record", earlierSteps: "Show earlier steps", otherFunding: "Earlier and other funding records", otherStaff: "Earlier and other staff records", counts: "What we count as an AI security institute", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", authoritiesProposed: "Proposed to enforce the EU AI Act; that role alone would not count as an AI security institute.", authorityDetails: "More about these authorities", noPartners: "We found none named besides the body the institute reports to.", access_none: "We found no privileged model access.", note: "Note on this record", read: "Checked: ", member: " is a member of the ", memberSince: " has been a member of the ", seeOutputs: "see Publications", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", notMember: " is not a member of the ",
+  var STATE_WORDS = { allOutputs: "All {n} publications", searched: "How we searched", functionsMethod: "The functions we track and how we searched", sourcesCited: "Sources cited", sourcesOnRecord: "Sources on record", earlierSteps: "Show earlier steps", otherFunding: "Earlier and other funding records", otherStaff: "Earlier and other staff records", counts: "What we count as an AI security institute", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", authoritiesProposed: "Proposed to enforce the EU AI Act; that role alone would not count as an AI security institute.", authorityDetails: "More about these authorities", noPartners: "We found none named besides the body the institute reports to.", access_none: "We found no privileged model access.", note: "Note on this record", read: "Checked: ", member: " is a member of the ", memberSince: " has been a member of the ", seeOutputs: "see Publications", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", notMember: " is not a member of the ",
     none: "We found no law or government decision in {state} that gives a body the task of testing advanced AI models.", done: "What we did find:" };
   // After "What we did find:" an ordinary opening word loses its capital; a name keeps it.
   function lowerOpening(lead) {
@@ -4305,11 +4305,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       table.appendChild(body);
     });
     box.appendChild(table); box.appendChild(el("p", "small running-text who-peer who-count", WHO.peer + " (AISI: AI security institute): the " + peers.total + " national institutes on record as established, where the role is " + ACTIVITY_WORDS.active + " or " + ACTIVITY_WORDS.assigned + ". The EU AI Office is not counted, because it is not a national institute."));
-    if (startsLater(table, Number(m.as_of.slice(0, 4)))) legend.children[1].appendChild(el("span", "who-later", " Some of these jobs start at a later date."));
+    if (startsLater(table, m.as_of)) legend.children[1].appendChild(el("span", "who-later", " Some of these jobs start at a later date."));
     out.splice.apply(out, [-1, 0].concat(whoGlance(table))); return out.concat(detail, [box, el("p", "small running-text who-note", WHO.scope)]);
   }
-  // Whether a body's sentence gives a duty a start after the data's year ("from December 2027"): the legend then says that some start later.
-  function startsLater(table, year) { return Array.from(table.querySelectorAll(".who-body")).some(function (said) { return said.querySelector(".fn-mandate") && (printedText(said, ".who-name").match(/\b(?:from|starts?\sin)\s(?:\d+\s)?[A-Z][a-z]+\s20\d\d/gi) || []).some(function (date) { return Number(date.slice(-4)) > year; }); }); }
+  // Whether a body's sentence gives a duty a start after the date of the data ("from December 2027"): the legend then says that some start later.
+  function startsLater(table, asOf) {
+    return Array.from(table.querySelectorAll(".who-body")).some(function (said) {
+      var dates = said.querySelector(".fn-mandate") ? printedText(said, ".who-name").match(/\b(?:from|starts?\sin)\s(?:\d+\s)?[A-Z][a-z]+\s20\d\d/gi) || [] : [];
+      return dates.some(function (date) { return Date.parse(date.replace(/^(?:from|starts?\sin)\s/i, "").replace(/^(?=\D)/, "1 ") + " UTC") > Date.parse(asOf); });
+    });
+  }
   // At a glance on the screen (as on paper): the names on wide screens; on a phone the number of bodies by role, so that the whole picture
   // stands on one screen. A function's name leads to its entry in the table below.
   function whoGlance(table) {
@@ -4772,7 +4777,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (!inst) Array.from(list.children).forEach(function (li) { sourceQuotes(li, "/jurisdictions/" + index + "/", quoted); }); // an institute's page quotes beside each statement of it, and both would pass the page's size budget
       var more = Array.from(list.children).slice(cited);
       // The list is named (owner, 17 Dec 2026, answer 72); a single uncited source stands in it unfolded, so the name then claims no citation.
-      srcs.appendChild(el("h3", null, !cited ? STATE_WORDS.sourcesOnRecord : more.length && foldOpen(more.length, 0) ? STATE_WORDS.sourcesAll : STATE_WORDS.sourcesCited)); srcs.appendChild(list);
+      srcs.appendChild(el("h3", null, !cited || more.length && foldOpen(more.length, 0) ? STATE_WORDS.sourcesOnRecord : STATE_WORDS.sourcesCited)); srcs.appendChild(list);
       if (cited && more.length && !foldOpen(more.length, 0)) {
         var fold = el("details", "srcs"), others = el("ol", list.className); others.start = cited + 1;
         fold.appendChild(el("summary", "source-footer-line", more.length + (more.length === 1 ? " more source" : " more sources")));

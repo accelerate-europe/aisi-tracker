@@ -473,7 +473,7 @@ def test_a_source_list_with_an_uncited_source_claims_no_citation():
     def page(label):
         items = '<li data-source-id="a">A</li><li data-source-id="b">B</li>'
         return BeautifulSoup(f'<main><p>Fact<a class="cn" data-source-id="a">1</a></p><div class="state-sources"><h3>{label}</h3><ol>{items}</ol></div></main>', "html.parser")
-    assert source_label_faults(page("Sources")) == []
+    assert source_label_faults(page("Sources on record")) == []
     assert len(source_label_faults(page("Sources cited"))) == 1
 
 

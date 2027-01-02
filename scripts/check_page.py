@@ -15793,19 +15793,19 @@ def framework_order_faults(soup, record: dict, institute: dict | None) -> list[s
     return faults
 
 
-SOURCES_LABELS = ("Sources cited", "Sources on record", "Sources")  # the second where the page cites nothing, the third where an uncited source stands in the list
+SOURCES_LABELS = ("Sources cited", "Sources on record")  # the second where the page cites nothing or an uncited source stands in the list
 
 
 def source_label_faults(soup) -> list[str]:
     """A list under a summary line is named (owner, 17 Dec 2026, answer 72): the source list after the Sources check line."""
     faults = []
-    # Sources (answer 72): the check line is a summary, so the numbered list under it is named; "on record" when the page cites none.
+    # Sources (answer 72): the check line is a summary, so the numbered list under it is named; "on record" when it holds more than the page cites.
     for box in soup.select("main .state-sources"):
         listed = box.select_one(":scope > ol")
         before = listed and listed.find_previous_sibling()
         cited = {a.get("data-source-id") for a in soup.select("a.cn")}  # the head's too, which stands outside main
         loose = [li for li in listed.select(":scope > li[data-source-id]") if li["data-source-id"] not in cited] if listed else []
-        want = SOURCES_LABELS[1] if not cited else SOURCES_LABELS[2] if loose else SOURCES_LABELS[0]
+        want = SOURCES_LABELS[0] if cited and not loose else SOURCES_LABELS[1]
         if listed and not (before is not None and before.name == "h3" and " ".join(before.get_text().split()) == want):
             faults.append(f"Sources: the numbered list follows {before.name if before is not None else 'nothing'} without the label {want!r}")
     return faults

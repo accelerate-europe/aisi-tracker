@@ -9,7 +9,7 @@
 
 uv run --locked scripts/state_pdfs.py --dist DIR. build.py runs this on its staged output. The PDF is the page as the
 browser prints it, from the page's own print styles: nothing here changes a word, or a style but one, the space between
-entries, where that spares a nearly empty sheet (SPACINGS). The pages open under the
+entries, where that spares a nearly empty sheet or keeps the overview's key beside it (SPACINGS). The pages open under the
 site's public address (--address), so a link in the file leads to the site; no request leaves the host.
 The same pages give the same files, byte for byte, on one host with one set of system fonts.
 """
@@ -44,9 +44,11 @@ PAPER_JS = f"""() => window.addEventListener('beforeprint', () => {{
   window.shown = {SHOWN_JS};
 }})"""
 # The sources start on a new sheet, so a few lines before them, or their heading, can stand alone on a sheet. Such a page is printed again with
-# its spaces at these shares of their size (--dense in scripts/state_pages.py), and the first file without such a sheet is taken.
+# its spaces at these shares of their size (--closer in scripts/state_pages.py), and so is one whose overview fills the first sheet and leaves the
+# key to its marks to the next. The file with the fewest such faults is taken, the widest spaces first.
 SPACINGS = (0.9, 0.75, 0.6)
 NEARLY_EMPTY = 0.35  # the last line stands this far down the sheet or higher
+KEY = "Active: a public text reports the work"  # the key's first words (whoDoesWhat in site/index.html)
 FOOT = 0.93  # below this the sheet has only its foot
 SEARCH_HEADING = "How we searched"  # the source list's last part, on every state's paper; the web page has no such heading
 
@@ -146,11 +148,11 @@ def lists_sources(pdf: pikepdf.Pdf) -> bool:
     return False
 
 
-def file_text(data: bytes) -> str:
-    """The words a reader's search finds in the file, page by page."""
+def sheet_texts(data: bytes) -> list[str]:
+    """The words a reader's search finds in the file, sheet by sheet."""
     pdf = pypdfium2.PdfDocument(data)
     try:
-        return "\n".join(page.get_textpage().get_text_range() for page in pdf)
+        return [page.get_textpage().get_text_range() for page in pdf]
     finally:
         pdf.close()
 
@@ -170,17 +172,25 @@ def has_nearly_empty_sheet(data: bytes) -> bool:
         pdf.close()
 
 
+def key_stands_apart(data: bytes) -> bool:
+    """Whether a sheet opens with the key to the overview's marks, so that the overview stands on the sheet before without it."""
+    return any(sheet.partition("\n")[2].startswith(KEY) for sheet in sheet_texts(data))  # the foot line comes first in a sheet's text
+
+
 def printed(page) -> bytes:
-    """The page as the browser prints it, closer where that spares a nearly empty sheet."""
+    """The page as the browser prints it, closer where that mends its division into sheets."""
     def at(spacing: float | None) -> bytes:
-        page.evaluate("share => document.querySelector('.state-page').style.setProperty('--dense', share)", spacing and str(spacing))
+        page.evaluate("share => document.querySelector('.state-page').style.setProperty('--closer', share)", spacing and str(spacing))
         return page.pdf(format="A4", tagged=True, outline=True)
 
+    def faults(data: bytes) -> int:
+        return has_nearly_empty_sheet(data) + key_stands_apart(data)
+
     first = at(None)
-    if not has_nearly_empty_sheet(first):
+    if not faults(first):
         return first
-    closer = next((spacing for spacing in SPACINGS if not has_nearly_empty_sheet(at(spacing))), None)
-    return at(closer)
+    # min takes the first of equals, so the page stays as it is where closer spaces mend nothing.
+    return at(min((None, *SPACINGS), key=lambda spacing: faults(at(spacing))))
 
 
 def print_pages(dist: Path, chrome: str, record_ids: list[str], as_of: str, address: str) -> dict[str, int]:
@@ -207,7 +217,7 @@ def print_pages(dist: Path, chrome: str, record_ids: list[str], as_of: str, addr
                 shown = page.evaluate("window.shown || ''")
                 if not words(shown):
                     faults.append(f"{path}: the page gave no text to compare the file with")
-                elif lost := lost_words(shown, file_text(data)):
+                elif lost := lost_words(shown, "\n".join(sheet_texts(data))):
                     faults.append(f"{path}: {lost.total()} words the page shows are not in the file: {', '.join(list(lost)[:12])}")
                 with pikepdf.open(io.BytesIO(data)) as pdf:
                     if not lists_sources(pdf):
