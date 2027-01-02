@@ -8034,7 +8034,7 @@
                 "name": "Digitaliseringsmyndigheten",
                 "name_en": "Swedish Digitalisation Authority",
                 "basis": "mandate",
-                "note": "Each is responsible for checking compliance with the AI Act's bans in its assigned areas, under a government assignment that runs until 1 September 2027."
+                "note": "It is responsible for checking compliance with the AI Act's bans in its assigned areas, under a government assignment that runs until 1 September 2027."
               },
               {
                 "id": "bodies-827f934abaf548caa797ab4f93b1bfb8",
@@ -13559,7 +13559,7 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027; in December 2026 the Council of Ministers approved a preliminary draft law on regulatory sandboxes for AI, and the minister's notice does not say who would run them.",
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027; in December 2026 the Council of Ministers approved a preliminary draft law on regulatory sandboxes for AI, and the notice on the digital minister's website does not say who would run them.",
             "searched": "The federal and Flemish AI texts; the national AI strategy; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "r5-eu-ai-act-article74",
@@ -27780,7 +27780,7 @@
         "tw-moda-report-legislature-2026-10",
         "tw-bsmi-work-programme-2026-2"
       ],
-      "notes": "The Artificial Intelligence Basic Act, in force since 14 January 2026, gives no body the task of testing AI models. NICS has classified ten AI safety institutes abroad by type, as a basis for its work on cyber security policy and international cooperation, the ministry told the legislature in October 2026.",
+      "notes": "The Artificial Intelligence Basic Act, in force since 14 January 2026, gives no body the task of testing AI models. NICS has classified ten AI safety institutes abroad by type, as a basis for its work on cyber security policy and international cooperation, the Ministry of Digital Affairs told the legislature in October 2026.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -36401,7 +36401,7 @@
           "id": "related_bodies-f2dd877d76525b22915a925c850f084b"
         }
       ],
-      "notes": "The Ministry of Science said in August 2026 that the government would soon present a new AI bill to replace the one in the Senate. It said that a state AI laboratory was also being designed, to help ministries and municipalities develop technology.",
+      "notes": "The Ministry of Science said in August 2026 that a state AI laboratory was being designed, to help ministries and municipalities develop technology.",
       "next_check": {
         "date": "2027-01-31",
         "reason": "Check the Senate's decision on the government's replacement text of 4 December 2026 and whether the text adopted creates an evaluation body."
@@ -40695,7 +40695,7 @@
         },
         {
           "name": "Federal Authority for Artificial Intelligence and Data",
-          "role": "A federal decree-law in force since 1 January 2027 sets it up. It is to bring together the functions of the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office. The law firm Clifford Chance reports that it is to propose national policies, legislation and standards on AI and facilitate regulatory sandboxes for testing AI. We could not open the text of the decree-law, and found nothing that gives it the task of testing advanced AI models.",
+          "role": "A federal decree-law in force since 1 January 2027 sets it up, the law firm Clifford Chance reports. It is to bring together the functions of the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office. The same firm reports that it is to propose national policies, legislation and standards on AI and facilitate regulatory sandboxes for testing AI. We could not open the text of the decree-law, and found nothing that gives it the task of testing advanced AI models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3",
@@ -40707,12 +40707,13 @@
         {
           "name": "Artificial Intelligence, Digital Economy and Remote Work Applications Office",
           "website": "https://ai.gov.ae/",
-          "role": "It announced a benchmark of how well AI models reflect Emirati culture and values. The announcement of June 2026 says its functions pass to the new Federal Authority for Artificial Intelligence and Data.",
+          "role": "It announced a benchmark of how well AI models reflect Emirati culture and values. The announcement of June 2026 says its functions pass to the new authority, since named the Federal Authority for Artificial Intelligence and Data.",
           "counts_as_aisi": false,
           "source_ids": [
             "ae-ai-in-the-ring-2025",
             "ae-ai-charter-2024",
-            "ae-dmo-ai-data-authority-2026"
+            "ae-dmo-ai-data-authority-2026",
+            "ae-cliffordchance-ai-laws-2026"
           ],
           "kind": "other",
           "id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af"
@@ -41085,7 +41086,7 @@
           ]
         }
       ],
-      "notes": "The authority's draft Responsible AI Policy was open for comments until 3 May 2026 and was still a draft in November 2026, according to the law firm AS&H Clifford Chance. Organisations would have to run those tests before they release a high-risk AI system, and to have the results approved by the authority. High-risk systems would undergo yearly audits by a third party that the authority accredits, and the authority would run a supervised environment for testing new systems.",
+      "notes": "The authority's draft Responsible AI Policy was open for comments until 3 May 2026 and was still a draft in November 2026, according to the law firm AS&H Clifford Chance. Under the draft, organisations would have to run the safety tests before they release a high-risk AI system and have the results approved by the authority. High-risk systems would undergo yearly audits by a third party that the authority accredits, and the authority would run a supervised environment for testing new systems.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -43864,7 +43865,7 @@
           "id": "related_bodies-84b46b1ed6045ccda92920ad5e244cca"
         }
       ],
-      "notes": "The digital rights organisation SMEX reported that the Government of National Unity presented both in Tripoli on 1 June 2026. The strategy's own risk register names political instability and institutional fragmentation as central threats to carrying it out, according to SMEX. The OECD lists the strategy with a different period, 2025 to 2030.",
+      "notes": "The digital rights organisation SMEX reported that the Government of National Unity presented the strategy and the charter in Tripoli on 1 June 2026. The strategy's own risk register names political instability and institutional fragmentation as central threats to carrying it out, according to SMEX. The OECD lists the strategy with a different period, 2025 to 2030.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Whether the proposed AI ethics oversight body is created and given a testing mandate."
@@ -44930,7 +44931,7 @@
           ]
         }
       ],
-      "notes": "On 31 December 2026 the Council of Ministers heard a communication on the draft of a national AI roadmap for 2026 to 2030.",
+      "notes": "On 31 December 2026 the Council of Ministers heard a communication on the draft of the national AI roadmap for 2026 to 2030.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the national AI roadmap to 2030 is adopted and whether it creates an evaluation body."
@@ -47556,7 +47557,7 @@
         "ke-nacosti-ai-advisory-2025",
         "ke-cabinet-news-2026-06-30"
       ],
-      "notes": "The AI strategy's implementation roadmap, which gives this mandate, does not mention testing AI models; the draft AI policy of July 2026, which has not been adopted, does.",
+      "notes": "The AI strategy's implementation roadmap does not mention testing AI models among the planned institute's tasks; the draft AI policy of July 2026, which has not been adopted, does.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -51238,7 +51239,7 @@
         "za-cabinet-2026-11-27",
         "za-sabs-committees"
       ],
-      "notes": "Officials had until 30 November 2026 to submit the revised policy to the minister, TechCentral reported in October 2026. Cabinet's statement of 27 November 2026 says that the President asked for a multi-sectoral action plan on practical AI initiatives, which must say which institutions are responsible within 90 days of the return of the delegation he led to California. The statement names no safety institute.",
+      "notes": "Officials had until 30 November 2026 to submit the revised policy to the minister, TechCentral reported in October 2026. Cabinet's statement of 27 November 2026 says that the President directed that a multi-sectoral action plan on practical AI initiatives be finalised. Within 90 days of the return of his delegation from California, the plan must say which institutions are responsible. The statement names no safety institute.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -83165,20 +83166,6 @@
         "text_scheme": 1
       },
       "excerpts": [
-        {
-          "text": "El ministerio anunció que el Ejecutivo presentará en las próximas semanas un nuevo proyecto de ley de inteligencia artificial, que reemplazaría la iniciativa actualmente en segundo trámite en el Senado.",
-          "gloss": "The ministry announced that the executive will present a new AI bill in the coming weeks, which would replace the initiative now in its second stage in the Senate.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CL"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-22"
-        },
         {
           "text": "13 AGOSTO 2026",
           "gloss": "13 August 2026",
@@ -318426,6 +318413,17 @@
                 "code": "standards_guidance"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2cd81e14d67d4e6fa63d6dca077b13af"
+              },
+              "role"
             ]
           ]
         },
@@ -318572,7 +318570,7 @@
     },
     {
       "id": "be-matz-ai-sandbox-2026",
-      "url": "https://matz.belgium.be/fr",
+      "url": "https://matz.belgium.be/fr/actualites/strategie-nationale-en-matiere-dia-vanessa-matz-et-david-clarinval-posent-les-bases",
       "title": "Stratégie nationale en matière d'IA : Vanessa Matz et David Clarinval posent les bases légales des bacs à sable réglementaires pour accélérer l'innovation",
       "publisher": "Minister for Digital Affairs, Belgium",
       "type": "primary",
@@ -318581,7 +318579,7 @@
       "language": "fr",
       "origin": "BE",
       "title_en": "National AI strategy: Vanessa Matz and David Clarinval lay the legal basis for regulatory sandboxes to speed up innovation",
-      "access_note": "Notice dated 18 December 2026, read on the minister's home page on 2 January 2027; the page refuses plain requests and opens in a browser. A newspaper article of 23 December places the Council's approval on a Tuesday, which 18 December was not, so the record gives the month only.",
+      "access_note": "The site refuses plain requests and opens in a browser. The notice is dated 18 December 2026 and says the Council approved the draft that day; a newspaper article of 23 December places the approval on a Tuesday, which 18 December was not, so the record gives the month only.",
       "excerpts": [
         {
           "text": "Le Conseil des ministres a approuvé, sur proposition de la ministre chargée du Numérique, Vanessa Matz, et du ministre de l'Economie David Clarinval, un avant-projet de loi visant à créer des environnements de test encadrés, appelés « bacs à sable réglementaires »",
@@ -318604,9 +318602,9 @@
         }
       ],
       "snapshot": {
-        "retrieved": "2027-01-02T07:37:16Z",
-        "sha256": "618d3c82764ebc934be32db3ad30c5ddf7a260b9d5c1f131df5b1c5c2d764505",
-        "text_sha256": "062a160c16473cfb23491e2b969274501cc1c116b8fe3f1a0d0c91ab2ca54791",
+        "retrieved": "2027-01-02T07:57:34Z",
+        "sha256": "24477dfabe0b1b2174bbd5d951ca45d8beba214c4647077feb6c7665e57e3cdd",
+        "text_sha256": "f08d3ab56f6ffa2756eb6086ea5018846640680ffa7ac6dee81d8c84410e8046",
         "text_scheme": 1
       }
     },
